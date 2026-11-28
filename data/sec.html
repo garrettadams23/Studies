@@ -5414,6 +5414,30 @@ factory.setXIncludeAware(<span class="kw">false</span>);</pre>
         </div>
       </div>
     </div>
+    <div class="concept-card">
+      <div class="concept-label">Microsoft's tool for it</div>
+      <div class="concept-title">Insider Risk Management Scores Activity Against a Template, With Users Pseudonymized Until It Matters</div>
+      <div class="concept-desc">
+        Microsoft Purview Insider Risk Management turns this program into policies. It correlates signals from
+        Microsoft 365 and Microsoft Graph, and optionally from other sources through connectors, to find data theft,
+        leaks and security violations, with users pseudonymized by default and role-based access and audit logs around
+        who can see what. Every policy starts from a template that fixes its indicators and scoring, and a template can
+        hold up to 100 policies: data theft by departing users, for instance, starts scoring when the HR connector
+        imports a resignation date or the user's Entra account is deleted, and data leaks can start from a
+        high-severity DLP <span class="acro-exp">(Data Loss Prevention)</span> alert. Its analytics can assess the tenant's risk before any policy exists, and a case that
+        grows serious can be escalated to eDiscovery (Premium). The risk levels it assigns are what Adaptive Protection
+        uses to tighten DLP for the users at highest risk.
+        <!-- fact: Microsoft Purview Insider Risk Management correlates signals to identify potential malicious or inadvertent insider risks such as IP theft, data leakage and security violations, using logs from Microsoft 365 and Microsoft Graph; users are pseudonymized by default, with role-based access controls and audit logs; insider risk analytics evaluates potential risks without any policies configured; cases can be escalated to eDiscovery (Premium) | source: Microsoft Learn, "Learn about Insider Risk Management", updated 2026-06-26, fetched and read | checked: 2026-11 -->
+        <!-- fact: Insider Risk Management policy templates define the risk indicators and scoring model; each policy needs a template and each template supports up to 100 policies; the Data theft by departing users template scores exfiltration indicators near resignation and end dates, triggered by the Microsoft 365 HR connector or by the user account being deleted from Microsoft Entra; the Data leaks template can be triggered by a high severity alert from an assigned DLP policy | source: Microsoft Learn, "Learn about Insider Risk Management policy templates", updated 2025-07-18, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Set up the HR connector before the departing-users policy.</strong> The template is
+          built around resignation and termination dates; without them its trigger is the account's deletion from
+          Entra, which in most offboarding comes last.
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 

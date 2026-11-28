@@ -632,6 +632,13 @@ const READERS = [
     ["dlp rule priority most restrictive", "", "m365/sensitivity-labels-dlp-classification-that-survives-contact-"],
     ["adaptive protection insider risk level", "", "m365/sensitivity-labels-dlp-classification-that-survives-contact-"],
     ["just-in-time protection endpoint dlp", "", "m365/sensitivity-labels-dlp-classification-that-survives-contact-"],
+    // ── hundred-and-seventh wave: SC-401's last gaps, as cards, added before them ──
+    ["adaptive scope", "", "m365/retention-policies-vs-retention-labels-the-distinction-that-"],
+    ["retention policy by department", "", "m365/retention-policies-vs-retention-labels-the-distinction-that-"],
+    ["insider risk management policy template", "", "sec/the-insider-threat-program-malicious-negligent-compromised"],
+    ["hr connector resignation date", "", "sec/the-insider-threat-program-malicious-negligent-compromised"],
+    ["audit standard 180 days", "", "m365/ediscovery-content-search-the-audit-log-answering-legal-with"],
+    ["keep audit logs for ten years", "", "m365/ediscovery-content-search-the-audit-log-answering-legal-with"],
     // ── fiftieth wave: the product-names class, each name read on its owner's page, added before any edit ──
     ["microsoft configuration manager", "", "endpoint/microsoft-configuration-manager-mecm"],
     ["wdac", "", "endpoint/app-control-for-business-managed-installers-audit-mode-the-a"],
