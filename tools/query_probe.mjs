@@ -639,6 +639,13 @@ const READERS = [
     ["hr connector resignation date", "", "sec/the-insider-threat-program-malicious-negligent-compromised"],
     ["audit standard 180 days", "", "m365/ediscovery-content-search-the-audit-log-answering-legal-with"],
     ["keep audit logs for ten years", "", "m365/ediscovery-content-search-the-audit-log-answering-legal-with"],
+    // ── hundred-and-ninth wave: AZ-700's addressing and routing gaps, as cards, added before them ──
+    ["public ip prefix", "", "cloud/azure-networking-vnet-nsg-the-load-balancer-family"],
+    ["bring your own ip to azure", "", "cloud/azure-networking-vnet-nsg-the-load-balancer-family"],
+    ["subnet delegation", "", "cloud/azure-networking-vnet-nsg-the-load-balancer-family"],
+    ["forced tunneling", "", "cloud/azure-networking-vnet-nsg-the-load-balancer-family"],
+    ["nva bgp peering", "", "cloud/azure-networking-vnet-nsg-the-load-balancer-family"],
+    ["user defined route vs bgp route", "", "cloud/azure-networking-vnet-nsg-the-load-balancer-family"],
     // ── fiftieth wave: the product-names class, each name read on its owner's page, added before any edit ──
     ["microsoft configuration manager", "", "endpoint/microsoft-configuration-manager-mecm"],
     ["wdac", "", "endpoint/app-control-for-business-managed-installers-audit-mode-the-a"],

@@ -6414,6 +6414,101 @@ az role definition list --custom-role-only <span class="kw">false</span> --query
                   </div>
                 </div>
               </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Addresses you keep</div>
+                <div class="concept-title">A Public IP Prefix Reserves a Range, Bring Your Own IP Keeps Yours, and a Delegated Subnet Belongs to One Service</div>
+                <div class="concept-desc">
+                  Three address decisions sit under an Azure network design. A public IP prefix is a contiguous range of
+                  Azure's public addresses, reserved for one subscription in one region: 2, 4, 8 or 16 IPv4 <span class="acro-exp">(Internet Protocol version 4)</span> addresses,
+                  from /31 to /28, or the same counts in IPv6 <span class="acro-exp">(Internet Protocol version 6)</span>. Static Standard SKU public IP addresses are created from
+                  it and go back to the range when deleted, and Azure, not you, chooses which addresses the range holds.
+                  The point is the allow-list: a partner's firewall admits the whole prefix with one rule, while
+                  virtual machines, a standard load balancer, a NAT <span class="acro-exp">(Network Address Translation)</span> gateway, Application Gateway v2 and a VPN gateway on
+                  an AZ <span class="acro-exp">(Availability Zone)</span> SKU take their addresses from it. Azure Firewall cannot take the prefix itself, only single
+                  addresses created from it. A custom IP prefix goes further: bring your own IP, or BYOIP, puts a range
+                  your organization already owns, registered with a regional internet registry such as ARIN or RIPE,
+                  into a subscription in three phases. Validation proves the ownership and authorizes Microsoft to
+                  advertise the range; provisioning creates the resource and lets public IP prefixes be derived from
+                  it, though not yet advertised or reachable; and only commissioning advertises it, first from its own
+                  region and then from Microsoft's network to the internet. Subnet delegation is the third decision: a
+                  subnet handed to one PaaS service that injects its instances into the virtual network. The service
+                  may then add the security and route policies it needs, and set its own conditions, such as a
+                  dedicated subnet, a minimum number of addresses or private address space only. The network's owner
+                  can still apply NSGs, route tables and service endpoints there, where the service supports them, and
+                  override the policies the service adds; a delegated subnet cannot hold a private endpoint, and the
+                  delegation has to be removed before the subnet or the virtual network can be deleted.
+                  <!-- fact: A public IP address prefix is a reserved range of public IP addresses assigned from a pool in each Azure region, created in a region and subscription by name and prefix size, IPv4 or IPv6, zone-redundant or zonal in regions with availability zones; sizes /28 (16), /29 (8), /30 (4) and /31 (2) for IPv4, /124 to /127 for IPv6, up to 16 addresses for Microsoft-owned prefixes; only static Standard SKU public IPs can be created from it, deleted IPs return to the range, and its addresses stay reserved until the prefix is deleted; addresses from it can be associated with virtual machines, standard load balancers (frontend or outbound rules), VPN Gateway (AZ SKU), Application Gateway v2 and NAT Gateway, and a whole prefix can be used for a load balancer's outbound connections (not inbound) or a NAT gateway's outbound IPs (at most 16, so /28); Azure Firewall doesn't support attaching a prefix but can use individual Standard SKU public IPs provisioned from one; Azure gives the addresses, all must be in the prefix's region and subscription, the size can't be modified after creation, each prefix counts against regional quota for its full size (a /29 consumes 8 even with no IPs generated), and a prefix can't be deleted while its addresses are associated | source: Microsoft Learn, "Public IP address prefix", updated 2026-10-14, fetched and read | checked: 2026-11 -->
+                  <!-- fact: A custom IP address prefix (BYOIP) is a contiguous range owned by a customer and provisioned into a subscription, which Microsoft is permitted to advertise, so customers keep established reputation and externally controlled allowlists; public IP prefixes and Standard SKU public IPs can be derived from it; bringing a range takes three phases: validation (the range must be owned and registered with a registry such as ARIN or RIPE, Microsoft authorized to advertise it, ownership and subscription association verified), provision (created as a custom IP prefix resource, prefixes and IPs can be derived, not yet advertised or reachable), and commission (advertised first from the Azure region, then by Microsoft's WAN to the internet); it can't be attached directly to a resource; five custom prefixes per region by default; a unified custom IPv4 prefix must be between /21 and /24 by default; advertisement over ExpressRoute Microsoft peering isn't supported; once provisioned it can't move to another subscription; there's no charge to provision or use custom IP prefixes | source: Microsoft Learn, "Custom IP address prefix (BYOIP)", updated 2024-08-05, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Subnet delegation designates a subnet for an Azure PaaS service that needs to be injected into a virtual network, letting the service establish network configuration rules (Network Intent Policies) and conditions such as a shared versus dedicated subnet; the virtual network owner can still define NSGs, user-defined routes and service endpoints for a delegated subnet; each service decides whether it supports NSG and route table association, the minimum number of IP addresses, private IP address space only, and an Azure DNS entry in custom DNS; the delegation must be removed before the subnet or virtual network can be deleted; a delegated subnet can't be used with a private endpoint; injected services can't affect existing workloads, and the policies or routes they apply can be overridden by the customer | source: Microsoft Learn, "What is subnet delegation?", updated 2025-07-28, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Resource</th><th>Whose addresses</th><th>Size</th><th>Used by</th></tr></thead>
+                    <tbody>
+                      <tr><td>Public IP address</td><td>Azure's</td><td>One</td><td>One resource, such as a virtual machine's network interface or a gateway</td></tr>
+                      <tr><td>Public IP prefix</td><td>Azure's, reserved for you</td><td>/31 to /28, 2 to 16 IPv4 addresses</td><td>The public IP addresses created from it; whole, by a load balancer or a NAT gateway for outbound traffic</td></tr>
+                      <tr><td>Custom IP prefix</td><td>Your organization's, advertised by Microsoft</td><td>/21 to /24 for IPv4, by default</td><td>The public IP prefixes derived from it, never a resource directly</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Create the prefix before you send a partner the address list.</strong> Its
+                    size cannot be changed afterwards and Azure picks the addresses, and the whole range counts against
+                    the region's public IP quota from the moment it exists: a /29 uses eight addresses of quota before a
+                    single address has been created from it. Size it once, for the allow-list you mean to keep.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Routing</div>
+                <div class="concept-title">The Longest Prefix Wins, a User-Defined Route Beats BGP <span class="acro-exp">(Border Gateway Protocol)</span>, and Route Server Teaches the Network What the Appliances Know</div>
+                <div class="concept-desc">
+                  Azure gives every subnet system routes before anyone writes one: the virtual network's own address
+                  space, 0.0.0.0/0 to the internet, and routes to None, which drops the traffic, for the private ranges
+                  the network does not use. When more than one route matches, the longest prefix wins, so a /24 beats a
+                  /16; for the same prefix a user-defined route beats a BGP route, which beats a system route. The
+                  exception is deliberate: system routes for the virtual network itself, its peerings and its service
+                  endpoints win even over a more specific BGP route, and a service endpoint's route cannot be
+                  overridden at all. A route table can also stop a subnet learning the gateways' routes, by turning off
+                  gateway route propagation, which must never be done on GatewaySubnet, or the gateway stops working.
+                  Forced tunneling is the usual reason to override 0.0.0.0/0: it sends every internet-bound packet back
+                  through the site-to-site tunnel, to be inspected and audited on premises, either because the
+                  on-premises side advertises a default route over BGP, or because a route-based VPN gateway is given a
+                  Default Site, which is set with PowerShell rather than in the portal, with the on-premises device
+                  using 0.0.0.0/0 as its traffic selectors. A subnet that should still go straight out gets a
+                  user-defined route for 0.0.0.0/0 with Internet as its next hop. Azure Route Server replaces the
+                  hand-kept route table where network virtual appliances run BGP. It is a managed route reflector, one
+                  per virtual network, in a dedicated subnet named RouteServerSubnet, that learns each NVA's routes,
+                  programs them into the network's virtual machines and advertises the network's own prefixes back, and
+                  it never carries traffic itself. An appliance needs multi-hop external BGP and an ASN <span class="acro-exp">(Autonomous System Number)</span> other than Route
+                  Server's own. Route Server takes 16 peers, at most 4,000 routes from each, and passes routes between
+                  the appliances and the VPN or ExpressRoute gateways only once branch-to-branch is turned on; a VPN
+                  gateway beside it must run active-active.
+                  <!-- fact: Azure creates default system routes for each subnet: the virtual network's address space with next hop Virtual network, 0.0.0.0/0 with next hop Internet, and 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 and 100.64.0.0/10 with next hop None, where traffic is dropped, changed to Virtual network if one of those ranges is assigned within the virtual network's address space; Azure selects a route by longest prefix match (10.0.0.0/24 before 10.0.0.0/16), and where routes share a prefix the priority is user-defined route, then BGP route, then system route; system routes for the virtual network, virtual network peerings and virtual network service endpoints are preferred even if BGP routes are more specific, and routes with a service endpoint as next hop can't be overridden; a route table property can disable ExpressRoute and VPN gateway route propagation on a subnet, and route propagation shouldn't be disabled on GatewaySubnet or the gateway doesn't function | source: Microsoft Learn, "Azure virtual network traffic routing", updated 2026-11-24, fetched and read | checked: 2026-11 -->
+                  <!-- fact: By default internet-bound traffic from a virtual network goes directly to the internet; forced tunneling redirects all of it back to the on-premises location through the site-to-site tunnel for inspection and auditing; it can be configured by advertising a default route of 0.0.0.0/0 over BGP from on premises, or by setting a Default Site on a route-based VPN gateway, with the on-premises VPN device using 0.0.0.0/0 as traffic selectors; specific subnets can send internet-bound traffic directly with custom user-defined routes | source: Microsoft Learn, "About forced tunneling for site-to-site configurations", updated 2025-03-31, fetched and read | checked: 2026-11 -->
+                  <!-- fact: The Default Site is assigned to the virtual network gateway with PowerShell (Set-AzVirtualNetworkGatewayDefaultSite) and can't be configured in the portal; a subnet is exempted with a route table route for 0.0.0.0/0 with next hop type Internet | source: Microsoft Learn, "Configure forced tunneling using Default Site for site-to-site connections", updated 2026-06-09, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Azure Route Server is a fully managed service for dynamic routing between network virtual appliances and Azure virtual networks, exchanging routes through BGP and acting as a route reflector, programming learned routes into the virtual network's SDN for its virtual machines and advertising virtual network prefixes back to the NVAs; limits include 16 BGP peers and 4,000 routes advertised by each peer, beyond which the BGP session gets dropped | source: Microsoft Learn, "What is Azure Route Server?", updated 2025-09-17, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Only one Route Server can be created in a virtual network, in a dedicated subnet called RouteServerSubnet, which supports no UDR and no NSG; Route Server doesn't route data traffic between NVAs and virtual machines; NVAs must support multi-hop external BGP and use an ASN different from Route Server's, from 16-bit ASNs only, not reserved ones such as 65515; by default Route Server doesn't propagate routes between NVAs and virtual network gateways until branch-to-branch is enabled; a VPN gateway working with Route Server must be active-active with ASN 65515; the 4,000-route limit counts the routes currently learned from a peer plus those in an update, so an NVA that advertises 2,001 routes and readvertises them in one update counts as 4,002 and the BGP session is torn down | source: Microsoft Learn, "Azure Route Server frequently asked questions", updated 2025-09-17, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>When two routes match</th><th>The one Azure uses</th></tr></thead>
+                    <tbody>
+                      <tr><td>Different prefix lengths</td><td>The longer prefix: 10.0.0.0/24 before 10.0.0.0/16</td></tr>
+                      <tr><td>The same prefix, user-defined and BGP</td><td>The user-defined route</td></tr>
+                      <tr><td>The same prefix, BGP and system</td><td>The BGP route</td></tr>
+                      <tr><td>A system route for the virtual network, a peering or a service endpoint, against a more specific BGP route</td><td>The system route</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Keep what one appliance advertises under 2,000 routes, not 4,000.</strong>
+                    Route Server counts the routes it already holds from a peer plus every route in an update, so an
+                    appliance that advertises 2,001 routes and then sends them all again has reached 4,002, and Route
+                    Server tears down the whole BGP session rather than the routes over the limit.
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
