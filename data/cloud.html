@@ -5518,6 +5518,47 @@ az account set <span class="var">--subscription</span> <span class="str">"Prod"<
                   </div>
                 </div>
               </div>
+
+              <div class="concept-card">
+                <div class="concept-label">DDoS <span class="acro-exp">(Distributed Denial of Service)</span> Protection</div>
+                <div class="concept-title">Every Public IP <span class="acro-exp">(Internet Protocol)</span> Has Infrastructure Protection; the Paid Tiers Tune It to Your Traffic</div>
+                <div class="concept-desc">
+                  Every Azure service with a public IPv4 <span class="acro-exp">(Internet Protocol version 4)</span> or IPv6 <span class="acro-exp">(Internet Protocol version 6)</span> address, PaaS <span class="acro-exp">(Platform as a Service)</span> services included, already has DDoS
+                  infrastructure protection, at no cost and with nothing to configure. Azure DDoS Protection is the
+                  paid layer above it, for resources in a virtual network: it watches their traffic all the time, learns
+                  each protected public IP's normal profile, and applies three mitigation policies to each, for TCP <span class="acro-exp">(Transmission Control Protocol)</span>
+                  SYN <span class="acro-exp">(Synchronize)</span>, TCP and UDP <span class="acro-exp">(User Datagram Protocol)</span>, whose thresholds it sets and adjusts itself; mitigation starts only when traffic to
+                  an address crosses one. It works at layers 3 and 4, so a web application still needs a WAF <span class="acro-exp">(Web Application Firewall)</span> for layer
+                  7. During an attack it reports in five-minute increments and summarizes afterwards, its mitigation
+                  flow logs can stream to Microsoft Sentinel or another SIEM, and alerts on its built-in metrics can
+                  fire when an attack starts, while it lasts and when it stops. It comes in two tiers. DDoS Network
+                  Protection is turned on for a virtual network and covers every public IP resource in it, billed per
+                  hundred protected addresses, and adds the DDoS Rapid Response team during an active attack, cost
+                  protection, which credits the data transfer and scale-out costs a documented attack caused, and a
+                  discount on WAF. DDoS IP Protection is turned on for single public IP addresses and billed for each,
+                  with the same mitigation and none of those three. Neither protects multitenant PaaS services such as
+                  Virtual WAN <span class="acro-exp">(Wide Area Network)</span>, or a public IP on a Standard SKU <span class="acro-exp">(Stock Keeping Unit)</span> NAT <span class="acro-exp">(Network Address Translation)</span> gateway.
+                  <!-- fact: Azure DDoS Protection protects at layers 3 and 4, with layer 7 protection needing a WAF; it's tuned to protect resources in a virtual network; features include always-on traffic monitoring, adaptive real-time tuning by traffic profiling, three auto-tuned mitigation policies (TCP SYN, TCP and UDP) for each public IP of a protected resource with mitigation only when a policy threshold is exceeded, attack analytics with reports in five-minute increments during an attack and a summary after it, mitigation flow logs streamed to Microsoft Sentinel or an offline SIEM, alerts at the start and stop of an attack and over its duration from built-in metrics, DDoS Rapid Response for DDoS Network Protection customers during an active attack, turnkey protection of all resources on a virtual network once DDoS Network Protection is enabled or of a public IP once DDoS IP Protection is enabled for it, and cost guarantee as data-transfer and application scale-out service credit for costs incurred from documented DDoS attacks; DDoS IP Protection is pay per protected IP with the same core engineering but without rapid response support, cost protection and WAF discounts | source: Microsoft Learn, "What is Azure DDoS Protection?", updated 2026-10-21, fetched and read | checked: 2026-11 -->
+                  <!-- fact: DDoS IP Protection and DDoS Network Protection both offer always-on detection, L3/L4 automatic mitigation, metrics and alerts, mitigation reports and flow logs, Firewall Manager integration, a Microsoft Sentinel connector and protection across subscriptions in a tenant; only Network Protection protects Basic tier public IPs and includes DDoS rapid response, cost protection and a WAF discount; IP Protection is priced per protected IP and Network Protection per 100 protected IP addresses; Azure DDoS infrastructure protection protects every Azure service using public IPv4 and IPv6 addresses, PaaS included, at no additional cost and with no configuration; neither tier supports multitenant PaaS services such as Azure Virtual WAN, or public IPs attached to a Standard SKU NAT Gateway | source: Microsoft Learn, "About Azure DDoS Protection Tier Comparison", updated 2026-10-29, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th></th><th>DDoS IP Protection</th><th>DDoS Network Protection</th></tr></thead>
+                    <tbody>
+                      <tr><td>Turned on for</td><td>A public IP address</td><td>A virtual network, and every public IP resource in it</td></tr>
+                      <tr><td>Basic SKU public IPs</td><td>Not protected</td><td>Protected</td></tr>
+                      <tr><td>Rapid response, cost protection, WAF discount</td><td>No</td><td>Yes</td></tr>
+                      <tr><td>Billed</td><td>Per protected IP</td><td>Per hundred protected IPs</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Count the public IPs before choosing the tier.</strong> IP Protection is
+                    billed for each address and Network Protection per hundred, and only Network Protection brings the
+                    rapid response team and the credit for what an attack made you spend, which is the part that
+                    matters while one is under way.
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -5620,6 +5661,34 @@ az account set <span class="var">--subscription</span> <span class="str">"Prod"<
                     controls are the ones an auditor will still ask about, with evidence from people and process, so the
                     dashboard is where the audit starts rather than where it ends. The broader mapping of controls to
                     frameworks is in <span class="xref">The Controls Universe — Types, Functions &amp; Mapping Once to Many</span>.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Asking the graph</div>
+                <div class="concept-title">Attack Paths Are Found in the Cloud Security Graph, and Cloud Security Explorer Lets You Query It</div>
+                <div class="concept-desc">
+                  Defender CSPM's attack path analysis and its cloud security explorer read the same thing: the cloud
+                  security graph, Defender for Cloud's context engine, refreshed from daily snapshots of the workloads'
+                  configuration. Attack path analysis looks for paths that start outside the organization and end at a
+                  critical target, ranks them by risk, and lists the recommendations that break each one; since
+                  Microsoft narrowed it to real, external threats, an empty page can mean there are none. Choke points
+                  are the nodes where several paths meet. Cloud security explorer is the same graph as a query builder,
+                  across Azure, AWS and GCP: resources filtered by asset inventory, internet exposure, permissions and
+                  lateral movement, the way to answer which network resources face the internet and what they can
+                  reach. It has prebuilt query templates, a link to share a query and a CSV <span class="acro-exp">(Comma-Separated Values)</span> export. Both need Defender
+                  CSPM with agentless scanning turned on; with only Defender for Servers, on its Plan 2, the explorer can query
+                  only keys and secrets. Security Reader is enough to use either, as are Security Admin,
+                  Reader, Contributor and Owner.
+                  <!-- fact: The cloud security explorer runs graph-based queries on the cloud security graph, Defender for Cloud's context engine, refreshed daily by snapshot publishing, to query security issues and environment context including asset inventory, internet exposure, permissions and lateral movement across Azure, AWS and GCP; prerequisites are Defender CSPM and agentless scanning, with Defender for Servers Plan 2 alone allowing queries for keys and secrets only; required roles are Security Reader, Security Admin, Reader, Contributor or Owner; features include multicloud and multi-resource queries, custom search, query templates, sharing a query link and downloading results as a CSV report | source: Microsoft Learn, "Build queries with cloud security explorer", updated 2026-07-03, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Attack path analysis finds attack paths that start outside the organization and lead to critical targets, focused on real, external threats, so the attack path page might be empty; attack paths are sorted by risk level and show the recommendations to resolve; prerequisites are Defender CSPM with agentless scanning and the roles Security Reader, Security Admin, Reader, Contributor or Owner; choke points are nodes where multiple attack paths converge, flagged as high-risk bottlenecks | source: Microsoft Learn, "Identify and remediate attack paths in Microsoft Defender for Cloud", updated 2026-07-03, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Fix the choke points first.</strong> Fixing a node where several attack
+                    paths meet can close all of them at once, an order of work the secure score's list of
+                    recommendations does not show.
                   </div>
                 </div>
               </div>
@@ -6961,11 +7030,58 @@ Perf
                   </div>
                 </div>
               </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Flow logs</div>
+                <div class="concept-title">Virtual Network Flow Logs Record a Whole Network, and Traffic Analytics Reads Them</div>
+                <div class="concept-desc">
+                  Flow logs are Network Watcher's record of the IP <span class="acro-exp">(Internet Protocol)</span> traffic itself, which Microsoft calls the source of
+                  truth for network activity: who connected, from where, to which open ports, and when traffic
+                  suddenly rose. Virtual network flow logs are turned on for a virtual network and record every
+                  supported workload in it, gateways included, which can mean a lot more data. They work at layer 4,
+                  collect at one-minute intervals without touching the traffic, and write JSON <span class="acro-exp">(JavaScript Object Notation)</span> records naming the
+                  network interface, the five-tuple, the direction, the flow's state, begun, continuing, ended or
+                  denied, whether it was encrypted, and the bytes and packets each way. Each flow names the network
+                  security group or Virtual Network Manager rule that allowed or denied it. The records go to a
+                  standard storage account in the same region as the network, and from there to any SIEM <span class="acro-exp">(Security Information and Event Management)</span> or IDS <span class="acro-exp">(Intrusion Detection System)</span>.
+                  Rotating a customer-managed key on that account stops the logs until they are turned off and on
+                  again. Several services are not covered at all, among them App Service, Azure Functions, Container
+                  Apps, SQL <span class="acro-exp">(Structured Query Language)</span> Managed Instance and the DNS <span class="acro-exp">(Domain Name System)</span> Private Resolver. Collection costs per gigabyte beyond a free 5
+                  GB a month per subscription, and storage is billed separately. Traffic analytics turns the logs into
+                  visualizations, through a Log Analytics workspace, at a per-gigabyte processing rate with no free
+                  tier, and Azure Monitor's network insights puts the resources' health, alerts, Connection monitor and
+                  the flow logs on one page.
+                  <span class="volatile" data-checked="2026-11">The older kind, NSG flow logs, enabled on each
+                  network security group at the subnet and the network interface, no longer accepts new logs, and at its
+                  retirement on 30 September 2027 Azure deletes the remaining flow log resources but not the records
+                  kept in storage</span>.
+                  <!-- fact: Virtual network flow logs are a Network Watcher feature that logs IP traffic through a virtual network to Azure Storage, from where it can go to any SIEM or IDS; they're enabled at the virtual network, recording traffic through all supported workloads, and capture gateway traffic by default, which can raise log volume; they identify traffic allowed or denied by network security group rules and Azure Virtual Network Manager security admin rules and the encryption status of flows; they operate at layer 4, are collected at one-minute intervals without affecting resources or traffic, and are written in JSON with the network interface, 5-tuple, direction, flow state (B, C, E, D), encryption state and throughput; the storage account must be in the same region, in the same subscription or one under the same Entra tenant, and standard (not premium), and rotating customer-managed keys stops the logs until disabled and re-enabled; unsupported services include Container Instances, Container Apps, Logic Apps, Functions, DNS Private Resolver, App Service, Azure Database for MariaDB, MySQL and PostgreSQL, SQL Managed Instance, NetApp Files and Power Platform; charged per GB collected with a free tier of 5 GB a month per subscription, traffic analytics charged per GB processed with no free tier, storage billed separately; Microsoft recommends disabling NSG flow logs before enabling virtual network flow logs on the same workloads to avoid duplicate recording and cost | source: Microsoft Learn, "Virtual network flow logs", updated 2026-02-10, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Network security group flow logs retire on September 30, 2027 and no longer support new NSG flow log creation; after that date Azure no longer supports traffic analytics for them and deletes existing NSG flow log resources, but doesn't delete NSG flow log records already in Azure Storage, which follow their configured retention | source: Microsoft Learn, "What is Azure Network Watcher?", updated 2026-02-25, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Azure Monitor network insights brings together topology, network health and metrics with resource health and alerts, connectivity through Connection monitor, traffic through NSG flow logs, VNet flow logs and traffic analytics, and the Network Watcher diagnostic toolkit | source: Microsoft Learn, "Network insights", updated 2026-02-25, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th></th><th>NSG flow logs</th><th>Virtual network flow logs</th></tr></thead>
+                    <tbody>
+                      <tr><td>Turned on for</td><td>Each network security group, at the subnet and the network interface</td><td>The virtual network</td></tr>
+                      <tr><td>Rules a flow is matched to</td><td>Network security groups</td><td>Network security groups and Virtual Network Manager security admin rules</td></tr>
+                      <tr><td>Also records</td><td>—</td><td>Whether each flow was encrypted</td></tr>
+                      <tr><td>New logs</td><td>No longer accepted</td><td>The kind to create</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Turn the NSG flow logs off before turning virtual network flow logs on for
+                    the same workloads.</strong> Microsoft's page warns that both at once on the same subnet can record
+                    the traffic twice and bill for it twice, or leave only one kind of log, and the old kind is going
+                    either way.
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
           <!-- ── TOPIC: AZURE TROUBLESHOOTING PLAYBOOK ────────────────────── -->
-          <div class="topic" data-reviewed="2026-08">
+          <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
               <span class="topic-icon">🩺</span>
               <span class="topic-name">Azure Troubleshooting Playbook</span>
@@ -7058,6 +7174,51 @@ az vm run-command invoke --name web01 -g rg-prod --command-id RunPowerShellScrip
                     worked yesterday and fails today with no deployment in between, check the
                     Activity Log for a policy or lock added at a <em>parent</em> scope. Inheritance
                     means someone can break your resource group without ever touching it.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Network Watcher</div>
+                <div class="concept-title">Seven Diagnostic Tools, Each Answering One Question About a Packet</div>
+                <div class="concept-desc">
+                  Question 4 above has a toolbox of its own. Network Watcher is Azure's set of tools for the network
+                  under virtual machines, virtual networks, application gateways and load balancers, and not for PaaS
+                  services or web analytics. It is turned on automatically in a region when a virtual network there is
+                  created or updated, at no charge, one instance per region per subscription. IP flow verify takes a
+                  direction, a protocol and the local and remote addresses and ports, tests them against every NSG <span class="acro-exp">(Network Security Group)</span> on a
+                  virtual machine's network interface and subnet and the Virtual Network Manager admin rules on its
+                  network, and answers allowed or denied with the name of the rule that decided; it tests TCP <span class="acro-exp">(Transmission Control Protocol)</span> and UDP <span class="acro-exp">(User Datagram Protocol)</span>
+                  only. NSG diagnostics asks the same of a scale set or an application gateway, for ICMP <span class="acro-exp">(Internet Control Message Protocol)</span>, prefixes and
+                  service tags too, and can add a higher-priority rule to change the answer. Next hop names where a
+                  packet to a given address goes next, by next hop type and address, and the route table that sent it
+                  there, or System Route when no user-defined route did. Effective security rules shows a network
+                  interface's rules and its subnet's merged into the set that actually applies. Connection troubleshoot
+                  tests one connection now, where Connection monitor keeps testing over time; packet capture records a
+                  virtual machine's or a scale set's traffic remotely; and VPN <span class="acro-exp">(Virtual Private Network)</span> troubleshoot checks a virtual network
+                  gateway and its connections. Topology draws the resources and how they connect, across
+                  subscriptions, resource groups and regions.
+                  <!-- fact: Azure Network Watcher provides tools to monitor, diagnose, view metrics and enable or disable logs for IaaS resources such as VMs, virtual networks, application gateways and load balancers, and isn't designed for PaaS monitoring or web analytics; it's automatically enabled in a virtual network's region when a virtual network is created or updated, with no charge for the automatic enablement; one instance per region per subscription; monitoring tools are topology and Connection monitor; the seven diagnostic tools are IP flow verify, NSG diagnostics, next hop, effective security rules, connection troubleshoot, packet capture and VPN troubleshoot; NSG diagnostics checks VMs, scale sets or application gateways against IP addresses, prefixes or service tags, tells which rule decided, and allows adding a new security rule with a higher priority; effective security rules shows the rules applied to the network interface, its subnet and the aggregate of both; connection troubleshoot tests at a point in time where Connection monitor monitors over time; packet capture works on a VM or virtual machine scale set; VPN troubleshoot covers virtual network gateways and their connections | source: Microsoft Learn, "What is Azure Network Watcher?", updated 2026-02-25, fetched and read | checked: 2026-11 -->
+                  <!-- fact: IP flow verify checks the rules of all network security groups applied to a VM's network interface, whether associated to its subnet or its network interface, and the Azure Virtual Network Manager rules applied to its virtual network, using direction, protocol, local IP, remote IP, local port and remote port; it returns Access denied or Access allowed with the name of the rule and a link to its NSG, and no link when a default security rule decided; it only tests TCP and UDP rules (ICMP needs NSG diagnostics) and only a VM's network interface (scale sets need NSG diagnostics) | source: Microsoft Learn, "IP flow verify overview", updated 2025-09-23, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Next hop returns the next hop type, IP address and route table ID for a destination address, returning the route table that has the route when a user-defined route defines it and System Route otherwise; next hop types returned are Internet, VirtualAppliance, VirtualNetworkGateway, VirtualNetwork, VirtualNetworkPeering, VirtualNetworkServiceEndpoint, MicrosoftEdge and None | source: Microsoft Learn, "Next hop overview", updated 2026-02-25, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>The question</th><th>The tool</th></tr></thead>
+                    <tbody>
+                      <tr><td>Will the NSGs let this packet through, and which rule decides?</td><td>IP flow verify, for one virtual machine's TCP or UDP; NSG diagnostics, for ICMP, scale sets and application gateways</td></tr>
+                      <tr><td>Where does the packet go next?</td><td>Next hop: the type, the address, and the route table, or System Route</td></tr>
+                      <tr><td>Which rules apply to this network interface after its subnet's are added?</td><td>Effective security rules</td></tr>
+                      <tr><td>Can this source reach that destination now?</td><td>Connection troubleshoot; Connection monitor keeps asking</td></tr>
+                      <tr><td>What is actually on the wire?</td><td>Packet capture</td></tr>
+                      <tr><td>Why is the tunnel down?</td><td>VPN troubleshoot</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">An answer with no link to its rule came from a default rule.</strong> IP
+                    flow verify links each verdict to the network security group that holds the deciding rule, except
+                    when one of the default rules decided, and changing that answer takes a rule of your own at a
+                    higher priority, which NSG diagnostics can add.
                   </div>
                 </div>
               </div>

@@ -646,6 +646,15 @@ const READERS = [
     ["forced tunneling", "", "cloud/azure-networking-vnet-nsg-the-load-balancer-family"],
     ["nva bgp peering", "", "cloud/azure-networking-vnet-nsg-the-load-balancer-family"],
     ["user defined route vs bgp route", "", "cloud/azure-networking-vnet-nsg-the-load-balancer-family"],
+    // ── hundred-and-tenth wave: AZ-700's network monitoring gaps, as cards, added before them ──
+    ["ip flow verify", "", "cloud/azure-troubleshooting-playbook"],
+    ["vpn gateway troubleshoot", "", "cloud/azure-troubleshooting-playbook"],
+    ["nsg flow logs retirement", "", "cloud/azure-monitor-log-analytics-kql"],
+    ["traffic analytics", "", "cloud/azure-monitor-log-analytics-kql"],
+    ["ddos network protection vs ip protection", "", "cloud/azure-security-defender-key-vault-sentinel"],
+    ["ddos rapid response", "", "cloud/azure-security-defender-key-vault-sentinel"],
+    ["cloud security explorer", "", "cloud/microsoft-defender-for-cloud-foundational-vs-defender-cspm-t"],
+    ["attack path choke point", "", "cloud/microsoft-defender-for-cloud-foundational-vs-defender-cspm-t"],
     // ── fiftieth wave: the product-names class, each name read on its owner's page, added before any edit ──
     ["microsoft configuration manager", "", "endpoint/microsoft-configuration-manager-mecm"],
     ["wdac", "", "endpoint/app-control-for-business-managed-installers-audit-mode-the-a"],
