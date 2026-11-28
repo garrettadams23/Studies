@@ -6732,6 +6732,159 @@ az role definition list --custom-role-only <span class="kw">false</span> --query
             </div>
           </div>
 
+          <!-- ── TOPIC: AZURE EXPRESSROUTE ────────────────────────────────── -->
+          <div class="topic" data-reviewed="2026-11">
+            <div class="topic-header">
+              <span class="topic-icon">🛤️</span>
+              <span class="topic-name">Azure ExpressRoute — A Private Circuit, Two Peerings &amp; the Options That Change Its Reach</span>
+              <span class="topic-badge">Azure • Networking</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">The circuit</div>
+                <div class="concept-title">A Circuit Is Two Connections Through a Provider, and Its SKU <span class="acro-exp">(Stock Keeping Unit)</span> Decides How Far It Reaches</div>
+                <div class="concept-desc">
+                  ExpressRoute connects an on-premises network to Microsoft's cloud over a private connection through a
+                  connectivity provider, never over the public internet, at layer 3, with routes exchanged over BGP <span class="acro-exp">(Border Gateway Protocol)</span>. A
+                  circuit is the logical connection, named by a service key, the only thing Microsoft, the provider and
+                  the customer exchange, and not a secret. Each circuit is two connections to two Microsoft Enterprise
+                  Edge routers, the MSEEs, at an ExpressRoute location, with a BGP session to each, and has a fixed bandwidth
+                  shared by its peerings: from 50 Mbps to 10 Gbps through a provider. There are four ways in. At a
+                  cloud exchange, a colocation provider's Ethernet exchange offers layer 2 or managed layer 3
+                  cross-connections; a point-to-point Ethernet link from a datacenter or office is usually layer 2; an
+                  any-to-any IPVPN, typically an MPLS <span class="acro-exp">(Multiprotocol Label Switching)</span> network, puts Microsoft on the WAN <span class="acro-exp">(Wide Area Network)</span> like another branch office,
+                  as managed layer 3; and ExpressRoute Direct is a pair of the customer's own 10, 100 or 400 Gbps ports
+                  at a peering location, with circuits carved from them. On layer 2 connections the customer configures
+                  and manages the routing. The SKU decides the reach. Local reaches only the one or two Azure regions in
+                  or near the peering location's metro, with data transfer included in the port charge; Standard reaches
+                  every region in the geopolitical area; and Premium reaches every region in the world, national clouds
+                  excepted, raises private peering's route limit from 4,000 to 10,000, allows more virtual network
+                  links, and brings Microsoft 365. A circuit can move up from Standard to Premium, from Local to
+                  Standard or Premium, and from metered to unlimited data, and down from Premium to Standard, but never
+                  from unlimited back to metered. For maximum resiliency Microsoft recommends two circuits, in two
+                  peering locations.
+                  <!-- fact: ExpressRoute extends on-premises networks into the Microsoft cloud over a private connection through a connectivity provider, from an any-to-any (IP VPN) network, a point-to-point Ethernet network or a virtual cross-connection at a colocation facility, not over the public internet; layer 3 connectivity with dynamic routing over BGP; each circuit consists of two connections to two Microsoft Enterprise edge routers (MSEEs) at an ExpressRoute location, with dual BGP connections required, one to each MSEE; Microsoft recommends two ExpressRoute circuits in two peering locations for maximum resiliency; Premium extends connectivity across geopolitical boundaries to all regions, national clouds excluded; the Local SKU brings data to an ExpressRoute location near the Azure region, with data transfer included in the port charge | source: Microsoft Learn, "What is Azure ExpressRoute?", updated 2026-08-27, fetched and read | checked: 2026-11 -->
+                  <!-- fact: The connectivity models are colocated at a cloud exchange (virtual cross-connections through the colocation provider's Ethernet exchange, Layer 2 or managed Layer 3), point-to-point Ethernet (Layer 2), any-to-any IPVPN (typically MPLS VPN, managed Layer 3, the Microsoft cloud appearing like another branch office) and ExpressRoute Direct (dual 10, 100 or 400 Gbps connectivity at a peering location); most features are the same across models, FastPath being the exception | source: Microsoft Learn, "ExpressRoute connectivity models", updated 2026-08-27, fetched and read | checked: 2026-11 -->
+                  <!-- fact: An ExpressRoute circuit is a logical connection through a connectivity provider, identified by a service key (s-key), the only information exchanged between Microsoft, the provider and the customer, and not a secret; each circuit has a fixed bandwidth shared across its peerings, provider circuits at 50 Mbps, 100 Mbps, 200 Mbps, 500 Mbps, 1, 2, 5 or 10 Gbps; allowed changes are Standard to Premium, Local to Standard or Premium (CLI or PowerShell, unlimited billing), MeteredData to UnlimitedData and Premium down to Standard, while UnlimitedData to MeteredData isn't supported; for layer 2 connectivity providers the customer configures and manages routing | source: Microsoft Learn, "ExpressRoute circuits and peering", updated 2026-08-27, fetched and read | checked: 2026-11 -->
+                  <!-- fact: A Local circuit gives access only to one or two Azure regions in or near the same metro as the peering location, a Standard circuit to all regions in a geopolitical area, and a Premium circuit to all regions globally; ExpressRoute premium raises the private peering route limit from 4,000 to 10,000, increases the number of VNets and Global Reach connections on a circuit, adds Microsoft 365 connectivity and global connectivity, and its charges apply on top of circuit charges | source: Microsoft Learn, "ExpressRoute FAQ", updated 2026-03-31, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>SKU</th><th>Reaches</th><th>Worth knowing</th></tr></thead>
+                    <tbody>
+                      <tr><td>Local</td><td>One or two Azure regions in or near the peering location's metro</td><td>Data transfer included in the port charge</td></tr>
+                      <tr><td>Standard</td><td>Every region in the geopolitical area</td><td>4,000 private peering routes</td></tr>
+                      <tr><td>Premium</td><td>Every region worldwide, national clouds excepted</td><td>10,000 routes, more virtual network links, Microsoft 365, charged on top of the circuit</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Choose metered or unlimited data as if it were permanent.</strong> A
+                    circuit can move from metered to unlimited and can never move back, so start on
+                    metered until the traffic has been measured.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Peerings and routes</div>
+                <div class="concept-title">Private Peering Reaches Your Virtual Networks, Microsoft Peering Reaches Public Services, and BGP Decides Which Circuit Wins</div>
+                <div class="concept-desc">
+                  A circuit has two peerings, each a pair of BGP sessions configured for high availability, and either
+                  or both can be on. Azure private peering reaches the virtual networks linked to the circuit, on
+                  their private addresses, as a trusted extension of the core network, with any addresses from the
+                  WAN and private or public ASNs <span class="acro-exp">(Autonomous System Number)</span>. Microsoft peering reaches Microsoft's public services, Azure PaaS <span class="acro-exp">(Platform as a Service)</span>
+                  endpoints, Microsoft 365 and Microsoft's public switched telephone network (PSTN) services, over public addresses the customer or provider
+                  owns and must prove. Microsoft recommends private peering to the core network and Microsoft peering
+                  to the DMZ <span class="acro-exp">(Demilitarized Zone)</span>, and says Microsoft 365 was built to be reached over the internet, so ExpressRoute for it
+                  is for specific scenarios. A Microsoft peering set up since 1 August 2017 advertises no prefixes at
+                  all until a route filter is attached, which picks the services wanted by their BGP communities.
+                  Private peering accepts 4,000 IPv4 <span class="acro-exp">(Internet Protocol version 4)</span> prefixes from on premises, 10,000 with Premium, and Microsoft
+                  peering 200, and going over the limit ends the BGP session; a virtual network can advertise 1,000
+                  IPv4 prefixes back, and summarized gateway prefixes keep a hub's spokes under that. Where one
+                  network has several circuits, Azure prefers, in order of effectiveness, the more specific route, the
+                  connection with the higher weight, and the shorter AS path, and on premises local preference has to
+                  agree or the traffic flows asymmetrically. Failover itself depends on detection: the MSEEs' BGP
+                  keepalive and hold time of 60 and 180 seconds can leave a dead link unnoticed for up to three minutes.
+                  Bidirectional Forwarding Detection, or BFD, detects a failure in under a second; it is already on for
+                  new peerings on Microsoft's side and
+                  needs configuring only on the customer's two routers, though converging between the gateway and the
+                  MSEEs can still take up to a minute.
+                  <!-- fact: An ExpressRoute circuit has two routing domains, Azure private peering and Microsoft peering, each a pair of independent BGP sessions configured redundantly, and a circuit can have one or both; private peering connects to VMs and cloud services in virtual networks on private IP addresses as a trusted extension of the core network, with any valid IP addresses in the WAN and private or public AS numbers, 4,000 IPv4 prefixes by default (10,000 with Premium) and 100 IPv6; Microsoft peering connects to Microsoft online services (Microsoft 365, Azure PaaS services and PSTN services) over public IP addresses owned by the customer or provider, with ownership proved, 200 IPv4 and 200 IPv6 prefixes; Microsoft 365 was created to be accessed over the internet and ExpressRoute is recommended for it only in specific scenarios; the recommended configuration connects private peering to the core network and Microsoft peering to the DMZ; exceeding a BGP session's prefix limit terminates the session | source: Microsoft Learn, "ExpressRoute circuits and peering", updated 2026-08-27, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Microsoft peering of circuits configured on or after August 1, 2017 advertises no prefixes until a route filter is attached; route filters select services through Microsoft peering by BGP community values; consuming Microsoft 365 services requires authorization | source: Microsoft Learn, "Configure route filters for Microsoft peering", updated 2025-07-10, fetched and read | checked: 2026-11 -->
+                  <!-- fact: ExpressRoute private peering limits advertisement from a virtual network to on-premises to 1,000 IPv4 and 100 IPv6 prefixes, and the summarizedGatewayPrefixes property makes VPN and ExpressRoute gateways advertise summarized prefixes and suppress the spoke address spaces they cover | source: Microsoft Learn, "About ExpressRoute virtual network gateways", updated 2026-09-05, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Azure can be influenced to prefer one ExpressRoute circuit over another by, in order of effectiveness, advertising a more specific route, configuring a higher connection weight (default 0) on the connection to the preferred circuit, and AS path prepend on the less preferred circuit; on premises, local preference is typically used to prefer the same circuit to avoid asymmetric flows; standby circuits need to be actively managed and failover tested periodically; a site-to-site VPN can back up private peering and the internet Microsoft peering | source: Microsoft Learn, "Designing for disaster recovery with ExpressRoute private peering", updated 2026-06-23, fetched and read | checked: 2026-11 -->
+                  <!-- fact: BGP keep-alive and hold-time on the MSEEs are typically 60 and 180 seconds, so a link failure can take up to three minutes to detect; BFD gives subsecond link failure detection, is configured by default on newly created private and Microsoft peering interfaces on the MSEEs and only needs configuring on the customer's primary and secondary devices, while overall convergence between ExpressRoute virtual network gateways and MSEEs can take up to a minute | source: Microsoft Learn, "Configure BFD over ExpressRoute", updated 2026-03-12, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th></th><th>Azure private peering</th><th>Microsoft peering</th></tr></thead>
+                    <tbody>
+                      <tr><td>Reaches</td><td>Linked virtual networks, on private addresses</td><td>Azure PaaS public endpoints, Microsoft 365, PSTN services</td></tr>
+                      <tr><td>Addresses and ASNs</td><td>Any from the WAN; private or public ASN</td><td>Public addresses you own and prove</td></tr>
+                      <tr><td>IPv4 prefixes accepted</td><td>4,000, or 10,000 with Premium</td><td>200</td></tr>
+                      <tr><td>Connect it to</td><td>The core network</td><td>The DMZ</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">An empty Microsoft peering is usually a missing route filter.</strong>
+                    Any Microsoft peering set up since August 2017 advertises nothing until a filter is attached, so a
+                    second location that shows no prefixes is waiting for one, not broken.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Gateways and options</div>
+                <div class="concept-title">The Gateway SKU Caps the Circuits, FastPath Steps Around It, and Global Reach, Direct and Encryption Are Choices on Top</div>
+                <div class="concept-desc">
+                  A virtual network reaches a circuit through an ExpressRoute gateway in GatewaySubnet, /27 or larger,
+                  /26 for 16 circuits, beside at most one VPN <span class="acro-exp">(Virtual Private Network)</span> gateway. Its SKU sets the limits: Standard or ErGw1Az
+                  connects 4 circuits at about 1 Gbps, High Performance or ErGw2Az 8 at 2 Gbps, Ultra Performance or
+                  ErGw3Az 16 at 10 Gbps, and ErGwScale grows in scale units of about 1 Gbps each; whatever the SKU, no
+                  more than 4 circuits from one peering location can connect to the same network. A gateway can move
+                  up within its own family, availability zone or not, and Microsoft offers a migration from the older
+                  three to the zone-redundant SKUs; any other change means deleting and recreating it, with downtime.
+                  FastPath sends traffic from on premises straight to the virtual machines, around the gateway, which
+                  still exchanges the routes; it needs Ultra Performance, ErGw3Az or ErGwScale at 10 or more units.
+                  On a provider circuit it covers IPv4 to the gateway's own network; on ExpressRoute Direct it adds
+                  IPv6 <span class="acro-exp">(Internet Protocol version 6)</span>, peered spokes in the same region, user-defined routes and, in limited availability, Private
+                  Link. Past its address limit, 25,000 on a provider circuit, FastPath stops adding routes and traffic
+                  falls back through the gateway. Global Reach links two circuits so on-premises sites talk to each
+                  other over Microsoft's network, with Premium needed between geopolitical regions. ExpressRoute
+                  Direct is the customer's own pair of 10, 100 or 400 Gbps ports at a peering location, for large data
+                  ingestion or physical isolation, enrolled by subscription. Traffic over ExpressRoute is not
+                  encrypted by default. MACsec, the IEEE <span class="acro-exp">(Institute of Electrical and Electronics Engineers)</span> standard for link encryption, on Direct only, encrypts the physical links at layer 2 with a key the
+                  customer keeps in Key Vault, and once it is on, every circuit on the ports is encrypted; IPsec <span class="acro-exp">(Internet Protocol Security)</span>,
+                  through a VPN gateway over private peering, encrypts end to end at layer 3, and the two can run
+                  together.
+                  <!-- fact: ExpressRoute gateway SKUs are ErGwScale, Standard, HighPerformance, UltraPerformance, ErGw1Az, ErGw2Az and ErGw3Az; upgrades are allowed within the same family (non-AZ or AZ), eligible Standard, HighPerformance and UltraPerformance gateways can move to AZ SKUs with the gateway migration experience, and other changes need delete and recreate with downtime; the gateway subnet must be named GatewaySubnet, /27 or larger for most configurations and /26 or larger for 16 circuits; Standard/ErGw1Az supports 4 circuit connections, HighPerformance/ErGw2Az 8 and UltraPerformance/ErGw3Az 16, FastPath only on UltraPerformance/ErGw3Az and on ErGwScale with at least 10 scale units; the maximum number of circuits from the same peering location connecting to one virtual network is 4; estimated throughput is 1,000 Mbps for Standard/ErGw1Az, 2,000 for HighPerformance/ErGw2Az, 10,000 for UltraPerformance/ErGw3Az and 1,000 per ErGwScale scale unit; FastPath lets traffic bypass the gateway | source: Microsoft Learn, "About ExpressRoute virtual network gateways", updated 2026-09-05, fetched and read | checked: 2026-11 -->
+                  <!-- fact: With FastPath, traffic bypasses the ExpressRoute gateway and goes directly to virtual machines, the gateway still exchanging routes; it needs an Ultra Performance, ErGw3AZ or ErGwScale (10+ scale units) gateway, or a Virtual WAN ExpressRoute gateway with 5+ scale units, where it's enabled by default for Direct circuits; provider circuits support FastPath to the hub virtual network over IPv4, while ExpressRoute Direct adds IPv6, virtual network peering (same region only), user-defined routes and Private Link (limited GA, enrollment); IP address limits are 25,000 for provider circuits of 10 Gbps or lower, 100,000 for 10 Gbps Direct and 200,000 for 100 or 400 Gbps Direct, beyond which new routes aren't programmed and traffic flows through the gateway | source: Microsoft Learn, "Azure ExpressRoute FastPath: Features, availability, and limitations", updated 2026-06-15, fetched and read | checked: 2026-11 -->
+                  <!-- fact: ExpressRoute Global Reach links ExpressRoute circuits so on-premises networks exchange data through the circuits and Microsoft's global network; circuits must be Premium SKU to enable Global Reach between different geopolitical regions, and it's available in listed countries | source: Microsoft Learn, "About ExpressRoute Global Reach", updated 2026-06-23, fetched and read | checked: 2026-11 -->
+                  <!-- fact: ExpressRoute Direct provides dual 400, 100 or 10 Gbps connectivity at peering locations for large data ingestion and physical isolation, requires enrolling the subscription (AllowExpressRoutePorts), offers circuits of 1 to 10 Gbps on 10 Gbps ports, 5 to 100 Gbps on 100 Gbps ports and 5 to 400 Gbps on 400 Gbps ports, and supports Local, Standard and Premium circuit SKUs | source: Microsoft Learn, "About ExpressRoute Direct", updated 2026-03-02, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Traffic over an ExpressRoute connection isn't encrypted by default; MACsec encrypts at layer 2 the physical links of ExpressRoute Direct only, disabled by default, with a customer-provided key stored in Azure Key Vault, and once enabled all traffic on the ports is encrypted, a key mismatch losing connectivity rather than falling back; IPsec encrypts end to end at layer 3 between on premises and virtual networks, for example with a VPN gateway over private peering, and can be enabled together with MACsec | source: Microsoft Learn, "About encryption for Azure ExpressRoute", updated 2025-01-31, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Gateway SKU</th><th>Circuits</th><th>Throughput, about</th><th>FastPath</th></tr></thead>
+                    <tbody>
+                      <tr><td>Standard, ErGw1Az</td><td>4</td><td>1 Gbps</td><td>No</td></tr>
+                      <tr><td>High Performance, ErGw2Az</td><td>8</td><td>2 Gbps</td><td>No</td></tr>
+                      <tr><td>Ultra Performance, ErGw3Az</td><td>16</td><td>10 Gbps</td><td>Yes</td></tr>
+                      <tr><td>ErGwScale</td><td>4 to 16, by scale units</td><td>1 Gbps per unit</td><td>From 10 units</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Change a MACsec key in a maintenance window, one link at a time.</strong>
+                    Only a preshared key is supported and the change is not atomic, so a mismatch drops the link
+                    rather than falling back to plain text; Microsoft's advice is to move traffic to the other link
+                    of the pair first.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- ── TOPIC: AZURE COMPUTE & STORAGE ───────────────────────────── -->
           <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">

@@ -665,6 +665,16 @@ const READERS = [
     ["azure network adapter", "", "cloud/azure-vpn-gateway-site-to-site-point-to-site-the-settings-bo"],
     ["gatewaysubnet size", "", "cloud/azure-vpn-gateway-site-to-site-point-to-site-the-settings-bo"],
     ["azure extended network", "", "cloud/azure-vpn-gateway-site-to-site-point-to-site-the-settings-bo"],
+    // ── hundred-and-twelfth wave: AZ-700's ExpressRoute gaps, as a new topic, added before it ──
+    ["expressroute private peering vs microsoft peering", "", "cloud/azure-expressroute-a-private-circuit-two-peerings-the-option"],
+    ["expressroute route filter", "", "cloud/azure-expressroute-a-private-circuit-two-peerings-the-option"],
+    ["expressroute local premium standard", "", "cloud/azure-expressroute-a-private-circuit-two-peerings-the-option"],
+    ["expressroute fastpath", "", "cloud/azure-expressroute-a-private-circuit-two-peerings-the-option"],
+    ["expressroute global reach", "", "cloud/azure-expressroute-a-private-circuit-two-peerings-the-option"],
+    ["expressroute direct macsec", "", "cloud/azure-expressroute-a-private-circuit-two-peerings-the-option"],
+    ["expressroute gateway sku", "", "cloud/azure-expressroute-a-private-circuit-two-peerings-the-option"],
+    ["bfd expressroute failover", "", "cloud/azure-expressroute-a-private-circuit-two-peerings-the-option"],
+    ["prefer one expressroute circuit", "", "cloud/azure-expressroute-a-private-circuit-two-peerings-the-option"],
     // ── fiftieth wave: the product-names class, each name read on its owner's page, added before any edit ──
     ["microsoft configuration manager", "", "endpoint/microsoft-configuration-manager-mecm"],
     ["wdac", "", "endpoint/app-control-for-business-managed-installers-audit-mode-the-a"],
