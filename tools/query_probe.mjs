@@ -655,6 +655,16 @@ const READERS = [
     ["ddos rapid response", "", "cloud/azure-security-defender-key-vault-sentinel"],
     ["cloud security explorer", "", "cloud/microsoft-defender-for-cloud-foundational-vs-defender-cspm-t"],
     ["attack path choke point", "", "cloud/microsoft-defender-for-cloud-foundational-vs-defender-cspm-t"],
+    // ── hundred-and-eleventh wave: AZ-700's VPN gateway gaps, as a new topic, added before it ──
+    ["policy based vs route based vpn", "", "cloud/azure-vpn-gateway-site-to-site-point-to-site-the-settings-bo"],
+    ["local network gateway", "", "cloud/azure-vpn-gateway-site-to-site-point-to-site-the-settings-bo"],
+    ["custom ipsec ike policy", "", "cloud/azure-vpn-gateway-site-to-site-point-to-site-the-settings-bo"],
+    ["active-active vpn gateway", "", "cloud/azure-vpn-gateway-site-to-site-point-to-site-the-settings-bo"],
+    ["point to site vpn entra id", "", "cloud/azure-vpn-gateway-site-to-site-point-to-site-the-settings-bo"],
+    ["always on vpn device tunnel", "", "cloud/azure-vpn-gateway-site-to-site-point-to-site-the-settings-bo"],
+    ["azure network adapter", "", "cloud/azure-vpn-gateway-site-to-site-point-to-site-the-settings-bo"],
+    ["gatewaysubnet size", "", "cloud/azure-vpn-gateway-site-to-site-point-to-site-the-settings-bo"],
+    ["azure extended network", "", "cloud/azure-vpn-gateway-site-to-site-point-to-site-the-settings-bo"],
     // ── fiftieth wave: the product-names class, each name read on its owner's page, added before any edit ──
     ["microsoft configuration manager", "", "endpoint/microsoft-configuration-manager-mecm"],
     ["wdac", "", "endpoint/app-control-for-business-managed-installers-audit-mode-the-a"],

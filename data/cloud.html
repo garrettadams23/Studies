@@ -6581,6 +6581,157 @@ az role definition list --custom-role-only <span class="kw">false</span> --query
             </div>
           </div>
 
+          <!-- ── TOPIC: AZURE VPN GATEWAY ─────────────────────────────────── -->
+          <div class="topic" data-reviewed="2026-11">
+            <div class="topic-header">
+              <span class="topic-icon">🚇</span>
+              <span class="topic-name">Azure VPN <span class="acro-exp">(Virtual Private Network)</span> Gateway — Site-to-Site, Point-to-Site &amp; the Settings Both Ends Must Match</span>
+              <span class="topic-badge">Azure • Networking</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">The gateway</div>
+                <div class="concept-title">A VPN Gateway Lives in GatewaySubnet, Takes 45 Minutes to Build, and Its SKU <span class="acro-exp">(Stock Keeping Unit)</span> Sets the Ceiling</div>
+                <div class="concept-desc">
+                  A VPN gateway is one of the two kinds of virtual network gateway, and a virtual network can have one
+                  of each: a VPN gateway and an ExpressRoute gateway. It is deployed into a subnet that must be named
+                  GatewaySubnet, /27 or larger for every SKU but Basic, which can make do with /29. That subnet takes no
+                  network security group and no user-defined route for 0.0.0.0/0, and BGP <span class="acro-exp">(Border Gateway Protocol)</span> route propagation has to stay
+                  on there, or the gateway stops working. Creating a gateway can take 45 minutes or more, and it needs
+                  a Standard SKU public IP <span class="acro-exp">(Internet Protocol)</span> address. The SKU sets the limits. Microsoft recommends the zone-redundant
+                  SKUs, VpnGw1AZ to VpnGw5AZ, for every new gateway, and is moving the older VpnGw1 to VpnGw5, which
+                  have no zone redundancy, onto them. Basic is for development and testing: at most 10 site-to-site
+                  tunnels, IKEv2 only for point-to-site, no BGP, no IPv6 <span class="acro-exp">(Internet Protocol version 6)</span> and no RADIUS <span class="acro-exp">(Remote Authentication Dial-In User Service)</span>, and it can be set up only with
+                  PowerShell or the Azure CLI <span class="acro-exp">(Command Line Interface)</span>. The others take 30 site-to-site tunnels, or 100 on VpnGw4AZ and
+                  VpnGw5AZ, and past 100 Microsoft's answer is Virtual WAN <span class="acro-exp">(Wide Area Network)</span>. The throughput figures are aggregates
+                  across every tunnel on the gateway; one connection gets much less, and many point-to-site users can
+                  slow the site-to-site tunnels sharing a gateway with them. In Microsoft's own tests, GCMAES256 for
+                  both IPsec <span class="acro-exp">(Internet Protocol Security)</span> encryption and integrity gave the best performance and DES3 the worst.
+                  <!-- fact: The gateway type determines how a virtual network gateway is used, and a virtual network can have two virtual network gateways, one VPN gateway and one ExpressRoute gateway; creating a gateway can take 45 minutes or more depending on the SKU; the gateway subnet must be named GatewaySubnet, can be as small as /29 for the Basic SKU only, and must be /27 or larger for all other SKUs, larger than /27 being suggested for future configurations such as ExpressRoute and VPN coexistence; user-defined routes with a 0.0.0.0/0 destination and NSGs on the gateway subnet aren't supported, and BGP route propagation must be enabled on it or the gateway won't function | source: Microsoft Learn, "About VPN Gateway configuration settings", updated 2025-03-31, fetched and read | checked: 2026-11 -->
+                  <!-- fact: New VPN gateways should use the zone-redundant SKUs VpnGw1AZ to VpnGw5AZ, recommended for all new deployments, while VpnGw1 to VpnGw5 are slated for migration to AZ SKUs and shouldn't be used for new gateways; Basic supports 10 S2S tunnels, IKEv2 but not OpenVPN for P2S, no BGP, no IPv6, no RADIUS authentication, is configured only with PowerShell or Azure CLI and is for dev-test or proof of concept; the AZ SKUs support 30 S2S tunnels (100 on VpnGw4AZ and VpnGw5AZ), 128 SSTP connections, and 250 (VpnGw1AZ) to 10,000 (VpnGw5AZ) IKEv2 or OpenVPN connections, with aggregate throughput benchmarks of 650 Mbps (VpnGw1AZ) to 10 Gbps (VpnGw5AZ); more than 100 S2S tunnels needs Virtual WAN; a new VPN gateway must use a Standard SKU public IP address; a single P2S or S2S connection can have a much lower throughput than the aggregate, and numerous P2S connections can negatively impact S2S connections; in Microsoft's tests GCMAES256 for both IPsec encryption and integrity gave the best performance and DES3 with SHA256 the lowest | source: Microsoft Learn, "About gateway SKUs", updated 2026-06-11, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>SKU</th><th>Site-to-site tunnels</th><th>Point-to-site IKEv2 or OpenVPN users</th><th>Aggregate throughput</th><th>For</th></tr></thead>
+                    <tbody>
+                      <tr><td>Basic</td><td>10</td><td>IKEv2 only, no OpenVPN</td><td>100 Mbps</td><td>Development and testing</td></tr>
+                      <tr><td>VpnGw1AZ</td><td>30</td><td>250</td><td>650 Mbps</td><td>Production, zone-redundant</td></tr>
+                      <tr><td>VpnGw2AZ, VpnGw3AZ</td><td>30</td><td>500, 1,000</td><td>Up to 1.25 and 2.5 Gbps</td><td>Production, zone-redundant</td></tr>
+                      <tr><td>VpnGw4AZ, VpnGw5AZ</td><td>100</td><td>5,000, 10,000</td><td>5 and 10 Gbps</td><td>Production, zone-redundant</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Make GatewaySubnet larger than /27.</strong> Microsoft suggests it, so
+                    that later configurations fit, and names ExpressRoute and a VPN gateway side by side as one that
+                    needs more addresses than most; learning it after a gateway that took the better part of an hour
+                    to build has filled the subnet is the expensive way.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Site-to-site</div>
+                <div class="concept-title">Route-Based Unless a Device Forces Otherwise, One IPsec Policy per Connection, and Two Tunnels When It Matters</div>
+                <div class="concept-desc">
+                  Azure has two VPN types, and route-based is the one to create: every SKU supports it, the AZ <span class="acro-exp">(Availability Zone)</span> SKUs
+                  with both IKEv1 and IKEv2, and only a route-based gateway does point-to-site, BGP, active-active,
+                  custom IPsec/IKE policies and coexistence with ExpressRoute. A policy-based gateway exists only on the
+                  Basic SKU, with IKEv1 and a single tunnel, and since 1 October 2023 it can be created only with
+                  PowerShell or the CLI; it cannot be converted, only deleted and replaced. A route-based gateway can
+                  still connect to several policy-based firewalls on premises, through policy-based traffic selectors.
+                  The local network gateway is Azure's description of the on-premises site: a name, the public IP address
+                  or FQDN <span class="acro-exp">(Fully Qualified Domain Name)</span> of its VPN device, and the address prefixes behind it, which Azure routes to the
+                  tunnel; with BGP, the device's BGP peer address and the on-premises ASN <span class="acro-exp">(Autonomous System Number)</span> as well. A custom IPsec/IKE
+                  policy replaces Azure's defaults on one connection, and only one policy per connection. Every
+                  algorithm for both phases has to be given: IKE <span class="acro-exp">(Internet Key Exchange)</span> encryption, integrity and Diffie-Hellman group for
+                  Main Mode, IPsec encryption, integrity and PFS <span class="acro-exp">(Perfect Forward Secrecy)</span> group for Quick Mode. The device must match or contain
+                  all of them, or the connection never comes up; only the SA lifetimes are local settings that need
+                  not match. For availability, a gateway is active-standby by default: its standby instance takes
+                  over in 10 to 15 seconds for planned maintenance and in one to three minutes for an unplanned
+                  failure, and point-to-site users have to reconnect. Active-active gives both instances their own
+                  public IP address and their own tunnel to the device, both part of one connection; adding a second
+                  on-premises device as well needs BGP, with equal-cost multipath carrying traffic over every tunnel.
+                  <!-- fact: Azure supports policy-based and route-based VPN gateways; policy-based is Basic SKU with IKEv1, route-based Basic supports IKEv2 and VpnGw1AZ to VpnGw5AZ support IKEv1 and IKEv2; since 1 October 2023 policy-based gateways can only be configured using PowerShell or CLI, and a policy-based gateway can't be converted to route-based but must be deleted and recreated; point-to-site requires a route-based gateway; gateways can be active-standby or active-active, with both instances establishing S2S tunnels in active-active; a local network gateway represents the on-premises network and VPN device, specified by name, the device's public IP address or FQDN and the on-premises address prefixes, plus the BGP peer IP address and ASN when BGP is used | source: Microsoft Learn, "About VPN Gateway configuration settings", updated 2025-03-31, fetched and read | checked: 2026-11 -->
+                  <!-- fact: The Basic SKU's policy-based VPN supports IKEv1 with one S2S tunnel and no P2S; all other SKUs' route-based VPN supports up to 100 tunnels, P2S, BGP, active-active, custom IPsec/IKE policy and ExpressRoute/VPN coexistence; PolicyBasedTrafficSelectors connects a route-based gateway to multiple on-premises policy-based firewall devices | source: Microsoft Learn, "About gateway SKUs", updated 2026-06-11, fetched and read | checked: 2026-11 -->
+                  <!-- fact: An IPsec/IKE policy works on VpnGw1 to 5 and VpnGw1AZ to 5AZ (and the legacy Standard and HighPerformance); only one policy combination per connection; all algorithms and parameters for IKE (Main Mode) and IPsec (Quick Mode) must be specified, partial policies aren't allowed, and S2S or VNet-to-VNet connections can't establish if policies are incompatible; the on-premises device must match or contain the IKE encryption, integrity and DH group (Phase 1), the IPsec encryption, integrity and PFS group (Phase 2) and the traffic selector if used, while SA lifetimes are local specifications that don't need to match (Quick Mode defaults 27,000 seconds and 102,400,000 KB; DPD timeout default 45 seconds) | source: Microsoft Learn, "Configure custom IPsec/IKE connection policies for S2S VPN and VNet-to-VNet: Azure portal", updated 2024-12-02, fetched and read | checked: 2026-11 -->
+                  <!-- fact: An active-standby VPN gateway fails over to the standby instance, with connectivity restored within 10 to 15 seconds for planned maintenance and about 1 to 3 minutes in the worst case for unplanned issues, and P2S clients must reconnect; in an active-active gateway each instance has a unique public IP address and establishes an IPsec/IKE tunnel to the on-premises device, both tunnels part of the same connection; multiple on-premises VPN devices require BGP, a unique BGP peer IP per local network gateway, and equal-cost multipath routing | source: Microsoft Learn, "Design highly available gateway connectivity for cross-premises and VNet-to-VNet connections", updated 2025-03-31, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th></th><th>Route-based</th><th>Policy-based</th></tr></thead>
+                    <tbody>
+                      <tr><td>SKUs</td><td>All</td><td>Basic only</td></tr>
+                      <tr><td>IKE versions</td><td>IKEv1 and IKEv2; IKEv2 only on Basic</td><td>IKEv1</td></tr>
+                      <tr><td>Site-to-site tunnels</td><td>Up to 100, by SKU</td><td>One</td></tr>
+                      <tr><td>Point-to-site, BGP, active-active, custom IPsec/IKE policy</td><td>Yes, except on Basic</td><td>No</td></tr>
+                      <tr><td>Created in the portal</td><td>Yes</td><td>No: PowerShell or the CLI only, since 1 October 2023</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">A custom policy is all or nothing, on both ends.</strong> Azure takes no
+                    partial policy, and the device has to match or contain every algorithm in both phases, so when a
+                    tunnel will not come up after a policy change, compare the two sides line by line, Phase 1 then
+                    Phase 2, before suspecting the network. The SA lifetimes are the only lines allowed to differ.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Point-to-site</div>
+                <div class="concept-title">Three Tunnel Types, Three Ways to Sign In, and Clients That Stay Connected</div>
+                <div class="concept-desc">
+                  Point-to-site connects one computer to a virtual network, started from that computer: someone working
+                  from home or at a conference, or a few machines where a site-to-site VPN would be more than needed.
+                  It needs a route-based gateway. There are three tunnel types. OpenVPN is TLS <span class="acro-exp">(Transport Layer Security)</span> over TCP <span class="acro-exp">(Transmission Control Protocol)</span> port 443,
+                  which most firewalls let out, from Android, iOS, Windows, Linux and macOS; SSTP, Microsoft's own
+                  TLS-based protocol, is for Windows only; and IKEv2 is standards-based IPsec, which Microsoft lists for
+                  Macs.
+                  IPv6 works over IKEv2 and OpenVPN, not SSTP. There are three ways to authenticate, and a gateway
+                  can offer more than one. With certificates, the gateway holds a trusted root certificate's public key
+                  and each client carries a certificate issued from that root. With Microsoft Entra ID, which works
+                  over OpenVPN only and only with the Azure VPN Client, Conditional Access and MFA <span class="acro-exp">(Multi-Factor Authentication)</span> reach the VPN.
+                  With RADIUS, the gateway passes the sign-in through to a RADIUS server, on premises over a
+                  site-to-site connection or in Azure, which can check Active Directory credentials, enterprise
+                  certificates or another identity system's MFA. Each client is set up from the VPN client profile
+                  configuration package the gateway generates. Always On keeps a Windows connection up through network
+                  changes, sleep and restarts: a device tunnel connects before anyone signs in, on a domain-joined
+                  Windows Enterprise or Education device, over IKEv2 with a machine certificate, one per device, and a
+                  user tunnel connects after sign-in. Azure Network Adapter, in Windows Admin Center, sets up
+                  point-to-site for a server in one step, the gateway and the client together, with certificate
+                  authentication and no VPN device or public IP address. Azure Extended Network stretches an
+                  on-premises subnet into Azure, so a migrated machine keeps its address, through a VXLAN tunnel
+                  between two appliance virtual machines, one at each end, for up to 250 addresses at about 700 Mbps;
+                  Microsoft says to use it only for machines whose addresses cannot change.
+                  <span class="volatile" data-checked="2026-11">Its extension is not on the extension feed of
+                  Windows Admin Center version 2410, and manually registered Azure VPN Clients for Entra ID sign-in stop
+                  working on 31 March 2028 in Azure's public cloud, after which only the Microsoft-registered client
+                  app is supported</span>.
+                  <!-- fact: Point-to-site connects an individual client computer, started from the client, useful for telecommuters and for a few clients instead of S2S, and requires a route-based VPN type; tunnel types are OpenVPN (SSL/TLS on TCP 443, from Android, iOS 11.0+, Windows, Linux and macOS 13.0+, TLS 1.2 and 1.3), SSTP (proprietary TLS-based, Windows only) and IKEv2 (standards-based IPsec, from macOS 13.0+); IPv6 is supported with IKEv2 and OpenVPN, not SSTP; authentication types are certificate (trusted root public key uploaded, client certificates generated from the root), Microsoft Entra ID (OpenVPN only, the Azure VPN Client, Conditional Access and MFA) and RADIUS with Active Directory Domain Server (the gateway passes authentication through to a RADIUS server on premises, reached over S2S, or in Azure, which can integrate with AD certificate services or other identity systems including MFA), and several types can be selected together; clients are configured from the VPN client profile configuration package; manually registered Azure VPN Clients for Entra ID P2S retire on March 31, 2028 in Azure Public Cloud, after which only Microsoft-registered clients are supported | source: Microsoft Learn, "About Point-to-Site VPN", updated 2026-08-17, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Always On keeps a VPN connection up through triggers such as network transitions, sleep and restarts, with device tunnels that connect before users sign in and user tunnels that connect after; a device tunnel requires a domain-joined computer running Windows 10 Enterprise or Education 1809 or later, the Windows built-in VPN client, IKEv2 with computer certificate authentication, and only one device tunnel per device | source: Microsoft Learn, "Configure an Always On VPN device tunnel", updated 2025-03-31, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Windows Admin Center and Azure Network Adapter give a one-click experience to connect a server to a virtual network with a point-to-site VPN connection, automating the virtual network gateway and the on-premises VPN client, with certificate authentication and no VPN device or public-facing IP address needed | source: Microsoft Learn, "Use Azure Network Adapter to connect a server to an Azure Virtual Network", updated 2020-07-14, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Extended network for Azure stretches an on-premises subnet into Azure so migrated VMs keep their IP addresses, through a bidirectional VXLAN tunnel between two virtual appliance VMs, one on premises and one in Azure (Windows Server 2022 Azure Edition), one pair per subnet; up to 250 IP addresses and about 700 Mbps aggregate; it should only be used for machines that can't have their IP address changed; the Azure Extended Network extension isn't currently available on the extension feed in Windows Admin Center version 2410 | source: Microsoft Learn, "Extend your on-premises subnets into Azure using extended network for Azure", updated 2019-12-17, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Tunnel type</th><th>Carried over</th><th>Clients</th><th>Sign-in it accepts</th></tr></thead>
+                    <tbody>
+                      <tr><td>OpenVPN</td><td>TLS on TCP 443</td><td>Android, iOS, Windows, Linux, macOS</td><td>Certificate, RADIUS, Microsoft Entra ID</td></tr>
+                      <tr><td>SSTP</td><td>TLS on TCP 443</td><td>Windows only</td><td>Certificate, RADIUS</td></tr>
+                      <tr><td>IKEv2</td><td>IPsec</td><td>macOS, and Windows' own client</td><td>Certificate, RADIUS</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Choose the tunnel type by the devices, then the sign-in by the
+                    tunnel.</strong> Entra ID needs OpenVPN and the Azure VPN Client, and SSTP serves only Windows, so
+                    a gateway set to IKEv2 and OpenVPN with Entra ID offered uses Entra ID over OpenVPN alone, as
+                    Microsoft's own example says, and IKEv2 clients have to use the other method.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- ── TOPIC: AZURE COMPUTE & STORAGE ───────────────────────────── -->
           <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
