@@ -6292,6 +6292,100 @@ Get-NetIPsecMainModeSA</pre>
             </div>
           </div>
 
+          <!-- ── TOPIC: AVD IMAGES ───────────────────────────────────────────── -->
+          <div class="topic" data-reviewed="2026-11">
+            <div class="topic-header">
+              <span class="topic-icon">💿</span>
+              <span class="topic-name">Azure Virtual Desktop Images — VM <span class="acro-exp">(Virtual Machine)</span> Image Builder, Custom Image Templates &amp; Azure Compute Gallery</span>
+              <span class="topic-badge">AVD • Images</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">VM Image Builder</div>
+                <div class="concept-title">VM Image Builder Is Packer Run as a Service: Describe the Image, Submit It, and Azure Builds and Distributes It</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Azure VM Image Builder</strong> turns a golden image from a machine built by
+                  hand into a configuration: you describe the image, submit it to the service, and the service builds it
+                  and distributes it. It is built on HashiCorp Packer, the tool <span class="xref">Golden Images as Code —
+                  Packer, and Versioning What You Deploy</span> teaches, so existing scripts, commands and processes
+                  carry over. A build starts from a Windows or Linux image in Azure Marketplace or from an existing
+                  custom image, adds your customizations, and sends the result to Azure Compute Gallery, formerly the
+                  Shared Image Gallery, as a managed image, or as a VHD <span class="acro-exp">(Virtual Hard Disk)</span>; configurations for Azure Virtual Desktop are
+                  among its uses. Building and storing images costs compute, networking and storage, much as building
+                  one by hand would, and the image template it keeps afterwards costs a little storage until it is
+                  deleted.
+                  <!-- fact: with Azure VM Image Builder you create a configuration that describes your image and submit it to the service, where the image is built and then distributed; existing image customization pipelines can migrate while continuing to use existing scripts, commands and processes; configurations can build images for Azure Virtual Desktop; builds start from Windows or Linux images in Azure Marketplace or existing custom images, and results can be hosted in Azure Compute Gallery (formerly Shared Image Gallery), as managed images or as VHDs; VM Image Builder is built on HashiCorp Packer; building and storing images incurs compute, networking and storage costs similar to creating custom images manually, and the kept image template incurs a small storage cost until deleted | source: Microsoft Learn, "Azure VM Image Builder overview", updated 2026-05-19, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Keep the image a build, not a machine someone remembers.</strong> An image
+                    that comes from a template can be rebuilt the day a patch lands; one captured from a VM someone
+                    configured by hand can only be captured again.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Custom image templates</div>
+                <div class="concept-title">Azure Virtual Desktop's Custom Image Templates Put Image Builder Behind a Form, With the Usual Session Host Settings Built In</div>
+                <div class="concept-desc">
+                  Azure Virtual Desktop wraps Image Builder in <strong class="c-cyan">custom image templates</strong>: a
+                  JSON <span class="acro-exp">(JavaScript Object Notation)</span> template of a source image, distribution targets, build properties and customizations, which
+                  Image Builder turns into the image session hosts are created from, generalizing it with Sysprep along
+                  the way. The source can be a supported Marketplace image, an image already in Azure Compute Gallery, a
+                  managed image or another template. Built-in scripts cover what session hosts usually need: language
+                  packs and the default language, time zone redirection, FSLogix with its profile container, DS Shortpath
+                  for managed networks, screen capture protection, Teams optimizations with the WebRTC Redirector
+                  Service, session timeouts, Microsoft Office applications and Windows Updates, and your own scripts can
+                  join them from any publicly reachable location. The build runs as a user-assigned managed identity,
+                  which creates its staging resources in your subscription, and needs a duration long enough for every
+                  script to finish.
+                  <!-- fact: custom image templates in Azure Virtual Desktop are built on Azure Image Builder and tailored for Azure Virtual Desktop; a custom image template is a JSON file of source image, distribution targets, build properties and customizations, which Azure Image Builder uses to create a custom image for session hosts, generalizing the image with sysprep; images can be stored in Azure Compute Gallery or as a managed image or both; the source image can come from Azure Marketplace, an existing Azure Compute Gallery shared image, an existing managed image or an existing custom image template; built-in scripts include installing language packs, setting the default language, enabling time zone redirection, installing FSLogix and configuring Profile Container, enabling DS Shortpath for managed networks, enabling screen capture protection, configuring Teams optimizations including the WebRTC redirector service, configuring session timeouts, adding or removing Microsoft Office applications and applying Windows Updates; custom scripts must be hosted at a publicly available location; a build duration must allow scripts to complete; Azure Image Builder uses a user-assigned managed identity to create resources in the subscription | source: Microsoft Learn, "Custom image templates in Azure Virtual Desktop", updated 2024-05-29, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Put the session host settings in the template, not in a runbook.</strong>
+                    Every built-in script is a step that would otherwise be done by hand on a new host and forgotten on
+                    the next one.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Azure Compute Gallery</div>
+                <div class="concept-title">Azure Compute Gallery Versions and Replicates Images, but Is Itself Regional, So Disaster Recovery Wants Two</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Azure Compute Gallery</strong> gives images, and applications, structure:
+                  versioning and grouping, replication to other regions with replicas in each to scale deployments,
+                  zone-redundant storage where the region has zones, premium storage on locally redundant storage, and
+                  sharing that runs from particular users, service principals and groups to other subscriptions, other
+                  tenants and the community. The gallery itself is not a global resource, so Microsoft's practice for
+                  disaster recovery is at least two galleries in separate regions. It also holds VM applications, which
+                  keep applications out of the image: an image with applications baked in has to be republished every
+                  time one of them changes.
+                  <!-- fact: Azure Compute Gallery provides global replication, versioning and grouping of resources, highly available resources with zone-redundant storage in regions with availability zones, premium storage support with LRS, sharing to the community, across subscriptions and between tenants, and scaling deployments with resource replicas in each region; sharing can be limited to particular users, service principals or groups; the Azure Compute Gallery service isn't a global resource, and for disaster recovery the best practice is at least two galleries in separate regions; VM applications separate application installation from VM images, so a new image isn't needed for every application change | source: Microsoft Learn, "Store and share resources in Azure Compute Gallery", updated 2023-09-20, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Need</th><th>Reach for</th></tr></thead>
+                    <tbody>
+                      <tr><td>A repeatable image build</td><td>VM Image Builder</td></tr>
+                      <tr><td>The same build with Azure Virtual Desktop's usual settings</td><td>A custom image template</td></tr>
+                      <tr><td>Versions, replication and sharing</td><td>Azure Compute Gallery</td></tr>
+                      <tr><td>An image that survives losing a region</td><td>Two galleries, in two regions</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Version every image and keep the previous one.</strong> A pooled host pool is
+                    rebuilt from its image, so the fastest rollback after a bad update is redeploying from the last
+                    version that worked.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
 <div class="topic" data-reviewed="2026-11">
   <!-- ── TOPIC: MSI, EXE & .INTUNEWIN ─────────────────────────────── -->
   <div class="topic-header">

@@ -829,6 +829,17 @@ const READERS = [
     ["webrtc redirector service", "", "endpoint/azure-virtual-desktop-clients-windows-app-redirection-multim"],
     ["slimcore", "", "endpoint/azure-virtual-desktop-clients-windows-app-redirection-multim"],
     ["classic teams vdi end of support", "", "endpoint/azure-virtual-desktop-clients-windows-app-redirection-multim"],
+    // ── hundred-and-thirtieth wave: AZ-140's image gap, as a new topic, added before it ──
+    ["azure vm image builder", "", "endpoint/azure-virtual-desktop-images-vm-image-builder-custom-image-t"],
+    ["image builder packer", "", "endpoint/azure-virtual-desktop-images-vm-image-builder-custom-image-t"],
+    ["custom image template", "", "endpoint/azure-virtual-desktop-images-vm-image-builder-custom-image-t"],
+    ["azure compute gallery", "", "endpoint/azure-virtual-desktop-images-vm-image-builder-custom-image-t"],
+    ["shared image gallery", "", "endpoint/azure-virtual-desktop-images-vm-image-builder-custom-image-t"],
+    ["image version replication", "", "endpoint/azure-virtual-desktop-images-vm-image-builder-custom-image-t"],
+    ["golden image session host", "", "endpoint/azure-virtual-desktop-images-vm-image-builder-custom-image-t"],
+    ["sysprep image builder", "", "endpoint/azure-virtual-desktop-images-vm-image-builder-custom-image-t"],
+    ["vm applications gallery", "", "endpoint/azure-virtual-desktop-images-vm-image-builder-custom-image-t"],
+    ["image builder managed identity", "", "endpoint/azure-virtual-desktop-images-vm-image-builder-custom-image-t"],
     // ── fiftieth wave: the product-names class, each name read on its owner's page, added before any edit ──
     ["microsoft configuration manager", "", "endpoint/microsoft-configuration-manager-mecm"],
     ["wdac", "", "endpoint/app-control-for-business-managed-installers-audit-mode-the-a"],
