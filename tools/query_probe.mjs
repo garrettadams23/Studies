@@ -785,6 +785,17 @@ const READERS = [
     ["fslogix azure files", "", "endpoint/fslogix-profile-containers-odfc-cloud-cache-application-mask"],
     ["fslogix kerberos", "", "endpoint/fslogix-profile-containers-odfc-cloud-cache-application-mask"],
     ["fslogix roaming profiles", "", "endpoint/fslogix-profile-containers-odfc-cloud-cache-application-mask"],
+    // ── hundred-and-twenty-sixth wave: AZ-140's host pool gap, as a new topic, added before it ──
+    ["host pool", "", "endpoint/azure-virtual-desktop-host-pools-pooled-vs-personal-load-bal"],
+    ["pooled vs personal host pool", "", "endpoint/azure-virtual-desktop-host-pools-pooled-vs-personal-load-bal"],
+    ["breadth first load balancing", "", "endpoint/azure-virtual-desktop-host-pools-pooled-vs-personal-load-bal"],
+    ["depth first load balancing", "", "endpoint/azure-virtual-desktop-host-pools-pooled-vs-personal-load-bal"],
+    ["drain mode", "", "endpoint/azure-virtual-desktop-host-pools-pooled-vs-personal-load-bal"],
+    ["start vm on connect", "", "endpoint/azure-virtual-desktop-host-pools-pooled-vs-personal-load-bal"],
+    ["scaling plan", "", "endpoint/azure-virtual-desktop-host-pools-pooled-vs-personal-load-bal"],
+    ["session host", "", "endpoint/azure-virtual-desktop-host-pools-pooled-vs-personal-load-bal"],
+    ["per-user access pricing", "", "endpoint/azure-virtual-desktop-host-pools-pooled-vs-personal-load-bal"],
+    ["avd licensing windows server", "", "endpoint/azure-virtual-desktop-host-pools-pooled-vs-personal-load-bal"],
     // ── fiftieth wave: the product-names class, each name read on its owner's page, added before any edit ──
     ["microsoft configuration manager", "", "endpoint/microsoft-configuration-manager-mecm"],
     ["wdac", "", "endpoint/app-control-for-business-managed-installers-audit-mode-the-a"],

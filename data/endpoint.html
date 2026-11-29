@@ -5892,6 +5892,131 @@ Get-NetIPsecMainModeSA</pre>
             </div>
           </div>
 
+          <!-- ── TOPIC: AVD HOST POOLS ───────────────────────────────────────── -->
+          <div class="topic" data-reviewed="2026-11">
+            <div class="topic-header">
+              <span class="topic-icon">🗄️</span>
+              <span class="topic-name">Azure Virtual Desktop Host Pools — Pooled vs Personal, Load Balancing, Start VM <span class="acro-exp">(Virtual Machine)</span> on Connect &amp; Licensing</span>
+              <span class="topic-badge">AVD • Session Hosts</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">Pooled or personal</div>
+                <div class="concept-title">A Host Pool Is Pooled, With Users Spread Across Shared Hosts, or Personal, With One User to a Machine</div>
+                <div class="concept-desc">
+                  A <strong class="c-cyan">host pool</strong> is a set of Azure virtual machines registered to Azure Virtual
+                  Desktop as session hosts, all built from the same image so that every user gets the same desktop, and
+                  application groups decide what it publishes. A <strong class="c-cyan">pooled</strong> host pool
+                  load-balances sessions across its session hosts, with many users on one host at a time, for lower
+                  cost; a user who signs out may land on a different host next time, so profiles belong in FSLogix, and
+                  the hosts are updated by redeploying them from an updated image rather than patched in place. A
+                  <strong class="c-cyan">personal</strong> host pool gives each user one session host, assigned directly
+                  or to the first available host at first sign-in; the user always returns to it, profile data can stay
+                  on its OS <span class="acro-exp">(Operating System)</span> disk, and it is patched like any other Windows machine, through Windows Update or MECM <span class="acro-exp">(Microsoft Endpoint Configuration Manager)</span>. Two
+                  management approaches sit across both: session host configuration, where Azure Virtual Desktop manages
+                  the session hosts' lifecycle for you, and standard, where you create, update and scale them yourself.
+                  A host pool can also be made a validation environment, which shows service updates before they reach
+                  production.
+                  <!-- fact: a host pool is a collection of Azure virtual machines registered to Azure Virtual Desktop as session hosts, which should all be sourced from the same image; application groups control the resources published to users; personal host pools assign each session host to an individual user, directly or automatically to the first available session host, and users always have sessions on their assigned host; pooled host pools load balance user sessions to any session host, with multiple users on one host at the same time, for lower costs; personal session hosts are updated with Windows Updates, Configuration Manager or other software distribution tools, while pooled session hosts are updated by redeploying them from updated images; personal users can store profile data on the VM's OS disk, while pooled users should store it in FSLogix; the two management approaches are session host configuration, where Azure Virtual Desktop manages the session hosts' lifecycle, and standard, where you manage creating, updating and scaling them; a validation environment lets you monitor service updates before the service applies them to production | source: Microsoft Learn, "Azure Virtual Desktop terminology", updated 2024-10-01, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Choose personal for the users who cannot share, not for the ones who would
+                    rather not.</strong> Every personal desktop is a machine to patch and pay for; a pooled host with
+                    FSLogix gives most users the same desktop at a fraction of the hosts.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Load balancing</div>
+                <div class="concept-title">Breadth-First Spreads Sessions for Performance, Depth-First Fills Each Host for Cost, and Drain Mode Empties One</div>
+                <div class="concept-desc">
+                  A pooled host pool places each new session with one of two algorithms, one at a time per pool and
+                  changeable whenever you like. <strong class="c-cyan">Breadth-first</strong> spreads new sessions
+                  evenly across the session hosts, for the best experience, and needs no maximum session limit.
+                  <strong class="c-cyan">Depth-first</strong> fills one session host to its maximum session limit
+                  before starting on the next, for organizations watching cost, because fewer hosts need to be running
+                  when there are fewer users. Both send a user who already has an active or disconnected session back to
+                  that host, even one in <strong class="c-cyan">drain mode</strong>, and neither places a new session on
+                  a host in drain mode, which is how a host is emptied for maintenance. Lowering a host's limit does not
+                  disturb the sessions already on it, and Microsoft warns that when many users connect at once a host
+                  can end up above its maximum session limit. A personal host pool has no algorithm to choose: a user
+                  goes to their assigned host or, if not yet assigned, to the next available one.
+                  <!-- fact: pooled host pools use one of two load balancing algorithms at a time, changeable at any time: breadth-first distributes new user sessions evenly across session hosts to optimize session performance and doesn't require a maximum session limit, and depth-first saturates one session host at a time up to its maximum session limit, suiting cost-conscious organizations that want to scale down the session hosts powered on when there are fewer users; a user with an active or disconnected session is redirected to that session host even if drain mode is enabled, while session hosts in drain mode aren't considered for new sessions; lowering the maximum session limit doesn't affect existing sessions | source: Microsoft Learn, "Configure host pool load balancing in Azure Virtual Desktop", updated 2025-03-20, fetched and read | checked: 2026-11 -->
+                  <!-- fact: under high concurrent connection load the number of sessions created on a session host can exceed the maximum session limit; in personal host pools sessions go to the assigned session host, or if the user isn't assigned to the next available session host | source: Microsoft Learn, "Azure Virtual Desktop terminology", updated 2024-10-01, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Pick depth-first when hosts are switched off, breadth-first when they are
+                    always on.</strong> Filling hosts one at a time only saves money if the empty ones are stopped;
+                    with every host running anyway, spreading the load is free.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Start VM on Connect and autoscale</div>
+                <div class="concept-title">Start VM on Connect Powers On a Session Host When a User Arrives, and a Scaling Plan Runs the Rest</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Start VM on Connect</strong> lets users power on deallocated session hosts as
+                  they need them, so that hosts can stay off the rest of the time. In a personal host pool it starts the
+                  user's assigned host, or one that can be assigned; in a pooled one it starts a host only when none is
+                  running, and the next only when the first reaches its session limit. The price is a slower first
+                  connection while the VM boots, and Windows App tells the user what is happening; it is set per host
+                  pool, for session hosts in Azure or on Azure Local. An <strong class="c-cyan">autoscale scaling
+                  plan</strong> runs the rest. In a pooled host pool it turns session hosts on and off against capacity
+                  thresholds and the schedules you define; in a personal one it starts them on a schedule or through
+                  Start VM on Connect and deallocates or hibernates them when users sign out or disconnect, hibernation
+                  having to be enabled on the hosts first. Of its two methods, power management works in Azure and Azure
+                  Government, while dynamic autoscaling, which only pooled host pools managed through session host
+                  configuration can use, works in Azure alone.
+                  <!-- fact: Start VM on Connect reduces costs by letting end users power on session host VMs only when needed; for personal host pools it only powers on an existing session host already assigned or assignable to a user, and for pooled host pools it powers on a session host only when none are turned on, with more turned on only when the first reaches the session limit; connection time increases while the VM powers on, and Windows App and the Remote Desktop app tell the user a VM is being powered on; it is configured per host pool, for session hosts on Azure and Azure Local | source: Microsoft Learn, "Configure Start VM on Connect", updated 2026-09-01, fetched and read | checked: 2026-11 -->
+                  <!-- fact: autoscale offers two scaling methods, power management and dynamic, and a host pool uses one or the other; power management autoscaling is available in Azure and Azure Government, while dynamic autoscaling is only available in Azure and can only be used for pooled host pools with session host configuration; personal desktop autoscale with hibernation requires the hibernation feature enabled on the session hosts | source: Microsoft Learn, "Create and assign an autoscale scaling plan for Azure Virtual Desktop", updated 2026-09-01, fetched and read | checked: 2026-11 -->
+                  <!-- fact: autoscale for personal host pools starts session host VMs according to schedule or using Start VM on Connect and then deallocates or hibernates them based on the user session state, log off or disconnect, while autoscale for pooled host pools turns VMs on and off based on the capacity thresholds and schedules the customer defines | source: Microsoft Learn, "Azure Virtual Desktop terminology", updated 2024-10-01, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Pair a scaling plan with Start VM on Connect, not one instead of the
+                    other.</strong> The plan keeps hosts off outside the hours it was told about; Start VM on Connect is
+                    what lets the user who works outside them in.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Licensing</div>
+                <div class="concept-title">Every User Needs an Eligible License, and the Session Host's Operating System Decides Which</div>
+                <div class="concept-desc">
+                  Azure Virtual Desktop needs an eligible license for every user, and which one depends on the session
+                  host's operating system and on whether the users are your own. For Windows 11 or Windows 10 Enterprise,
+                  multi-session or not, an internal user is covered by Microsoft 365 E3, E5, A3, A5, F3 or Business
+                  Premium, Windows Enterprise E3 or E5, Windows Education A3 or A5, or Windows VDA per user. For Windows
+                  Server 2016 to 2025 it takes a Remote Desktop Services CAL <span class="acro-exp">(Client Access License)</span> with Software Assurance, per user or per
+                  device, or a Remote Desktop Services user subscription license. Serving external users, the customers
+                  of an application you sell, is a separate case: it needs per-user access pricing, billed through an
+                  enrolled Azure subscription, which cannot cover your own staff and is not available for Windows Server
+                  session hosts at all. Contractors and vendors working for you count as internal users.
+                  <!-- fact: you must provide an eligible license for each user that accesses Azure Virtual Desktop, depending on whether session hosts run a Windows client or Windows Server operating system and on internal or external commercial purposes; for Windows 11 and Windows 10 Enterprise and Enterprise multi-session, internal use is licensed with Microsoft 365 E3, E5, A3, A5, F3, Business Premium or Student Use Benefit, Windows Enterprise E3 or E5, Windows Education A3 or A5, or Windows VDA per user, and external use with per-user access pricing by enrolling an Azure subscription; for Windows Server 2016, 2019, 2022 and 2025, internal use requires a Remote Desktop Services CAL with Software Assurance, per user or per device, or RDS User Subscription Licenses, and external use is not supported because per-user access pricing isn't available for Windows Server; per-user access pricing can only be used for external commercial purposes; internal users include employees, students, and external vendors or contractors | source: Microsoft Learn, "Licensing Azure Virtual Desktop", updated 2025-11-07, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Session host</th><th>Your own users</th><th>External users</th></tr></thead>
+                    <tbody>
+                      <tr><td>Windows 11 or 10 Enterprise, multi-session or not</td><td>Microsoft 365 E3, E5, A3, A5, F3 or Business Premium; Windows E3, E5, A3, A5 or VDA per user</td><td>Per-user access pricing</td></tr>
+                      <tr><td>Windows Server 2016 to 2025</td><td>Remote Desktop Services CAL with Software Assurance, or a user subscription license</td><td>Not supported</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Check the session host's OS before the license count.</strong> A pool built on
+                    Windows Server needs Remote Desktop Services CALs that a Microsoft 365 E3 estate does not already own.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
 <div class="topic" data-reviewed="2026-11">
   <!-- ── TOPIC: MSI, EXE & .INTUNEWIN ─────────────────────────────── -->
   <div class="topic-header">
