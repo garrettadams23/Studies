@@ -818,6 +818,17 @@ const READERS = [
     ["msix app attach", "", "endpoint/azure-virtual-desktop-apps-application-groups-workspaces-rem"],
     ["cimfs", "", "endpoint/azure-virtual-desktop-apps-application-groups-workspaces-rem"],
     ["app attach app-v", "", "endpoint/azure-virtual-desktop-apps-application-groups-workspaces-rem"],
+    // ── hundred-and-twenty-ninth wave: AZ-140's client gap, as a new topic, added before it ──
+    ["windows app client", "", "endpoint/azure-virtual-desktop-clients-windows-app-redirection-multim"],
+    ["windows app personal microsoft account", "", "endpoint/azure-virtual-desktop-clients-windows-app-redirection-multim"],
+    ["clipboard redirection", "", "endpoint/azure-virtual-desktop-clients-windows-app-redirection-multim"],
+    ["rdp properties host pool", "", "endpoint/azure-virtual-desktop-clients-windows-app-redirection-multim"],
+    ["ds properties", "", "endpoint/azure-virtual-desktop-clients-windows-app-redirection-multim"],
+    ["multimedia redirection", "", "endpoint/azure-virtual-desktop-clients-windows-app-redirection-multim"],
+    ["teams on azure virtual desktop", "", "endpoint/azure-virtual-desktop-clients-windows-app-redirection-multim"],
+    ["webrtc redirector service", "", "endpoint/azure-virtual-desktop-clients-windows-app-redirection-multim"],
+    ["slimcore", "", "endpoint/azure-virtual-desktop-clients-windows-app-redirection-multim"],
+    ["classic teams vdi end of support", "", "endpoint/azure-virtual-desktop-clients-windows-app-redirection-multim"],
     // ── fiftieth wave: the product-names class, each name read on its owner's page, added before any edit ──
     ["microsoft configuration manager", "", "endpoint/microsoft-configuration-manager-mecm"],
     ["wdac", "", "endpoint/app-control-for-business-managed-installers-audit-mode-the-a"],

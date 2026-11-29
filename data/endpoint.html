@@ -6206,6 +6206,92 @@ Get-NetIPsecMainModeSA</pre>
             </div>
           </div>
 
+          <!-- ── TOPIC: AVD CLIENTS ──────────────────────────────────────────── -->
+          <div class="topic" data-reviewed="2026-11">
+            <div class="topic-header">
+              <span class="topic-icon">🖱️</span>
+              <span class="topic-name">Azure Virtual Desktop Clients — Windows App, Redirection, Multimedia Redirection &amp; Teams</span>
+              <span class="topic-badge">AVD • Clients</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">Windows App</div>
+                <div class="concept-title">Windows App Is One Client for Azure Virtual Desktop, Windows 365 and Dev Box, on Every Platform They Run On</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Windows App</strong> is Microsoft's client for remote Windows: it runs on Windows,
+                  macOS, iOS and iPadOS, Android and ChromeOS, in a web browser and on a Meta Quest headset, and it
+                  connects to Azure Virtual Desktop, Windows 365 Cloud PCs and Microsoft Dev Box from all of them. The
+                  exception is Remote Desktop Services, which it does not reach on Windows or in a browser; on Windows,
+                  users keep the Remote Desktop app for it. Signing in
+                  takes a work or school account from the organization; a personal Microsoft account cannot sign in at
+                  all, though a direct connection to a remote PC works without signing in on the platforms that offer it.
+                  <!-- fact: Windows App is available for Windows, macOS, iOS and iPadOS, Android and ChromeOS, web browsers and Meta Quest, and connects to Azure Virtual Desktop, Windows 365 and Microsoft Dev Box on all of them; Remote Desktop Services isn't supported from Windows App on Windows or in a web browser, and to connect to it on Windows users continue to use the Remote Desktop app; signing in requires a Microsoft work or school account provided by the administrator, a personal Microsoft account can't sign in, and remote PC connections on supported platforms work without signing in | source: Microsoft Learn, "What is Windows App?", updated 2026-07-09, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Standardize on Windows App before the first support call.</strong> One client
+                    on every platform means one set of instructions, and the Remote Desktop app stays only where Remote
+                    Desktop Services on Windows still needs it.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Redirection and DS properties</div>
+                <div class="concept-title">Redirection Shares the Local Device's Clipboard, Drives and Peripherals, and the Most Restrictive Setting Wins</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Redirection</strong> lets a remote session use what is on the user's own device,
+                  the clipboard, webcams, USB <span class="acro-exp">(Universal Serial Bus)</span> devices, printers and drives among it, over Direct Stream. On Azure Virtual
+                  Desktop an administrator sets it as <strong class="c-cyan">DS properties</strong> on the host pool,
+                  which the AZ-140 study guide calls RDP <span class="acro-exp">(Remote Desktop Protocol)</span> properties; the same behavior can be set server-side with
+                  Microsoft Intune or Group Policy, or in an .rdp file for a direct connection. Where settings disagree,
+                  the more restrictive one takes precedence wherever it is configured: a host pool that redirects the
+                  clipboard for everyone still loses it on the session hosts a policy has locked down. The same property
+                  list covers display settings and session behavior, each property written as a name, a type and a
+                  value.
+                  <!-- fact: redirection enables users to share resources and peripherals such as the clipboard, webcams, USB devices and printers between a local device and a remote session over Direct Stream; its behavior is configured by an administrator with Microsoft Intune or Group Policy server-side, in an .rdp file, or, for Azure Virtual Desktop and Remote Desktop Services, through the broker as DS properties; a more restrictive setting takes precedence wherever it's configured | source: Microsoft Learn, "Peripheral and resource redirection over Direct Stream", updated 2026-09-17, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Direct Stream has properties that customize a remote session's device redirection, display settings and session behavior, set for Azure Virtual Desktop as host pool DS properties, for Remote Desktop Services on the session collection, and for remote PC connections in the .rdp file, each with a syntax such as alternate shell:s:value | source: Microsoft Learn, "Supported DS properties", updated 2026-08-11, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Treat redirection as data leaving the session.</strong> Clipboard and drive
+                    redirection are the easiest way out of a locked-down desktop, so turn them on for the users who need
+                    them rather than off for the ones who must not have them.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Multimedia redirection and Teams</div>
+                <div class="concept-title">Video and Calls Are Rendered on the Local Device, and Teams Needs SlimCore or the WebRTC Redirector to Do It</div>
+                <div class="concept-desc">
+                  Video and calls are what a remote session does worst, so both are moved to the user's device.
+                  <strong class="c-cyan">Multimedia redirection</strong> sends the video bitstream of a web page's
+                  embedded video to the local device to decode and render in place, and offloads calls in WebRTC-based
+                  calling apps so that audio travels between the device and the telephony server. Teams has its own
+                  optimization, which redirects calls and meetings to the local device through one of two components:
+                  <strong class="c-cyan">SlimCore</strong>, the newer architecture, or the
+                  <strong class="c-cyan">WebRTC Redirector Service</strong>, which the new Teams should keep installed as
+                  a fallback for users who roam to devices that cannot use SlimCore. Session hosts must run Windows 10 or
+                  11 Enterprise, multi-session or not, and N and KN editions are not supported. Classic Teams in VDI <span class="acro-exp">(Virtual Desktop Infrastructure)</span>
+                  environments reached end of support on 1 October 2026 and
+                  <span class="volatile" data-checked="2026-11">reaches end of availability on 1 April 2027</span>, after
+                  which only the new Teams remains.
+                  <!-- fact: multimedia redirection redirects video playback and calls from Azure Virtual Desktop, Windows 365 or Microsoft Dev Box to the local device: video playback redirection sends the bitstream of embedded web video to the local device to decode and render in place, and call redirection offloads WebRTC-based calls so the connection runs between the local device and the telephony app server | source: Microsoft Learn, "Multimedia redirection for video playback and calls in a remote session", updated 2026-11-11, fetched and read | checked: 2026-11 -->
+                  <!-- fact: with media optimizations, Teams on Azure Virtual Desktop redirects calling and meeting functionality to the local device using either SlimCore or the WebRTC Redirector Service; new Teams can use either, and should also have the WebRTC Redirector Service installed so users can fall back to WebRTC when roaming to devices that don't support the new architecture, while classic Teams uses the WebRTC Redirector Service; session hosts must run Windows 10 or 11 multi-session or Enterprise, and N or KN SKUs aren't supported; for the classic Teams app in VDI environments on Windows-based endpoints such as Azure Virtual Desktop, end of support is October 1, 2026 and end of availability is April 1, 2027 | source: Microsoft Learn, "Use Microsoft Teams on Azure Virtual Desktop", updated 2026-06-18, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Test a call from the device users actually own.</strong> Optimization depends
+                    on the client and its platform, so a call that works from a managed laptop can fall back to the
+                    session host's own media path on a tablet.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
 <div class="topic" data-reviewed="2026-11">
   <!-- ── TOPIC: MSI, EXE & .INTUNEWIN ─────────────────────────────── -->
   <div class="topic-header">
