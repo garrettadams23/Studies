@@ -5673,6 +5673,46 @@ az account set <span class="var">--subscription</span> <span class="str">"Prod"<
                   </div>
                 </div>
               </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Where the keys live</div>
+                <div class="concept-title">Key Vault Premium, Managed HSM <span class="acro-exp">(Hardware Security Module)</span> and Cloud HSM Differ in Who Holds the Root of Trust</div>
+                <div class="concept-desc">
+                  Azure offers Key Vault, in Standard and Premium, and three HSM services, and Microsoft
+                  hosts all of them; generating keys, granting access,
+                  monitoring and auditing stay the customer's whichever is chosen. <strong class="c-cyan">Key Vault
+                  Standard</strong> is multitenant and keeps keys without hardware protection; <strong class="c-cyan">Key
+                  Vault Premium</strong> backs them with HSMs and is Microsoft's recommended minimum for customer-managed
+                  keys; both hold secrets and certificates as well as keys, and both recover across regions
+                  automatically. <strong class="c-cyan">Managed HSM</strong> is a fully managed, single-tenant HSM pool,
+                  FIPS <span class="acro-exp">(Federal Information Processing Standards)</span> 140-3 Level 3 validated, with a security domain that cryptographically isolates each customer's
+                  cluster and a local RBAC <span class="acro-exp">(Role-Based Access Control)</span> model that management group, subscription and resource group administrators
+                  cannot override: the answer when the requirement says key sovereignty, single tenancy, dedicated
+                  capacity or customer control of the root of trust. It holds keys only, not secrets or certificates,
+                  costs more, and its disaster recovery across regions is manual. <strong class="c-cyan">Cloud HSM</strong>
+                  is an IaaS-style HSM for applications lifted from on premises that need native PKCS <span class="acro-exp">(Public Key Cryptography Standards)</span>#11, and
+                  <strong class="c-cyan">Payment HSM</strong> serves payment PIN processing and the PCI <span class="acro-exp">(Payment Card Industry)</span> certifications
+                  that come with it.
+                  <!-- fact: Azure's key management solutions are Key Vault Standard and Premium, Key Vault Managed HSM, Cloud HSM, Payment HSM and Payment HSM v2 in preview; Microsoft manages provisioning and hosting across all of them, while key generation and management, roles and permissions, and monitoring and auditing are the customer's responsibility; Key Vault Premium is the recommended minimum for customer-managed keys and Managed HSM is for key sovereignty; Standard has no HSM hardware protection while Premium and the HSM services do; Key Vault stores keys, secrets and certificates while Managed HSM stores asymmetric and symmetric keys only; key sovereignty, single tenancy, dedicated capacity and customer control of the root of trust are offered by Managed HSM and the other HSM services but not Key Vault Standard or Premium; cross-region disaster recovery is automatic for Key Vault and manual for Managed HSM; Cloud HSM supports lift and shift with full native PKCS#11, and only Payment HSM supports payment PIN processing and PCI PIN certification | source: Microsoft Learn, "How to choose the right Azure key management solution", updated 2026-11-09, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Azure Key Vault Managed HSM is a fully managed, highly available, single-tenant, standards-compliant service using FIPS 140-3 Level 3 validated HSMs; each instance is dedicated to a single customer, and each HSM cluster uses a separate customer-specific security domain that cryptographically isolates it; its local RBAC model gives designated HSM administrators complete control that management group, subscription or resource group administrators cannot override | source: Microsoft Learn, "What is Azure Key Vault Managed HSM?", updated 2026-11-11, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th></th><th>Key Vault Standard</th><th>Key Vault Premium</th><th>Managed HSM</th></tr></thead>
+                    <tbody>
+                      <tr><td>HSM-protected keys</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+                      <tr><td>Single tenant, key sovereignty</td><td>No</td><td>No</td><td>Yes</td></tr>
+                      <tr><td>Holds</td><td>Keys, secrets, certificates</td><td>Keys, secrets, certificates</td><td>Keys only</td></tr>
+                      <tr><td>Cross-region recovery</td><td>Automatic</td><td>Automatic</td><td>Manual</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Start from Premium and move to Managed HSM only for a stated requirement.</strong>
+                    Sovereignty, single tenancy or a root of trust the customer controls justify it; without one of
+                    those, Managed HSM adds cost and a manual recovery for no gain.
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -8052,7 +8092,7 @@ az storage blob generate-sas --account-name stprod01 --container-name backups \
             </div>
           </div>
           <!-- ── TOPIC: AZURE PAAS COMPUTE ───────────────────────────────── -->
-          <div class="topic" data-reviewed="2026-09">
+          <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
               <span class="topic-icon">🧩</span>
               <span class="topic-name">Azure PaaS <span class="acro-exp">(Platform as a Service)</span> Compute — App Service, Functions &amp; Container Apps</span>
@@ -8142,6 +8182,36 @@ az storage blob generate-sas --account-name stprod01 --container-name backups \
                     when it is empty. App Service cannot express that and cannot scale to zero; AKS can
                     express it after you install and own the machinery. Choosing AKS to get a scale
                     rule is buying a cluster to solve a configuration problem.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Containers without a cluster, jobs without a scheduler</div>
+                <div class="concept-title">Container Instances Run One Container With No Cluster; Batch Runs Parallel Jobs With No Scheduler</div>
+                <div class="concept-desc">
+                  Two services sit beside App Service, Functions and Container Apps for work that is not a
+                  long-running web app.
+                  <strong class="c-cyan">Azure Container Instances</strong> starts a Linux or Windows container in
+                  seconds with no virtual machine to manage and no higher-level service to adopt, billed by the second for
+                  the CPU and memory specified, reachable directly by a public IP <span class="acro-exp">(Internet Protocol)</span> address and DNS <span class="acro-exp">(Domain Name System)</span> name if wanted, with
+                  Azure Files for state that has to survive; images must be x64, and Microsoft describes the isolation as
+                  equal to a VM <span class="acro-exp">(Virtual Machine)</span>'s. It suits a task, a build agent or a burst, and an AKS cluster can borrow it through
+                  virtual nodes. <strong class="c-cyan">Azure Batch</strong> is for large parallel and HPC <span class="acro-exp">(High Performance Computing)</span> jobs: it
+                  creates and manages a pool of VMs, installs the application, and schedules the job's tasks across the
+                  nodes, with no cluster or scheduler software to run and no charge beyond the VMs, storage and networking
+                  it uses. It fits work that splits into independent tasks. Microsoft's own caveat is the useful part:
+                  do not choose Batch only to avoid managing VMs, and work tied to an existing scheduler, Slurm for one,
+                  belongs on CycleCloud, because translating scheduler workflows into Batch pools, jobs and tasks can
+                  become an application redesign.
+                  <!-- fact: Azure Container Instances runs Linux or Windows containers without managing virtual machines or adopting a higher-level service, starts containers in seconds, can expose container groups directly to the internet with an IP address and FQDN, bills by the second for the CPU cores and memory specified, mounts Azure Files shares for persistent storage, guarantees an application is as isolated in a container as in a VM, supports only x64 images, and can provide orchestration through virtual nodes in an AKS cluster | source: Microsoft Learn, "What is Azure Container Instances?", updated 2026-07-25, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Azure Batch runs large-scale parallel and HPC batch jobs, creating and managing a pool of compute nodes, installing applications and scheduling jobs, with no cluster or job scheduler software to manage and no extra charge beyond the underlying resources such as VMs, storage and networking; it suits intrinsically parallel workloads; don't choose Batch only to avoid managing virtual machines, and where scheduler compatibility is required, as with existing scheduler job scripts or Slurm, Azure CycleCloud or CycleCloud Workspace for Slurm fit instead, because translating scheduler workflows into the Batch model can become an application redesign | source: Microsoft Learn, "What is Azure Batch?", updated 2026-09-16, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Ask whether the work has a scheduler before choosing Batch.</strong> Batch
+                    supplies its own; a team that already has job scripts written for another one is choosing a rewrite,
+                    and CycleCloud keeps the scheduler it knows.
                   </div>
                 </div>
               </div>
@@ -8613,6 +8683,87 @@ az vm run-command invoke --name web01 -g rg-prod --command-id RunPowerShellScrip
                     the database's own administrators cannot change, and for storage, an immutable container: Microsoft's
                     Managed Instance page says to select Allow additional appends when the container is made immutable,
                     which is what lets the audit go on writing to it.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Tiers and scale</div>
+                <div class="concept-title">Hyperscale Is Now the Default Tier, Business Critical Buys Replicas, and Serverless Buys Pauses</div>
+                <div class="concept-desc">
+                  In the vCore model, Azure SQL Database has three service tiers. <strong class="c-cyan">General
+                  Purpose</strong> separates stateless compute from data files in remote storage, with one replica and up
+                  to 4 TB: the budget choice. <strong class="c-cyan">Business Critical</strong> keeps its data on local SSD <span class="acro-exp">(Solid State Drive)</span>
+                  and adds three high-availability replicas, one of them readable, which makes it about 2.7 times the
+                  price of General Purpose for the same compute, and it alone has in-memory tables: the choice for high
+                  transaction rates and low latency. <strong class="c-cyan">Hyperscale</strong>, which Microsoft now calls
+                  the recommended and default tier for new and modernizing OLTP <span class="acro-exp">(Online Transaction Processing)</span> and HTAP workloads, decouples storage up to
+                  128 TB, bills only the data allocated and not the log, and lets you choose zero to four
+                  high-availability replicas. Compute is either provisioned, billed by the hour whatever the load, or
+                  serverless, in General Purpose and Hyperscale, which scales between a minimum and maximum vCore count,
+                  bills per second, and pauses after an idle delay, at least 15 minutes in General Purpose and an hour in
+                  Hyperscale, when only storage is billed; the first login after a pause waits for the resume. Many
+                  databases with uneven loads can share an elastic pool on one server, billed each hour for the pool's
+                  size whether its databases use it or not. Backups are automatic in every tier, kept 1 to 35 days, seven
+                  by default, with long-term retention up to ten years.
+                  <!-- fact: vCore service tiers are General Purpose, Business Critical and Hyperscale; General Purpose separates a stateless compute layer from database files in Azure Blob storage, with one replica, no read scale-out replicas and 1 GB to 4 TB of storage; Business Critical allocates three additional high availability replicas, making the cost approximately 2.7 times General Purpose, uses local SSD storage, has one read scale-out replica and in-memory tables; Hyperscale is the recommended and default service tier for all new and modernizing OLTP and HTAP workloads, with 10 GB to 128 TB of decoupled storage, a charge for allocated data storage only and none for log storage, and 0 to 4 additional high availability replicas; backups are retained 1 to 35 days, 7 by default, with up to 10 years of long-term retention; each tier offers zone-redundant high availability; provisioned compute bills a fixed price per hour and serverless bills compute used per second | source: Microsoft Learn, "vCore purchasing model - Azure SQL Database", updated 2026-10-01, fetched and read | checked: 2026-11 -->
+                  <!-- fact: serverless is available in the General Purpose and Hyperscale service tiers, autoscales between minimum and maximum vCores, bills compute per second, and auto-pauses after a configurable delay, minimum 15 minutes for General Purpose and 60 minutes for Hyperscale, when only storage is billed, resuming on the next login or activity | source: Microsoft Learn, "Serverless compute tier for Azure SQL Database", updated 2026-09-14, fetched and read | checked: 2026-11 -->
+                  <!-- fact: databases in an elastic pool are on a single server and share a set number of resources at a set price; there is no per-database charge, and a pool is billed for each hour it exists at the highest eDTU or vCores, regardless of usage | source: Microsoft Learn, "Elastic pools help you manage and scale multiple databases in Azure SQL Database", updated 2025-08-25, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th></th><th>General Purpose</th><th>Business Critical</th><th>Hyperscale</th></tr></thead>
+                    <tbody>
+                      <tr><td>Storage</td><td>Remote, up to 4 TB</td><td>Local SSD, up to 4 TB</td><td>Decoupled, up to 128 TB</td></tr>
+                      <tr><td>Extra HA <span class="acro-exp">(High Availability)</span> replicas</td><td>None</td><td>Three, one readable</td><td>Zero to four, your choice</td></tr>
+                      <tr><td>Serverless compute</td><td>Yes</td><td>No</td><td>Yes</td></tr>
+                      <tr><td>Microsoft's framing</td><td>Budget, balanced</td><td>High transaction rate, low latency</td><td>Recommended default for new work</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Choose serverless for the database that sleeps, not the one that is busy.</strong>
+                    Serverless is priced for intermittent use, and every resume after a pause is a wait the first user
+                    pays; a database with steady load costs less provisioned.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Surviving a zone and a region</div>
+                <div class="concept-title">Zone Redundancy Survives a Datacenter, a Failover Group Survives a Region, and Only the Group Keeps the Connection String</div>
+                <div class="concept-desc">
+                  Inside a region, availability is built into every tier, and zone redundancy spreads the replicas across
+                  availability zones: Microsoft puts recovery at typically under 30 seconds, with nothing lost. A region
+                  has three answers. Geo-restore rebuilds the database from geo-redundant backups on any server in any
+                  region, in minutes or hours. <strong class="c-cyan">Active geo-replication</strong>, configured per
+                  database, streams the transaction log asynchronously to up to four readable secondaries, in the same
+                  region or another, and a geo-failover is started by the application or a person; the new primary sits
+                  on a different server, so its endpoint and the connection string change. A <strong class="c-cyan">failover
+                  group</strong>, Microsoft's recommended choice, wraps geo-replication for some or all of a server's
+                  databases in another region, with read-write and read-only listener endpoints that follow the primary, so
+                  nothing in the application changes. Its failover policy should be customer managed: a Microsoft-managed
+                  failover happens only in a widespread regional outage, after a grace period, for every such group in the
+                  region at once, and suits only an application that can be down an hour or more. Either geo option
+                  typically recovers in under 60 seconds and loses whatever had not yet replicated. And the database is
+                  one component: the web tier, storage and DNS <span class="acro-exp">(Domain Name System)</span> must survive the same failure in the same time.
+                  <!-- fact: high availability using zone redundancy has an RTO of typically less than 30 seconds and an RPO of 0; disaster recovery using failover groups with a customer managed failover policy or active geo-replication has an RTO of typically less than 60 seconds and an RPO equal to or greater than 0, depending on unreplicated changes; geo-restore recovers in minutes or hours from geo-replicated backups by creating a new database on any existing server in any region; failover groups fail over multiple databases simultaneously and keep the connection string unchanged, while active geo-replication does neither but supports multiple replicas and secondaries in the same region | source: Microsoft Learn, "Business continuity in Azure SQL Database", updated 2025-04-06, fetched and read | checked: 2026-11 -->
+                  <!-- fact: active geo-replication is configured per database, asynchronously replicates the transaction log to readable secondaries in the same or a different region, up to four geo-secondaries per primary, with geo-failover initiated programmatically by the application or manually by the user, after which the connection endpoint for the new primary changes because it is on a different logical server | source: Microsoft Learn, "Active geo-replication", updated 2026-10-23, fetched and read | checked: 2026-11 -->
+                  <!-- fact: failover groups replicate and fail over all or a subset of a logical server's databases to a logical server in another region, as a declarative abstraction over active geo-replication, with read-write and read-only listener endpoints that remain unchanged during geo-failovers; the customer managed failover policy is highly recommended, while Microsoft managed failover is initiated only for a widespread region outage after the grace period expires, for all affected failover groups in the region, and suits applications tolerant of an RTO of at least one hour; recovering an application also requires its other components, such as web front ends, storage and DNS, to be resilient to the same failures within the RTO | source: Microsoft Learn, "Failover groups overview & best practices (Azure SQL Database)", updated 2026-01-29, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Option</th><th>Survives</th><th>Typical recovery</th><th>Connection string after failover</th></tr></thead>
+                    <tbody>
+                      <tr><td>Zone redundancy</td><td>A datacenter</td><td>Under 30 seconds, nothing lost</td><td>Unchanged</td></tr>
+                      <tr><td>Active geo-replication</td><td>A region</td><td>Under 60 seconds, unreplicated changes lost</td><td>Changes</td></tr>
+                      <tr><td>Failover group</td><td>A region</td><td>Under 60 seconds, unreplicated changes lost</td><td>Unchanged, through the listeners</td></tr>
+                      <tr><td>Geo-restore</td><td>A region</td><td>Minutes or hours</td><td>A new database</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Set the failover policy to customer managed and rehearse the failover.</strong>
+                    Waiting for Microsoft means waiting for an outage big enough to fail over a whole region's groups at
+                    once, and a failover nobody has rehearsed tends to find the dependency that was never moved.
                   </div>
                 </div>
               </div>

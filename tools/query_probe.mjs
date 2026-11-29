@@ -732,6 +732,16 @@ const READERS = [
     ["management group hierarchy depth", "", "cloud/landing-zones-multi-account-structure"],
     ["how many subscriptions in azure", "", "cloud/landing-zones-multi-account-structure"],
     ["azure tag values case sensitive", "", "cloud/landing-zones-multi-account-structure"],
+    // ── hundred-and-twentieth wave: AZ-305's data, key and compute gaps, added before the cards ──
+    ["azure sql hyperscale", "", "cloud/azure-databases-sql-database-managed-instance-cosmos-db"],
+    ["business critical vs general purpose", "", "cloud/azure-databases-sql-database-managed-instance-cosmos-db"],
+    ["sql serverless auto pause", "", "cloud/azure-databases-sql-database-managed-instance-cosmos-db"],
+    ["azure sql failover group", "", "cloud/azure-databases-sql-database-managed-instance-cosmos-db"],
+    ["active geo-replication", "", "cloud/azure-databases-sql-database-managed-instance-cosmos-db"],
+    ["managed hsm vs key vault", "", "cloud/azure-security-defender-key-vault-sentinel"],
+    ["key sovereignty azure", "", "cloud/azure-security-defender-key-vault-sentinel"],
+    ["azure container instances", "", "cloud/azure-paas-compute-app-service-functions-container-apps"],
+    ["azure batch hpc jobs", "", "cloud/azure-paas-compute-app-service-functions-container-apps"],
     // ── fiftieth wave: the product-names class, each name read on its owner's page, added before any edit ──
     ["microsoft configuration manager", "", "endpoint/microsoft-configuration-manager-mecm"],
     ["wdac", "", "endpoint/app-control-for-business-managed-installers-audit-mode-the-a"],
