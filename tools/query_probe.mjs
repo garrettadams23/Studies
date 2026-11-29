@@ -851,6 +851,17 @@ const READERS = [
     ["ciso workshop", "", "sec/microsofts-security-frameworks-mcra-the-cloud-security-bench"],
     ["benchmark security domains", "", "sec/microsofts-security-frameworks-mcra-the-cloud-security-bench"],
     ["rapid modernization plan", "", "sec/microsofts-security-frameworks-mcra-the-cloud-security-bench"],
+    // ── hundred-and-thirty-third wave: SC-100's privileged access gap, as a new topic, added before it ──
+    ["enterprise access model", "", "sec/privileged-access-strategy-the-enterprise-access-model-secur"],
+    ["privileged access workstation", "", "sec/privileged-access-strategy-the-enterprise-access-model-secur"],
+    ["ad tier model", "", "sec/privileged-access-strategy-the-enterprise-access-model-secur"],
+    ["tier 0 control plane", "", "sec/privileged-access-strategy-the-enterprise-access-model-secur"],
+    ["management plane data plane", "", "sec/privileged-access-strategy-the-enterprise-access-model-secur"],
+    ["specialized security level", "", "sec/privileged-access-strategy-the-enterprise-access-model-secur"],
+    ["clean source principle", "", "sec/privileged-access-strategy-the-enterprise-access-model-secur"],
+    ["paw web browsing", "", "sec/privileged-access-strategy-the-enterprise-access-model-secur"],
+    ["jump server attack surface", "", "sec/privileged-access-strategy-the-enterprise-access-model-secur"],
+    ["human operated ransomware privileged access", "", "sec/privileged-access-strategy-the-enterprise-access-model-secur"],
     // ── fiftieth wave: the product-names class, each name read on its owner's page, added before any edit ──
     ["microsoft configuration manager", "", "endpoint/microsoft-configuration-manager-mecm"],
     ["wdac", "", "endpoint/app-control-for-business-managed-installers-audit-mode-the-a"],

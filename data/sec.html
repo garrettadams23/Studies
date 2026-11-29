@@ -5172,6 +5172,156 @@ factory.setXIncludeAware(<span class="kw">false</span>);</pre>
 </div>
 
 
+<!-- ── TOPIC: PRIVILEGED ACCESS STRATEGY ─────────────────────────── -->
+<div class="topic" data-reviewed="2026-11">
+  <div class="topic-header">
+    <span class="topic-icon">🛂</span>
+    <span class="topic-name">Privileged Access Strategy — the Enterprise Access Model, Security Levels &amp; Privileged Access Workstations</span>
+    <span class="topic-badge">SEC • Privileged access</span>
+    <span class="topic-chev">▶</span>
+  </div>
+  <div class="topic-body">
+    <div class="concept-card">
+      <div class="concept-label">Enterprise access model</div>
+      <div class="concept-title">The Enterprise Access Model Turns the AD <span class="acro-exp">(Active Directory)</span> Tier Model's Tiers Into Planes, and Forbids a Lower Plane to Control a Higher One</div>
+      <div class="concept-desc">
+        Microsoft's privileged access strategy sits inside an <strong class="c-cyan">enterprise access model</strong>.
+        The business value is in the data and workload plane: applications, the processes they run and the intellectual
+        property in their data. IT runs those workloads and their infrastructure, on premises or in any cloud, from a
+        management plane, and consistent access control across all of it needs a control plane: centralized enterprise
+        identity, with network access control for older systems such as OT devices. Three kinds of pathway reach the
+        planes: user access, for employees, partners and customers; application access, through APIs <span class="acro-exp">(Application Programming Interface)</span>; and privileged
+        access, for the IT staff and developers who manage the systems. The model asks for Zero Trust on every access,
+        for the same policy inside and outside and for every kind of account, and above all for a hierarchy enforced so
+        that no one controls a higher plane from a lower one, by attack or by abuse of a legitimate process. It grew out
+        of the Active Directory tier model: Tier 0 became the control plane, now including the network where that is the
+        only access control there is; Tier 1 split into the management plane and the data and workload plane; and Tier 2
+        split into user access, which takes in B2B <span class="acro-exp">(Business to Business)</span>, B2C <span class="acro-exp">(Business to Consumer)</span> and public access, and app access.
+        <!-- fact: the enterprise access model places the primary stores of business value in the data/workload plane, the management plane where enterprise IT manages workloads and their infrastructure on-premises, on Azure or a third-party cloud, and the control plane based on centralized enterprise identity systems, often supplemented by network access control for older systems like OT devices; pathways are user access, application access via APIs, and privileged access; it requires enforcing Zero Trust principles on all access, consistent policy across internal and external access and all access methods including users, admins, APIs and service accounts, and enforcing hierarchy to prevent control of higher planes from lower planes via attacks or abuse of legitimate processes; it builds on the AD tier model: Tier 0 expands to become the control plane, including networking where it is the only or best access control option such as legacy OT; Tier 1 splits into the management plane and the data/workload plane; Tier 2 splits into user access, including all B2B, B2C and public access scenarios, and app access for API access pathways; the page says to use the model with the current Microsoft Security Adoption Framework guidance | source: Microsoft Learn, "Enterprise access model", updated 2026-11-10, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>AD tier model</th><th>Enterprise access model</th><th>What it covers</th></tr></thead>
+          <tbody>
+            <tr><td>Tier 0</td><td>Control plane</td><td>Identity and access control for everything, and the network where it is the only control</td></tr>
+            <tr><td rowspan="2">Tier 1</td><td>Management plane</td><td>Enterprise-wide IT management</td></tr>
+            <tr><td>Data and workload plane</td><td>Managing one workload, by IT or by the business unit that owns it</td></tr>
+            <tr><td rowspan="2">Tier 2</td><td>User access</td><td>Employees, partners and customers: B2B, B2C and public access</td></tr>
+            <tr><td>App access</td><td>APIs, and the attack surface they open</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Whatever can change the control plane is part of it.</strong> The server that
+          synchronizes identities, the federation server and the laptop an administrator signs in from all control
+          identity, and each needs the control plane's protection, wherever the inventory says it lives.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Security levels</div>
+      <div class="concept-title">Three Levels, Enterprise, Specialized and Privileged, and Every Role Mapped to One of Them</div>
+      <div class="concept-desc">
+        Microsoft calls privileged access the top security priority at every organization: an attacker who holds it can
+        undermine every other assurance, and human-operated ransomware has made the attack both common and loud, built on
+        credential theft that has grown since the Pass-the-Hash Toolkit of 2008 into a suite of techniques, mostly from
+        Mimikatz. There is no single product that fixes it. The strategy keeps its assurances to three levels, each raising
+        the attacker's cost, and kept simple on purpose, because custom schemes cost more and end up less secure.
+        <strong class="c-cyan">Enterprise</strong> is for every user and every productivity scenario, and the base the
+        other two build on. <strong class="c-cyan">Specialized</strong> is for roles whose compromise would hurt the
+        business: developers of business-critical systems, users of SWIFT terminals, people who see financial results
+        before release, payroll administrators, executives and their assistants, high-impact social media accounts, and
+        administrators of individual high-impact workloads. <strong class="c-cyan">Privileged</strong> is for roles that
+        could easily cause a major incident, typically administrators with rights on most or all enterprise systems. The
+        levels apply to the whole session: the account, the device, any intermediary and the interface.
+        <!-- fact: privileged access should be the top security priority at every organization; an attacker in control of privileged accounts can undermine all other security assurances; human operated ransomware uses privileged access and is loud and disruptive and universally applicable; credential theft attacks grew from pass-the-hash techniques starting with the 2008 Pass-the-Hash Toolkit into a suite of techniques mostly based on Mimikatz; there is no single silver bullet technical solution | source: Microsoft Learn, "Privileged access: Strategy", updated 2024-06-20, fetched and read | checked: 2026-11 -->
+        <!-- fact: the strategy implements a simple three-level system of assurances, enterprise, specialized and privileged, across accounts, devices, intermediaries and interfaces, each level driving up attacker costs; custom solutions create complexity resulting in higher costs and lower security; enterprise suits all enterprise users and productivity scenarios and is the starting point for specialized and privileged; organizations should have documented criteria for specialized and privileged accounts, for example potential business impact over 1 million USD; specialized roles include developers of business critical systems, users of SWIFT terminals, researchers with access to sensitive data, personnel with access to financial reporting prior to public release, payroll administrators, approvers for sensitive business processes, executives and their assistants, high impact social media accounts, and administrators of individual high impact workloads; privileged security is for roles that could easily cause a major incident, typically with administrative permissions on most or all enterprise systems | source: Microsoft Learn, "Privileged access security levels", updated 2020-12-15, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Write the criterion down before naming the roles.</strong> Microsoft's example is a
+          potential business impact over a million dollars. A written threshold settles every argument about whether the
+          payroll administrator is specialized, and a list without one is renegotiated by every role that wants the
+          lighter controls.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Privileged access devices</div>
+      <div class="concept-title">A Session Is Only as Trustworthy as the Device It Starts On, Which Is Why a Privileged Access Workstation Cannot Browse the Web</div>
+      <div class="concept-desc">
+        The clean source principle runs through the whole strategy: an attacker who controls the device can impersonate
+        whoever uses it, or steal their credentials for later, and that undoes every assurance after it, on the account,
+        on intermediaries such as jump servers and on the resource itself. So the device levels follow the security
+        levels. All three are managed by Intune, with a security baseline and Defender for Endpoint. Enterprise and
+        specialized devices allow productivity applications and general web browsing, and a
+        <strong class="c-cyan">privileged access workstation</strong>, a PAW, does not: its browser reaches an approved
+        list of administrative sites and nothing else. Specialized and privileged devices refuse personal enrollment, take
+        away local administrator rights, control which applications run, and install software only through Intune. The
+        hardware is the root of trust: TPM <span class="acro-exp">(Trusted Platform Module)</span> 2.0, BitLocker, UEFI <span class="acro-exp">(Unified Extensible Firmware Interface)</span> Secure Boot, virtualization-based protections and Windows
+        Hello, delivered in a known good state through Windows Autopilot rather than reimaged.
+        <!-- fact: end-to-end Zero Trust security for privileged access requires a strong foundation of device security; an attacker with control of the device can impersonate users on it or steal their credentials, undermining assurances on the account, intermediaries like jump servers, and the resources (the clean source principle); the device profile table for Enterprise, Specialized and Privileged lists all three as managed with a security baseline applied, Defender for Endpoint on all three, deny BYOD enrollment for specialized and privileged, URLs allow most for enterprise and specialized and deny default for privileged, removal of admin rights and applications installed only through management for specialized and privileged, and application execution control (AppLocker) moving from audit to enforced for specialized and enforced for privileged; enterprise and specialized level devices allow productivity applications and general web browsing, but privileged access workstations do not, with browser access limited to a small number of well-known administrative websites; hardware root of trust includes TPM 2.0, BitLocker, UEFI Secure Boot, virtualization and HVCI, Windows Hello, DMA I/O protection and System Guard, deployed with Windows Autopilot from a known good state; the page still calls the management service by its old name, Microsoft Endpoint Manager (MEM), now Microsoft Intune | source: Microsoft Learn, "Securing devices as part of the privileged access story", updated 2026-11-10, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Control</th><th>Enterprise</th><th>Specialized</th><th>Privileged</th></tr></thead>
+          <tbody>
+            <tr><td>Managed by Intune, with a security baseline</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+            <tr><td>Defender for Endpoint</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+            <tr><td>Personal devices refused at enrollment</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+            <tr><td>Web addresses</td><td>Most allowed</td><td>Most allowed</td><td>Denied unless approved</td></tr>
+            <tr><td>Local administrator rights removed</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+            <tr><td>Application control</td><td>No</td><td>Audit, then enforced</td><td>Enforced</td></tr>
+            <tr><td>Software only from Intune</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Give the administrator a second device rather than a second account on the first.</strong>
+          A privileged account used on the laptop that reads email inherits everything that laptop has ever opened; the
+          account is only as clean as the machine it signs in from.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Intermediaries</div>
+      <div class="concept-title">The VPN <span class="acro-exp">(Virtual Private Network)</span>, the Jump Server and the PAM <span class="acro-exp">(Privileged Access Management)</span> Vault Must Keep the Session's Assurances, or They Become the Target</div>
+      <div class="concept-desc">
+        Between the device and the resource there is often an intermediary: a VPN, a jump server, virtual desktops, an
+        access proxy that publishes applications, or a privileged access management service. Each adds a link to the
+        chain, and each must keep the session's assurances or improve them, because attackers go after intermediaries for
+        the credentials stored on them, for the network they reach and for the trust a Zero Trust decision places in them.
+        The attack surface differs: native cloud services such as Privileged Identity Management, Azure Bastion and Entra
+        application proxy expose no operating system to customers or attackers; VPNs and jump servers face the internet
+        and are often neglected, and one unpatched service is enough; and third-party PAM services hosted on premises are
+        a credential away from reach. Jump servers and PAM vaults are the most attractive, with all the eggs in one basket.
+        Before an administrator can sign in at all, the tenant also needs <span class="xref">Break-Glass Accounts — The
+        Ones That Must Work When Everything Else Does Not</span>, which Microsoft wants used from a privileged access
+        workstation too.
+        <!-- fact: intermediaries include VPNs, jump servers, VDI and application publishing through access proxies, and must sustain or improve the Zero Trust assurances of the session; attackers target them to escalate privileges with stored credentials, to get network access, or to exploit trust in the device; native cloud services like Microsoft Entra PIM, Azure Bastion and Microsoft Entra application proxy offer a limited attack surface with no customer access to the underlying operating systems; VPNs and remote desktops or jump servers are frequently exposed to the internet with neglected maintenance, and attackers only need one unpatched service; third-party PIM/PAM services are frequently hosted on-premises or as an IaaS VM; remote desktop or jump servers and third-party PIM/PAM are the most attractive targets, with an all your eggs in one basket dynamic | source: Microsoft Learn, "Securing privileged access intermediaries", updated 2020-12-15, fetched and read | checked: 2026-11 -->
+        <!-- fact: individuals authorized to use emergency access accounts must use a designated, secure workstation or similar client computing environment, such as a privileged access workstation | source: Microsoft Learn, "Manage emergency access admin accounts in Microsoft Entra ID", updated 2026-06-04, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Intermediary</th><th>Attacker opportunity</th><th>What a compromise yields</th></tr></thead>
+          <tbody>
+            <tr><td>Cloud-native: PIM <span class="acro-exp">(Privileged Identity Management)</span>, Azure Bastion, application proxy</td><td>Limited: no operating system to reach</td><td>A connection to one application or server, not the network</td></tr>
+            <tr><td>VPN</td><td>High: internet-facing, often unpatched</td><td>The network</td></tr>
+            <tr><td>Jump server, remote desktop</td><td>High: internet-facing, often neglected</td><td>The network, and the credentials of everyone who used it</td></tr>
+            <tr><td>Third-party PAM, hosted on premises</td><td>Lower exposure, one credential away</td><td>The vault: every credential in it</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Prefer the intermediary with no operating system you have to patch.</strong> A jump
+          server is a server, with its own updates, accounts and cached credentials; a managed service moves that work, and
+          that attack surface, to the provider.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ── TOPIC: OT VS IT & THE PURDUE MODEL ───────────────────────── -->
 <div class="topic" data-reviewed="2026-11">
   <div class="topic-header">
