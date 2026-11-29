@@ -8588,6 +8588,114 @@ POST /token   grant_type=authorization_code
   </div>
 </div>
 
+<!-- ── TOPIC: MICROSOFT ENTRA INTERNET ACCESS ──────────────────────── -->
+<div class="topic" data-reviewed="2026-11">
+  <div class="topic-header">
+    <span class="topic-icon">🌐</span>
+    <span class="topic-name">Microsoft Entra Internet Access — the Identity-Aware Web Gateway, Microsoft Traffic &amp; Universal Tenant Restrictions</span>
+    <span class="topic-badge">SEC • SSE</span>
+    <span class="topic-chev">▶</span>
+  </div>
+  <div class="topic-body">
+    <div class="concept-card">
+      <div class="concept-label">Global Secure Access</div>
+      <div class="concept-title">Global Secure Access Is Microsoft's Security Service Edge, and Traffic Forwarding Profiles Decide What Enters It</div>
+      <div class="concept-desc">
+        Microsoft's Security Service Edge is two products under one name, <strong class="c-cyan">Global Secure
+        Access</strong>: Microsoft Entra Internet Access, for the internet and SaaS <span class="acro-exp">(Software as a Service)</span>, and Microsoft Entra Private Access, for
+        private applications, which <span class="xref">ZTNA — Replacing the VPN, and What Breaks When You Do</span> covers,
+        with Defender for Cloud Apps as the CASB <span class="acro-exp">(Cloud Access Security Broker)</span> beside them. What enters the service is decided by traffic forwarding
+        profiles, evaluated in a fixed order: the Microsoft traffic profile first, then Private Access, then Internet
+        Access, and anything none of them match goes straight out as before. Each profile is assigned to users, groups,
+        devices and device platforms, and when two enabled profiles for the same traffic apply, the client uses the one with
+        the higher priority. Traffic arrives from the Global Secure Access client on the device, or from a remote network
+        such as a branch office. A system profile no administrator sees always carries Microsoft Entra's own
+        authentication traffic, first, whenever any other profile is on. <span class="volatile" data-checked="2026-11">The
+        service is managed in the Microsoft Entra admin center and runs on Microsoft's wide area network, which Microsoft
+        puts at 70 regions and more than 190 edge locations.</span>
+        <!-- fact: Microsoft Entra Internet Access and Microsoft Entra Private Access comprise Microsoft's Security Service Edge (SSE) solution, and Global Secure Access is the unifying term for both and the unified location in the Microsoft Entra admin center; coupled with Microsoft Defender for Cloud Apps as the SaaS-focused CASB; the features are delivered from Microsoft's Wide Area Network, spanning 70 regions and 190+ network edge locations; Internet Access is an identity-based Secure Web Gateway (SWG) acquiring traffic from the desktop client or a remote network such as a branch location | source: Microsoft Learn, "What is Global Secure Access?", updated 2026-04-15, fetched and read | checked: 2026-11 -->
+        <!-- fact: traffic coming through Global Secure Access is evaluated first through the Microsoft access profile, then the Private access profile, and finally the Internet access profile, and traffic that doesn't match isn't forwarded; profiles can be assigned to users, groups, devices and device platforms, and when multiple enabled profiles for the same traffic type apply, only the one with the highest priority is used; the Internet access profile doesn't include destinations available in the Microsoft traffic profile, so both should be enabled for complete coverage; the Microsoft Entra traffic profile is a system profile, not shown in the portal, that handles all authentication and identity-related traffic for Microsoft Entra services, is always on whenever any other profile is active, and has the highest priority in the client policy | source: Microsoft Learn, "Global Secure Access traffic forwarding profiles", updated 2026-09-20, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Order</th><th>Profile</th><th>What it carries</th></tr></thead>
+          <tbody>
+            <tr><td>Always first</td><td>Microsoft Entra traffic</td><td>Sign-in, Graph and certificate validation for Entra itself; a system profile</td></tr>
+            <tr><td>1</td><td>Microsoft traffic</td><td>Exchange Online, SharePoint Online, Teams and other Microsoft services</td></tr>
+            <tr><td>2</td><td>Private Access</td><td>Private applications, through the client</td></tr>
+            <tr><td>3</td><td>Internet Access</td><td>The public internet and SaaS, everything Microsoft's profile does not take</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Turn on the Microsoft traffic profile with Internet Access, not after it.</strong> The
+          Internet Access profile leaves out every destination the Microsoft profile owns, so a gateway enabled alone never
+          sees the mail and file traffic where most data leaves.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Secure web gateway</div>
+      <div class="concept-title">Internet Access Filters the Web by Identity: Filtering Policies, Security Profiles and Conditional Access</div>
+      <div class="concept-desc">
+        <strong class="c-cyan">Microsoft Entra Internet Access</strong> is an identity-centric secure web gateway. Its first
+        control is web content filtering, by web category and by domain name, judged on the URL <span class="acro-exp">(Uniform Resource Locator)</span> for plain HTTP <span class="acro-exp">(HyperText Transfer Protocol)</span> and on the
+        Server Name Indication for HTTPS <span class="acro-exp">(HyperText Transfer Protocol Secure)</span>, with TLS <span class="acro-exp">(Transport Layer Security)</span> inspection for finer categories. Filtering policies are grouped into
+        security profiles, and a security profile is applied by linking it to a Conditional Access policy, so the same
+        site can be open to one group and closed to another, with the user, device, location, risk and compliance signals
+        Conditional Access holds. Inside a profile, policies run in priority order, 100 highest and 65,000 lowest,
+        with gaps of about 100 left for later. A baseline security profile applies to all Internet Access traffic at the
+        lowest priority, as a catch-all, even with no Conditional Access policy linked. Microsoft notes that Defender for
+        Endpoint and Azure Firewall also filter the web; the gateway's additions are identity-aware policy, enforcement at
+        the cloud edge and support for every device platform.
+        <!-- fact: Microsoft Entra Internet Access provides an identity-centric Secure Web Gateway (SWG) for SaaS applications and other Internet traffic; web content filtering is the key introductory feature, controlling access by web categories and FQDNs; for unencrypted HTTP traffic it uses the URL and for HTTPS traffic it uses the Server Name Indication (SNI); filtering policies are grouped into security profiles, which can be linked to Conditional Access policies; within a security profile, policies are enforced by unique priority numbers, 100 highest and 65,000 lowest, with spacing of about 100 recommended; the baseline security profile applies to all traffic even without a Conditional Access policy, at the lowest priority, as a catch-all, and executes even if a Conditional Access policy matches another security profile; similar capabilities exist in Microsoft Defender for Endpoint and Azure Firewall, with Internet Access adding identity-aware policy integration with Microsoft Entra ID, enforcement on the cloud edge, universal support for all device platforms, and TLS inspection for higher fidelity web categorization | source: Microsoft Learn, "Learn about Microsoft Entra Internet Access for all apps", updated 2026-03-12, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Priority</th><th>Policy, in one security profile</th><th>Effect</th></tr></thead>
+          <tbody>
+            <tr><td>100</td><td>Allow one named news site</td><td>That site opens</td></tr>
+            <tr><td>200</td><td>Block the News category</td><td>Every other news site is blocked</td></tr>
+            <tr><td>Lowest</td><td>The baseline security profile</td><td>Applies to everyone's traffic, whatever else matched</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Put the organization-wide blocks in the baseline profile.</strong> It runs for all
+          Internet Access traffic, linked or not, so a user left out of every Conditional Access policy still meets it.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Microsoft traffic and tenant restrictions</div>
+      <div class="concept-title">The Microsoft Traffic Profile Adds a Compliant Network Check and Universal Tenant Restrictions, Which Stop Data Leaving for Another Tenant</div>
+      <div class="concept-desc">
+        The <strong class="c-cyan">Microsoft traffic profile</strong> takes its rules from the Microsoft 365 IP <span class="acro-exp">(Internet Protocol)</span> address and
+        domain list, grouped by workload such as Exchange Online, and each group or rule is set to Forward or Bypass; a new
+        rule arrives forwarding in this profile and bypassed in the Internet Access one. Traffic it carries buys three
+        controls. A Conditional Access policy can require the <strong class="c-cyan">compliant network check</strong>, so
+        an app integrated with Entra ID is reachable only through the organization's own Global Secure Access. Source IP
+        restoration puts the user's real address back into Entra ID's sign-in logs, for detections that depend on it. And
+        <strong class="c-cyan">Universal Tenant Restrictions</strong> apply the tenant restrictions v2 policy on every
+        device with the client or behind a remote network, without a corporate proxy: a user there can sign in only to the
+        tenants the policy allows, which is what stops a personal or a foreign tenant from becoming an exfiltration route.
+        The policy is processed only when an identity from another tenant signs in; members of the home tenant, and guests
+        in it, are not checked against it.
+        <!-- fact: the Microsoft traffic profile derives its traffic forwarding rules from the Microsoft 365 IP and FQDN list, combining related services by traffic category; rules can be set to Forward or Bypass, groups can be enabled or disabled, and traffic available in the Microsoft traffic profile can only be acquired there; a new rule appears in Forward mode in the Microsoft traffic profile and in Bypass mode in the Internet Access profile | source: Microsoft Learn, "Microsoft traffic profile overview", updated 2024-10-11, fetched and read | checked: 2026-11 -->
+        <!-- fact: Internet Access for Microsoft services enables requiring a Compliant Network check in Conditional Access for any Microsoft Entra ID integrated application, Universal Tenant Restrictions to reduce the risk of data exfiltration to unauthorized foreign tenants or personal accounts, and source IP restoration for the Microsoft Entra ID sign-in logs | source: Microsoft Learn, "What is Global Secure Access?", updated 2026-04-15, fetched and read | checked: 2026-11 -->
+        <!-- fact: Universal Tenant Restrictions enhance tenant restrictions v2 (TRv2) by applying tenant restrictions policies to devices with the Global Secure Access client or on a Global Secure Access remote network without steering traffic through a company-managed proxy; users can only sign in to tenants and applications authorized in the TRv2 policy; it requires the Microsoft traffic profile; TRv2 policies are processed only when an identity from a different tenant attempts to sign in, so members of the home tenant and guest users in it are not processed | source: Microsoft Learn, "Turn on Universal Tenant Restrictions", updated 2026-07-29, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Allow the partner tenants by name and block the rest.</strong> Data loss prevention
+          watches what leaves; tenant restrictions decide where a signed-in session may go, and a personal tenant is the
+          destination a content rule most often misses.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ── TOPIC: ZTNA ───────────────────────────────────────────── -->
 <div class="topic" data-reviewed="2026-11">
   <div class="topic-header">

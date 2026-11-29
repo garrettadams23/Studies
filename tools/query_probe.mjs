@@ -884,6 +884,17 @@ const READERS = [
     ["inhibit response function", "", "threat/mitre-attck-framework"],
     ["impair process control", "", "threat/mitre-attck-framework"],
     ["mobile matrix", "", "threat/mitre-attck-framework"],
+    // ── hundred-and-thirty-sixth wave: SC-100's Security Service Edge gap, as a new topic, added before it ──
+    ["entra internet access", "", "sec/microsoft-entra-internet-access-the-identity-aware-web-gatew"],
+    ["global secure access", "", "sec/microsoft-entra-internet-access-the-identity-aware-web-gatew"],
+    ["traffic forwarding profile", "", "sec/microsoft-entra-internet-access-the-identity-aware-web-gatew"],
+    ["web content filtering entra", "", "sec/microsoft-entra-internet-access-the-identity-aware-web-gatew"],
+    ["security profile priority", "", "sec/microsoft-entra-internet-access-the-identity-aware-web-gatew"],
+    ["universal tenant restrictions", "", "sec/microsoft-entra-internet-access-the-identity-aware-web-gatew"],
+    ["tenant restrictions v2", "", "sec/microsoft-entra-internet-access-the-identity-aware-web-gatew"],
+    ["microsoft traffic profile", "", "sec/microsoft-entra-internet-access-the-identity-aware-web-gatew"],
+    ["compliant network check", "", "sec/microsoft-entra-internet-access-the-identity-aware-web-gatew"],
+    ["source ip restoration", "", "sec/microsoft-entra-internet-access-the-identity-aware-web-gatew"],
     // ── fiftieth wave: the product-names class, each name read on its owner's page, added before any edit ──
     ["microsoft configuration manager", "", "endpoint/microsoft-configuration-manager-mecm"],
     ["wdac", "", "endpoint/app-control-for-business-managed-installers-audit-mode-the-a"],
