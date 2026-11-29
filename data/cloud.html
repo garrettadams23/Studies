@@ -6885,6 +6885,100 @@ az role definition list --custom-role-only <span class="kw">false</span> --query
             </div>
           </div>
 
+          <!-- ── TOPIC: AZURE VIRTUAL WAN ─────────────────────────────────── -->
+          <div class="topic" data-reviewed="2026-11">
+            <div class="topic-header">
+              <span class="topic-icon">🕹️</span>
+              <span class="topic-name">Azure Virtual WAN <span class="acro-exp">(Wide Area Network)</span> — Hubs, Scale Units, Route Tables &amp; What Basic Leaves Out</span>
+              <span class="topic-badge">Azure • Networking</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">Hubs and capacity</div>
+                <div class="concept-title">A Hub Is a Microsoft-Managed Network With a Router, and Its Two Kinds of Unit Scale Different Things</div>
+                <div class="concept-desc">
+                  Virtual WAN gathers branches, remote users and virtual networks into hubs that Microsoft runs. A
+                  virtual WAN is the container; each virtual hub inside it is a Microsoft-managed virtual network in
+                  one region, more than one per region if wanted, holding gateways for site-to-site VPN <span class="acro-exp">(Virtual Private Network)</span>, point-to-site
+                  User VPN and ExpressRoute. Branches connect to the hub's gateway rather than to each virtual network,
+                  so the virtual networks need no gateways of their own, and each virtual network connects to only one
+                  hub. Separate virtual WANs never share a hub or talk to each other. There are two types. Basic allows
+                  site-to-site VPN only, with no scaling of its gateways; Standard adds ExpressRoute, User VPN, transit
+                  between virtual networks and between hubs, which are joined in a full mesh, Azure Firewall and
+                  third-party appliances. A Basic WAN can be upgraded to Standard, never back. Two kinds of unit set a
+                  Standard hub's size. Routing infrastructure units size the hub router: the default two carry 3 Gbps
+                  and 2,000 virtual machines across the connected networks, and each extra unit adds 1 Gbps and 1,000
+                  machines, up to the router's 50 Gbps; scaling out can take up to 25 minutes, the router also autoscales
+                  on load, though not instantly, and a single TCP <span class="acro-exp">(Transmission Control Protocol)</span> flow above 1.5 Gbps may suffer whatever the units. A hub accepts at
+                  most 10,000 routes from everything connected to it. Gateway scale units size each gateway, set
+                  separately for site-to-site, User VPN and ExpressRoute: one site-to-site unit is 500 Mbps, on each of
+                  two instances for redundancy. A hub takes about 5 to 7 minutes to create on its own and about 30 with
+                  a gateway, and is billed from creation, gateways or not.
+                  <!-- fact: A virtual WAN is a collection of virtual hubs; virtual WANs are isolated from each other and can't share a hub; a virtual hub is a Microsoft-managed virtual network, the core of the network in a region, with several possible per region, containing VPN, ExpressRoute and point-to-site gateways; on-premises sites connect to the hub gateway rather than to virtual networks, which then need no gateway of their own; one virtual network can connect to only one virtual hub; hubs are connected to each other in a full mesh; Basic Virtual WAN supports site-to-site VPN only, Standard adds ExpressRoute, User VPN (P2S), inter-hub and VNet-to-VNet transit through the hub, Azure Firewall and NVAs; Basic can be upgraded to Standard but Standard can't revert to Basic, and Basic doesn't support adjusting gateway scale units | source: Microsoft Learn, "What is Azure Virtual WAN?", updated 2025-03-26, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Each virtual hub has a router whose capacity is set in routing infrastructure units: the default of 2 supports 3 Gbps aggregate throughput and 2,000 connected VMs, and each additional unit adds 1 Gbps and 1,000 VMs; scaling out can take up to 25 minutes; the router autoscales on spoke VM utilization and data processed, but not instantaneously; traffic may degrade above 1.5 Gbps in a single TCP flow regardless of units; a hub accepts at most 10,000 routes from connected resources; a hub without a gateway takes about 5 to 7 minutes to create and with a gateway about 30 minutes; hub pricing applies once the hub is created, even without gateways | source: Microsoft Learn, "About virtual hub settings", updated 2023-08-24, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Gateway scale units set the aggregate throughput of a virtual hub gateway, configured separately for site-to-site, User VPN and ExpressRoute, and are different from routing infrastructure units, which size the hub router for more VMs; 1 site-to-site scale unit is 500 Mbps on each of two instances created for redundancy | source: Microsoft Learn, "About Virtual WAN gateway settings", updated 2025-03-26, fetched and read | checked: 2026-11 -->
+                  <!-- fact: The virtual hub router manages routing between gateways using BGP and provides transit between connected virtual networks, supporting up to an aggregate throughput of 50 Gbps, for Standard Virtual WAN | source: Microsoft Learn, "About virtual hub routing", updated 2024-12-10, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Unit</th><th>Sizes</th><th>One unit</th></tr></thead>
+                    <tbody>
+                      <tr><td>Routing infrastructure unit</td><td>The hub router: throughput and the machines it can serve</td><td>1 Gbps and 1,000 virtual machines, beyond the default two</td></tr>
+                      <tr><td>Gateway scale unit</td><td>One gateway, set separately per type</td><td>500 Mbps per instance for site-to-site, on two instances</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Set the hub's routing units before the virtual machines arrive.</strong>
+                    Autoscaling is real but not instant, and an added unit can take up to 25 minutes to come into
+                    service, so size the hub for the machines that will connect to it rather than waiting for the
+                    router to catch up.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Hub routing</div>
+                <div class="concept-title">Connections Associate With One Route Table and Propagate to Many, and an NVA <span class="acro-exp">(Network Virtual Appliance)</span> Can Live in the Hub</div>
+                <div class="concept-desc">
+                  A Standard hub routes with route tables and connections. A connection is a VPN site, an ExpressRoute
+                  circuit, a User VPN configuration or a virtual network attached to the hub, and each one has a routing
+                  configuration. It is associated with exactly one route table, which decides where its traffic can go,
+                  and it propagates its routes to one or more route tables, which decides who can reach it; by default
+                  every connection associates with and propagates to the hub's Default route table, and propagating to
+                  the None table propagates nothing. Labels group route tables across hubs, so propagating to the
+                  built-in Default label reaches every hub's Default table at once. A static route in a table beats a
+                  learned one for the same prefix, and a virtual network connection can carry a static route whose next
+                  hop is an appliance in that spoke. Routing intent replaces much of this for security: one Internet
+                  traffic policy and one Private traffic policy per hub, each sending that traffic, branch and virtual
+                  network alike, through Azure Firewall, a firewall appliance or a SaaS <span class="acro-exp">(Software as a Service)</span> security service in the hub.
+                  The appliances that can live inside a hub are a vetted list, deployed as managed applications by
+                  Microsoft and the vendor together, either SD-WAN <span class="acro-exp">(Software Defined Wide Area Network)</span> gateways, next-generation firewalls or both; they are
+                  zone-aware and highly available by default, sized in NVA infrastructure units, and peer with the
+                  hub router like Microsoft's own gateways.
+                  <span class="volatile" data-checked="2026-11">New VMware SD-WAN deployments in a hub were blocked
+                  from the end of June 2026, and Microsoft points new ones at Arista VeloCloud SD-WAN</span>.
+                  <!-- fact: Virtual hub route tables hold routes with names, labels, destination types, prefixes and next hops; the four connection types are VPN connections, ExpressRoute connections, P2S configuration connections and hub virtual network connections; each connection is associated to one route table and propagates routes to one or more route tables, and by default all connections associate and propagate to the Default route table; propagating to the None route table propagates no routes; labels group route tables, and propagating to the built-in Default label applies to the Default route tables of every hub; static routes take precedence over dynamically learned routes for the same prefixes; a virtual network connection can carry static routes with a next hop IP of an NVA in a spoke virtual network; each hub can have at most one Internet Traffic Routing Policy and one Private Traffic Routing Policy, sending traffic through Azure Firewall, a next-generation firewall NVA or a SaaS solution in the hub | source: Microsoft Learn, "About virtual hub routing", updated 2024-12-10, fetched and read | checked: 2026-11 -->
+                  <!-- fact: NVAs in a Virtual WAN hub are deployed as managed applications jointly managed by Microsoft and the vendor, from a list of eligible partners, serving as SD-WAN gateways, firewalls or both; they're availability-zone aware and highly available by default, sized in NVA Infrastructure Units validated by Microsoft and the partner, and peer with the hub router, participating in routing like Microsoft gateways; new deployments of VMware SD-WAN in Virtual WAN are blocked at the end of June 2026, with Arista VeloCloud SD-WAN recommended for new deployments | source: Microsoft Learn, "About NVAs in a Virtual WAN hub", updated 2026-08-27, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>A connection's</th><th>Decides</th><th>How many</th></tr></thead>
+                    <tbody>
+                      <tr><td>Association</td><td>Which routes its own traffic follows</td><td>Exactly one route table</td></tr>
+                      <tr><td>Propagation</td><td>Which route tables learn its routes, and so who can reach it</td><td>One or more, or the None table for none</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Isolate by propagation, not by association.</strong> Two spoke VNets <span class="acro-exp">(Virtual Network)</span>
+                    that must not talk can share a route table to associate with, as long as neither propagates its
+                    routes into it; the route that is never learned is the one that cannot be followed.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- ── TOPIC: AZURE COMPUTE & STORAGE ───────────────────────────── -->
           <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">

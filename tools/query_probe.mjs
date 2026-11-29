@@ -675,6 +675,13 @@ const READERS = [
     ["expressroute gateway sku", "", "cloud/azure-expressroute-a-private-circuit-two-peerings-the-option"],
     ["bfd expressroute failover", "", "cloud/azure-expressroute-a-private-circuit-two-peerings-the-option"],
     ["prefer one expressroute circuit", "", "cloud/azure-expressroute-a-private-circuit-two-peerings-the-option"],
+    // ── hundred-and-thirteenth wave: AZ-700's Virtual WAN gaps, as a new topic, added before it ──
+    ["virtual wan basic vs standard", "", "cloud/azure-virtual-wan-hubs-scale-units-route-tables-what-basic-l"],
+    ["routing infrastructure units", "", "cloud/azure-virtual-wan-hubs-scale-units-route-tables-what-basic-l"],
+    ["virtual hub route table propagation", "", "cloud/azure-virtual-wan-hubs-scale-units-route-tables-what-basic-l"],
+    ["nva in virtual wan hub", "", "cloud/azure-virtual-wan-hubs-scale-units-route-tables-what-basic-l"],
+    ["virtual wan scale unit", "", "cloud/azure-virtual-wan-hubs-scale-units-route-tables-what-basic-l"],
+    ["isolate vnets in virtual wan", "", "cloud/azure-virtual-wan-hubs-scale-units-route-tables-what-basic-l"],
     // ── fiftieth wave: the product-names class, each name read on its owner's page, added before any edit ──
     ["microsoft configuration manager", "", "endpoint/microsoft-configuration-manager-mecm"],
     ["wdac", "", "endpoint/app-control-for-business-managed-installers-audit-mode-the-a"],
