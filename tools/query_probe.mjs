@@ -700,6 +700,13 @@ const READERS = [
     ["front door classic retirement", "", "cloud/azure-application-gateway-front-door-listeners-routing-rules"],
     ["front door private link origin", "", "cloud/azure-application-gateway-front-door-listeners-routing-rules"],
     ["front door caching query string", "", "cloud/azure-application-gateway-front-door-listeners-routing-rules"],
+    // ── hundred-and-sixteenth wave: AZ-700's private access gaps, as a new topic, added before it ──
+    ["private link service alias", "", "cloud/azure-private-link-service-endpoints-private-endpoints-dns-y"],
+    ["private endpoint dns zone", "", "cloud/azure-private-link-service-endpoints-private-endpoints-dns-y"],
+    ["resolve private endpoint from on premises", "", "cloud/azure-private-link-service-endpoints-private-endpoints-dns-y"],
+    ["service endpoint policy", "", "cloud/azure-private-link-service-endpoints-private-endpoints-dns-y"],
+    ["nsg on private endpoint", "", "cloud/azure-private-link-service-endpoints-private-endpoints-dns-y"],
+    ["service endpoint from on premises", "", "cloud/azure-private-link-service-endpoints-private-endpoints-dns-y"],
     // ── fiftieth wave: the product-names class, each name read on its owner's page, added before any edit ──
     ["microsoft configuration manager", "", "endpoint/microsoft-configuration-manager-mecm"],
     ["wdac", "", "endpoint/app-control-for-business-managed-installers-audit-mode-the-a"],

@@ -7263,6 +7263,129 @@ az role definition list --custom-role-only <span class="kw">false</span> --query
             </div>
           </div>
 
+          <!-- ── TOPIC: AZURE PRIVATE LINK & SERVICE ENDPOINTS ────────────── -->
+          <div class="topic" data-reviewed="2026-11">
+            <div class="topic-header">
+              <span class="topic-icon">🔏</span>
+              <span class="topic-name">Azure Private Link &amp; Service Endpoints — Private Endpoints, DNS <span class="acro-exp">(Domain Name System)</span>, Your Own Service &amp; Endpoint Policies</span>
+              <span class="topic-badge">Azure • Networking</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">Private endpoints and DNS</div>
+                <div class="concept-title">A Private Endpoint Is a NIC <span class="acro-exp">(Network Interface Card)</span> in Your Subnet, and DNS Decides Whether Anyone Uses It</div>
+                <div class="concept-desc">
+                  A private endpoint is a network interface with a private IP <span class="acro-exp">(Internet Protocol)</span> address from your own subnet, connected
+                  through Private Link to one resource: a storage account, a Cosmos DB account, a SQL <span class="acro-exp">(Structured Query Language)</span> database, or a
+                  service someone has published with Private Link service. The service comes into the virtual network
+                  rather than the network reaching out to it. What makes clients use it is DNS. Azure publishes a CNAME <span class="acro-exp">(Canonical Name)</span>
+                  for the service's public name pointing at a privatelink name, and a private DNS zone for that
+                  privatelink name, holding the endpoint's A record and linked to the virtual network, is what turns
+                  the answer private; the application's connection string does not change. One zone serves one kind of
+                  service, and records for several services do not belong in the same zone. Inside Azure, workloads ask
+                  Azure DNS at 168.63.129.16, and peered networks just need links to the same zone. On premises is
+                  different, because a query for a private endpoint has to come from a virtual network linked to the
+                  zone: on-premises DNS forwards those names to a forwarder in such a network, a virtual machine running
+                  DNS or Azure Firewall's DNS proxy, or to the DNS Private Resolver, which does the same as a managed
+                  service. Network security groups and user-defined routes ignore private endpoints until the subnet's
+                  private endpoint network policies are turned on, for NSGs, for routes or both. Each private endpoint
+                  adds a /32 route, so a user-defined route meant to send its traffic through a firewall has to be at
+                  least as specific as the virtual network's own address space; a 0.0.0.0/0 route never overrides it.
+                  <!-- fact: A private endpoint is a network interface that uses a private IP address from your virtual network, connecting privately to a service powered by Azure Private Link, such as Azure Storage, Azure Cosmos DB, Azure SQL Database or your own service using Private Link service, bringing the service into your virtual network | source: Microsoft Learn, "What is a private endpoint?", updated 2026-08-11, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Azure creates a CNAME record on public DNS redirecting resolution to the privatelink domain name, which can be overridden with the private endpoint's private IP so existing connection URLs don't change; private DNS zones linked to one Azure service shouldn't be associated with private endpoints of a different service, and records for multiple services shouldn't share a zone | source: Microsoft Learn, "Azure Private Endpoint private DNS zone values", updated 2026-08-11, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Virtual network workloads without a custom DNS server query Azure-provided DNS at 168.63.129.16, which resolves the private DNS zones; peered virtual networks are linked to the same private DNS zone; on-premises workloads resolve private endpoint FQDNs through a DNS forwarder deployed in a virtual network linked to the private DNS zone, a VM running DNS or a managed service like Azure Firewall, because DNS queries for private endpoints must originate from a virtual network linked to the zone, or through Azure Private Resolver | source: Microsoft Learn, "Azure Private Endpoint DNS integration Scenarios", updated 2025-06-25, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Network policy support for private endpoints must be enabled on the subnet for user-defined routes and network security groups to apply, for NSGs, routes or both; a private endpoint propagates a /32 route, and to override it a user-defined route must have a prefix equal to or smaller than the virtual network address space, so a 0.0.0.0/0 route won't override private endpoint routes | source: Microsoft Learn, "Manage network policies for private endpoints", updated 2025-03-25, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>The client is</th><th>How it resolves the private endpoint</th></tr></thead>
+                    <tbody>
+                      <tr><td>In the virtual network</td><td>Azure DNS, 168.63.129.16, through the linked private zone</td></tr>
+                      <tr><td>In a peered network</td><td>The same zone, linked to that network too</td></tr>
+                      <tr><td>On premises</td><td>A conditional forward to a forwarder or the DNS Private Resolver in a linked network</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Check the answer before the route.</strong> When a private endpoint
+                    "doesn't work", the client has often been given the public address, because its question never
+                    reached a network linked to the zone; until it gets the private address back, no route or NSG has
+                    anything to do with it.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Your own service</div>
+                <div class="concept-title">Private Link Service Publishes What Sits Behind Your Standard Load Balancer to Other People's Private Endpoints</div>
+                <div class="concept-desc">
+                  Private Link service is the provider's side of the same arrangement: an application running behind a
+                  Standard load balancer, offered so that consumers can reach it from private endpoints in their own
+                  virtual networks. The service is tied to
+                  one frontend IP configuration of the load balancer, never a Basic one, and takes NAT <span class="acro-exp">(Network Address Translation)</span> IP addresses
+                  from a subnet of the provider's, at least eight recommended. Every consumer's traffic arrives from
+                  those addresses, which keeps the consumers' address space from ever conflicting with the provider's; TCP <span class="acro-exp">(Transmission Control Protocol)</span> proxy
+                  protocol v2 hands the provider the consumer's own connection details when it needs them. Azure gives
+                  the service an alias, a globally unique name to share with consumers instead of the resource ID.
+                  Visibility decides who can find it, by Azure RBAC <span class="acro-exp">(Role-Based Access Control)</span> or a list of subscriptions, auto-approval lists the
+                  subscriptions whose requests are accepted at once, and every other request waits for the provider to
+                  approve or reject it. Consumers can be in any public region and reach the endpoint from their own
+                  network, peered networks, or on premises over VPN <span class="acro-exp">(Virtual Private Network)</span> or ExpressRoute. A Direct Connect variant, in
+                  preview, connects to any privately routable address without a load balancer.
+                  <!-- fact: Private Link service lets a service running behind Azure Standard Load Balancer be accessed privately from consumers' private endpoints in their own VNets; it references a Standard Load Balancer frontend IP configuration (Basic isn't supported) and uses NAT IP addresses from a subnet in the provider's virtual network, at least eight recommended, from which all consumer traffic appears to originate, performing destination-side NAT so source and destination address spaces don't conflict; TCP Proxy V2 lets the provider retrieve consumer connection information; Azure generates a globally unique alias to share with consumers; visibility limits exposure by RBAC permissions or a restricted set of subscriptions, auto-approval approves requests from listed subscriptions automatically, and the provider accepts or rejects other connection requests; it can be accessed from approved private endpoints in any public region, from the same or peered virtual networks and from on premises over private VPN or ExpressRoute; Private Link Service Direct Connect, connecting to any privately routable destination IP without a load balancer, is in public preview | source: Microsoft Learn, "What is Azure Private Link service?", updated 2026-08-10, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Plan the NAT addresses before the first consumer connects.</strong>
+                    Microsoft recommends at least eight, all consumer traffic arrives from them, and they are what the
+                    provider's logs and firewall rules will see, never a consumer's own address unless TCP proxy v2 is
+                    turned on and the service parses it.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Service endpoints</div>
+                <div class="concept-title">A Service Endpoint Lends the Subnet's Identity to a Public Service, and a Policy Narrows It to Named Accounts</div>
+                <div class="concept-desc">
+                  A service endpoint is the older, simpler way in: a setting on a subnet that sends its traffic to a
+                  service such as Storage or SQL over the Azure backbone, with the virtual machines' private addresses
+                  as the source, so the service's firewall can allow that subnet by name instead of by public IP. The
+                  service keeps its public endpoint, and Microsoft now recommends Private Link instead. Two details
+                  catch people. Turning it on switches the subnet's source addresses from public to private, so
+                  firewall rules written for the old public addresses stop matching. And it works only from inside
+                  Azure: traffic from on premises cannot use a service endpoint, where a private endpoint can be reached over
+                  VPN or ExpressRoute. A subnet with a Storage service endpoint reaches every storage account by default.
+                  A service endpoint policy narrows that to the accounts it lists, by subscription, resource group or
+                  individual account, in the same or another tenant, and denies the rest: the defense against copying
+                  data out to an account of the attacker's choosing, which a network security group's Storage service
+                  tag, allowing a whole region of accounts, cannot give. Policies only ever allow, several on one subnet
+                  add together, each peered network needs its own, and a policy makes the subnet's Storage endpoint
+                  global rather than regional. Classic storage accounts cannot be listed.
+                  <!-- fact: Service endpoints provide direct connectivity to Azure services over the backbone and let service resources be secured to virtual networks, with the virtual network's private addresses used as source IP addresses for service traffic instead of public ones, so existing service firewall rules using public IPs stop working; Microsoft recommends Azure Private Link and private endpoints instead; service endpoints are enabled on subnets, only for Resource Manager virtual networks, and can't be used for traffic from on-premises services to Azure services | source: Microsoft Learn, "Azure virtual network service endpoints", updated 2026-07-08, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Service endpoint policies, for Azure Storage, are configured on a subnet with a Storage service endpoint and allowlist storage accounts by subscription, resource group or individual account resource ID, in the same or a different subscription or Entra tenant; without a policy all storage accounts are reachable, with one only those listed and all others denied; NSG service tags allow any account in a region, while endpoint policies restrict to specific accounts against data exfiltration; policies are allow policies, multiple policies on a subnet allow the union, peered virtual networks need their own, applying a policy upgrades the Storage service endpoint scope from regional to global, classic storage accounts aren't supported and RA-GRS secondary access is allowed if the primary is listed | source: Microsoft Learn, "Virtual network service endpoint policies for Azure Storage", updated 2024-04-16, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th></th><th>Service endpoint</th><th>Private endpoint</th></tr></thead>
+                    <tbody>
+                      <tr><td>What appears in your network</td><td>Nothing: a setting on the subnet</td><td>A network interface with a private IP</td></tr>
+                      <tr><td>The service's address</td><td>Still public</td><td>Private, through DNS</td></tr>
+                      <tr><td>From on premises</td><td>No</td><td>Yes, over VPN or ExpressRoute</td></tr>
+                      <tr><td>Scope of access</td><td>The whole service, unless a policy narrows it</td><td>One resource</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">List every dependency before attaching a policy.</strong> A service
+                    endpoint policy denies every storage account it does not name, including the ones a platform
+                    component quietly relies on, so the first symptom of a missed entry is an application failing
+                    somewhere far from the network team.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- ── TOPIC: AZURE COMPUTE & STORAGE ───────────────────────────── -->
           <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
