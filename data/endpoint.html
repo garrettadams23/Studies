@@ -6017,6 +6017,103 @@ Get-NetIPsecMainModeSA</pre>
             </div>
           </div>
 
+          <!-- ── TOPIC: AVD NETWORKING ───────────────────────────────────────── -->
+          <div class="topic" data-reviewed="2026-11">
+            <div class="topic-header">
+              <span class="topic-icon">🛰️</span>
+              <span class="topic-name">Azure Virtual Desktop Networking — DS Shortpath, DS Multipath, QoS <span class="acro-exp">(Quality of Service)</span> &amp; Private Link</span>
+              <span class="topic-badge">AVD • Network</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">The transport, and its new name</div>
+                <div class="concept-title">Every Session Starts as a TCP <span class="acro-exp">(Transmission Control Protocol)</span> Reverse Connection and Moves to UDP <span class="acro-exp">(User Datagram Protocol)</span> If It Can, Over What Microsoft Now Calls Direct Stream</div>
+                <div class="concept-desc">
+                  Microsoft now brands the streaming stack behind Windows 365 and Azure Virtual Desktop
+                  <strong class="c-cyan">Direct Stream</strong>, a change announced at Ignite 2026, so the features the
+                  AZ-140 study guide calls RDP <span class="acro-exp">(Remote Desktop Protocol)</span> Shortpath and RDP Multipath appear in current documentation as DS
+                  Shortpath and DS Multipath, <span class="volatile" data-checked="2026-11">with the RDP labels left in
+                  the Intune admin center and the Azure portal during the transition</span>. A connection begins with a TCP-based reverse connect transport, which works
+                  through almost any network, then tries UDP: if UDP succeeds the TCP connection is dropped, and if not,
+                  TCP carries the session. <strong class="c-cyan">DS Shortpath</strong> is that UDP transport, built on
+                  Microsoft's Universal Rate Control Protocol, which adds active monitoring of network conditions to UDP,
+                  for more consistent latency and higher throughput. On a managed network, ExpressRoute private peering
+                  or a VPN <span class="acro-exp">(Virtual Private Network)</span>, the client reaches the session host directly, either through a listener and an inbound port
+                  opened on each session host or through STUN with no inbound port at all; on a public network it
+                  connects through STUN directly or, failing that, through a TURN relay. Both public routes are
+                  generally available, in Azure and in Azure Government.
+                  <!-- fact: the streaming stack powering Windows 365 and Azure Virtual Desktop is now branded as Direct Stream, announced at Ignite 2026, and Microsoft's documentation retains RDP terminology where it still appears in the Microsoft Intune admin center and Azure portal during the transition | source: Microsoft Learn, "Azure Private Link with Azure Virtual Desktop", updated 2026-02-23, fetched and read | checked: 2026-11 -->
+                  <!-- fact: DS Shortpath establishes a UDP-based transport between Windows App or the Remote Desktop app and a session host; by default Direct Stream begins a TCP-based reverse connect transport, then tries UDP, dropping TCP if UDP succeeds and otherwise keeping TCP as the fallback; UDP offers better reliability and more consistent latency, TCP reverse connect the best compatibility; for managed networks, such as ExpressRoute private peering or a site-to-site or point-to-site VPN, connections are direct UDP with the DS Shortpath listener and an inbound port allowed on each session host, or direct UDP using STUN with no inbound ports required; for public networks, connections are direct UDP using STUN or, next in order of preference, relayed UDP using TURN; the transport is based on the Universal Rate Control Protocol, which enhances UDP with active monitoring of network conditions; DS Shortpath for public networks via STUN and TURN is generally available in Azure and Azure Government | source: Microsoft Learn, "DS Shortpath for Azure Virtual Desktop", updated 2026-10-23, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Expect UDP, plan for TCP.</strong> A session that cannot open UDP still works
+                    over the reverse connection; it only loses the latency and throughput Shortpath adds, which makes a
+                    blocked UDP path the first thing to rule out when a desktop feels slow.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Multipath and QoS</div>
+                <div class="concept-title">DS Multipath Keeps Backup Paths Ready, and QoS Marks the Packets on the Networks You Manage</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">DS Multipath</strong> needs no configuration beyond an environment that supports
+                  DS Shortpath. Interactive Connectivity Establishment discovers several routes, UDP over STUN and TURN
+                  beside redundant TCP reverse connect paths, keeps the best one active and the others on standby,
+                  switches when the active one degrades, and reconnects by itself once a lost network comes back.
+                  <strong class="c-cyan">QoS</strong> applies only to DS Shortpath on managed networks, never to the
+                  reverse connect transport: a Group Policy has session hosts insert a DSCP <span class="acro-exp">(Differentiated Services Code Point)</span> marker in their packets' IP <span class="acro-exp">(Internet Protocol)</span>
+                  headers, and the network is configured to put marked traffic in a higher-priority queue, which Microsoft
+                  strongly recommends for networks whose links span continents, where bandwidth is scarcer than on the
+                  LAN <span class="acro-exp">(Local Area Network)</span>. On a managed network the same transport can also cap each session's outbound traffic with a
+                  throttle rate.
+                  <!-- fact: DS Multipath improves session stability by monitoring multiple network paths and selecting the most reliable, with no configuration changes needed beyond supporting DS Shortpath; ICE discovers and evaluates multiple DS Shortpath routes using UDP over STUN and TURN, with redundant TCP-based reverse connect paths; backup paths remain on standby and the session switches to the next best path if the active one becomes unstable or fails; if all paths are lost the system attempts to reconnect once connectivity is restored | source: Microsoft Learn, "Use DS Multipath to improve connection reliability to Azure Virtual Desktop", updated 2026-10-23, fetched and read | checked: 2026-11 -->
+                  <!-- fact: QoS policies apply when DS Shortpath for managed networks is enabled and are not supported for the reverse connect transport; a Group Policy Object can direct session hosts to insert a DSCP marker in IP packet headers, and network devices can put marked traffic in a separate, higher-priority queue; QoS is strongly recommended for networks with links that span continents, because their bandwidth is limited compared to the LAN | source: Microsoft Learn, "Implement Quality of Service (QoS) for Azure Virtual Desktop", updated 2021-10-18, fetched and read | checked: 2026-11 -->
+                  <!-- fact: for managed networks, DS Shortpath supports QoS priority through DSCP marks and allows limiting outbound network traffic by specifying a throttle rate for each session | source: Microsoft Learn, "DS Shortpath for Azure Virtual Desktop", updated 2026-10-23, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Mark packets only where you own the network.</strong> A DSCP marker means
+                    nothing to the internet; on a managed WAN <span class="acro-exp">(Wide Area Network)</span> it is what keeps a desktop session ahead of a file copy.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Private Link</div>
+                <div class="concept-title">Private Link for Azure Virtual Desktop Takes Three Kinds of Endpoint: One Global, One per Workspace, One per Host Pool</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Azure Private Link</strong> keeps Azure Virtual Desktop's traffic on the
+                  Microsoft network: users reach the virtual network over a VPN or ExpressRoute, and private endpoints
+                  carry the service's traffic from there. The service has three workflows, each with its own
+                  sub-resource. Initial feed discovery, which finds every workspace assigned to a user, uses the global
+                  sub-resource, and only one such private endpoint can exist across an entire Azure Virtual Desktop
+                  deployment. Feed download, the connection details for a user's application groups, uses the feed
+                  sub-resource, one endpoint per workspace. Connections to host pools, from clients and from session
+                  hosts alike, use the connection sub-resource, one endpoint per host pool. A design can make every part
+                  private, or keep initial feed discovery on public routes and leave the global endpoint out.
+                  <!-- fact: Azure Private Link with Azure Virtual Desktop keeps traffic between the virtual network and the service on the Microsoft network through private endpoints, with users connecting to the virtual network over a VPN or ExpressRoute; three workflows use private endpoints: initial feed discovery, which discovers all workspaces assigned to a user, through the global sub-resource of a workspace, with only one such private endpoint for all Azure Virtual Desktop deployments; feed download through the feed sub-resource, one per workspace; and connections to host pools, for clients and session hosts, through the connection sub-resource, one per host pool; supported scenarios include all parts private, or feed download and connections private with initial feed discovery on public routes, where the global endpoint isn't required | source: Microsoft Learn, "Azure Private Link with Azure Virtual Desktop", updated 2026-02-23, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Workflow</th><th>Sub-resource</th><th>How many</th></tr></thead>
+                    <tbody>
+                      <tr><td>Initial feed discovery</td><td>global</td><td>One for the whole deployment</td></tr>
+                      <tr><td>Feed download</td><td>feed</td><td>One per workspace</td></tr>
+                      <tr><td>Connections to host pools</td><td>connection</td><td>One per host pool</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Create the global endpoint once, where every client can resolve it.</strong>
+                    It serves the whole deployment, so it belongs in the network every user's DNS <span class="acro-exp">(Domain Name System)</span> can reach.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
 <div class="topic" data-reviewed="2026-11">
   <!-- ── TOPIC: MSI, EXE & .INTUNEWIN ─────────────────────────────── -->
   <div class="topic-header">

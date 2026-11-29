@@ -796,6 +796,17 @@ const READERS = [
     ["session host", "", "endpoint/azure-virtual-desktop-host-pools-pooled-vs-personal-load-bal"],
     ["per-user access pricing", "", "endpoint/azure-virtual-desktop-host-pools-pooled-vs-personal-load-bal"],
     ["avd licensing windows server", "", "endpoint/azure-virtual-desktop-host-pools-pooled-vs-personal-load-bal"],
+    // ── hundred-and-twenty-seventh wave: AZ-140's network gap, as a new topic, added before it ──
+    ["rdp shortpath", "", "endpoint/azure-virtual-desktop-networking-ds-shortpath-ds-multipath-q"],
+    ["ds shortpath", "", "endpoint/azure-virtual-desktop-networking-ds-shortpath-ds-multipath-q"],
+    ["direct stream", "", "endpoint/azure-virtual-desktop-networking-ds-shortpath-ds-multipath-q"],
+    ["rdp multipath", "", "endpoint/azure-virtual-desktop-networking-ds-shortpath-ds-multipath-q"],
+    ["ds multipath", "", "endpoint/azure-virtual-desktop-networking-ds-shortpath-ds-multipath-q"],
+    ["shortpath stun turn", "", "endpoint/azure-virtual-desktop-networking-ds-shortpath-ds-multipath-q"],
+    ["qos dscp shortpath", "", "endpoint/azure-virtual-desktop-networking-ds-shortpath-ds-multipath-q"],
+    ["reverse connect transport", "", "endpoint/azure-virtual-desktop-networking-ds-shortpath-ds-multipath-q"],
+    ["private link azure virtual desktop", "", "endpoint/azure-virtual-desktop-networking-ds-shortpath-ds-multipath-q"],
+    ["private endpoint feed workspace", "", "endpoint/azure-virtual-desktop-networking-ds-shortpath-ds-multipath-q"],
     // ── fiftieth wave: the product-names class, each name read on its owner's page, added before any edit ──
     ["microsoft configuration manager", "", "endpoint/microsoft-configuration-manager-mecm"],
     ["wdac", "", "endpoint/app-control-for-business-managed-installers-audit-mode-the-a"],
