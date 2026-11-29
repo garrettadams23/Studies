@@ -3394,6 +3394,38 @@ Get-MgContext | Select-Object Account, Scopes</pre>
         </div>
       </div>
     </div>
+    <div class="concept-card">
+      <div class="concept-label">Decentralized identity</div>
+      <div class="concept-title">Verified ID Lets a Partner Prove a Fact About a Person Without a Guest Account</div>
+      <div class="concept-desc">
+        B2B makes a partner's user a guest in the tenant. <strong class="c-cyan">Microsoft Entra Verified ID</strong>
+        takes another route: an issuer, such as an employer, signs a <strong class="c-cyan">verifiable credential</strong>,
+        a set of claims about a subject; the subject keeps it in a wallet and presents it to a verifier, which checks the
+        issuer's signature without an account in anyone's tenant. It is built on open standards, the W3C <span class="acro-exp">(World Wide Web Consortium)</span>'s Decentralized
+        Identifiers and Verifiable Credentials and the Decentralized Identity Foundation's specifications. A decentralized
+        identifier, a DID, is a globally unique identifier its owner creates and controls, linked to public keys and
+        service endpoints in a DID document; Microsoft supports the did:web trust system, which borrows its trust from a
+        web domain's existing reputation. Microsoft Authenticator is the wallet, and the Verified ID service issues and
+        verifies credentials through a REST <span class="acro-exp">(Representational State Transfer)</span> API <span class="acro-exp">(Application Programming Interface)</span>. Microsoft's own example is an employer issuing proof of employment, which
+        a retailer offering staff discounts accepts.
+        <!-- fact: Microsoft Entra Verified ID implements W3C Decentralized Identifiers, W3C Verifiable Credentials, DIF Sidetree, DIF Well Known DID Configuration, DIF DID-SIOP and DIF Presentation Exchange; DIDs are user-generated, self-owned, globally unique identifiers rooted in decentralized trust systems, linked to DPKI metadata in JSON documents containing public key material, authentication descriptors and service endpoints; verifiable credentials are data objects of claims made by the issuer about a subject, with the issuer's DID producing a digital signature as evidence; Microsoft supports the did:web trust system, a permission-based model using a web domain's existing reputation; Microsoft Authenticator is the DID user agent and wallet; the Verified ID service is an issuance and verification service in Azure with a REST API; the sample scenario has an employer issue a proof of employment credential that a company offering employee discounts accepts | source: Microsoft Learn, "Introduction to Microsoft Entra Verified ID", updated 2025-06-25, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th></th><th>B2B guest</th><th>Verified ID credential</th></tr></thead>
+          <tbody>
+            <tr><td>What the partner holds</td><td>An account in your tenant</td><td>A signed credential in a wallet</td></tr>
+            <tr><td>Who checks it</td><td>Entra ID, at every sign-in</td><td>The verifier, by the issuer's signature</td></tr>
+            <tr><td>Fits</td><td>Continuing access to apps and files</td><td>Proving a fact: employment, a qualification, a checked identity</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Issue a credential when the partner needs a fact, and a guest account when they need
+          access.</strong> A guest created only to prove someone works somewhere is an account to review and remove for
+          years after the one check it existed for.
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 

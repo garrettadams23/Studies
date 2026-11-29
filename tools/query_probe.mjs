@@ -895,6 +895,17 @@ const READERS = [
     ["microsoft traffic profile", "", "sec/microsoft-entra-internet-access-the-identity-aware-web-gatew"],
     ["compliant network check", "", "sec/microsoft-entra-internet-access-the-identity-aware-web-gatew"],
     ["source ip restoration", "", "sec/microsoft-entra-internet-access-the-identity-aware-web-gatew"],
+    // ── hundred-and-thirty-seventh wave: SC-100's last three gaps, as cards, added before them ──
+    ["entra verified id", "", "m365/external-collaboration-guests-b2b-the-lifecycle-nobody-owns"],
+    ["decentralized identifiers", "", "m365/external-collaboration-guests-b2b-the-lifecycle-nobody-owns"],
+    ["verifiable credentials", "", "m365/external-collaboration-guests-b2b-the-lifecycle-nobody-owns"],
+    ["did web trust system", "", "m365/external-collaboration-guests-b2b-the-lifecycle-nobody-owns"],
+    ["cloud infrastructure entitlement management", "", "cloud/microsoft-defender-for-cloud-foundational-vs-defender-cspm-t"],
+    ["ciem defender for cloud", "", "cloud/microsoft-defender-for-cloud-foundational-vs-defender-cspm-t"],
+    ["entra permissions management", "", "cloud/microsoft-defender-for-cloud-foundational-vs-defender-cspm-t"],
+    ["infrastructure encryption", "", "cloud/azure-security-defender-key-vault-sentinel"],
+    ["double encryption", "", "cloud/azure-security-defender-key-vault-sentinel"],
+    ["macsec azure", "", "cloud/azure-security-defender-key-vault-sentinel"],
     // ── fiftieth wave: the product-names class, each name read on its owner's page, added before any edit ──
     ["microsoft configuration manager", "", "endpoint/microsoft-configuration-manager-mecm"],
     ["wdac", "", "endpoint/app-control-for-business-managed-installers-audit-mode-the-a"],

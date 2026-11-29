@@ -5713,6 +5713,34 @@ az account set <span class="var">--subscription</span> <span class="str">"Prod"<
                   </div>
                 </div>
               </div>
+              <div class="concept-card">
+                <div class="concept-label">Double encryption</div>
+                <div class="concept-title">Double Encryption Stacks Two Independent Layers, One Key Yours and One Microsoft's, and Storage Must Ask for It at Creation</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Double encryption</strong> puts two independent layers on the data, so one configuration
+                  error, one flawed implementation or one compromised key does not expose the data. At rest, Azure's two
+                  layers are encryption with a customer-managed key, brought into Key Vault or generated there, over
+                  <strong class="c-cyan">infrastructure encryption</strong> with platform-managed keys: separate keys from
+                  independent hierarchies, managed by different operators, the customer at the service level and Microsoft at
+                  the infrastructure level. In Azure Storage, the service level is 256-bit AES <span class="acro-exp">(Advanced Encryption Standard)</span> with Microsoft-managed or
+                  customer-managed keys, in Key Vault or Managed HSM, and infrastructure encryption adds a second 256-bit AES
+                  layer with its own Microsoft-managed key and a different algorithm. It is chosen when a general-purpose v2,
+                  premium block blob or premium page blob account, or an encryption scope, is created, and it cannot be
+                  turned on or off afterwards; Microsoft recommends it where compliance requires double encryption and
+                  expects little benefit elsewhere. In transit, TLS <span class="acro-exp">(Transport Layer Security)</span> 1.2 is the default between cloud services and
+                  customers, and traffic between datacenters is also encrypted on the network hardware with MACsec, IEEE <span class="acro-exp">(Institute of Electrical and Electronics Engineers)</span>
+                  802.1AE, on by default within and between regions.
+                  <!-- fact: double encryption uses two or more independent layers of encryption to protect against configuration errors, algorithm implementation errors and compromise of a single key; for data at rest the layers are encryption at rest with customer-managed keys (bring your own key into Key Vault or generate keys there) and infrastructure encryption with platform-managed keys, using separate keys from independent key hierarchies managed by different operators; in transit, TLS 1.2 is the default between cloud services and customers, and MACsec (IEEE 802.1AE) data-link encryption applies point to point on network hardware for traffic between datacenters, on by default for all Azure traffic within or between regions | source: Microsoft Learn, "Double encryption", updated 2026-04-02, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Azure Storage encrypts all data at the service level with 256-bit AES, FIPS 140-2 compliant, with Microsoft-managed or customer-managed keys in Azure Key Vault or Key Vault Managed HSM; infrastructure encryption adds 256-bit AES at the infrastructure level with a separate Microsoft-managed key and a different algorithm; it can be enabled for a storage account or an encryption scope, must be configured when the account is created and can't be enabled or disabled afterwards, and the account must be general-purpose v2, premium block blob or premium page blob; it is recommended where doubly encrypting data is necessary for compliance, and for most other scenarios there is unlikely to be a benefit | source: Microsoft Learn, "Enable infrastructure encryption for double encryption of data", updated 2025-01-23, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Settle infrastructure encryption before the account exists.</strong> A
+                    requirement discovered after go-live means a new account and a copy of every byte, so the compliance
+                    question belongs in the design review, not the audit.
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -5843,6 +5871,32 @@ az account set <span class="var">--subscription</span> <span class="str">"Prod"<
                     <strong class="c-amber">Fix the choke points first.</strong> Fixing a node where several attack
                     paths meet can close all of them at once, an order of work the secure score's list of
                     recommendations does not show.
+                  </div>
+                </div>
+              </div>
+              <div class="concept-card">
+                <div class="concept-label">Permissions</div>
+                <div class="concept-title">Defender CSPM Carries Cloud Infrastructure Entitlement Management: Who Can Reach What, Across Three Clouds, Against What They Use</div>
+                <div class="concept-desc">
+                  Defender CSPM includes <strong class="c-cyan">cloud infrastructure entitlement management</strong>, CIEM:
+                  it discovers human and non-human identities across Azure, AWS and GCP, Entra ID users, groups and service
+                  principals, AWS IAM <span class="acro-exp">(Identity and Access Management)</span> users, roles and groups, and Google Cloud users, groups and service accounts, and
+                  compares what each is allowed to do with what it uses. It evaluates effective permissions, so the question
+                  is what an identity can reach, not which role it holds, and its recommendations remove inactive, guest or
+                  blocked accounts that still have access, confine administrative rights to a defined set of users,
+                  right-size permissions by actual usage, and require MFA <span class="acro-exp">(Multi-Factor Authentication)</span> for IAM users. Over-privileged identities join the
+                  attack paths, such as a service principal whose rights lead from a compromised resource to a sensitive
+                  database, and Cloud Security Explorer answers who can reach a given resource.
+                  <span class="volatile" data-checked="2026-11">Microsoft has deprecated Entra Permissions Management, its
+                  separate CIEM product, and says the deprecation does not affect the CIEM capabilities in Defender for
+                  Cloud.</span>
+                  <!-- fact: Defender for Cloud includes native cloud infrastructure entitlement management (CIEM) capabilities in the Defender CSPM plan to discover, assess and manage identity and access risks across Azure, AWS and GCP, enforcing least privilege for human and non-human identities; supported identities are Microsoft Entra ID users, groups and service principals, AWS IAM users, roles and groups, and Google Cloud IAM users, groups and service accounts; it evaluates effective permissions; recommendations include removing inactive, guest or blocked accounts with access, limiting administrative privileges to a defined set of users, right-sizing overprovisioned identities based on actual usage, and enforcing MFA and strong password policies for IAM users; it correlates identity risks with attack path analysis, for example a service principal with excessive rights allowing lateral movement to a sensitive database; Cloud Security Explorer queries identities with access to resources, and there is a CIEM workbook; the deprecation of Microsoft Entra Permissions Management doesn't affect existing CIEM capabilities in Defender for Cloud | source: Microsoft Learn, "Cloud infrastructure entitlement management (CIEM)", updated 2025-07-15, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Right-size by what an identity used, not by what its role is called.</strong>
+                    A service principal granted Contributor for one deployment years ago still has it; usage data is
+                    the evidence that lets the change go through review.
                   </div>
                 </div>
               </div>
