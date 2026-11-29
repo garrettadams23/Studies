@@ -862,6 +862,17 @@ const READERS = [
     ["paw web browsing", "", "sec/privileged-access-strategy-the-enterprise-access-model-secur"],
     ["jump server attack surface", "", "sec/privileged-access-strategy-the-enterprise-access-model-secur"],
     ["human operated ransomware privileged access", "", "sec/privileged-access-strategy-the-enterprise-access-model-secur"],
+    // ── hundred-and-thirty-fourth wave: SC-100's exposure gap, as a new topic, added before it ──
+    ["security exposure management", "", "sec/microsoft-security-exposure-management-attack-paths-choke-po"],
+    ["choke point exposure management", "", "sec/microsoft-security-exposure-management-attack-paths-choke-po"],
+    ["critical assets crown jewels", "", "sec/microsoft-security-exposure-management-attack-paths-choke-po"],
+    ["enterprise exposure graph", "", "sec/microsoft-security-exposure-management-attack-paths-choke-po"],
+    ["defender easm", "", "sec/microsoft-security-exposure-management-attack-paths-choke-po"],
+    ["external attack surface management", "", "sec/microsoft-security-exposure-management-attack-paths-choke-po"],
+    ["discovery seeds", "", "sec/microsoft-security-exposure-management-attack-paths-choke-po"],
+    ["security initiatives target score", "", "sec/microsoft-security-exposure-management-attack-paths-choke-po"],
+    ["continuous threat exposure management", "", "sec/microsoft-security-exposure-management-attack-paths-choke-po"],
+    ["blast radius attack path", "", "sec/microsoft-security-exposure-management-attack-paths-choke-po"],
     // ── fiftieth wave: the product-names class, each name read on its owner's page, added before any edit ──
     ["microsoft configuration manager", "", "endpoint/microsoft-configuration-manager-mecm"],
     ["wdac", "", "endpoint/app-control-for-business-managed-installers-audit-mode-the-a"],

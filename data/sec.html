@@ -6297,6 +6297,129 @@ factory.setXIncludeAware(<span class="kw">false</span>);</pre>
   </div>
 </div>
 
+<!-- ── TOPIC: MICROSOFT SECURITY EXPOSURE MANAGEMENT ───────────────── -->
+<div class="topic" data-reviewed="2026-11">
+  <div class="topic-header">
+    <span class="topic-icon">🧿</span>
+    <span class="topic-name">Microsoft Security Exposure Management — Attack Paths, Choke Points, Initiatives &amp; Defender EASM</span>
+    <span class="topic-badge">SEC • Exposure</span>
+    <span class="topic-chev">▶</span>
+  </div>
+  <div class="topic-body">
+    <div class="concept-card">
+      <div class="concept-label">Exposure Management</div>
+      <div class="concept-title">Exposure Management Puts Endpoints, Identities, Cloud and the Internet-Facing Edge on One Graph, and Works From the Assets That Matter Most</div>
+      <div class="concept-desc">
+        <strong class="c-cyan">Microsoft Security Exposure Management</strong> gives one view of security posture across
+        endpoints, identities, cloud resources and the external attack surface. Its enterprise exposure graph gathers what
+        Microsoft's own products see, and, through Defender for Cloud, Azure, AWS <span class="acro-exp">(Amazon Web Services)</span> and GCP <span class="acro-exp">(Google Cloud Platform)</span>, with connectors for other
+        vendors' tools such as ServiceNow's CMDB <span class="acro-exp">(Configuration Management Database)</span>, Tenable, Qualys and Rapid7; Microsoft aligns it with Gartner's
+        Continuous Threat Exposure Management approach. It is meant for security and compliance administrators, security
+        operations, security architects and the CISO <span class="acro-exp">(Chief Information Security Officer)</span>, and it starts from critical assets: a catalog of predefined
+        classifications marks domain controllers, file servers, databases with sensitive data, groups such as Power Users,
+        roles such as Privileged Role Administrator, and cloud resources as critical, and an organization adds its own
+        crown jewels by custom query or by hand. Posture policies decide which recommendations are evaluated where,
+        starting from a Microsoft-managed baseline, and exemptions record false positives, risks covered by another
+        control and accepted risks. <span class="volatile" data-checked="2026-11">It runs in the Defender portal, in
+        Microsoft's public cloud only, not in national or sovereign clouds, and its overview splits the work into Resolve
+        Now, prioritized fixes for internet-exposed and business-critical assets, and Monitor Exposure.</span>
+        <!-- fact: Microsoft Security Exposure Management provides a unified view of security posture across endpoints, cloud resources and external attack surfaces; with Defender for Cloud integrated in the Defender portal it aggregates signals from Azure, AWS and GCP alongside on-premises signals; its unified exposure graph covers devices, identities, cloud assets and external attack surfaces and aligns with Gartner's Continuous Threat Exposure Management (CTEM) approach; it is available in Public Cloud only, not in national or sovereign clouds; it is aimed at security and compliance admins, SecOps and partner teams, security architects, and CISOs; the Overview dashboard organizes work around Resolve Now, prioritized items across Patch, Mitigate and Fix focused on internet-exposed and business-critical assets, and Monitor Exposure; connectors consolidate third-party data including ServiceNow CMDB, Tenable, Qualys and Rapid7; posture policies define which recommendations are evaluated and where, starting with the Microsoft-managed MDC Baseline Policy, and exemptions exclude false positives, risks covered by another control or accepted risks | source: Microsoft Learn, "What is Microsoft Security Exposure Management?", updated 2026-11-10, fetched and read | checked: 2026-11 -->
+        <!-- fact: predefined critical asset classifications include critical cyber-security assets such as file servers and domain controllers, databases with sensitive data, identity groups such as Power Users, user roles like Privileged Role Administrator, cloud resources from Azure, AWS and GCP, and external assets from third-party integrations; critical assets are identified automatically, with custom queries for the organization's crown jewels, or manually, and appear with a crown indicator | source: Microsoft Learn, "Overview of critical asset management", updated 2025-07-30, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Classify the critical assets before reading a single attack path.</strong> Every path
+          ends at an asset someone marked critical; with only the predefined list, the graph protects domain controllers
+          and misses the payment database nobody tagged.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Attack paths</div>
+      <div class="concept-title">An Attack Path Runs From an Entry Point to a Critical Asset, and a Choke Point Is Where Many of Them Meet</div>
+      <div class="concept-desc">
+        An <strong class="c-cyan">attack path</strong> combines assets and techniques into the route an attacker could take
+        from an entry point to a critical asset, generated by simulating attacks over data from Defender for Endpoint,
+        Defender Vulnerability Management and Defender for Cloud. The paths move with the environment: a new asset, a
+        changed configuration, a user signing in to a machine or joining a group, or new segmentation all change them, and
+        a page can be empty, since the list favors imminent threats over exploration and is only as good as the data and
+        the critical assets behind it. Paths cross from on premises into the cloud. A <strong class="c-cyan">choke
+        point</strong> is a node where many paths converge on their way to critical assets, and the blast radius view shows
+        what its compromise would reach next. Defender for Cloud keeps its own attack path analysis for cloud-only
+        environments, which <span class="xref">Microsoft Defender for Cloud — Foundational vs Defender CSPM, the Workload
+        Plans &amp; Regulatory Compliance</span> covers.
+        <!-- fact: attack paths combine assets and techniques to show end-to-end paths attackers can create from an entry point to critical assets; Security Exposure Management generates them by simulating attack scenarios over data from Defender for Endpoint, Defender Vulnerability Management and Defender for Cloud; the number of attack paths fluctuates with changes such as adding or removing assets, configuration updates, a user logging on or off a machine, a user added to or removed from a group, and new network segmentation; the page may be empty as the experience focuses on imminent threats, and paths may not be representative without workload licenses or fully defined critical assets; choke points are nodes where multiple attack paths converge, and blast radius shows how the compromise of one asset could affect others; Defender for Cloud in the Azure portal has a dedicated attack path analysis experience for cloud-only environments, while this one covers endpoints, cloud and hybrid | source: Microsoft Learn, "Work with attack paths", updated 2026-05-14, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Fix the choke point, not the path.</strong> Closing one path leaves its neighbors;
+          removing the permission or the cached credential where twenty paths meet closes twenty, and the blast radius
+          view is how to show it.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Initiatives</div>
+      <div class="concept-title">Initiatives Turn Posture Into Projects With a Score, a Target and a Trend</div>
+      <div class="concept-desc">
+        Exposure insights gather posture data into <strong class="c-cyan">security initiatives</strong>, each a project
+        with an all-up score, a target score the organization sets, the critical assets it affects, metrics and the
+        recommendations that move them, and a 14-day trend with its history. There are workload initiatives, for
+        endpoints, identity and cloud; horizontal threat initiatives, such as ransomware protection and business email
+        compromise; threat analytics initiatives, built from Microsoft's own threat reports; a Zero Trust initiative,
+        aligned with the Zero Trust adoption framework in <span class="xref">Microsoft's Security Frameworks — MCRA, the
+        Cloud Security Benchmark &amp; the Security Adoption Framework</span>; and an external attack surface management
+        initiative, which can assess the exposure of a vendor as well as the organization's own.
+        <!-- fact: exposure insights aggregate posture data into security initiatives; initiatives include workload initiatives for domains such as endpoints, identity and cloud assets, horizontal threat initiatives such as ransomware protection or business email compromise - financial fraud, threat analytics initiatives based on Microsoft threat analytics reports, a Zero Trust initiative aligned with the Zero Trust adoption framework, and an external attack surface management initiative assessing the organization's or a vendor's external attack surface; each initiative has an all-up score, a target score indicator, the number of critical assets affected, metrics and recommendations | source: Microsoft Learn, "Exposure insights overview", updated 2025-07-30, fetched and read | checked: 2026-11 -->
+        <!-- fact: an initiative page shows a 14 day change trend, the current score, a custom target score the organization can set, associated security recommendations, metrics with trends and drift, history of score changes and related threats | source: Microsoft Learn, "Review security initiatives", updated 2025-07-30, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Set the target score before the first review, not after it.</strong> A target chosen
+          once the current score is known tends to sit just above it; one chosen from the risk the business accepts says
+          how far there is to go.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Defender EASM</div>
+      <div class="concept-title">Defender EASM Finds the Internet-Facing Estate Nobody Listed, Starting From a Few Seeds</div>
+      <div class="concept-desc">
+        <strong class="c-cyan">Microsoft Defender External Attack Surface Management</strong>, Defender EASM, maps the
+        attack surface from outside, the way an attacker sees it, and is what <span class="xref">Mapping Your Own Attack
+        Surface — Domains, Certificates, Cloud, Code &amp; People</span> does by hand, as a service. It starts from
+        discovery seeds, assets known to be the organization's, finds infrastructure with strong connections to them, and
+        recurses, uncovering properties nobody inventoried: domains, IP <span class="acro-exp">(Internet Protocol)</span> address blocks, hosts, email contacts, autonomous
+        system numbers and Whois organizations. Assets land in an inventory as recent or historic, with web applications
+        and third-party dependencies, and dashboards read it for vulnerabilities, compliance and hygiene. It is an Azure
+        resource: Owner and Contributor can change it, Reader can only look, and it does not support access from another
+        tenant, Azure Lighthouse included. The internet data underneath is Microsoft's global data; the labels a customer
+        applies are customer data, kept in the region chosen.
+        <!-- fact: Defender EASM continuously discovers and maps the digital attack surface for an external view of online infrastructure; discovery recursively searches for infrastructure through observed connections to known legitimate assets called discovery seeds, first strong connections then recursion; discovered asset kinds are domains, IP address blocks, hosts, email contacts, autonomous system numbers (ASNs) and Whois organizations; assets are categorized as recent or historic and can include web applications and third-party dependencies; dashboards cover vulnerabilities, compliance and security hygiene; Owner and Contributor can create, delete and edit resources and assets, Reader can only view; Defender EASM does not support cross-tenant resource access, including via Azure Lighthouse; the underlying internet data is global data from Microsoft, while labels customers apply are customer data stored in the selected region | source: Microsoft Learn, "Microsoft Defender External Attack Surface Management overview", updated 2024-02-27, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Question</th><th>Where the answer is</th></tr></thead>
+          <tbody>
+            <tr><td>What do we expose to the internet that nobody listed?</td><td>Defender EASM's discovery and inventory</td></tr>
+            <tr><td>Which internal weakness leads to which critical asset?</td><td>Attack paths, and the choke points on them</td></tr>
+            <tr><td>Are we getting better, area by area?</td><td>Initiatives, their scores and targets</td></tr>
+            <tr><td>What should be fixed first today?</td><td>The prioritized fixes for exposed and critical assets</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Seed it with what you know, then read what it adds.</strong> The value of discovery is
+          the assets the seeds did not name: the forgotten marketing domain, the vendor-hosted login page, the test host
+          still answering on the old certificate.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ── TOPIC: CREDENTIAL EXPOSURE MONITORING ─────────────────── -->
 <div class="topic" data-reviewed="2026-08">
   <div class="topic-header">
