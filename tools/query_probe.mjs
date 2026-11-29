@@ -682,6 +682,14 @@ const READERS = [
     ["nva in virtual wan hub", "", "cloud/azure-virtual-wan-hubs-scale-units-route-tables-what-basic-l"],
     ["virtual wan scale unit", "", "cloud/azure-virtual-wan-hubs-scale-units-route-tables-what-basic-l"],
     ["isolate vnets in virtual wan", "", "cloud/azure-virtual-wan-hubs-scale-units-route-tables-what-basic-l"],
+    // ── hundred-and-fourteenth wave: AZ-700's Load Balancer gaps, as a new topic, added before it ──
+    ["basic load balancer retirement", "", "cloud/azure-load-balancer-standard-only-nat-rules-outbound-snat-th"],
+    ["inbound nat rule", "", "cloud/azure-load-balancer-standard-only-nat-rules-outbound-snat-th"],
+    ["snat port exhaustion", "", "cloud/azure-load-balancer-standard-only-nat-rules-outbound-snat-th"],
+    ["load balancer outbound rules", "", "cloud/azure-load-balancer-standard-only-nat-rules-outbound-snat-th"],
+    ["ha ports", "", "cloud/azure-load-balancer-standard-only-nat-rules-outbound-snat-th"],
+    ["global load balancer azure", "", "cloud/azure-load-balancer-standard-only-nat-rules-outbound-snat-th"],
+    ["gateway load balancer nva chaining", "", "cloud/azure-load-balancer-standard-only-nat-rules-outbound-snat-th"],
     // ── fiftieth wave: the product-names class, each name read on its owner's page, added before any edit ──
     ["microsoft configuration manager", "", "endpoint/microsoft-configuration-manager-mecm"],
     ["wdac", "", "endpoint/app-control-for-business-managed-installers-audit-mode-the-a"],

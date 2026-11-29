@@ -9,7 +9,7 @@
 // Deriving it means a release can never ship with a stale cache because someone
 // forgot to bump a number, and an unchanged build never invalidates a cache for
 // no reason.
-const CACHE_VERSION = "techref-5b8e4969a9eb";
+const CACHE_VERSION = "techref-ce969ef47158";
 
 const PRECACHE = [
   "/",

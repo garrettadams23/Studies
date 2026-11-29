@@ -6979,6 +6979,150 @@ az role definition list --custom-role-only <span class="kw">false</span> --query
             </div>
           </div>
 
+          <!-- ── TOPIC: AZURE LOAD BALANCER ───────────────────────────────── -->
+          <div class="topic" data-reviewed="2026-11">
+            <div class="topic-header">
+              <span class="topic-icon">⚖️</span>
+              <span class="topic-name">Azure Load Balancer — Standard Only, NAT <span class="acro-exp">(Network Address Translation)</span> Rules, Outbound SNAT <span class="acro-exp">(Source Network Address Translation)</span> &amp; the Gateway and Global Kinds</span>
+              <span class="topic-badge">Azure • Networking</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">SKUs <span class="acro-exp">(Stock Keeping Unit)</span> and rules</div>
+                <div class="concept-title">Basic Is Retired, Standard Is Closed Until Allowed, and Each Kind of Rule Does One Job</div>
+                <div class="concept-desc">
+                  Azure Load Balancer works at layer 4, on TCP <span class="acro-exp">(Transmission Control Protocol)</span> and UDP <span class="acro-exp">(User Datagram Protocol)</span>, as a public load balancer with a public
+                  frontend or an internal one inside a virtual network. Microsoft retired the Basic SKU on 30 September
+                  2025. Basic load balancers still run, but without support or an SLA <span class="acro-exp">(Service Level Agreement)</span>, and moving one to Standard is a
+                  one-way migration with downtime. Standard is the one to build on: backends added by NIC <span class="acro-exp">(Network Interface Card)</span> or by IP <span class="acro-exp">(Internet Protocol)</span>
+                  address, from any virtual machines or scale sets in one virtual network; TCP, HTTP <span class="acro-exp">(HyperText Transfer Protocol)</span> and HTTPS <span class="acro-exp">(HyperText Transfer Protocol Secure)</span> health
+                  probes; zone-redundant or zonal frontends; a 99.99% SLA; and secure by default, closed to inbound
+                  flows until a network security group allows them. A public Standard load balancer needs Standard
+                  public IP addresses. The Gateway SKU is a third kind, for appliances, below. A load balancer is built
+                  from a frontend IP configuration, a backend pool, health probes and rules, and each kind of rule does
+                  one job. A load-balancing rule spreads a frontend port across the healthy members of a pool. An
+                  inbound NAT rule forwards one frontend port to one machine, the way to reach a single server for SSH <span class="acro-exp">(Secure Shell)</span>
+                  or RDP <span class="acro-exp">(Remote Desktop Protocol)</span>, and needs no health probe; version 2 of the rule maps a preallocated range of frontend ports
+                  across a whole backend pool and adds mappings as the pool grows, as long as the range has ports
+                  left. An HA <span class="acro-exp">(High Availability)</span> ports rule, on an internal Standard load balancer, balances every flow on every port and
+                  protocol, frontend and backend port 0 and protocol All, which is how a pair or more of network
+                  virtual appliances gets fast failover and symmetric flows. Outbound rules are the fourth kind, in
+                  the next card.
+                  <span class="volatile" data-checked="2026-11">Inbound NAT pools, the scale set version of the
+                  first kind of NAT rule, can no longer be created from 15 November 2026 and retire on 30 September
+                  2027</span>.
+                  <!-- fact: Azure Load Balancer has three SKUs, Basic (retired), Standard and Gateway; Basic Load Balancer was retired on September 30, 2025; Standard supports IP- and NIC-based backends from any VMs or scale sets in a single virtual network, TCP, HTTP and HTTPS health probes, zone-redundant or zonal frontends, internal and public types, HA ports on internal load balancers, declarative outbound rules, TCP reset on idle, a 99.99% SLA and the Global tier for public load balancers, and is closed to inbound flows unless allowed by a network security group; a public Standard Load Balancer requires Standard SKU public IPs | source: Microsoft Learn, "Azure Load Balancer SKUs", updated 2024-06-27, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Microsoft retired Basic Load Balancer on September 30, 2025; migration to Standard requires downtime and is one-way; Basic Load Balancers remain operational after retirement but are unsupported and not covered by SLA | source: Microsoft Learn, "Upgrade from Basic Load Balancer to Standard Load Balancer", updated 2026-09-02, fetched and read | checked: 2026-11 -->
+                  <!-- fact: An inbound NAT rule is used for port forwarding to a designated virtual machine and doesn't need a health probe; Inbound NAT rule V2 targets a whole backend pool with a preallocated frontend port range, creating mappings automatically as the pool scales and blocking scale-up if the range runs out; V1 maps one frontend port to one virtual machine, as for SSH or RDP; Inbound NAT Pools, the scale set feature of V1, can't be created from November 15, 2026 and retire on September 30, 2027 | source: Microsoft Learn, "Inbound NAT rules", updated 2026-01-07, fetched and read | checked: 2026-11 -->
+                  <!-- fact: HA ports load-balancing rules balance all TCP and UDP flows on all ports of an internal Standard Load Balancer, per flow on the five-tuple, configured with frontend and backend ports 0 and protocol All, for network virtual appliance high availability and scale, with fast failover, n-active or active-passive scenarios and flow symmetry | source: Microsoft Learn, "High availability ports overview", updated 2024-06-26, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Rule</th><th>Does</th><th>Worth knowing</th></tr></thead>
+                    <tbody>
+                      <tr><td>Load-balancing rule</td><td>Spreads a frontend port across a backend pool</td><td>Only to members the health probe calls healthy</td></tr>
+                      <tr><td>Inbound NAT rule</td><td>Forwards a frontend port to one machine</td><td>No health probe; version 2 covers a whole pool from a port range</td></tr>
+                      <tr><td>HA ports rule</td><td>Balances every port and protocol</td><td>Internal Standard load balancers only; built for appliances</td></tr>
+                      <tr><td>Outbound rule</td><td>Translates the pool's outbound traffic to the frontend's addresses</td><td>Explicit SNAT, in the next card</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Find the Basic load balancers before an incident does.</strong> They
+                    keep passing traffic after the retirement, which is what makes them easy to miss, but nothing
+                    about them is supported now, and the move to Standard takes a maintenance window, Standard public
+                    IP addresses, and network security group rules for whatever the open-by-default Basic let in.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Outbound</div>
+                <div class="concept-title">Every Outbound Flow Needs a SNAT Port, and the Default Allocation Runs Out First</div>
+                <div class="concept-desc">
+                  A virtual machine behind a public load balancer reaches the internet through source NAT: its private
+                  address is translated to the frontend's public one, and each flow to the same destination address
+                  and port takes a SNAT port. A frontend IP address offers 64,000 of them, less eight for each port a
+                  load-balancing or inbound NAT rule uses. Without outbound rules, Azure preallocates ports by the size
+                  of the backend pool, 1,024 per machine for up to 50 machines falling to 32 for 801 to 1,000, and
+                  Microsoft says not to rely on that default in production, because it is the allocation that runs
+                  out first, the condition Microsoft calls SNAT port exhaustion. Outbound rules make it explicit: which machines use which public addresses or prefix, how many
+                  ports each gets, for TCP, UDP or both, an idle timeout from 4 to 120 minutes, and whether to send a
+                  TCP reset when it expires rather than dropping the flow silently. Each extra frontend address or
+                  prefix address adds another 64,000 ports. Microsoft ranks the ways out in order: a NAT gateway on the
+                  subnet is best, an instance-level public IP is fine, outbound rules are fine but not at scale, and a
+                  load balancer without outbound rules and default outbound access are the worst, never for
+                  production; new virtual networks now get private subnets with no default outbound access at all.
+                  An outbound rule is also ignored for any machine that has its own public IP. Reaching Azure's own
+                  PaaS <span class="acro-exp">(Platform as a Service)</span> services through Private Link avoids SNAT altogether.
+                  <!-- fact: SNAT translates a backend's private address to the load balancer's public frontend; each connection to the same destination IP and port uses a SNAT port; 64,000 ports per frontend public IP are eligible for SNAT, each port used in a load-balancing or inbound NAT rule consuming a range of eight; default port allocation without outbound rules preallocates by backend pool size, 1,024 ports per instance for 1 to 50 VMs, 512 for 51 to 100, 256 for 101 to 200, 128 for 201 to 400, 64 for 401 to 800 and 32 for 801 to 1,000, up to 1,024 per instance across frontends, and shouldn't be used for production; the outbound methods ranked are NAT Gateway on the subnet (best), a public IP on the VM (OK), load balancer frontends with outbound rules (OK, not at scale), load balancer frontends without outbound rules and default outbound access (worst, not production); new virtual networks use private subnets by default; Private Link avoids SNAT for supported PaaS services | source: Microsoft Learn, "Use Source Network Address Translation (SNAT) for outbound connections", updated 2026-07-07, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Outbound rules give declarative control over a Standard public load balancer's outbound SNAT: which VMs use which public IPs or prefix, how SNAT ports are allocated, which protocols, an outbound idle timeout of 4 to 120 minutes (default 4) and whether to send a TCP reset on idle timeout instead of silently dropping; outbound rules are followed only if the VM has no instance-level public IP; each extra frontend IP or prefix address adds 64,000 ephemeral ports | source: Microsoft Learn, "Outbound rules for Azure Load Balancer", updated 2026-01-08, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Way out to the internet</th><th>Microsoft's rating</th></tr></thead>
+                    <tbody>
+                      <tr><td>NAT gateway on the subnet</td><td>Best</td></tr>
+                      <tr><td>A public IP on the virtual machine</td><td>OK</td></tr>
+                      <tr><td>Load balancer frontends with outbound rules</td><td>OK, but not at scale</td></tr>
+                      <tr><td>Load balancer frontends without outbound rules</td><td>Worst</td></tr>
+                      <tr><td>Default outbound access</td><td>Worst</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Suspect SNAT before the destination when outbound calls fail only under
+                    load.</strong> A pool of 200 machines on the default allocation gets 256 ports each, one per
+                    concurrent flow to the same address and port, so a busy service calling one API <span class="acro-exp">(Application Programming Interface)</span> runs out of ports
+                    long before anything else runs out of anything; a NAT gateway, or outbound rules with more
+                    addresses, is the fix.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Gateway and global</div>
+                <div class="concept-title">A Gateway Load Balancer Puts Appliances in the Path, and a Global One Fronts Regions With One Address</div>
+                <div class="concept-desc">
+                  Two more load balancers solve problems a regional one cannot. A Gateway Load Balancer inserts network
+                  virtual appliances, firewalls, packet analytics, intrusion detection, into the path of traffic to and
+                  from a public endpoint, as a bump in the wire. A Standard public load balancer's frontend, or a
+                  virtual machine's Standard public IP configuration, is chained to it with one reference, after which
+                  every packet in and out goes through the appliances first, encapsulated in VXLAN, with no
+                  user-defined routes to maintain; it cannot itself be the next hop of a user-defined route. It keeps
+                  each flow on the same appliance in both directions, which stateful appliances need, and balances
+                  them with an HA ports rule; inspecting outbound traffic means chaining it to the frontends the
+                  outbound rules use. The global load balancer, as Microsoft's pages now name what the exam calls the
+                  cross-region load balancer, puts one static anycast public address, IPv4 <span class="acro-exp">(Internet Protocol version 4)</span> or IPv6 <span class="acro-exp">(Internet Protocol version 6)</span>, in front of regional Standard
+                  load balancers. A client enters Microsoft's network at the nearest participating region and is
+                  carried to the nearest healthy regional deployment; health is checked every 5 seconds, a region
+                  whose availability drops to zero is taken out of rotation, and regions can be added or removed behind
+                  the address without interruption. It passes layer 4 traffic through with the client's address
+                  intact. Its frontends are public only, its backends must be public regional load balancers, it has
+                  no outbound rules, and it is created in one of a short list of home regions, which do not affect
+                  routing.
+                  <!-- fact: Gateway Load Balancer is for high performance and high availability with third-party NVAs, inserted transparently as a bump in the wire for firewalls, packet analytics, intrusion detection and prevention, traffic mirroring and DDoS protection; it maintains flow stickiness so packets traverse the same instance in both directions, its health probe listens across all ports with an HA ports rule, and traffic to and from it uses VXLAN; a Standard public load balancer frontend or a Standard IP configuration of a virtual machine is chained to it by reference, with no UDRs needed, and its frontend IP can't be a UDR next hop; outbound inspection requires chaining it to the frontends used in outbound rules | source: Microsoft Learn, "Gateway Load Balancer", updated 2026-07-17, fetched and read | checked: 2026-11 -->
+                  <!-- fact: The global load balancer provides a static anycast global public IP (IPv4 or IPv6) in front of regional Standard load balancers, with traffic entering the closest participating region and crossing Microsoft's backbone to the closest regional deployment by geo-proximity; health of regional load balancers is checked every 5 seconds and a region at 0 availability is taken out of rotation; regional deployments can be added or removed without interruption; it's a layer 4 pass-through that preserves the client IP; frontends are public only, internal load balancers can't be in its backend pool, outbound rules aren't supported, and it's deployed in a home region from a listed set, which doesn't affect routing | source: Microsoft Learn, "Global load balancer", updated 2026-07-07, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th></th><th>Gateway Load Balancer</th><th>Global load balancer</th></tr></thead>
+                    <tbody>
+                      <tr><td>Sits</td><td>In the path of a public endpoint's traffic</td><td>In front of regional public load balancers</td></tr>
+                      <tr><td>Backends</td><td>Network virtual appliances</td><td>Regional Standard load balancers</td></tr>
+                      <tr><td>Wired in by</td><td>Chaining a frontend or a VM <span class="acro-exp">(Virtual Machine)</span>'s public IP configuration</td><td>Adding regional load balancers to its pool</td></tr>
+                      <tr><td>Keeps</td><td>Each flow on one appliance, both ways</td><td>The client's own IP address</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Match the ports on the two tiers.</strong> Microsoft's note is that the
+                    global load balancer's backend port has to equal the frontend port of the regional load balancer's
+                    rule, so a global rule sending to 443 in front of a regional rule listening on 8443 does not line up.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- ── TOPIC: AZURE COMPUTE & STORAGE ───────────────────────────── -->
           <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
