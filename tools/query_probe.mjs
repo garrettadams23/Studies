@@ -690,6 +690,16 @@ const READERS = [
     ["ha ports", "", "cloud/azure-load-balancer-standard-only-nat-rules-outbound-snat-th"],
     ["global load balancer azure", "", "cloud/azure-load-balancer-standard-only-nat-rules-outbound-snat-th"],
     ["gateway load balancer nva chaining", "", "cloud/azure-load-balancer-standard-only-nat-rules-outbound-snat-th"],
+    // ── hundred-and-fifteenth wave: AZ-700's Application Gateway and Front Door gaps, as a new topic, added before it ──
+    ["application gateway listener", "", "cloud/azure-application-gateway-front-door-listeners-routing-rules"],
+    ["multi-site listener", "", "cloud/azure-application-gateway-front-door-listeners-routing-rules"],
+    ["application gateway v1 retirement", "", "cloud/azure-application-gateway-front-door-listeners-routing-rules"],
+    ["application gateway autoscale minimum instances", "", "cloud/azure-application-gateway-front-door-listeners-routing-rules"],
+    ["rewrite http headers application gateway", "", "cloud/azure-application-gateway-front-door-listeners-routing-rules"],
+    ["front door standard vs premium", "", "cloud/azure-application-gateway-front-door-listeners-routing-rules"],
+    ["front door classic retirement", "", "cloud/azure-application-gateway-front-door-listeners-routing-rules"],
+    ["front door private link origin", "", "cloud/azure-application-gateway-front-door-listeners-routing-rules"],
+    ["front door caching query string", "", "cloud/azure-application-gateway-front-door-listeners-routing-rules"],
     // ── fiftieth wave: the product-names class, each name read on its owner's page, added before any edit ──
     ["microsoft configuration manager", "", "endpoint/microsoft-configuration-manager-mecm"],
     ["wdac", "", "endpoint/app-control-for-business-managed-installers-audit-mode-the-a"],

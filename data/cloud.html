@@ -7123,6 +7123,146 @@ az role definition list --custom-role-only <span class="kw">false</span> --query
             </div>
           </div>
 
+          <!-- ── TOPIC: AZURE APPLICATION GATEWAY & FRONT DOOR ────────────── -->
+          <div class="topic" data-reviewed="2026-11">
+            <div class="topic-header">
+              <span class="topic-icon">🚦</span>
+              <span class="topic-name">Azure Application Gateway &amp; Front Door — Listeners, Routing Rules, Origins &amp; Caching</span>
+              <span class="topic-badge">Azure • Networking</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">Application Gateway</div>
+                <div class="concept-title">A Listener Accepts the Request, a Rule Picks the Pool, and Backend Settings Decide How It Arrives</div>
+                <div class="concept-desc">
+                  Application Gateway is Azure's regional layer 7 load balancer, deciding by URL <span class="acro-exp">(Uniform Resource Locator)</span> path and host header
+                  where a layer 4 balancer can only see addresses and ports. Only the v2 SKUs <span class="acro-exp">(Stock Keeping Unit)</span>, Standard_v2 and WAF_v2,
+                  are current: the v1 SKUs reached retirement on 28 April 2026, without support or an SLA <span class="acro-exp">(Service Level Agreement)</span> since, and Microsoft
+                  will delete the v1 gateways nobody migrates once it has given notice. A gateway is assembled from
+                  parts. Its frontend is one public address, one private address, or both. A listener checks incoming
+                  requests and accepts those whose protocol, port, host name and address match its own: a basic
+                  listener serves one site, and a multi-site listener routes by host name, up to five per listener,
+                  wildcards allowed, so a hundred or more sites can share one gateway. HTTPS <span class="acro-exp">(HyperText Transfer Protocol Secure)</span> and TLS <span class="acro-exp">(Transport Layer Security)</span> listeners terminate
+                  TLS, so the backends are spared the work; HTTP/2 <span class="acro-exp">(HyperText Transfer Protocol version 2)</span> reaches clients only, and the backends are always
+                  spoken to over HTTP/1.1. A request routing rule ties one listener to a backend pool and its backend
+                  settings: a basic rule sends everything to one pool, a path-based rule sends each URL path pattern to
+                  its own pool with a default for the rest, and a rule can redirect instead, to another listener, which
+                  is how HTTP <span class="acro-exp">(HyperText Transfer Protocol)</span> gets sent to HTTPS, or to an outside site. Backend pools hold virtual machines, scale
+                  sets, App Service apps or servers anywhere else. Backend settings carry the port, the protocol and the
+                  rest: cookie-based affinity to keep a user on one server, connection draining so that servers leaving
+                  the pool stop taking new requests gracefully, and a request timeout. Health probes decide who is in:
+                  the default probe sends an HTTP GET to each backend every 30 seconds and counts 200 to 399 as
+                  healthy, and custom probes set their own path, host and thresholds.
+                  <!-- fact: Application Gateway makes routing decisions on HTTP request attributes such as URL paths and host headers; the overview covers the v2 SKU family (Standard_v2 and WAF_v2), and the v1 SKUs, Standard and WAF, retire on April 28, 2026 and are no longer supported | source: Microsoft Learn, "What is Azure Application Gateway?", updated 2026-09-10, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Application Gateway V1 retired on April 28, 2026, Microsoft no longer supports V1 resources and there's no SLA for them; remaining V1 deployments can see traffic disruption as Microsoft blocks the data path and deletes the resources, and Microsoft will notify customers of the timeline for deleting V1 deployments that aren't migrated | source: Microsoft Learn, "Migrate from Application Gateway V1 to V2", updated 2026-08-26, fetched and read | checked: 2026-11 -->
+                  <!-- fact: An application gateway frontend is a public IP, a private IP or both (one of each); a listener accepts requests whose protocol, port, hostname and IP address match its configuration; basic listeners serve one site and multi-site listeners route by host name for 100+ websites on one gateway, with wildcard host names and up to five host names per listener; HTTPS or TLS listeners terminate TLS; HTTP/2 is for client connections only, backend communication always over HTTP/1.1; a request routing rule binds a listener, a backend pool and backend HTTP settings, one listener to one rule, as basic (all requests to one pool), path-based (a pool per URL path pattern plus a default) or advanced (preview); a rule can redirect to another listener, enabling HTTP to HTTPS redirection, or to an external site; backend pools include Azure VMs, scale sets, App Service and on-premises or external servers | source: Microsoft Learn, "Application gateway components", updated 2026-09-04, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Backend settings include cookie-based affinity using gateway-managed cookies to keep a user session on one backend server, connection draining to gracefully remove backend pool members so deregistering instances receive no new requests, and a request timeout | source: Microsoft Learn, "Application Gateway backend settings configuration", updated 2026-09-04, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Application Gateway's default health probe sends an HTTP GET to the backend addresses every 30 seconds with a 30-second timeout and treats status codes 200 to 399 as healthy, inheriting protocol and port from the backend settings, and custom probes can be configured instead | source: Microsoft Learn, "Application Gateway health probes overview", updated 2026-08-03, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Component</th><th>Decides</th></tr></thead>
+                    <tbody>
+                      <tr><td>Listener</td><td>Which requests the gateway accepts, by protocol, port, host name and address</td></tr>
+                      <tr><td>Request routing rule</td><td>Which backend pool a listener's requests go to, by path if it is path-based, or where they are redirected</td></tr>
+                      <tr><td>Backend settings</td><td>How the request reaches the backend: port, protocol, affinity, draining, timeout</td></tr>
+                      <tr><td>Health probe</td><td>Which backends receive anything at all</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">When clients get 502 Bad Gateway, read the backend health before the
+                    application.</strong> Microsoft's own note is that a misconfigured probe commonly marks working
+                    servers unhealthy and produces exactly that error. The default probe asks for the root path with
+                    127.0.0.1 as the host unless the backend settings name one, so an application that only answers
+                    its real host name, or answers its root with a 401 or a 404, is marked down while it is working
+                    perfectly.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">TLS, rewrites and scale</div>
+                <div class="concept-title">Terminate TLS or Carry It Through, Rewrite Headers and URLs on the Way, and Let the Gateway Scale</div>
+                <div class="concept-desc">
+                  Application Gateway can end TLS at the gateway, after which traffic usually goes on to the backends
+                  unencrypted, or carry it end to end, decrypting to inspect and route and then encrypting again to the
+                  backend. Since 31 August 2025 every client and backend talking to it has to use TLS 1.2 or later.
+                  Rewrite sets change requests and responses on the way through: request and response headers, and the
+                  host name, path and query string of the request URL. A rewrite set is attached through a routing rule,
+                  to everything on a listener with a basic rule or to a path area with a path-based one; each rule
+                  takes one rewrite set, a set can serve several rules, and its optional conditions, on headers and
+                  server variables, must all match before the action runs. The gateway can route by the original URL or
+                  the rewritten one. A v2 gateway scales in one of two modes. In autoscale mode, Microsoft's
+                  recommendation because it limits the effect of a zone failing, a minimum of 0 to 100 instances is
+                  reserved, each roughly ten capacity units, and an optional maximum caps growth, 125 at most and 10 if
+                  none is given; a new instance can take three to five minutes to arrive. Manual mode fixes the count
+                  between 1 and 125, and traffic above what it can carry is lost.
+                  <!-- fact: Application Gateway supports TLS termination at the gateway, after which traffic typically flows unencrypted to the backend, and end to end TLS; as of August 31, 2025 all clients and backend servers interacting with Application Gateway must use TLS 1.2 or higher, support for TLS 1.0 and 1.1 having ended | source: Microsoft Learn, "Overview of TLS termination and end to end TLS with Application Gateway", updated 2026-03-13, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Application Gateway can rewrite request and response headers and the host name, path and query string of the request URL; a rewrite set is a collection of a routing rule, condition and action, associated with a listener through a basic rule as a global rewrite or with a path area through a path-based rule's URL path map; a rewrite set can apply to multiple routing rules but a routing rule can have only one; conditions are optional and combined with a logical AND, evaluating request properties such as headers and server variables; routing can use the original or the rewritten URL | source: Microsoft Learn, "Rewrite HTTP headers and URL with Application Gateway", updated 2026-08-18, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Application Gateway and WAF v2 autoscale with a minimum instance count of 0 to 100, each instance roughly 10 reserved capacity units, and an optional maximum of up to 125, defaulting to 10; autoscaling should always be enabled to minimize the impact of a zonal failure; manual mode fixes 1 to 125 instances and more traffic than it can handle could be lost; provisioning a new instance can take about three to five minutes on the Standard and Network Isolated tiers | source: Microsoft Learn, "Scaling Application Gateway v2 and WAF v2", updated 2026-11-25, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Set a minimum instance count for the traffic you expect every day.</strong>
+                    Zero is allowed and costs least, but a new instance takes minutes to arrive, so a gateway that
+                    starts every morning from its floor meets the first rush with whatever it kept overnight.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Front Door</div>
+                <div class="concept-title">Front Door Is Global: Routes Match the Most Specific Request, Caching Follows the Origin's Headers, and Premium Reaches Origins Privately</div>
+                <div class="concept-desc">
+                  Azure Front Door is the global counterpart, a content delivery network and layer 7 entry point at
+                  Microsoft's points of presence, in two current tiers. Standard covers delivery, caching, routing,
+                  rule sets, custom domains and custom WAF <span class="acro-exp">(Web Application Firewall)</span> rules. Premium adds Microsoft's managed WAF rule set and bot
+                  protection, Private Link to origins, mutual TLS from clients, and a WAF report among its built-in
+                  reports; Standard upgrades to Premium in place, but there is no tool to go back. A route matches a
+                  request on protocol, domain and path, in that order, always the most specific match, and a host name
+                  that matches no route exactly gets a 404; the route sends what it matches to an origin group, the
+                  origins behind it, with caching on or off. Front Door honors the origin's Cache-Control and Expires
+                  headers and never caches what is marked private, no-cache or no-store, even when a rule says
+                  otherwise; with no header at all it picks a cache time of one to three days at random, and nothing
+                  stays longer than 366 days. The route also decides how query strings enter the cache key. Rule sets,
+                  attached to routes, hold rules of up to ten match conditions, all of which must match, and five
+                  actions: changing headers, caching, URL rewrite and URL redirect. With Private Link, Premium creates
+                  a private endpoint to an origin from Front Door's own managed network, which the origin's owner has
+                  to approve before traffic flows, so the origin can stop accepting public traffic. End to end, Front
+                  Door re-encrypts to the origin when the route forwards over HTTPS, with TLS 1.2 and 1.3 only; it does
+                  not do mutual TLS toward origins.
+                  <span class="volatile" data-checked="2026-11">Front Door (classic) has accepted no new profiles or
+                  domains since 15 August 2025 and reaches retirement on 31 March 2027; Azure CDN <span class="acro-exp">(Content Delivery Network)</span> Standard from Microsoft (classic)
+                  retires on 30 September 2027</span>.
+                  <!-- fact: Front Door Standard and Premium both offer static and dynamic delivery, custom domains and HTTPS, caching and cache management, origin load balancing, path-based routing, a rules engine, URL redirect and rewrite and custom WAF rules; only Premium adds the Microsoft-managed WAF rule set, bot protection, Private Link connections to origins, mutual TLS client authentication and advanced built-in reports including the WAF report; Standard upgrades to Premium with an upgrade capability, while Premium to Standard has no seamless downgrade; as of August 15, 2025, Front Door (classic) and Azure CDN from Microsoft (classic) no longer support new domain onboarding or profile creation; Front Door (classic) retires on March 31, 2027 and Azure CDN Standard from Microsoft (classic) on September 30, 2027 | source: Microsoft Learn, "Comparison between Azure Front Door and Azure Content Delivery Network", updated 2026-10-19, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Front Door (classic) retires on March 31, 2027 and no longer supports profile creation, new domain onboarding or managed certificates | source: Microsoft Learn, "Azure Front Door (classic) retirement FAQ", updated 2026-05-04, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Front Door matches a request to the most specific route by evaluating protocol, domain and path in that order; a frontend host with no exact route match gets a 404 Bad Request | source: Microsoft Learn, "How requests get matched to a route configuration", updated 2026-04-30, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Front Door honors origin cache headers (Cache-Control s-maxage and max-age, Expires) and doesn't cache responses marked private, no-cache or no-store even if the rules engine overrides caching; with no Cache-Control header it caches for a random duration between one and three days; cache expiration can't exceed 366 days; query string behavior on the route controls the cache key | source: Microsoft Learn, "Caching with Azure Front Door", updated 2025-09-25, fetched and read | checked: 2026-11 -->
+                  <!-- fact: A Front Door rule set is associated with one or more routes, and each rule has up to 10 match conditions, evaluated with AND and supporting regular expressions, and up to five actions, such as caching changes, request and response header changes, URL rewrite and URL redirect | source: Microsoft Learn, "What is a rule set in Azure Front Door?", updated 2025-04-09, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Front Door Premium connects to origins with Private Link by creating a private endpoint from a Front Door managed regional private network, which must be approved at the origin before traffic flows; Front Door doesn't support mutual TLS on connections to public or Private Link origins | source: Microsoft Learn, "Secure your origin with Private Link in Azure Front Door Premium", updated 2025-09-24, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Front Door supports TLS 1.2 and 1.3, with TLS 1.2 the default minimum for profiles created after September 2019; with HTTPS as the forwarding protocol it re-encrypts traffic to the origin for end-to-end TLS; Premium supports mutual TLS from clients, and Front Door doesn't support mTLS to origins | source: Microsoft Learn, "TLS encryption with Azure Front Door", updated 2026-10-19, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th></th><th>Application Gateway</th><th>Front Door</th></tr></thead>
+                    <tbody>
+                      <tr><td>Reach</td><td>One region, inside or at the edge of a virtual network</td><td>Global, at Microsoft's points of presence</td></tr>
+                      <tr><td>Picks the destination by</td><td>Listener, then routing rule</td><td>Route, the most specific match</td></tr>
+                      <tr><td>Caching</td><td>No</td><td>Yes, by the origin's headers and the route's settings</td></tr>
+                      <tr><td>Private backends</td><td>Natively, in its own virtual network</td><td>Premium only, through Private Link the origin approves</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Lock the origin down once Front Door is in front of it.</strong> Private
+                    Link on Premium is the clean way, since the origin then needs no public endpoint at all; until it
+                    is in place, anyone who finds the origin's own address can skip Front Door and its WAF entirely.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- ── TOPIC: AZURE COMPUTE & STORAGE ───────────────────────────── -->
           <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
