@@ -167,7 +167,16 @@ const FIXTURES = [
   // than derived: `I'd` folds to **id**, which this site is full of. A rule
   // that stripped contractions mechanically would drop it and answer a
   // different question.
-  ["entra id",             "sec/identity-access-management-who-can-do-what", 40],
+  //
+  // 40 -> 80, and growth rather than widening. The query returned 25 when this
+  // fixture was written in September and 41 after the hundred-and-twenty-first
+  // wave, every one of them a topic that names Entra ID: the Azure and
+  // Microsoft 365 waves write about Microsoft's directory, and the 41st was a
+  // card saying Azure Managed Redis takes Entra ID sign-in. Rewording it would
+  // have been prose bent to a test. The failure this guards is `id` dropped,
+  // which leaves `entra` alone: 150 results on the same build. 80 is double
+  // today's count, the rule above, and still about half of the failure.
+  ["entra id",             "sec/identity-access-management-who-can-do-what", 80],
   // `vs`, for the same reason and with the same shape: the site titles a dozen
   // topics "X vs Y" and the as-typed pass answers those, so the two fixtures
   // below have to hold together — the first only works if `vs` is dropped in
