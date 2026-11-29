@@ -4560,7 +4560,7 @@ gcloud compute instances list --project my-prod-project</pre>
               </div>
             </div>
           </div>
-<div class="topic" data-reviewed="2026-07">
+<div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
               <span class="topic-icon">🏛️</span>
               <span class="topic-name">Landing Zones &amp; Multi-Account Structure</span>
@@ -4579,14 +4579,14 @@ gcloud compute instances list --project my-prod-project</pre>
                 </div>
                 <div class="dw">
                   <table class="ref-table">
-                    <tr><th>Concept</th><th>AWS <span class="acro-exp">(Amazon Web Services)</span></th><th>GCP <span class="acro-exp">(Google Cloud Platform)</span></th></tr>
-                    <tr><td>Org hierarchy</td><td>Organizations + OUs</td><td>Organization + Folders</td></tr>
-                    <tr><td>Guardrails</td><td>Service Control Policies (SCPs)</td><td>Org Policies</td></tr>
-                    <tr><td>Landing zone</td><td>Control Tower</td><td>Cloud Foundation Toolkit</td></tr>
+                    <tr><th>Concept</th><th>AWS <span class="acro-exp">(Amazon Web Services)</span></th><th>GCP <span class="acro-exp">(Google Cloud Platform)</span></th><th>Azure</th></tr>
+                    <tr><td>Org hierarchy</td><td>Organizations + OUs</td><td>Organization + Folders</td><td>Management groups + subscriptions</td></tr>
+                    <tr><td>Guardrails</td><td>Service Control Policies (SCPs)</td><td>Org Policies</td><td>Azure Policy</td></tr>
+                    <tr><td>Landing zone</td><td>Control Tower</td><td>Cloud Foundation Toolkit</td><td>Azure landing zone accelerators</td></tr>
                   </table>
                   <div class="concept-desc verdict">
                     The win: a compromise or mistake in one account/project can't reach the others,
-                    and central <strong class="c-green">guardrails</strong> (SCPs/Org Policies)
+                    and central <strong class="c-green">guardrails</strong> (SCPs, Org Policies, Azure Policy)
                     enforce rules — "no public S3 <span class="acro-exp">(Simple Storage Service)</span>," "only these regions" — org-wide.
                   </div>
                 </div>
@@ -4611,6 +4611,82 @@ gcloud compute instances list --project my-prod-project</pre>
                   </table>
                   <div class="concept-desc verdict">
                     <strong class="c-red">The overlapping-address-range row is the one to check first</strong>, because it is the only item that cannot be fixed by a policy change. Two accounts that both chose <code>10.0.0.0/16</code> cannot be peered, and discovering that after the structure is agreed turns a governance project into a re-addressing project.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Azure's landing zone</div>
+                <div class="concept-title">In Azure the Landing Zone Is One Phase of Seven, and It Comes in Two Parts</div>
+                <div class="concept-desc">
+                  Microsoft's <strong class="c-cyan">Cloud Adoption Framework</strong> lays Azure adoption out in seven
+                  phases, Strategy, Plan, Ready, Adopt, Govern, Secure and Manage, and the landing zone is what Ready
+                  produces. An Azure landing zone has two parts. The platform landing zone is the central foundation of
+                  governance, security and shared services, run by a platform team; workload landing zones are where
+                  workload teams deploy their own resources inside the platform's guardrails, each workload's
+                  development, test and production environments as one or more subscriptions. Either part can be built
+                  with Microsoft's accelerators or by hand. For the platform, Microsoft recommends its infrastructure as
+                  code accelerator, Bicep or Terraform assembled from Azure Verified Modules and deployed through Azure
+                  DevOps or GitHub pipelines, over the portal accelerator, which is easier to start and harder to keep
+                  current. Before either, the design areas are decided: the billing and Entra tenant, identity and access,
+                  resource organization, network topology, security, management, governance, and platform automation. The
+                  reference design gives each platform function a subscription of its own: management, holding Log
+                  Analytics; security, holding Sentinel; identity, holding any domain controllers; and connectivity,
+                  holding the hub network, its gateways and Azure Firewall.
+                  <!-- fact: the Cloud Adoption Framework's Azure adoption phases are Strategy, Plan, Ready, Adopt, Govern, Secure and Manage, with an Azure landing zone and operational standards as the outcome | source: Microsoft Learn, "What is the Cloud Adoption Framework?", updated 2026-08-26, fetched and read | checked: 2026-11 -->
+                  <!-- fact: the Ready phase helps design the Azure landing zone, which consists of a platform landing zone, the centralized foundation establishing governance, security and shared resources, and workload landing zones where workload teams deploy and operate resources within the platform's guardrails; each can be implemented with Microsoft-provided accelerators using infrastructure as code or as a custom build; development, test and production environments each consist of one or more subscriptions; the reference architecture's connectivity subscription holds DDoS Protection, Azure DNS, VPN and ExpressRoute gateways, Azure Firewall and hub virtual networks | source: Microsoft Learn, "What is an Azure landing zone?", updated 2025-07-24, fetched and read | checked: 2026-11 -->
+                  <!-- fact: the recommended approach to deploy and manage the platform landing zone is the IaC accelerator using Bicep or Terraform based on Azure Verified Modules, supporting Azure DevOps and GitHub; the portal accelerator suits organizations without IaC expertise but offers less flexibility, and updates and version control are difficult to manage without IaC | source: Microsoft Learn, "Platform landing zone implementation options", updated 2025-12-12, fetched and read | checked: 2026-11 -->
+                  <!-- fact: the landing zone design areas are Azure billing and the tenant, identity and access management, resource organization, network topology and connectivity, security, management, governance, and platform automation and DevOps | source: Microsoft Learn, "Azure landing zone design areas and conceptual architecture", updated 2025-09-03, fetched and read | checked: 2026-11 -->
+                  <!-- fact: dedicated platform subscriptions are recommended for management (Log Analytics workspaces, Automation runbooks), security (Microsoft Sentinel), identity (Active Directory domain controllers when needed) and connectivity (Virtual WAN hub, private DNS, ExpressRoute circuits) | source: Microsoft Learn, "Subscription considerations and recommendations", updated 2025-12-19, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Decide the design areas before choosing an accelerator.</strong> The
+                    accelerator deploys whatever was decided; a tenant, an address plan or a management group structure
+                    left at its default is the retrofit the card above warns about.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Management groups, subscriptions and tags</div>
+                <div class="concept-title">Keep the Management Group Tree Flat, Give Policy to Management Groups and Roles to Subscriptions</div>
+                <div class="concept-desc">
+                  Management groups sit above subscriptions, and Azure allows a tree six levels in depth, not counting the
+                  tenant root or the subscriptions; Microsoft's advice is three or four. They exist to carry Azure Policy:
+                  assign policies and initiatives where every subscription below needs the same security and compliance,
+                  and keep few at the root, where inherited effects are hardest to debug. Workload teams get their role
+                  assignments at a subscription or resource group, through the subscription vending process, never at a
+                  management group, where inheritance over-grants; a platform team that needs management group scope
+                  should get it through PIM <span class="acro-exp">(Privileged Identity Management)</span>. The reference hierarchy has a platform group, landing zone groups by workload
+                  type, corp, online and local, a sandbox group for experiments and a decommissioned group. New
+                  subscriptions land under the tenant root by default, and any user can create a management group, until
+                  a default group is set for new subscriptions and RBAC <span class="acro-exp">(Role-Based Access Control)</span> authorization is turned on for the hierarchy. How
+                  many subscriptions a design needs depends on its environments, owners and workloads; regions alone do
+                  not call for more, since a subscription is the unit of management, billing and scale, with its own
+                  quotas, is not tied to a region, and can hold a workload's primary and secondary regions. Tags cut across the tree, for cost reports and
+                  search, and Azure Policy can enforce them. Tag names are not case sensitive but their values are, and
+                  both are plain text that turns up in cost reports, logs and exported templates, so nothing secret goes
+                  in a tag.
+                  <!-- fact: a management group tree supports up to six levels of depth, not including the tenant root or the subscription level, and all new subscriptions are placed under the tenant root management group by default; recommendations are a reasonably flat hierarchy of no more than three to four levels, management groups for policy assignment rather than billing and RBAC, no workload team RBAC at management group scope but at subscription or resource group scope through subscription vending, platform team access at management group scope controlled with PIM, a sandbox management group, a platform management group, landing zone management groups by workload type such as online, corp, local or sandbox, few Azure Policy assignments at the root, RBAC authorization for the hierarchy because by default all users can create management groups, a default dedicated management group for new subscriptions, and resource tags enforced or appended with Azure Policy | source: Microsoft Learn, "Management groups", updated 2025-12-19, fetched and read | checked: 2026-11 -->
+                  <!-- fact: the baseline management group hierarchy includes Security, Management, Identity and Connectivity, Corp, Online and Local, Decommissioned and Sandbox management groups | source: Microsoft Learn, "What is an Azure landing zone?", updated 2025-07-24, fetched and read | checked: 2026-11 -->
+                  <!-- fact: subscriptions are a unit of management, billing and scale and boundaries for scale, quota, cost, governance, security and identity; subscriptions aren't tied to a specific region, and a single subscription can contain primary and secondary region resources of the same workload | source: Microsoft Learn, "Subscription considerations and recommendations", updated 2025-12-19, fetched and read | checked: 2026-11 -->
+                  <!-- fact: tags support cost management, governance and automation and can be enforced with Azure Policy; tags store data as plain text visible through cost reports, API responses, deployment histories, exported templates and monitoring logs, so sensitive values don't belong in them; tag names are case insensitive and tag values are case-sensitive | source: Microsoft Learn, "Define your tagging strategy", updated 2025-07-01, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Level</th><th>What belongs there</th></tr></thead>
+                    <tbody>
+                      <tr><td>Tenant root</td><td>As few policy assignments as possible, and no new subscriptions once a default group is set</td></tr>
+                      <tr><td>Management group</td><td>Policies and initiatives every subscription below shares; platform access through PIM</td></tr>
+                      <tr><td>Subscription</td><td>A workload environment, its quotas, its cost, and the workload team's role assignments</td></tr>
+                      <tr><td>Tags</td><td>Cost reporting and search across the tree, enforced by Azure Policy, never secrets</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Set a default management group for new subscriptions on the first day.</strong>
+                    Until then every new subscription lands under the tenant root, outside every policy written for the
+                    landing zones, and anyone in the tenant can create a management group.
                   </div>
                 </div>
               </div>
@@ -5215,7 +5291,7 @@ gcloud logging read <span class="str">'severity&gt;=ERROR AND protoPayload.statu
             <div class="topic-header">
               <span class="topic-icon">🏛️</span>
               <span class="topic-name">Well-Architected &amp; the Architecture Framework</span>
-              <span class="topic-badge">AWS · GCP</span>
+              <span class="topic-badge">AWS · Azure · GCP</span>
               <span class="topic-chev">▶</span>
             </div>
             <div class="topic-body">
@@ -5223,8 +5299,8 @@ gcloud logging read <span class="str">'severity&gt;=ERROR AND protoPayload.statu
                 <div class="concept-label">Concept</div>
                 <div class="concept-title">The Pillars for Grading a Cloud Design</div>
                 <div class="concept-desc">
-                  Both AWS <span class="acro-exp">(Amazon Web Services)</span> (<strong class="c-cyan">Well-Architected Framework</strong>) and GCP <span class="acro-exp">(Google Cloud Platform)</span>
-                  (<strong class="c-cyan">Architecture Framework</strong>) publish a set of pillars to
+                  AWS <span class="acro-exp">(Amazon Web Services)</span> (<strong class="c-cyan">Well-Architected Framework</strong>), Microsoft (<strong class="c-cyan">Azure Well-Architected Framework</strong>) and GCP <span class="acro-exp">(Google Cloud Platform)</span>
+                  (<strong class="c-cyan">Architecture Framework</strong>) each publish a set of pillars to
                   review any workload against. It's the rubric architects use in design reviews and
                   the basis of the "Well-Architected Review."
                 </div>
@@ -5306,6 +5382,44 @@ gcloud logging read <span class="str">'severity&gt;=ERROR AND protoPayload.statu
                     same habit for code, where accepted risk becomes debt, is in
                     <span class="xref">Technical Debt — Recognize &amp; Pay It Down</span>.
                     
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Azure's framework</div>
+                <div class="concept-title">Azure's Framework Grades Five Pillars, Not Six, and Advisor Scores a Subscription Against Them</div>
+                <div class="concept-desc">
+                  Microsoft publishes its own version, the <strong class="c-cyan">Azure Well-Architected Framework</strong>,
+                  built on five pillars: Reliability, Security, Cost Optimization, Operational Excellence and Performance
+                  Efficiency, the first card's table without its sustainability row. Sustainability appears in Microsoft's guidance as a
+                  workload, beside AI <span class="acro-exp">(Artificial Intelligence)</span>, SaaS <span class="acro-exp">(Software as a Service)</span>, mission-critical and HPC <span class="acro-exp">(High Performance Computing)</span>, rather than as a pillar. Each pillar comes with
+                  design principles, a checklist of key design strategies, the tradeoffs it makes against the others and
+                  the design patterns that support it, and below the pillars sit workload guidance and service guides for individual Azure
+                  services. The Azure Well-Architected Review is the assessment, answered for a workload, and
+                  Azure Advisor applies the same pillars to a subscription's real configuration and usage: its Advisor
+                  score rolls the recommendations into one number that can be broken down by pillar. The framework stops at
+                  the workload. Improving a portfolio of workloads through central controls is, by Microsoft's own
+                  pointer, the Cloud Adoption Framework's job, and the landing zone that framework builds is in
+                  <span class="xref">Landing Zones &amp; Multi-Account Structure</span>.
+                  <!-- fact: The Azure Well-Architected Framework is founded on five pillars, Reliability, Security, Cost Optimization, Operational Excellence and Performance Efficiency, each providing recommended practices, risk considerations and tradeoffs; each pillar presents design principles, checklists of key design strategies, tradeoffs and design patterns, in a layered approach of pillars, workload, service guides and design guides; for improving a portfolio of workloads through centralized controls, Microsoft refers to the Cloud Adoption Framework | source: Microsoft Learn, "What is the Azure Well-Architected Framework?", updated 2026-03-31, fetched and read | checked: 2026-11 -->
+                  <!-- fact: workloads in the framework include Microsoft Fabric, AI, SaaS, mission-critical, HPC and sustainability, beside the five pillars | source: Microsoft Learn, "Azure Well-Architected Framework", updated 2026-09-11, fetched and read | checked: 2026-11 -->
+                  <!-- fact: a workload is assessed against the core pillars with the Azure Well-Architected Review; Azure Advisor uses the core pillars as a basis for analyzing resource configuration and usage telemetry, and the Advisor score aggregates its recommendations into a score that can be categorized into the pillars | source: Microsoft Learn, "Microsoft Azure Well-Architected Framework pillars", updated 2025-01-22, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Layer</th><th>What it holds</th></tr></thead>
+                    <tbody>
+                      <tr><td>Pillars</td><td>Design principles, checklists, tradeoffs and design patterns</td></tr>
+                      <tr><td>Workloads</td><td>AI, SaaS, mission-critical, HPC, sustainability, Microsoft Fabric</td></tr>
+                      <tr><td>Service guides</td><td>Guidance for individual Azure services, read against the pillars</td></tr>
+                      <tr><td>Review tools</td><td>The Well-Architected Review for a workload; Advisor's score for what is deployed</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Read the Advisor score by pillar, not as one number.</strong> A high total can
+                    hide a weak Reliability score behind a strong Cost one, and since the pillars trade against each other,
+                    the one that matters is the one this workload cannot afford to lose.
                   </div>
                 </div>
               </div>

@@ -722,6 +722,16 @@ const READERS = [
     ["waf anomaly score", "", "cloud/azure-web-application-firewall-policies-detection-prevention"],
     ["front door standard waf managed rules", "", "cloud/azure-web-application-firewall-policies-detection-prevention"],
     ["waf rate limit rule", "", "cloud/azure-web-application-firewall-policies-detection-prevention"],
+    // ── hundred-and-nineteenth wave: AZ-305's framework gaps, Azure's Well-Architected Framework and landing zones, added before the cards ──
+    ["azure well-architected framework pillars", "", "cloud/well-architected-the-architecture-framework"],
+    ["azure well-architected review", "", "cloud/well-architected-the-architecture-framework"],
+    ["advisor score by pillar", "", "cloud/well-architected-the-architecture-framework"],
+    ["cloud adoption framework phases", "", "cloud/landing-zones-multi-account-structure"],
+    ["azure landing zone accelerator", "", "cloud/landing-zones-multi-account-structure"],
+    ["platform landing zone", "", "cloud/landing-zones-multi-account-structure"],
+    ["management group hierarchy depth", "", "cloud/landing-zones-multi-account-structure"],
+    ["how many subscriptions in azure", "", "cloud/landing-zones-multi-account-structure"],
+    ["azure tag values case sensitive", "", "cloud/landing-zones-multi-account-structure"],
     // ── fiftieth wave: the product-names class, each name read on its owner's page, added before any edit ──
     ["microsoft configuration manager", "", "endpoint/microsoft-configuration-manager-mecm"],
     ["wdac", "", "endpoint/app-control-for-business-managed-installers-audit-mode-the-a"],
