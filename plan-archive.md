@@ -31237,3 +31237,1148 @@ topics 1,629 · dated claims 382 -> 388
 45 gates green · smoke 166/167 on the first run, 167/167 after the fix · search 59 · axe 33/33
 resilience 64/64 · mobile 16/16 · backup 3/3 · visual 0/2 in this container, unchanged at 10.335% and 10.106%
 ```
+
+## Session — the thirty-fourth wave, colors nobody had checked
+
+§39's queue, NIST CSF 2.0 in `grc`. *Content ideas* §40 is the table.
+
+### Read first
+
+NIST's Cybersecurity Framework page, and two documents as the PDFs NIST publishes: CSWP 29, the CSF 2.0 of
+26 February 2024, and the CSF 1.1 of 16 April 2018, both extracted with `pdftotext`. The page carrying CSF
+2.0's figure of the six functions was rendered with `pdftoppm` and viewed, because a color is not text. Three
+queries went into *somebody answerable to an auditor* before the fixes.
+
+### What the documents said that the cards had to carry
+
+CSF 2.0's six functions are Govern, Identify, Protect, Detect, Respond and Recover, and Govern informs how the
+other five are prioritized. They hold 22 categories: six under Govern, three under Identify, five under
+Protect, two under Detect, four under Respond and two under Recover. Version 1.1 had 23 categories in five
+functions, among them Business Environment, Detection Processes and an Improvements category under both
+Respond and Recover, none of which is a CSF 2.0 category. NIST's figure colors Govern yellow, Identify blue,
+Protect purple, Detect orange, Respond red and Recover green.
+
+### Two kinds of wrong
+
+Of the four wrong names in the categories topic, two were 1.1's, Business Environment and Improvements, and two
+are in neither version, *IOC Detection & Alerting* and *Restoration & Validation*. The colors matched no figure
+of NIST's that this wave found. The CSF 2.0 topic's own colored rows match none either, but they are styling and
+state nothing, so they stay.
+
+### The census
+
+The batch opened at 2 of 3 and closed at 3 of 3. The census as a whole is 738 of 761 with nothing unexplained.
+
+```
+2 commits · 4 topics corrected in grc · 3 census queries, 2 of 3 -> 3 of 3
+topics 1,629 · dated claims 388 -> 392
+45 gates green · smoke 167 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+visual 0/2 in this container, unchanged at 10.335% and 10.106%
+```
+
+## Session — the thirty-fifth wave, the exam's words for what was already there
+
+§40's queue, SecAI+'s summary terms. *Content ideas* §41 is the table.
+
+### Read first
+
+CompTIA's SecAI+ page, read in the thirtieth wave and read again for the two domain lines quoted here, and
+CompTIA's PenTest+ page, fetched and read. Six queries went into *somebody revising for a CompTIA exam*, with
+their wants named after the opening run showed what each reached.
+
+### What the pages said
+
+SecAI+'s AI-assisted security domain lists event triage, alert correlation and response orchestration as
+workflows to automate, and threat modeling, behavior analysis and continuous monitoring as places to apply AI in
+operations. PenTest+ PT0-003 launched on 17 December 2024 and PT0-002 retired on 17 June 2025.
+
+### Wants named after the run, and said so
+
+The six queries went in without wants, because the question was whether each term reached anything fitting, and
+the wants were set from the topics that cover the subjects once the opening showed where the queries landed.
+That is weaker than naming the want first, and it is recorded rather than smoothed over: four of the six landed
+somewhere reasonable on their own, and the two that did not are the two this wave changed.
+
+### The census
+
+The batch opened at 4 of 6 and closed at 6 of 6, the two it changed finding their topics alone. The census as a
+whole is 744 of 767 with nothing unexplained.
+
+```
+2 commits · 2 sentences in 2 topics, 1 badge · 6 census queries, 4 of 6 -> 6 of 6
+topics 1,629 · dated claims 392 -> 394
+45 gates green · smoke 167 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+visual 0/2 in this container, unchanged at 10.335% and 10.106%
+```
+
+## Session — the thirty-sixth wave, a tactic split in two
+
+§41's queue, MITRE ATT&amp;CK. *Content ideas* §42 is the table.
+
+### Read first
+
+ATT&amp;CK's Enterprise tactics page, the pages for TA0005 and TA0112, the April 2026 (v19) release notes and the
+versions page, all fetched and read, and the pages of the eleven techniques the site cites by ID. Three queries
+went into *a SOC analyst or defender* before the cards.
+
+### What the pages said that the cards had to carry
+
+Version 19's release notes call the split of Defense Evasion into Stealth and Defense Impairment its biggest
+change, and count fifteen Enterprise tactics. TA0005 keeps its ID under the name Stealth, with 31 techniques
+that reduce the chance of detection without touching the controls; TA0112, created on 14 April 2026, holds 18
+that degrade or disable them. Version 20.1, of 13 October 2026, is current.
+
+### The census
+
+The batch opened at 1 of 3, the old name already finding the topic, and closed at 3 of 3, each among two. The
+census as a whole is 747 of 770 with nothing unexplained.
+
+```
+2 commits · 2 cards corrected in 1 topic, 11 technique IDs checked · 3 census queries, 1 of 3 -> 3 of 3
+topics 1,629 · dated claims 394 -> 396 · inline style attributes held at the ceiling of 401
+45 gates green · smoke 167 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+visual 0/2 in this container, unchanged at 10.335% and 10.106%
+```
+
+## Session — the thirty-seventh wave, a report a month old
+
+§42's queue, post-quantum cryptography. *Content ideas* §43 is the table.
+
+### Read first
+
+NIST IR 8547's CSRC pages for the draft and the final, and the final as the PDF NIST publishes, extracted with
+`pdftotext`; and NIST's release of 11 March 2025 choosing HQC, all fetched and read. CSRC's address for a FIPS 206
+draft returned 404, and nothing here depends on it. Four queries went into *somebody revising for a CompTIA exam*
+before the cards.
+
+### What the report said that the cards had to carry
+
+Quantum-vulnerable public-key algorithms are deprecated after 2030 and disallowed after 2035 under NIST's
+standards, and the window between is for lower-risk systems with legacy constraints. Federal high value assets
+and high impact systems move earlier, to post-quantum key establishment by 31 December 2030 and signatures by
+31 December 2031, and federal agencies support TLS 1.3 by 2 January 2030. Symmetric primitives of at least
+128-bit strength meet NIST's lowest post-quantum category; the few 112-bit symmetric standards are disallowed in
+2030. HQC backs up ML-KEM on different math, with its final standard expected in 2027.
+
+### The census
+
+The batch opened at 1 of 4 and closed at 4 of 4, three alone. The census as a whole is 751 of 774 with nothing
+unexplained.
+
+```
+2 commits · 1 new card, 1 sentence, 1 table row corrected in 1 topic · 4 census queries, 1 of 4 -> 4 of 4
+topics 1,629 · dated claims 396 -> 398
+45 gates green · smoke 167 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+visual 0/2 in this container, unchanged at 10.335% and 10.106%
+```
+
+## Session — the thirty-eighth wave, a limit that changed in March
+
+§43's queue, public TLS certificate lifetimes. *Content ideas* §44 is the table.
+
+### Read first
+
+The CA/Browser Forum's page for Ballot SC081v3 and its Baseline Requirements for TLS certificates, version
+2.3.1, read as the PDF the Forum publishes and extracted with `pdftotext`, and Let's Encrypt's two posts on
+ending OCSP, all fetched and read. The ballot page describes the change and its vote; the schedule's exact
+dates are in the requirements' sections 6.3.2 and 4.2.1, which is why the PDF was read. Four queries went into
+*a Linux or platform engineer* before the card.
+
+### What the documents said that the card had to carry
+
+A certificate issued before 15 March 2026 could be valid for 398 days; from then 200, from 15 March 2027 100,
+and from 15 March 2029 47, and the requirements ask CAs not to issue for the maximum by default. Domain
+validation can be reused for 200, 100 and finally 10 days on the same dates. All four browser makers voted for
+the ballot and no certificate issuer voted against it. Let's Encrypt dropped OCSP URLs from its certificates on
+7 May 2025 and turned its responders off on 6 August 2025, citing the privacy cost of a responder that learns
+which site each visitor opens.
+
+### The census
+
+The batch opened at 0 of 4 and closed at 4 of 4, two alone. The census as a whole is 755 of 778 with nothing
+unexplained.
+
+```
+2 commits · 1 new card, 1 sentence corrected in 1 topic · 4 census queries, 0 of 4 -> 4 of 4
+topics 1,629 · dated claims 398 -> 400
+45 gates green · smoke 167 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+visual 0/2 in this container, unchanged at 10.335% and 10.106%
+```
+
+## Session — the thirty-ninth wave, a regulation the site had never named
+
+§44's queue, the EU Cyber Resilience Act. *Content ideas* §45 is the table.
+
+### Read first
+
+The European Commission's Cyber Resilience Act page, last updated on 23 November 2026, and its page on the act's
+reporting obligations, both fetched and read. Three queries went into *somebody answerable to an auditor* before
+the card.
+
+### What the pages said that the card had to carry
+
+The act, Regulation (EU) 2024/2847, entered into force on 10 December 2024, and its main obligations apply from 11
+December 2027. Reporting began on 11 September 2026: a manufacturer that becomes aware of an actively exploited
+vulnerability or a severe incident sends an early warning within 24 hours and a notification within 72, and a final
+report within 14 days after a fix is available, or a month after the notification for an incident, all through
+ENISA's Single Reporting Platform, which reaches the national CSIRT and ENISA together. Open-source stewards report
+from December 2027.
+
+### A coincidence the census reported as an answer
+
+`cyber resilience act` opened answered, because the regulatory topic held *cyber*, *resilience* and *act* in
+three sentences about other things. The census counted it, which is what the census does; the record says what
+it was, because a count cannot.
+
+### The census
+
+The batch opened at 1 of 3 and closed at 3 of 3, the regulation's name alone. The census as a whole is 758 of 781
+with nothing unexplained.
+
+```
+2 commits · 1 new card and 1 table row in 1 topic · 3 census queries, 1 of 3 -> 3 of 3
+topics 1,629 · dated claims 400 -> 401
+45 gates green · smoke 167 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+visual 0/2 in this container, unchanged at 10.335% and 10.106%
+```
+
+## Session — the fortieth wave, defaults that moved under the cards
+
+§45's queue, numbered frameworks. *Content ideas* §46 is the table.
+
+### Read first
+
+CIS's Controls page and its page for version 8.1, Microsoft Learn's *Detect and remediate RC4 usage in Kerberos*,
+and Microsoft Support's KB5073381 for CVE-2026-20833, all fetched and read. Four queries went in before the fixes,
+two into *somebody answerable to an auditor* and two into *a SOC analyst or defender*.
+
+### What the pages said that the cards had to carry
+
+CIS describes its Controls, at version 8.1, as a prioritized set of Safeguards; the 18 are the Controls. Microsoft's
+updates for CVE-2026-20833 audited RC4 service tickets from January 2026, made domain controllers assume AES when
+nothing is configured from April 2026, and removed audit mode in July 2026; an explicit
+DefaultDomainSupportedEncTypes value is left as it is, and one that allows RC4 logs KDCSVC event 205.
+
+### The census
+
+The batches opened at 0 of 4 and closed at 4 of 4, all four alone. The census as a whole is 762 of 785 with
+nothing unexplained.
+
+```
+2 commits · 2 table rows and 1 dictionary note corrected · 4 census queries, 0 of 4 -> 4 of 4
+topics 1,629 · dated claims 401 -> 403
+45 gates green · smoke 167 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+visual 0/2 in this container, unchanged at 10.335% and 10.106%
+```
+
+## Session — the forty-first wave, a thin topic and a first function
+
+§46's queue, the thin topics, and the owner's request to turn on Netlify Functions. *Content ideas* §47 is the
+table.
+
+### Read first
+
+Debian's apt-key(8) for bookworm and sources.list(5) for trixie, and DNF's configuration reference, all fetched and
+read, for the package card; three queries went into *a Linux or platform engineer* before it. For the function:
+the owner's saved copy of the project's Functions page, Netlify's own guidance for writing functions, read through
+the connected Netlify tools, and the project's current production deploy, which builds `main` and reports *No
+functions deployed*.
+
+### What the function does, and how it was checked
+
+`netlify/functions/health.mts` returns JSON naming the site, the serving deploy's id and context, the region, the
+request id and the time, with `no-store` set in code because `netlify.toml`'s header rules do not reach function
+responses. It was called with a mock context under Node's type stripping, bundled with esbuild and called again.
+The service worker change was checked in a browser over HTTP, because the smoke suite runs over `file://`, where
+service workers never start: with the old worker, the second call to a local stand-in for the function returned
+the first call's cached answer; with the new one, each call reached the server and nothing was cached.
+
+### The census
+
+The batch opened at 0 of 3 and closed at 3 of 3, all alone. The census as a whole is 765 of 788 with nothing
+unexplained.
+
+```
+3 commits · 1 new card in 1 topic · 1 function, 1 service-worker rule · 3 census queries, 0 of 3 -> 3 of 3
+topics 1,629 · thin 7 -> 6 · dated claims 403 -> 406
+45 gates green · smoke 167 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+service worker over HTTP: old worker cached the function's answer, new worker does not
+visual 0/2 in this container, unchanged at 10.335% and 10.106%
+```
+
+## Session — the forty-second wave, the officers with no number
+
+§47's queue: the visual baseline, then the thin topics, two military lookup cards first. *Content ideas* §48 is the
+table.
+
+### Read first
+
+FM 6-0, *Commander and Staff Organization and Operations* (May 2022), from the Army Publishing Directorate, read as
+its PDF; the Joint Staff's J-7 page, which refused the fetch and is cited from search results; NVD's record for
+CVE-2025-30066, read through NVD's API; and GitHub's *Secure use reference*, *Workflow dependency lockfiles* and
+*Enforcing lockfiles* pages. Six queries went into *a learner meeting a subject* and four into *a Linux or platform
+engineer* before the cards. For the baseline, CI's own job logs for its last three runs.
+
+### What the sources said that the cards had wrong
+
+The *Staff Functions* verdict made two claims nobody had checked. Its account of which numbers exist where was
+right in outline and wrong in detail: no S-5 at most battalions and brigades, and no 7 at all. Its reason for the
+missing S8, that a battalion holds no budget of its own, is not in the manual; the card now gives the one that is, the
+G-8 setting the funding allocated below it. *Common Codes* called the XO the deputy commander, which FM 6-0 says is
+true only usually and only below division. And the first draft of the `devops` card said the attack touched no
+victim's repository, which is true of how it reached them and not of what the stolen secrets could do next; it now says
+the attacker needed no access to any victim's repository.
+
+### The census
+
+The batches opened at 0 of 10, six zeros and four that found other cards, and closed at 10 of 10, five alone. The
+census as a whole is 775 of 798 with nothing unexplained.
+
+```
+3 commits · 3 new cards in 3 topics · 1 verdict, 2 table rows and 1 example corrected · 1 test tool change
+10 census queries, 0 of 10 -> 10 of 10 · topics 1,629 · thin 6 -> 3 · dated claims 406 -> 411
+45 gates green · smoke 167 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+visual 0/2 in this container, unchanged at 10.335% and 10.106%: Playwright 1.63.0 here, 1.56.0 in CI
+```
+
+## Session — the forty-third wave, the cards the tables implied
+
+§48's queue: the three thin topics left. *Content ideas* §49 is the table.
+
+### Read first
+
+PostgreSQL's documentation on sorting rows, and the queries themselves, run on PostgreSQL 16.15 and SQLite 3.53.1 in
+this container against a tie, a single distinct salary and a NULL; RFC 9110 and RFC 6585 from rfc-editor.org; and the
+renewal pages of CompTIA (the renewal policy, the CEU table, the fee table and the higher-level renewal table), ISC2's
+member policies, GIAC's renewal page, AWS's recertification page, Google Cloud's Associate Cloud Engineer page and
+Microsoft Learn's renewal page, all fetched and read. Nine queries went into three readers before the cards.
+
+### What doing it found
+
+The first two answers to the salary puzzle are the ones most people write, and on Postgres both return 300 for the
+input with a NULL in it, because Postgres sorts NULL above every value and `DESC` puts it first. That is a property
+of one database, not of SQL, and the card's table says which. The full-stack topic's references were labels from an
+organization of the site that no longer exists; nothing checks a parenthesized label, only a cross-reference, so
+they are cross-references now. And the measured-state gate passed a stale headline for the length of a build, which
+is the one failure a gate that checks numbers should not have.
+
+### The census
+
+The batches opened at 1 of 9, four zeros and four that found other cards, and closed at 9 of 9 after three wording
+fixes, two alone. The census as a whole is 784 of 807 with nothing unexplained.
+
+```
+3 commits · 3 new cards in 3 topics · 4 dead labels replaced with 8 links · 1 gate fixed
+9 census queries, 1 of 9 -> 9 of 9 · topics 1,629 · thin 3 -> 0 · dated claims 411 -> 415
+45 gates green · smoke 167 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+visual 0/2 in this container, unchanged at 10.335% and 10.106%: Playwright 1.63.0 here, 1.56.0 in CI
+```
+
+## Session — the forty-fourth wave, twelve claims from August
+
+§49's queue was empty, and `check_volatility.py`'s list of the oldest dated claims was the census that reported
+something. *Content ideas* §50 is the table.
+
+### Read first
+
+For each claim, its owner's current page: Microsoft Learn's pages on gMSAs, shared mailboxes, message trace and the
+What If tool, with the Exchange Online, Exchange Online Archiving and Purview service descriptions; NIST SP 800-57
+Part 1 Rev. 5 as its PDF and CSRC's page for it; Regulation S-K Item 106 from the eCFR; Fortinet's November 2026
+product matrix; LangChain's 1.0 announcement and LlamaIndex's framework documentation; and Raspberry Pi's price posts
+of 2 February and 1 October 2026. Raspberry Pi's product page and news index refused the fetch; the two posts did not.
+Five queries went into two readers before the corrections.
+
+### What the re-check found
+
+Seven of twelve had moved or were wrong, four were right and are exact now, and one, a used-hardware price, was
+removed because nothing authoritative publishes it. The m365 hold claim was wrong in two topics at once, written the
+same way in both. And the census could not have found any of it: `gmsa password length` and `shared mailbox size
+limit` reached their topics before the wave, around a wrong unit and a vague limit.
+
+### The census
+
+The batches opened at 2 of 5 and closed at 5 of 5 after one wording fix, one alone. The census as a whole is 789 of
+812 with nothing unexplained.
+
+```
+2 commits · 12 dated claims re-checked: 7 corrected, 4 confirmed and made exact, 1 removed · 9 anchors added
+5 census queries, 2 of 5 -> 5 of 5 · topics 1,629 · dated claims 415 -> 423
+45 gates green · smoke 167 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+CI on garrettadams23/Studies#70: every step passed, visual 2/2 under Playwright 1.56.0
+visual 0/2 in this container, unchanged at 10.335% and 10.106%: Playwright 1.63.0 here
+```
+
+## Session — the forty-fifth wave, consoles and clocks
+
+§50's queue, its `m365` part. *Content ideas* §51 is the table.
+
+### Read first
+
+Microsoft Learn's pages on the `cloud.microsoft` domain, quarantine retention, SharePoint's limits, group expiration
+and restore, JSON batching in Graph, Teams guest access and call analytics, Microsoft Support's page on the SharePoint
+recycle bin, and Learn's article on the list view threshold. The console addresses were requested one by one, and the
+two that refused were confirmed by following Microsoft's own links one hop. Three queries went into *a service desk
+engineer* before the corrections.
+
+### What the re-check found
+
+Four of twenty-two had moved, every one of them a number or a mechanism rather than a name: a default retention, an
+address, how expiry decides, and whether a window can be changed. The expiry one was the largest, because it was the
+card's verdict: Microsoft renews groups in use automatically, which the card never mentioned, and which turns
+*nobody reads the warning* from a risk to every team into a risk to the quiet ones.
+
+### The census
+
+The batch opened at 1 of 3 and closed at 3 of 3 after three wording fixes, two alone. One of them was about the
+matcher: a four-letter query word must match a whole word, so *automatically* does not answer *auto*, and the card
+says *auto-renews*. The census as a whole is 792 of 815 with nothing unexplained.
+
+```
+2 commits · 22 dated claims re-checked: 4 corrected, 18 confirmed · 9 anchors added
+3 census queries, 1 of 3 -> 3 of 3 · topics 1,629 · dated claims 423 -> 432
+45 gates green · smoke 167 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+visual 0/2 in this container, unchanged at 10.335% and 10.106%: Playwright 1.63.0 here, 1.56.0 in CI
+```
+
+## Session — the forty-sixth wave, a default that upgrades keep
+
+§51's queue, its `endpoint`, `infra` and `cloud` part. *Content ideas* §52 is the table.
+
+### Read first
+
+Microsoft Learn's pages on Windows Admin Center, the site link replication interval, lingering objects and the
+tombstone lifetime, Entra Connect's accidental-delete prevention, Azure Monitor metrics and the DISM uninstall window;
+the Evaluation Center's Windows Server 2025 page; Google's storage classes page; and Microsoft's own announcement and
+FAQ for the 2026 Microsoft 365 packaging change. One Microsoft troubleshooting page had moved and returned 404; its
+replacement was found by search. Two queries went into *a service desk engineer*, measured against the page as built
+before the corrections.
+
+### What the re-check found
+
+Two of seventeen needed more than a date. The tombstone default is a property of the forest's age, which the card had
+stated as a property of the domain. The Intune Suite change was right in outline and sourced secondhand; Microsoft's
+own pages give the exact split and dates, and the anchor cites them now. Six other anchors had named a concept rather
+than a page, *Active Directory site link replInterval default and minimum*, and each now names the page it was read on.
+
+### The census
+
+The batch opened at 0 of 2 and closed at 2 of 2 after one wording fix, one alone. The census as a whole is 794 of
+817 with nothing unexplained.
+
+```
+2 commits · 17 dated claims re-checked: 2 corrected, 15 confirmed, 6 anchors re-sourced · 4 anchors added
+2 census queries, 0 of 2 -> 2 of 2 · topics 1,629 · dated claims 432 -> 436
+45 gates green · smoke 167 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+visual 0/2 in this container, unchanged at 10.335% and 10.106%: Playwright 1.63.0 here, 1.56.0 in CI
+```
+
+## Session — the forty-seventh wave, a route read from the site that serves it
+
+§52's queue, September's last twenty-six claims. *Content ideas* §53 is the table.
+
+### Read first
+
+csvistool.com's page and its published bundle; AWS's IAM page on assuming roles and EC2's page on instance metadata
+credentials; NPR's report of the APA's January 2026 papers, psychiatry.org having refused the fetch; NCCIH's tai chi
+page; the SANS Internet Storm Center diary on prefetch; MongoDB's limits page; and the PCI SSC document library. Two
+queries went in, measured against the page as built before the corrections.
+
+### What the re-check found
+
+One correction and one addition among twenty-six. The cloud-credential card gave an instance role a one-hour default
+that AWS documents nowhere; it says what AWS does document now. The DSM card gained the APA's plan for its successor.
+The other twenty-four were right, and eighteen of them had cited a repository the session could not read, so they
+were checked against the site the links actually open.
+
+### The census
+
+The batches opened at 0 of 2 and closed at 2 of 2, both alone, with no wording fix. The census as a whole is 796 of
+819 with nothing unexplained.
+
+```
+2 commits · 26 dated claims re-checked: 1 corrected, 1 extended, 24 confirmed · 3 anchors added
+2 census queries, 0 of 2 -> 2 of 2 · topics 1,629 · dated claims 436 -> 439 · none older than 2026-10
+45 gates green · smoke 167 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+visual 0/2 in this container, unchanged at 10.335% and 10.106%: Playwright 1.63.0 here, 1.56.0 in CI
+```
+
+## Session — the forty-eighth wave, a page that answers now
+
+§53's queue, one claim. *Content ideas* §54 is the table.
+
+### Read first
+
+The UAH page itself, fetched from www.cs.uah.edu, which an earlier container's network policy had blocked.
+
+### What the re-check found
+
+The link works and the page is what the owner described. It frames 128-255 as part of ASCII, which the site's own
+card on extended ASCII does not, and the anchor records the difference rather than the site echoing it. No census
+query: nothing a reader would type changed.
+
+```
+1 commit · 1 dated claim re-checked and its page read for the first time · 0 anchors added
+topics 1,629 · dated claims 439, every one checked in 2026-11
+45 gates green · the browser suites not rerun: the commit changes one HTML comment and a stamp
+```
+
+## Session — the forty-ninth wave, a model answer that was wrong
+
+Phase 11's V1 pass, redone. *Content ideas* §55 is the table.
+
+### Read first
+
+Microsoft Learn's Business Premium overview, Remediations page, Conditional Access conditions and ID Protection
+overview, the Exchange Online service description read in wave 44, and Microsoft's page for the 2026 Microsoft 365
+packaging and pricing update. Two queries went into *a service desk engineer*, measured against the page before the
+rewrite.
+
+### What the pass found
+
+Of the twenty-six sentences that tie a feature to a tier, twenty-three were written from Microsoft's pages in waves
+15 to 19 and carry anchors. The three that predate those waves were checked, and two needed rewriting. The
+licensing table now has the plan most small businesses buy, and the Remediations card names the licenses instead of
+a shape of license. Phase 11 gained §9, on why reading a class found none of this and re-checking did.
+
+### The census
+
+The batch opened at 0 of 2 and closed at 2 of 2 after two wording fixes. The census as a whole is 798 of 821 with
+nothing unexplained.
+
+```
+2 commits · 3 tier claims re-checked: 2 corrected, 1 confirmed · 3 anchors added · Phase 11 §9 written
+2 census queries, 0 of 2 -> 2 of 2 · topics 1,629 · dated claims 439 -> 442
+45 gates green · smoke 167 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+visual 0/2 in this container, unchanged at 10.335% and 10.106%: Playwright 1.63.0 here, 1.56.0 in CI
+```
+
+## Session — the fiftieth wave, a guard that thought MECM was current
+
+§55's queue was empty, so the wave took the class Phase 11 §6 never queued. *Content ideas* §56 is the table.
+
+### Read first
+
+Google's pages for Deployment Manager's deprecation, Google Security Operations and Google Cloud Observability, and
+Google staff's notice of the SecOps rebrand on the Google Cloud Community; AWS's Security Hub CSPM guide and its News Blog
+post of 2 December 2025; HashiCorp's *What is HCP Terraform?*, after its blog refused the fetch with 429; Microsoft
+Learn's App Control for Business page and the Windows 11 IoT Enterprise 24H2 notes, the Configuration Manager FAQ and
+the version table in *Updates and servicing*, and the Entra blog's two posts and archive on the PowerShell modules;
+Docker's swarm mode page; and Meta's Workplace page. Seven census queries went in before any edit.
+
+### What the census of names found
+
+330 candidate names and version strings returned eight stale names in seventeen topics, and the over-match §8 predicted:
+Bard was a druid grade, Pinpoint a verb, Container Registry a phrase describing Harbor. WSUS, OpenVAS and Windows 10
+were current names in true sentences, and the other 49 mentions of MECM are the site's word by decision. Re-checking
+the Configuration Manager card against Microsoft's version table found a claim the census was not looking for: a
+release *roughly three times a year*, true until 2022. And one sentence the wave itself wrote went past its sources:
+the PowerShell card said Microsoft *retired* MSOnline, where the pages read give Microsoft's schedule. It says
+*scheduled* now, which is §9's rule applied to the wave's own words.
+
+### The census
+
+The batch opened at 3 of 7 and closed at 7 of 7 with no wording fix. The census as a whole is 805 of 828 with nothing
+unexplained.
+
+```
+2 commits · 8 product names corrected in 17 topics · 1 release cadence corrected · 8 anchors added
+registry 27 -> 33: 7 added, 1 removed, 3 current names corrected · check_renames self-test 14 -> 18 fixtures
+stamp_freshness.py --touched: 17 topics stamped, where --only had moved 381
+7 census queries, 3 of 7 -> 7 of 7 · topics 1,629 · dated claims 442 -> 450
+45 gates green · smoke 167 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+visual 0/2 in this container, unchanged at 10.335% and 10.106%: Playwright 1.63.0 here, 1.56.0 in CI
+```
+
+## Session — the fifty-first wave, twenty-three names that held
+
+§56's queue, its first item. *Content ideas* §57 is the table.
+
+### Read first
+
+Twenty-two pages from the names' owners: Microsoft Learn's overviews for Entra, Entra Connect, Microsoft 365, Sentinel,
+Defender for Endpoint, Defender for Office 365, Purview Information Protection, Defender for Cloud Apps, Defender for
+Cloud, the Purview portal, Teams and hybrid modern authentication; Google's Workspace and Chat pages, the Cloud Run
+functions documentation and the developer style guide's word list; AWS's *What is AWS Quick?*; GitHub's *Changing the
+default branch* and *About branches*, the second because the first never names the default; and Elastic's, Tenable's
+and X's own pages. No census queries: nothing a reader types changed.
+
+### What the re-check found
+
+Nothing wrong. Every current name in the registry is the name its owner uses today, so the fiftieth wave's four were the
+whole of the registry's error, and every entry now records the month it was checked.
+
+```
+2 commits · 23 registry current names re-checked: 23 confirmed · `checked` on all 33 entries
+45 gates green · the browser suites not rerun: the commit changes the registry and a tool's listing, not the page
+```
+
+## Session — the fifty-second wave, two cells and a word put back
+
+§57's queue. *Content ideas* §58 is the table.
+
+### Read first
+
+Microsoft Learn's retirement FAQ for Azure CDN Standard from Microsoft (classic), its Azure Front Door overview and its
+Azure Synapse Analytics overview, and Google's Cloud Billing page on cost anomalies. Two census queries went in before the
+edits.
+
+### What the reading found
+
+Thirty tables and two wrong cells, both in the column for the vendor the table was not about. The census found a third
+thing: a query the fiftieth wave's last rewording had broken, after the census that would have noticed had closed.
+
+```
+2 commits · 2 comparison-table cells corrected · 1 census query restored · 2 anchors added
+2 census queries, 2 of 2 -> 2 of 2 · census 807 of 830 · topics 1,629 · dated claims 450 -> 452
+45 gates green · smoke 167 · search 59 · the other suites not rerun: three cells of text, no markup
+```
+
+## Session — the fifty-third wave, a census that came back right
+
+§58's queue was empty, so the wave tried the one ageing-claim shape a pattern can require. Phase 11 §11 is the result.
+
+### What was built and read
+
+`check_volatility.py --expiry`: sentences in the future tense about a reached year, deadlines in reached years, and
+preview or *latest* states, reported and never failed, with six fixtures in the self-test. Its fourteen sentences were
+read one by one, and each of the ten real claims was matched to its fact anchor.
+
+```
+2 commits · check_volatility.py --expiry, self-test 11 -> 17 fixtures · 14 sentences read: 10 dated and right, 4 noise
+45 gates green · the browser suites not rerun: a tool's report mode and the plan, not the page
+```
+
+## Session — the fifty-fourth wave, an exam retiring in four days
+
+§58's queue was empty, so the wave counted the exam codes the site names in prose. *Content ideas* §59 is the table.
+
+### Read first
+
+Microsoft Learn's certification pages for AZ-500, AZ-104, AZ-900, MS-102, MD-102 and Microsoft 365 Fundamentals, the
+study guides for AZ-500, SC-500, AB-650 and AZ-802, Microsoft's renewal page, and the *Credentials roundup: June
+2026* on the Microsoft Community Hub that both retirement notices link to. Three census queries went in before the edit.
+
+### What the census of codes found
+
+Eight codes outside the exam paths: AZ-104, AZ-500, AZ-900, MD-102, MS-102, PT0-003, SAA-C03 and 220-1101, the last
+a citation of the cheat sheet a table came from. Every path itself had been read from its outline this month. AZ-500 had
+retired three months before, and MS-102 retires four days after the wave.
+
+```
+2 commits · 2 roadmap rows and 1 exam path corrected · 3 retired exams registered · 1 anchor added
+3 census queries, 1 of 3 -> 3 of 3 · census 810 of 833 · dated claims 452 -> 453
+45 gates green · smoke 167 · search 59 · the other suites not rerun: two table rows and a path's blurb
+```
+
+## Session — the fifty-fifth wave, the exam that replaces MS-102
+
+§59's queue. *Content ideas* §60 is the table and the gap list.
+
+### Read first
+
+Microsoft's AB-650 study guide, last updated 13 July 2026, every skill line of it; the MS-102 path for what carries
+over; and every `m365` and `ai` topic, read for what each says about Microsoft 365 Copilot. One topic mentions Copilot,
+once. No census queries: a path is built from topics that exist, and the gaps get their queries when they are written.
+
+### What building the path found
+
+The first two areas, two thirds of the exam, are the MS-102 path in a new order. The third is almost entirely
+unwritten, and it is the part of the exam Microsoft added the new name for. The `endpoint` header had also been
+advertising Microsoft Endpoint Manager four years after Microsoft retired the name.
+
+```
+2 commits · 1 exam path, 36 steps · 2 header tags and the README corrected · 1 registry entry, guard fixtures 18 -> 19
+paths 119 -> 120, steps 2,334 -> 2,370 · 8 gaps queued
+45 gates green · smoke 167 · search 59 · axe 33/33 · the other suites not rerun: a path and two tags
+```
+
+## Session — the fifty-sixth wave, a page of shortcuts
+
+§60's queue, its first gap. *Content ideas* §61 is the table.
+
+### Read first
+
+Microsoft Learn's Copilot settings page and its pages on web search, AI models and their providers, Copilot Cowork's
+administration, Copilot Search and Copilot connectors, plus the self-service purchase FAQ, the pay-as-you-go overview
+and the Teams page on Copilot in meetings, the last two kept for later waves. Five census queries went in before the
+topic.
+
+### What the reading found
+
+The settings page is mostly a map of other places: web search is a Cloud Policy, meeting behavior a Teams policy, the
+protections Purview's. Two of its facts run against intuition, and they are what the topic leads with: an unconfigured
+web search policy means on, and Cowork's access is decided by a billing object.
+
+```
+2 commits · 1 topic, 5 cards · 6 anchors and 2 spans · AB-650 path 36 -> 37 steps · related links 5,494 -> 5,504
+5 census queries, 0 of 5 -> 5 of 5 · census 815 of 838 · topics 1,629 -> 1,630 · dated claims 453 -> 461
+45 gates green · smoke 167 · search 59 · axe 33/33 · mobile 16/16
+```
+
+## Session — the fifty-seventh wave, an agent listed twice on purpose
+
+§61's queue. *Content ideas* §62 is the table.
+
+### Read first
+
+Microsoft Learn's Agent 365 overview, the agent registry page, Entra ID Governance's page on agent identities,
+Conditional Access for agents, and the admin center's page on managing agents. Five census queries went in before the
+topic.
+
+### What the reading found
+
+The registry lists one agent twice when its creator shares it and an admin publishes it, and says so; the rows are
+separate records, so deleting one leaves the other. And the census found the reader's word again: Microsoft's page says
+*ownerless*, the first draft said *loses its owner*, and `ownerless agents` was a zero until the card used the word.
+
+```
+2 commits · 1 topic, 4 cards · 4 anchors and 1 span · AB-650 path 37 -> 38 steps · related links 5,504 -> 5,516
+5 census queries, 0 of 5 -> 5 of 5 after one wording fix · census 820 of 843 · topics 1,630 -> 1,631 · dated claims 461 -> 466
+45 gates green · smoke 167 · search 59 · axe 33/33 · mobile 16/16
+```
+
+## Session — the fifty-eighth wave, four hours, two days and thirty
+
+§62's queue. *Content ideas* §63 is the table.
+
+### Read first
+
+Microsoft Learn's pages on usage-based billing, managing and monitoring Copilot Credit spending, the Copilot usage
+report, Copilot controls' measurement pillar, AI disclaimers, the new release options, and the E3, E5 and E7
+comparison. Six census queries went in before the topic.
+
+### What the reading found
+
+Three clocks a reader needs: the cost dashboard refreshes every four hours, the usage report trails by about two days,
+and Deferred release holds major updates about thirty days. And a default worth turning off: every spending policy
+starts by including services Microsoft has not shipped yet.
+
+```
+2 commits · 1 topic, 3 cards, and an E7 row · 8 anchors and 1 span · AB-650 path 38 -> 39 steps · related links 5,516 -> 5,526
+6 census queries, 0 of 6 -> 6 of 6 after one wording fix · census 826 of 849 · topics 1,631 -> 1,632 · dated claims 466 -> 475
+45 gates green · smoke 167 · search 59 · axe 33/33 · mobile 16/16
+```
+
+## Session — the fifty-ninth wave, a stopgap and its replacement
+
+§63's queue. *Content ideas* §64 is the table.
+
+### Read first
+
+Microsoft Learn's pages on SharePoint Advanced Management, Restricted Content Discovery, Restricted SharePoint Search,
+DLP for Microsoft 365 Copilot and Cowork, and DSPM for AI. Five census queries went in before the cards.
+
+### What the reading found
+
+Microsoft's own advice for Copilot readiness has already turned over once: the allow list it offered first, Restricted
+SharePoint Search, is being retired for a control that hides sites instead of listing the allowed ones. And the page for
+DSPM for AI is itself labeled as the classic version of something newer.
+
+```
+2 commits · 2 cards in existing topics · 5 anchors and 1 span · console candidates 4 -> 3
+5 census queries, 0 of 5 -> 5 of 5 · census 831 of 854 · dated claims 475 -> 481
+45 gates green · smoke 167 · search 59 · axe 33/33 · the other suites not rerun: two cards in existing topics
+```
+
+## Session — the sixtieth wave, the whole site or the file
+
+§64's queue. *Content ideas* §65 is the table.
+
+### Read first
+
+Microsoft Learn's overview of Microsoft 365 Backup, its page on Copilot in Teams meetings and events, and its page on
+network connectivity in the admin center. Three census queries went in before the cards.
+
+### What the reading found
+
+The detail that changes what an admin does is in Backup's table: restoring a SharePoint site rolls the whole site back
+and overwrites everything since, while restoring a mailbox brings back only what changed. So the card's advice is to
+restore a site beside itself, at a new URL, when only part of it was damaged.
+
+```
+3 commits · 3 cards in existing topics · 3 anchors and 2 spans · AB-650 path described as whole
+3 census queries, 0 of 3 -> 3 of 3 · census 834 of 857 · dated claims 481 -> 486
+45 gates green · smoke 167 · search 59 · axe 33/33 · the other suites not rerun: three cards in existing topics
+```
+
+## Session — the sixty-first wave, a tag back on the infra domain
+
+§65's queue was empty, so the wave took the live exam the roadmap's sources had named. *Content ideas* §66 is the table.
+
+### Read first
+
+Microsoft's AZ-802 study guide, every skill line, and the titles of every topic in `infra`, `endpoint`, `net`, `cloud`,
+`sec` and `script` that could answer one. No census queries: a path is built from topics that exist.
+
+### What building the path found
+
+`infra` already teaches most of a Windows Server administrator's exam, from FSMO roles to DHCP failover. The gaps are
+the features Microsoft added to Windows Server in the last few releases and its Azure reach, which is the same shape
+MD-102's and MS-102's gaps had.
+
+```
+2 commits · 1 exam path, 39 steps · the infra header tag and the README moved to AZ-802 · 7 gaps queued
+paths 120 -> 121, steps 2,373 -> 2,412
+45 gates green · smoke 167 · search 59 · the other suites not rerun: a path and a tag
+```
+
+## Session — the sixty-second wave, a comment that moved
+
+§66's queue, its first gap. *Content ideas* §67 is the table.
+
+### Read first
+
+Microsoft Learn's security groups reference and RODC installation page, the Denied group's health-check page, and the
+Azure Architecture Center's page on AD DS in an Azure virtual network. Four census queries went in before the topic.
+
+### What the reading found
+
+An RODC is a design for theft: what matters is what it caches, and Microsoft ships it caching nothing. And a DC in
+Azure is a branch office with better locks, which needs a site and a site link like any other.
+
+```
+2 commits · 1 topic, 2 cards · 3 anchors · AZ-802 path 39 -> 40 steps · related links 5,526 -> 5,534
+4 census queries, 0 of 4 -> 4 of 4 after one wording fix · census 838 of 861 · topics 1,632 -> 1,633 · dated claims 486 -> 489
+stamp_freshness.py --touched fixed for appended topics · 45 gates green · smoke 167 · search 59 · axe 33/33
+```
+
+## Session — the sixty-third wave, placeholders
+
+§67's queue, its first item. *Content ideas* §68 is the table.
+
+### Read first
+
+Microsoft Learn's pages on Azure Files, Azure File Sync and cloud tiering, fetched while the sixty-second wave's suites
+ran. Three census queries went in before the card.
+
+```
+1 commit for the card, 1 for the plan · 1 card in an existing topic · 3 anchors
+3 census queries, 0 of 3 -> 3 of 3 · census 841 of 864 · dated claims 489 -> 492
+45 gates green · smoke 167 · search 59 · the other suites not rerun: one card in an existing topic
+```
+
+## Session — the sixty-fourth wave, a snapshot of a DC
+
+§68's queue, its first item. *Content ideas* §69 is the table.
+
+### Read first
+
+Microsoft Learn's pages on PowerShell Direct, nested virtualization, checkpoints and Hyper-V Replica. Four census
+queries went in before the card.
+
+### What the reading found
+
+Microsoft's checkpoint page names Active Directory as the system a standard checkpoint can damage, which ties this card
+to the site's restore topic: the one VM state a hypervisor's undo button should not be trusted with is a domain
+controller's.
+
+```
+2 commits · 1 card in an existing topic · 4 anchors
+4 census queries, 0 of 4 -> 4 of 4 · census 845 of 868 · dated claims 492 -> 496
+45 gates green · smoke 167 · search 59 · the other suites not rerun: one card in an existing topic
+```
+
+## Session — the sixty-fifth wave, distance decides
+
+§69's queue, its first item. *Content ideas* §70 is the table.
+
+### Read first
+
+Microsoft Learn's pages on Storage Spaces Direct, Storage Replica and SMB over QUIC. Three census queries went in before
+the cards.
+
+```
+2 commits · 2 cards in existing topics · 3 anchors
+3 census queries, 0 of 3 -> 3 of 3 · census 848 of 871 · dated claims 496 -> 499
+45 gates green · smoke 167 · search 59 · the other suites not rerun: two cards in existing topics
+```
+
+## Session — the sixty-sixth wave, the acronym the reader typed
+
+§70's queue, its first item. *Content ideas* §71 is the table.
+
+### Read first
+
+Microsoft Learn's pages on Credential Guard, the Protected Users group, the Windows Server 2025 security baseline,
+Defender for Servers and exploit protection. Four census queries went in before the topic.
+
+### What the census found
+
+The topic as first written answered three of the four. The fourth, `credential guard lsa isolation`, found nothing: the
+prose said *Local Security Authority* and *isolated*, and the reader typed the acronym and the noun. Search matches a
+word of five letters or more as a substring, so *isolated* never contains *isolation*, and the fact anchor that did say
+LSA is not searched. The sentence says LSA now, and the build expands it on first use.
+
+```
+2 commits · 1 topic, 3 cards · 5 anchors · AZ-802 path 40 -> 41 steps · related links 5,534 -> 5,544
+4 census queries, 0 of 4 -> 3 of 4 -> 4 of 4 after one wording fix · census 852 of 875 · topics 1,633 -> 1,634
+dated claims 499 -> 504 · the Related links row's mainland, stale since the twenty-eighth wave, measured again: 1,558
+45 gates green · smoke 167 · search 59 · axe 33/33 · the other suites not rerun: one topic in an existing domain
+```
+
+## Session — the sixty-seventh wave, a policy, not a pipe
+
+§71's queue, its first two items. *Content ideas* §72 is the table.
+
+### Read first
+
+Microsoft Learn's pages on SmartScreen and its settings; on `logman` and `logman create counter`; on Windows Admin
+Center's server tools; on System Insights and managing its capabilities; on data collection rules; and on monitoring
+Azure VMs, which the old VM insights address now redirects to. Its page on Entra Password Protection for AD DS was read
+too, and showed that item was not a gap. Six census queries went in before the topic and the card.
+
+### What the census found
+
+All six answered as first written. The *Dated claims* row needed a fix instead:
+the sixty-sixth wave had changed its numbers without the sentence each wave writes there, and it has one now.
+
+```
+2 commits · 1 topic with 3 cards, and 1 card in an existing topic · 9 anchors, 1 span · AZ-802 path 41 -> 42 steps
+6 census queries, 0 of 6 -> 6 of 6 · census 858 of 881 · topics 1,634 -> 1,635 · related links 5,544 -> 5,554
+dated claims 504 -> 514 · console candidates still 3, with Windows Admin Center's first mention dated
+45 gates green · smoke 167 · search 59 · axe 33/33 · the other suites not rerun: one topic and a card in one domain
+```
+
+## Session — the sixty-eighth wave, billed from the hour it is deployed
+
+§72's queue, its first item. *Content ideas* §73 is the table.
+
+### Read first
+
+Microsoft Learn's pages on just-in-time VM access, Azure Bastion and Bastion's configuration settings, and, read ahead
+for the next wave, its pages on enhanced session mode, Discrete Device Assignment, GPU partitioning and the host network
+page its Windows Server docs link for Switch Embedded Teaming. Three census queries went in before the card.
+
+### What the census found
+
+All three answered as first written. The console census found the card's one slip: a fact anchor naming the Azure
+portal, which made the topic a fourth candidate until the anchor said the portal's web client.
+
+```
+2 commits · 1 card in an existing topic · 3 anchors
+3 census queries, 0 of 3 -> 3 of 3 · census 861 of 884 · dated claims 514 -> 517 · console candidates 4 -> 3
+45 gates green · smoke 167 · search 59 · the other suites not rerun: one card in an existing topic
+```
+
+## Session — the sixty-ninth wave, PCIe is not PCI
+
+§73's queue, its first item. *Content ideas* §74 is the table.
+
+### Read first
+
+Microsoft Learn's pages on VMConnect's local resources, Discrete Device Assignment and GPU partitioning; its Windows
+Server page on creating a virtual switch, and the Azure Local host network page that page links for Switch Embedded
+Teaming, after the old SET address redirected there and the NIC Teaming overview returned 404. Read ahead for the next
+wave: SMB Direct, Storage QoS, and the firewall command-line page. Four census queries went in before the card.
+
+### What the gates found
+
+All four census queries answered as first written. The content lint did not pass: its pattern for a rendered acronym
+allows a plural *e* or *s* after it, so *PCIe* read as *PCI*, whose default expansion is Payment Card Industry, rendered
+in a domain that had never decided what PCI means. `hw` and `linux` had met the same thing and chose not to annotate PCI;
+`infra` now does the same.
+
+```
+2 commits · 1 card in an existing topic · 4 anchors · 1 acronym decision
+4 census queries, 0 of 4 -> 4 of 4 · census 865 of 888 · dated claims 517 -> 521
+45 gates green after the PCI decision · smoke 167 · search 59 · the other suites not rerun: one card in an existing topic
+```
+
+## Session — the seventieth wave, counted in normalized IOPS
+
+§74's queue, its three items. *Content ideas* §75 is the table.
+
+### Read first
+
+Microsoft Learn's pages on SMB Direct, Storage Quality of Service and managing Windows Firewall from the command line,
+read in the sixty-ninth wave, and then AZ-802's study guide again, all 115 skills, against the site, which found the
+five gaps §75 queues. Read ahead for the next waves: the PowerShell team's page on the second hop, and Microsoft's pages
+on integration services and on Hyper-V. Four census queries went in before the cards.
+
+### What the census found
+
+One of the four was answered before the cards existed: `smb direct rdma` found the SMB topic, whose version table
+already named RDMA among SMB 3's features. It stays in the census, since a reader typing it is now answered by a card
+rather than a table cell. The other three opened at nothing or the wrong card and closed answered.
+
+```
+2 commits · 3 cards in three existing topics · 3 anchors · AZ-802 path 42 -> 43 steps
+4 census queries, 1 of 4 -> 4 of 4 · census 869 of 892 · dated claims 521 -> 524
+45 gates green · smoke 167 · search 59 · the other suites not rerun: cards in existing topics
+```
+
+## Session — the seventy-first wave, a phrase that moved a query
+
+§75's queue, its first item. *Content ideas* §76 is the table.
+
+### Read first
+
+The PowerShell team's page on the second hop, read in the seventieth wave, and, for the next wave, Microsoft's
+`New-VHD` and `Set-VMMemory` references, its virtual switch overview and its page on generation 1 and 2 VMs. Three
+census queries went in before the card.
+
+### What the census found
+
+The card's three queries answered as first written, and `--check-plan`, which measures every batch, found the one it
+broke: `protected users group`, which the sixty-sixth wave's hardening topic had answered, now found the second-hop card,
+whose verdict said *the Protected Users group* where the hardening topic said *Protected Users … as a group*. The fix
+went to the topic that owns the subject, which now says the exact phrase.
+
+```
+2 commits · 1 card in an existing topic · 1 anchor · 1 phrase restored in another topic
+3 census queries, 0 of 3 -> 3 of 3 · 1 earlier query lost and restored · census 872 of 895 · dated claims 524 -> 525
+45 gates green · smoke 167 · search 59 · the other suites not rerun: one card in an existing topic
+```
+
+## Session — the seventy-second wave, managed from the host
+
+§76's queue, its first item. *Content ideas* §77 is the table.
+
+### Read first
+
+Microsoft Learn's pages on creating a virtual switch and on Hyper-V's overview, read in earlier waves, and its `New-VHD`,
+`Set-VMMemory` and integration services pages; for the next wave, its pages on delegating administration through OUs
+and on DNS policies. Four census queries went in before the card.
+
+### What the census found
+
+All four answered as first written. Reading the AD DS boundaries topic for the next wave's delegation card turned up
+something the gates had missed: *organisational*, in that card and about two dozen other places. The spelling gate's
+`-ise` rule stops at `-isation` and `-isations`, so `-isational` and `-isationally` pass it. That is queued as a gate fix
+with its corrections, not folded into a content card.
+
+```
+2 commits · 1 card in an existing topic · 5 anchors
+4 census queries, 0 of 4 -> 4 of 4 · census 876 of 899 · dated claims 525 -> 530
+45 gates green · smoke 167 · search 59 · the other suites not rerun: one card in an existing topic
+```
+
+## Session — the seventy-third wave, first match wins
+
+§77's queue, its first two items. *Content ideas* §78 is the table.
+
+### Read first
+
+Microsoft Learn's pages on delegating administration through OUs and on DNS policies, read in the seventy-second wave,
+and Learn's search for a page on SSH Direct, which found none. Four census queries went in before the cards.
+
+### What the census found
+
+One of the four was answered before the cards: `ad delegation service administrators` found the AD DS boundaries topic,
+whose design card already said delegation is one of the two reasons an OU exists. The other three opened at nothing or
+another card and closed answered.
+
+```
+2 commits · 2 cards in two existing topics · 2 anchors
+4 census queries, 1 of 4 -> 4 of 4 · census 880 of 903 · dated claims 530 -> 532
+45 gates green · smoke 167 · search 59 · the other suites not rerun: cards in existing topics
+```
+
+## Session — the seventy-fourth wave, organizational
+
+§78's queue. *Content ideas* §79 is the table.
+
+### Read first
+
+`check_spelling.py` itself: its rules, its keep-list and its dictionary, against a scan of every data file for words the
+rules' suffix lists could not reach. Then Learn's search, three ways, for a page on SSH Direct, and MD-102's study guide,
+updated 16 August 2026, for the next wave.
+
+### What the gates found
+
+The scan found the `-ise` gap and no other: `-yse` and `-our` forms beyond their suffix lists occur nowhere in the
+corpus. The fix touched a topic's title, and the measured rows saw the moved slug on the next build, before any test
+did.
+
+```
+1 commit · ISE_RE +6 suffixes · self-test 163 -> 171 fixtures · dictionary 83 -> 84 entries
+44 spellings corrected: 39 by --fix in 16 files, 1 sentence rewritten, 4 in diagrams by hand · 37 topics stamped
+1 slug moved and aliased · aliases 164 -> 165
+45 gates green · smoke 167 · search 59 · axe 33/33
+```
+
+## Session — the seventy-fifth wave, one user on one screen
+
+§79's queue. *Content ideas* §80 is the table.
+
+### Read first
+
+MD-102's study guide as Microsoft published it on 16 August 2026, all seventy-six skills against the site, then
+Microsoft Learn's pages on custom compliance, BitLocker with Intune, and the troubleshooting dashboard. For the next
+wave: enrollment time grouping and Samsung Knox Mobile Enrollment. A page on Quiet Time policies was not found by Learn's
+search or at four likely addresses, and the device query's old address returns 404. Three census queries went in before
+the cards.
+
+### What the census found
+
+All three answered as first written. Two of the cards name console paths, and both went into dated spans as they were
+written, so the console census stayed at three without a second pass.
+
+```
+2 commits · 3 cards in three existing topics · 3 anchors, 2 spans
+3 census queries, 0 of 3 -> 3 of 3 · census 883 of 906 · dated claims 532 -> 537
+45 gates green · smoke 167 · search 59 · the other suites not rerun: cards in existing topics
+```
+
+## Session — the seventy-sixth wave, the JSON the portal calls optional
+
+§80's queue, its first two items. *Content ideas* §81 is the table.
+
+### Read first
+
+Microsoft Learn's pages on enrollment time grouping and on Samsung Knox Mobile Enrollment, read in the seventy-fifth
+wave, and Learn's search for Quiet Time, which returned Intune pages under new addresses and none about Quiet Time.
+Three census queries went in before the cards.
+
+### What the census found
+
+All three opened at nothing and closed answered, as first written.
+
+```
+2 commits · 2 cards in two existing topics · 2 anchors
+3 census queries, 0 of 3 -> 3 of 3 · census 886 of 909 · dated claims 537 -> 539
+45 gates green · smoke 167 · search 59 · the other suites not rerun: cards in existing topics
+```
+
+## Session — the seventy-seventh wave, a room cannot do MFA
+
+§81's queue, its first item. *Content ideas* §82 is the table.
+
+### Read first
+
+Microsoft Learn's pages on Teams Rooms' supported Conditional Access and compliance policies, on Windows Holographic
+devices in Intune, on Zebra's Mobility Extensions and on Zebra LifeGuard Over-the-Air. Three census queries went in
+before the card.
+
+### What the census found
+
+Two answered as first written. The third, `zebra lifeguard ota firmware`, found nothing: the prose said *LifeGuard
+Over-the-Air*, the fact anchor said OTA, and anchors are not searched. The card says *LifeGuard OTA for short* now. A
+reread before the build caught a claim the page did not make, about which HoloLens runs which edition, and the card
+now says only what the page says.
+
+```
+2 commits · 1 card in an existing topic · 4 anchors, 1 span
+3 census queries, 0 of 3 -> 2 of 3 -> 3 of 3 after one wording fix · census 889 of 912 · dated claims 539 -> 544
+45 gates green · smoke 167 · search 59 · the other suites not rerun: one card in an existing topic
+```
+
+## Session — the seventy-eighth wave, enroll
+
+§82's queue, its first item. *Content ideas* §83 is the table.
+
+### Read first
+
+`check_spelling.py`'s dictionary, against a scan of the corpus's prose for single-`l` and doubled-`l` British forms it
+did not list, with each hit read in context: a proper noun, a word American English shares, or a real British form.
+
+### What the gates found
+
+`gen_cheatsheet.py --check`, the gate that keeps a generated file in step with its source, failed on the first run,
+and the commit had already been made. Nothing was pushed until the regenerated file was in it and all 45 gates passed.
+
+```
+1 commit, amended once before it was pushed · IRREGULAR 84 -> 104 entries · self-test fixtures +8
+27 spellings corrected in 11 files · 1 in a generator · 1 generated file regenerated · 16 topics stamped
+45 gates green on the second run · smoke 167 · search 59 · axe 33/33
+```
