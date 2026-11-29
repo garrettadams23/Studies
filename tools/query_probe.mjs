@@ -906,6 +906,17 @@ const READERS = [
     ["infrastructure encryption", "", "cloud/azure-security-defender-key-vault-sentinel"],
     ["double encryption", "", "cloud/azure-security-defender-key-vault-sentinel"],
     ["macsec azure", "", "cloud/azure-security-defender-key-vault-sentinel"],
+    // ── hundred-and-thirty-ninth wave: DP-300's security gap, as a new topic, added before it ──
+    ["transparent data encryption", "", "cloud/securing-azure-sql-entra-authentication-tde-always-encrypted"],
+    ["tde protector", "", "cloud/securing-azure-sql-entra-authentication-tde-always-encrypted"],
+    ["always encrypted", "", "cloud/securing-azure-sql-entra-authentication-tde-always-encrypted"],
+    ["secure enclaves sql", "", "cloud/securing-azure-sql-entra-authentication-tde-always-encrypted"],
+    ["dynamic data masking", "", "cloud/securing-azure-sql-entra-authentication-tde-always-encrypted"],
+    ["sql ledger tamper", "", "cloud/securing-azure-sql-entra-authentication-tde-always-encrypted"],
+    ["entra only authentication sql", "", "cloud/securing-azure-sql-entra-authentication-tde-always-encrypted"],
+    ["contained database user", "", "cloud/securing-azure-sql-entra-authentication-tde-always-encrypted"],
+    ["column encryption key", "", "cloud/securing-azure-sql-entra-authentication-tde-always-encrypted"],
+    ["database encryption key", "", "cloud/securing-azure-sql-entra-authentication-tde-always-encrypted"],
     // ── fiftieth wave: the product-names class, each name read on its owner's page, added before any edit ──
     ["microsoft configuration manager", "", "endpoint/microsoft-configuration-manager-mecm"],
     ["wdac", "", "endpoint/app-control-for-business-managed-installers-audit-mode-the-a"],

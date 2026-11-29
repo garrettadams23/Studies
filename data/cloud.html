@@ -9121,6 +9121,128 @@ az vm run-command invoke --name web01 -g rg-prod --command-id RunPowerShellScrip
             </div>
           </div>
 
+          <!-- ── TOPIC: SECURING AZURE SQL ─────────────────────────────── -->
+          <div class="topic" data-reviewed="2026-11">
+            <div class="topic-header">
+              <span class="topic-icon">🔏</span>
+              <span class="topic-name">Securing Azure SQL <span class="acro-exp">(Structured Query Language)</span> — Entra Authentication, TDE <span class="acro-exp">(Transparent Data Encryption)</span>, Always Encrypted, Dynamic Data Masking &amp; Ledger</span>
+              <span class="topic-badge">AZURE • SQL security</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">Authentication</div>
+                <div class="concept-title">Microsoft Entra Authentication Replaces SQL Logins With Identities, Groups and Managed Identities, and Entra-Only Turns SQL Authentication Off</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Microsoft Entra authentication</strong> lets Azure SQL Database, SQL Managed
+                  Instance, SQL Server on Azure virtual machines and SQL Server itself trust the identities the organization
+                  manages, instead of usernames and passwords kept on each server. A server or instance gets a
+                  Microsoft Entra administrator, and principals are created for Entra users, including guests and federated
+                  Active Directory users, for groups, which move permission management from people to roles, and for
+                  applications, whose service principals or, better, managed identities connect without a stored password.
+                  A principal can be a server login, a user mapped to that login, or a contained database user, created with
+                  CREATE USER ... FROM EXTERNAL PROVIDER, which moves with the database from one server to another.
+                  Connections then inherit MFA <span class="acro-exp">(Multi-Factor Authentication)</span>, Conditional Access and central monitoring, and passwords rotate in one place.
+                  Entra-only authentication goes further: only Microsoft Entra authentication is allowed, and SQL
+                  authentication is switched off. Only tokens issued by Microsoft Entra ID are accepted.
+                  <!-- fact: Microsoft Entra authentication applies to Azure SQL Database, Azure SQL Managed Instance, SQL Server on Azure VMs and SQL Server for Windows and Linux; benefits include replacing usernames and passwords, stopping the proliferation of identities across servers, Microsoft Entra groups abstracting database permissions from individual accounts, password rotation in a single place, Microsoft Entra-only authentication as a complete alternative to SQL authentication, managed identities eliminating stored passwords, multifactor authentication, centralized monitoring and conditional access; only access tokens originating from Microsoft Entra ID are supported; configuration assigns a Microsoft Entra administrator to the server or instance and creates SQL principals mapped to Microsoft Entra identities; supported principals are Microsoft Entra users including guests and members of federated Active Directory domains, applications through service principals or managed identities, with managed identities preferable, and Microsoft Entra groups; Microsoft Entra identities can be created as server principals or logins, as login-based users, or as contained database users with CREATE USER ... FROM EXTERNAL PROVIDER, which can be moved along with the database between servers or instances | source: Microsoft Learn, "Microsoft Entra authentication for Azure SQL", updated 2026-10-07, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Grant to Entra groups, not to people.</strong> A database user per person is a
+                    permission someone must remember to remove; a group's membership is governed, reviewed and
+                    removed with the job.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Transparent data encryption</div>
+                <div class="concept-title">TDE Encrypts the Database, Its Backups and Its Log at Rest, With a Key the Service Holds or One You Hold in Key Vault</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Transparent data encryption</strong> encrypts and decrypts each page as it moves
+                  between storage and memory, covering the database, its backups and its transaction log with no change to the
+                  application. Its Database Encryption Key, a symmetric key, is protected by the TDE protector: a
+                  service-managed certificate by default, unique per server, AES <span class="acro-exp">(Advanced Encryption Standard)</span> 256 and rotated by Microsoft once a year, or
+                  a customer-managed asymmetric key in Azure Key Vault or Managed HSM <span class="acro-exp">(Hardware Security Module)</span>. The protector is set on the logical
+                  server for SQL Database, or on the instance for Managed Instance, and every database there inherits it.
+                  New databases are encrypted by default; databases made by restore, geo-replication or copy inherit the
+                  source's state, so an unencrypted source gives unencrypted copies, and SQL databases created before May
+                  2017 or Managed Instance databases before February 2019 may still be unencrypted. TDE does not encrypt
+                  system databases such as master; tempdb is always encrypted.
+                  <!-- fact: TDE performs real-time I/O encryption and decryption at the page level of the database, associated backups and transaction log files at rest without application changes; the Database Encryption Key (DEK) is protected by the TDE protector, either a service-managed certificate or an asymmetric key in Azure Key Vault or Azure Key Vault Managed HSM (customer-managed TDE); the TDE protector is set at the logical server level for SQL Database and at the instance level for SQL Managed Instance and inherited by its databases; all newly created SQL databases are encrypted by default with service-managed TDE; targets created through restore, geo-replication and database copy inherit the source's encryption; SQL databases created before May 2017 and SQL Managed Instance databases created before February 2019 aren't encrypted by default; TDE can't encrypt system databases such as master, while tempdb is always encrypted; the built-in server certificate is unique per server, uses AES 256 in CBC mode, and is rotated by Microsoft once a year | source: Microsoft Learn, "Transparent data encryption for SQL Database and SQL Managed Instance", updated 2026-10-14, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">TDE stops a stolen data file or backup, not a stolen login.</strong> Anyone the
+                    database lets in reads plaintext, because decryption happens before the query sees the page; the data
+                    that must stay hidden from administrators needs Always Encrypted.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Always Encrypted</div>
+                <div class="concept-title">Always Encrypted Keeps the Keys in the Client, So the Database Administrator Never Sees the Data, and Enclaves Give Back the Queries</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Always Encrypted</strong> encrypts sensitive columns, such as card or national
+                  identification numbers, in the client: the driver encrypts values before they reach the database engine,
+                  rewrites queries and decrypts results, and the keys never reach the engine. A column encryption key
+                  encrypts a column's data, and a column master key, kept outside the database in Azure Key Vault, a Windows
+                  certificate store or a hardware security module, encrypts the column encryption keys. That separates the people who
+                  own the data from those who run the database, on-premises administrators and cloud operators alike. The
+                  cost is what the engine can do: with deterministic encryption only equality lookups work, and sorting,
+                  filtering, pattern matching, initial encryption and key rotation all happen outside the database.
+                  <strong class="c-cyan">Always Encrypted with secure enclaves</strong>, in SQL Server 2019 and later and in
+                  Azure SQL Database, lets the engine work on plaintext inside a protected region of memory that nothing
+                  outside can inspect, even with a debugger, so pattern matching, comparisons and in-place encryption come
+                  back.
+                  <!-- fact: Always Encrypted safeguards sensitive information such as credit card numbers and national identification numbers in Azure SQL Database, Azure SQL Managed Instance and SQL Server by encrypting data within client applications so encryption keys are never exposed to the Database Engine, separating those who own the data from those who manage it, including on-premises administrators and cloud database operators; the Always Encrypted-enabled driver encrypts data before sending it, rewrites queries and decrypts results; without enclaves it can't sort or filter encrypted data except point lookups with deterministic encryption; it uses column encryption keys, which encrypt the data in a column, and column master keys, key-protecting keys stored outside the database in a trusted key store such as Azure Key Vault, the Windows certificate store or a hardware security module | source: Microsoft Learn, "Always Encrypted", updated 2026-01-28, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Always Encrypted with secure enclaves is available in SQL Server 2019 (15.x) and later on Windows and in Azure SQL Database; without enclaves the only operations on encrypted data are equality comparisons with deterministic encryption, and cryptographic operations such as initial encryption or key rotation and richer queries such as pattern matching aren't supported inside the database; a secure enclave is a protected region of memory within the Database Engine process, opaque to the rest of the engine and the host, with no way to view its data or code from outside even with a debugger | source: Microsoft Learn, "Always Encrypted with secure enclaves", updated 2026-09-02, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Control</th><th>Protects against</th><th>Who can still read the data</th></tr></thead>
+                    <tbody>
+                      <tr><td>TDE</td><td>A stolen data file or backup</td><td>Anyone the database lets in</td></tr>
+                      <tr><td>Always Encrypted</td><td>Administrators and operators of the database</td><td>Only clients holding the column keys</td></tr>
+                      <tr><td>Dynamic data masking</td><td>Casual exposure in query results</td><td>Exempt users, and anyone with direct access to the column</td></tr>
+                      <tr><td>Ledger</td><td>Undetected tampering, by anyone</td><td>Everyone with access, as before; it proves, it does not hide</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Choose by who must not read the data.</strong> If the answer includes the
+                    database administrator, only Always Encrypted keeps the key out of their reach.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Masking and ledger</div>
+                <div class="concept-title">Dynamic Data Masking Hides Values in Results Without Changing Them, and Ledger Proves Nobody Changed Them</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Dynamic data masking</strong> rewrites what a query returns, not what is stored:
+                  masking rules name a schema, table and column and a masking function, such as the default full mask, and
+                  users not exempted see the masked value, so a call center agent confirms part of an email address and a
+                  developer can troubleshoot production without seeing personal data. Administrators, the server admin, the
+                  Microsoft Entra administrator and db_owner see the original. <strong class="c-cyan">Ledger</strong>, in SQL Server 2022 and
+                  later, Azure SQL Database and SQL Managed Instance, makes tampering evident: it keeps each row's previous
+                  values in a history table and protects the history cryptographically, so an organization can attest to an
+                  auditor or a partner that the data has not been altered, even by an administrator.
+                  <!-- fact: dynamic data masking is supported in Azure SQL Database, SQL database in Microsoft Fabric and Azure SQL Managed Instance; it limits sensitive data exposure by masking it to nonprivileged users in query result sets while the data in the database isn't changed; examples are a call center representative confirming several characters of an email address and a developer querying production for troubleshooting without violating compliance; a policy defines SQL users excluded from masking, masking rules by schema, table and column, and masking functions such as Default; users with administrative rights such as server admin, the Microsoft Entra administrator and db_owner see the original data | source: Microsoft Learn, "Dynamic data masking", updated 2026-11-25, fetched and read | checked: 2026-11 -->
+                  <!-- fact: ledger applies to SQL Server 2022 (16.x) and later, Azure SQL Database and Azure SQL Managed Instance; it provides tamper-evidence, letting an organization cryptographically attest to auditors or business parties that data hasn't been tampered with, protecting against any attacker or high-privileged user including DBAs, system administrators and cloud administrators; when a row is updated its previous value is maintained and protected in a history table, without application changes | source: Microsoft Learn, "Ledger overview", updated 2025-08-07, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Treat masking as presentation, not protection.</strong> It changes the result,
+                    not the data, so a user who can query the column freely can often infer the value; the people who
+                    must never see it need Always Encrypted or no access at all.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- ── TOPIC: AZURE DATA INTEGRATION & ANALYTICS ─────────────────── -->
           <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
