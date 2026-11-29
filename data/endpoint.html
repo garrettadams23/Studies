@@ -6114,6 +6114,98 @@ Get-NetIPsecMainModeSA</pre>
             </div>
           </div>
 
+          <!-- ── TOPIC: AVD APPS ─────────────────────────────────────────────── -->
+          <div class="topic" data-reviewed="2026-11">
+            <div class="topic-header">
+              <span class="topic-icon">🧩</span>
+              <span class="topic-name">Azure Virtual Desktop Apps — Application Groups, Workspaces, RemoteApp &amp; App Attach</span>
+              <span class="topic-badge">AVD • Apps</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">Application groups and workspaces</div>
+                <div class="concept-title">An Application Group Publishes a Desktop or a Set of Apps From One Host Pool, and a Workspace Makes It Visible</div>
+                <div class="concept-desc">
+                  An <strong class="c-cyan">application group</strong> controls access to a full desktop or to a chosen
+                  set of applications on the session hosts of a single host pool, and users can be assigned to many
+                  groups across many pools. A <strong class="c-cyan">desktop</strong> application group gives the whole
+                  Windows desktop, in a pooled or a personal host pool; a <strong class="c-cyan">RemoteApp</strong>
+                  application group gives only the applications published to it, and Microsoft's terminology page lists
+                  it for pooled host pools only. A pooled host pool can carry both at once, but only one desktop group
+                  beside any number of RemoteApp groups, and when a user is assigned both on the same host pool, the
+                  pool's preferred application group type decides which one they see; a user in several RemoteApp groups
+                  on one pool sees all of their applications together. Nothing appears to anyone until the group is
+                  associated with a <strong class="c-cyan">workspace</strong>, the logical grouping users actually
+                  browse, and each application group belongs to exactly one workspace.
+                  <!-- fact: an application group controls access to a full desktop or a logical grouping of applications on session hosts in a single host pool, and users can be assigned to multiple application groups across multiple host pools; a desktop application group gives the full Windows desktop and is available with pooled or personal host pools, while a RemoteApp application group gives individual published applications and is available with pooled host pools only; a pooled host pool can have both types at once, but only a single desktop application group per host pool alongside multiple RemoteApp application groups; a host pool's preferred application group type decides what users with both types on the same host pool see; users in multiple RemoteApp application groups on the same host pool get the aggregate of their applications; a workspace is a logical grouping of application groups, each application group must be associated with a workspace for users to see its resources, and an application group can only be assigned to a single workspace | source: Microsoft Learn, "Azure Virtual Desktop terminology", updated 2024-10-01, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Set the preferred type before assigning a user to both groups.</strong> A
+                    user given a desktop and RemoteApp apps on the same pool sees only one of them, and the setting, not
+                    the assignment, decides which.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">RemoteApp</div>
+                <div class="concept-title">RemoteApp Streams One Application, Installed on the Session Host or Attached to It, as if It Ran Locally</div>
+                <div class="concept-desc">
+                  Azure Virtual Desktop offers applications two ways: inside a full desktop, or one at a time with
+                  <strong class="c-cyan">RemoteApp</strong>, where each application appears on its own in Windows App.
+                  Publishing means adding applications to a RemoteApp application group that is associated with a host
+                  pool and a workspace and assigned to users. The applications are either installed locally on the
+                  session hosts, which needs at least one host powered on while they are published, or delivered
+                  dynamically with App Attach. <span class="volatile" data-checked="2026-11">Publishing works in the Azure
+                  portal and in Azure PowerShell, not in the Azure CLI <span class="acro-exp">(Command Line Interface)</span></span>, and needs at least the Desktop
+                  Virtualization Application Group Contributor role on the resource group or subscription.
+                  <!-- fact: applications are made available in Azure Virtual Desktop as part of a full desktop or as individual applications with RemoteApp, published by adding them to an application group associated with a host pool and workspace and assigned to users; RemoteApp application groups stream applications installed locally on session hosts or delivered dynamically with App Attach, presented to users as individual applications in Windows App; publishing uses the Azure portal or Azure PowerShell, not the Azure CLI; at least one session host must be powered on in the host pool; the account needs at least the Desktop Virtualization Application Group Contributor built-in RBAC role on the resource group or subscription | source: Microsoft Learn, "Publish applications with RemoteApp in Azure Virtual Desktop", updated 2026-09-01, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Publish an app on its own when users need the app, not the desktop.</strong>
+                    A RemoteApp user cannot wander a session host's Start menu; a desktop user can, and every installed
+                    tool on the image is then part of what they were given.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">App Attach</div>
+                <div class="concept-title">App Attach Mounts an Application From a Disk Image at Sign-In, So the Golden Image Stays Free of It</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">App Attach</strong> attaches applications to a user session from a package on a
+                  file share instead of installing them on session hosts or images, which keeps custom images simpler and
+                  cheaper to maintain. The applications run in containers that separate them from user data, the
+                  operating system and each other, and they reach users through RemoteApp or inside a desktop.
+                  Permissions apply per application and per user, so a desktop user sees only the App Attach
+                  applications assigned to them; one package serves many host pools, on any session host in the same
+                  Azure region; a new version arrives as a new disk image with no maintenance window, and two versions of
+                  one application can run on the same session host at once. It takes MSIX <span class="acro-exp">(Microsoft Installer for Windows Apps)</span> and MSIX bundles, Appx and
+                  Appx bundles, and App-V packages, and MSIX and Appx images can be CimFS, VHDX or VHD <span class="acro-exp">(Virtual Hard Disk)</span>, VHD not
+                  recommended and CimFS the fastest to mount.
+                  <!-- fact: App Attach dynamically attaches applications from an application package to a user session; applications aren't installed locally on session hosts or images, making custom images easier to create and reducing operational overhead and costs; applications run within containers that separate user data, the operating system and other applications; applications are delivered using RemoteApp or as part of a desktop session; permissions are applied per application per user, and desktop users only see the App Attach applications assigned to them; the same package can be used across multiple host pools; applications can run on any session host running a Windows client or supported Windows Server operating system in the same Azure region as the package; applications can be upgraded with a new disk image without a maintenance window, and users can run multiple versions of the same application concurrently on one session host; usage and health telemetry is available through Azure Log Analytics; package types are MSIX and MSIX bundle, Appx and Appx bundle, and App-V; MSIX and Appx disk images can be CimFS, VHDX or VHD, VHD not recommended, and CimFS mounts and unmounts faster than VHD and VHDX | source: Microsoft Learn, "App Attach in Azure Virtual Desktop", updated 2026-08-26, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Delivery</th><th>Where the app lives</th><th>Updating it</th></tr></thead>
+                    <tbody>
+                      <tr><td>Installed in the image</td><td>On every session host</td><td>A new image, redeployed</td></tr>
+                      <tr><td>App Attach</td><td>In a package on a file share</td><td>A new disk image, no maintenance window</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Keep the image for what everyone needs, and attach the rest.</strong> Every
+                    application baked into an image is one more reason to rebuild it; an attached one updates on its own
+                    schedule.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
 <div class="topic" data-reviewed="2026-11">
   <!-- ── TOPIC: MSI, EXE & .INTUNEWIN ─────────────────────────────── -->
   <div class="topic-header">

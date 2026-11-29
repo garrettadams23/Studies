@@ -807,6 +807,17 @@ const READERS = [
     ["reverse connect transport", "", "endpoint/azure-virtual-desktop-networking-ds-shortpath-ds-multipath-q"],
     ["private link azure virtual desktop", "", "endpoint/azure-virtual-desktop-networking-ds-shortpath-ds-multipath-q"],
     ["private endpoint feed workspace", "", "endpoint/azure-virtual-desktop-networking-ds-shortpath-ds-multipath-q"],
+    // ── hundred-and-twenty-eighth wave: AZ-140's apps gap, as a new topic, added before it ──
+    ["application group", "", "endpoint/azure-virtual-desktop-apps-application-groups-workspaces-rem"],
+    ["desktop application group", "", "endpoint/azure-virtual-desktop-apps-application-groups-workspaces-rem"],
+    ["remoteapp", "", "endpoint/azure-virtual-desktop-apps-application-groups-workspaces-rem"],
+    ["preferred application group type", "", "endpoint/azure-virtual-desktop-apps-application-groups-workspaces-rem"],
+    ["workspace application group", "", "endpoint/azure-virtual-desktop-apps-application-groups-workspaces-rem"],
+    ["publish remoteapp", "", "endpoint/azure-virtual-desktop-apps-application-groups-workspaces-rem"],
+    ["app attach", "", "endpoint/azure-virtual-desktop-apps-application-groups-workspaces-rem"],
+    ["msix app attach", "", "endpoint/azure-virtual-desktop-apps-application-groups-workspaces-rem"],
+    ["cimfs", "", "endpoint/azure-virtual-desktop-apps-application-groups-workspaces-rem"],
+    ["app attach app-v", "", "endpoint/azure-virtual-desktop-apps-application-groups-workspaces-rem"],
     // ── fiftieth wave: the product-names class, each name read on its owner's page, added before any edit ──
     ["microsoft configuration manager", "", "endpoint/microsoft-configuration-manager-mecm"],
     ["wdac", "", "endpoint/app-control-for-business-managed-installers-audit-mode-the-a"],
