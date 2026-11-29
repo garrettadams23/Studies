@@ -8354,6 +8354,167 @@ az storage blob generate-sas --account-name stprod01 --container-name backups \
             </div>
           </div>
 
+          <!-- ── TOPIC: AZURE MIGRATION ──────────────────────────────────────── -->
+          <div class="topic" data-reviewed="2026-11">
+            <div class="topic-header">
+              <span class="topic-icon">🚚</span>
+              <span class="topic-name">Azure Migration — Cloud Adoption Framework Strategies, Azure Catalyst, Database Migration &amp; Data Box</span>
+              <span class="topic-badge">Azure • Migration</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">Choosing a strategy</div>
+                <div class="concept-title">The Cloud Adoption Framework Names Eight Strategies and Picks Each One by Its Business Driver</div>
+                <div class="concept-desc">
+                  Microsoft's <strong class="c-cyan">Cloud Adoption Framework</strong> gives every workload one of eight
+                  migration strategies, the <em>Rs</em> of cloud migration, and chooses between them by the business
+                  driver rather than by the technique. <strong class="c-cyan">Retire</strong> a workload of little value,
+                  or one that would cost more to move than it returns. <strong class="c-cyan">Rehost</strong> is a
+                  like-for-like move, virtual machines to IaaS <span class="acro-exp">(Infrastructure as a Service)</span>, IaaS to IaaS and PaaS <span class="acro-exp">(Platform as a Service)</span> to PaaS, for a stable workload when
+                  the aim is speed and low risk. <strong class="c-cyan">Replatform</strong> moves to a modern hosting
+                  environment with minimal code changes: a VM <span class="acro-exp">(Virtual Machine)</span> to App Service, SQL <span class="acro-exp">(Structured Query Language)</span> Server on a VM to Azure SQL Database.
+                  <strong class="c-cyan">Refactor</strong> changes the code to pay down technical debt or to use Azure's
+                  SDKs <span class="acro-exp">(Software Development Kit)</span>; <strong class="c-cyan">rearchitect</strong> changes the architecture, breaking a monolith apart
+                  so that its parts scale separately; <strong class="c-cyan">rebuild</strong> develops the workload again
+                  as cloud native; and <strong class="c-cyan">replace</strong> swaps it for a SaaS <span class="acro-exp">(Software as a Service)</span> product.
+                  <strong class="c-cyan">Retain</strong> leaves it where it is, managed from Azure through Azure Arc,
+                  when regulation, dependencies or a poor return hold it in place. Two of the framework's warnings carry
+                  most of the weight: do not rehost a workload with performance, reliability or architectural problems,
+                  because a like-for-like move carries them along, and rehost only a workload that will not need
+                  modernizing for at least two years. Some services are not moved at all: a DHCP <span class="acro-exp">(Dynamic Host Configuration Protocol)</span> server is rebuilt, and
+                  domain controllers are better deployed fresh in Azure than migrated.
+                  <!-- fact: the Cloud Adoption Framework lists eight cloud migration strategies, sometimes known as the Rs of cloud migration: retire, rehost, replatform, refactor, rearchitect, replace, rebuild and retain, each matched to a business driver; rehost is a like-for-like migration that moves virtual machines to IaaS, IaaS to IaaS and PaaS to PaaS; replatform moves workloads to a modern hosting environment with minimal code changes, such as VMs to Azure App Service or SQL Server on a VM to Azure SQL Database; refactor changes code to reduce technical debt or use Azure SDKs; rearchitect redesigns the architecture, for example breaking down monoliths where scaling needs vary by component; rebuild is a full redevelopment with cloud-native solutions; replace uses commercial SaaS; retain keeps workloads in place, managed from Azure with Azure Arc, when regulatory constraints, technical dependencies or low return on investment keep them there; don't rehost problematic workloads, because rehosting doesn't resolve existing performance, reliability or architectural issues; rehost only when confident the workload will not require modernization for at least two years; a DHCP server requires a rebuild, and it is better to deploy new Active Directory domain controllers in Azure than to migrate them | source: Microsoft Learn, "Select your cloud migration strategies", updated 2025-07-15, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>The business driver</th><th>The strategy</th></tr></thead>
+                    <tbody>
+                      <tr><td>Decommission what is redundant or of low value</td><td>Retire</td></tr>
+                      <tr><td>Minimal disruption, no modernization soon</td><td>Rehost</td></tr>
+                      <tr><td>PaaS with minimal code changes</td><td>Replatform</td></tr>
+                      <tr><td>Code changes for technical debt or the cloud</td><td>Refactor</td></tr>
+                      <tr><td>Architecture changes for cloud-native capabilities</td><td>Rearchitect</td></tr>
+                      <tr><td>A SaaS or AI <span class="acro-exp">(Artificial Intelligence)</span> product to simplify operations</td><td>Replace</td></tr>
+                      <tr><td>A new cloud-native solution</td><td>Rebuild</td></tr>
+                      <tr><td>Stability and no change</td><td>Retain</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Decide per workload, from the driver.</strong> An estate rehosted whole to
+                    meet a datacenter exit date carries every problem it had into Azure; the framework asks what each
+                    workload needs to become, and for a stable one the answer is often still a rehost.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Discover, assess, move</div>
+                <div class="concept-title">Azure Catalyst, Formerly Azure Migrate, Discovers, Assesses and Moves the Estate, and Costs Nothing Itself</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Azure Catalyst</strong> is the new name of Azure Migrate, and Microsoft's page
+                  for it says so in its heading; the older experience remains as Azure Migrate Classic. It is one portal
+                  for the three phases of a migration. To decide, discovery finds the workloads: a lightweight appliance
+                  on a server in your datacenter that keeps sending configuration and performance data, a Collector that
+                  takes a one-off snapshot where no appliance can run, such as an air-gapped network, or an imported
+                  inventory; a business case then sets the total cost of ownership on premises against Azure. To plan,
+                  assessments report Azure readiness, size the VMs, the Azure SQL configuration and the Azure VMware
+                  Solution nodes, estimate the cost, and run dependency analysis, which maps the network dependencies
+                  between servers so that a migration wave does not leave behind a server the others call. To execute,
+                  the Migration and modernization tool moves VMware VMs agentlessly through the same appliance or with
+                  agents through a replication appliance, Hyper-V VMs through provider agents on the host, and physical
+                  servers and other clouds' VMs by treating them as physical; ASP.NET web apps on Windows under VMware go
+                  agentlessly to App Service. The service itself is free, though partner tools built into it may charge,
+                  and Movere, an older discovery tool, is retired.
+                  <!-- fact: Azure Catalyst (formerly Azure Migrate) helps decide on, plan and execute a migration to Azure, supporting servers, databases, web apps, virtual desktops and large-scale offline migration with Azure Data Box; Azure Migrate Classic is the classic experience; discovery uses a lightweight appliance on a server in the datacenter that continually sends configuration and performance data, Azure Catalyst Collector for a quick snapshot discovery in air-gapped or restricted networks, or imported inventory data; a business case estimates the total cost of ownership on premises versus Azure; assessments cover Azure readiness, right-sizing of Azure VMs, the Azure SQL configuration and the number of Azure VMware Solution nodes, cost estimation, and dependency analysis of the network dependencies between servers; the Migration and modernization tool migrates VMware VMs agentless, using the discovery appliance, or agent-based, using a replication appliance, Hyper-V VMs through provider agents on the Hyper-V host, and physical servers and VMs from other public clouds by treating them as physical servers; ASP.NET web apps hosted on Windows in a VMware environment migrate agentless to Azure App Service; Azure Catalyst is a free service, though partner tools might charge; Movere is retired | source: Microsoft Learn, "What is Azure Catalyst (formerly Azure Migrate)?", updated 2026-10-27, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Run dependency analysis before drawing the waves.</strong> A server moved
+                    without the servers it talks to fails for a reason the assessment could have shown on a map.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Databases</div>
+                <div class="concept-title">The Database Migration Service Moves SQL Server Online or Offline, and Managed Instance Has Three Routes of Its Own</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Azure Database Migration Service</strong> is a managed service for moving
+                  databases to Azure with minimal downtime. For SQL Server it migrates to SQL Server on an Azure VM and to
+                  Azure SQL Managed Instance either online, with minimal downtime, or offline, and to Azure SQL Database
+                  offline only. It moves schemas but not logins, does not assess the source or
+                  recommend a SKU <span class="acro-exp">(Stock Keeping Unit)</span>, and cannot move a database encrypted with TDE <span class="acro-exp">(Transparent Data Encryption)</span>. Azure SQL Managed Instance has three
+                  routes of its own. Native backup and restore of <code>.bak</code> files from Azure Storage is the
+                  easiest, for anyone who can provide full backups, and its downtime lasts as long as a full backup and
+                  restore. The Log Replay Service, built on log shipping, restores a chain of full, differential and log
+                  backups from Blob Storage, with the databases unusable until it finishes. The Managed Instance link
+                  replicates changes in near real time over distributed availability groups, keeps the target readable
+                  during a migration that can run as long as you like, cuts over whenever you choose with the least
+                  downtime of the three, and can migrate back to SQL Server 2022 and later. Assessment comes first: Azure
+                  Catalyst assesses a SQL estate at scale, and SQL Server enabled by Azure Arc can assess an instance and
+                  run its migration from the Azure portal.
+                  <!-- fact: Azure Database Migration Service is a fully managed service for migrations from multiple database sources to Azure data platforms with minimal downtime (online migrations); it migrates to Azure SQL Database offline, to Azure SQL Managed Instance online or offline, and to SQL Server on Azure VMs online or offline; it migrates schemas but not logins, offers no assessment or SKU recommendation, and does not migrate databases encrypted with TDE | source: Microsoft Learn, "What is Azure Database Migration Service?", updated 2026-02-19, fetched and read | checked: 2026-11 -->
+                  <!-- fact: recommended tools for migrating to SQL Managed Instance include Azure Migrate to discover and assess a SQL estate at scale, database migration of SQL Server enabled by Azure Arc through the Azure portal, native backup and restore of .bak files from Azure Storage as the easiest option for customers who can provide full backups, the Log Replay Service, based on log shipping, restoring full, differential and log backups from Azure Blob Storage, and the Managed Instance link, which replicates in near real time with distributed availability groups, allows read-only access on SQL Managed Instance during the migration, can cut over at any time so migration duration is unlimited, provides the most minimum downtime and supports reverse migration to SQL Server 2022 and later; during a Log Replay Service migration the databases are in restoring mode and can't be used until the process completes; native restore downtime must accommodate a full backup and restore | source: Microsoft Learn, "Migration overview: SQL Server to Azure SQL Managed Instance", updated 2026-06-02, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Target, through the Database Migration Service</th><th>Online</th><th>Offline</th></tr></thead>
+                    <tbody>
+                      <tr><td>SQL Server on an Azure VM</td><td>Yes</td><td>Yes</td></tr>
+                      <tr><td>Azure SQL Managed Instance</td><td>Yes</td><td>Yes</td></tr>
+                      <tr><td>Azure SQL Database</td><td>No</td><td>Yes</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Choose the route by the downtime the business can take.</strong> A native
+                    restore is the simplest route and its outage is the size of the data; the link replicates until you
+                    decide to cut over, and it is the route Microsoft names for moving back to SQL Server 2022 and later.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Unstructured data</div>
+                <div class="concept-title">Data Box Ships the Data a Network Cannot Carry, and Storage Mover Carries the Changes After</div>
+                <div class="concept-desc">
+                  For files and objects, Microsoft's storage migration guide matches the tool to the job.
+                  <strong class="c-cyan">Azure Data Box</strong> is a rugged storage device shipped to your datacenter:
+                  copy data onto it, send it back, and it is uploaded inside an Azure datacenter, or the same in reverse
+                  to export. It suits more than 40 TB where the network is limited or absent, as a one-time migration,
+                  an initial bulk seed followed by incremental transfers over the network, or periodic uploads. The
+                  current devices hold 120 TB or 525 TB usable; Data Box Heavy is retired, and the 80 TB device is
+                  <span class="volatile" data-checked="2026-11">being retired region by region as the newer devices
+                  arrive</span>. The guide's pattern for a large dataset behind a slow link is a seed on Data Box with
+                  <strong class="c-cyan">Azure Storage Mover</strong> carrying the changes afterwards. Over the network,
+                  Storage Mover is the managed choice for a file or share migration past about a terabyte or into
+                  millions of files, AzCopy suits smaller scripted jobs, typically under a terabyte each, and Azure File
+                  Sync suits a Windows file server, especially one where it is already deployed. AzCopy and Storage Mover
+                  appear as everyday tools in <span class="xref">Azure Compute &amp; Storage — Picking the Right SKU</span>.
+                  <!-- fact: Azure Data Box sends terabytes of data into and out of Azure by shipping a proprietary, rugged storage device, in two variations with a maximum usable capacity of 120 TB and 525 TB; Azure Data Box Heavy has been retired and is no longer available to order, and the 80 TB device will be retired in regions as next-generation devices expand; Data Box suits data larger than 40 TB with no to limited network connectivity, for a one-time migration, an initial bulk transfer followed by incremental transfers over the network, or periodic uploads; imported data is uploaded automatically in the Azure datacenter, and Data Box can also export data from Azure | source: Microsoft Learn, "What is Azure Data Box?", updated 2025-03-04, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Microsoft's guidance for migrating unstructured data recommends Azure Storage Mover for fully managed file or file share migrations typically over 1 TB and scaling to millions of files or objects, Azure Data Box for transferring large amounts of data in a short period and for offline seeding of initial bulk data followed by delta sync with Azure Storage Mover, AzCopy for rapid one-off or incremental small to medium transfers typically under 1 TB per job with scripting needs, and Azure File Sync for Windows file servers, including a one-time migration where Azure File Sync is already deployed and configured | source: Microsoft Learn, "Migrating your data to Azure - overview", updated 2025-08-11, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Need</th><th>Reach for</th></tr></thead>
+                    <tbody>
+                      <tr><td>More than 40 TB, with little or no network</td><td>Data Box</td></tr>
+                      <tr><td>A large seed now, the changes later</td><td>Data Box, then Storage Mover</td></tr>
+                      <tr><td>A managed share migration past a terabyte</td><td>Storage Mover</td></tr>
+                      <tr><td>A scripted transfer under a terabyte</td><td>AzCopy</td></tr>
+                      <tr><td>A Windows file server, kept in sync</td><td>Azure File Sync</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Work out the transfer time before choosing the tool.</strong> Data that would
+                    take weeks to cross the link is a shipping problem, not a bandwidth one, and the changes made while
+                    the device travels are the network's job.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- ── TOPIC: AZURE MONITOR & KQL ───────────────────────────────── -->
           <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">

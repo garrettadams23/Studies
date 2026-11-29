@@ -763,6 +763,17 @@ const READERS = [
     ["azure databricks unity catalog", "", "cloud/azure-data-integration-analytics-data-factory-fabric-databri"],
     ["synapse dedicated sql pool", "", "cloud/azure-data-integration-analytics-data-factory-fabric-databri"],
     ["stream analytics query", "", "cloud/azure-data-integration-analytics-data-factory-fabric-databri"],
+    // ── hundred-and-twenty-third wave: AZ-305's migration gap, as a new topic, added before it ──
+    ["azure migrate", "", "cloud/azure-migration-cloud-adoption-framework-strategies-azure-ca"],
+    ["azure catalyst", "", "cloud/azure-migration-cloud-adoption-framework-strategies-azure-ca"],
+    ["rehost vs replatform", "", "cloud/azure-migration-cloud-adoption-framework-strategies-azure-ca"],
+    ["azure migrate appliance", "", "cloud/azure-migration-cloud-adoption-framework-strategies-azure-ca"],
+    ["azure migrate dependency analysis", "", "cloud/azure-migration-cloud-adoption-framework-strategies-azure-ca"],
+    ["azure database migration service", "", "cloud/azure-migration-cloud-adoption-framework-strategies-azure-ca"],
+    ["managed instance link", "", "cloud/azure-migration-cloud-adoption-framework-strategies-azure-ca"],
+    ["log replay service", "", "cloud/azure-migration-cloud-adoption-framework-strategies-azure-ca"],
+    ["azure data box", "", "cloud/azure-migration-cloud-adoption-framework-strategies-azure-ca"],
+    ["data box heavy", "", "cloud/azure-migration-cloud-adoption-framework-strategies-azure-ca"],
     // ── fiftieth wave: the product-names class, each name read on its owner's page, added before any edit ──
     ["microsoft configuration manager", "", "endpoint/microsoft-configuration-manager-mecm"],
     ["wdac", "", "endpoint/app-control-for-business-managed-installers-audit-mode-the-a"],
