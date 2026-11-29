@@ -707,6 +707,21 @@ const READERS = [
     ["service endpoint policy", "", "cloud/azure-private-link-service-endpoints-private-endpoints-dns-y"],
     ["nsg on private endpoint", "", "cloud/azure-private-link-service-endpoints-private-endpoints-dns-y"],
     ["service endpoint from on premises", "", "cloud/azure-private-link-service-endpoints-private-endpoints-dns-y"],
+    // ── hundred-and-seventeenth wave: AZ-700's last gaps, Azure Firewall and WAF, as two new topics, added before them ──
+    ["azure firewall premium idps", "", "cloud/azure-firewall-skus-rule-processing-firewall-policy-forced-t"],
+    ["azure firewall rule processing order", "", "cloud/azure-firewall-skus-rule-processing-firewall-policy-forced-t"],
+    ["azure firewall dnat rule", "", "cloud/azure-firewall-skus-rule-processing-firewall-policy-forced-t"],
+    ["azure firewall forced tunneling", "", "cloud/azure-firewall-skus-rule-processing-firewall-policy-forced-t"],
+    ["azure firewall dns proxy", "", "cloud/azure-firewall-skus-rule-processing-firewall-policy-forced-t"],
+    ["firewall policy inheritance parent policy", "", "cloud/azure-firewall-skus-rule-processing-firewall-policy-forced-t"],
+    ["azure firewall snat private ip ranges", "", "cloud/azure-firewall-skus-rule-processing-firewall-policy-forced-t"],
+    ["waf detection or prevention mode", "", "cloud/azure-web-application-firewall-policies-detection-prevention"],
+    ["waf policy per site", "", "cloud/azure-web-application-firewall-policies-detection-prevention"],
+    ["waf exclusion list", "", "cloud/azure-web-application-firewall-policies-detection-prevention"],
+    ["waf default rule set", "", "cloud/azure-web-application-firewall-policies-detection-prevention"],
+    ["waf anomaly score", "", "cloud/azure-web-application-firewall-policies-detection-prevention"],
+    ["front door standard waf managed rules", "", "cloud/azure-web-application-firewall-policies-detection-prevention"],
+    ["waf rate limit rule", "", "cloud/azure-web-application-firewall-policies-detection-prevention"],
     // ── fiftieth wave: the product-names class, each name read on its owner's page, added before any edit ──
     ["microsoft configuration manager", "", "endpoint/microsoft-configuration-manager-mecm"],
     ["wdac", "", "endpoint/app-control-for-business-managed-installers-audit-mode-the-a"],
@@ -1999,7 +2014,13 @@ function carries(cell, value) {
 // headline is the sentence a reader trusts, so its two claims are read where
 // they stand: the first bold *answered of queries*, and the first bold
 // *N unexplained*. A row with neither has no headline to drift.
-function headlineDrift(cell, answered, total, unexplainedCount) {
+//
+// The same blindness hid a second sentence. *Of the **22** zeros and **1**
+// wrong-card* stayed 22 from the eighty-fifth wave to the hundred-and-sixteenth
+// while the census counted 21, because an older batch's *reaching 21 cards*
+// satisfied `carries`. That sentence is read where it stands too, when the
+// caller passes the run's zeros and wrong-card counts.
+function headlineDrift(cell, answered, total, unexplainedCount, zeros, wrong) {
   const out = [];
   const n = s => Number(s.replace(/,/g, ""));
   const pair = cell.match(/\*\*([\d,]+) of ([\d,]+)\*\*/);
@@ -2008,6 +2029,9 @@ function headlineDrift(cell, answered, total, unexplainedCount) {
   const unx = cell.match(/\*\*([\d,]+) unexplained\*\*/);
   if (unx && n(unx[1]) !== unexplainedCount)
     out.push(`the headline says ${unx[1]} unexplained; this run counts ${unexplainedCount}`);
+  const zw = cell.match(/Of the \*\*([\d,]+)\*\* zeros and \*\*([\d,]+)\*\* wrong-card/);
+  if (zw && zeros !== undefined && (n(zw[1]) !== zeros || n(zw[2]) !== wrong))
+    out.push(`the row says ${zw[1]} zeros and ${zw[2]} wrong-card; this run counts ${zeros} and ${wrong}`);
   return out;
 }
 
@@ -2068,6 +2092,8 @@ if (args.includes("--self-test")) {
     ["…and passes when it says what the run counts", () => headlineDrift("**5 of 5**, **1 unexplained**", 5, 5, 1).length === 0],
     ["the headline's pair is the first bold one, not a later batch's", () => headlineDrift("**5 of 6**, opened at **0 of 5**", 5, 6, 0).length === 0],
     ["a row without a headline has nothing to drift", () => headlineDrift("plain prose, 3 of 4", 9, 9, 0).length === 0],
+    ["the zeros sentence is read where it stands, not found elsewhere", () => headlineDrift("**5 of 6**, reaching 21 cards. Of the **22** zeros and **1** wrong-card, all", 5, 6, 0, 21, 1).length === 1],
+    ["…and passes when it says what the run counts", () => headlineDrift("**5 of 6**. Of the **21** zeros and **1** wrong-card, all", 5, 6, 0, 21, 1).length === 0],
   ];
   for (const [name, fn] of G) {
     let got;
@@ -2297,7 +2323,7 @@ if (CHECK_PLAN) {
                 "This is where it is derived.");
     process.exit(1);
   }
-  const drift = headlineDrift(cell, total - zeros - wrong, total, unexplained.length);
+  const drift = headlineDrift(cell, total - zeros - wrong, total, unexplained.length, zeros, wrong);
   if (drift.length) {
     console.log(`\n${JSON.stringify(PLAN_ROW)}: ${drift.join("; ")}.`);
     process.exit(1);

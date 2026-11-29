@@ -7386,6 +7386,314 @@ az role definition list --custom-role-only <span class="kw">false</span> --query
             </div>
           </div>
 
+          <!-- ── TOPIC: AZURE FIREWALL ─────────────────────────────────────── -->
+          <div class="topic" data-reviewed="2026-11">
+            <div class="topic-header">
+              <span class="topic-icon">🧱</span>
+              <span class="topic-name">Azure Firewall — SKUs <span class="acro-exp">(Stock Keeping Unit)</span>, Rule Processing, Firewall Policy &amp; Forced Tunneling</span>
+              <span class="topic-badge">Azure • Networking</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">Three SKUs</div>
+                <div class="concept-title">Basic, Standard and Premium Differ Less in Speed Than in What They Can See</div>
+                <div class="concept-desc">
+                  Azure Firewall is a stateful firewall run as a service, with high availability built in, and it
+                  filters traffic between networks inside Azure as well as traffic to and from the internet. It comes in
+                  three SKUs. Basic, for small environments, runs on a fixed pair of backend instances for about 250 Mbps;
+                  it filters by address, port and protocol, and by name for HTTP <span class="acro-exp">(HyperText Transfer Protocol)</span>, HTTPS <span class="acro-exp">(HyperText Transfer Protocol Secure)</span> and SQL <span class="acro-exp">(Structured Query Language)</span>, but its threat
+                  intelligence can only alert, and it has no DNS <span class="acro-exp">(Domain Name System)</span> proxy and no web categories. Standard autoscales to 30
+                  Gbps and adds FQDNs <span class="acro-exp">(Fully Qualified Domain Name)</span> in network rules for any protocol, threat intelligence that denies as well as
+                  alerts, the DNS proxy and custom DNS, and web categories judged by the FQDN alone. Premium, up to 100
+                  Gbps, adds what needs the traffic opened: TLS <span class="acro-exp">(Transport Layer Security)</span> inspection of outbound and east-west traffic, with a
+                  certificate authority of your own minting a certificate for each site on the fly; signature-based IDPS, with over
+                  67,000 signatures in more than 50 categories; URL <span class="acro-exp">(Uniform Resource Locator)</span> filtering on the full path; and web categories
+                  judged by the whole URL. Inbound TLS inspection belongs to another product: Microsoft gives it to the
+                  Web Application Firewall on Application Gateway. Every SKU does SNAT <span class="acro-exp">(Source Network Address Translation)</span> and DNAT <span class="acro-exp">(Destination Network Address Translation)</span>, spreads across
+                  availability zones at no extra charge for the zones, takes up to 250 public IP <span class="acro-exp">(Internet Protocol)</span> addresses in a virtual
+                  network or 80 in a secured virtual hub, and is billed by the hour plus by the gigabyte processed.
+                  <!-- fact: Azure Firewall is a cloud-native, fully stateful firewall as a service with built-in high availability that inspects east-west and north-south traffic, available in Basic, Standard and Premium SKUs; Basic supports threat intel alert mode only, has a fixed scale unit with two virtual machine backend instances and is recommended for an estimated throughput of 250 Mbps; Premium adds signature-based IDPS with over 67,000 signatures in more than 50 categories | source: Microsoft Learn, "What is Azure Firewall?", updated 2026-11-04, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Standard scales up to 30 Gbps and Premium up to 100 Gbps; network level FQDN filtering for all ports and protocols, web categories and DNS proxy with custom DNS are in Standard and Premium; threat intelligence-based filtering is alert only in Basic; outbound TLS termination, fully managed IDPS and URL filtering on the full path are Premium only, and inbound TLS termination is done using Azure Application Gateway; each SKU has a fixed deployment charge per hour and a data processing charge per gigabyte | source: Microsoft Learn, "Choose the right Azure Firewall SKU to meet your needs", updated 2026-07-17, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Basic has no DNS proxy, no network level FQDN filtering and no web categories; Standard categorizes web categories by FQDN only while Premium examines the entire URL; all SKUs support SNAT and DNAT and availability zones, with no extra cost for deployment across multiple zones; a firewall takes up to 250 public IP addresses in a virtual network and up to 80 in a secured virtual hub | source: Microsoft Learn, "Azure Firewall features by SKU", updated 2026-11-04, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Premium TLS inspection uses a customer-provided CA certificate to generate an on-the-fly certificate replacing the web server's, supporting outbound and east-west TLS inspection, while inbound TLS inspection is supported by Azure Web Application Firewall on Azure Application Gateway | source: Microsoft Learn, "Azure Firewall Premium features implementation guide", updated 2026-10-09, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th></th><th>Basic</th><th>Standard</th><th>Premium</th></tr></thead>
+                    <tbody>
+                      <tr><td>Throughput</td><td>Up to 250 Mbps</td><td>Up to 30 Gbps</td><td>Up to 100 Gbps</td></tr>
+                      <tr><td>Threat intelligence</td><td>Alert only</td><td>Alert and deny</td><td>Alert and deny</td></tr>
+                      <tr><td>FQDNs in network rules, DNS proxy</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+                      <tr><td>Web categories</td><td>No</td><td>By FQDN</td><td>By full URL</td></tr>
+                      <tr><td>TLS inspection, IDPS, URL filtering</td><td>No</td><td>No</td><td>Yes</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Choose by the feature, then check the throughput.</strong> Only Premium
+                    has IDPS and reads inside HTTPS, and Basic can neither deny on threat intelligence nor proxy DNS, so a
+                    requirement for any of those settles the SKU before bandwidth does.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Rules and their order</div>
+                <div class="concept-title">DNAT, Then Network, Then Application — Priority Only Sorts Rules Within Each Pass</div>
+                <div class="concept-desc">
+                  The firewall denies everything until a rule allows it, and rules are terminating: the first match
+                  decides. In a firewall policy, rules sit in rule collections, each holding one type, DNAT, network or
+                  application, and collections sit in rule collection groups, both numbered from 100, processed first,
+                  to 65,000. The firewall then makes three passes: every DNAT collection in priority order, then every
+                  network collection, then every application collection. Priority sorts rules within a pass and never
+                  across one, so a network rule in the lowest-priority group still runs before an application rule in
+                  the highest. That is the usual surprise: a network rule allowing TCP <span class="acro-exp">(Transmission Control Protocol)</span> 80 and 443 to anywhere lets a
+                  request out before an application rule denying the site is read. Threat intelligence, when it is on,
+                  runs before all three, and it only alerts until it is set to alert and deny. Application rules match
+                  HTTP on the Host header and HTTPS on SNI <span class="acro-exp">(Server Name Indication)</span>, and connect to the address they resolve themselves, ignoring
+                  the one the client chose; anything still unmatched meets a built-in collection of platform FQDNs and
+                  then the final deny. A DNAT match is translated and allowed with no network rule needed, and
+                  application rules never apply inbound, which leaves inbound HTTP to a WAF. The firewall is stateful,
+                  so replies to an allowed connection come back past a Deny written for the other direction. With IDPS
+                  set to alert and deny, Premium inspects after the rules have allowed a flow, and its drops are silent:
+                  no TCP reset is sent, so the client times out instead of being refused.
+                  <!-- fact: Azure Firewall denies all traffic by default until rules allow it, and rules are terminating; with Firewall Policy, rule collections of type NAT, network or application sit in rule collection groups, with priorities from 100 (highest) to 65,000 (lowest), processed by group and then collection priority; the system always processes DNAT rules, then network rules, then application rules regardless of rule collection group or rule collection priority and policy inheritance | source: Microsoft Learn, "Configure Azure Firewall rules", updated 2026-03-23, fetched and read | checked: 2026-11 -->
+                  <!-- fact: threat intelligence rules are processed first, before network and application rules; a matching network rule stops processing, as in the example where an Allow-web network rule for TCP ports 80 and 443 allows google.com despite a Deny-google application rule; application rules match HTTP on the Host header and HTTPS on SNI only, ignoring the packet's destination IP address and using the DNS-resolved address; unmatched traffic is evaluated against the built-in infrastructure rule collection and then denied by default; a DNAT match is translated and allowed without further network rule processing, and application rules aren't applied to inbound connections, for which WAF is recommended; return traffic of an established TCP or UDP connection is allowed even with an explicit Deny rule in the reverse direction; with IDPS in Alert and Deny mode the engine works inline after the rule processing engine, and its session drops block the flow silently with no RST sent | source: Microsoft Learn, "Configure Azure Firewall rules", updated 2026-03-23, fetched and read | checked: 2026-11 -->
+                  <!-- fact: threat intelligence-based filtering is evaluated before NAT, network or application rules, and by default the firewall operates in alert-only mode, which can be disabled or changed to alert and deny, with allowlists to exempt FQDNs, IP addresses, ranges or subnets | source: Microsoft Learn, "Azure Firewall threat intelligence-based filtering", updated 2025-07-10, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Order</th><th>What runs</th><th>What it decides</th></tr></thead>
+                    <tbody>
+                      <tr><td>1</td><td>Threat intelligence</td><td>Known bad addresses and domains, when it is on</td></tr>
+                      <tr><td>2</td><td>DNAT rules</td><td>Inbound to a public address; a match is translated and allowed</td></tr>
+                      <tr><td>3</td><td>Network rules</td><td>Address, port and protocol, and FQDNs on Standard and Premium</td></tr>
+                      <tr><td>4</td><td>Application rules</td><td>HTTP, HTTPS and SQL by name, never inbound</td></tr>
+                      <tr><td>5</td><td>Infrastructure FQDNs, then deny</td><td>Built in</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">When an application rule seems ignored, look for a network rule.</strong>
+                    Network rules run first whatever their priority, so one Allow on 443 decides a web request before any
+                    FQDN, URL or web category rule is read.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Policy and Firewall Manager</div>
+                <div class="concept-title">A Firewall Policy Is a Resource of Its Own, and a Parent's Rules Run First Within Each Type</div>
+                <div class="concept-desc">
+                  Classic rules belong to one firewall in one virtual network. A firewall policy is a separate, global
+                  resource that firewalls in any region or subscription can share, and it is what Microsoft recommends.
+                  Policies come in Basic, Standard and Premium, matched to the firewall's SKU: a Basic policy holds the
+                  rules, IP Groups and threat intelligence alerts, a Standard one adds custom DNS, the DNS proxy and web
+                  categories, and a Premium one adds IDPS, TLS inspection and URL filtering. One is free until it
+                  serves more than one firewall. A policy can
+                  inherit from a parent, which is how a central team sets a baseline and an application team adds to
+                  it: the parent's network and application rule collections take precedence over the child's, a child
+                  can make threat intelligence stricter but never turn it off, and it can add to the parent's
+                  allowlist. Parent and child sit in the same region, though either can serve a firewall anywhere, and
+                  if that region fails the firewalls keep running on the policy; only changes wait. Firewall Manager is
+                  where policies meet firewalls, in two kinds of hub: a hub virtual network, an ordinary network you
+                  peer the spokes to and steer traffic through with your own user-defined routes, or a secured virtual
+                  hub, a Virtual WAN <span class="acro-exp">(Wide Area Network)</span> hub whose routing Firewall Manager automates. In a secured hub, inspecting traffic
+                  between hubs and between branches takes Virtual WAN's routing intent, even with a single hub.
+                  <!-- fact: Firewall Policy is the recommended method to configure Azure Firewall, a global resource usable across multiple firewall instances in secured virtual hubs and hub virtual networks, across regions and subscriptions; classic rules protect virtual networks only; Basic, Standard and Premium policies match the firewall SKUs, a Basic policy supporting NAT, network and application rules, IP Groups and threat intelligence alerts, a Standard policy adding custom DNS, DNS proxy and web categories, and a Premium policy adding TLS inspection, web categories, URL filtering and IDPS; a child policy inherits all rule collections from its parent, inherited network and application rule collections are prioritized over the child's, threat intelligence mode can be overridden in a child only with a stricter mode and the allowlist appended; parent and child must reside in the same region but a policy can be associated with firewalls in any region; if the policy's region fails, linked firewalls continue to operate but the policy can't be modified; a policy with zero or one firewall association is free and one with multiple associations is billed at a fixed rate | source: Microsoft Learn, "Azure Firewall Manager policy overview", updated 2025-07-09, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Firewall Manager manages two architecture types, the secured virtual hub, a Virtual WAN hub with associated security and routing policies and route management using BGP, and the hub virtual network, a standard virtual network with spoke networks peered to it and customer-managed user-defined routes | source: Microsoft Learn, "What are the Azure Firewall Manager architecture options?", updated 2024-03-08, fetched and read | checked: 2026-11 -->
+                  <!-- fact: a secured virtual hub provides automated routing with no need to configure UDRs to route traffic through the firewall, and Virtual WAN routing intent must be configured to secure inter-hub and branch-to-branch communications, even within a single Virtual WAN hub | source: Microsoft Learn, "What is a secured virtual hub?", updated 2026-01-28, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">A parent's deny holds only against the child's rules of the same type.</strong>
+                    Network rules run before application rules whatever the inheritance, so a child's network rule
+                    allowing 443 lets traffic out before the parent's application rules, web categories among them, are
+                    read.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Forced tunneling, SNAT and DNS</div>
+                <div class="concept-title">Forced Tunneling Needs a Management NIC <span class="acro-exp">(Network Interface Card)</span>, Hides the Real Source and Ends Inbound DNAT</div>
+                <div class="concept-desc">
+                  Forced tunneling sends internet-bound traffic to a next hop, often a firewall on premises, through a
+                  default route on the firewall's subnet that points at a VPN <span class="acro-exp">(Virtual Private Network)</span> gateway or is learned over BGP <span class="acro-exp">(Border Gateway Protocol)</span>, instead of
+                  straight out. It needs the management NIC: a second subnet, AzureFirewallManagementSubnet, /26 at
+                  least, with its own public IP address that only the platform uses and no route but a default route to
+                  the internet. Standard and Premium turn it on at creation, or by stopping and starting an existing
+                  firewall, which can change the firewall's private address and break route tables that point at it;
+                  redeploying instead means deleting the old firewall first, since a virtual network holds only one.
+                  Basic and secured-hub firewalls always have a management NIC. Two consequences follow. The firewall
+                  SNATs internet-bound traffic to one of its own private addresses in AzureFirewallSubnet, so the
+                  firewall on premises sees the firewall, not the client; a private range of 0.0.0.0/0 stops that, at
+                  the price of never egressing directly. And inbound DNAT from the internet stops working, because the
+                  replies leave by the forced route. Without forced tunneling, network-rule traffic is SNATed to the
+                  firewall's public addresses except toward the private IP ranges of RFC <span class="acro-exp">(Request for Comments)</span> 1918 and RFC 6598, and
+                  application rules always SNAT whatever the setting. For FQDNs in network rules, clients should use the
+                  firewall as their DNS server, through its DNS proxy: the firewall allows the address it resolved, and a
+                  client that asked another server can arrive at a different one and be denied.
+                  <!-- fact: with a Management NIC enabled the firewall routes its management traffic through AzureFirewallManagementSubnet, minimum subnet size /26, with its own public IP address; the only route allowed on this subnet is a default route to the Internet and Propagate gateway routes must be disabled; Standard and Premium firewalls must enable it at creation or by stopping and starting the firewall, after which the private IP address might change and affect route tables; all Basic firewalls and all secured hub firewalls always have a Management NIC; two firewalls can't exist within the same virtual network, so the old firewall is deleted before a new deployment reuses it | source: Microsoft Learn, "Azure Firewall Management NIC", updated 2026-03-28, fetched and read | checked: 2026-11 -->
+                  <!-- fact: forced tunneling routes all Internet-bound traffic to a designated next hop such as an on-premises edge firewall, through a default route advertised by BGP or UDRs, for example a default route on AzureFirewallSubnet with a VPN gateway as next hop, and requires the Firewall Management network interface; with forced tunneling, Internet-bound traffic is SNATed to a firewall private IP address in AzureFirewallSubnet, hiding the source from the on-premises firewall, which adding 0.0.0.0/0 as the private range prevents, though the firewall can then never egress directly to the Internet; DNAT isn't supported with forced tunneling enabled, because of asymmetric routing | source: Microsoft Learn, "Azure Firewall forced tunneling", updated 2026-03-28, fetched and read | checked: 2026-11 -->
+                  <!-- fact: by default Azure Firewall doesn't SNAT network rule traffic to destinations in IANA RFC 1918 or RFC 6598 ranges, and application rules always use SNAT through a transparent proxy regardless of destination; 0.0.0.0/0 as the private range never SNATs, 255.255.255.255/32 always SNATs, and auto-learn SNAT routes learns ranges at regular intervals | source: Microsoft Learn, "Azure Firewall SNAT private IP address ranges", updated 2026-08-31, fetched and read | checked: 2026-11 -->
+                  <!-- fact: clients should use the firewall as their resolver if FQDNs are used in network rules, because the firewall resolves the FQDN and updates the rules to allow that address, and a client resolving the same FQDN to a different address doesn't match the rules and is denied | source: Microsoft Learn, "Azure Firewall DNS Proxy details", updated 2026-03-28, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Private IP range setting</th><th>Network-rule traffic is SNATed</th></tr></thead>
+                    <tbody>
+                      <tr><td>Default, RFC 1918 and RFC 6598</td><td>Only toward addresses outside those ranges</td></tr>
+                      <tr><td>0.0.0.0/0</td><td>Never, and the firewall cannot egress directly</td></tr>
+                      <tr><td>255.255.255.255/32</td><td>Always</td></tr>
+                      <tr><td>Any setting, application rules</td><td>Always</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Point the clients' DNS at the firewall before writing FQDN network rules.</strong>
+                    The firewall allows the address it resolved; a client that asked another server can be sent somewhere
+                    else and denied for a name the rule allows.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── TOPIC: AZURE WEB APPLICATION FIREWALL ─────────────────────── -->
+          <div class="topic" data-reviewed="2026-11">
+            <div class="topic-header">
+              <span class="topic-icon">🕸️</span>
+              <span class="topic-name">Azure Web Application Firewall — Policies, Detection &amp; Prevention, Rule Sets &amp; Exclusions</span>
+              <span class="topic-badge">Azure • Networking</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">Policies and where they attach</div>
+                <div class="concept-title">Everything Lives in a WAF Policy, and the Most Specific Attachment Wins</div>
+                <div class="concept-desc">
+                  Azure's Web Application Firewall runs in two places: on Application Gateway, inside a region, and on
+                  Front Door, at Microsoft's edge, where it stops attacks near their source before they reach a virtual
+                  network. Either way its settings live in a WAF policy: the managed rule set, custom rules, exclusions
+                  and limits. On Application Gateway a policy needs the WAF_v2 SKU <span class="acro-exp">(Stock Keeping Unit)</span> and attaches to the whole gateway, to
+                  a listener, for a policy per site, or to a path-based rule, for a policy per URL <span class="acro-exp">(Uniform Resource Locator)</span> path, and the more
+                  specific replaces the less specific for its traffic: a global policy for the brochure sites, one for
+                  the shop, and a stricter one still for the shop's payment page. Front Door attaches policies to a
+                  profile, a domain or a route, and again the most specific applies; its managed rule sets need the
+                  Premium tier, and Standard gets custom rules only. Custom rules run before the managed rule set, in
+                  priority order, and the first that allows or blocks ends the evaluation. Conditions within one rule
+                  are joined by AND, so an OR takes two rules, and Application Gateway allows up to 100. They match
+                  addresses, countries, request parts, methods, sizes and rates: a rate limit rule counts per client
+                  address by default, or per geography, or all traffic together, and keeps separate counters for each
+                  gateway or listener the policy is attached to. One trap on Application Gateway: a redirect configured
+                  at the gateway bypasses the custom rules entirely.
+                  <!-- fact: WAF policies contain all WAF settings, including exclusions, custom rules and managed rules, and are associated with an application gateway (global), a listener (per-site) or a path-based rule (per-URI); WAF policy associations are only supported for the WAF_v2 SKU; a listener's policy takes effect for that listener while the global policy still applies to the others, and a per-URI policy overrides any per-site or global policy, as in the example of a payment URI with its own policy | source: Microsoft Learn, "Azure Web Application Firewall (WAF) policy overview", updated 2026-02-25, fetched and read | checked: 2026-11 -->
+                  <!-- fact: WAF on Azure Front Door is deployed on Azure network edge locations and prevents malicious attacks close to the attack sources before they enter the virtual network; it is natively integrated with Azure Front Door Premium with full capabilities, while Azure Front Door Standard supports only custom rules; WAF policies attach at profile, domain and route scopes and the most specific scope is used; custom rules are processed before managed rule sets, in priority order, and after a match lower-priority rules aren't processed | source: Microsoft Learn, "Azure Web Application Firewall on Azure Front Door", updated 2026-10-22, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Application Gateway WAF v2 custom rules have a higher priority than the managed rule sets, and when a custom rule triggers an allow or block action no further custom or managed rule actions are taken; different matching conditions within the same rule are compounded using and, so or between two conditions requires two rules; up to 100 custom rules can be created; redirect rules applied at the application gateway level bypass WAF custom rules; in detection mode a triggered custom block rule is logged with no blocking action | source: Microsoft Learn, "Custom rules for Web Application Firewall v2 on Azure Application Gateway", updated 2026-04-30, fetched and read | checked: 2026-11 -->
+                  <!-- fact: rate limit rules are configured as custom WAF rules, supported only on the latest WAF engine, and group requests by ClientAddr by default, by GeoLocation, or with None counting all matching traffic together; the policy tracks thresholds independently for each association, such as each application gateway or listener | source: Microsoft Learn, "Rate limiting for Azure Web Application Firewall on Azure Application Gateway", updated 2026-10-30, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th></th><th>On Application Gateway</th><th>On Front Door</th></tr></thead>
+                    <tbody>
+                      <tr><td>Where it inspects</td><td>In the region, on the WAF_v2 SKU</td><td>At Microsoft's edge</td></tr>
+                      <tr><td>A policy attaches to</td><td>The gateway, a listener or a path-based rule</td><td>A profile, a domain or a route</td></tr>
+                      <tr><td>Managed rule sets</td><td>DRS and the older CRS versions</td><td>DRS, on the Premium tier only</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Give the narrowest path the strictest policy.</strong> A policy on the
+                    payment page's path can keep every rule on and every exclusion off while the rest of the site runs a
+                    looser one, which is the reason path-based attachment exists.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Detection and prevention</div>
+                <div class="concept-title">Detection Mode Logs, Prevention Mode Acts, and Anomaly Scoring Decides When</div>
+                <div class="concept-desc">
+                  A WAF policy runs in one of two modes. Detection mode logs every match and blocks nothing, and the
+                  WAF log has to be turned on in the resource's diagnostic settings for that to be of any use.
+                  Prevention mode acts on matches: on Application Gateway the client gets a 403 and the connection is
+                  closed, and Front Door returns a 403 saying the request is blocked, unless the policy sets another
+                  status, 200, 403, 405, 406 or 429, and a message of its own, one for every blocked request. Managed
+                  rule sets are enabled in detection mode by default, and Microsoft's advice is to run a new WAF that
+                  way in production for a short period, read the logs, write the exclusions and custom rules the false
+                  positives call for, and only then switch to prevention. Even in prevention, a managed rule does not
+                  block by matching: under anomaly scoring, the default for the current rule sets, each match adds its
+                  severity to the request's score, and the request is blocked once the total reaches 5. One critical
+                  match is enough; a warning needs company. In detection mode the same request is logged as detected
+                  and passed to the backend. Front Door can be set to log or redirect at the threshold instead of
+                  blocking. In the logs, each rule that fired says Matched, and the line that decides says Blocked or
+                  Detected.
+                  <!-- fact: detection mode monitors and logs all threat alerts and doesn't block, with logging diagnostics and the WAF log turned on; prevention mode blocks intrusions and attacks, the attacker receives a 403 unauthorized access exception and the connection is closed; a newly deployed WAF should run in detection mode for a short period in production to obtain logs and update exceptions or custom rules before transitioning to prevention mode; anomaly scoring is the default for OWASP 3.x, Critical contributes 5, Error 4, Warning 3 and Notice 2, and a threshold of 5 blocks the request in prevention mode; each matching rule is logged as Matched, and the request triggers Blocked in prevention mode or Detected in detection mode, when it is logged and passed to the back end | source: Microsoft Learn, "What is Azure Web Application Firewall on Azure Application Gateway?", updated 2026-04-30, fetched and read | checked: 2026-11 -->
+                  <!-- fact: in detection mode the Front Door WAF only monitors and logs the request and its matched rule, and in prevention mode takes the specified action; by default a blocked request gets a 403 status code with the message The request is blocked, and a custom response status of 200, 403, 405, 406 or 429 with a custom message is a policy-level setting applied to all blocked requests | source: Microsoft Learn, "Policy settings for Web Application Firewall in Azure Front Door", updated 2026-09-01, fetched and read | checked: 2026-11 -->
+                  <!-- fact: DRS is enabled by default in Detection mode in WAF policies; DRS 2.0 and later use anomaly scoring with a threshold of 5, and the anomaly score action applied to requests over the threshold can be Block, Log or Redirect | source: Microsoft Learn, "Azure Front Door WAF DRS rule groups and rules", updated 2026-09-10, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>A matched rule's severity</th><th>Adds to the anomaly score</th><th>Blocks alone in prevention</th></tr></thead>
+                    <tbody>
+                      <tr><td>Critical</td><td>5</td><td>Yes</td></tr>
+                      <tr><td>Error</td><td>4</td><td>No</td></tr>
+                      <tr><td>Warning</td><td>3</td><td>No</td></tr>
+                      <tr><td>Notice</td><td>2</td><td>No</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Switch to prevention only after reading the detection logs.</strong> A
+                    false positive in detection mode is a log line; the same match in prevention is a 403 for a real
+                    customer, so the exclusions belong before the switch, not after the first complaint.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Rule sets and exclusions</div>
+                <div class="concept-title">DRS 2.2 Is the Rule Set to Pick, and an Exclusion Removes One Field, Not One Rule</div>
+                <div class="concept-desc">
+                  The managed rule set is Microsoft's Default Rule Set, built on the OWASP <span class="acro-exp">(Open Worldwide Application Security Project)</span> Core Rule Set with rules from
+                  Microsoft Threat Intelligence added, some of them replacing OWASP rules prone to false positives. On
+                  Application Gateway, DRS 2.2, based on CRS 3.3.4, is the version Microsoft recommends for new policies
+                  and for upgrades from DRS 2.1, CRS 3.2 and CRS 3.1; CRS 3.1 and 3.0 have support end dates set, and
+                  CRS 2.2.9 is no longer supported. CRS 3.2 and later run on the newer engine, which features such as
+                  rate limiting require and which cannot be downgraded from. DRS 2.2 runs at paranoia level 1 by
+                  default, its level 2 rules disabled until you enable them, set to log first; levels 3 and 4 are not
+                  supported. Changing the version resets rule states, actions and exclusions to the new version's
+                  defaults, so record them before an upgrade and apply them again after. When a rule fires on something
+                  legitimate, such as a token Active Directory puts in a header, an exclusion list takes that one
+                  attribute, a header, a cookie, or an argument such as a form field, JSON <span class="acro-exp">(JavaScript Object Notation)</span> entity or query string,
+                  matched by equals, starts with, ends with, contains or equals any, out of the evaluation of one rule,
+                  a rule group or all of them, while the rest of the request is still inspected. An exclusion applies
+                  to the whole application behind the policy. A Bot Manager rule set sorts bots into bad, good and
+                  unknown: by default bad bots are blocked, verified search engine crawlers allowed and unknown bots
+                  logged.
+                  <!-- fact: DRS 2.2 is based on OWASP CRS 3.3.4 with additional proprietary rules from the Microsoft Threat Intelligence team, and is the recommended rule set for new WAF policies and for existing policies using DRS 2.1, CRS 3.2 or CRS 3.1; OWASP 3.1 and 3.0 have a support end date set and 2.2.9 is no longer supported; CRS 3.2 is only available on the WAF_v2 SKU and can't be downgraded to CRS 3.1 or earlier because it runs on the new WAF engine; DRS 2.2 is configured at Paranoia Level 1 by default with PL2 rules disabled, which can be enabled with their action set to log, and Paranoia Levels 3 and 4 aren't supported; some OWASP rules are superseded by Microsoft-authored replacements and disabled by default; DRS and CRS are enabled by default in Detection mode; rule-state and action overrides and exclusions must be reapplied after changing the rule set version | source: Microsoft Learn, "Application Gateway WAF CRS and DRS rule groups and rules", updated 2026-09-10, fetched and read | checked: 2026-11 -->
+                  <!-- fact: with CRS 3.2 or later the WAF runs the new WAF engine and new features are available only on it; the Bot Manager rule set covers bad, good and unknown bots, and by default blocks malicious bots, allows verified search engine crawlers, blocks unknown search engine crawlers and logs unknown bots | source: Microsoft Learn, "What is Azure Web Application Firewall on Azure Application Gateway?", updated 2026-04-30, fetched and read | checked: 2026-11 -->
+                  <!-- fact: changing the rule set version resets rule customizations such as rule state, rule actions and rule-level exclusions to the new version's defaults; an exclusion list can be configured for a managed rule, a rule group or the entire rule set; DRS 2.0 and DRS 2.1 are only available on Azure Front Door Premium | source: Microsoft Learn, "Azure Front Door WAF DRS rule groups and rules", updated 2026-09-10, fetched and read | checked: 2026-11 -->
+                  <!-- fact: WAF exclusion lists omit request attributes from evaluation while the rest of the request is evaluated as normal, for example headers carrying Active Directory-inserted authentication tokens; exclusions cover request headers, request cookies and request attribute names (args) such as form field names, JSON entities and URL query string args, with Equals, Starts with, Ends with, Contains and Equals any operators, apply to specific rules or globally, and apply to the whole web application | source: Microsoft Learn, "Web Application Firewall exclusion lists", updated 2026-02-25, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Rule set on Application Gateway</th><th>What it is</th><th>Status</th></tr></thead>
+                    <tbody>
+                      <tr><td>DRS 2.2</td><td>Microsoft's, on CRS 3.3.4</td><td>Recommended</td></tr>
+                      <tr><td>DRS 2.1</td><td>Microsoft's, on CRS 3.3.2</td><td>Still usable; upgrade to 2.2</td></tr>
+                      <tr><td>CRS 3.2</td><td>OWASP's Core Rule Set</td><td>Legacy; upgrade to DRS 2.2</td></tr>
+                      <tr><td>CRS 3.1 and 3.0</td><td>OWASP's Core Rule Set</td><td>Support end date set</td></tr>
+                      <tr><td>CRS 2.2.9</td><td>OWASP's Core Rule Set</td><td>No longer supported</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Exclude the field, not the rule.</strong> Disabling a rule removes its
+                    protection from every field of every request; an exclusion for the one header or cookie that trips
+                    it keeps the rule watching the rest.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- ── TOPIC: AZURE COMPUTE & STORAGE ───────────────────────────── -->
           <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
