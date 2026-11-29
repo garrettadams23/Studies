@@ -8905,6 +8905,110 @@ az vm run-command invoke --name web01 -g rg-prod --command-id RunPowerShellScrip
               </div>
             </div>
           </div>
+
+          <!-- ── TOPIC: AZURE DATA INTEGRATION & ANALYTICS ─────────────────── -->
+          <div class="topic" data-reviewed="2026-11">
+            <div class="topic-header">
+              <span class="topic-icon">🔄</span>
+              <span class="topic-name">Azure Data Integration &amp; Analytics — Data Factory, Fabric, Databricks, Synapse &amp; Stream Analytics</span>
+              <span class="topic-badge">Azure • Data</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">Moving and shaping data</div>
+                <div class="concept-title">Data Factory Moves and Transforms Data on a Schedule, and Microsoft Now Points New Work at Fabric's Version</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Azure Data Factory</strong> is Azure's managed service for extract, transform
+                  and load, and for loading first and transforming after, across sources on premises and in the cloud. A
+                  pipeline is a logical grouping of activities that performs one unit of work: copy data from a source,
+                  transform it visually with a data flow or by handing it to compute such as Azure Databricks or Azure SQL <span class="acro-exp">(Structured Query Language)</span>,
+                  and publish the result to a warehouse or a lake. Datasets name the data, linked services name the stores
+                  and compute, and an integration runtime is the compute an activity runs on or is dispatched from, the
+                  bridge between the activity and the linked service; triggers start a pipeline on a schedule or when an
+                  event happens, such as a file landing in a blob container. Azure Synapse Analytics carries the same
+                  integration engine as its pipelines. The pointer that matters for a new design is Microsoft's own: Data
+                  Factory in Microsoft Fabric is the next generation of Azure Data Factory, newcomers to data integration
+                  are told to start there, and existing Azure Data Factory workloads can upgrade to it.
+                  <!-- fact: Data Factory in Microsoft Fabric is the next generation of Azure Data Factory, those new to data integration are advised to start with Fabric Data Factory, and existing ADF workloads can upgrade to Fabric; Azure Data Factory is a managed cloud service for hybrid ETL, ELT and data integration, composed of pipelines, activities, datasets, linked services, data flows and integration runtimes; a pipeline is a logical grouping of activities that performs a unit of work; transformation can be visual with data flows or use compute such as Azure HDInsight, Azure Databricks and Azure SQL Database, publishing to stores such as Azure Synapse Analytics; an integration runtime provides the compute environment where an activity runs or is dispatched from, the bridge between the activity and linked services; workflows can run on a schedule or when files land in a blob store container | source: Microsoft Learn, "What is Azure Data Factory?", updated 2026-06-17, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Azure Synapse contains the same data integration engine and experiences as Azure Data Factory, and Synapse SQL offers dedicated SQL pools for predictable performance and cost and an always-available serverless SQL endpoint for unplanned or bursty workloads, beside Apache Spark | source: Microsoft Learn, "What is Azure Synapse Analytics?", updated 2024-07-10, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Start new pipelines where Microsoft now points them.</strong> A design that
+                    begins in Azure Data Factory today begins with an upgrade path already in front of it; Fabric's Data
+                    Factory is the version the documentation sends newcomers to.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Fabric and the lake</div>
+                <div class="concept-title">Fabric Is One SaaS <span class="acro-exp">(Software as a Service)</span> Platform Over One Lake, and the Lake Underneath Is Data Lake Storage</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Microsoft Fabric</strong> is an analytics platform delivered as SaaS, with
+                  workloads for data engineering, Data Factory, data science, real-time intelligence, data warehousing,
+                  databases and Power BI <span class="acro-exp">(Business Intelligence)</span> over a shared model of compute and storage. Every workload reads and writes
+                  <strong class="c-cyan">OneLake</strong>, one logical lake per tenant, built on Azure Data Lake Storage,
+                  holding tables in Delta Parquet or Iceberg, open formats any tool can read, so the SQL engine and Spark
+                  work on one copy of the data rather than each loading its own. Shortcuts point at data where it already
+                  lives, in another workspace or in Data Lake Storage, without copying it, and the
+                  OneLake catalog and Purview govern and protect what is there. Underneath, <strong class="c-cyan">Azure Data Lake
+                  Storage</strong> is not a separate service: it is a set of capabilities a storage account gains when its
+                  hierarchical namespace is turned on, adding directories, file-system semantics, Hadoop-compatible access
+                  and finer-grained security to Blob Storage, while keeping blob storage's tiers and redundancy.
+                  <!-- fact: Microsoft Fabric is an analytics platform delivered as SaaS with Data Engineering, Data Factory, Data Science, Real-Time Intelligence, Data Warehouse and Databases experiences over a shared compute and storage model, using OneLake as a centralized logical data lake built on Azure Data Lake Storage, with the OneLake Catalog for discovery and governance and Microsoft Purview for information protection and compliance | source: Microsoft Learn, "What is Microsoft Fabric?", updated 2026-03-18, fetched and read | checked: 2026-11 -->
+                  <!-- fact: every Fabric tenant includes OneLake, built on Azure Data Lake Storage, storing tables in Delta Parquet or Iceberg formats; all Fabric engines work with data directly in OneLake without copying it, SQL queries and Spark jobs operating on one copy; shortcuts reference data in other workspaces or outside OneLake, including Azure Data Lake Storage | source: Microsoft Learn, "What is OneLake?", updated 2026-03-09, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Azure Data Lake Storage isn't a dedicated service or account type but a set of capabilities of the Blob Storage service of a storage account, unlocked by enabling the hierarchical namespace, providing Hadoop-compatible access, a hierarchical directory structure, optimized cost and performance and a finer grain security model, with Blob Storage's low-cost tiered storage, high availability and disaster recovery | source: Microsoft Learn, "Introduction to Azure Data Lake Storage", updated 2026-07-02, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Count the copies, not the engines.</strong> Fabric's design is that every
+                    engine reads the same data in place; a design that loads a separate copy for each engine pays for
+                    storage, freshness and governance once per copy.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Spark, SQL and streams</div>
+                <div class="concept-title">Databricks Is a Lakehouse on Spark, Synapse Pairs SQL Pools With Spark, and Stream Analytics Queries Data in Motion</div>
+                <div class="concept-desc">
+                  Three more engines appear in Azure designs. <strong class="c-cyan">Azure Databricks</strong> is a
+                  lakehouse platform built on Apache Spark, with Delta Lake tables, Unity Catalog for governance and MLflow
+                  for machine learning and AI <span class="acro-exp">(Artificial Intelligence)</span>, used for ETL <span class="acro-exp">(Extract, Transform, Load)</span> and data engineering in SQL, Python or Scala. <strong
+                  class="c-cyan">Azure Synapse Analytics</strong> pairs Synapse SQL, dedicated pools that reserve
+                  capacity for predictable warehouse work or an always-available serverless endpoint for unplanned or bursty queries, with
+                  Spark and the Data Factory pipeline engine. <strong class="c-cyan">Azure Stream Analytics</strong> is a
+                  managed engine for data that has not stopped moving: a job reads streams from Event Hubs or IoT <span class="acro-exp">(Internet of Things)</span> Hub,
+                  joins them with reference data from Blob Storage or SQL, and runs a SQL query language extended with
+                  temporal constraints, for anomalies in sensor data, fleet positions or clickstreams, writing to Azure SQL
+                  Database, Cosmos DB, storage, Power BI or Event Hubs; a no-code editor builds the same jobs by drag and drop, and
+                  Microsoft guarantees event processing at 99.9% availability.
+                  <!-- fact: Azure Databricks is a unified, open analytics platform built around the data lakehouse, Apache Spark and Structured Streaming, Delta Lake, MLflow and Unity Catalog, used for building an enterprise data lakehouse, for ETL and data engineering in SQL, Python and Scala, and for machine learning and AI with MLflow and Databricks Runtime for Machine Learning | source: Microsoft Learn, "What is Azure Databricks?", updated 2026-10-29, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Stream Analytics is a fully managed stream processing engine; jobs connect to Azure Event Hubs and Azure IoT Hub for streaming ingestion, can join static or slow-changing reference data from Blob storage or SQL Database, and output to Blob storage, Azure SQL Database, Data Lake, Cosmos DB, Event Hubs or Power BI; it uses a SQL query language augmented with temporal constraints, offers a no-code drag-and-drop editor, and guarantees event processing with 99.9% availability; example scenarios include anomaly detection in sensor data, geospatial analytics for fleet management and clickstream analytics | source: Microsoft Learn, "Welcome to Azure Stream Analytics", updated 2026-02-05, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Need</th><th>Reach for</th></tr></thead>
+                    <tbody>
+                      <tr><td>Move and schedule data between stores</td><td>Data Factory, in Fabric for new work</td></tr>
+                      <tr><td>One governed lake for every engine and report</td><td>Fabric and OneLake</td></tr>
+                      <tr><td>Spark engineering and machine learning on a lakehouse</td><td>Azure Databricks</td></tr>
+                      <tr><td>A SQL warehouse with dedicated or serverless pools</td><td>Synapse SQL, or Fabric's warehouse</td></tr>
+                      <tr><td>A query over events as they arrive</td><td>Stream Analytics, fed by Event Hubs</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Choose the engine for the data's motion before its size.</strong> Data
+                    that arrives continuously and must be acted on in seconds wants a streaming query; data that lands
+                    and waits wants a pipeline and a lake, however large it grows.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- ── TOPIC: AZURE-NATIVE IAC ─────────────────────────────────── -->
           <div class="topic" data-reviewed="2026-09">
             <div class="topic-header">

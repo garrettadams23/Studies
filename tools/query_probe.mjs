@@ -753,6 +753,16 @@ const READERS = [
     ["azure cache for redis retirement", "", "cloud/azure-application-architecture-messaging-events-api-manageme"],
     ["azure managed redis", "", "cloud/azure-application-architecture-messaging-events-api-manageme"],
     ["app configuration feature flags", "", "cloud/azure-application-architecture-messaging-events-api-manageme"],
+    // ── hundred-and-twenty-second wave: AZ-305's data integration gaps, as a new topic, added before it ──
+    ["azure data factory pipeline", "", "cloud/azure-data-integration-analytics-data-factory-fabric-databri"],
+    ["integration runtime", "", "cloud/azure-data-integration-analytics-data-factory-fabric-databri"],
+    ["fabric data factory vs azure data factory", "", "cloud/azure-data-integration-analytics-data-factory-fabric-databri"],
+    ["microsoft fabric onelake", "", "cloud/azure-data-integration-analytics-data-factory-fabric-databri"],
+    ["onelake shortcuts", "", "cloud/azure-data-integration-analytics-data-factory-fabric-databri"],
+    ["hierarchical namespace data lake", "", "cloud/azure-data-integration-analytics-data-factory-fabric-databri"],
+    ["azure databricks unity catalog", "", "cloud/azure-data-integration-analytics-data-factory-fabric-databri"],
+    ["synapse dedicated sql pool", "", "cloud/azure-data-integration-analytics-data-factory-fabric-databri"],
+    ["stream analytics query", "", "cloud/azure-data-integration-analytics-data-factory-fabric-databri"],
     // ── fiftieth wave: the product-names class, each name read on its owner's page, added before any edit ──
     ["microsoft configuration manager", "", "endpoint/microsoft-configuration-manager-mecm"],
     ["wdac", "", "endpoint/app-control-for-business-managed-installers-audit-mode-the-a"],
