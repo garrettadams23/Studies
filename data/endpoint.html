@@ -5760,6 +5760,138 @@ Get-NetIPsecMainModeSA</pre>
             </div>
           </div>
 
+          <!-- ── TOPIC: FSLOGIX ──────────────────────────────────────────── -->
+          <div class="topic" data-reviewed="2026-11">
+            <div class="topic-header">
+              <span class="topic-icon">🗂️</span>
+              <span class="topic-name">FSLogix — Profile Containers, ODFC, Cloud Cache &amp; Application Masking</span>
+              <span class="topic-badge">AVD • Profiles</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">Profile and ODFC containers</div>
+                <div class="concept-title">FSLogix Mounts the Profile From a Share as a Virtual Disk, So Applications Never Know It Roamed</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">FSLogix</strong> keeps a Windows user profile in a virtual hard disk, a VHD or
+                  VHDX file on an SMB <span class="acro-exp">(Server Message Block)</span> share, and mounts it at sign-in, so the profile appears where Windows expects it
+                  under C:\Users and nothing is copied to and from the network. A filter driver redirects the profile at
+                  the file-system level, which matters because many applications cannot work with a profile they can see
+                  is remote. The <strong class="c-cyan">profile container</strong> is the common case: nearly everything
+                  under the user's profile folder goes into it, and unless configured otherwise it holds the Office data
+                  too, in the same file, which is the configuration Microsoft recommends. The
+                  <strong class="c-cyan">ODFC container</strong> holds only Office data, Outlook, OneDrive, Teams,
+                  SharePoint and OneNote among it, and exists for estates that already roam profiles with something
+                  else, traditional roaming profiles or Citrix's, which must then be set to exclude that data; under most
+                  circumstances the two containers are not used together. Some data never roams: the Credentials and
+                  Protect folders are redirected to a local_ folder that is deleted at sign-out, and the identity caches
+                  behind Entra sign-in, with MSIX <span class="acro-exp">(Microsoft Installer for Windows Apps)</span> apps' nonroamable data, are deleted from the container, because roaming
+                  them is not recommended. FSLogix is not limited to virtual desktops, though that is where it earns its
+                  place: Microsoft compares the profile container to User Profile Disks and roaming profiles, which do
+                  the same job by other means.
+                  <!-- fact: FSLogix roams user data between remote session hosts, minimizes sign-in times and provides a local profile experience, eliminating the need for roaming profiles; it redirects user profiles to a storage provider by mounting them, which eliminates the delays of copying profiles to and from a network location; it uses a filter driver to virtualize and redirect the profile at the file system level so applications are unaware the profile is on the network, which matters because many applications can't work properly with a profile stored remotely; an ODFC container redirects only the Office portion of the profile, letting an organization already using an alternate profile solution enable Microsoft 365 applications in multi-session environments; under most circumstances ODFC containers are not used with profile containers simultaneously; FSLogix isn't limited to virtual desktop environments | source: Microsoft Learn, "What is FSLogix?", updated 2026-03-09, fetched and read | checked: 2026-11 -->
+                  <!-- fact: FSLogix containers are VHD(x) files; a profile container holds nearly all files and folders under C:\Users\%username% and may be compared to Microsoft User Profile Disk, roaming profiles or Citrix User Profile Management; unless otherwise configured, the profile container holds all profile and ODFC content in the same VHD(x) file, the recommended configuration; the Microsoft\Protect and Credentials folders are redirected to C:\Users\local_%username%, which is deleted during sign out, and nonroamable MSIX application data and identity data are deleted from the container at sign out, roaming identity data through RoamIdentity not being recommended; the ODFC container stores Office content, including Outlook, OneDrive, Teams, SharePoint and OneNote data, most commonly beside other roaming profile solutions, which must be configured to exclude the ODFC data; Cloud Cache isn't a container type but an optional configuration for both | source: Microsoft Learn, "Types of containers", updated 2025-08-26, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Use one profile container, with Office inside it, unless something else
+                    already roams the profile.</strong> ODFC exists to sit beside another profile product; on a new Azure
+                    Virtual Desktop estate it is a second disk to manage.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Where the containers live</div>
+                <div class="concept-title">Azure Files for Most Estates, Azure NetApp Files at Scale, and Kerberos That Must Speak AES <span class="acro-exp">(Advanced Encryption Standard)</span></div>
+                <div class="concept-desc">
+                  FSLogix containers can live on any SMB share, and for Azure Virtual Desktop Microsoft recommends
+                  <strong class="c-cyan">Azure Files</strong> for most customers: Azure-native, in every region, with
+                  locally, zone- and geo-redundant options, Standard and Premium tiers, and up to 100 TiB per share.
+                  <strong class="c-cyan">Azure NetApp Files</strong> is the enterprise-scale choice, in select regions,
+                  with Standard, Premium and Ultra tiers reaching 460,000 IOPS <span class="acro-exp">(Input/Output Operations Per Second)</span> per volume at about a millisecond, behind a
+                  minimum capacity pool of 1 TiB; Storage Spaces Direct on your own VMs <span class="acro-exp">(Virtual Machine)</span> is the self-managed third. Both
+                  Azure services work with Active Directory or Entra Domain Services, so the share is reached over
+                  Kerberos, and FSLogix's own pages carry a warning about it: the default Kerberos encryption type moves
+                  from RC4 <span class="acro-exp">(Rivest Cipher 4)</span> to AES-SHA1 with <span class="volatile" data-checked="2026-11">the April 2026 Windows Server
+                  update</span>, and shares hosting containers that have not been upgraded to AES-SHA1 may lose access,
+                  so the storage moves first. The change itself is in
+                  <span class="xref">Kerberos Authentication Flow</span>. Antivirus exclusions belong on the same list:
+                  FSLogix's services, drivers and folders, and the VHD and VHDX files on the share, or profiles mount
+                  slowly, time out or crash the service at sign-in.
+                  <!-- fact: Microsoft recommends storing FSLogix profile containers on Azure Files for most Azure Virtual Desktop customers; all FSLogix containers can be stored on SMB file shares; Azure Files is Azure-native, in all regions, with locally redundant, zone-redundant, geo-redundant and geo-zone-redundant options, Standard and Premium tiers and 100 TiB per share; Azure NetApp Files is general purpose to enterprise scale, in select regions, with Standard, Premium and Ultra tiers up to 460K IOPS per volume at about 1 ms latency and a minimum 1 TiB capacity pool; Storage Spaces Direct is self-managed; Azure Files and Azure NetApp Files support native Active Directory and Microsoft Entra Domain Services | source: Microsoft Learn, "Storage options for FSLogix profile containers in Azure Virtual Desktop", updated 2022-10-27, fetched and read | checked: 2026-11 -->
+                  <!-- fact: with the April 2026 Windows Server update the default Kerberos encryption type changes from RC4 to AES-SHA1, and file shares hosting FSLogix containers that aren't upgraded to AES-SHA1 might have access issues, so the upgrade should be completed before the update is installed; antivirus and security tools should exclude the FSLogix executables frxsvc.exe and frxccds.exe, its driver files and directories, and the container VHD and VHDX files with their lock and metadata files on the SMB share, or profile mounting is delayed or times out and the service can crash during logon | source: Microsoft Learn, "Prerequisites", updated 2026-03-09, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Storage</th><th>Fits</th></tr></thead>
+                    <tbody>
+                      <tr><td>Azure Files</td><td>Most estates, in every region, Standard or Premium</td></tr>
+                      <tr><td>Azure NetApp Files</td><td>Enterprise scale, in select regions, from a 1 TiB pool</td></tr>
+                      <tr><td>Storage Spaces Direct</td><td>A self-managed cluster on your own VMs</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Size the share for the morning sign-in, not for capacity.</strong> Every user
+                    mounts a disk at the same hour, and the IOPS at that moment decide how long sign-in takes far more than
+                    the terabytes do.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Cloud Cache</div>
+                <div class="concept-title">Cloud Cache Runs the Profile From a Local Disk and Writes It to Every Share, at a Price in I/O <span class="acro-exp">(Input/Output)</span></div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Cloud Cache</strong> is not a third container but an option on either: the
+                  session runs from a local cache under C:\ProgramData\FSLogix\Cache, and FSLogix writes the changes to
+                  every remote storage provider listed in CCDLocations while reading, or hydrating, from only one. That
+                  insulates a user from short storage problems close by, and with providers in different regions it
+                  becomes part of a business continuity plan. Microsoft is plain about the cost. The VM carries extra I/O
+                  and storage for the local cache; providers should be listed by proximity, then preference; a provider
+                  that falls behind is a sign of underperforming storage, and ping or Test-NetConnection says nothing
+                  about how a provider will perform. If every provider becomes unhealthy, the local cache keeps working and
+                  grows up to the container's maximum size, and if a read cannot be hydrated from any provider, the
+                  session hangs or the machine stops with a blue screen.
+                  <!-- fact: Cloud Cache works with profile and ODFC containers to provide resiliency and high availability, insulating users from short-term or intermittent local storage issues and, with remote storage providers in different regions, serving as part of a BCDR plan; it puts a performance and storage requirement on the VM for extra I/O and the local cache; it uses storage providers in the order of the CCDLocations entries, which should be listed by proximity then preference; only one provider is used to hydrate data but data is written to all providers; a provider behind in updates can indicate an underperforming provider, and ping or Test-NetConnection results are bad indicators of performance; the local cache is created in C:\ProgramData\FSLogix\Cache; if all providers become unhealthy the local cache continues to operate and grows up to the container's maximum size set by SizeInMBs; if a read can't be hydrated from any provider, the result is a session hang or a system crash (BSOD) | source: Microsoft Learn, "Cloud Cache Overview", updated 2025-02-10, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Reach for Cloud Cache when a storage outage costs more than the I/O.</strong>
+                    It buys resilience with every session host's own disk; for a pool in one region on healthy Azure
+                    Files, a plain profile container is the simpler and lighter design.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Rule sets and licensing</div>
+                <div class="concept-title">Rule Sets Hide Apps From Users Who Should Not See Them, and FSLogix Comes With Licenses Most Estates Already Hold</div>
+                <div class="concept-desc">
+                  FSLogix's <strong class="c-cyan">application masking</strong> uses Rule Sets, built in the FSLogix Apps
+                  Rule Editor, to hide an application, a font, a printer or other items, assigned by user, group, IP <span class="acro-exp">(Internet Protocol)</span>
+                  address and other criteria, so one gold image can serve users who are each allowed a different set of
+                  applications; Microsoft's own tutorial scans an installed Google Chrome into a Rule Set and hides it
+                  from chosen users. The entitlement comes with licenses many estates already hold: Microsoft 365 E3, E5,
+                  A3, A5, F1, F3 and Business, Windows 10 Enterprise E3 and E5 and Education A3 and A5, as Microsoft's
+                  page names them, a Remote Desktop Services client or subscriber access license, or an Azure Virtual
+                  Desktop per-user access license. It runs on
+                  Windows 10 and 11 and on Windows Server 2016 to 2025, and Microsoft asks for the latest FSLogix release
+                  before any support case is opened.
+                  <!-- fact: Application Rule Sets manage access to an application, font, printer or other items, controlled by users, groups, IP addresses and other criteria, and significantly decrease the complexity of managing large numbers of gold images | source: Microsoft Learn, "What is FSLogix?", updated 2026-03-09, fetched and read | checked: 2026-11 -->
+                  <!-- fact: the application masking tutorial uses the FSLogix Apps Rule Editor to scan an installed Google Chrome into a Rule Set of hiding rules, test the rules on the system, and assign the Rule Set so Chrome is hidden from specific users | source: Microsoft Learn, "Tutorial: Create and Implement Rule Sets (Application Masking)", updated 2023-03-31, fetched and read | checked: 2026-11 -->
+                  <!-- fact: FSLogix eligibility comes with Microsoft 365 E3/E5, A3/A5 and Student Use Benefits, F1/F3, Microsoft 365 Business, Windows 10 Enterprise E3/E5, Windows 10 Education A3/A5, an RDS CAL or SAL, or an Azure Virtual Desktop per-user access license; FSLogix operates on Windows 10, Windows 11 and Windows Server 2016, 2019, 2022 and 2025; upgrading to the latest FSLogix version is the first requirement when opening a support request | source: Microsoft Learn, "Prerequisites", updated 2026-03-09, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Hide an app with a rule set before building another image for it.</strong>
+                    Each extra image is one more thing to patch every month; a rule set is a file assigned to a group.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
 <div class="topic" data-reviewed="2026-11">
   <!-- ── TOPIC: MSI, EXE & .INTUNEWIN ─────────────────────────────── -->
   <div class="topic-header">

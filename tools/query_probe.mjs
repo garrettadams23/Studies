@@ -774,6 +774,17 @@ const READERS = [
     ["log replay service", "", "cloud/azure-migration-cloud-adoption-framework-strategies-azure-ca"],
     ["azure data box", "", "cloud/azure-migration-cloud-adoption-framework-strategies-azure-ca"],
     ["data box heavy", "", "cloud/azure-migration-cloud-adoption-framework-strategies-azure-ca"],
+    // ── hundred-and-twenty-fifth wave: AZ-140's FSLogix gap, as a new topic, added before it ──
+    ["fslogix", "", "endpoint/fslogix-profile-containers-odfc-cloud-cache-application-mask"],
+    ["fslogix profile container", "", "endpoint/fslogix-profile-containers-odfc-cloud-cache-application-mask"],
+    ["odfc container", "", "endpoint/fslogix-profile-containers-odfc-cloud-cache-application-mask"],
+    ["fslogix cloud cache", "", "endpoint/fslogix-profile-containers-odfc-cloud-cache-application-mask"],
+    ["ccdlocations", "", "endpoint/fslogix-profile-containers-odfc-cloud-cache-application-mask"],
+    ["fslogix application masking", "", "endpoint/fslogix-profile-containers-odfc-cloud-cache-application-mask"],
+    ["fslogix antivirus exclusions", "", "endpoint/fslogix-profile-containers-odfc-cloud-cache-application-mask"],
+    ["fslogix azure files", "", "endpoint/fslogix-profile-containers-odfc-cloud-cache-application-mask"],
+    ["fslogix kerberos", "", "endpoint/fslogix-profile-containers-odfc-cloud-cache-application-mask"],
+    ["fslogix roaming profiles", "", "endpoint/fslogix-profile-containers-odfc-cloud-cache-application-mask"],
     // ── fiftieth wave: the product-names class, each name read on its owner's page, added before any edit ──
     ["microsoft configuration manager", "", "endpoint/microsoft-configuration-manager-mecm"],
     ["wdac", "", "endpoint/app-control-for-business-managed-installers-audit-mode-the-a"],
