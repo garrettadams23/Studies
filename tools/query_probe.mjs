@@ -840,6 +840,17 @@ const READERS = [
     ["sysprep image builder", "", "endpoint/azure-virtual-desktop-images-vm-image-builder-custom-image-t"],
     ["vm applications gallery", "", "endpoint/azure-virtual-desktop-images-vm-image-builder-custom-image-t"],
     ["image builder managed identity", "", "endpoint/azure-virtual-desktop-images-vm-image-builder-custom-image-t"],
+    // ── hundred-and-thirty-second wave: SC-100's frameworks gap, as a new topic, added before it ──
+    ["mcra", "", "sec/microsofts-security-frameworks-mcra-the-cloud-security-bench"],
+    ["microsoft cybersecurity reference architectures", "", "sec/microsofts-security-frameworks-mcra-the-cloud-security-bench"],
+    ["microsoft cloud security benchmark", "", "sec/microsofts-security-frameworks-mcra-the-cloud-security-bench"],
+    ["mcsb v2", "", "sec/microsofts-security-frameworks-mcra-the-cloud-security-bench"],
+    ["security adoption framework", "", "sec/microsofts-security-frameworks-mcra-the-cloud-security-bench"],
+    ["zero trust adoption framework", "", "sec/microsofts-security-frameworks-mcra-the-cloud-security-bench"],
+    ["zero trust business scenarios", "", "sec/microsofts-security-frameworks-mcra-the-cloud-security-bench"],
+    ["ciso workshop", "", "sec/microsofts-security-frameworks-mcra-the-cloud-security-bench"],
+    ["benchmark security domains", "", "sec/microsofts-security-frameworks-mcra-the-cloud-security-bench"],
+    ["rapid modernization plan", "", "sec/microsofts-security-frameworks-mcra-the-cloud-security-bench"],
     // ── fiftieth wave: the product-names class, each name read on its owner's page, added before any edit ──
     ["microsoft configuration manager", "", "endpoint/microsoft-configuration-manager-mecm"],
     ["wdac", "", "endpoint/app-control-for-business-managed-installers-audit-mode-the-a"],
