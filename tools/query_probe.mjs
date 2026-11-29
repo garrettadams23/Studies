@@ -873,6 +873,17 @@ const READERS = [
     ["security initiatives target score", "", "sec/microsoft-security-exposure-management-attack-paths-choke-po"],
     ["continuous threat exposure management", "", "sec/microsoft-security-exposure-management-attack-paths-choke-po"],
     ["blast radius attack path", "", "sec/microsoft-security-exposure-management-attack-paths-choke-po"],
+    // ── hundred-and-thirty-fifth wave: SC-100's OT gap, as a new topic and a card, added before them ──
+    ["defender for iot", "", "sec/microsoft-defender-for-iot-agentless-ot-monitoring-network-s"],
+    ["ot network sensor", "", "sec/microsoft-defender-for-iot-agentless-ot-monitoring-network-s"],
+    ["agentless ot monitoring", "", "sec/microsoft-defender-for-iot-agentless-ot-monitoring-network-s"],
+    ["modbus protocol violation", "", "sec/microsoft-defender-for-iot-agentless-ot-monitoring-network-s"],
+    ["industrial malware triton", "", "sec/microsoft-defender-for-iot-agentless-ot-monitoring-network-s"],
+    ["locally managed sensor", "", "sec/microsoft-defender-for-iot-agentless-ot-monitoring-network-s"],
+    ["ics matrix", "", "threat/mitre-attck-framework"],
+    ["inhibit response function", "", "threat/mitre-attck-framework"],
+    ["impair process control", "", "threat/mitre-attck-framework"],
+    ["mobile matrix", "", "threat/mitre-attck-framework"],
     // ── fiftieth wave: the product-names class, each name read on its owner's page, added before any edit ──
     ["microsoft configuration manager", "", "endpoint/microsoft-configuration-manager-mecm"],
     ["wdac", "", "endpoint/app-control-for-business-managed-installers-audit-mode-the-a"],

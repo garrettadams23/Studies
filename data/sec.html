@@ -5571,6 +5571,104 @@ factory.setXIncludeAware(<span class="kw">false</span>);</pre>
 </div>
 
 
+<!-- ── TOPIC: MICROSOFT DEFENDER FOR IOT ───────────────────────────── -->
+<div class="topic" data-reviewed="2026-11">
+  <div class="topic-header">
+    <span class="topic-icon">🏭</span>
+    <span class="topic-name">Microsoft Defender for IoT <span class="acro-exp">(Internet of Things)</span> — Agentless OT Monitoring, Network Sensors &amp; Analytics Engines</span>
+    <span class="topic-badge">SEC • OT</span>
+    <span class="topic-chev">▶</span>
+  </div>
+  <div class="topic-body">
+    <div class="concept-card">
+      <div class="concept-label">Agentless OT monitoring</div>
+      <div class="concept-title">Defender for IoT Watches OT and IoT From the Network, Because the Devices Cannot Carry an Agent</div>
+      <div class="concept-desc">
+        OT and IoT devices speak specialized protocols, put the process before security, and often have no security agent,
+        so they stay unpatched, misconfigured and invisible, and an attacker uses them to pivot deeper.
+        <strong class="c-cyan">Microsoft Defender for IoT</strong> monitors them without an agent, from the network: it
+        discovers devices and how they talk to one another, machine to machine, from its network sensors, from Defender for
+        Endpoint and from third-party sources; finds unpatched devices, open ports, unauthorized applications and
+        connections, and changes to configuration, PLC <span class="acro-exp">(Programmable Logic Controller)</span> code and firmware; keeps full packet captures for investigation; and
+        detects what static indicators miss, such as zero-day and fileless malware and living off the land. It hands its
+        findings to Microsoft Sentinel and to other SIEM <span class="acro-exp">(Security Information and Event Management)</span>, SOAR <span class="acro-exp">(Security Orchestration, Automation, and Response)</span> and XDR <span class="acro-exp">(Extended Detection and Response)</span> tools. Sensors can report to the cloud, stay fully
+        on premises for an air-gapped plant, or mix the two, and the same agentless approach reaches enterprise IoT, such as
+        printers, smart TVs and conferencing systems, through Defender for Endpoint. Where the devices sit in a plant's
+        levels is the subject of <span class="xref">OT vs IT &amp; the Purdue Model — When the Generic Answer Is the Wrong
+        Answer</span>. <span class="volatile" data-checked="2026-11">Microsoft documents it in the Azure portal, with a
+        unified IT and OT experience in the Defender portal in preview, and routes all European traffic to its West Europe
+        datacenter and the rest to East US.</span>
+        <!-- fact: IoT/OT devices and networks are often built using specialized protocols and might prioritize operational challenges over security; devices without embedded security agents might remain unpatched, misconfigured and invisible, and can be soft targets for threat actors looking to pivot deeper; Defender for IoT provides agentless, network layer monitoring and identifies specialized protocols, devices and machine-to-machine (M2M) behaviors; it gathers data from network sensors, Microsoft Defender for Endpoint and third-party sources; it identifies unpatched devices, open ports, unauthorized applications, unauthorized connections, changes to device configurations, PLC code and firmware; it provides full-fidelity PCAPs; it detects threats missed by static IOCs such as zero-day malware, fileless malware and living-off-the-land tactics; it integrates with Microsoft Sentinel and SIEM, SOAR and XDR services; sensors can be cloud-connected, air-gapped and on-premises, or hybrid; enterprise IoT security with Defender for Endpoint covers devices such as printers, smart TVs and conferencing systems; the article discusses Defender for IoT in the Azure portal, with a unified IT/OT experience in the Microsoft Defender portal in preview; all traffic from European regions is routed to the West Europe regional datacenter and traffic from all remaining regions to East US | source: Microsoft Learn, "What is Microsoft Defender for IoT?", updated 2025-01-30, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Listen before you touch.</strong> A sensor on a SPAN port changes nothing on the plant
+          floor; an inventory built that way costs no downtime, and it is the inventory every later control depends on.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Network sensors</div>
+      <div class="concept-title">The Sensor Does the Analysis Where the Traffic Is, and Sends Only What It Found</div>
+      <div class="concept-desc">
+        An <strong class="c-cyan">OT network sensor</strong> runs on a virtual machine or a physical appliance, connects
+        to a SPAN port or a network TAP, and can show risks within minutes of connecting. It reads traffic with OT-aware
+        analytics and deep packet inspection, and collects, analyzes and alerts on the sensor itself, which suits a site with
+        little bandwidth or a slow link: only telemetry and insights travel on to Azure. A cloud-connected sensor still
+        shows everything in its own console, also sends its alerts to Azure for other services to use, and receives
+        Microsoft's threat intelligence packages automatically. A locally managed sensor is seen only through its own console,
+        and its threat intelligence packages are uploaded by hand.
+        <!-- fact: Defender for IoT network sensors are deployed on a virtual machine or a physical appliance and can be cloud-connected or fully on-premises, locally managed; they connect to a SPAN port or network TAP and can provide visibility into risks within minutes of connecting; they use OT/IoT-aware analytics engines and Layer-6 Deep Packet Inspection (DPI); data collection, processing, analysis and alerting take place on the sensor, ideal for low bandwidth or high-latency connectivity, and only telemetry and insights are transferred to the Azure portal; a cloud-connected sensor displays all data in the sensor console and also delivers alert information to Azure, and Microsoft threat intelligence packages can be pushed to it automatically; for locally managed sensors data is viewed from the sensor console and threat intelligence packages are uploaded manually | source: Microsoft Learn, "Microsoft Defender for IoT architecture and components for your OT environment", updated 2025-01-30, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th></th><th>Cloud-connected sensor</th><th>Locally managed sensor</th></tr></thead>
+          <tbody>
+            <tr><td>Where the data is seen</td><td>Its own console, and Azure for alerts</td><td>Its own console only</td></tr>
+            <tr><td>Threat intelligence packages</td><td>Pushed automatically</td><td>Uploaded by hand</td></tr>
+            <tr><td>Fits</td><td>Sites that may send telemetry out</td><td>Air-gapped plants</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">An air-gapped sensor's intelligence is as old as its last manual upload.</strong> Put the
+          upload on the maintenance calendar, or the detections for this year's industrial malware never reach it.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Analytics engines</div>
+      <div class="concept-title">Five Engines, Because an Industrial Network Has a Baseline an Office Network Never Will</div>
+      <div class="concept-desc">
+        The sensors analyze live and recorded traffic with five built-in engines. The policy engine learns the plant's
+        normal behavior, its traffic, users and accesses, and flags departures from it, the behavioral anomaly detection
+        NISTIR 8219 describes; because industrial networks are regular, this baseline shortens the learning period that
+        detections written for IT would need. The other four look for protocol violations, known industrial malware,
+        anomalous machine-to-machine behavior and operational incidents that warn of failing equipment.
+        <!-- fact: Defender for IoT network sensors analyze real-time and pre-recorded traffic with built-in analytics engines; the policy violation detection engine models ICS networks to detect deviations from baseline behavior using Behavioral Anomaly Detection (BAD) as outlined in NISTIR 8219, with examples including unauthorized use of function codes, access to specific objects or device configuration changes, and the ICS baseline shortens the learning curve; the engines are protocol violation detection (for example Illegal MODBUS Operation (Function Code Zero)), policy violation (for example Unauthorized HTTP User Agent), industrial malware detection (Conficker, Black Energy, Havex, WannaCry, NotPetya and Triton, with a Suspicion of Malicious Activity (Stuxnet) alert), anomaly detection of unusual M2M communications (for example Periodic Behavior in Communication Channel, excessive SMB sign-in attempts, PLC scan detected), and operational incident detection (for example Device is Suspected to be Disconnected (Unresponsive), or a Siemens S7 stop PLC command) | source: Microsoft Learn, "Microsoft Defender for IoT architecture and components for your OT environment", updated 2025-01-30, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Engine</th><th>What it finds</th><th>An alert it raises</th></tr></thead>
+          <tbody>
+            <tr><td>Protocol violation</td><td>Packets that break an industrial protocol's specification</td><td>Illegal MODBUS Operation (Function Code Zero)</td></tr>
+            <tr><td>Policy violation</td><td>Departures from the learned or configured baseline</td><td>Unauthorized HTTP <span class="acro-exp">(HyperText Transfer Protocol)</span> User Agent</td></tr>
+            <tr><td>Industrial malware</td><td>Network behavior of known malware, from Conficker to Triton</td><td>Suspicion of Malicious Activity (Stuxnet)</td></tr>
+            <tr><td>Anomaly</td><td>Unusual machine-to-machine communication</td><td>PLC scan detected</td></tr>
+            <tr><td>Operational incident</td><td>Signs of failing or stopped equipment</td><td>Device is Suspected to be Disconnected (Unresponsive)</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Send the operational alerts to the plant, not only to the SOC <span class="acro-exp">(Security Operations Center)</span>.</strong> A device that
+          stopped answering, or a stop command sent to a controller, is an engineer's problem first, and sometimes the
+          first sign of an attack.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ── TOPIC: PHYSICAL SECURITY SYSTEMS ───────────────────────── -->
 <div class="topic" data-reviewed="2026-08">
   <div class="topic-header">
