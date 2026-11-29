@@ -742,6 +742,17 @@ const READERS = [
     ["key sovereignty azure", "", "cloud/azure-security-defender-key-vault-sentinel"],
     ["azure container instances", "", "cloud/azure-paas-compute-app-service-functions-container-apps"],
     ["azure batch hpc jobs", "", "cloud/azure-paas-compute-app-service-functions-container-apps"],
+    // ── hundred-and-twenty-first wave: AZ-305's application architecture gaps, as a new topic, added before it ──
+    ["event grid vs event hubs vs service bus", "", "cloud/azure-application-architecture-messaging-events-api-manageme"],
+    ["service bus duplicate detection", "", "cloud/azure-application-architecture-messaging-events-api-manageme"],
+    ["event hubs kafka", "", "cloud/azure-application-architecture-messaging-events-api-manageme"],
+    ["storage queue vs service bus queue", "", "cloud/azure-application-architecture-messaging-events-api-manageme"],
+    ["service bus sessions fifo", "", "cloud/azure-application-architecture-messaging-events-api-manageme"],
+    ["api management tiers", "", "cloud/azure-application-architecture-messaging-events-api-manageme"],
+    ["api management self-hosted gateway", "", "cloud/azure-application-architecture-messaging-events-api-manageme"],
+    ["azure cache for redis retirement", "", "cloud/azure-application-architecture-messaging-events-api-manageme"],
+    ["azure managed redis", "", "cloud/azure-application-architecture-messaging-events-api-manageme"],
+    ["app configuration feature flags", "", "cloud/azure-application-architecture-messaging-events-api-manageme"],
     // ── fiftieth wave: the product-names class, each name read on its owner's page, added before any edit ──
     ["microsoft configuration manager", "", "endpoint/microsoft-configuration-manager-mecm"],
     ["wdac", "", "endpoint/app-control-for-business-managed-installers-audit-mode-the-a"],

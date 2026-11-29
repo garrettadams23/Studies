@@ -8218,6 +8218,142 @@ az storage blob generate-sas --account-name stprod01 --container-name backups \
             </div>
           </div>
 
+          <!-- ── TOPIC: AZURE APPLICATION ARCHITECTURE ─────────────────────── -->
+          <div class="topic" data-reviewed="2026-11">
+            <div class="topic-header">
+              <span class="topic-icon">📬</span>
+              <span class="topic-name">Azure Application Architecture — Messaging, Events, API <span class="acro-exp">(Application Programming Interface)</span> Management, Caching &amp; Configuration</span>
+              <span class="topic-badge">Azure • Architecture</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">Events or messages</div>
+                <div class="concept-title">Event Grid Reacts, Event Hubs Streams, and Service Bus Carries Work That Must Not Be Lost</div>
+                <div class="concept-desc">
+                  Azure has three services for moving information between the parts of a system, and the first question
+                  is whether the thing being sent is an event or a message. An event is a light notice that something
+                  happened, and its publisher has no expectation about what follows; a message carries the data itself,
+                  under a contract that the consumer will act on it. <strong class="c-cyan">Event Grid</strong> routes
+                  discrete events, such as a blob created or a resource changed, to subscribers, pushing them or letting
+                  them pull, over HTTP <span class="acro-exp">(HyperText Transfer Protocol)</span> or MQTT, serverless and scaled for you, with at-least-once delivery, no ordering
+                  guarantee and dead-lettering for what cannot be delivered. <strong class="c-cyan">Event Hubs</strong>
+                  ingests streams, telemetry, logs and clickstreams, millions of events a second, ordered within a
+                  partition and read by consumer groups at their own pace, over AMQP, HTTPS <span class="acro-exp">(HyperText Transfer Protocol Secure)</span> or the Kafka protocol, which
+                  lets Kafka workloads move without code changes; it keeps events up to 7 days in Standard and 90 in
+                  Premium or Dedicated, and Capture writes the stream to storage. <strong class="c-cyan">Service
+                  Bus</strong> is the enterprise broker: queues for competing consumers, topics and subscriptions for
+                  publish and subscribe, with transactions, duplicate detection, dead-lettering, and FIFO <span class="acro-exp">(First In, First Out)</span> order
+                  through sessions, in Basic, Standard and Premium. The three are often used side by side, in
+                  Microsoft's own example Service Bus for an online shop's orders, Event Hubs for its telemetry, and Event
+                  Grid to react when an item ships.
+                  <!-- fact: Event Grid is for reactive event routing of discrete events with at-least-once delivery, no ordering guarantee, dead-lettering and MQTT and HTTP protocols; Event Hubs is for big data streaming of time-ordered event streams with ordering per partition, consumer groups, Event Hubs Capture, millions of events per second and AMQP, Kafka and HTTP; Service Bus is enterprise transactional messaging of high-value messages with topics and subscriptions, FIFO through sessions, transactions, duplicate detection and dead-lettering, in Basic, Standard and Premium; an event is a lightweight notification whose publisher has no expectation about how it is handled, while a message contains raw data under a contract between publisher and consumer; an e-commerce site can use Service Bus for orders, Event Hubs for site telemetry and Event Grid to respond to an item being shipped | source: Microsoft Learn, "Choose between Azure Event Grid, Event Hubs, and Service Bus", updated 2026-06-12, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Event Grid is a fully managed publish-subscribe service using MQTT and HTTP, with push delivery to subscribers or pull delivery by subscribers, supporting the CloudEvents 1.0 specification | source: Microsoft Learn, "What is Azure Event Grid?", updated 2026-07-23, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Event Hubs is a fully managed streaming platform that ingests millions of events per second, with built-in Apache Kafka compatibility to run existing Kafka workloads without code changes, supporting Kafka, AMQP 1.0 and HTTPS, with retention up to 7 days in Standard and 90 days in Premium and Dedicated | source: Microsoft Learn, "What is Azure Event Hubs?", updated 2026-01-27, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th></th><th>Event Grid</th><th>Event Hubs</th><th>Service Bus</th></tr></thead>
+                    <tbody>
+                      <tr><td>Carries</td><td>Discrete events</td><td>Event streams</td><td>Messages</td></tr>
+                      <tr><td>Ordering</td><td>No guarantee</td><td>Per partition</td><td>FIFO, with sessions</td></tr>
+                      <tr><td>Transactions, duplicate detection</td><td>No</td><td>No</td><td>Yes</td></tr>
+                      <tr><td>Replay</td><td>No</td><td>Yes, within retention, and Capture</td><td>No</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Ask whether the sender needs the work done.</strong> If it does, it is
+                    sending a message and wants Service Bus; if it is only announcing a change, Event Grid; if the volume
+                    is a stream to analyze rather than a list of things to do, Event Hubs.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Two kinds of queue</div>
+                <div class="concept-title">A Storage Queue Holds More, and a Service Bus Queue Does More</div>
+                <div class="concept-desc">
+                  Azure has two queue services, built for different jobs. A <strong class="c-cyan">storage
+                  queue</strong> lives in a storage account, reached over HTTP or HTTPS, holding millions of messages up
+                  to the account's capacity, each up to 64 KB: the simple backlog of work. Microsoft points to it when the
+                  queue must hold more than 80 GB, when a worker needs to record its progress on a message so another can
+                  finish it after a crash, or when every transaction against the queue must be logged on the server side.
+                  A <strong class="c-cyan">Service Bus queue</strong> is part of a broker. Microsoft points to it when
+                  receivers should wait for messages instead of polling, when order must be FIFO, when
+                  duplicates must be detected, when several sends or receives must succeed or fail together, when
+                  messages are larger than 64 KB, up to 256 KB or 1 MB by tier and 100 MB at the most, when senders and
+                  receivers need different permissions, or when one queue may one day become a topic with several
+                  subscribers. Its queues stay under 80 GB.
+                  <!-- fact: Storage queues are part of Azure Storage, accessed by authenticated HTTP or HTTPS calls, with messages up to 64 KB and millions of messages up to the storage account's capacity; consider them when an application must store over 80 GB of messages, track processing progress for a message so another worker can continue after a crash, or needs server-side logs of all transactions; consider Service Bus queues for receiving without polling through long polling, guaranteed FIFO ordered delivery, automatic duplicate detection, transactional behavior across multiple messages, messages over 64 KB up to the 256 KB or 1 MB limit depending on tier, although Service Bus queues can handle messages up to 100 MB, role-based access with different rights for senders and receivers, queue sizes no larger than 80 GB, AMQP 1.0, and an eventual move to publish-subscribe | source: Microsoft Learn, "Storage queues and Service Bus queues - compared and contrasted", updated 2026-02-05, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Start from Service Bus when order, duplicates or transactions matter.</strong>
+                    A storage queue offers none of the three, and an application that needs them ends up building them
+                    itself, which is the work the broker exists to do.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">API Management</div>
+                <div class="concept-title">API Management Puts One Gateway in Front of Every Backend, and the Tier Decides Where It Can Sit</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">API Management</strong> has three parts. The gateway is where every call
+                  arrives first: it routes the request to a backend, verifies keys, JWTs <span class="acro-exp">(JSON Web Token)</span> and certificates, enforces
+                  quotas and rate limits, transforms requests and responses through policies, caches responses, and emits
+                  logs, metrics and traces, so the backends behind it can change without the callers noticing. The
+                  management plane is where APIs and policies are defined, and the developer portal is where consumers
+                  find the APIs and sign up. A self-hosted gateway, a Linux container, carries the same gateway to
+                  Kubernetes clusters on premises or in other clouds. The tiers differ less in speed than in placement:
+                  Consumption is serverless, with no developer portal and no virtual network; Developer is for
+                  evaluation, with no SLA <span class="acro-exp">(Service Level Agreement)</span>; Basic, Standard and Premium are the classic tiers, Basic v2, Standard v2 and
+                  Premium v2 the newer ones. Only Developer, Premium and Premium v2 can be injected into a virtual
+                  network, only Premium and Premium v2 spread across availability zones, only classic Premium deploys to
+                  several regions, and the self-hosted gateway needs Developer or classic Premium.
+                  <!-- fact: API Management consists of an API gateway, a management plane and a developer portal; the gateway accepts API calls and routes them to backends, verifies API keys, JWTs and certificates, enforces usage quotas and rate limits, transforms requests and responses through policies, caches responses and emits logs, metrics and traces, acting as a facade so backends can evolve without affecting consumers; the self-hosted gateway is a Linux-based container commonly deployed to Kubernetes for hybrid and multicloud APIs | source: Microsoft Learn, "What is Azure API Management?", updated 2025-10-13, fetched and read | checked: 2026-11 -->
+                  <!-- fact: the tiers are Consumption, Developer, Basic, Basic v2, Standard, Standard v2, Premium and Premium v2; Developer is for non-production use and has no SLA; Consumption has no developer portal and no virtual network support; virtual network injection is available in Developer, Premium and Premium v2; availability zones in Premium and Premium v2; multi-region deployment in Premium only; the self-hosted gateway in Developer and Premium; Standard v2 supports private endpoints for inbound connections and connecting to backends isolated in a virtual network | source: Microsoft Learn, "Feature-based comparison of the Azure API Management tiers", updated 2026-06-05, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Read the network rows before the price.</strong> Injection into a virtual
+                    network is Developer, Premium and Premium v2 only, and Developer carries no SLA; Standard v2 can take
+                    private inbound connections and reach private backends without being injected, which is often enough.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Caching and configuration</div>
+                <div class="concept-title">Azure Managed Redis Replaces Azure Cache for Redis, and App Configuration Keeps Settings Out of the Code</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Azure Managed Redis</strong> is Azure's in-memory store, built on Redis
+                  Enterprise and compatible with Redis clients, for the patterns that keep a database from answering
+                  every read: cache-aside data caching, content caching, session state, deduplication, leaderboards and
+                  queues. It replaces Azure Cache for Redis, whose retirement comes in two steps: the Enterprise and Enterprise Flash tiers retire on
+                  <span class="volatile" data-checked="2026-11">31 March 2027</span> and the Basic, Standard and Premium
+                  tiers on <span class="volatile" data-checked="2026-11">30 September 2028</span>, disabled from
+                  the next day. Moving is mostly a client change: Managed Redis is clustered by default, so the client
+                  library must be configured for a cluster before the hostname and access key are swapped, and it brings
+                  zone redundancy by default, active geo-replication and Entra ID sign-in. <strong class="c-cyan">App
+                  Configuration</strong> keeps an application's settings and feature flags in one store, outside the code,
+                  with labels for environments, point-in-time replay, managed identities for access, and changes that
+                  reach a running application without a redeploy or restart. It complements Key Vault rather than
+                  replacing it: settings in App Configuration, secrets in Key Vault.
+                  <!-- fact: Azure Managed Redis provides an in-memory data store based on the Redis Enterprise software, compatible with the community edition, supporting patterns including data cache with cache-aside, content cache, session store, deduplication, leaderboards and job and message queuing | source: Microsoft Learn, "What is Azure Managed Redis?", updated 2026-11-09, fetched and read | checked: 2026-11 -->
+                  <!-- fact: all Azure Cache for Redis Enterprise and Enterprise Flash instances retire on March 31, 2027, and all Basic, Standard and Premium instances on September 30, 2028, with remaining Basic, Standard and Premium instances disabled starting October 1, 2028; Microsoft recommends upgrading to Azure Managed Redis, which offers active geo-replication, zone redundancy by default and Microsoft Entra ID; Azure Managed Redis instances are clustered by default, so applications must configure the client library for a clustered instance and update the hostname and access key | source: Microsoft Learn, "Azure Cache for Redis retirement FAQ", updated 2025-10-02, fetched and read | checked: 2026-11 -->
+                  <!-- fact: App Configuration centrally manages application settings and feature flags, with labels, point-in-time replay of settings, managed identities and encryption, letting settings change without redeploying or restarting an application; it complements Azure Key Vault, which stores application secrets | source: Microsoft Learn, "What is Azure App Configuration?", updated 2025-11-21, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Treat the Redis move as a client change, and test it before the date.</strong>
+                    A client that assumed one node meets a cluster; the hostname and key are the easy part.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- ── TOPIC: AZURE MONITOR & KQL ───────────────────────────────── -->
           <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
