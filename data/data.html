@@ -2712,6 +2712,303 @@ p99                 =  4,000 ms  ← this is what a user experiences
               </div>
             </div>
           </div>
+<div class="topic" data-reviewed="2026-11">
+            <div class="topic-header">
+              <span class="topic-icon">🔭</span>
+              <span class="topic-name">SQL <span class="acro-exp">(Structured Query Language)</span> Server Monitoring — Extended Events, Intelligent Insights &amp; the Retiring Database Watcher</span>
+              <span class="topic-badge">Monitoring • SQL Server</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">Extended Events</div>
+                <div class="concept-title">Extended Events Replaced SQL Trace and Profiler: Any Event to Any Target, Filtered Where It Fires</div>
+                <div class="concept-desc">
+                  The signals worth watching on any database are in <span class="xref">Monitoring a Database — What to
+                  Watch</span>; these are the instruments SQL Server and Azure SQL give for reading them.
+                  <strong class="c-cyan">Extended Events</strong>, or XEvents, is the Database Engine's own event
+                  system, in SQL Server, Azure SQL Database, SQL Managed Instance and SQL database in Microsoft Fabric, and
+                  the replacement for SQL Trace and SQL Server Profiler, both deprecated. It is lightweight, and
+                  configurable enough to collect as much or as little as a problem needs. An event session names the
+                  <strong class="c-cyan">events</strong> to capture; the <strong class="c-cyan">actions</strong> that add
+                  context when one fires; the <strong class="c-cyan">predicates</strong> that decide, as it fires, whether
+                  it is captured at all; and the <strong class="c-cyan">targets</strong> that consume what is kept, such as
+                  an event file. The engine binds any event to any target, and any action to any event. A system_health
+                  session runs by default, collecting data for troubleshooting with no noticeable effect on performance, so
+                  there is something to read from before anyone started looking. Sessions are written in T-SQL or built in
+                  SQL Server Management Studio, which also has the XEvent Profiler, and from SQL Server 2022, and in Azure
+                  SQL, permission over them is granular, down to adding a single event or target. Azure SQL Database and
+                  SQL database in Fabric allow database-scoped sessions only; Managed Instance has both scopes, and
+                  Microsoft recommends server-scoped sessions there; in all three, the event file target writes to Azure
+                  Storage.
+                  <!-- fact: Extended Events (XEvents) lets users collect as much or as little data as necessary to monitor, identify or troubleshoot performance in SQL Server, Azure SQL Database, Azure SQL Managed Instance and SQL database in Fabric, is highly configurable, lightweight and scales well, and replaces the deprecated SQL Trace and SQL Server Profiler features; for Azure SQL Database, SQL database in Fabric and SQL Managed Instance the files for the event_file target are stored in Azure Storage; the engine is event agnostic and can bind any event to any target, any action can be associated with any event, and predicates dynamically filter when event data should be captured; a default system health session runs without any noticeable performance effects and collects system data to help troubleshoot performance issues; SQL Server Management Studio provides a graphical interface and the XEvent Profiler; Azure SQL Database, SQL database in Fabric, Azure SQL Managed Instance and SQL Server 2022 and later support a granular permission model, including permissions to add or drop an event or a target; Azure SQL Database and SQL database in Fabric support only database-scoped event sessions, while Azure SQL Managed Instance supports both and server-scoped sessions are recommended there | source: Microsoft Learn, "Extended Events overview", updated 2025-10-02, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Filter in the predicate, not afterwards.</strong> A predicate decides as the
+                    event fires; a session that keeps everything and filters later has paid to collect every event it then
+                    throws away.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Intelligent Insights</div>
+                <div class="concept-title">Intelligent Insights Compares the Last Hour With the Last Seven Days, and Writes a Root Cause to a Log</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Intelligent Insights</strong>, in Azure SQL Database and Managed Instance, watches
+                  each database's workload with built-in intelligence and reports when its performance degrades. It
+                  compares the last hour with a baseline of the previous seven days, built from the queries that matter
+                  most to that database, such as the most repeated and the largest, and it separately watches fixed
+                  thresholds for excessive waits, critical exceptions and query parameterization. Query duration and
+                  timed-out requests are its primary signals, since they measure the workload directly, with excessive
+                  waiting and errored requests beside them. Each issue it finds becomes an entry in a resource log called
+                  <strong class="c-cyan">SQLInsights</strong>: the time range, the metrics affected, the query hashes or
+                  error codes involved, which of 15 detection patterns it matched, and a root cause analysis in plain
+                  language, with a recommendation where one is possible, followed from detection until the improvement is
+                  verified. The log is switched on in the database's diagnostic settings and streamed to a Log Analytics
+                  workspace, to Event Hubs for custom alerting, or to Azure Storage for archiving. It is not the same thing
+                  as SQL Insights, an Azure Monitor feature Microsoft has retired.
+                  <span class="volatile" data-checked="2026-11">Microsoft still marks Intelligent Insights as a preview, and
+                  it is not offered in West Europe, North Europe, West US 1 or East US 1.</span>
+                  <!-- fact: Intelligent Insights in Azure SQL Database and Azure SQL Managed Instance uses built-in intelligence to continuously monitor database usage and detect disruptive events, generating a resource log called SQLInsights, unrelated to the retired Azure Monitor SQL Insights, with a root cause analysis and, where possible, recommendations; it compares the database workload from the last hour with the past seven-day baseline, the workload being the queries most significant to performance such as the most repeated and largest, each baseline specific to its workload; independent of the baseline it monitors absolute operational thresholds and detects excessive wait times, critical exceptions and query parameterization issues; each detected issue is tracked from detection and verification of improvement to completion; entries include the observed time range, the impacted metrics, query duration increase, excessive waiting, timed-out requests and errored-out requests, the impacted queries and error codes, detections among 15 detection patterns, and a root cause analysis in a human-readable format; query duration and timeout requests are the primary detection models and excessive wait time and errored-out requests additional ones; the SQLInsights log is enabled in a database's Diagnostic settings and streamed to a Log Analytics workspace, Azure Event Hubs for custom monitoring and alerting, or Azure Storage for long-term archival; it is a preview feature, not available in West Europe, North Europe, West US 1 and East US 1 | source: Microsoft Learn, "Intelligent Insights to monitor and troubleshoot database performance (preview)", updated 2024-08-16, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Read the insight as a pointer, and make the fix in Query Store.</strong> An
+                    entry names the affected queries by their hash; Query Store holds those queries' plans and history, and
+                    is where a regressed plan is forced back, as <span class="xref">SQL Server Query Performance — Query
+                    Store, DMVs, Execution Plans, Blocking &amp; Automatic Tuning</span> explains.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Database watcher</div>
+                <div class="concept-title">Database Watcher Gathered Over 70 Views Into Azure Data Explorer, and Retires Without Reaching General Availability</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Database watcher</strong>, in preview for Azure SQL Database and Managed Instance,
+                  is a managed collector: a watcher, free in itself, reads more than 70 catalog views and dynamic
+                  management views on up to 100 databases, elastic pools or managed instances, and writes them as datasets
+                  into a store in the customer's own subscription, an Azure Data Explorer cluster or Real-Time Analytics in
+                  Microsoft Fabric, where KQL <span class="acro-exp">(Kusto Query Language)</span> or T-SQL can query them, dashboards built on Azure Workbooks show the estate
+                  and each database, and alert rule templates feed Azure Monitor.
+                  <span class="volatile" data-checked="2026-11">It retires without reaching general availability: since 9
+                  November 2026 no watcher can be created or edited; on 30 April 2027 every watcher stops collecting and
+                  cannot be started again; and Microsoft's replacement is Database Hub in Microsoft Fabric, which opens
+                  with a Fabric Free license and needs no Fabric capacity for its performance monitoring. Retirement
+                  removes nothing else: an Azure Data Explorer cluster or Fabric Eventhouse kept for the data goes on
+                  charging under its retention settings, and alert rules are not deleted.</span>
+                  <!-- fact: database watcher retires on April 30, 2027 and won't reach general availability, and customers should transition to Database Hub in Microsoft Fabric before that date; starting November 9, 2026 new watcher resources can't be created and existing ones can't be edited, existing watchers continue collecting data until retirement, and on April 30, 2027 they enter a stopped state and can't be started; retirement doesn't stop or deprovision Azure Data Explorer resources or Fabric Eventhouse, retention settings still apply and retained resources can continue to incur charges, and existing alert rules aren't automatically deleted; Database Hub can be used with a Fabric Free license, doesn't require Fabric capacity, and enabling supported performance monitoring doesn't incur an extra cost; database watcher is a managed monitoring solution, in preview, for Azure SQL Database and Azure SQL Managed Instance, collecting data from more than 70 SQL catalog views and DMVs into datasets in Azure Data Explorer or Real-Time Analytics in Microsoft Fabric in the customer's subscription, queried with KQL or T-SQL, with estate and resource dashboards using Azure Workbooks and alert rule templates for Azure Monitor alert rules; watchers and dashboards are free; limits are 100 SQL targets per watcher and 20 watchers per subscription | source: Microsoft Learn, "Monitor Azure SQL workloads with database watcher (preview)", updated 2026-10-28, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Tool</th><th>Where</th><th>What it records</th><th>Status</th></tr></thead>
+                    <tbody>
+                      <tr><td>Extended Events</td><td>SQL Server, Azure SQL, SQL database in Fabric</td><td>The events a session names, filtered as they fire, sent to a target</td><td>Part of the engine; the replacement for SQL Trace and Profiler</td></tr>
+                      <tr><td>Intelligent Insights</td><td>Azure SQL Database, Managed Instance</td><td>Degradations against a seven-day baseline, with a root cause</td><td><span class="volatile" data-checked="2026-11">Preview</span></td></tr>
+                      <tr><td>Database watcher</td><td>Azure SQL Database, Managed Instance</td><td>The history of over 70 views, in the customer's own data store</td><td><span class="volatile" data-checked="2026-11">Retires 30 April 2027, for Database Hub in Fabric</span></td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Put new monitoring effort into what replaces a retiring tool.</strong> A
+                    watcher can no longer be edited, so a database created today cannot join one; the time is better spent
+                    on Database Hub, and on Query Store and Extended Events, which are part of the engine itself.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+<div class="topic" data-reviewed="2026-11">
+            <div class="topic-header">
+              <span class="topic-icon">🧰</span>
+              <span class="topic-name">SQL <span class="acro-exp">(Structured Query Language)</span> Server Maintenance — Indexes, Statistics, DBCC CHECKDB, Resource Governor, Compression &amp; Partitioning</span>
+              <span class="topic-badge">Maintenance • SQL Server</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">Index maintenance</div>
+                <div class="concept-title">Reorganize Is the Default and Rebuild the Exception, and Much of What a Rebuild Fixes Was Its Fresh Statistics</div>
+                <div class="concept-desc">
+                  Two things degrade a rowstore index. It is <strong class="c-cyan">fragmented</strong> when the logical
+                  order of its pages, by key, no longer matches their physical order, so a range scan makes many small reads
+                  instead of a few large ones. Its <strong class="c-cyan">page density</strong> falls when pages hold less
+                  than they could: a page split leaves two pages about half full, and a fill factor other than 100 leaves
+                  room on purpose. Low density means more pages to read and more memory to cache them, and it can change
+                  the plan, since the optimizer costs that I/O <span class="acro-exp">(Input/Output)</span>; in many workloads raising density helps more than removing
+                  fragmentation, and Microsoft advises leaving the fill factor at 100 except on indexes with many page
+                  splits, such as one whose leading column holds random GUID <span class="acro-exp">(Globally Unique Identifier)</span> values. sys.dm_db_index_physical_stats measures
+                  both. <strong class="c-cyan">Reorganize</strong> is the lighter method and the preferred one: always
+                  online, it reorders and compacts the leaf level, and an interrupted run keeps what it did.
+                  <strong class="c-cyan">Rebuild</strong> drops and re-creates the index, offline with object locks for the
+                  whole run, or online with only a short lock at the end and, depending on the version, resumable, and it
+                  needs room for two copies of the index while it runs. A rowstore rebuild also refreshes the index's
+                  statistics with a full scan, which a reorganize never does, and by Microsoft's account the speedup
+                  customers see after a rebuild often comes from that rather than from the defragmentation: fresh statistics
+                  recompile the plans, and an UPDATE STATISTICS gets the same gain in minutes where a rebuild can take hours.
+                  <!-- fact: in rowstore indexes fragmentation exists when the logical ordering of pages based on key values doesn't match the physical ordering, so scans need many small I/O requests instead of a few large ones; page density is how full pages are, a full page split in two gives two pages of about 50%, and a fill factor other than 100 or 0 leaves pages partly empty; low page density needs more I/O and memory and can affect query plan choice; in many workloads increasing page density has a greater positive impact than reducing fragmentation, and Microsoft doesn't recommend fill factor values other than 100 or 0 except for indexes with a high number of page splits, such as frequently modified indexes whose leading column holds nonsequential GUID values; sys.dm_db_index_physical_stats returns avg_fragmentation_in_percent and avg_page_space_used_in_percent; reorganizing is less resource intensive and should be the preferred method, is always online, defragments only the leaf level and compacts pages to the fill factor, and its progress persists if it is interrupted; rebuilding drops and re-creates the index, offline holding object-level locks for the duration or online with a short lock at the end, and can be resumable depending on the version; a rebuild needs enough room for two copies of the index; creating or rebuilding a rowstore index updates its statistics by scanning all rows, equivalent to FULLSCAN, and reorganizing doesn't update statistics; improvements after rebuilds are often unrelated to fragmentation and come from the statistics update and plan recompilation, which updating statistics achieves at much lower cost, often in minutes, while rebuilds can take hours; the recommended strategy measures before and after maintenance with Query Store, tries replacing rebuilds with statistics updates, maintains only the indexes used by degraded queries, doesn't assume a fixed schedule or decide on fixed fragmentation or density thresholds alone, and runs maintenance during low resource usage; in Azure SQL Database and Azure SQL Managed Instance resource governance bounds apply to index maintenance like all user workloads | source: Microsoft Learn, "Optimize index maintenance to improve query performance and reduce resource consumption", updated 2026-10-27, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Instead of</th><th>Microsoft's strategy</th></tr></thead>
+                    <tbody>
+                      <tr><td>Rebuilding every index on a fixed schedule</td><td>Measure each change in Query Store, before and after, and maintain only the indexes whose queries degraded</td></tr>
+                      <tr><td>Acting on a fragmentation percentage alone</td><td>Weigh fragmentation and density with the query patterns, the storage, the memory and the cost of the work</td></tr>
+                      <tr><td>Rebuilding to fix a slow plan</td><td>Updating statistics first, which often brings the same improvement</td></tr>
+                      <tr><td>Maintenance at peak hours</td><td>Low-usage hours: in Azure SQL, the tier's resource limits bound maintenance like any other work</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Update statistics before you rebuild anything.</strong> If the statistics
+                    update alone brings the speed back, the rebuild was spending hours of CPU <span class="acro-exp">(Central Processing Unit)</span>, memory and I/O on a few
+                    minutes' work; keep rebuilds for the indexes where fragmentation or density, measured, still costs.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Statistics</div>
+                <div class="concept-title">A Statistics Object Is a 200-Step Histogram and a Density Vector, and Large Tables Refresh Sooner From Compatibility Level 130</div>
+                <div class="concept-desc">
+                  The optimizer chooses between, say, a seek and a scan from its estimate of how many rows each step
+                  returns, the <strong class="c-cyan">cardinality</strong>, and it estimates that from
+                  <strong class="c-cyan">statistics</strong>. A statistics object holds a histogram of its first key
+                  column, at most 200 steps, built from a sample or a full scan, and, for several columns, a density
+                  vector: one over the number of distinct values, for each prefix of the key, which is how the optimizer
+                  knows a vehicle identification number is more selective than a manufacturer. Creating an index creates
+                  statistics on its key; with AUTO_CREATE_STATISTICS on, the optimizer adds single-column statistics,
+                  named with a _WA prefix, on predicate columns that have none; and with AUTO_UPDATE_STATISTICS on, it
+                  counts modifications and refreshes a stale statistics object when a query next needs it. Turning that
+                  off leaves plans on stale statistics, and Microsoft's advice is to leave it on. The threshold was 500
+                  rows plus a fifth of the table; from SQL Server 2016, at compatibility level 130, it is the smaller of
+                  that and the square root of 1,000 times the row count, so large tables refresh far sooner. Refreshes are
+                  synchronous by default, so the query that finds statistics stale waits for new ones;
+                  AUTO_UPDATE_STATISTICS_ASYNC compiles with the old ones and refreshes in the background, for steadier
+                  response times where some queries would otherwise time out waiting.
+                  <!-- fact: statistics for query optimization are binary large objects holding the distribution of values in one or more columns, which the Query Optimizer uses to estimate cardinality, for example to choose an index seek instead of an index scan; each statistics object has a histogram on its first key column with a maximum of 200 steps, built by sampling or by a full scan, and statistics on several columns store densities, 1/(number of distinct values), for each prefix of columns, with the example that a VIN is more selective than a manufacturer; statistics are created on the key columns of an index when it is created; AUTO_CREATE_STATISTICS creates single-column statistics on predicate columns without a histogram, named starting with _WA; AUTO_UPDATE_STATISTICS counts row modifications against a threshold and updates out-of-date statistics when a query uses them, and setting it OFF can cause suboptimal plans, so it should be ON; up to SQL Server 2014 the threshold for tables over 500 rows is 500 + 0.20 * n modifications, and from SQL Server 2016 with compatibility level 130 it is MIN(500 + 0.20 * n, SQRT(1,000 * n)), so a 2 million row table updates every 44,721 modifications rather than 400,500, and a 20,000 row table under the old rule every 4,500; synchronous updates are the default, and asynchronous updates compile with existing statistics for more predictable response times, for example where queries waiting for updated statistics caused client timeouts; synchronous statistics suit operations that change the distribution of data, such as truncating a table or a bulk update of a large percentage of rows | source: Microsoft Learn, "Statistics", updated 2026-09-30, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Rows in the table</th><th>Modifications before a refresh, below level 130</th><th>From level 130</th></tr></thead>
+                    <tbody>
+                      <tr><td>20,000</td><td>4,500</td><td>4,472</td></tr>
+                      <tr><td>2,000,000</td><td>400,500</td><td>44,721</td></tr>
+                      <tr><td>10,000,000</td><td>2,000,500</td><td>100,000</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Update statistics yourself after a bulk change.</strong> Truncating a table or
+                    rewriting a large share of its rows changes the distribution at once; with a manual update then, or
+                    synchronous updates, the queries that follow compile against the new data rather than the old.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">DBCC CHECKDB</div>
+                <div class="concept-title">DBCC CHECKDB Proves the Database Is Intact, and Its Repair Option Can Lose More Than a Restore Would</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">DBCC CHECKDB</strong> checks the logical and physical integrity of every object
+                  in a database: it runs CHECKALLOC on the allocation structures, CHECKTABLE on every table and view and
+                  CHECKCATALOG on the metadata, and validates indexed views, FILESTREAM links and Service Broker data, so
+                  none of those needs a separate run. It reads from an internal database snapshot, so it does not block the
+                  workload; TABLOCK takes locks instead, which is faster on a busy database but skips the catalog and
+                  Service Broker checks. WITH PHYSICAL_ONLY limits it to page and record headers and allocation
+                  consistency: a low-overhead check that still finds torn pages, checksum failures and common hardware
+                  faults, which Microsoft recommends for frequent use on production, with a full run periodically. When it
+                  does find corruption, Microsoft's answer is a restore from the last known good backup. REPAIR_REBUILD
+                  makes only repairs that risk no data loss; REPAIR_ALLOW_DATA_LOSS may deallocate rows or whole pages, can
+                  lose more data than the restore it is no substitute for, and leaves foreign keys unchecked, so DBCC
+                  CHECKCONSTRAINTS must follow; it needs the database in single-user mode, physical copies of every file
+                  first, and a transaction around it so the result can still be rolled back. In Azure SQL Database
+                  Hyperscale, CHECKDB is not supported, and DBCC CHECKTABLE WITH TABLOCK is run per table instead.
+                  <!-- fact: DBCC CHECKDB checks the logical and physical integrity of all objects in the database by running DBCC CHECKALLOC, DBCC CHECKTABLE on every table and view and DBCC CHECKCATALOG, and validating indexed views, FILESTREAM link-level consistency and Service Broker data, so those commands don't have to be run separately; it uses an internal database snapshot for transactional consistency, which prevents blocking and concurrency problems, and TABLOCK obtains locks instead, running faster under heavy load with less concurrency, without running DBCC CHECKCATALOG or validating Service Broker data; PHYSICAL_ONLY limits checking to the physical structure of page and record headers and the allocation consistency, a small overhead check that detects torn pages, checksum failures and common hardware failures, recommended for frequent use on production systems with a full run periodically; Microsoft always recommends restoring from the last known good backup as the primary method to recover from errors reported by DBCC CHECKDB; REPAIR_REBUILD performs repairs with no possibility of data loss; REPAIR_ALLOW_DATA_LOSS can result in more data loss than restoring a last known good backup, isn't an alternative to restoring, can deallocate a row, page or series of pages, doesn't check or maintain foreign key constraints so DBCC CHECKCONSTRAINTS should follow, requires single-user mode and physical copies of the database files beforehand, and is recommended inside a transaction so the repair can be rolled back; REPAIR_FAST performs no repair; DBCC CHECKDB isn't supported in Azure SQL Database Hyperscale, where DBCC CHECKTABLE WITH TABLOCK is used instead | source: Microsoft Learn, "DBCC CHECKDB (Transact-SQL)", updated 2026-07-10, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Run the check more often than the oldest clean backup expires.</strong> A
+                    restore can only undo corruption from a backup taken before it; found after every clean copy has aged
+                    out, it leaves only the repair that loses data.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Resource Governor</div>
+                <div class="concept-title">Resource Governor Sorts Each Session Into a Workload Group, and the Group's Pool Caps Its CPU, Memory and I/O</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Resource Governor</strong>, in SQL Server and Azure SQL Managed Instance, reserves
+                  or limits the CPU, memory and physical I/O a workload may consume, and can change how its queries run,
+                  such as their degree of parallelism or the size of their memory grants. A <strong class="c-cyan">classifier
+                  function</strong>, a scalar user-defined function the administrator writes, assigns every new session to
+                  a <strong class="c-cyan">workload group</strong> by attributes such as its login name or program name;
+                  the group carries the request policies and belongs to a <strong class="c-cyan">resource pool</strong>,
+                  the container for the server's CPU, memory and I/O, shared with other pools or reserved. Internal and
+                  default groups and pools always exist, and the dedicated administrator connection runs in the internal
+                  ones, outside every limit, so no setting here can shut out the connection kept for emergencies. Its reach
+                  has edges: one instance's Database Engine only, not Analysis, Integration or Reporting Services; user
+                  reads, not the log, checkpoint and lazy writer I/O of system tasks; and short OLTP <span class="acro-exp">(Online Transaction Processing)</span> queries may finish
+                  before a CPU cap can act. In Azure SQL Database it governs resources internally, but no pool or group can
+                  be configured there. <span class="volatile" data-checked="2026-11">From SQL Server 2025 it is in the
+                  Standard edition, not only Enterprise and Developer, and it can also cap how much tempdb a workload
+                  consumes.</span>
+                  <!-- fact: resource governor manages Database Engine resource consumption, reserving or limiting the CPU, memory and physical I/O that user query workloads can use, and modifying per-query behavior such as the degree of parallelism or the size of a memory grant; it applies to SQL Server and Azure SQL Managed Instance; starting with SQL Server 2025 (17.x) it is available in the Enterprise, Enterprise Developer, Standard and Standard Developer editions, previously Enterprise and Developer only, and can limit the tempdb space consumed by a workload; Azure SQL Database uses resource governor to manage resources but doesn't support user configuration of resource pools and workload groups; resource governor must be configured on each SQL Server instance hosting an availability group because configuration doesn't propagate to secondary replicas, while in Azure SQL Managed Instance it propagates to all secondary replicas, including geo-replication secondaries; it is limited to the Database Engine, not Analysis Services, Integration Services or Reporting Services, and doesn't manage workloads across instances; very short queries might not use CPU long enough for CPU bandwidth controls; it governs user physical read I/O but not write I/O by system tasks for the transaction log, checkpoint and lazy writer; a resource pool is a container for CPU, memory and I/O, with built-in internal and default pools; a workload group contains sessions classified the same way, defines request policies and is in a resource pool; classification assigns sessions to workload groups by attributes such as login name or program name through a scalar user-defined classifier function; the dedicated administrator connection isn't governed and always runs in the internal workload group and resource pool | source: Microsoft Learn, "Resource governor", updated 2025-11-18, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Configure the same Resource Governor on every replica.</strong> On SQL Server
+                    the configuration stays with the instance and does not follow an availability group's failover, so a
+                    secondary left without it becomes a primary without limits; Managed Instance copies it to its
+                    secondaries itself.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Compression and partitioning</div>
+                <div class="concept-title">Compression Trades CPU for Fewer Pages, and Partitioning Lets a Table Be Loaded, Archived and Maintained a Partition at a Time</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Data compression</strong> stores rowstore tables and indexes with row or page
+                  compression, so the same data fills fewer pages: less storage, and fewer reads for I/O-heavy workloads,
+                  paid for in CPU on the server, which compresses and decompresses. It is set per heap, clustered index,
+                  nonclustered index or indexed view, and per partition; a nonclustered index does not inherit its table's
+                  setting, and large values stored on their own pages are never compressed. Columnstore data is always
+                  compressed, and COLUMNSTORE_ARCHIVE adds Microsoft's XPRESS algorithm for data that can afford slower
+                  storage and retrieval. <strong class="c-cyan">Table partitioning</strong> maps rows to partitions by one
+                  column: a partition function sets the boundaries, RANGE RIGHT being the simpler choice for dates, since
+                  each boundary then starts its own partition, and a partition scheme places the partitions on filegroups,
+                  one filegroup being Microsoft's recommendation unless tiered storage or per-filegroup backups need more,
+                  and the only option in Azure SQL Database. An index on the same scheme is aligned, which makes
+                  <strong class="c-cyan">partition switching</strong> possible: a whole partition moves into or out of the
+                  table in seconds, where moving its rows would take minutes or hours. Compression, a rebuild or a truncate
+                  can target one partition, and the engine allows up to 15,000 of them. The general case is in
+                  <span class="xref">Partitioning &amp; Sharding — Scaling One Big Table</span>.
+                  <!-- fact: SQL Server, Azure SQL Database and Azure SQL Managed Instance support row and page compression for rowstore tables and indexes, and columnstore and columnstore archival compression for columnstore tables and indexes; compression reduces database size and can improve I/O intensive workloads because data is stored in fewer pages, at the cost of extra CPU on the database server to compress and decompress; row and page compression can be configured on a heap, a clustered index, a nonclustered index or an indexed view, and per partition; nonclustered indexes don't inherit the compression property of the table; off-row data and large-value data stored separately isn't compressed; columnstore tables and indexes always use columnstore compression, and archival compression runs the Microsoft XPRESS compression algorithm, for situations that can afford extra time and CPU to store and retrieve the data | source: Microsoft Learn, "Data compression", updated 2023-10-27, fetched and read | checked: 2026-11 -->
+                  <!-- fact: partitioned tables and indexes divide data horizontally into partitions treated as a single logical entity; partitioning lets subsets of data be transferred quickly, a load taking seconds instead of minutes and hours, lets maintenance such as compressing, rebuilding or truncating target one or more partitions, and lets partitions be switched out of a table into an archive table; a partition function maps rows to partitions by the values of a partitioning column, LEFT is the default range type and RIGHT ranges are often simpler for datetime columns, boundary values then being the lower bound of each partition; a partition scheme maps partitions to filegroups, and a single filegroup for all partitions is recommended unless backup and restore or tiered storage benefit from more; an aligned index is built on the same partition scheme as its table, letting partitions be switched in or out quickly; partition elimination skips partitions when the query predicate references the partitioning column; in Azure SQL Database all partitions must be placed on the PRIMARY filegroup; the database engine supports up to 15,000 partitions; queries without partition elimination, single-row seeks or small range scans whose predicate lacks the partitioning column, and TOP, MAX or MIN on other columns can be slower, so partitioning rarely improves performance in OLTP systems where such queries are common; equijoins between tables partitioned on the join columns and collocated are processed faster | source: Microsoft Learn, "Partitioned tables and indexes", updated 2025-12-29, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Query against a partitioned table</th><th>What partitioning does to it</th></tr></thead>
+                    <tbody>
+                      <tr><td>Filters on the partitioning column</td><td>Reads only the partitions it needs, by partition elimination</td></tr>
+                      <tr><td>Joins two tables partitioned alike on the join column</td><td>Joins them partition by partition, faster</td></tr>
+                      <tr><td>Seeks one row by another column</td><td>One seek per partition, slower than on an unpartitioned table</td></tr>
+                      <tr><td>TOP, MIN or MAX on another column</td><td>Evaluates every partition</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Partition for loading, archiving and maintenance, not for OLTP speed.</strong>
+                    Microsoft's own guidance is that partitioning rarely speeds up OLTP, where lookups by other columns are
+                    common and each becomes one lookup per partition; its gain is the minutes a load or an archive no longer
+                    takes.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
 <div class="topic" data-reviewed="2026-08">
             <div class="topic-header">
               <span class="topic-icon">🧑‍💼</span>
