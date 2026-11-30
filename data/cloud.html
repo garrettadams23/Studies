@@ -7133,6 +7133,165 @@ az account set <span class="var">--subscription</span> <span class="str">"Prod"<
             </div>
           </div>
 
+          <!-- ── TOPIC: AZURE SPEECH & TRANSLATOR ─────────────────────────────── -->
+          <div class="topic" data-reviewed="2026-11">
+            <div class="topic-header">
+              <span class="topic-icon">🗣️</span>
+              <span class="topic-name">Azure Speech &amp; Translator — Real-Time, Fast and Batch Transcription, Custom Speech, Neural Voices and SSML, Speech Translation, Voice Live</span>
+              <span class="topic-badge">Azure • AI</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">Speech to text</div>
+                <div class="concept-title">Transcription Comes Three Ways: Real-Time for a Live Stream, Fast for a File Needed Now, Batch for a Library of Recordings</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Azure Speech</strong>, one of the Foundry Tools, turns speech into text and text into speech
+                  through a Microsoft Foundry resource, from the cloud or from containers at the edge, by SDK <span class="acro-exp">(Software Development Kit)</span>, CLI <span class="acro-exp">(Command Line Interface)</span> or REST <span class="acro-exp">(Representational State Transfer)</span> API <span class="acro-exp">(Application Programming Interface)</span>.
+                  <strong class="c-cyan">Real-time transcription</strong> reads a microphone or stream as it arrives and returns
+                  intermediate results, the choice for live captions and contact-center agents, and its multichannel transcription takes two audio
+                  channels apart, such as the two sides of a support call. <strong class="c-cyan">Fast transcription</strong> takes a
+                  recorded file and returns the text synchronously, faster than real time and with predictable latency, for
+                  voicemail, meeting notes and video editing; its default model, Azure Transcribe, brings speaker diarization, phrase
+                  lists, language identification and word timing. <strong class="c-cyan">Batch transcription</strong> is
+                  asynchronous: the job points at many files or an Azure Blob Storage container, the service transcribes them
+                  concurrently and writes the results to a storage container, which suits post-call analytics for quality, compliance
+                  and training.
+                  <span class="volatile" data-checked="2026-11">Batch jobs run on a best-effort basis: at peak a job can take 30
+                  minutes to start and 24 hours to finish, though Microsoft puts the 90th percentile under six hours. Azure LLM
+                  Speech, a speech model built on a large language model and reached through enhanced mode on the fast endpoint,
+                  adds transcription and translation tuned by prompt, and
+                  MAI-Transcribe-2 is offered as an alternative model whose availability Microsoft says to check first.</span>
+                  <!-- fact: Azure Speech in Foundry Tools provides speech to text, text to speech and other capabilities through a Microsoft Foundry resource, runs in the cloud or at the edge in containers, and is used through the Speech CLI, Speech SDK and REST APIs; Azure LLM Speech, available through enhanced mode on the fast transcription endpoint, supports transcribe and translate with prompt-tuning | source: Microsoft Learn, "What is Azure Speech?", updated 2026-10-02, fetched and read | checked: 2026-11 -->
+                  <!-- fact: speech to text supports real-time, fast (synchronous) and batch (asynchronous) transcription; real-time transcription gives intermediate results for live audio, suits live captioning and contact center agents, and can transcribe up to two audio channels independently; fast transcription returns results synchronously and faster than real time with predictable latency, for voicemail, meeting notes and video editing; Azure Transcribe, the default model when enhanced mode isn't enabled, offers diarization, phrase lists, language identification and timestamps; MAI-Transcribe-2 is an alternative model whose availability and preview status should be checked; batch transcription suits large volumes of stored audio such as contact center post-call analytics for QA, compliance, customer satisfaction and agent training | source: Microsoft Learn, "What is speech to text?", updated 2026-10-28, fetched and read | checked: 2026-11 -->
+                  <!-- fact: batch transcription takes multiple files per request or an Azure Blob Storage container, transcribes files concurrently, and stores results in a storage container; jobs are scheduled on a best-effort basis, and at peak hours a job might take up to 30 minutes to start processing and up to 24 hours to complete, while the 90th percentile latency is less than 6 hours | source: Microsoft Learn, "What is batch transcription?", updated 2025-11-21, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Option</th><th>Input</th><th>Returns</th><th>Fits</th></tr></thead>
+                    <tbody>
+                      <tr><td>Real-time</td><td>A live stream or microphone</td><td>Intermediate and final results as speech is recognized</td><td>Live captions, voice agents, agent assist</td></tr>
+                      <tr><td>Fast</td><td>A recorded file</td><td>The transcript in one synchronous response</td><td>Voicemail, meeting notes, editing</td></tr>
+                      <tr><td>Batch</td><td>Many files, or a Blob Storage container</td><td>Results written to a storage container, later</td><td>Post-call analytics across a whole archive</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Choose by when the text is needed, not by how much audio there is.</strong> A caption is
+                    worthless a minute late, a voicemail is wanted in seconds, and an archive of calls can wait hours, so each gets the
+                    mode built for its clock.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Custom speech</div>
+                <div class="concept-title">The Base Model Knows Common Speech; Custom Speech Teaches It the Words and Acoustics of One Business</div>
+                <div class="concept-desc">
+                  Out of the box, recognition runs on a Universal Language Model trained on Microsoft's own data, the newest base
+                  model for each language by default, and it handles everyday speech in common domains well.
+                  <strong class="c-cyan">Custom speech</strong> adapts it: plain text in the domain's vocabulary teaches it product
+                  names and jargon, audio with reference transcriptions teaches it the line noise, accents or microphones of a
+                  particular setting, and structured text covers patterns, custom pronunciations and how the output is displayed,
+                  through custom inverse text normalization, rewrite rules and profanity filtering. A custom model is uploaded,
+                  tested and trained like any other, and then serves real-time transcription, speech translation and batch
+                  transcription alike.
+                  <!-- fact: out of the box, speech recognition uses a Universal Language Model as a base model trained with Microsoft-owned data, and the most recent base model for each supported language is used by default; custom speech improves recognition of domain-specific vocabulary by training with text data and recognition for specific audio conditions with audio data and reference transcriptions, and structured text can specify custom pronunciations and customize display text formatting with custom inverse text normalization, custom rewrite and custom profanity filtering; a custom speech model can be used for real-time speech to text, speech translation and batch transcription | source: Microsoft Learn, "What is custom speech?", updated 2026-02-25, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Test the base model on real recordings before training anything.</strong> Custom speech
+                    pays where the base model measurably misses the domain's words or the room's acoustics, and the only way to know
+                    is to score it against the team's own audio.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Text to speech, SSML and custom voice</div>
+                <div class="concept-title">Neural Voices Speak Over a Hundred Languages, SSML Shapes How, and a Custom Voice Starts With the Speaker's Recorded Consent</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Text to speech</strong> offers standard neural voices in more than a hundred languages and
+                  locales out of the box, beside higher-definition HD voices and Azure OpenAI voices, billed per character
+                  synthesized; a talking avatar is billed per second of video. <strong class="c-cyan">SSML</strong>, Speech Synthesis
+                  Markup Language, is the XML <span class="acro-exp">(eXtensible Markup Language)</span> that shapes the output beyond plain text: pitch, pronunciation, speaking rate and
+                  volume, paragraphs, sentences and pauses, and bookmark and viseme events an application can react to. Not every
+                  voice honors every tag; HD, personal and embedded voices support fewer. A <strong class="c-cyan">custom
+                  voice</strong> gives a brand a voice of its own, trained from a voice talent's recordings and scripts and deployed to
+                  a custom endpoint, and access is limited: Microsoft grants it by eligibility through an intake form, and
+                  professional voice fine-tuning needs a recording of the voice talent reading a consent statement before training
+                  can start.
+                  <!-- fact: text to speech offers standard neural voices in 100+ languages and locales and custom voices through professional voice fine-tuning or personal voice; Azure Speech high definition (HD) voices and Azure OpenAI neural voices are also available; some voices, including HD voices, personal voices and embedded voices, don't support all SSML tags; synthesis is billed per character, and text to speech avatar output is billed per second of video, or per second active for the real-time avatar | source: Microsoft Learn, "What is text to speech?", updated 2026-01-30, fetched and read | checked: 2026-11 -->
+                  <!-- fact: SSML is an XML-based markup language to fine-tune text to speech output attributes such as pitch, pronunciation, speaking rate and volume, define structure such as paragraphs, sentences, breaks and silence, and wrap text with event tags like bookmark or viseme | source: Microsoft Learn, "Speech Synthesis Markup Language (SSML) overview", updated 2026-02-25, fetched and read | checked: 2026-11 -->
+                  <!-- fact: custom voice creates a customized synthetic voice from human speech samples; access is limited based on eligibility and usage criteria through an intake form; recorded audio and scripts are uploaded, the model trained and the voice deployed to a custom endpoint; before fine-tuning a professional voice, a recording of the voice talent's consent statement must be submitted | source: Microsoft Learn, "What is custom voice?", updated 2026-09-04, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Treat a synthetic voice as someone's identity.</strong> The consent recording and the
+                    limited access exist because a cloned voice can speak words its owner never said, so the controls around a custom
+                    voice deserve the care of the ones around a signing key.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Speech translation and Voice Live</div>
+                <div class="concept-title">Speech Translation Turns a Stream Into Another Language as It Is Spoken; Voice Live Runs a Whole Spoken Conversation Through One API</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Speech translation</strong> takes a live audio stream and returns translated text,
+                  synthesized speech or both, with interim results as speech is detected. The standard API translates from a source
+                  language the application names; Live Interpreter, for conversations, continuously identifies the language
+                  being spoken, with no input language to set. <strong class="c-cyan">Voice Live</strong> is the fully managed
+                  speech-to-speech API for voice agents: one low-latency interface joins speech recognition, a generative model and
+                  text to speech, so the team chains no modules and deploys no models of its own. It adds noise suppression, echo
+                  cancellation so an agent does not hear itself, interruption detection, end-of-turn detection that allows natural
+                  pauses, avatars and function calling, and a server connects to it over WebSocket events.
+                  <span class="volatile" data-checked="2026-11">The models on offer include GPT-5, GPT-4.1, GPT-4o, Microsoft Realtime
+                  Flash 1 and Phi.</span>
+                  <span class="xref">Foundry Agent Service — Prompt, Voice and Hosted Agents, Conversations, Toolboxes, Memory &amp; Agent Identity</span>
+                  shows Voice Live behind Foundry's voice-based prompt agents.
+                  <!-- fact: speech translation supports real-time, multi-language speech to speech and speech to text translation of audio streams through the Speech SDK or Speech CLI, with interim results as speech is detected and final results convertible to synthesized speech; the standard API translates an input stream in a specified source language, and Live Interpreter continuously identifies the language being spoken without requiring an input language to be set | source: Microsoft Learn, "What is speech translation?", updated 2026-02-25, fetched and read | checked: 2026-11 -->
+                  <!-- fact: the Voice Live API enables low-latency speech-to-speech interactions for voice agents by integrating speech recognition, generative AI and text-to-speech into a single interface; it is fully managed with no generative AI models to deploy; models include GPT-5, GPT-4.1, GPT-4o, Microsoft Realtime Flash 1 and Phi; features include noise suppression, echo cancellation, interruption detection, advanced end-of-turn detection, avatar integration and function calling; it is supported through WebSocket events for server-to-server integration | source: Microsoft Learn, "Voice Live API for real-time voice agents", updated 2026-11-19, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Build a voice agent on Voice Live before chaining services by hand.</strong> Every hop
+                    between a recognizer, a model and a synthesizer adds latency a caller hears, and the managed pipeline also
+                    brings the echo and turn-taking handling a hand-built chain has to invent.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Translator</div>
+                <div class="concept-title">Translator Handles Text in Real Time, Whole Documents With Their Formatting, and a Custom Model Trained on the Business's Own Translations</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Azure Translator</strong>, also a Foundry Tool, is a neural machine translation service.
+                  Text translation works in real time between supported languages, with a dynamic dictionary to fix how a term is
+                  translated and a way to mark text that must not be translated at all.
+                  <span class="volatile" data-checked="2026-11">The newer text translation API, version 2026-06-06, adds a choice of
+                  large language model, adaptive custom translation and more request parameters.</span>
+                  <strong class="c-cyan">Document translation</strong> preserves a document's structure and formatting and runs two ways:
+                  asynchronous batch translation for many or large files, which needs Blob Storage containers for source and target
+                  and access to them by shared access signature token or managed identity, and synchronous single-file translation, optionally with a
+                  glossary, which needs no storage account and returns the translated file in the response. The
+                  <strong class="c-cyan">Custom Translator</strong> portal builds a custom neural model to and from English from
+                  parallel documents, or from a dictionary alone, with no code, and Microsoft reports BLEU gains of 5 to 10 points as
+                  common with the right training data. Translator, like Speech, also runs in containers.
+                  <!-- fact: Azure Translator in Foundry Tools is a cloud-based neural machine translation service; text translation v3 (GA) translates between supported languages in real time, with a dynamic dictionary and a way to prevent translations; text translation version 2026-06-06 (GA) adds the option to select specified large language models, adaptive custom translation and expanded parameters; document translation runs as asynchronous batch translation, requiring Azure Blob storage containers, or synchronous single file translation alone or with a glossary file; Translator containers are among the development options | source: Microsoft Learn, "What is Azure Translator in Foundry Tools?", updated 2026-05-14, fetched and read | checked: 2026-11 -->
+                  <!-- fact: document translation preserves original document structure and data format; asynchronous batch translation handles multiple documents and large files and needs a Blob Storage account with source and target containers, authorized by shared access signature tokens or managed identities; synchronous single file translation needs no Blob Storage account, returns the translated document directly, and needs a Translator resource with a custom domain endpoint | source: Microsoft Learn, "What is Azure Translator document translation?", updated 2026-08-07, fetched and read | checked: 2026-11 -->
+                  <!-- fact: the Custom Translator portal builds customized neural machine translation systems, to and from English, in more than three dozen languages, using parallel documents or dictionary data alone, without programming; BLEU score gains between 5 and 10 points are not uncommon with the appropriate type and amount of training data | source: Microsoft Learn, "What is the Custom Translator portal?", updated 2026-06-02, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Pin the terms before training a model.</strong> A dynamic dictionary or a glossary fixes
+                    product names and legal phrases today, at no training cost; a custom model is the answer once the whole style of
+                    the business's translations, not a list of words, is what the base model gets wrong.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- ── TOPIC: AZURE HIERARCHY & GOVERNANCE ──────────────────────── -->
           <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
