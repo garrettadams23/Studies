@@ -3290,6 +3290,173 @@ Get-Mailbox <span class="var">-Identity</span> <span class="str">"support@contos
   </div>
 </div>
 
+<!-- ── TOPIC: TEAMS ROOMS & DEVICES ──────────────────────────────── -->
+<div class="topic" data-reviewed="2026-11">
+  <div class="topic-header">
+    <span class="topic-icon">🖥️</span>
+    <span class="topic-name">Teams Rooms &amp; Devices — Rooms Basic and Pro, Room Resource Accounts, Pro Management, Third-Party Join &amp; SIP <span class="acro-exp">(Session Initiation Protocol)</span> Gateway</span>
+    <span class="topic-badge">Teams • Devices</span>
+    <span class="topic-chev">▶</span>
+  </div>
+  <div class="topic-body">
+    <div class="concept-card">
+      <div class="concept-label">Licensing</div>
+      <div class="concept-title">Every Teams Room Needs a Teams Rooms License, Basic for the First Twenty-Five and Simple Rooms, Pro for Everything Else</div>
+      <div class="concept-desc">
+        A <strong class="c-cyan">Teams Rooms system</strong> is a Teams Rooms on Windows compute module with its touch
+        console, a Teams Rooms on Android device with its console, or a Surface Hub, and each one needs a Teams Rooms
+        license. <strong class="c-cyan">Teams Rooms Basic</strong> costs nothing beyond the certified hardware, though
+        the Microsoft 365 admin center still asks for payment details: it covers joining and scheduling meetings, sharing
+        content, whiteboards, Direct Guest Join and basic inventory and monitoring, for one system in a room and at most
+        25 systems in a tenant. <strong class="c-cyan">Teams Rooms Pro</strong> has no such limit, licenses Teams panels
+        as well, and adds the in-room experiences, front row, large gallery, dual screens, multiple cameras and AI <span class="acro-exp">(Artificial Intelligence)</span> noise
+        suppression, together with Teams Phone Standard, Intune, Entra ID P1 for Conditional Access, Defender for
+        Endpoint Plan 2 and the Pro Management portal. Any device that people share to join Teams meetings needs a Teams
+        Rooms license, however it signs in, and per-user enterprise suites are not licensed for one; a Teams Shared Space
+        license does not work on a Teams Rooms device at all. The legacy Standard and Premium licenses run until they
+        expire and do not convert on their own: buy Pro, assign it beside the old license, wait 24 hours, then remove the
+        old one.
+        <!-- fact: Microsoft offers Teams Rooms Pro and Teams Rooms Basic licenses; Basic provides core meeting experiences at no additional cost for certified systems, covers scheduling, joining meetings, content sharing and whiteboarding with basic security and management, licenses a single system in a room, can be assigned to at most 25 systems in an organization and can't license Teams panels; free Basic licenses are added in the Microsoft 365 admin center with payment details but no charge; Pro licenses certified Teams Rooms systems and Teams panels without a maximum and adds front row, large gallery up to 50 videos, dual screen support, multi-camera support, AI noise suppression, Teams Phone Standard, Microsoft Intune, Microsoft Entra ID P1, Microsoft Defender for Endpoint Plan 2 and Teams Rooms Pro Management; a Teams Rooms system is a Teams Rooms on Windows compute module and touch console, a Teams Rooms on Android device and touch console, or a Surface Hub; a shared meeting device requires a Teams Rooms license whether it signs in to Teams, joins anonymously or authenticates a Microsoft 365 identity through another framework, enterprise per-user suite licenses aren't authorized on shared meeting devices, and Teams Shared Space licenses aren't supported on Teams Rooms devices; legacy Standard and Premium licenses continue until expiration, don't transition automatically, and Microsoft recommends overlapping the new license, waiting 24 hours, then removing the legacy one | source: Microsoft Learn, "Microsoft Teams Rooms licenses", updated 2026-08-14, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Question</th><th>Teams Rooms Basic</th><th>Teams Rooms Pro</th></tr></thead>
+          <tbody>
+            <tr><td>Cost</td><td>None beyond the certified device</td><td>A paid license per room</td></tr>
+            <tr><td>How many</td><td>Up to 25 systems, one per room</td><td>No limit, panels included</td></tr>
+            <tr><td>Meetings</td><td>Join, share, whiteboard, Direct Guest Join</td><td>All of that, plus front row, large gallery, dual screens, AI audio and video</td></tr>
+            <tr><td>Management and security</td><td>Basic inventory and monitoring in the Teams admin center</td><td>Pro Management portal, Intune, Entra ID P1 Conditional Access, Defender for Endpoint</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Count rooms before choosing Basic.</strong> The twenty-sixth room cannot take a Basic
+          license, and Conditional Access, remote configuration and the Pro Management portal never come with one, so a
+          growing estate is a Pro estate from the start.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Room resource accounts</div>
+      <div class="concept-title">A Room Signs In as a Microsoft 365 Resource Account With a Mailbox, One per Device, Kept Out of the Policies Written for People</div>
+      <div class="concept-desc">
+        The account a Teams Room signs in with is a <strong class="c-cyan">Microsoft 365 resource account</strong>: a room
+        mailbox in Exchange Online that people invite to book the room, not the Teams resource account an auto attendant
+        or call queue uses. Each Teams Rooms device needs its own, and the room's Teams panels sign in with the same one.
+        Microsoft recommends creating them cloud-only, in Entra ID and Exchange Online, since an on-premises mailbox
+        works only in hybrid, and naming them with a common prefix such as mtr- so a dynamic group can collect them. A new
+        room mailbox books up to 180 days ahead and meetings of up to 24 hours, accepting invites automatically; its
+        password must not demand a change at first sign-in, which breaks the device's sign-in. Conditional Access on a
+        room needs Pro: Microsoft's practice is to put every room account in one group, exclude them from the policies
+        written for people and give them a policy of their own, which can require a compliant device, a trusted
+        location, the Windows or Android platform and modern authentication. Interactive multifactor authentication and
+        any prompt to register a method are out, because a room has no second device to answer them and the prompt
+        blocks its sign-in. <span class="xref">Shared, Kiosk &amp; Frontline Devices</span> covers the Intune side.
+        <!-- fact: Microsoft 365 resource accounts for Teams devices are mailbox and Teams accounts dedicated to a resource such as a room, distinct from Teams resource accounts used with call queues and auto attendants, and tied to an Exchange Online mailbox; every resource account is unique to a single Teams Rooms installation, and associated Teams panels sign in with the same Teams Rooms resource account; each needs a Teams Rooms license; Microsoft recommends cloud-only resource accounts in Entra ID and Exchange Online, and Exchange on-premises requires hybrid for the device to read the calendar; a naming convention such as an mtr- prefix eases dynamic groups; new resource accounts allow repeat meetings, decline meetings outside a 180-day booking window and 24-hour maximum duration and auto accept meeting requests; requiring a password change at first sign-in causes sign-in problems | source: Microsoft Learn, "How to create and configure resource accounts for Teams Rooms and panels", updated 2026-02-20, fetched and read | checked: 2026-11 -->
+        <!-- fact: Conditional Access and Intune compliance for Teams Rooms require a Teams Rooms Pro license and Microsoft Entra ID P1; best practices are one user group for all room resource accounts, a naming standard for dynamic groups, excluding room accounts from existing Conditional Access policies and creating a policy specific to them, and not requiring user interactive MFA, which isn't supported because the accounts have no second device; accounts should be excluded from policies requiring action in the sign-in flow, such as registering authentication methods, which blocks sign-in; the example policy requires group membership, specific resources, modern authentication, the Windows or Android platform, a trusted location and a compliant device | source: Microsoft Learn, "Conditional Access and Intune compliance for Microsoft Teams Rooms and panels", updated 2026-10-19, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Exclude the rooms before the next people policy ships.</strong> A Conditional Access
+          policy that asks people for multifactor authentication or a registered method locks every room out the moment
+          it applies to them, so the room group belongs in each such policy's exclusions.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Pro Management</div>
+      <div class="concept-title">The Pro Management Portal Watches Every Room, Its Peripherals and Its Updates, and Builds the Inventory From the Resource Accounts</div>
+      <div class="concept-desc">
+        The <strong class="c-cyan">Teams Rooms Pro Management</strong> service is Microsoft's cloud monitoring for Pro
+        rooms: it watches the Teams Rooms application, the operating system, peripherals and firmware, diagnoses problems
+        and fixes some on its own, orchestrates application and Windows updates through deployment rings the customer
+        sets, and reports room health, usage and equipment reliability, with a basic ServiceNow integration for
+        incidents. It runs in every Microsoft cloud except DoD <span class="acro-exp">(Department of Defense)</span> and Microsoft 365 operated by 21Vianet. Its inventory is
+        built from the room resource accounts: Get data loads every room, which can take up to 20 minutes for an
+        organization with over 20,000 rooms, a newly added account can take 48 hours to appear unless a Sync brings it in
+        within 15 minutes, and a room mailbox hidden from the global address list never appears, so Hide from GAL has to
+        be off. Rooms sort by country, state, city, campus, building and floor, Surface Hubs, collaboration bars, Teams
+        displays and Teams IP <span class="acro-exp">(Internet Protocol)</span> phones are detected on their own, other equipment can be added by hand, and a location
+        edited there is saved in Entra ID as well.
+        <!-- fact: Teams Rooms Pro Management is a cloud-based service that monitors and updates Teams Rooms devices and peripherals, with automated problem detection and resolution, update orchestration of the Teams Rooms application and Windows through customer-configurable deployment rings, room health monitoring of applications, operating system, peripherals and firmware, insights into health, usage and reliability, and basic integration with customer-hosted ServiceNow; it supports all Microsoft clouds except DoD and Office 365 operated by 21Vianet | source: Microsoft Learn, "Microsoft Teams Rooms Pro Management", updated 2026-09-28, fetched and read | checked: 2026-11 -->
+        <!-- fact: the inventory is set up in the Teams Rooms Pro Management portal under Planning, Inventory, with Get data, which can take up to 20 minutes for an organization with over 20,000 meeting rooms; recently added resource accounts can take up to 48 hours to appear, and Sync makes an account visible within 15 minutes; resource accounts hidden from the global address list aren't shown; rooms are organized by country or region, state, city, campus, building, floor and room; Teams Room systems, Surface Hubs, Collab Bars, Teams Displays and Teams IP phones are detected automatically and other assets added manually; location changes are saved in Microsoft Entra | source: Microsoft Learn, "Manage your resource account and device inventory", updated 2026-04-28, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Unhide the room mailboxes before blaming the portal.</strong> A room missing from the
+          inventory is most often a mailbox hidden from the address list, or an account added in the last two days that a
+          Sync would have brought in at once.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Third-party meetings</div>
+      <div class="concept-title">A Teams Room Joins Zoom, Webex and Google Meet Two Ways: Direct Guest Join in a Browser Engine, or Cross-Platform Meetings Over SIP</div>
+      <div class="concept-desc">
+        A Teams Room can join other platforms' meetings with one touch or by meeting ID, and the other platform drives the
+        experience on the device. <strong class="c-cyan">Direct Guest Join</strong> is the WebRTC route: it joins Cisco
+        Webex, Zoom and Google Meet meetings as a guest, needs direct internet access from the room, sends and receives
+        video up to 720p on one display, cannot share content from HDMI <span class="acro-exp">(High-Definition Multimedia Interface)</span> or a content camera, and works with either
+        license. <strong class="c-cyan">Cross-platform meetings via SIP join</strong> is the video interop route: it
+        reaches Amazon Chime, Webex, Google Meet, GoToMeeting, RingCentral, Zoom and other SIP services, needs a paid SIP
+        dialing plan, gives 1080p on up to two displays with HDMI and content camera sharing, and needs Pro. Either way
+        the room reads a third-party meeting's link from the invite's body, so its mailbox must keep the body and accept
+        invites from outside, set with Set-CalendarProcessing -ProcessExternalMeetingMessages $True -DeleteComments
+        $False; a link scanner other than Defender for Office 365's Safe Links must leave the services' links unrewritten;
+        no tenant policy may block them; and the device must be set to allow third-party meetings.
+        <!-- fact: Teams Rooms support one-touch and join-by-ID experiences for third-party meetings in two forms, Direct Guest Join, a WebRTC solution, and cross-platform meetings via SIP join, with the third-party provider driving the experience; Direct Guest Join's join button covers Cisco Webex, Zoom and Google Meet, video up to 720p at 30 fps, one front-of-room display, no HDMI or content camera sharing, requires direct internet access and no SIP dialing plan, and works with Teams Rooms Basic or Pro; SIP join covers Amazon Chime, Cisco Webex, Google Meet, GoToMeeting, RingCentral, Zoom and other SIP services, up to 1080p at 30 fps, two displays, HDMI and content camera sharing, requires a paid SIP dialing plan and Teams Rooms Pro; for third-party meetings Teams Rooms read the invite message body, so the room mailbox is set with Set-CalendarProcessing -ProcessExternalMeetingMessages $True -DeleteComments $False to retain the body and accept externally created invites; Defender for Office 365 Safe Links needs no extra steps, but a third-party URL scanner that rewrites meeting links needs the services' URLs on its exception list; no tenant policies may block the services, and third-party meetings are allowed on the device | source: Microsoft Learn, "Third-party meetings on Teams Rooms", updated 2026-09-28, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Question</th><th>Direct Guest Join</th><th>Cross-platform via SIP</th></tr></thead>
+          <tbody>
+            <tr><td>Technology</td><td>WebRTC, as a guest</td><td>SIP video interop</td></tr>
+            <tr><td>Platforms with a join button</td><td>Webex, Zoom, Google Meet</td><td>Amazon Chime, Webex, Google Meet, GoToMeeting, RingCentral, Zoom, other SIP services</td></tr>
+            <tr><td>Video and displays</td><td>Up to 720p, one display</td><td>Up to 1080p, two displays</td></tr>
+            <tr><td>Sharing from the room</td><td>None from HDMI or a content camera</td><td>HDMI and content camera</td></tr>
+            <tr><td>Needs</td><td>Direct internet access; Basic or Pro</td><td>A paid SIP dialing plan; Pro</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Keep the invite's body intact.</strong> A Teams Room finds a third-party meeting's link
+          in the body of the invite, so a room mailbox that deletes it, or a link scanner that rewrites the link, leaves no
+          join button however the device is configured.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">SIP Gateway</div>
+      <div class="concept-title">SIP Gateway Lets Compatible Desk Phones Sign In to Teams as Teams Endpoints, Provisioned by URL <span class="acro-exp">(Uniform Resource Locator)</span> and Paired by Code</div>
+      <div class="concept-desc">
+        <strong class="c-cyan">SIP Gateway</strong> keeps an organization's SIP phones: compatible models from Cisco, on
+        multiplatform firmware, and from Poly, Yealink, AudioCodes and others sign in with the user's corporate
+        credentials and act as Teams endpoints. They make and receive PSTN and Teams calls, hold, mute, conference two
+        calls, transfer blind or consultatively, reach voicemail with a waiting indicator, dial into meetings and forward
+        locally when the calling policy allows call redirection, and feature codes set Do Not Disturb with *30* and clear
+        it with *31*. The user needs a phone number with PSTN calling. Phones find the service through a regional
+        provisioning URL, given by DHCP <span class="acro-exp">(Dynamic Host Configuration Protocol)</span> in the office and typed by hand at home; an admin can provision phones in the
+        Teams admin center by hardware address and verification code, and a user pairs one by signing in with a code at a web
+        address. Phones not connected for 30 days while signed in, or 14 days while signed out, are taken off the tenant
+        and need a factory reset to return. A SIP phone can be a call queue agent, but SIP Gateway publishes no presence,
+        so presence-based routing does not reach it. <span class="volatile" data-checked="2026-11">SIP Gateway is not yet
+        available for DoD.</span>
+        <!-- fact: SIP Gateway lets compatible SIP devices, such as Cisco IP phones with multiplatform firmware and devices from Poly, Yealink and AudioCodes, sign in to Teams with corporate credentials and act as Teams endpoints; they can make and receive PSTN and Teams calls, hold and resume, mute, conference two calls, make blind and consultative transfers, use voicemail with a message waiting indicator, dial into Teams meetings and forward calls locally when AllowCallRedirect is enabled in the calling policy; feature code *30* sets and *31* resets Do Not Disturb; paired devices are offboarded after 30 days without connection and unpaired devices after 14 days, and can be onboarded again after a factory reset; SIP devices can be call queue agents, but SIP Gateway doesn't publish presence, so presence-based routing isn't supported; users need a phone number with PSTN calling enabled; SIP Gateway isn't yet available for DoD | source: Microsoft Learn, "Plan for SIP Gateway", updated 2026-09-17, fetched and read | checked: 2026-11 -->
+        <!-- fact: the SIP Gateway provisioning server URL is set per region in the DHCP server, and remote users configure it manually; devices can be provisioned in the Teams admin center by MAC address with a verification code, individually or by uploading a template; a user signs in by visiting the authentication URL and entering the pairing code shown | source: Microsoft Learn, "Configure SIP Gateway", updated 2024-08-08, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Keep SIP phones out of presence-based queues.</strong> SIP Gateway publishes no
+          presence and Microsoft does not support presence-based routing for SIP phones, which rules out longest idle,
+          the routing method that forces presence on.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ── TOPIC: RETENTION, HOLD & ARCHIVING ────────────────────── -->
 <div class="topic" data-reviewed="2026-11">
   <div class="topic-header">
