@@ -1059,6 +1059,13 @@ const READERS = [
     ["direct guest join", "", "m365/teams-rooms-devices-rooms-basic-and-pro-room-resource-accoun"],
     ["cross platform sip join", "", "m365/teams-rooms-devices-rooms-basic-and-pro-room-resource-accoun"],
     ["sip gateway", "", "m365/teams-rooms-devices-rooms-basic-and-pro-room-resource-accoun"],
+    // ── hundred-and-fifty-second wave: MS-721's last gap, the network readiness tools, as a card, added before it ──
+    ["network planner", "", "m365/teams-call-quality-cqd-the-network-requirements-the-real-cul"],
+    ["advisor for teams", "", "m365/teams-call-quality-cqd-the-network-requirements-the-real-cul"],
+    ["best practice configurations dashboard", "", "m365/teams-call-quality-cqd-the-network-requirements-the-real-cul"],
+    ["nat pool size", "", "m365/teams-call-quality-cqd-the-network-requirements-the-real-cul"],
+    ["teams media udp 3478", "", "m365/teams-call-quality-cqd-the-network-requirements-the-real-cul"],
+    ["session persistence udp", "", "m365/teams-call-quality-cqd-the-network-requirements-the-real-cul"],
     // ── fiftieth wave: the product-names class, each name read on its owner's page, added before any edit ──
     ["microsoft configuration manager", "", "endpoint/microsoft-configuration-manager-mecm"],
     ["wdac", "", "endpoint/app-control-for-business-managed-installers-audit-mode-the-a"],

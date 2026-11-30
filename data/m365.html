@@ -3020,6 +3020,41 @@ Get-Mailbox <span class="var">-Identity</span> <span class="str">"support@contos
         </div>
       </div>
     </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Network readiness</div>
+      <div class="concept-title">Before Teams Goes Live: Network Planner Sizes Each Site, Advisor for Teams Checks the Tenant, and the Connectivity Test Measures the Office</div>
+      <div class="concept-desc">
+        Three tools answer whether the network is ready before users find out. <strong class="c-cyan">Network Planner</strong>, under Planning in the Teams admin center, models the organization as sites, each with its
+        users, its WAN capacity, its internet egress, local or remote, and its PSTN egress, none, local or remote, and
+        spreads the users across personas: Microsoft's three, office workers, remote workers and Teams Rooms systems,
+        divided 80 to 20 between office and remote by default, plus up to three custom ones. Its report gives the
+        bandwidth requirements of each activity and the total with recommendations, but only for sites given WAN and
+        internet capacity, and it takes a Global, Teams or Teams Communications Administrator.
+        <strong class="c-cyan">Advisor for Teams</strong>, also in the Teams admin center, checks the tenant for the settings a
+        rollout most often has to change, and the <strong class="c-cyan">best practice configurations dashboard</strong>
+        for meetings flags the locations that depart from Microsoft's recommendations. The
+        <strong class="c-cyan">Microsoft 365 network connectivity test</strong>,
+        <span class="volatile" data-checked="2026-11">at connectivity.m365.cloud.microsoft</span>, run from the office
+        in question by a signed-in user so the report reaches the admin, measures how far away the network egress is and
+        the latency to the service, and its downloadable advanced test finds blocked connections: it is the tool for the
+        cause behind a bad office in the score above. Beneath the tools the checklist is short. Every client resolves
+        external DNS <span class="acro-exp">(Domain Name System)</span>. Teams media can reach UDP 3478 to 3481, and 49152 to 53247 where clients such as virtual desktops
+        send it there. The firewall keeps session persistence, never changing a UDP flow's mapped NAT <span class="acro-exp">(Network Address Translation)</span> address or port.
+        The NAT pool size leaves enough public addresses that ports never run out. Egress is local or regional, near
+        Microsoft's network. An intrusion prevention system allows all of Microsoft 365's endpoints.
+        <!-- fact: Network Planner is in the Teams admin center under Planning, Network planner, and calculates network requirements for Teams and cloud voice across physical locations; it represents the organization with sites and Microsoft recommended personas, office workers, remote workers and Teams Rooms System, with up to three custom personas; a site has its number of users, WAN-enabled, WAN capacity, internet egress local or remote and PSTN egress none, local or remote, and WAN and internet capacity are needed for specific bandwidth recommendations; recommended personas distribute users 80% office worker and 20% remote worker; the report shows bandwidth requirements per activity and overall needs with recommendations; it requires a Global Administrator, Teams Administrator or Teams Communications Administrator | source: Microsoft Learn, "Use the Network planner for Microsoft Teams", updated 2026-05-26, fetched and read | checked: 2026-11 -->
+        <!-- fact: network optimization tasks include Network Planner in the Teams admin center for bandwidth calculations, Advisor for Teams, which assesses the environment and identifies the most common configurations to update before rolling out Teams, and the Best practice configurations dashboard for Teams meetings, which highlights locations that don't follow Microsoft's recommended best practices; clients must resolve external DNS; Teams media prefers UDP ports 3478-3481, and in some environments such as VDI clients might also send media to UDP ports 49152-53247; firewalls must not change mapped NAT addresses or ports for UDP, maintaining session persistence; NAT pool size must provide enough public IP addresses to prevent port exhaustion; routing to Microsoft data centers should use local or regional egress; IDS/IPS deployments should allow all Microsoft 365 URLs | source: Microsoft Learn, "Prepare your organization's network for Microsoft Teams", updated 2026-10-28, fetched and read | checked: 2026-11 -->
+        <!-- fact: the Microsoft 365 network connectivity test tool is at connectivity.m365.cloud.microsoft, an adjunct to the network assessment and insights under Health, Connectivity in the Microsoft 365 admin center; signed-in test reports are shared with the administrator and uploaded to the tenant; run at an office location, it helps identify the root cause of a problem the admin center reports there, showing the distance to network egress and network latency, and an advanced diagnostics test downloaded and run as an executable shows blocked connections to required Microsoft 365 domains | source: Microsoft Learn, "Microsoft 365 network connectivity test tool", updated 2026-06-26, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Describe the sites before trusting a number.</strong> Network Planner gives bandwidth
+          only for sites whose WAN and internet capacity were entered, and the connectivity test explains an office only
+          when run from inside it, so both start where the admin center's score does, with knowing where the offices are.
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
