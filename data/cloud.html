@@ -6803,6 +6803,172 @@ az account set <span class="var">--subscription</span> <span class="str">"Prod"<
             </div>
           </div>
 
+          <!-- ── TOPIC: CONTENT UNDERSTANDING & DOCUMENT INTELLIGENCE ─────────── -->
+          <div class="topic" data-reviewed="2026-11">
+            <div class="topic-header">
+              <span class="topic-icon">🧾</span>
+              <span class="topic-name">Content Understanding &amp; Document Intelligence — Analyzers, Fields, Confidence and Grounding, Prebuilt and Custom Models</span>
+              <span class="topic-badge">Azure • AI</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">Two tools for one job</div>
+                <div class="concept-title">Content Understanding Reasons Over Any Layout With Generative Models; Document Intelligence Reads Known Forms With Trained Ones</div>
+                <div class="concept-desc">
+                  Microsoft offers two Foundry Tools for turning files into data and documents both as parts of
+                  <strong class="c-cyan">Azure Content Understanding</strong>, the service for intelligent document processing and
+                  more. Content Understanding's own analyzers run on generative AI <span class="acro-exp">(Artificial Intelligence)</span>: they take documents, images, audio and video,
+                  read them with the team's own Foundry model deployments, and return the output the team defines, Markdown for
+                  search and RAG <span class="acro-exp">(Retrieval-Augmented Generation)</span> or JSON <span class="acro-exp">(JavaScript Object Notation)</span> fields for automation, with no labeled training data needed to start.
+                  <strong class="c-cyan">Azure Document Intelligence</strong> uses models trained for document parsing: deterministic,
+                  low-latency extraction from structured documents on familiar templates. Microsoft's guide maps the choice by
+                  document, in the table below, and its first rule is to start from a prebuilt analyzer or model whenever one covers
+                  the document type. A team running Document Intelligence in production changes nothing: its API <span class="acro-exp">(Application Programming Interface)</span> calls, endpoints, SDK <span class="acro-exp">(Software Development Kit)</span> code
+                  and billing stay as they were.
+                  <span class="volatile" data-checked="2026-11">For on-premises or air-gapped deployment, Document Intelligence's
+                  containers are the only option Microsoft lists.</span>
+                  <!-- fact: Azure Content Understanding in Foundry Tools is Microsoft's content AI service that brings together Azure Document Intelligence capabilities, high-accuracy extraction from structured document types, with LLM-powered capabilities for complex, unstructured and multimodal content; Content Understanding analyzers are powered by generative AI and handle unstructured documents, varying layouts, multimodal content, inferred fields and complex reasoning without labeled training data to start; Document Intelligence provides specialized models trained for document parsing and extraction, ideal for structured documents with common templates where consistency, low latency and proven accuracy are the priority; the decision guide recommends CU prebuilt-read or prebuilt-layout for OCR or layout only, CU prebuilt or custom analyzers for multimodal analysis or RAG-ready preprocessing, DI prebuilt models for standard structured forms such as invoice, receipt, ID, tax and mortgage, the CU prebuilt-contract analyzer for mostly unstructured documents, a CU custom analyzer for custom extraction without labels, a DI custom model for custom extraction with labels on highly structured documents, with neural training from as few as 5 labeled samples, and DI containers, the only option today, for on-premises or air-gapped deployment; if a prebuilt covers the document type, start there before building a custom solution; existing Document Intelligence production workloads keep their APIs, endpoints, SDKs and billing, with no migration required | source: Microsoft Learn, "Choose the right Foundry Tool for document processing", updated 2026-06-02, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Content Understanding uses generative AI to process documents, images, videos and audio into a user-defined output format, with use cases including intelligent document processing (IDP); users bring their own deployments of supported generative models and text-embedding models; output is Markdown for search and retrieval or structured JSON matching a defined schema for automation and analytics | source: Microsoft Learn, "What is Azure Content Understanding in Foundry Tools?", updated 2026-10-29, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>The need</th><th>Microsoft's pick</th><th>Why</th></tr></thead>
+                    <tbody>
+                      <tr><td>OCR or layout and nothing else</td><td>Content Understanding prebuilt-read or prebuilt-layout</td><td>Lower cost, richer layout</td></tr>
+                      <tr><td>Multimodal analysis, or files prepared for RAG</td><td>Content Understanding prebuilt or custom analyzers</td><td>Search ingestion, grounded summaries, image, audio and video</td></tr>
+                      <tr><td>Standard forms: invoices, receipts, IDs, tax, mortgage</td><td>Document Intelligence prebuilt models</td><td>High accuracy on common templates</td></tr>
+                      <tr><td>Mostly unstructured documents, such as contracts</td><td>Content Understanding prebuilt-contract</td><td>Reasoning and inferred fields</td></tr>
+                      <tr><td>Custom fields, no labeled examples</td><td>A Content Understanding custom analyzer</td><td>Fields described in plain language</td></tr>
+                      <tr><td>Custom fields on highly structured documents, with labels</td><td>A Document Intelligence custom model</td><td>Neural training from as few as five labeled samples</td></tr>
+                      <tr><td>On-premises or air-gapped</td><td>Document Intelligence containers</td><td>It runs where the cloud service cannot</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Start from a prebuilt before building anything.</strong> A prebuilt analyzer or model
+                    that covers the document type is accuracy someone else trained and maintains; a custom one is a schema, examples
+                    and upkeep the team takes on for good.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Analyzers and fields</div>
+                <div class="concept-title">An Analyzer Fixes How a File Is Read, Split and Turned Into Fields, Each One Extracted, Classified or Generated</div>
+                <div class="concept-desc">
+                  Everything in Content Understanding runs through an <strong class="c-cyan">analyzer</strong>, which pins down the
+                  content extraction settings, the field schema and the model deployments, then applies them the same way to every
+                  file. Content extraction comes first: optical character recognition, selection marks, barcodes and formulas, and
+                  layout down to paragraphs, sections and tables, or for audio and video a transcript and the key visual elements.
+                  Segmentation can then split a file into logical parts, a bundle into its document types or a video into scenes.
+                  Field extraction fills the schema, each field by one of three methods: <strong class="c-cyan">extract</strong>
+                  takes a value as it appears, and works on documents alone; <strong class="c-cyan">classify</strong> picks from a
+                  set of categories, and can route a file to the analyzer for its type; <strong class="c-cyan">generate</strong>
+                  writes a value the file only implies, a summary or a scene description. A field can hold a single value, a list,
+                  a set of related subfields or a table. Prebuilt analyzers come in families: content extraction for OCR and layout,
+                  base analyzers for each media type to build custom ones on, RAG analyzers that return Markdown for search,
+                  domain analyzers for invoices, tax forms, IDs, mortgages and contracts, and utilities that propose a schema.
+                  <span class="volatile" data-checked="2026-11">Microsoft points production work at the generally available API
+                  version 2025-11-01, and holds newer capabilities, among them an agentic mode for reasoning over document evidence,
+                  signature detection and in-page segmentation, in 2026-06-01-preview.</span>
+                  <!-- fact: the analyzer is the core component that configures content extraction settings, field extraction schema and model deployments and applies them consistently to incoming data; content extraction performs OCR, identifies selection marks and barcodes, detects formulas and recognizes layout elements like paragraphs, sections and tables, and for audio and video transcribes speech and identifies key visual elements; segmentation divides documents or videos into logical sections, such as splitting a document by document type or a video into scenes; field extraction generates key-value pairs from a defined schema by three methods: extract, directly extracting values as they appear, supported for documents only; classify, from a predefined set of categories, routing content to the correct analyzer; and generate, producing values freely such as summaries or scene descriptions; API version 2025-11-01 (GA) is for production, and 2026-06-01-preview adds agentic mode for complex reasoning over document evidence, richer classification and in-page segmentation, and features such as signature detection and document metadata extraction | source: Microsoft Learn, "What is Azure Content Understanding in Foundry Tools?", updated 2026-10-29, fetched and read | checked: 2026-11 -->
+                  <!-- fact: fields support basic value types and nested structures: list fields, group fields as objects of related fields, and table fields as arrays of objects | source: Microsoft Learn, "Azure Content Understanding in Foundry Tools service quotas and limits", updated 2026-09-11, fetched and read | checked: 2026-11 -->
+                  <!-- fact: prebuilt analyzer categories are content extraction analyzers for OCR and layout, base analyzers for each modality used as parents of custom analyzers, RAG analyzers with semantic analysis and markdown extraction, domain-specific analyzers for invoice processing, tax forms, ID verification, mortgage documents and contracts, and utility analyzers for schema generation and field extraction | source: Microsoft Learn, "Prebuilt analyzers in Azure Content Understanding in Foundry Tools", updated 2026-10-29, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Choose the method field by field.</strong> A value printed on the page is extracted as
+                    it stands; a judgment the page only implies is generated, and generated fields are the ones to check hardest,
+                    because nothing on the page says exactly what they should be.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Confidence, grounding and schema design</div>
+                <div class="concept-title">Confidence Scores Decide What a Person Reviews, and Grounding Shows the Reviewer Where Each Value Came From</div>
+                <div class="concept-desc">
+                  For straight-through processing a document analyzer can return, for every field, a
+                  <strong class="c-cyan">confidence score</strong> from 0 to 1 and its <strong class="c-cyan">grounding</strong>,
+                  the regions of the file the value was extracted or generated from, both switched on by one setting,
+                  estimateFieldSourceAndConfidence.
+                  <span class="volatile" data-checked="2026-11">Only document analyzers return confidence scores.</span>
+                  Microsoft's best practices set review thresholds by how much a field matters, as an illustration to tune against
+                  real files: 0.90 or more for critical fields such as a total, 0.80 for important ones such as a vendor's name,
+                  0.70 for comments and notes. Accuracy starts with the schema: descriptions that say where a field sits, what
+                  format it takes and every label it goes by, written as what the field is rather than what it is not and in the
+                  language of the documents; arrays of objects for repeated rows such as invoice line items; and an explicit method
+                  on each field. Labeled training examples come after the descriptions, when zero-shot confidence stays low.
+                  Content Understanding inherits the guardrails on its Foundry model deployments, so an analysis can succeed with
+                  warnings and some field values withheld.
+                  <!-- fact: confidence scores give reliability estimates from 0 to 1 for each extracted field value, enabling straight-through processing; grounding identifies the specific regions where each value was extracted or generated; both are enabled using the estimateFieldSourceAndConfidence setting in document analyzers; Content Understanding inherits the guardrails in Microsoft Foundry applied to model deployments, and analysis can succeed with warnings even when some field values aren't returned | source: Microsoft Learn, "What is Azure Content Understanding in Foundry Tools?", updated 2026-10-29, fetched and read | checked: 2026-11 -->
+                  <!-- fact: write detailed field descriptions with location hints, format expectations and alternative labels, include all aliases, use affirmative language, match the language of the content, define repeated items as arrays of objects, and set the method extract, generate or classify for each field; thresholds of at least 0.90 for critical fields such as TotalAmount, 0.80 for important fields such as VendorName and 0.70 for non-critical fields such as comments are an illustration to determine experimentally; currently only document analyzers support confidence scores; prioritize refining field descriptions before adding labeled training examples, and add training examples when zero-shot accuracy or confidence is lower than expected | source: Microsoft Learn, "Best practices for Azure Content Understanding in Foundry Tools", updated 2026-07-16, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Send low-confidence fields to a person, not whole documents.</strong> A threshold per
+                    field lets the routine values flow through and puts a reviewer's minutes where a wrong total would cost money,
+                    and grounding turns each review into a glance at the right part of the page.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Audio, video and file limits</div>
+                <div class="concept-title">Audio Analyzers Transcribe and Tell Speakers Apart; the Video Analyzer Returns a Transcript, Key Frames and Scenes</div>
+                <div class="concept-desc">
+                  Audio analyzers do transcription and diarization: content extraction transcribes the recording, separates it by
+                  speaker, can map speakers to meaningful roles and return word-level timing, and fields on top give
+                  summaries, sentiment and key topics for call-center quality and compliance work. With the language left to
+                  automatic detection, one file can mix languages, at near real-time speed up to 300 MB or two hours; a single named
+                  locale stretches to 1 GB or four hours. The prebuilt video analyzer returns output ready for RAG: an inline WebVTT
+                  transcript, ordered key frames, a description of each segment and scene segmentation by categories the team
+                  defines, which can go straight into a vector store, and custom fields add things such as the products and brands
+                  seen or mentioned. It samples about one frame a second, so a quick movement can fall between frames, and a video
+                  sent in the request body is capped at 200 MB and 30 minutes, against 4 GB and two hours by reference from storage.
+                  Documents run to 200 MB and 2,000 pages when analyzed asynchronously, and 10 MB and five pages synchronously.
+                  <!-- fact: audio analyzers enable transcription and diarization for conversational audio and extract fields such as summaries, sentiment and key topics; content extraction transcribes audio, can separate the transcript by speaker, use role detection to map speakers to roles and return word-level timestamps; with the locale set to auto or empty, multilingual transcription runs near real time for files up to 300 MB and/or 2 hours, and regular processing up to 4 hours; a single locale supports up to 1 GB and/or 4 hours | source: Microsoft Learn, "Azure Content Understanding in Foundry Tools audio solutions", updated 2026-01-29, fetched and read | checked: 2026-11 -->
+                  <!-- fact: the prebuilt video analyzer, prebuilt-videoAnalysis, outputs RAG-ready Markdown with an inline WEBVTT transcript, ordered key frames, natural-language segment descriptions and automatic scene segmentation based on categories the user defines, which can drop straight into a vector store; custom fields can identify products and brands seen or mentioned | source: Microsoft Learn, "Azure Content Understanding in Foundry Tools video solutions", updated 2026-03-23, fetched and read | checked: 2026-11 -->
+                  <!-- fact: video analysis samples approximately one frame per second, which might miss quick movements or brief events; analyzeBinary allows a maximum file size of 200 MB and duration of 30 minutes, and the analyze API by file reference up to 4 GB and two hours; PDF, TIFF and image documents are limited to 200 MB and 2,000 pages asynchronously and 10 MB and 5 pages synchronously | source: Microsoft Learn, "Azure Content Understanding in Foundry Tools service quotas and limits", updated 2026-09-11, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Point the analyzer at stored files, not uploads.</strong> A video referenced from
+                    storage may be twenty times the size and four times the length of one sent in the request, and asynchronous
+                    document analysis takes four hundred times the pages of a synchronous call.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Document Intelligence's models</div>
+                <div class="concept-title">Document Intelligence Reads, Maps Layout, Fills Prebuilt Forms or Trains Custom Models, and Returns Every Field Typed</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Document Intelligence</strong> sorts its models three ways. Document analysis models read:
+                  Read for printed and handwritten text, Layout for text, tables and structure. <strong class="c-cyan">Prebuilt
+                  models</strong>, trained and maintained by Microsoft, cover bank statements, checks, contracts, credit cards,
+                  invoices, pay stubs, receipts, US tax forms, US mortgage documents, IDs and more. <strong class="c-cyan">Custom
+                  models</strong> learn from the team's labeled documents: custom template for static layouts, custom neural for
+                  mixed-type documents, custom composed to combine several models into one, and a custom classifier that names a
+                  document's type before an extraction model runs. Every field comes back strongly typed, so a subtotal arrives as
+                  currency rather than text, normalized automatically on the prebuilts and by the type the team assigns on a custom
+                  model. Optional features, high-resolution OCR, formulas, fonts, barcodes and a searchable PDF <span class="acro-exp">(Portable Document Format)</span>, are enabled as a
+                  scenario needs them.
+                  <span class="volatile" data-checked="2026-11">Version 4.0, of 2024-11-30, is current; version 3.0 retires on 30
+                  March 2029 and version 2.1 on 15 September 2027, and Microsoft says to move to 4.0 before then.</span>
+                  <!-- fact: Document Intelligence offers document analysis models, Read to extract printed and handwritten text and Layout to extract text, tables and document structure; prebuilt models including bank statement, check, contract, credit card, invoice, pay stub, receipt, US tax forms, US mortgage, ID document and health insurance card; and custom models trained on labeled datasets: custom neural for mixed-type documents, custom template for static layouts, custom composed for a collection of models, and the custom classifier to identify document types before invoking an extraction model; extracted field values are strongly typed, with prebuilt schemas such as SubTotal returned as currency and custom models normalizing by the type assigned to each labeled field; add-on capabilities include ocr.highResolution, ocr.formula, ocr.font, ocr.barcode and searchable PDF; v4.0 (2024-11-30) is GA and current, v3.0 retires March 30, 2029 and v2.1 September 15, 2027, and Microsoft recommends migrating to v4.0 before those dates | source: Microsoft Learn, "What is Azure Document Intelligence in Foundry Tools?", updated 2026-09-08, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Classify before extracting when one inbox carries many kinds of document.</strong> A
+                    classifier that names each file's type hands it to the model or analyzer built for that type, which is the
+                    order both services are designed around: categorize first, then extract.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- ── TOPIC: AZURE HIERARCHY & GOVERNANCE ──────────────────────── -->
           <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
