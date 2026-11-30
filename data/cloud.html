@@ -11151,6 +11151,170 @@ az vm run-command invoke --name web01 -g rg-prod --command-id RunPowerShellScrip
             </div>
           </div>
 
+          <!-- ── TOPIC: DATA FACTORY IN FABRIC ───────────────────── -->
+          <div class="topic" data-reviewed="2026-11">
+            <div class="topic-header">
+              <span class="topic-icon">🏭</span>
+              <span class="topic-name">Data Factory in Fabric — Pipelines, Activities, Parameters, Triggers, Dataflow Gen2, Copy Job &amp; Mirroring</span>
+              <span class="topic-badge">Azure • Data</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">Choosing the tool</div>
+                <div class="concept-title">Five Tools Bring Data Into Fabric, and the Choice Turns on Code, Volume and How Much the Data Must Change</div>
+                <div class="concept-desc">
+                  Microsoft's decision guide sets five tools side by side. A pipeline's <strong class="c-cyan">copy activity</strong>
+                  moves data from more than 50 kinds of source to more than 40 kinds of destination with no code or little, at up to
+                  petabyte scale, and changes it only lightly: types converted, columns mapped, files merged or split, hierarchies
+                  flattened. The <strong class="c-cyan">copy job</strong> does the same movement without a pipeline, and adds
+                  incremental copying and replication of change data. <strong class="c-cyan">Dataflow Gen2</strong> is Power Query in
+                  Fabric: more than 150 kinds of source, more than 300 transformations and several destinations at once, for data
+                  engineers and business analysts alike. An <strong class="c-cyan">eventstream</strong> takes in events as they happen,
+                  from databases publishing change data, Kafka and other messaging systems, and <strong class="c-cyan">Spark</strong> is
+                  code, in Python, Scala or R, with hundreds of libraries for transformations from light to heavy. The guide's own scenarios show the split: an engineer who wants raw data in a bronze lakehouse with as little
+                  code as possible picks the copy activity; a Power Query user cleaning data and applying business rules at low to
+                  medium volume picks Dataflow Gen2; events that must arrive without an extraction schedule go to an eventstream; and an
+                  engineer writing Python or Scala against semi-structured data picks Spark.
+                  <!-- fact: the decision guide compares pipeline copy activity, Copy job, Dataflow Gen2, Eventstream and Spark; copy activity and Copy job have 50+ source and 40+ destination connectors, no code or low code, low-to-high volume, and lightweight transformation such as type conversion, column mapping, merge or split files and flatten hierarchy; Copy job adds incremental copy and replication; Dataflow Gen2 uses Power Query, 150+ connectors and 300+ transformation functions for data engineers, integrators and business analysts; Eventstream ingests event data from CDC databases, Kafka and publish-subscribe messaging; Spark is code in Scala, Python, Spark SQL or R with hundreds of libraries and low-to-high transformation complexity; the scenarios choose copy activity for petabyte-scale raw ingestion into a bronze lakehouse with minimal code, Dataflow Gen2 for a Power Query user cleaning data and applying business logic at low to medium volume, Eventstreams for forwarding events without extraction schedules, and Spark for an engineer writing Python or Scala over structured, semi-structured and unstructured data | source: Microsoft Learn, "Microsoft Fabric decision guide: copy activity, Copy job, dataflow, Eventstream, or Spark", updated 2025-06-04, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Tool</th><th>Code</th><th>Transformation</th><th>The guide's fit</th></tr></thead>
+                    <tbody>
+                      <tr><td>Copy activity</td><td>None or little</td><td>Light</td><td>Bulk ingestion inside a pipeline, at any scale</td></tr>
+                      <tr><td>Copy job</td><td>None or little</td><td>Light</td><td>Movement without a pipeline, including incremental and change data</td></tr>
+                      <tr><td>Dataflow Gen2</td><td>None or little; Power Query's M</td><td>Light to heavy</td><td>Cleaning and shaping by Power Query users</td></tr>
+                      <tr><td>Eventstream</td><td>None or little</td><td>Light</td><td>Events as they happen</td></tr>
+                      <tr><td>Spark</td><td>Code</td><td>Light to heavy</td><td>Engineers writing Python or Scala</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Choose for the person who will maintain it.</strong> The guide's scenarios turn on who
+                    builds the load as much as on the data: the same cleaning job is right in Dataflow Gen2 for a Power Query user and in
+                    Spark for an engineer who writes Python.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Pipelines and expressions</div>
+                <div class="concept-title">A Pipeline Strings Activities Together, and Parameters and Expressions Let One Pipeline Serve Many Runs</div>
+                <div class="concept-desc">
+                  A <strong class="c-cyan">pipeline</strong> groups activities so they run, deploy and schedule as one unit, and its
+                  activities come in three kinds. Data movement activities are the copy data activity and the copy job. Data
+                  transformation activities run a Dataflow Gen2, a notebook or a Spark job definition on Fabric's compute, or a stored
+                  procedure or a SQL <span class="acro-exp">(Structured Query Language)</span> script on Azure SQL, Azure Synapse Analytics or SQL Server. Control flow activities steer the run:
+                  ForEach repeats a set of activities for each item of a collection, Filter narrows an array, Get Metadata reads the
+                  properties of data, Fail ends the run with an error message and code of the pipeline's choosing, and Approval pauses it
+                  for reviewers to approve or reject. <strong class="c-cyan">Parameters</strong> carry values into a run and hold them
+                  fixed until it ends, so one pipeline serves many runs. An <strong class="c-cyan">expression</strong> begins with @ and
+                  is worked out when the pipeline runs: @pipeline().parameters.name reads a parameter, @{ } places an expression inside
+                  a string, @item() is the current element inside ForEach, and @activity('name').output hands one activity's output to
+                  the next; a literal value that has to start with @ is written @@.
+                  <!-- fact: pipelines group activities so they can be managed, deployed and scheduled as one unit; activity types are data movement (Copy data, Copy job), data transformation (Copy data, Dataflow Gen2, Delete data, Fabric notebook, Spark job definition, HDInsight, stored procedure and SQL script on Azure SQL, Azure Synapse Analytics or SQL Server) and control flow, including Append variable, Approval (pauses for an approve or reject decision from reviewers), Deactivate, Fabric Actions, Fail (fails the run with a customized error message and error code), Filter, ForEach (iterates over a collection) and Get metadata | source: Microsoft Learn, "Activity overview", updated 2026-08-10, fetched and read | checked: 2026-11 -->
+                  <!-- fact: parameters pass external values into pipelines and their value stays the same throughout the run; expressions can appear anywhere in a string value, begin with @, and a literal string starting with @ is escaped as @@; string interpolation wraps expressions in @{ }; pipeline().parameters reads a parameter | source: Microsoft Learn, "Parameters for Data Factory in Microsoft Fabric", updated 2026-06-17, fetched and read | checked: 2026-11 -->
+                  <!-- fact: expression values are evaluated at runtime; in ForEach, @item() returns the current element of the items array; @activity('activity name') captures the output of an activity to make decisions | source: Microsoft Learn, "Expressions and functions for Data Factory in Microsoft Fabric", updated 2024-12-18, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Kind of activity</th><th>Examples</th></tr></thead>
+                    <tbody>
+                      <tr><td>Data movement</td><td>Copy data, copy job</td></tr>
+                      <tr><td>Data transformation</td><td>Dataflow Gen2, notebook, Spark job definition, stored procedure, SQL script, delete data</td></tr>
+                      <tr><td>Control flow</td><td>ForEach, Filter, Get Metadata, Fail, Approval, Append Variable</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Fail a run on purpose rather than let it limp on.</strong> The Fail activity ends a run with an
+                    error message and code the pipeline chooses, which is what an operator reading the run history needs, not a
+                    downstream step failing for a reason nobody wrote.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Schedules and triggers</div>
+                <div class="concept-title">A Pipeline Runs on Demand, on a Schedule or on an Event, and Each Way Starts It Differently</div>
+                <div class="concept-desc">
+                  A pipeline runs when someone selects Run, when a <strong class="c-cyan">schedule</strong> comes due, or when an
+                  <strong class="c-cyan">event trigger</strong> fires. A pipeline can carry up to 20 schedules, each with its own
+                  frequency, start, end and time zone. A schedule must have an end as well as a start, since there is no open-ended
+                  one, and Microsoft suggests setting the end far in the future, such as 2099. A schedule can pass values to the
+                  pipeline's parameters, typed directly or taken from a variable library, and a name that does not exactly match one of
+                  the pipeline's parameters is ignored when it runs. <strong class="c-cyan">Failure notifications</strong> email chosen people or groups when a
+                  scheduled run fails; runs started by hand send nothing. Event triggers start a pipeline on file events, such as a file created or deleted in
+                  OneLake or Azure Blob Storage, on job events or on workspace events. They are built on eventstreams and Activator
+                  alerts, each saved in the workspace as a Reflex item, they filter on the event's subject, which holds the folder and
+                  file name, and the pipeline can read that file and folder name in its expressions.
+                  <span class="volatile" data-checked="2026-11">Interval-based schedules, which run in fixed windows that do not overlap
+                  and hand the pipeline each window's start and end, are in preview.</span>
+                  <!-- fact: a pipeline run can be started on demand, on a schedule, or by event triggers; up to 20 schedules per pipeline, each with its own frequency, start and end and time zone; a schedule requires both a start and an end, with no open-ended option, and Microsoft suggests an end far in the future such as 2099; schedules can pass parameter values directly or from a variable library, and parameter names that don't match the pipeline's are ignored at runtime; email failure notifications are sent for failed scheduled runs to chosen users or groups, not for on-demand runs; event triggers start pipelines on file events (such as files created or deleted in OneLake or Azure Blob storage), job events and workspace events, use eventstreams and Data Activator alerts, are saved as a Reflex item, filter on the Subject field containing folder and file name, and pass file and folder names to pipeline expressions; interval-based schedules, in preview, run fixed non-overlapping intervals and add Window start time and Window end time parameters | source: Microsoft Learn, "Run, schedule, or use events to trigger a pipeline", updated 2026-09-21, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>How a run starts</th><th>What to set</th><th>Worth knowing</th></tr></thead>
+                    <tbody>
+                      <tr><td>On demand</td><td>Nothing; select Run</td><td>Unsaved changes are saved first; a failure sends no email</td></tr>
+                      <tr><td>Fixed schedule</td><td>Frequency, start, end and time zone</td><td>Up to 20 per pipeline; an end is required</td></tr>
+                      <tr><td>Interval-based schedule</td><td>Window size, start and end</td><td>Windows do not overlap; in preview</td></tr>
+                      <tr><td>Event trigger</td><td>Source, event types and a subject filter</td><td>Saved as a Reflex item; file and folder names reach the pipeline</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Check parameter names on every schedule.</strong> A schedule's value for a parameter name the
+                    pipeline does not have is dropped without an error, so a renamed parameter silently stops receiving the value the
+                    schedule was set up to send.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Copy job, Dataflow Gen2 and mirroring</div>
+                <div class="concept-title">A Copy Job Copies What Changed, a Dataflow Reshapes It, and Mirroring Holds a Live Replica in OneLake</div>
+                <div class="concept-desc">
+                  A copy job runs a <strong class="c-cyan">full copy</strong> every time, or an <strong class="c-cyan">incremental
+                  copy</strong>: everything on the first run, then only what is new or changed. It tracks its own state, so a failed run
+                  loses nothing and the next resumes from the end of the last one that succeeded, and an incremental copy can be reset to
+                  a full one for the whole job or a single table. Incremental copy works from a <strong class="c-cyan">watermark</strong>,
+                  a column such as a ROWVERSION, a timestamp or an integer that rises as rows arrive and change, or from change data
+                  capture where the source has it turned on, which also carries deletes and can preserve history for a type 2 slowly
+                  changing dimension. Dataflow Gen2 shapes data in Power Query with more than 300 transformations and writes the result
+                  to several destinations. <strong class="c-cyan">Mirroring</strong> maintains a replica instead: once a secure connection to
+                  the source exists, a whole database or chosen tables replicate continuously, in near real time, into OneLake as Delta
+                  tables, with a SQL analytics endpoint for querying them. Database mirroring copies the data; metadata mirroring
+                  synchronizes only catalog names, schemas and tables and reads the data in place through shortcuts, which also lets it
+                  share data across tenants; and open mirroring lets any application write its change data into a mirrored database
+                  through Fabric's public API <span class="acro-exp">(Application Programming Interface)</span>.
+                  <span class="volatile" data-checked="2026-11">Since April 2026 every new Dataflow Gen2 is created with CI/CD <span class="acro-exp">(Continuous Integration / Continuous Delivery)</span> and Git
+                  integration support, the classic kind without it no longer offered, and mirroring for Google BigQuery is generally
+                  available.</span>
+                  <!-- fact: Copy job modes are full copy, copying all data each run, and incremental copy, copying everything on the first run and then only new or changed data; Copy job tracks the state of the last successful run, resumes from it after a failure, and incremental copy can be reset to full for the job or per table; watermark-based incremental copy uses an incremental column such as ROWVERSION, datetime, date, integer or string interpreted as datetime and tracks inserts and updates; CDC-based incremental copy needs CDC enabled on the source and replicates inserts, updates and deletes, keeps the destination continuously in sync and supports SCD Type 2 history | source: Microsoft Learn, "What is Copy job in Data Factory for Microsoft Fabric?", updated 2026-09-17, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Dataflow Gen2 is built on Power Query, connects to hundreds of sources, offers 300+ transformations and loads results into multiple destinations; as of April 2026 new Dataflow Gen2 items without CI/CD and Git integration support, formerly Dataflow Gen2 Classic, can no longer be created, and existing ones keep working | source: Microsoft Learn, "What is Dataflow Gen2?", updated 2026-08-13, fetched and read | checked: 2026-11 -->
+                  <!-- fact: mirroring continuously replicates an entire database or individual tables into OneLake as Delta tables in near real time over a secure connection, and creates a SQL analytics endpoint; database mirroring replicates data, metadata mirroring synchronizes catalog names, schemas and tables through shortcuts without moving data and supports cross-tenant sharing, and open mirroring lets any developer write change data into a mirrored database through public APIs; mirroring for Google BigQuery is generally available | source: Microsoft Learn, "What is Mirroring in Fabric?", updated 2026-08-28, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Need</th><th>Reach for</th></tr></thead>
+                    <tbody>
+                      <tr><td>Copy everything on every run</td><td>Copy job, full copy</td></tr>
+                      <tr><td>Copy only what is new or changed</td><td>Copy job, incremental copy from a watermark</td></tr>
+                      <tr><td>Carry deletes and history too</td><td>Copy job, incremental copy from change data capture</td></tr>
+                      <tr><td>Clean and reshape on the way in</td><td>Dataflow Gen2</td></tr>
+                      <tr><td>A replica that follows the source on its own</td><td>Mirroring</td></tr>
+                      <tr><td>Read data where it lives, copying nothing</td><td>A shortcut, or metadata mirroring</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Use change data capture when a delete must reach the copy.</strong> A watermark column only
+                    ever sees rows that arrived or changed, so a row deleted at the source stays in the destination until something reads
+                    the source's change data.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- ── TOPIC: AZURE-NATIVE IAC ─────────────────────────────────── -->
           <div class="topic" data-reviewed="2026-09">
             <div class="topic-header">
