@@ -2426,6 +2426,152 @@ Get-Mailbox <span class="var">-Identity</span> <span class="str">"support@contos
   </div>
 </div>
 
+<!-- ── TOPIC: TEAMS MEETINGS & EVENTS ───────────────────────────── -->
+<div class="topic" data-reviewed="2026-11">
+  <div class="topic-header">
+    <span class="topic-icon">🎤</span>
+    <span class="topic-name">Teams Meetings &amp; Events — Webinars, Town Halls, eCDN, Teams Premium &amp; Audio Conferencing</span>
+    <span class="topic-badge">Teams • Meetings</span>
+    <span class="topic-chev">▶</span>
+  </div>
+  <div class="topic-body">
+    <div class="concept-card">
+      <div class="concept-label">Meetings and events</div>
+      <div class="concept-title">A Meeting Is for People Who Talk to Each Other, an Event for an Audience, and Webinar and Town Hall Policies Still Decide Which Events Anyone May Hold</div>
+      <div class="concept-desc">
+        A Teams <strong class="c-cyan">meeting</strong> suits people who interact, several of them presenting: up to
+        11,000 can join, the first 1,000 with full audio, video and screen sharing and the rest view-only, and none of
+        them needs a Teams account. A Teams <strong class="c-cyan">event</strong> is structured communication to an
+        audience, with organizers, co-organizers and presenters in defined roles, registration and controlled
+        engagement. Webinars and town halls now share one place to create them, the Events app, formerly the Meet app,
+        where the organizer picks settings and capacity rather than a fixed event type; but the existing
+        <strong class="c-cyan">webinar</strong> and <strong class="c-cyan">town hall</strong> policies still apply. An
+        interactive event of up to 1,000 attendees follows webinar settings; an event with
+        <strong class="c-cyan">Optimize for large audience</strong> on follows town hall settings, delivered
+        broadcast-style, attendees without microphones or cameras, watching at a slight delay with pause and rewind.
+        Above 1,000 attendees the option is on and cannot be turned off. Three layers govern it all: meeting policies,
+        CsTeamsMeetingPolicy, for what every meeting and event can do; events policies, CsTeamsEventsPolicy, whose
+        AllowWebinars and AllowTownhalls settings decide who may create each kind and whose access settings decide who
+        may attend, everyone, the organization with guests, or without; and the organizer's own settings, inside those
+        bounds. A public event takes anyone with the registration link; an in-org event, only the organization.
+        <span class="volatile" data-checked="2026-11">With Teams Enterprise, an event can hold 1,000 interactive
+        attendees, 3,000 with large-event chat, or 10,000 view-only with Q&amp;A; an Attendee Capacity Pack add-on
+        raises it to 100,000, and Microsoft recommends Teams Events Services above 20,000.</span>
+        <!-- fact: meetings suit interaction via voice, video or chat with multiple presenters and support up to 11,000 participants, the first 1,000 with full audio, video and screen sharing and up to 10,000 more view-only, without needing a Teams account; events are structured communications to larger audiences with defined organizer, co-organizer and presenter roles, registration and granular control over roles and engagement; the Events app provides a central location to create, discover and manage events with a unified creation flow; existing webinar and town hall policies continue to apply, interactive events up to 1,000 attendees using webinar policy settings and events optimized for large audiences using town hall policy settings | source: Microsoft Learn, "Overview of meetings and events in Microsoft Teams", updated 2026-07-16, fetched and read | checked: 2026-11 -->
+        <!-- fact: with Teams Enterprise organizers can host events for up to 1,000 attendees with microphone, camera, interactive chat, reactions, raise hand, polls and Q&A, up to 3,000 with meeting chat for large events, reactions, raise hand, polls and Q&A, and up to 10,000 in a view-only experience with Q&A, and an Attendee Capacity Pack add-on scales events to 100,000 attendees; Teams Events Services is recommended for events with more than 20,000 attendees; the Events app was formerly the Meet app; with Optimize for large audience on, an event respects all town hall settings in the Teams events policy (CsTeamsEventsPolicy), attendees can't turn on microphones and cameras on demand and view at a slight delay with pause and rewind, and attendees use an eCDN if applicable; for events with more than 1,000 attendees the option is on and can't be turned off; events are managed through meeting policies (CsTeamsMeetingPolicy), events policies (CsTeamsEventsPolicy) and organizer settings; public events can be joined by anyone with a registration link and in-org events only by members of the organization | source: Microsoft Learn, "Plan for Teams events", updated 2026-07-10, fetched and read | checked: 2026-11 -->
+        <!-- fact: events policies use -AllowWebinars for events with up to 1,000 attendees and -AllowTownhalls for events optimized for a large audience, and their combination decides whether Optimize for large audience can be turned on or off; with only large-audience events allowed, organizers can create view-only events with up to 10,000 attendees with Q&A; who can attend is set with -EventAccessType for events up to 1,000 attendees and -TownhallEventAttendeeAccess for events optimized for a large audience, with values for everyone, everyone in the organization excluding guests and everyone in the organization including guests; if a policy is turned off after a user schedules an event, the event can't be run | source: Microsoft Learn, "Manage who can schedule and attend events in Microsoft Teams", updated 2026-11-10, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Events up to 1,000 (AllowWebinars)</th><th>Large-audience events (AllowTownhalls)</th><th>What organizers can do</th></tr></thead>
+          <tbody>
+            <tr><td>On</td><td>On</td><td>Both; Optimize for large audience is off up to 1,000 attendees and can be turned on, and forced on above</td></tr>
+            <tr><td>Off</td><td>On</td><td>Large-audience events only, the option forced on</td></tr>
+            <tr><td>On</td><td>Off</td><td>Interactive events up to 1,000 only, the option forced off</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Grant large-audience events to the few who announce to everyone.</strong> AllowTownhalls is
+          the setting that lets one person broadcast to the whole company; turning it off afterwards stops even the events
+          scheduled before the change from running.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Town halls and eCDN</div>
+      <div class="concept-title">A Large-Audience Event Is a Video Stream, and an Enterprise CDN <span class="acro-exp">(Content Delivery Network)</span> Keeps Ten Thousand Viewers From Saturating One Office Link</div>
+      <div class="concept-desc">
+        An event optimized for a large audience reaches its viewers as a stream, and without help each viewer pulls it
+        over the internet link at roughly 2 Mbps, 3 Mbps for 1080p, so an all-hands in a full office can saturate the
+        link before the first slide. An <strong class="c-cyan">enterprise content delivery network</strong>, an eCDN,
+        takes the stream once and spreads it across the internal network. <strong class="c-cyan">Microsoft eCDN</strong>
+        builds a peer-to-peer mesh between viewers' browsers or Teams clients over WebRTC, with no plug-in and no
+        hardware: each viewer fetches HLS or MPEG-DASH segments from peers and from the HTTP <span class="acro-exp">(HyperText Transfer Protocol)</span> edge at once, so a slow peer
+        never stalls the picture, while manifests, DRM licenses and encryption always come from the edge, and peers are
+        chosen by network proximity. Peer links run over SCTP with DTLS encryption, and administrators can upload subnet
+        mappings and peering groups to keep peering inside the right office or off a VPN <span class="acro-exp">(Virtual Private Network)</span>. Microsoft eCDN is on by default
+        for large-audience events; certified partner eCDNs, Hive, Kollective and Ramp, can replace it. Before a big event
+        Microsoft recommends a <strong class="c-cyan">silent test</strong> of the network's readiness, and a dry run; during it, real-time telemetry shows the presenters' experience and the eCDN
+        analytics dashboard the attendees'. Split tunneling keeps remote viewers' streams off the VPN.
+        <!-- fact: without an eCDN, event bandwidth can be approximated at 2 Mbps per viewer at each location, 3 Mbps for 1080p, and for locations with many attendees an eCDN solution is recommended; an eCDN takes video content from the internet and distributes it throughout the enterprise; Microsoft eCDN is enabled by default for organizers of events optimized for large audiences, and certified partner solutions are Hive, Kollective and Ramp; a silent test before large events evaluates network performance, and a dry run should always be scheduled; real-time telemetry monitors presenters and organizers and the Microsoft eCDN analytics dashboard the attendee experience; VPN environments should use split tunneling for attendee traffic | source: Microsoft Learn, "Plan for Teams events", updated 2026-07-10, fetched and read | checked: 2026-11 -->
+        <!-- fact: Microsoft eCDN operates a WebRTC-based peer-to-peer CDN delivering HLS and MPEG-DASH streams with no extra software, plug-in or hardware, only an HTML5 browser or the Teams desktop application, forming a P2P mesh that reduces load on the ISP link during large streaming events; delivery is hybrid, each viewer downloading from the P2P network and the HTTP network simultaneously, with manifest requests, DRM licenses and encryption always retrieved from the HTTP edge; the discovery service selects peers by network proximity among other parameters; peers connect over the WebRTC data channel using SCTP over DTLS, and viewers to the backend over TLS-encrypted WebSockets | source: Microsoft Learn, "Microsoft eCDN technical overview", updated 2022-08-05, fetched and read | checked: 2026-11 -->
+        <!-- fact: Microsoft eCDN is enabled by default for all town halls regardless of size, and administrators can define peering groups and policies restricting peering over specific networks, VPNs or across offices, uploading subnet mappings as a CSV file; for Teams Live Events it must be enabled in the tenant | source: Microsoft Learn, "How to enable Microsoft eCDN", updated 2026-04-17, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Run the silent test a week before the all-hands, not the morning of it.</strong> It is the
+          rehearsal that measures the network before anyone is watching, and what it finds, a VPN carrying the stream or an
+          office whose peers cannot reach each other, can take days to fix.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Teams Premium and meeting templates</div>
+      <div class="concept-title">Teams Premium Adds Protection, Telemetry and Branding to Meetings, and Meeting Templates Let an Admin Set and Lock the Options</div>
+      <div class="concept-desc">
+        <strong class="c-cyan">Teams Premium</strong> is an add-on, never a replacement: each user needs a Teams license
+        and a Premium one. It brings advanced meeting protection, such as sensitivity labels that set a meeting's lobby,
+        chat, presenting and recording, watermarks carrying each participant's email address, end-to-end encryption, and
+        a choice of who may record and transcribe; detection of sensitive content during screen sharing; one-time
+        passcodes for unverified participants; alerts on audio, video and screen sharing quality; and real-time telemetry
+        for licensed users, kept seven days. <strong class="c-cyan">Custom meeting templates</strong>, up to 50, set a
+        default for each meeting option, whether the organizer can see it and whether it is locked: a board meeting's
+        template can force a label, a lobby and a watermark that no organizer can switch off. A template takes up to 24
+        hours to reach users, and a change to it reaches the meetings scheduled with it before the change too. End-to-end encryption
+        switches off recording and transcription. <span class="volatile" data-checked="2026-11">Since 1 April 2026 some
+        features once exclusive to Premium are in Teams Enterprise, while Premium keeps advanced protection, the Queues
+        app, branding and intelligence; and the Virtual Appointments app is gone, its place taken by Microsoft Bookings,
+        with Premium for SMS notifications and the queue of appointments.</span>
+        <!-- fact: Teams Premium is an add-on license, not a replacement, so users need both a Teams license and a Teams Premium license; it provides enhanced meeting experiences, security and protection, and administrative and telemetry support; features include audio, video and screen sharing quality alerts, custom user policy packages, detection of sensitive content during screen sharing, end-to-end encryption enforced through a sensitivity label, restricting copying or forwarding of meeting chat, captions and transcripts, requiring unverified participants to verify with a one-time passcode, sensitivity labels controlling lobby, chat, chat copy, presentation and recording, real-time telemetry retained for seven days for licensed users, watermarking showing a participant's email address, and control of who can record and transcribe; as of April 1, 2026 some features previously only in Teams Premium are included with Teams Enterprise, and Teams Premium continues to offer advanced meeting protection, advanced communication like the Queues app, branding and personalization, and intelligence capabilities | source: Microsoft Learn, "Microsoft Teams Premium - Overview for admins", updated 2026-04-10, fetched and read | checked: 2026-11 -->
+        <!-- fact: Teams Premium custom meeting templates, up to 50, specify for each meeting option a default value, its visibility to the organizer and whether it is locked; a new template can take up to 24 hours to appear, and changes affect new meetings and meetings already scheduled with the template; options include a sensitivity label, who can bypass the lobby, end-to-end encryption, with which recording and transcription don't work, and watermarks for screen share and video | source: Microsoft Learn, "IT admins - Create a custom meeting template in Microsoft Teams", updated 2024-11-19, fetched and read | checked: 2026-11 -->
+        <!-- fact: the Virtual Appointments app in Microsoft Teams is no longer available, and users schedule and manage appointments with Microsoft Bookings, with advanced features such as SMS notifications and the queue for scheduled appointments requiring a Teams Premium license | source: Microsoft Learn, "Appointments with Microsoft Teams", updated 2025-10-24, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Put the rules for sensitive meetings in a locked template, not a briefing.</strong> An
+          organizer who must remember to turn on the lobby and the watermark eventually forgets; a template whose options
+          are locked cannot.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Audio Conferencing</div>
+      <div class="concept-title">Audio Conferencing Licenses the Organizer, Not the Caller, and a Bridge of Toll and Toll-Free Numbers Answers the Phone</div>
+      <div class="concept-desc">
+        <strong class="c-cyan">Audio Conferencing</strong>, also called dial-in or PSTN conferencing, lets anyone join a
+        Teams meeting from a telephone. It is licensed per organizer: included in Microsoft 365 and Office 365 E5, an
+        add-on for Business Standard, E1 and E3, and it needs no Teams Phone license, while the people who dial in need no
+        license at all. Setting it up gives the organization a <strong class="c-cyan">conferencing bridge</strong>, which
+        answers callers with prompts and, depending on its settings, asks them to record their name and plays entry and
+        exit announcements. The bridge holds service numbers, toll numbers the caller pays for and toll-free numbers, offered
+        only in some countries, for which the organization may need Communications Credits; numbers can be dedicated to the organization, whose
+        languages it can change, or shared with other Microsoft 365 organizations, whose languages it cannot. Each
+        organizer has a default number printed in the invitation, though a caller can use any of the bridge's numbers,
+        listed behind the invitation's link to a local number; an organizer who cannot open the app starts the meeting by
+        phone with a PIN; and once inside, participants can dial out to bring another caller in.
+        <!-- fact: Audio Conferencing lets users join a Teams meeting from a phone using a PSTN number and is sometimes called dial-in or PSTN conferencing; it requires an add-on license for each person who schedules or hosts Audio Conferencing meetings, attendees who dial in need no license, and it doesn't require a Teams Phone license; licenses are part of Microsoft 365 or Office 365 E5 and an add-on for Microsoft 365 Business Standard, E1 or E3; Communications Credits may be needed; the Audio Conferencing bridge answers callers with voice prompts and can play notifications and ask callers to record their name; a bridge contains service phone numbers, toll and toll-free, toll-free available only in some countries or regions; dedicated numbers are available only to the organization, which can change their languages, and shared numbers are shared with other Microsoft 365 organizations, whose languages can't be changed; the organizer's default number is included in the invite, and callers can use any of the bridge's numbers through the Find a local number link; settings include the PIN organizers use to start meetings without the Teams app and entry and exit announcements; attendees can dial out to invite other callers | source: Microsoft Learn, "Plan Audio Conferencing for Microsoft Teams meetings", updated 2026-03-30, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Number</th><th>Who pays for the call</th><th>Who it serves</th></tr></thead>
+          <tbody>
+            <tr><td>Toll, dedicated</td><td>The caller</td><td>This organization, in languages it chooses</td></tr>
+            <tr><td>Toll, shared</td><td>The caller</td><td>Several Microsoft 365 organizations, languages fixed</td></tr>
+            <tr><td>Toll-free</td><td>The organization, not the caller</td><td>Callers in the countries where Microsoft offers one</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">License the people who host, and only them.</strong> Audio Conferencing follows the
+          organizer, so a license for every employee pays for callers who were never going to need one.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ── TOPIC: RETENTION, HOLD & ARCHIVING ────────────────────── -->
 <div class="topic" data-reviewed="2026-11">
   <div class="topic-header">

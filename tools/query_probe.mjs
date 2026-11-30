@@ -980,6 +980,18 @@ const READERS = [
     ["dacpac", "", "cloud/azure-migration-cloud-adoption-framework-strategies-azure-ca"],
     ["sqlpackage", "", "cloud/azure-migration-cloud-adoption-framework-strategies-azure-ca"],
     ["export bacpac", "", "cloud/azure-migration-cloud-adoption-framework-strategies-azure-ca"],
+    // ── hundred-and-forty-sixth wave: MS-721's meetings and events gap, as a new topic, added before it ──
+    ["teams webinar", "", "m365/teams-meetings-events-webinars-town-halls-ecdn-teams-premium"],
+    ["teams town hall", "", "m365/teams-meetings-events-webinars-town-halls-ecdn-teams-premium"],
+    ["ecdn", "", "m365/teams-meetings-events-webinars-town-halls-ecdn-teams-premium"],
+    ["optimize for large audience", "", "m365/teams-meetings-events-webinars-town-halls-ecdn-teams-premium"],
+    ["teams premium", "", "m365/teams-meetings-events-webinars-town-halls-ecdn-teams-premium"],
+    ["meeting template", "", "m365/teams-meetings-events-webinars-town-halls-ecdn-teams-premium"],
+    ["audio conferencing", "", "m365/teams-meetings-events-webinars-town-halls-ecdn-teams-premium"],
+    ["dial in conferencing", "", "m365/teams-meetings-events-webinars-town-halls-ecdn-teams-premium"],
+    ["conferencing bridge", "", "m365/teams-meetings-events-webinars-town-halls-ecdn-teams-premium"],
+    ["attendee capacity pack", "", "m365/teams-meetings-events-webinars-town-halls-ecdn-teams-premium"],
+    ["watermark meeting", "", "m365/teams-meetings-events-webinars-town-halls-ecdn-teams-premium"],
     // ── fiftieth wave: the product-names class, each name read on its owner's page, added before any edit ──
     ["microsoft configuration manager", "", "endpoint/microsoft-configuration-manager-mecm"],
     ["wdac", "", "endpoint/app-control-for-business-managed-installers-audit-mode-the-a"],
