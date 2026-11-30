@@ -2189,6 +2189,143 @@ Get-Mailbox <span class="var">-Identity</span> <span class="str">"support@contos
   </div>
 </div>
 
+<!-- ── TOPIC: TEAMS VOICE APPLICATIONS ───────────────────────────── -->
+<div class="topic" data-reviewed="2026-11">
+  <div class="topic-header">
+    <span class="topic-icon">☎️</span>
+    <span class="topic-name">Teams Voice Applications — Auto Attendants, Call Queues, Resource Accounts &amp; Teams Phone Agent</span>
+    <span class="topic-badge">Teams • Voice</span>
+    <span class="topic-chev">▶</span>
+  </div>
+  <div class="topic-body">
+    <div class="concept-card">
+      <div class="concept-label">Resource accounts</div>
+      <div class="concept-title">Every Voice Application That Answers a Call Needs a Resource Account, a Free License and, to Be Dialed From Outside, a Number</div>
+      <div class="concept-desc">
+        Microsoft now calls auto attendants, call queues and Teams Phone Agent <strong class="c-cyan">voice
+        applications</strong>, and the one that answers a call first needs a <strong class="c-cyan">resource
+        account</strong>: an account created as the auto attendant or call queue type in the Teams admin
+        center or with New-CsOnlineApplicationInstance, disabled for sign-in and kept that way, without chat or working
+        presence. The tenant needs at least one Teams Phone license, and each resource account a
+        <strong class="c-cyan">Teams Phone Resource Account license</strong>, which costs nothing for subscriptions with
+        Teams Phone but still has to be ordered at zero cost before it can be assigned. Creating one takes a Teams
+        administrator role, Teams Telephony, Teams Communications or Teams Administrator, together with User Administrator.
+        A phone number is optional: internal callers reach the application through the resource account, and outside
+        callers need a toll or toll-free number on it, from Calling Plans, Direct Routing or Operator Connect. Calls
+        that go back out, a transfer to an external number, a queue's callback or an outbound caller ID on agents'
+        behalf, need more: pay-as-you-go funding or Communications Credits for Microsoft's numbers, an online voice
+        routing policy for Direct Routing, and nothing extra for Operator Connect. Behind the first application, others
+        are best nested directly, with no resource account of their own, which Microsoft recommends; the cost is that a
+        queue reached that way shows agents its own name rather than a resource account's, and that authorized users
+        cannot edit it.
+        <!-- fact: a resource account is required for each auto attendant or call queue and may be assigned a phone number; resource accounts for auto attendants and call queues are disabled for sign in and must remain so, and chat and presence aren't available; each needs a Microsoft Teams Phone Resource Account license, which subscriptions with Teams Phone get in a zero-cost allocation that must still be purchased at zero cost; phone numbers are optional, toll or toll-free, from Calling Plans service numbers, Direct Routing or Operator Connect; creating resource accounts needs a Teams administrator role, Teams Telephony Administrator, Teams Communications Administrator or Teams Administrator, and the User Administrator role; resource accounts are created in the Teams admin center as the Auto attendant or Call queue type, or with New-CsOnlineApplicationInstance | source: Microsoft Learn, "Manage - Resource accounts for voice applications", updated 2026-11-30, fetched and read | checked: 2026-11 -->
+        <!-- fact: voice applications need at least one Teams Phone license and a free Microsoft Teams Phone Resource Account license for each resource account; Teams Phone Agent also needs Copilot credits and spending policies; transferring calls to external numbers, call queue callback, or resource accounts used for outbound caller ID on behalf of representatives require, for Microsoft-provided numbers, a funded pay-as-you-go license or Communications credits, for Direct Routing numbers an online voice routing policy, and nothing more for Operator Connect numbers; all Queues App users require a Teams Premium license; call queue representatives must be Enterprise Voice enabled and, using the Teams app, in TeamsOnly mode; inbound calls from outside Teams need a Microsoft service number, Operator Connect, Direct Routing or hybrid number on the resource account, which can be toll or toll-free | source: Microsoft Learn, "Reference - Voice applications prerequisites and licensing", updated 2026-11-30, fetched and read | checked: 2026-11 -->
+        <!-- fact: voice applications can be nested by directly referencing the nested application or by referencing its resource account; only the first application that answers needs a resource account and licensing, and nesting without resource accounts is the recommended approach; a call transferred to a queue without a resource account shows representatives the queue's name, and through a resource account its display name; nesting without a resource account isn't supported for authorized users in the Queues App, who can't edit such applications | source: Microsoft Learn, "Planning - Nested Call Flows", updated 2026-11-30, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Order the zero-cost licenses on the first day.</strong> A resource account without its
+          license cannot answer, and the free allocation still has to go through checkout, which is the step a migration
+          weekend discovers too late.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Auto attendants</div>
+      <div class="concept-title">An Auto Attendant Routes by Menu, Hours and Holidays, in One Language and One Time Zone Each</div>
+      <div class="concept-desc">
+        An <strong class="c-cyan">auto attendant</strong> sends a caller to the right place from a menu: to a person, a
+        call queue, an external number, another auto attendant, or shared or personal voicemail. Prompts are typed text,
+        read by text-to-speech, or uploaded recordings; callers answer with the keypad or, where speech recognition is on,
+        with their voice. Each auto attendant has one language and one time zone, so a business working in several runs
+        several. Routing differs by business hours, which default to 9:00 to 17:00 every day, after hours, and
+        holidays, each holiday set holding up to 50 dates. An operator, which Microsoft recommends configuring, gives
+        callers a person to reach, and dial by name or by extension lets them search the directory, limited by a dial
+        scope of included and excluded groups. A <strong class="c-cyan">call queue</strong> has no hours of its own,
+        which is why Microsoft advises putting an auto attendant in front of every queue, even one staffed day and
+        night. <span class="volatile" data-checked="2026-11">Microsoft's setup page warns that because Alberta, British
+        Columbia and Manitoba did not move their clocks back when daylight saving time ended in North America on 1
+        November 2026, auto attendants serving them need their time zone changed by hand, Alberta's to UTC-6:00.</span>
+        <!-- fact: an auto attendant directs callers through menu options to people, call queues, external phone numbers, other auto attendants, or shared or personal voicemail, with different routing for business hours, after hours and holidays; prompts use text-to-speech or uploaded audio, and speech recognition accepts voice commands besides the keypad; each auto attendant has a specific language and time zone; an operator can be configured; callers can search the directory by name or extension, limited by the dial scope; call queues don't provide separate routing for off hours and holidays, and an auto attendant is recommended in front of a call queue even if it is staffed 24/7 | source: Microsoft Learn, "Planning - Overview of voice applications", updated 2026-11-30, fetched and read | checked: 2026-11 -->
+        <!-- fact: if business hours aren't changed, the business-hours call flow runs from 9:00 AM to 5:00 PM every day and the after-hours call flow outside those hours; configuring an operator is recommended; dial by extension reaches online users and users on Skype for Business Server; the time zone is used to calculate business hours; daylight saving time ended in North America on November 1, 2026, and the provinces of Alberta, British Columbia and Manitoba remain on daylight saving time, so auto attendants serving them need manual time zone changes, Alberta moving to UTC-6:00 by selecting (UTC-6:00) Saskatchewan | source: Microsoft Learn, "Setup - Auto Attendant", updated 2026-11-30, fetched and read | checked: 2026-11 -->
+        <!-- fact: up to 50 holiday dates and times can be combined into a holiday set, and multiple holiday sets can be applied to a Teams Phone Agent or Auto Attendant | source: Microsoft Learn, "Planning - Holidays", updated 2026-11-30, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Load next year's holidays before this year ends.</strong> An auto attendant follows only
+          the dates it holds; a public holiday nobody entered plays the business-hours menu to a closed office.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Call queues</div>
+      <div class="concept-title">A Call Queue Holds Callers for Agents, and Its Routing Method, Presence and Conference Mode Decide How Fast One Answers</div>
+      <div class="concept-desc">
+        A call queue is a waiting room: callers hold, hearing music, until an agent is free. Agents can be up to 20
+        users named one by one, up to 200 through groups, distribution lists, security groups or Microsoft 365 groups, or
+        up to 200 through a Teams standard channel, which can take a day to start working; they must be enabled for
+        Enterprise Voice and, in the Teams app, in TeamsOnly mode. The <strong class="c-cyan">routing method</strong> picks
+        who rings, and Microsoft recommends round robin or longest idle. <strong class="c-cyan">Presence-based
+        routing</strong>, also recommended, skips agents who are busy, and longest idle forces it on; without it, several
+        waiting calls ring the same agents at once. <strong class="c-cyan">Conference mode</strong>, recommended too,
+        connects a caller faster after the agent accepts and is required for agents to consult or transfer, though not
+        for calls arriving from a Direct Routing gateway with Location-Based Routing. Agents may be allowed to opt out,
+        and each rings for an agent alert time of at least 20 seconds, as Microsoft advises. Exceptions send calls
+        elsewhere when the queue overflows, when a caller has waited too long, or when no agent is signed in.
+        <strong class="c-cyan">Callback</strong> lets a caller hang up and be called back, offered once a wait time, a
+        number of waiting calls or a ratio of calls to agents is passed. Five call priorities, 1 highest and 3 the
+        default, put a premium line's callers ahead of the rest.
+        <!-- fact: call queue routing methods are attendant routing, which rings all representatives at once, serial routing, which rings them one by one in list order, round robin, which balances calls so each gets the same number, and longest idle, which routes to the representative idle longest; round robin or longest idle is recommended; presence-based routing is recommended and is automatically enabled with longest idle, and without it multiple waiting calls are presented to representatives simultaneously; conference mode is recommended, reduces the time to connect after a representative accepts, requires TeamsOnly mode, is required to consult or transfer calls with call queues, and isn't supported for calls from a Direct Routing gateway enabled for Location-Based Routing; allowing representatives to opt out is recommended; an agent alert time of at least 20 seconds is recommended; up to 20 representatives can be added individually and up to 200 through groups, which can be distribution lists, security groups, Microsoft 365 Groups or teams, or up to 200 through a Teams channel, where only standard channels are fully supported and the queue can take up to 24 hours to be fully operational; exception handling covers overflow at a maximum number of calls, timeout and no agents opted or logged in; callback eligibility is set by wait time in queue, number of calls in queue or calls-to-agent ratio | source: Microsoft Learn, "Setup - Call Queue", updated 2026-11-30, fetched and read | checked: 2026-11 -->
+        <!-- fact: call priorities range from 1, very high, to 5, very low, with 3, normal, the default; a representative receives the highest-priority call waiting longest, and priorities can be set by the dialed number's resource account, by auto attendant menu choices or for transfers | source: Microsoft Learn, "Planning - Call priorities for Call Queues", updated 2026-11-30, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Routing method</th><th>Who rings</th><th>Fits</th></tr></thead>
+          <tbody>
+            <tr><td>Attendant</td><td>Every agent at once</td><td>A small team where the first free hand answers</td></tr>
+            <tr><td>Serial</td><td>One agent after another, in the listed order</td><td>A primary agent with backups behind</td></tr>
+            <tr><td>Round robin</td><td>Each agent in turn, so the calls even out</td><td>A team sharing the load fairly; recommended</td></tr>
+            <tr><td>Longest idle</td><td>The agent free the longest, presence always on</td><td>A busy team; recommended</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Decide where each exception goes before go-live.</strong> Overflow, timeout and no
+          agents are three different failures, and sending all three to one voicemail box hides which one happened.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Teams Phone Agent and the Queues app</div>
+      <div class="concept-title">Teams Phone Agent Answers in Conversation Instead of a Menu, and the Queues App Gives Supervisors the Queue's Live View</div>
+      <div class="concept-desc">
+        <strong class="c-cyan">Teams Phone Agent</strong> extends the auto attendant with an AI <span class="acro-exp">(Artificial Intelligence)</span> voice agent that talks
+        rather than reads a menu: it screens calls, answers common questions from sources the admin provides, books
+        appointments through Microsoft Bookings, and routes callers to people or queues, in several languages. Custom
+        voice agents built in Microsoft Copilot Studio and published to the Teams Phone channel take over specialized
+        work, billing, refills or order status, and hand callers back by tag to people or queues. It needs Copilot
+        credits and a spending policy on top of the voice applications' licenses, and the admin can add spam detection,
+        an AI disclaimer and a maximum call length. The <strong class="c-cyan">Queues app</strong>, for which every user
+        needs Teams Premium, is where agents and authorized users see a queue's shared call history and where authorized
+        users monitor, whisper to, barge into and take over agents' calls. <span class="volatile"
+        data-checked="2026-11">Teams Phone Agent reached general availability on 30 September 2026, after a public
+        preview from June, and offers 42 voices.</span>
+        <!-- fact: Teams Phone Agents extend auto attendants with AI-driven conversations that screen calls, answer questions, manage appointments and route callers without fixed menus, integrate with Microsoft Copilot Studio for specialized workflows such as billing, order status or inventory checks, and can transfer callers to call queues or people; Teams Phone Agent became generally available on September 30, 2026, after entering Frontier public preview on June 15, 2026, supports 42 voices, and offers spam detection, AI disclaimer customization, maximum call length, automatic recording and appointment integration with Microsoft Bookings | source: Microsoft Learn, "Planning - Overview of voice applications", updated 2026-11-30, fetched and read | checked: 2026-11 -->
+        <!-- fact: Copilot Studio custom voice agents published to the Teams Phone channel appear in Teams Phone Agent's Agents and Queues list, handling workflows such as billing, prescription refill and order status, with escalation to users and call queues by tags | source: Microsoft Learn, "Planning - Agents and Queues for Teams Phone Agent", updated 2026-11-30, fetched and read | checked: 2026-11 -->
+        <!-- fact: agents and authorized users require the Queues App to see shared call history, and authorized users require it for monitor, whisper, barge and takeover | source: Microsoft Learn, "Reference - Supported Configurations", updated 2026-11-30, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Give the AI agent a person to hand off to on day one.</strong> Every escalation path
+          that ends at a queue or a named user is a caller who still reaches someone when the agent cannot answer.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ── TOPIC: TEAMS CALL QUALITY ─────────────────────────────── -->
 <div class="topic" data-reviewed="2026-11">
   <div class="topic-header">

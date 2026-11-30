@@ -992,6 +992,18 @@ const READERS = [
     ["conferencing bridge", "", "m365/teams-meetings-events-webinars-town-halls-ecdn-teams-premium"],
     ["attendee capacity pack", "", "m365/teams-meetings-events-webinars-town-halls-ecdn-teams-premium"],
     ["watermark meeting", "", "m365/teams-meetings-events-webinars-town-halls-ecdn-teams-premium"],
+    // ── hundred-and-forty-seventh wave: MS-721's voice applications gap, as a new topic, added before it ──
+    ["auto attendant", "", "m365/teams-voice-applications-auto-attendants-call-queues-resourc"],
+    ["call queue", "", "m365/teams-voice-applications-auto-attendants-call-queues-resourc"],
+    ["teams phone agent", "", "m365/teams-voice-applications-auto-attendants-call-queues-resourc"],
+    ["queues app", "", "m365/teams-voice-applications-auto-attendants-call-queues-resourc"],
+    ["longest idle", "", "m365/teams-voice-applications-auto-attendants-call-queues-resourc"],
+    ["presence based routing", "", "m365/teams-voice-applications-auto-attendants-call-queues-resourc"],
+    ["conference mode", "", "m365/teams-voice-applications-auto-attendants-call-queues-resourc"],
+    ["call queue callback", "", "m365/teams-voice-applications-auto-attendants-call-queues-resourc"],
+    ["dial by name", "", "m365/teams-voice-applications-auto-attendants-call-queues-resourc"],
+    ["teams phone resource account license", "", "m365/teams-voice-applications-auto-attendants-call-queues-resourc"],
+    ["nested auto attendant", "", "m365/teams-voice-applications-auto-attendants-call-queues-resourc"],
     // ── fiftieth wave: the product-names class, each name read on its owner's page, added before any edit ──
     ["microsoft configuration manager", "", "endpoint/microsoft-configuration-manager-mecm"],
     ["wdac", "", "endpoint/app-control-for-business-managed-installers-audit-mode-the-a"],
