@@ -6593,6 +6593,216 @@ az account set <span class="var">--subscription</span> <span class="str">"Prod"<
             </div>
           </div>
 
+          <!-- ── TOPIC: FOUNDRY IQ (AZURE AI SEARCH) ──────────────────────────── -->
+          <div class="topic" data-reviewed="2026-11">
+            <div class="topic-header">
+              <span class="topic-icon">🔎</span>
+              <span class="topic-name">Foundry IQ (Azure AI Search) — Classic Search and Agentic Retrieval, Indexers and Skillsets, Hybrid and Semantic Ranking, Keys &amp; Roles</span>
+              <span class="topic-badge">Azure • AI</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">Classic search and agentic retrieval</div>
+                <div class="concept-title">Classic Search Asks One Index in One Round Trip; Agentic Retrieval Asks a Knowledge Base That Plans, Splits and Merges</div>
+                <div class="concept-desc">
+                  <span class="volatile" data-checked="2026-11">Microsoft's AI <span class="acro-exp">(Artificial Intelligence)</span> documentation now titles Azure AI Search
+                  <strong class="c-cyan">Foundry IQ (Azure AI Search)</strong>, at the same addresses: a managed service that
+                  connects an organization's content to AI, through two levels of API <span class="acro-exp">(Application Programming Interface)</span>.</span>
+                  <strong class="c-cyan">Classic search</strong> is index-first: each query targets one predefined search index and
+                  returns ranked documents in a single request and response, with no model planning anything on the way, which is
+                  what makes it predictable and fast. <strong class="c-cyan">Agentic retrieval</strong> targets a
+                  <strong class="c-cyan">knowledge base</strong> instead, a layer over one or more
+                  <strong class="c-cyan">knowledge sources</strong>, an optional model for planning and answering, and the parameters
+                  that govern retrieval. At low and medium reasoning effort a model breaks the question into focused subqueries,
+                  reading the chat history, and chooses which sources to ask; at minimal effort that planning is skipped and every
+                  candidate source is searched. The subqueries run in parallel as keyword, vector or hybrid searches, the semantic
+                  ranker reranks each one, and the results merge into grounding content or a model-written answer, with references
+                  and an activity log on request. A knowledge source is indexed, wrapping a search index or generating a whole
+                  indexer pipeline from Blob Storage, Azure SQL <span class="acro-exp">(Structured Query Language)</span>, OneLake or SharePoint, or remote, asked live at retrieval time, as
+                  the web is through Bing.
+                  <span class="volatile" data-checked="2026-11">Remote SharePoint, MCP <span class="acro-exp">(Model Context Protocol)</span> servers and Fabric data agents are remote
+                  sources in preview.</span>
+                  <!-- fact: Foundry IQ (Azure AI Search) is a fully managed, cloud-hosted service that connects data to AI, with complementary API levels: classic search for direct queries against an index and agentic retrieval for higher-level orchestration across knowledge sources through a knowledge base; classic search is an index-first retrieval model for predictable, low-latency queries in which each query targets a single predefined search index and returns ranked documents in one request-response cycle, with no LLM-assisted planning, iteration or synthesis; the documentation pages under learn.microsoft.com/azure/search are titled Foundry IQ (Azure AI Search); a knowledge base consists of one or more knowledge sources, an optional LLM for query planning and answer synthesis, and parameters that govern retrieval behavior; for a traditional app without an agent or chatbot, direct index queries can meet most needs with lower cost and complexity | source: Microsoft Learn, "What is Foundry IQ (Azure AI Search)?", updated 2026-11-09, fetched and read | checked: 2026-11 -->
+                  <!-- fact: agentic retrieval is a multi-query pipeline; query planning can use chat history; at low and medium effort a configured LLM plans queries and selects sources, while minimal bypasses model-based planning and searches all candidate sources; all subqueries run simultaneously as keyword, vector or hybrid search and each undergoes semantic reranking; results are combined into extractive content or a model-synthesized answer, and source references and an activity log are optional; agentic retrieval adds latency compared to a single-query pipeline but handles query complexity a single query can't | source: Microsoft Learn, "Agentic retrieval in Foundry IQ (Azure AI Search)", updated 2026-11-23, fetched and read | checked: 2026-11 -->
+                  <!-- fact: a knowledge source is indexed or remote; indexed kinds are search index, Azure blob, Azure SQL, file, OneLake and indexed SharePoint, where blob, OneLake and indexed SharePoint sources automatically create a complete indexer pipeline of data source, skillset, indexer and index; remote kinds include remote SharePoint (preview), Fabric Data Agent (preview), Fabric Ontology (preview), MCP server (preview), Work IQ (preview) and Web, which retrieves real-time grounding data from Microsoft Bing | source: Microsoft Learn, "What is a knowledge source?", updated 2026-11-23, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Aspect</th><th>Classic search</th><th>Agentic retrieval</th></tr></thead>
+                    <tbody>
+                      <tr><td>Asks</td><td>One index, defined by a schema</td><td>A knowledge base over one or more knowledge sources</td></tr>
+                      <tr><td>Query plan</td><td>None, just the request</td><td>Planned by a model, or supplied by the caller</td></tr>
+                      <tr><td>Returns</td><td>Ranked documents shaped by the schema</td><td>A model-written answer or raw source content, with references and an activity log</td></tr>
+                      <tr><td>Region limits</td><td>None</td><td>Yes</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Ask one index until the questions outgrow it.</strong> A direct query is cheaper,
+                    faster and simpler; agentic retrieval spends model calls and latency on questions with several parts or a
+                    conversation behind them, which is the only place it pays.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Indexes, push and pull</div>
+                <div class="concept-title">An Index Holds JSON <span class="acro-exp">(JavaScript Object Notation)</span> Documents Under a Schema, Loaded Either by Pushing Them or by an Indexer That Pulls on a Schedule</div>
+                <div class="concept-desc">
+                  A <strong class="c-cyan">search index</strong> is the searchable copy of the content, held on the service apart
+                  from the source so that queries answer in milliseconds: a schema of fields, each with attributes that decide
+                  whether it is searchable, filterable, sortable, facetable, retrievable or the key, and documents that play the
+                  part of rows in a table. The service indexes JSON and nothing else, and content arrives two ways.
+                  <strong class="c-cyan">Push</strong> uploads JSON documents through the API, and it is the only choice for a
+                  source no indexer supports or for content that must match the source in real time.
+                  <strong class="c-cyan">Pull</strong> uses an <strong class="c-cyan">indexer</strong>, a crawler that reads one
+                  supported data source, maps its fields onto the index's and runs on demand or on a schedule as often as every
+                  five minutes; most sources offer change detection, so a later run picks up only what changed. An indexer has one
+                  data source, but many indexers can fill one index, and Microsoft's rule of thumb is an indexer for each pairing of
+                  source and index. Run privately on a Dedicated service, indexing gets one job per search unit, and those jobs share
+                  resources with queries, so heavy indexing can make queries throttle.
+                  <!-- fact: a search index is searchable content on the service, apart from the primary external data stores, which is necessary for millisecond response times; it is defined by a schema of fields with attributes searchable, filterable, sortable, facetable, key and retrievable; a search index equates to a table and documents are roughly equivalent to rows | source: Microsoft Learn, "Search indexes in Foundry IQ (Azure AI Search)", updated 2026-08-21, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Foundry IQ can only index JSON documents, uploaded directly by the push method or retrieved and serialized by the pull method, an indexer or logic app workflow; if there is no supported data source, or content and index must be synchronized in real time, push is the only option | source: Microsoft Learn, "What is Foundry IQ (Azure AI Search)?", updated 2026-11-09, fetched and read | checked: 2026-11 -->
+                  <!-- fact: an indexer is a crawler that extracts textual data from cloud data sources and populates a search index using field-to-field mappings; indexers run on demand or on a recurring schedule as often as every five minutes; most supported data sources provide change detection so later runs pick up the difference; an indexer has only one data source but an index can accept content from multiple sources; plan one indexer for every target index and data source combination; for private execution on eligible Dedicated services, one indexer job runs per search unit, and these jobs share resources with queries, so indexing can increase query throttling under load | source: Microsoft Learn, "Indexers in Foundry IQ (Azure AI Search)", updated 2026-11-09, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Pull when a source is supported, push when it is not or when seconds matter.</strong>
+                    An indexer's schedule and change detection are free maintenance; a push pipeline is code the team writes, runs
+                    and fixes, and earns that cost only where the indexer cannot reach or cannot run often enough.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Skillsets and integrated vectorization</div>
+                <div class="concept-title">A Skillset Makes Raw Files Searchable on the Way In, and a Vectorizer Turns Each Query Into a Vector With the Same Model</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">AI enrichment</strong> extends an indexer with a <strong class="c-cyan">skillset</strong>,
+                  the steps that make content searchable when its raw form is not: built-in skills, backed by Foundry Tools, for
+                  translation and language detection, entity recognition, key phrases, optical character recognition of printed and
+                  handwritten text, image analysis and embeddings, and custom skills that call the team's own code. The indexer
+                  cracks each document, the skills build up an enriched document as they run, and output field mappings carry the
+                  results into the index; enriched content is temporary unless an enrichment cache, in preview, or a knowledge store
+                  of blobs and tables in Azure Storage holds on to it. <strong class="c-cyan">Integrated vectorization</strong> is
+                  the same pipeline aimed at vector search: a chunking step, the Text Split skill, the Azure Content Understanding
+                  skill or a document parsing mode, sized for the embedding model's input limit, then an embedding skill, such as
+                  the Azure OpenAI one, so the service calls the model during indexing. At query time a
+                  <strong class="c-cyan">vectorizer</strong> defined on a vector field turns a text query into a vector on its own,
+                  and it must use the embedding model that encoded the content. Vectors only go one way, from text to numbers, which
+                  is why an index holds the readable fields beside them.
+                  <!-- fact: AI enrichment integrates with Foundry Tools to process content that isn't searchable in its raw form; built-in skills perform translation and language detection, entity recognition, key phrase extraction, OCR of printed and handwritten text, image analysis, text embeddings via Azure OpenAI and multimodal embeddings via Azure Vision; custom skills run external code; an enrichment pipeline is an indexer pipeline plus a skillset; enrichment starts when the indexer cracks documents, skills create an enriched document, and output field mappings set the path from enriched documents to an index; enriched content is temporary unless saved, an enrichment cache (preview) persists skill outputs for reuse, and output can optionally include a knowledge store of blobs and tables in Azure Storage | source: Microsoft Learn, "AI enrichment in Foundry IQ (Azure AI Search)", updated 2026-06-08, fetched and read | checked: 2026-11 -->
+                  <!-- fact: integrated vectorization adds vector encoding during indexer-driven indexing and during queries; chunking is necessary unless raw documents are small, to meet embedding models' token input requirements; the skillset uses a chunking strategy, the Text Split skill, the Azure Content Understanding skill or a document parsing mode, and an embedding skill such as AzureOpenAIEmbedding, a custom skill, the Azure Vision multimodal embeddings skill (preview) or the AML skill; a vectorizer defined in the index schema and assigned to a vector field converts a text query to a vector automatically at query time and must match the embedding model used to encode the content; vector conversions are one-way, which is why indexes contain both vector and nonvector fields | source: Microsoft Learn, "Integrated vector embedding in Foundry IQ (Azure AI Search)", updated 2026-11-23, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Change the embedding model and you rebuild the index.</strong> The vectorizer has to
+                    speak the model the content was encoded with, so a new embedding model means encoding every chunk again, not
+                    just pointing queries somewhere new.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Full-text, vector, hybrid and semantic ranking</div>
+                <div class="concept-title">Hybrid Search Runs Keyword and Vector Queries in One Request and Fuses the Lists, and the Semantic Ranker Reorders the Top</div>
+                <div class="concept-desc">
+                  Full-text search ranks with BM25 over an inverted index, and it is the one to trust for exact strings: product
+                  codes, specialist jargon and people's names. Vector search ranks by similarity, returning the k nearest neighbors
+                  of a query vector, and finds what is close in meaning with no word in common, across languages or between text and
+                  images; it costs nothing extra on any tier, though the embedding model bills for its own calls.
+                  <strong class="c-cyan">Hybrid search</strong> is one request carrying both a search string and vector queries:
+                  the two run in parallel, and Reciprocal Rank Fusion (RRF) merges their ranked lists into one. The
+                  <strong class="c-cyan">semantic ranker</strong> then adds a second ranking pass over the top of a BM25 or RRF
+                  result, with language models adapted from Microsoft Bing, and can return captions and answers to question-like
+                  queries; in preview it can also rewrite a query into up to ten variants. It is a premium feature billed by use,
+                  with free use on the free tier within its limits, and Microsoft names hybrid search with the semantic ranker, beside
+                  agentic retrieval, as the two strategies that produce the most relevant results.
+                  <!-- fact: hybrid search is a single query request with both search and vectorQueries parameters that runs full-text and vector search in parallel and merges results by Reciprocal Rank Fusion (RRF); full-text uses ranking functions such as BM25; product codes, highly specialized jargon and people's names perform better with keyword search because it can identify exact matches | source: Microsoft Learn, "Hybrid search using vectors and full-text search in Foundry IQ (Azure AI Search)", updated 2026-11-09, fetched and read | checked: 2026-11 -->
+                  <!-- fact: vector search matches on semantic or conceptual likeness, multilingual content and multiple content types such as text and images, and returns the requested k nearest neighbors (kNN); it is available in all regions and on all tiers at no extra charge, though generating embeddings might incur charges from the model provider | source: Microsoft Learn, "Vector search in Foundry IQ (Azure AI Search)", updated 2026-08-05, fetched and read | checked: 2026-11 -->
+                  <!-- fact: semantic ranker adds secondary ranking over an initial BM25-ranked or RRF-ranked result using multilingual deep learning models adapted from Microsoft Bing; it returns captions and optionally answers, and query rewrite (preview) creates up to 10 variants of a query; it is a premium feature billed by usage, usable for free within the free tier's service limits | source: Microsoft Learn, "Semantic ranking in Foundry IQ (Azure AI Search)", updated 2026-08-05, fetched and read | checked: 2026-11 -->
+                  <!-- fact: the two main strategies for highly relevant results are hybrid search with semantic ranker and agentic retrieval with LLM-based query planning and answer synthesis | source: Microsoft Learn, "Relevance in Foundry IQ (Azure AI Search)", updated 2026-11-09, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Query</th><th>Matches on</th><th>Ranked by</th><th>Best at</th></tr></thead>
+                    <tbody>
+                      <tr><td>Full-text</td><td>Terms in an inverted index</td><td>BM25</td><td>Exact strings: codes, jargon, names</td></tr>
+                      <tr><td>Vector</td><td>Closeness of embeddings</td><td>The k nearest neighbors</td><td>Meaning without shared words, across languages and media</td></tr>
+                      <tr><td>Hybrid</td><td>Both, in one request</td><td>RRF over both lists</td><td>Grounding a model, where neither alone is enough</td></tr>
+                      <tr><td>Semantic ranker</td><td>The top results of a text-bearing query</td><td>Language models adapted from Bing</td><td>Putting the best few first, with captions and answers</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Default to hybrid search with the semantic ranker.</strong> Keyword search alone misses
+                    paraphrase and vector search alone misses the part number; fusing the two and reranking the top is the
+                    combination Microsoft's own relevance guidance starts from.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Keys, roles and document-level access</div>
+                <div class="concept-title">Keys Are the Default and Roles the Recommendation, and Per-Document Permissions Can Come From the Source</div>
+                <div class="concept-desc">
+                  Key-based authentication is on when a service is created, and Microsoft calls it not the most secure option. A
+                  service has two <strong class="c-cyan">admin keys</strong>, primary and secondary, each with full read-write access
+                  to the data plane, so one can be regenerated while the other carries traffic, and up to 50
+                  <strong class="c-cyan">query keys</strong>, read-only and confined to an index's documents. Role-based access through
+                  Entra ID is the recommendation, and its data roles work only once it is enabled on the service: Owner, Contributor
+                  and Reader govern the control plane; Search Service Contributor manages the service and creates indexes, indexers,
+                  skillsets and knowledge bases; Search Index Data Contributor loads documents, queries and retrieves; and Search
+                  Index Data Reader queries and retrieves only. Owner, Contributor and Search Service Contributor can read the admin
+                  keys, and with them full data-plane access, so Microsoft says to grant those roles only to trusted people. Below
+                  the index, results can be trimmed per user by security filters the application writes into each query, or by
+                  permissions the indexer carries over from the source.
+                  <span class="volatile" data-checked="2026-11">SharePoint's access lists, Azure Data Lake Storage Gen2's access
+                  lists and role scopes, and Blob container role scopes are generally available as source permissions; Microsoft
+                  Purview sensitivity labels are in preview.</span>
+                  <!-- fact: key-based authentication is the default when a service is created but not the most secure option, and Microsoft recommends replacing it with role-based access; there are two admin keys, primary and secondary, with full read-write access for all data plane operations, individually regenerated so one key can be rolled over while the other keeps access; one query key is generated with the service and up to 50 can exist, read-only and scoped to the documents collection of a search index | source: Microsoft Learn, "Connect to Foundry IQ (Azure AI Search) using keys", updated 2026-11-09, fetched and read | checked: 2026-11 -->
+                  <!-- fact: role-based access through Microsoft Entra ID is optional but recommended, and data plane roles require role-based access to be enabled; Owner, Contributor and Reader are control plane roles; Search Service Contributor has full control plane access with data plane access limited to object management, creating indexes, indexers, skillsets and knowledge bases; Search Index Data Contributor can load documents, query indexes and retrieve from knowledge bases; Search Index Data Reader can query indexes and retrieve from knowledge bases; Owner, Contributor and Search Service Contributor can retrieve admin keys, which provide full read-write access to the data plane, so these roles should be granted only to trusted users | source: Microsoft Learn, "Connect to Foundry IQ (Azure AI Search) using roles", updated 2026-11-25, fetched and read | checked: 2026-11 -->
+                  <!-- fact: approaches to document-level access control include security filters, where the application passes a user or group identity as a string into a query filter; SharePoint ACL ingestion and query-time permission filtering, ADLS Gen2 ACL and RBAC scopes and standard Blob container RBAC scopes are generally available in the 2026-10-01 data plane REST API; Microsoft Purview sensitivity label enforcement remains in preview | source: Microsoft Learn, "Document-level access control in Foundry IQ (Azure AI Search)", updated 2026-11-23, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Turn keys off once roles are in place.</strong> An admin key is a password with no
+                    owner, and every role allowed to read it holds full data access through it; with roles alone, each caller's
+                    access is one an audit can name.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Pricing models and built-in protections</div>
+                <div class="concept-title">Dedicated Capacity Is Bought in Search Units, Serverless Bills by Use, and Encryption Is On Without Being Asked</div>
+                <div class="concept-desc">
+                  A service is created on one of two pricing models. <strong class="c-cyan">Dedicated</strong> is fixed capacity in
+                  search units, billed by the hour at the chosen tier's rate, with replicas for query throughput and availability and
+                  partitions for storage and indexing capacity. <strong class="c-cyan">Serverless</strong> has no capacity to
+                  configure: it bills compute units for the work done and indexed storage by the gigabyte each month, and suits
+                  bursty or unpredictable load. The units are not interchangeable, so a search-unit estimate says nothing about a
+                  serverless bill.
+                  <span class="volatile" data-checked="2026-11">Serverless billing began on 13 September 2026; a serverless service
+                  cannot move to or from another tier, and it offers neither private indexer execution nor outbound shared private
+                  links.</span>
+                  Underneath both, Microsoft runs the protections without configuration: TLS <span class="acro-exp">(Transport Layer Security)</span> 1.2 or 1.3 on every connection, with
+                  earlier versions refused; AES-256 encryption at rest with Microsoft's keys on every tier, to which customer-managed
+                  keys add a second layer; confidential computing for data in use, at extra cost, in fewer regions and with fewer
+                  features; and data stored and processed within the chosen region's geography.
+                  <!-- fact: there are two pricing models: Dedicated, fixed capacity via Search Units with an hourly rate based on the service tier, where replicas provide query throughput and high availability and partitions define storage and indexing capacity; and Serverless, consumption-based, measured by Compute Units and indexed storage in GB per month, for infrequent, bursty or highly variable workloads, with no replicas, partitions or search units to configure; SUs and CUs are not the same and can't be used interchangeably; billing for the Serverless tier began on September 13, 2026; Serverless doesn't support migration to or from other pricing tiers, private indexer execution or outbound shared private links | source: Microsoft Learn, "Choose a pricing model and service tier in Foundry IQ (Azure AI Search)", updated 2026-11-24, fetched and read | checked: 2026-11 -->
+                  <!-- fact: all connections use TLS 1.2 or 1.3 and earlier versions aren't supported; data at rest is encrypted with 256-bit AES using Microsoft-managed keys on all tiers in all regions, FIPS 140-2 compliant, and customer-managed keys add a second encryption layer; confidential computing protects data in use, with limited regional availability, restricted features and increased cost; data is stored and processed within the Azure geography of the chosen region | source: Microsoft Learn, "Data, privacy, and built-in protections in Foundry IQ (Azure AI Search)", updated 2026-02-24, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Choose the pricing model as if it were permanent.</strong> A serverless service cannot be
+                    moved to a dedicated tier later, and it gives up private indexer execution and outbound shared private links, so
+                    a workload whose indexers must reach private sources starts on Dedicated.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- ── TOPIC: AZURE HIERARCHY & GOVERNANCE ──────────────────────── -->
           <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
