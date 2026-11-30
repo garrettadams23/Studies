@@ -6426,6 +6426,173 @@ az account set <span class="var">--subscription</span> <span class="str">"Prod"<
             </div>
           </div>
 
+          <!-- ── TOPIC: FOUNDRY AGENT SERVICE ──────────────────────────────── -->
+          <div class="topic" data-reviewed="2026-11">
+            <div class="topic-header">
+              <span class="topic-icon">🕹️</span>
+              <span class="topic-name">Foundry Agent Service — Prompt, Voice and Hosted Agents, Conversations, Toolboxes, Memory &amp; Agent Identity</span>
+              <span class="topic-badge">Azure • AI</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">Agent types</div>
+                <div class="concept-title">Three Kinds of Agent Trade Control for Upkeep: a Prompt Agent Is Configuration, a Hosted Agent Is Your Container</div>
+                <div class="concept-desc">
+                  The <strong class="c-cyan">Foundry Agent Service</strong> runs AI <span class="acro-exp">(Artificial Intelligence)</span> agents on Microsoft Foundry, from pure
+                  configuration to full code. A <strong class="c-cyan">prompt agent</strong> is instructions, a model and tools,
+                  authored in the portal or defined through the SDK <span class="acro-exp">(Software Development Kit)</span>, REST <span class="acro-exp">(Representational State Transfer)</span> or the Azure Developer CLI <span class="acro-exp">(Command Line Interface)</span> so it can live in a pipeline;
+                  Foundry runs it, with no code or containers to maintain, and for multi-step tool, skill, file and command work an
+                  agent can opt into the Microsoft Copilot harness, in preview, which Foundry also runs. A <strong class="c-cyan">voice-based
+                  prompt agent</strong> holds real-time spoken conversations over a WebSocket, with Voice Live handling speech
+                  recognition, turn taking and synthesis. A <strong class="c-cyan">hosted agent</strong> is the team's own code,
+                  written with Microsoft Agent Framework, LangGraph, the OpenAI Agents SDK, the Anthropic Agent SDK or no
+                  framework at all, shipped as a container image or as a .zip of source that Foundry builds; Foundry gives it a managed
+                  endpoint, autoscaling, session state, observability and a dedicated Microsoft Entra agent identity, and bills the
+                  container compute on top of inference and tools. Agent code that runs elsewhere can skip the agent resource and
+                  call the Responses API <span class="acro-exp">(Application Programming Interface)</span> directly, an <strong class="c-cyan">ephemeral agent</strong> defined in the application
+                  itself, which keeps Foundry's models, tools and governance but cannot use the Copilot harness or the prompt-agent
+                  optimizer, since both need a saved agent version.
+                  <!-- fact: Foundry Agent Service is a managed platform for building, deploying and scaling AI agents with three agent types: prompt agents, defined by instructions, model and tools in the portal or programmatically with SDKs or REST API, or with the Azure Developer CLI, which Foundry runs with no code or infrastructure, optionally with the Microsoft Copilot harness (preview) for multi-step tool, skill, file or command workflows; voice-based prompt agents, real-time voice agents whose orchestration Foundry manages, connected through Voice Live over a real-time WebSocket; and hosted agents, code built with Agent Framework, LangGraph, the OpenAI Agents SDK, the Anthropic Agent SDK or custom code, shipped as a container image or a .zip file Foundry builds, run with a managed endpoint, automatic scaling, a dedicated Microsoft Entra identity, session-level state persistence and observability; hosted agents cost per-call inference, tool usage and container compute; calling the Responses API directly builds an ephemeral agent whose definition lives in application code, which doesn't support the Copilot harness or the prompt-agent optimizer because both need a saved prompt agent version; voice agents are generally available with some features in preview | source: Microsoft Learn, "Agents in Microsoft Foundry", updated 2026-10-26, fetched and read | checked: 2026-11 -->
+                  <!-- fact: hosted agents are packaged as a container image pushed to Azure Container Registry; at deployment Agent Service pulls the image, assigns a dedicated Microsoft Entra ID agent identity and exposes a dedicated endpoint, provisions compute per session, and handles scaling, session state, observability and lifecycle; they suit bringing your own code or framework, custom protocols, control of CPU and memory, stateful workloads and long-lived work | source: Microsoft Learn, "What are hosted agents?", updated 2026-11-16, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Kind</th><th>You write</th><th>Foundry runs</th><th>Fits</th></tr></thead>
+                    <tbody>
+                      <tr><td>Prompt agent</td><td>Instructions, a model and tools</td><td>Everything</td><td>A fast start, and production agents with no custom orchestration</td></tr>
+                      <tr><td>Voice-based prompt agent</td><td>The same, plus audio settings and a greeting</td><td>Everything, voice orchestration included</td><td>Spoken, low-latency conversations</td></tr>
+                      <tr><td>Hosted agent</td><td>Your own agent code, in a container</td><td>The endpoint, scaling, state and identity</td><td>Custom code, orchestration or protocols</td></tr>
+                      <tr><td>Ephemeral agent</td><td>The definition, inside your application</td><td>Models and tools, call by call</td><td>Agent logic that ships and versions with the app</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Start with a prompt agent and move to code when it binds.</strong> A prompt agent has
+                    nothing to patch or scale; a hosted agent buys control with a container the team now owns, and that trade is
+                    worth making only when configuration has run out.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Agents, conversations and responses</div>
+                <div class="concept-title">A Response Runs the Work, a Conversation Keeps the History, and an Agent Is the Versioned Definition Both Reuse</div>
+                <div class="concept-desc">
+                  The runtime has three parts. A <strong class="c-cyan">response</strong> is one unit of execution, a model or an
+                  agent run against input, producing output items, and every interaction needs one.
+                  A <strong class="c-cyan">conversation</strong> keeps input and output items on the server so later turns have their
+                  history; without one, an application carries context by pointing at a stored response or sending earlier items
+                  again. An <strong class="c-cyan">agent</strong> is a persisted definition, model, instructions, tools and
+                  controls, stored as a named asset with an <strong class="c-cyan">agent version</strong> for each change, for
+                  behavior that many requests share. Microsoft's advice is to start with a response and add an agent for reusable
+                  behavior, a conversation for history, or both; streaming and background mode change how a response arrives, not
+                  how the three relate. Function calling follows the same loop: the agent's definition describes each function's
+                  name, parameters and purpose, the model asks for a call, the application runs it and submits the output, and the
+                  agent finishes its answer. Function definitions are set through the SDK or REST, since the portal can run such an
+                  agent but not edit its functions, and a run expires ten minutes after it starts, so outputs have to come back
+                  before then.
+                  <!-- fact: Foundry Agent Service uses three runtime components: an agent supplies a reusable model, instructions and tools; a conversation persists input and output items across turns; a response runs a model or agent against input and produces output items, and every interaction needs one; start with a response and add an agent for reusable behavior, a conversation for persisted history, or both; without a conversation the application can reference a previous stored response or resend earlier items; streaming and background mode change how the application receives a response, not the relationship among the components; an agent is a persisted orchestration definition stored as a named, versioned asset | source: Microsoft Learn, "Build with agents, conversations, and responses", updated 2026-11-18, fetched and read | checked: 2026-11 -->
+                  <!-- fact: function calling lets an agent's model request that the app call a defined function, whose name, parameters and description are declared; the app executes it and returns the output; runs expire 10 minutes after creation, so tool outputs must be submitted before then; the portal can run agents with function tools but doesn't support adding, removing or updating function definitions, which use the SDK or REST API; the Microsoft Copilot harness rejects strict set to true | source: Microsoft Learn, "Use function calling with Microsoft Foundry agents", updated 2026-10-15, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Answer a function call inside ten minutes.</strong> A tool that waits on a person or a
+                    slow system belongs behind a quick acknowledgement, because a run that expires leaves the conversation with a
+                    question and no answer.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Tools, toolboxes and MCP <span class="acro-exp">(Model Context Protocol)</span></div>
+                <div class="concept-title">A Toolbox Publishes Tools Once Behind One MCP Endpoint, and a Remote MCP Server's Words Are Untrusted Input</div>
+                <div class="concept-desc">
+                  Agents reach the world through tools: built-in ones such as web search, file search, a code interpreter and
+                  memory, and custom ones from functions, OpenAPI specifications and MCP servers. Wired agent by agent, each tool brings its own
+                  credentials and its own governance, so a <strong class="c-cyan">toolbox</strong> curates a set once, with its
+                  credentials held centrally, versions and access control, and publishes it as a single MCP-compatible endpoint
+                  that agents on any framework or runtime consume; tool search lets an agent find the right one among hundreds.
+                  The <strong class="c-cyan">MCP tool</strong> connects an agent to a remote MCP server, with a require_approval
+                  setting that makes each call wait for a person to check the server, tool and arguments, and an allowed_tools
+                  list, where an empty list allows every tool the server offers, not none. Microsoft's guidance is to treat tool
+                  descriptions, annotations and results from remote servers as untrusted input that can carry indirect prompt
+                  injection, to require approval for tools that write data or change resources, to log approvals and calls, and to
+                  prefer servers run by the service provider itself over proxies. A private MCP server takes private networking
+                  and a dedicated subnet delegated to Microsoft.App/environments, with the server on Azure Container Apps behind
+                  internal-only ingress, and creating a project connection for an MCP server's credentials takes Foundry Project
+                  Manager.
+                  <!-- fact: Toolbox lets organizations define a curated set of tools once and expose them through a single MCP-compatible endpoint consumed across frameworks and runtimes, with centralized credential management, governance, observability, access control and versioning, and tool search helps agents find relevant tools among hundreds; its lifecycle pillars are Build, Discover, Consume and Govern | source: Microsoft Learn, "What is Toolbox in Foundry?", updated 2026-10-26, fetched and read | checked: 2026-11 -->
+                  <!-- fact: the MCP tool connects Foundry agents to remote MCP servers; require_approval set to always makes each call wait for review of the server, tool and arguments; an empty allowed_tools list allows all tools exposed by the server, not zero; tool descriptions, annotations and results from remote MCP servers are untrusted input that can contain indirect prompt injection, approval should be required for high-risk operations such as tools that write data or change resources, approvals and tool calls should be logged, and servers hosted by trusted service providers themselves are preferred over proxies; private MCP endpoints need private networking and a dedicated MCP subnet delegated to Microsoft.App/environments with the server on Azure Container Apps with internal-only ingress; creating a project connection for MCP authentication needs the Foundry Project Manager role, and creating and testing agents needs Foundry User | source: Microsoft Learn, "Connect agents to Model Context Protocol servers", updated 2026-11-17, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Foundry offers built-in tools such as web search, file search, code interpreter and memory, and custom tools through functions, OpenAPI specs and MCP servers; a toolbox groups tools into a single reusable unit behind one managed MCP-compatible endpoint that centralizes authentication, governance and versioning, where a new version is tested and then promoted to default | source: Microsoft Learn, "Agents in Microsoft Foundry", updated 2026-10-26, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">List the tools an agent may call.</strong> An empty allowed_tools list hands the agent
+                    everything a remote server offers today and anything it adds tomorrow; naming the tools, and requiring approval
+                    for those that write, is the least privilege the MCP tool can express.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Memory and workflows</div>
+                <div class="concept-title">Memory Distils What a User Said Into a Store That Outlives the Session, and Workflows Leave Foundry for Agent Framework</div>
+                <div class="concept-desc">
+                  A conversation is short-term memory, the context of one session. <strong class="c-cyan">Memory</strong> in the
+                  Agent Service, in preview, is the long-term kind: a managed memory store into which the service extracts what
+                  matters from conversations, preferences, facts and summaries such as an allergy to dairy, where a model
+                  folds duplicates together and resolves conflicting facts, a new allergy for instance, and from which it retrieves the relevant
+                  items when the agent needs them, so an agent can carry a user's context across sessions and devices. The latest
+                  preview adds operations on individual memory items and a default retention time for new stores. Multi-agent
+                  orchestration had a visual home in Foundry: <strong class="c-cyan">workflows</strong>, declarative sequences
+                  built from templates for sequential hand-offs, group chat and human-in-the-loop approvals.
+                  <span class="volatile" data-checked="2026-11">Microsoft is retiring Foundry's workflows on 1 December 2026, and
+                  directs new orchestration to Microsoft Agent Framework, which a hosted agent can run.</span>
+                  <!-- fact: Memory (preview) in Foundry Agent Service is managed long-term memory, retaining distilled knowledge across sessions in memory stores, while short-term memory tracks the current session's conversation and context, which agent orchestration frameworks typically manage; it works by extraction of key information such as preferences, facts and summaries, consolidation that uses LLMs to merge similar or duplicate topics and resolves conflicting facts such as a new allergy, and retrieval of the most relevant memories; the latest preview adds memory item operations to create, read, update, list and delete records and store-level default retention, including a default TTL for new memory stores | source: Microsoft Learn, "Memory in Microsoft Foundry Agent Service (preview)", updated 2026-06-02, fetched and read | checked: 2026-11 -->
+                  <!-- fact: workflows are UI-based tools in Foundry for declarative, predefined sequences that orchestrate agents and business logic, with templates for human in the loop, sequential and group chat patterns; Microsoft Foundry is retiring workflows on December 1, 2026, and new workflows should use Microsoft Agent Framework, with a migration guide for existing ones | source: Microsoft Learn, "Build a workflow in Microsoft Foundry (Preview)", updated 2026-07-31, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Decide what an agent may remember before it remembers it.</strong> A memory store keeps
+                    what users say across sessions by design, so what goes in it, and how long it stays, is a data protection
+                    decision as much as a feature.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Agent identity</div>
+                <div class="concept-title">Each Agent Gets Its Own Entra Identity, Born With No Access, So Every Permission Is One Someone Granted</div>
+                <div class="concept-desc">
+                  Foundry provisions and manages a Microsoft Entra <strong class="c-cyan">agent identity</strong> for its agents,
+                  the identity type Entra keeps for AI agents, and it serves two needs: administrators can inventory agents, apply
+                  policy and audit what they do, and an agent can authenticate to downstream systems such as Azure Storage without
+                  a secret embedded in a prompt, the code or a connection string. Creating an agent provisions an
+                  <strong class="c-cyan">agent identity blueprint</strong>, the parent object and governing template, with the identity for
+                  the agent's default instance; Foundry puts a federated credential on the blueprint that trusts a Microsoft
+                  first-party application, and older agents keep the shared project identity. A new agent identity starts with no
+                  permissions, because Foundry assigns it no roles: access is granted on each downstream service in that
+                  service's own model, Azure RBAC <span class="acro-exp">(Role-Based Access Control)</span>, a data-plane role such as one on an Azure Cosmos DB database, which is not an Azure role
+                  assignment, or application permissions. At run time Agent Service trades the blueprint's credential for a token
+                  for the agent, then for one scoped to the downstream resource, which checks the agent's role assignments; a tool
+                  call runs on the agent's own authority, or delegated, on behalf of a signed-in user who then needs access too.
+                  Hosted-agent code gets tokens only for its own agent, from a token service outside its sandbox, and cannot reach
+                  the project's managed identity, and voice-based agents use the same identity for their tools.
+                  <span class="xref">Agents in Microsoft 365 — The Agent Registry, Entra Agent ID &amp; Who Answers for an Agent</span>
+                  covers the Microsoft 365 side of the same identity.
+                  <!-- fact: Foundry uses Microsoft Entra ID agent identities for management and governance, letting administrators inventory agents, apply policies and audit activity, and for tool authentication to downstream systems such as Azure Storage without embedding secrets in prompts, code or connection strings; an agent identity blueprint models the agent and is the parent object and governing template for its agent identities; creating an agent provisions a unique agent blueprint and the identity for its default instance, and Foundry provisions on the blueprint a federated identity credential that trusts a Microsoft-managed first-party application; the shared project identity remains available for legacy agents; a newly created agent identity starts without resource permissions, Foundry doesn't automatically assign RBAC roles, and access is granted through the target service's authorization model: Azure RBAC, service-specific data-plane roles such as Azure Cosmos DB data-plane roles, which aren't Azure RBAC role assignments, or application permissions or app roles; the runtime token exchange runs blueprint authentication, agent identity token issuance, a scoped token request for the downstream audience and the authenticated tool call, where the resource checks the agent identity's RBAC role assignments; application-only access acts under the agent's own authority, delegated access acts on behalf of the signed-in user, who needs access to the resource; hosted-agent code obtains tokens for its own agent identity through a token service outside its VM-isolated sandbox, and the project managed identity isn't available to it; the same identity model applies to text-based and voice-based prompt agents | source: Microsoft Learn, "Agent identity concepts in Microsoft Foundry", updated 2026-10-28, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Grant each permission to the agent itself.</strong> An agent identity starts empty for a
+                    reason: every role it holds is a decision someone made and an audit can find, where an agent running on its
+                    builder's access inherits everything that person can reach.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- ── TOPIC: AZURE HIERARCHY & GOVERNANCE ──────────────────────── -->
           <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
