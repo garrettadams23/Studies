@@ -10973,6 +10973,184 @@ az vm run-command invoke --name web01 -g rg-prod --command-id RunPowerShellScrip
             </div>
           </div>
 
+          <!-- ── TOPIC: FABRIC LIFECYCLE MANAGEMENT ───────────────────── -->
+          <div class="topic" data-reviewed="2026-11">
+            <div class="topic-header">
+              <span class="topic-icon">🔁</span>
+              <span class="topic-name">Fabric Lifecycle Management — Git Integration, Deployment Pipelines, Deployment Rules &amp; Database Projects</span>
+              <span class="topic-badge">Azure • Data</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">Git integration</div>
+                <div class="concept-title">Git Integration Connects a Workspace to One Branch, and Commit and Update Move Changes Each Way</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Git integration</strong> connects a whole workspace, folders included, to one branch and
+                  folder of a repository in Azure DevOps, GitHub or GitHub Enterprise, cloud versions only, once a tenant admin has
+                  turned it on. Item types it does not support are ignored rather than deleted. Connecting, syncing and disconnecting
+                  are the Admin's work. On the first sync, if one side is empty the other's content is copied to it; if both hold
+                  content, someone chooses. A <strong class="c-cyan">commit</strong> exports the workspace and overwrites the branch,
+                  and an <strong class="c-cyan">update</strong> imports the branch and overwrites the workspace, which Fabric asks to
+                  confirm, because a branch can be restored to an earlier commit and a workspace cannot. Each item then shows a Git
+                  status: synced, conflict, uncommitted changes, update required, or unsupported. A commit can pick which changed
+                  items to send, but an update always brings in the whole branch at its newest commit; commits wait until incoming
+                  changes are taken in, and an item changed on both sides blocks the update until the conflict is resolved.
+                  Contributors and above with write permission on every item can commit and update, as far as their Git permissions
+                  allow, and Viewers see nothing of Git at all. Each person's Git connection is their own, and Fabric's sign-in has to
+                  be at least as strong as Git's, multifactor included. Commits have size limits: 50 MB at once to GitHub, and to Azure
+                  DevOps 25 MB through a service principal or 125 MB through a user's own sign-in.
+                  <span class="volatile" data-checked="2026-11">From 28 February 2027, people without read and write permission on a
+                  workspace's items cannot use Git integration, and some of the item types it supports are still in preview.</span>
+                  <!-- fact: Git integration is at the workspace level, preserving the workspace structure including subfolders; supported providers are Azure DevOps, GitHub and GitHub Enterprise, cloud-based only; unsupported items in a connected workspace or Git directory are ignored, not saved, synced or deleted; some supported items are in preview | source: Microsoft Learn, "What is Microsoft Fabric Git integration?", updated 2026-11-24, fetched and read | checked: 2026-11 -->
+                  <!-- fact: the tenant administrator must enable Git integration; only Admin can connect, sync and disconnect a workspace; at the initial sync, if one side is empty the content is copied from the nonempty side, and if both have content the user chooses whether to commit the workspace, overwriting Git, or update the workspace from Git, overwriting the workspace, which asks for confirmation because a Git branch can be restored while a workspace can't; item statuses are synced, conflict, unsupported, uncommitted changes, update required, and identical but needing an update to the last commit; commits can select items, are disabled while the branch has changes not yet updated, and update always syncs the entire branch to the most recent commit, disabled while an item changed in both places is in conflict; commit and update need Contributor with write permission on all items, and Viewers can't see Git information; the Git connection is per user; Fabric authentication must be at least as strong as Git's, including multifactor authentication; commit limits are 25 MB with the Azure DevOps connector and a service principal, 125 MB with the default single sign-on user account, and 50 MB combined per commit on GitHub; from February 28, 2027 users without read-write permissions on workspace items can't use Git integration | source: Microsoft Learn, "Basic concepts in Git integration", updated 2026-06-15, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Operation</th><th>Workspace role needed</th></tr></thead>
+                    <tbody>
+                      <tr><td>Connect, sync or disconnect</td><td>Admin</td></tr>
+                      <tr><td>Switch the connected branch, or create a branch from Fabric</td><td>Admin; Members and Contributors with write permission on every item, when a workspace setting allows it</td></tr>
+                      <tr><td>Commit and update</td><td>Contributor or above, with write permission on every item</td></tr>
+                      <tr><td>Branch out to another workspace</td><td>Contributor or above</td></tr>
+                      <tr><td>See the Git status and connection</td><td>Contributor or above; Viewers see none of it</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">When both sides hold work, commit before you update.</strong> A branch can be rolled back to
+                    an earlier commit; a workspace overwritten by an update cannot, so the first sync should send the workspace to Git
+                    and not the other way round.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Branches and release patterns</div>
+                <div class="concept-title">Each Developer Branches Out to a Workspace of Their Own, and Four Patterns Carry the Work Toward Production</div>
+                <div class="concept-desc">
+                  Developers need an isolated place to work, and in Fabric that place is a workspace.
+                  <strong class="c-cyan">Branch out to another workspace</strong>, open to Contributors and above, creates a new
+                  workspace, or reuses one, connected to a new branch made from the source workspace's last commit. Checking out a new
+                  branch instead moves the current workspace's connection to a branch made from its last synced commit without
+                  changing its content, and switching branch overwrites every item in the workspace with the chosen branch's content. A
+                  workspace holding hundreds of items is better split across several workspaces and branches, or across folders on one
+                  branch. Microsoft describes four ways to carry work to production. In the first, every stage has its own branch,
+                  Dev, Test and Prod, pull requests promote changes between them, and each workspace takes its definitions from its
+                  branch through Git integration, the <strong class="c-cyan">fabric-cicd</strong> library or the Fabric REST <span class="acro-exp">(Representational State Transfer)</span> API <span class="acro-exp">(Application Programming Interface)</span>. In the
+                  second, developers work on a Dev branch, Main holds only what is chosen for release, and a release tag on Main starts a
+                  GitHub Actions workflow or an Azure DevOps pipeline that deploys the same commit to Test and, once approved, to Prod;
+                  those two workspaces are not connected to Git. In the third, Git reaches only the development stage and deployment
+                  pipelines carry content from Dev to Test to Prod. The fourth is for software vendors with a workspace per customer,
+                  sometimes thousands of them. A <strong class="c-cyan">variable library</strong> serves every pattern, holding the
+                  values that differ by stage as configuration in code.
+                  <span class="volatile" data-checked="2026-11">A deployment plan, in preview, sets the order in which items deploy and
+                  runs actions before and after them, attached to a deployment by Git integration, deployment pipelines or the
+                  API.</span>
+                  <!-- fact: Branch out to another workspace (contributor and above) creates a new branched workspace, or switches an existing branched workspace, to a new Git branch created from the last commit of the source workspace; Checkout new branch creates a branch from the last synced commit and changes the Git connection without changing workspace content; Switch branch syncs the workspace with another branch and overrides all items with its content; a workspace with hundreds of items should be split into smaller sets in separate workspaces linked to different branches, or one branch organized into folders | source: Microsoft Learn, "Basic concepts in Git integration", updated 2026-06-15, fetched and read | checked: 2026-11 -->
+                  <!-- fact: developers working with source control need an isolated environment, in Fabric a workspace; option 1 deploys from per-stage Git branches Dev, Test and Prod, with pull requests promoting changes and deployment by Git integration, fabric-cicd or Fabric Items APIs; option 2 has developers on a Dev branch connected to the Dev workspace and Main as the release branch, where a release tag triggers a GitHub Actions workflow or Azure DevOps pipeline deploying the tagged commit to Test and, after validation and approval, to Prod, workspaces not connected to Git; option 3 connects Git only to the dev stage and uses Fabric deployment pipelines between Dev, Test and Prod; option 4 is for ISVs with a workspace per customer, up to several hundred or thousands | source: Microsoft Learn, "Choose the best Fabric CI/CD workflow option for you", updated 2026-10-18, fetched and read | checked: 2026-11 -->
+                  <!-- fact: the variable library is configuration as code with per-stage value sets; a deployment plan controls the order in which items deploy and runs actions before and after they deploy, is saved as an item and attached to a deployment that Git integration, deployment pipelines or the REST APIs perform, and is in preview | source: Microsoft Learn, "What is CI/CD in Microsoft Fabric?", updated 2026-10-25, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Pattern</th><th>Where Git reaches</th><th>How a change moves on</th></tr></thead>
+                    <tbody>
+                      <tr><td>Per-stage branches</td><td>Every stage, each with its own branch</td><td>Pull requests between branches; each workspace deploys from its branch</td></tr>
+                      <tr><td>Release commit</td><td>Development, and Main as the release branch</td><td>A tag on Main deploys one commit to Test, then Prod</td></tr>
+                      <tr><td>Deployment pipelines</td><td>Development only</td><td>Deployment pipelines copy Dev to Test to Prod</td></tr>
+                      <tr><td>Software vendors</td><td>Per the vendor's design</td><td>One workspace per customer, deployed in bulk</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Choose the pattern by where Git stops.</strong> In the first two, every stage is deployed
+                    from definitions in Git, so production can be rebuilt from a commit; with deployment pipelines Git stops at
+                    development, and the later stages hold copies.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Deployment pipelines</div>
+                <div class="concept-title">A Deployment Pipeline Copies Definitions Stage to Stage, Never the Data, and Rules Repoint What Each Stage Reads</div>
+                <div class="concept-desc">
+                  A <strong class="c-cyan">deployment pipeline</strong> has two to 10 stages, three to begin with, Development, Test
+                  and Production, each a workspace. Deploying copies the chosen items' definitions to the next stage and overwrites the
+                  item each one is paired with there, leaving that item's ID, URL <span class="acro-exp">(Uniform Resource Locator)</span> and permissions as they were; the data itself is not
+                  copied, so a semantic model needs a refresh once it arrives. <strong class="c-cyan">Pairing</strong> decides what is
+                  overwritten. Items pair when a workspace is assigned to a stage, or when content with no partner is deployed and its
+                  copy is created paired, and a pair survives renaming; but an item added to a workspace after the assignment is not
+                  paired, and an unpaired item with the same name and type gets a duplicate beside it on deployment rather than an
+                  overwrite. If the next stage has no workspace, the first deployment creates one on the capacity and copies the content
+                  into it only when the deployer has permission. <strong class="c-cyan">Deployment rules</strong> let each stage
+                  differ: a data source rule points a semantic model, a Gen1 dataflow, a paginated report or a mirrored database at
+                  another source of the same type, a parameter rule changes a semantic model's or a Gen1 dataflow's parameters, and a
+                  default lakehouse rule gives a notebook another default lakehouse. A rule is set in the stage it applies to, takes
+                  effect at the next deployment into that stage, and only the item's owner can set a data source rule.
+                  <span class="volatile" data-checked="2026-11">Since 12 February 2026, deployment pipelines no longer support semantic
+                  models that were not upgraded to enhanced metadata, and the pipelines' new interface is in preview.</span>
+                  <!-- fact: a deployment pipeline has two to 10 stages, with three default stages, Development, Test and Production, as a starting point; pairing associates an item in one stage with the same item in the adjacent stage when a workspace is assigned to a stage or when unpaired content is deployed in a clean deploy; unpaired items with the same name, type and folder don't overwrite, and a duplicate copy is created and paired instead; paired items stay paired when renamed; items added after the workspace is assigned aren't automatically paired; beginning February 12, 2026, deployment pipelines retire support for semantic models not upgraded to Enhanced Metadata; the new pipeline interface is in preview | source: Microsoft Learn, "Introduction to deployment pipelines", updated 2026-11-24, fetched and read | checked: 2026-11 -->
+                  <!-- fact: deployment overwrites the content of existing paired items in the target stage while the item's ID, URL and permissions remain unchanged; data isn't copied from one stage to another, so semantic models must be refreshed after deployment; on the first deployment to an empty stage a new workspace is created on the capacity, and the content is copied only if the user has permissions | source: Microsoft Learn, "The deployment pipelines process", updated 2026-09-24, fetched and read | checked: 2026-11 -->
+                  <!-- fact: deployment rules are defined in the target stage and apply when content is next deployed to it; data source rules exist for dataflow gen1, semantic models, paginated reports and mirrored databases, parameter rules for dataflow gen1 and semantic models, and default lakehouse rules for notebooks; data source rules only change to a data source of the same type, and are unavailable to users who aren't the item's owner | source: Microsoft Learn, "Create deployment rules", updated 2026-09-01, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Item</th><th>Data source rule</th><th>Parameter rule</th><th>Default lakehouse rule</th></tr></thead>
+                    <tbody>
+                      <tr><td>Semantic model</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+                      <tr><td>Gen1 dataflow</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+                      <tr><td>Paginated report</td><td>Yes</td><td>No</td><td>No</td></tr>
+                      <tr><td>Mirrored database</td><td>Yes</td><td>No</td><td>No</td></tr>
+                      <tr><td>Notebook</td><td>No</td><td>No</td><td>Yes</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Check the pairs before the first deployment.</strong> An item that is not paired gets a
+                    duplicate instead of an overwrite, so after assigning a workspace that holds content, confirm every item has its
+                    partner before anything is deployed.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Database projects</div>
+                <div class="concept-title">A Warehouse or a Fabric Database Becomes Code in Source Control, Built and Compared as a Project</div>
+                <div class="concept-desc">
+                  A warehouse and a SQL <span class="acro-exp">(Structured Query Language)</span> database in Fabric go into source control like any other item. A commit turns the live
+                  database into code, the definitions of its objects, in the connected repository, and an update checks that code
+                  before applying only the difference to the database. Outside the browser, the SQL Database Projects extension for
+                  Visual Studio Code builds <strong class="c-cyan">database projects</strong> on <strong class="c-cyan">DacFx</strong>,
+                  the Data-Tier Application Framework, which builds and publishes them, compares schemas, scripts changes, and extracts
+                  or deploys .dacpac files, while SQL Server Management Studio suits interactive work such as reading query plans and
+                  managing security roles. A warehouse can be developed five ways: live in the browser with no version control, in the
+                  browser with Git, in Visual Studio Code or Management Studio, through deployment pipelines, or from Azure DevOps,
+                  GitHub or the REST API. Some settings stay outside all of it: a database's collation and compatibility level travel
+                  with neither source control nor deployment pipelines, and are set by script after deployment, and static data the
+                  database needs goes in a post-deployment script.
+                  <span class="volatile" data-checked="2026-11">Source control and deployment for a warehouse are in preview.</span>
+                  <!-- fact: Fabric Data Warehouse development modes are the Fabric web without Git, live and not version controlled, the Fabric web with Git, IDE development with Visual Studio Code and DacFx or SSMS, Fabric deployment pipelines, and external CI/CD with Azure DevOps, GitHub and REST APIs; database projects in the SQL Database Projects extension for Visual Studio Code use DacFx, the Data-Tier Application Framework, to build and publish projects, compare schemas, script changes and extract or deploy .dacpac files; SSMS suits monitoring query plans, complex scripts and managing security roles; the feature is in preview | source: Microsoft Learn, "Development and deployment overview", updated 2026-07-30, fetched and read | checked: 2026-11 -->
+                  <!-- fact: committing a SQL database in Fabric to source control converts the live database into code in the repository, and updating from source control checks the code before applying a differential change; database-level settings such as collation and compatibility level aren't included in source control or deployment pipelines and can be set with T-SQL scripts after deployment; static data can be managed with a post-deployment script | source: Microsoft Learn, "SQL database source control integration in Microsoft Fabric", updated 2026-02-27, fetched and read | checked: 2026-11 -->
+                  <span class="xref">Git — Version Control Every Developer Needs</span> covers commits, branches and merges themselves.
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Way of working</th><th>What it gives</th></tr></thead>
+                    <tbody>
+                      <tr><td>Browser, no Git</td><td>Live changes and no version history</td></tr>
+                      <tr><td>Browser with Git</td><td>Version control, branching and branch workspaces</td></tr>
+                      <tr><td>Visual Studio Code or Management Studio</td><td>Database projects on DacFx, and interactive work</td></tr>
+                      <tr><td>Deployment pipelines</td><td>Promotion from stage to stage, with deployment tracking</td></tr>
+                      <tr><td>Azure DevOps, GitHub or the REST API</td><td>Automation from outside Fabric</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Script what source control leaves out.</strong> Collation and compatibility level do not
+                    travel with a commit or a deployment, so the script that sets them, and loads any static data, should sit in the
+                    repository beside the project.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- ── TOPIC: AZURE-NATIVE IAC ─────────────────────────────────── -->
           <div class="topic" data-reviewed="2026-09">
             <div class="topic-header">
