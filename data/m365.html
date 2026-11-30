@@ -2189,6 +2189,201 @@ Get-Mailbox <span class="var">-Identity</span> <span class="str">"support@contos
   </div>
 </div>
 
+<!-- ── TOPIC: TEAMS DIRECT ROUTING ───────────────────────────────── -->
+<div class="topic" data-reviewed="2026-11">
+  <div class="topic-header">
+    <span class="topic-icon">🔀</span>
+    <span class="topic-name">Teams Direct Routing — Pairing the SBC <span class="acro-exp">(Session Border Controller)</span>, Voice Routes, Translation Rules, Location-Based Routing &amp; Media Bypass</span>
+    <span class="topic-badge">Teams • Voice</span>
+    <span class="topic-chev">▶</span>
+  </div>
+  <div class="topic-body">
+    <div class="concept-card">
+      <div class="concept-label">Pairing the SBC</div>
+      <div class="concept-title">Pairing an SBC Takes a Verified Domain, a Public Certificate and Three Microsoft Connection Points, and Its Health Rides on SIP <span class="acro-exp">(Session Initiation Protocol)</span> OPTIONS</div>
+      <div class="concept-desc">
+        Direct Routing connects a certified <strong class="c-cyan">Session Border Controller</strong> to Teams Phone, and
+        through it any trunk, PBX or analog device the SBC can reach; its users need Teams and Teams Phone licenses, and
+        it does not work in Islands mode. The SBC is paired by its FQDN <span class="acro-exp">(Fully Qualified Domain Name)</span>, which must sit in a domain verified in the
+        tenant, never *.onmicrosoft.com, with any subdomain registered as well, and with a user in that domain who holds
+        an E3 or E5 license. It needs a public DNS <span class="acro-exp">(Domain Name System)</span> record and a public certificate that names the FQDN as its common name
+        or subject alternative name, comes from a certificate authority in the Microsoft Trusted Root Program and
+        carries the Server Authentication extended key usage. <span class="volatile" data-checked="2026-11">The SIP
+        interface requires TLS <span class="acro-exp">(Transport Layer Security)</span> 1.2, with one of four approved cipher suites</span>. The SBC talks to three connection
+        points in priority order, sip.pstnhub.microsoft.com first, then sip2 and sip3, which map to the second and third
+        regions, and its firewall should admit Microsoft's whole Teams signaling ranges, 52.112.0.0/14 and
+        52.120.0.0/14, because inbound SIP can come from any address in them; media runs to UDP <span class="acro-exp">(User Datagram Protocol)</span> 3478 to 3481 and 49152
+        to 53247, and Microsoft advises at least two media ports per concurrent call. The SBC is added under Direct
+        Routing in the Teams admin center, or with New-CsOnlinePSTNGateway, giving the FQDN, a SIP signaling port and a
+        maximum of concurrent sessions; GCC High and DoD <span class="acro-exp">(Department of Defense)</span> tenants can pair one only in PowerShell. Pairing is proved by
+        <strong class="c-cyan">SIP OPTIONS</strong> answered with 200 OK in both directions, and the Send SIP options
+        setting should stay on, since an SBC that sends none drops out of monitoring and alerts. MaxConcurrentSessions
+        raises an alert at 90 percent of its value; FailoverTimeSeconds, 10 by default, hands an outbound call the
+        gateway has not answered to the next trunk; and <strong class="c-cyan">failover response codes</strong>, 408,
+        503 and 504 by default, make Direct Routing try another SBC in the user's policy when the first rejects the
+        initial INVITE.
+        <!-- fact: Direct Routing needs a supported SBC, telephony trunks connected to it, and a Microsoft 365 tenant; users require Microsoft Teams and Teams Phone licenses; Direct Routing isn't supported in Islands mode; the SBC FQDN must belong to a verified domain in the tenant, not the default onmicrosoft.com domain, and a new subdomain must be registered first; the SBC needs a public DNS entry and a public certificate that uses the SBC FQDN as common name or subject alternative name, is signed by a certificate authority in the Microsoft Trusted Root Program and includes the Server Authentication EKU; the connection points are sip.pstnhub.microsoft.com, the global FQDN tried first, then sip2.pstnhub.microsoft.com and sip3.pstnhub.microsoft.com for the second and third priority regions; the FQDNs resolve to 52.112.0.0/14 and 52.120.0.0/14, and the SBC and firewall should allow signaling to and from all the Teams ranges, because inbound SIP can originate from any IP in them; media uses UDP/SRTP 3478-3481 and 49152-53247 on the Microsoft side, and Microsoft recommends at least two media ports per concurrent call on the SBC | source: Microsoft Learn, "Plan Direct Routing", updated 2026-09-10, fetched and read | checked: 2026-11 -->
+        <!-- fact: the SBC is connected in the Teams admin center under Direct Routing, SBCs, or with New-CsOnlinePSTNGateway and its FQDN, SipSignalingPort and MaxConcurrentSessions, and GCC High and DoD clouds must use PowerShell; the domain portion of the FQDN must match a domain registered in the tenant, other than onmicrosoft.com, with a user in that domain holding an E3 or E5 license; Microsoft forces TLS 1.2 for the Direct Routing SIP interface, with four ECDHE-RSA cipher suites; the pairing is validated by 200 OK responses to SIP OPTIONS in both directions; SendSipOptions should be on, because an SBC that doesn't send options is excluded from the monitoring and alert system; MaxConcurrentSessions alerts at 90 percent of the set value; FailoverResponseCodes, by default 408, 503 and 504, make Direct Routing try another SBC in the user's voice routing policy when one of them answers the initial INVITE; FailoverTimeSeconds, by default 10, routes outbound calls the gateway doesn't answer in time to the next available trunk | source: Microsoft Learn, "Connect your Session Border Controller (SBC) to Direct Routing", updated 2026-04-26, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Open the firewall to Microsoft's ranges, not to what DNS returned.</strong> Inbound SIP
+          can come from any address in the Teams signaling ranges, so an SBC that admits only the addresses its last
+          lookup resolved drops calls the day Microsoft answers from another one.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Voice routing</div>
+      <div class="concept-title">A Voice Routing Policy Is an Ordered List of PSTN Usages, and the First Usage With a Matching Route Is the Only One Read</div>
+      <div class="concept-desc">
+        Routing in Direct Routing is four objects deep. The <strong class="c-cyan">online voice routing policy</strong>,
+        assigned to users, holds PSTN usages; each usage holds voice routes and can be shared among policies; each
+        <strong class="c-cyan">voice route</strong> pairs a number pattern, a regular expression, and a priority with a
+        list of SBCs; and each SBC is an online PSTN gateway carrying settings of its own. A policy's usages are read in
+        the order it lists them, and once one holds a matching route the rest are never read, so a catch-all usage placed
+        first takes calls meant for a narrower route. Within the usage, routes are tried by priority, a lower-priority
+        route serving as the backup for the same pattern, while the SBCs inside one route are tried in random order; if
+        none answers, the call drops. An extension on the called number is left out of the match. A forwarded or
+        transferred inbound call tries the SBC it arrived on first, whatever that SBC's priority, if the route lists it.
+        A user who also holds a Calling Plan goes out through Direct Routing only when a pattern matches, and through
+        the Calling Plan otherwise. That is why Microsoft cautions against configuring the global, Org-wide default
+        policy: every voice-enabled user inherits it, and Calling Plan and Operator Connect users' calls can land on a
+        Direct Routing trunk by accident, where a custom policy assigned to the users who need it would not. The
+        Microsoft 365 admin center's Direct Routing diagnostic checks a user's configuration in one run.
+        <!-- fact: call routing is made of the call routing policy, also called voice routing policy, a container for PSTN usages assigned to users; PSTN usages, containers for voice routes that can be shared among policies; voice routes, a number pattern and a set of online PSTN gateways; and the online PSTN gateway, a pointer to an SBC that stores its configuration; SBCs in a route are tried in random order, and a route with lower priority is tried when the SBCs of a higher-priority route are unavailable, after which the call is dropped; the called number pattern is applied without the extension; for forwarded or transferred incoming PSTN calls, the ingress SBC, if listed, is tried first whatever its priority; the order of PSTN usages in a voice routing policy is critical, and if a match is found in the first usage the others are never evaluated; a Calling Plan user with an online voice routing policy is routed through Direct Routing when the number matches a pattern and through the Calling Plan otherwise; configuring the global (Org-wide default) online voice routing policy makes all voice-enabled users inherit it and might route Calling Plan and Operator Connect users' calls to a Direct Routing trunk, so custom policies are assigned to individual users; a self-diagnostics test for Teams Direct Routing runs in the Microsoft 365 admin center | source: Microsoft Learn, "Configure call routing for Direct Routing", updated 2026-09-10, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>PSTN usage</th><th>Voice route</th><th>Number pattern</th><th>Priority</th><th>SBCs</th></tr></thead>
+          <tbody>
+            <tr><td>US and Canada</td><td>Redmond 1</td><td><code>^\+1(425|206)(\d{7})$</code></td><td>1</td><td>sbc1, sbc2</td></tr>
+            <tr><td>US and Canada</td><td>Redmond 2</td><td><code>^\+1(425|206)(\d{7})$</code></td><td>2</td><td>sbc3, sbc4, the backup</td></tr>
+            <tr><td>US and Canada</td><td>Other +1</td><td><code>^\+1(\d{10})$</code></td><td>3</td><td>sbc5, sbc6</td></tr>
+            <tr><td>International</td><td>International</td><td><code>\d+</code></td><td>4</td><td>sbc2, sbc5</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">List the narrow usage first and the catch-all last.</strong> In Microsoft's example a
+          policy that put International ahead of US and Canada would send Redmond's calls through International's SBCs,
+          because the first usage with a match is the only one read.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Number translation</div>
+      <div class="concept-title">Translation Rules Rewrite Numbers at the SBC, in Order, So Teams Keeps E.164 While the Trunk Gets the Shape It Expects</div>
+      <div class="concept-desc">
+        A dialed number passes first through the user's effective dial plan, which normalizes it; where no rule
+        applies, the Teams service dial plan puts a plus and the country code of the user's usage location in front.
+        The SBC may want a different shape, so <strong class="c-cyan">number translation rules</strong>, each a name, a
+        regular expression and a translation, are attached to the SBC's gateway profile in four lists, two for each
+        direction, and run in the order they are listed. Inbound, Teams finds who to ring by
+        <strong class="c-cyan">Reverse Number Lookup</strong>, matching the called number against the numbers assigned to users
+        and resource accounts, so a trunk that delivers ten digits where the user's number is stored in E.164 needs a
+        rule that adds the +1. A tenant holds at most 400 translation rules. Rules are managed with
+        New-CsTeamsTranslationRule and its Set, Get and Remove partners, and attached with New-CsOnlinePSTNGateway or
+        Set-CsOnlinePSTNGateway. Microsoft's advice for Direct Routing is to let dial plans normalize every number to a
+        plus form and to strip the plus with a translation rule, rather than normalizing twice.
+        <!-- fact: a number translation rules policy translates numbers for outbound calls, from a Teams client to a PSTN endpoint, and inbound calls, from a PSTN endpoint to a Teams client; a dialed number is processed through the user's effective dial plan, and where the dial plan applies no normalization the Teams service dial plan prepends a plus and the country code of the user's usage location; to avoid double normalization, Direct Routing customers are advised to use dial plans that normalize numbers to include a plus and remove the plus with a route-based translation rule; inbound calls are routed by Reverse Number Lookup, which finds the user or resource account assigned the dialed number; translation rules are applied at the SBC level in the order listed; the maximum total number of translation rules is 400; rules are managed with New-CsTeamsTranslationRule, Set-CsTeamsTranslationRule, Get-CsTeamsTranslationRule and Remove-CsTeamsTranslationRule and assigned with New-CsOnlinePSTNGateway and Set-CsOnlinePSTNGateway through InboundTeamsNumberTranslationRules, InboundPSTNNumberTranslationRules, OutboundTeamsNumberTranslationRules and OutboundPSTNNumberTranslationRules; in the examples, inbound Teams rules translate the called Teams number and inbound PSTN rules the calling PSTN number, while outbound PSTN rules translate the called PSTN number and outbound Teams rules the calling Teams number | source: Microsoft Learn, "Translate phone numbers to an alternate format", updated 2026-09-10, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Parameter on the SBC</th><th>Call</th><th>Rewrites</th></tr></thead>
+          <tbody>
+            <tr><td>InboundTeamsNumberTranslationRules</td><td>Inbound</td><td>The called number, the Teams user's</td></tr>
+            <tr><td>InboundPSTNNumberTranslationRules</td><td>Inbound</td><td>The calling number, the PSTN caller's</td></tr>
+            <tr><td>OutboundPSTNNumberTranslationRules</td><td>Outbound</td><td>The called number, the PSTN party's</td></tr>
+            <tr><td>OutboundTeamsNumberTranslationRules</td><td>Outbound</td><td>The calling number, the Teams user's</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Normalize once, translate once.</strong> The dial plan makes E.164 with its plus and a
+          single outbound rule on the SBC strips what the trunk cannot take; a second layer that normalizes again is the
+          double normalization Microsoft's guidance exists to prevent.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Location-Based Routing</div>
+      <div class="concept-title">Location-Based Routing Blocks Toll Bypass Where the Law Forbids It, by Matching the Caller's Site to the Gateway's</div>
+      <div class="concept-desc">
+        Some countries forbid bypassing the PSTN provider to cut long-distance costs, and
+        <strong class="c-cyan">Location-Based Routing</strong> enforces that rule for Direct Routing alone; it has no effect on
+        Calling Plans, Teams Phone Mobile or Operator Connect. It reads the network topology of regions, sites and
+        subnets: each subnet and each PSTN gateway of a location belongs to a network site, each site to a region, and a
+        user's location at the moment of a call is the subnet each Teams endpoint is on, judged separately for every
+        client. It is switched on in three places, for users through their Teams calling policy, for network sites and
+        for PSTN gateways, and a gateway and its site must both be enabled. A user at the site of the gateway that holds
+        the user's number calls normally; from another enabled site, the call through that gateway is refused, outbound
+        with "Call not allowed due to your organization's settings" and inbound by sending it to the user's unanswered
+        call forwarding, usually voicemail, or disconnecting it. From an unknown site, a network nobody defined or a home
+        connection, the call is allowed only through an enabled gateway whose GatewayLbrEnabledUserOverride flag is
+        true. A transfer is allowed when the person receiving it could make or receive that call through the same
+        gateway from where they are. Microsoft warns against using it to route calls by location, and in India it must
+        be deployed with media bypass, while Direct VoIP <span class="acro-exp">(Voice over Internet Protocol)</span> must not be deployed there at all.
+        <!-- fact: Location-Based Routing restricts toll bypass for Teams users based on policy and geographic location, applies only to Direct Routing and not to Calling Plan, Teams Phone Mobile or Operator Connect, and shouldn't be used to dynamically route PSTN calls by user location; it uses the network region, site and subnet topology, where each subnet and PSTN gateway of a location is associated to a network site and each site to a region; a user's location is determined by the IP subnet of the Teams endpoint, and multiple clients are enforced separately; it must be applied to users, through the Teams calling policy, to network sites and to PSTN gateways, and a gateway and its site must both be enabled; an outbound call that can't complete shows Call not allowed due to your organization's settings, and an inbound one goes to the user's unanswered call forwarding, typically voicemail, or disconnects; a user at the office location is allowed, at a remote enabled site is not allowed, at a known site not enabled is allowed, and at an unknown site is allowed through an enabled gateway with GatewayLbrEnabledUserOverride set to True; a transfer is permitted if the person receiving it could make or receive that PSTN call at their location through the same gateway; deployments in India must also configure media bypass, and Direct VoIP must not be deployed with telephony equipment in India | source: Microsoft Learn, "Plan Location-Based Routing for Direct Routing", updated 2026-09-10, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>An enabled user calling out from</th><th>Site</th><th>Gateway</th><th>Outbound call</th></tr></thead>
+          <tbody>
+            <tr><td>The site of the gateway holding the user's number</td><td>Enabled</td><td>Enabled</td><td>Allowed</td></tr>
+            <tr><td>Another enabled site</td><td>Enabled</td><td>Enabled</td><td>Not allowed</td></tr>
+            <tr><td>A known site that is not enabled</td><td>Not enabled</td><td>Not enabled</td><td>Allowed</td></tr>
+            <tr><td>An unknown site</td><td>None</td><td>Enabled, with the override flag true</td><td>Allowed</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Enable users, sites and gateways together.</strong> A gateway enabled ahead of its
+          users refuses their calls, sending the inbound ones to voicemail, while a user enabled alone is not restricted
+          at all; toll bypass is blocked only where all three agree.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Media paths</div>
+      <div class="concept-title">Media Bypass and Local Media Optimization Keep Media Near the SBC, and the Survivable Branch Appliance Keeps a Branch Calling When Its Internet Link Fails</div>
+      <div class="concept-desc">
+        Signaling always passes through Microsoft's cloud, but media need not. Without
+        <strong class="c-cyan">media bypass</strong>, a call's media runs through a Microsoft media processor in the datacenter nearest the SBC, so a
+        user in Frankfurt calling through a Frankfurt SBC loops through Amsterdam or Dublin. With it, turned on per SBC
+        by Set-CsOnlinePSTNGateway -MediaBypass, media flows between the Teams client and the SBC, the path negotiated by
+        ICE on the client and ICE Lite on the SBC; the client needs the SBC's public IP <span class="acro-exp">(Internet Protocol)</span> address even from inside, and an
+        external client that cannot reach it is relayed by Teams Transport Relays,
+        <span class="volatile" data-checked="2026-11">which need ports 50,000 to 59,999 open to the SBC, a range
+        Microsoft says it plans to replace with 3478 to 3481</span>. Media processors stay in the path for voice applications such as call park,
+        auto attendants and call queues. <strong class="c-cyan">Local Media Optimization</strong> keeps media inside the
+        corporate subnets by giving internal users the SBC's internal address: one central SBC on a central SIP trunk
+        can serve every branch, or a proxy SBC that Teams can see can front downstream SBCs on private addresses that it
+        cannot; Microsoft adds that a deployment using media bypass with public SBC addresses alone need not move to it.
+        The <strong class="c-cyan">Survivable Branch Appliance</strong>, Microsoft's code shipped in an SBC's firmware or
+        run beside it, keeps a branch calling when its internet link fails: Teams desktop clients and Teams phones switch
+        to it with calls in progress intact, show a banner, and can make and receive PSTN calls, hold them, transfer them
+        blind and forward them until the link returns, when the appliance uploads its call records. It needs media
+        bypass on the SBC, a branch survivability policy assigned to users and an application registered in Microsoft
+        Entra ID, and <span class="volatile" data-checked="2026-11">it is configured only in PowerShell, the Teams admin
+        center not yet supporting it, and runs only on desktop clients on physical machines, not on virtual machines or
+        the web client</span>.
+        <!-- fact: media bypass keeps media between the SBC and the client instead of through Teams Phone, is controlled per SBC with Set-CsOnlinePSTNGateway -MediaBypass, and uses ICE on the Teams client and ICE Lite on the SBC; without it, a user in Frankfurt calling through a Frankfurt SBC has media flow through Amsterdam or Dublin, the datacenter closest to the SBC; signaling always flows via the Microsoft cloud; for media bypass the Teams client must reach the SBC's public IP address even from an internal network; external users who can't reach it are relayed by Teams Transport Relays, which for media bypass require ports 50 000 to 59 999 open between the relays and the SBC, with a planned move to a version requiring 3478-3481; Media Processors are never in the path of bypassed calls but always in the path for voice applications such as Call Park, auto attendants and call queues | source: Microsoft Learn, "Plan for media bypass with Direct Routing", updated 2026-09-10, fetched and read | checked: 2026-11 -->
+        <!-- fact: Local Media Optimization controls media between Teams clients and customer SBCs, keeps media local within corporate network subnets and allows media with SBCs behind corporate firewalls on private IPs; it supports a centralized SBC with a central SIP trunk serving branch offices, and a virtual network topology in which downstream SBCs reach Teams Phone through a proxy SBC and aren't directly visible; internal users get the central SBC's internal IP and external users its public IP; customers who use media bypass with only the SBCs' public IP addresses don't need to move to Local Media Optimization | source: Microsoft Learn, "Plan for Local Media Optimization for Direct Routing", updated 2026-09-10, fetched and read | checked: 2026-11 -->
+        <!-- fact: the Survivable Branch Appliance is Microsoft code that SBC vendors embed in firmware or run on a separate VM or hardware, keeping PSTN calling during an internet outage; the SBC must be configured for media bypass; it is supported on Teams Windows and macOS desktop and Teams phones; during an outage the client switches to the SBA with ongoing calls uninterrupted, and a banner is the only indicator of appliance mode; in offline mode users can make and receive PSTN calls through the SBC, hold and resume, blind transfer and forward calls; the SBA uploads call data records when the internet returns; configuration creates the SBAs, a Teams branch survivability policy assigned to users and an app registration in Microsoft Entra ID, all in Teams PowerShell because the Teams admin center doesn't yet support the feature; SBA mode activates only on desktop clients on a physical machine, not on VMs or web clients | source: Microsoft Learn, "Survivable Branch Appliance (SBA) for Direct Routing", updated 2026-09-23, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Test the outage before the outage.</strong> The banner is the only sign that a client
+          has switched to the appliance, and without it the user is not in survivable mode and calls fail, so pull one
+          branch's internet link on purpose and watch for the banner before trusting it.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ── TOPIC: TEAMS VOICE APPLICATIONS ───────────────────────────── -->
 <div class="topic" data-reviewed="2026-11">
   <div class="topic-header">
