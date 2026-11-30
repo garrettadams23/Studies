@@ -6969,6 +6969,170 @@ az account set <span class="var">--subscription</span> <span class="str">"Prod"<
             </div>
           </div>
 
+          <!-- ── TOPIC: FOUNDRY EVALUATIONS, TRACING & RED TEAMING ─────────────── -->
+          <div class="topic" data-reviewed="2026-11">
+            <div class="topic-header">
+              <span class="topic-icon">🧪</span>
+              <span class="topic-name">Foundry Evaluations, Tracing &amp; Red Teaming — Evaluators, Continuous Evaluation, the Monitoring Dashboard and Content Safety</span>
+              <span class="topic-badge">Azure • AI</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">Evaluation runs</div>
+                <div class="concept-title">An Evaluation Applies Evaluators to Test Data, Generated Responses or Production Traces, a Turn or a Whole Conversation at a Time</div>
+                <div class="concept-desc">
+                  Evaluation in Microsoft Foundry measures the quality, safety and reliability of AI <span class="acro-exp">(Artificial Intelligence)</span> models and agents, in
+                  development and in production. An <strong class="c-cyan">evaluation</strong> applies one or more
+                  <strong class="c-cyan">evaluators</strong> to data, and the data can be outputs a test dataset holds, responses a
+                  model or agent generates from test inputs, simulated conversations, or traces captured in production; evaluators
+                  return metrics and, where they support it, an explanation of each score. The unit comes first: turn-level
+                  evaluation scores single responses, and conversation-level evaluation scores a whole multi-turn exchange, which
+                  is how an outcome such as task completion across several steps gets measured. A run can happen once during
+                  development, inside a CI/CD <span class="acro-exp">(Continuous Integration / Continuous Delivery)</span> pipeline through GitHub Actions or Azure DevOps, or on a recurring schedule against
+                  production traffic, and it can start from the portal, the Azure Developer CLI <span class="acro-exp">(Command Line Interface)</span> or the SDK <span class="acro-exp">(Software Development Kit)</span>. A cloud evaluation
+                  through the SDK needs no local compute: a Foundry project, a chat model deployment for the evaluators that use a
+                  model as judge, and the role of Foundry User on the project.
+                  <!-- fact: evaluation measures the quality, safety and reliability of models and agents throughout development and production; it can evaluate existing outputs in a test dataset, generate responses from a model or agent using test inputs, or evaluate production traces; an evaluation applies one or more evaluators, which produce metrics and, when supported, explanations; workflows choose what to evaluate, select evaluators, run the evaluation once during development, in CI/CD or as a recurring evaluation for production, then review; turn-level evaluation scores individual responses and conversation-level evaluation scores a complete multi-turn interaction, measuring outcomes such as task completion across steps; evaluations run from the Foundry portal, the SDK, the azd CLI, and GitHub Actions or Azure DevOps pipelines, with simulated and synthetic conversations among the data sources | source: Microsoft Learn, "Evaluation in Microsoft Foundry", updated 2026-10-14, fetched and read | checked: 2026-11 -->
+                  <!-- fact: cloud evaluations test generative AI applications at scale without managing local compute; prerequisites are a Foundry project, an Azure OpenAI deployment with a GPT model that supports chat completion, and the Foundry User role on the project | source: Microsoft Learn, "Introduction to cloud evaluation with Microsoft Foundry SDK", updated 2026-10-30, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Put an evaluation in the pipeline before the first release.</strong> A change to a
+                    prompt, a model or a tool can make answers worse without making them fail, and a scored run on every build is
+                    the only place that shows up before users see it.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Evaluators</div>
+                <div class="concept-title">Built-In Evaluators Score Quality, Retrieval, Agents and Safety, and a Custom Evaluator Measures What Only the Team Can Define</div>
+                <div class="concept-desc">
+                  Foundry's <strong class="c-cyan">built-in evaluators</strong> come in families, in the table below. Some compare a
+                  response with a ground truth by overlapping words, F1, BLEU, ROUGE and their relatives; others use a language model
+                  as the judge, groundedness among them, which scores from 1 to 5 how far a response sticks to the retrieved
+                  context. To evaluate RAG <span class="acro-exp">(Retrieval-Augmented Generation)</span> responses, the retrieval evaluator scores what the search found and groundedness
+                  what the model made of it, so a bad answer points at one or the other. The risk and safety evaluators run on Microsoft's own hosted models in the Foundry evaluation service,
+                  so they need the project's details and a supported region, and the content-safety ones score severity from 0 to
+                  7 and pass a response at or below a threshold that defaults to 3. For agents, Microsoft's advice is to start with
+                  task completion and add task adherence, tool call accuracy and intent resolution after it; for criteria no
+                  built-in covers, a <strong class="c-cyan">custom evaluator</strong> measures the team's own definition of good.
+                  <span class="volatile" data-checked="2026-11">Custom evaluators, Groundedness Pro, task adherence, task completion
+                  and intent resolution are in preview.</span>
+                  <!-- fact: built-in evaluators include general purpose Coherence and Fluency; textual similarity Similarity, F1 Score, BLEU, GLEU, ROUGE and METEOR against ground truth; RAG evaluators Retrieval, Document Retrieval, Groundedness, which returns a score from 1 to 5 using a model-based judgment, Groundedness Pro (preview), a binary pass or fail using the Azure AI Content Safety service with no model deployment, Relevance and Response Completeness (preview); risk and safety evaluators Hate and Unfairness, Sexual, Violence, Self-Harm, Protected Materials, Indirect Attack (XPIA), Code Vulnerability, Ungrounded Attributes, Prohibited Actions and Sensitive Data Leakage; and agent evaluators Task Adherence (preview), Task Completion (preview), Intent Resolution (preview), Task Navigation Efficiency, Tool Call Accuracy, Tool Selection, Tool Input Accuracy, Tool Output Utilization and Tool Call Success | source: Microsoft Learn, "Built-in evaluators reference", updated 2026-09-09, fetched and read | checked: 2026-11 -->
+                  <!-- fact: risk and safety evaluators are generated through the Microsoft Foundry Evaluation service, which employs language models that each assess specific risks, use hosted evaluation language models, require the Foundry project information and are available in supported regions; content safety evaluators use a 0-7 severity scale and output pass if the score is less than or equal to a threshold, default 3, with a reason field | source: Microsoft Learn, "Risk and safety evaluators", updated 2026-09-25, fetched and read | checked: 2026-11 -->
+                  <!-- fact: start with built-in evaluators for standard quality, safety, RAG and agent checks with no custom code or hosting; for agents start with Task Completion and add Task Adherence, Tool Call Accuracy, Intent Resolution and other agent evaluators; add custom evaluators, in preview, to tailor measurements to a model or agent's domain, goals and expected behavior | source: Microsoft Learn, "Custom evaluators (preview)", updated 2026-11-11, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Family</th><th>Examples</th><th>Asks</th></tr></thead>
+                    <tbody>
+                      <tr><td>General purpose</td><td>Coherence, fluency</td><td>Does the answer read well and hang together?</td></tr>
+                      <tr><td>Textual similarity</td><td>Similarity, F1, BLEU, GLEU, ROUGE, METEOR</td><td>How close is it to the expected answer?</td></tr>
+                      <tr><td>RAG</td><td>Retrieval, groundedness, relevance, response completeness</td><td>Did retrieval find the right context, and did the answer stay inside it?</td></tr>
+                      <tr><td>Agent</td><td>Task completion and adherence, intent resolution, tool call accuracy, tool selection</td><td>Did the agent do the right thing with the right tools?</td></tr>
+                      <tr><td>Risk and safety</td><td>Hate and unfairness, sexual, violence, self-harm, protected material, indirect attack, code vulnerability</td><td>Did it produce something harmful or fall for an injected instruction?</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Choose evaluators for the failure that would hurt.</strong> A fluent, coherent answer
+                    that is wrong scores well on the general-purpose pair; a RAG app that invents answers needs groundedness, and an
+                    agent that does the wrong thing needs task completion and tool call accuracy.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Tracing and the monitoring dashboard</div>
+                <div class="concept-title">Traces Record Each Step of an Agent Run in Application Insights, and the Dashboard Scores Production Traffic as It Arrives</div>
+                <div class="concept-desc">
+                  Foundry's <strong class="c-cyan">tracing</strong> records each agent run as a trace of nested spans, the inputs,
+                  outputs, tool use, retries, latency and cost of every step in the order it ran, so a wrong answer can be followed
+                  to the step that produced it. It uses OpenTelemetry's semantic conventions and stores the telemetry in the
+                  Application Insights resource connected to the project, where data volume and retention set the cost, and
+                  reading it takes the Log Analytics Reader role.
+                  <span class="volatile" data-checked="2026-11">Tracing is generally available for prompt, hosted and external
+                  agents, and in preview for workflow agents.</span>
+                  A trace can hold what users typed, what the model said and the arguments and results of every tool call, so
+                  Microsoft's guidance is to put no secrets, credentials or tokens in prompts, tool arguments or span attributes,
+                  to redact personal data before it reaches telemetry, and to give trace data the access controls and retention of
+                  production logs. The <strong class="c-cyan">Agent Monitoring Dashboard</strong>, an agent's Monitor tab, reads the
+                  same resource: token use, latency, a run success rate below 95% that Microsoft says warrants a look, evaluator
+                  scores on sampled production outputs, and red-teaming results. Its settings add recurring evaluations, on a
+                  schedule or continuously as responses complete, and, in preview, scheduled red-teaming runs and alerts on
+                  latency, tokens, scores or findings.
+                  <!-- fact: Foundry's observability captures inputs, outputs, tool usage, retries, latencies and costs of an agent run; traces are made of spans, single operations with start and end times and attributes that nest to show the call stack; Foundry uses OpenTelemetry semantic conventions; tracing needs a project with tracing enabled, access to the connected Application Insights resource and a Log Analytics reader role, and telemetry stored in Application Insights may incur costs based on data volume and retention; tracing is generally available for prompt, hosted and external agents, and workflow agents are in preview; tracing can capture user inputs, model outputs and tool arguments and results, so don't store secrets, credentials or tokens in prompts, tool arguments or span attributes, redact or minimize personal data, and treat trace data as production telemetry with the same access controls and retention policies as logs and metrics | source: Microsoft Learn, "Agent tracing overview", updated 2026-08-28, fetched and read | checked: 2026-11 -->
+                  <!-- fact: the Agent Monitoring Dashboard, on an agent's Monitor tab, shows token usage, latency, run success rate, where a rate below 95% warrants investigation, evaluation metrics from evaluators run on sampled agent outputs, and red teaming results; it reads telemetry from the connected Application Insights resource; its settings list recurring evaluations, scheduled or continuous, scheduled red teaming runs (preview) and evaluation alerts (preview) for latency, token usage, evaluation scores or red team findings | source: Microsoft Learn, "Monitor agents with the Agent Monitoring Dashboard", updated 2026-11-11, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Treat a trace as the user's own words.</strong> It holds what people typed and what
+                    tools returned, so it needs the access controls and retention of the most sensitive log the team runs, not
+                    those of a debugging aid.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">AI red teaming</div>
+                <div class="concept-title">The AI Red Teaming Agent Attacks an App With PyRIT's Strategies and Reports the Attack Success Rate</div>
+                <div class="concept-desc">
+                  AI red teaming plays an adversarial user, probing a generative AI system for both content and security risks.
+                  The <strong class="c-cyan">AI Red Teaming Agent</strong> automates it by pairing PyRIT, Microsoft's open-source
+                  Python Risk Identification Tool, with Foundry's risk and safety evaluators: it scans model and application
+                  endpoints with adversarial prompts, scores every attack and response pair into an
+                  <strong class="c-cyan">attack success rate</strong>, and reports a scorecard by attack technique and risk category
+                  that Foundry logs and tracks. A plain harmful request is usually refused, so attack strategies disguise it:
+                  encodings and ciphers such as Base64, binary, Caesar and Atbash, characters hidden by ASCII <span class="acro-exp">(American Standard Code for Information Interchange)</span> smuggling, flipped or
+                  past-tense rewrites, and attacks spread over several turns, Crescendo raising the stakes a step at a time.
+                  Microsoft frames it with NIST <span class="acro-exp">(National Institute of Standards and Technology)</span>'s Govern, Map, Measure and Manage functions, the agent serving the last three, and recommends scans at
+                  design, development and pre-deployment and scheduled runs after release; cloud runs redact the harmful inputs from
+                  their results, and agentic risk categories run only in the cloud.
+                  <span class="volatile" data-checked="2026-11">Cloud red teaming runs in East US 2, France Central, North Central
+                  US and Sweden Central.</span>
+                  <!-- fact: AI red teaming probes for novel content and security risks by simulating an adversarial user; the AI Red Teaming Agent uses Microsoft's open-source Python Risk Identification Tool (PyRIT) with Foundry's risk and safety evaluations to run automated scans of model and application endpoints, score each attack-response pair into metrics such as Attack Success Rate (ASR), and produce a scorecard of attack techniques and risk categories logged and tracked in Foundry; direct adversarial probing might be caught by safety alignment, and PyRIT attack strategies such as flipping, Base64, Binary, Caesar, Atbash, AsciiSmuggler, past tense, multi turn and Crescendo convert the attack; Microsoft uses NIST's Govern, Map, Measure, Manage framework and recommends scans at design, development and pre-deployment, and scheduled continuous red teaming after deployment; agentic risk categories are only available in cloud red-teaming, cloud red teaming is available in East US 2, France Central, North Central US and Sweden Central, and harmful or adversarial inputs are redacted from cloud results | source: Microsoft Learn, "AI Red Teaming Agent", updated 2026-08-19, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Automate the known attacks and save people for the new ones.</strong> A low attack
+                    success rate says the catalog of strategies failed, not that nothing will work; the creativity Microsoft credits
+                    manual red teaming with is the part a scan cannot copy.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Azure AI Content Safety</div>
+                <div class="concept-title">Content Safety Is the Classifier Behind Foundry's Guardrails, and Its Own Service Guards Apps That Run Anywhere</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Azure AI Content Safety</strong> detects harmful content written by users and by models,
+                  and its classifiers power Foundry's guardrails. Inside Foundry, guardrails run during model and agent calls, with
+                  the first 1,000 characters of text moderated free; outside it, or across several platforms, Content Safety Studio
+                  and the service's API <span class="acro-exp">(Application Programming Interface)</span> bring the same classifiers to any app, priced on every character. The API covers
+                  <strong class="c-cyan">Prompt Shields</strong>, which scan text for attacks on a model through user input;
+                  groundedness detection, in preview, which checks a response against the sources supplied; protected material
+                  detection for known text such as lyrics, articles and recipes; a task adherence API that flags an agent's tool use
+                  when it is misaligned, unintended or premature; text and image analysis that scores sexual content, violence, hate
+                  and self-harm at several severity levels; and custom categories, in preview, trained on the team's own examples.
+                  <span class="xref">Securing AI Workloads in Azure — the AI Gateway, Foundry Guardrails &amp; Copilot Studio's Real-Time Protection</span>
+                  covers the guardrails themselves: their controls, risks and intervention points.
+                  <span class="volatile" data-checked="2026-11">Several preview capabilities retire on 30 April 2027: multimodal
+                  analysis, rapid custom categories, the connected and disconnected containers, the embedded SDK, and
+                  groundedness detection in Content Safety and Azure OpenAI.</span>
+                  <!-- fact: Azure AI Content Safety detects harmful user- and AI-generated content and powers the safety and security guardrails for core models and agents; guardrails in Microsoft Foundry suit models and agents hosted in Foundry, with free moderation on the first 1000 text characters, and Content Safety Studio and APIs suit models and agents outside Foundry or across platforms, with moderation on all characters under Content Safety pricing; features are Prompt Shields, scanning text for the risk of a user input attack on an LLM, groundedness detection (preview), protected material text detection for known text such as song lyrics, articles and recipes, the task adherence API for tool use by agents that is misaligned, unintended or premature, Analyze text and Analyze image for sexual content, violence, hate and self harm with multi-severity levels, and custom categories (preview); Analyze Multimodal, custom categories (rapid), connected and disconnected Content Safety containers, the embedded Content Safety SDK and groundedness detection in Azure AI Content Safety and Azure OpenAI retire on April 30, 2027 | source: Microsoft Learn, "What is Azure AI Content Safety?", updated 2026-11-06, fetched and read | checked: 2026-11 -->
+                  <!-- fact: guardrails leverage classification models from Azure AI Content Safety to detect harmful content across supported risk categories | source: Microsoft Learn, "Guardrails and controls overview in Microsoft Foundry", updated 2026-11-02, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Use guardrails inside Foundry and the APIs everywhere else.</strong> The same classifiers
+                    sit behind both, so an app that spans platforms can hold one standard of moderation instead of one per vendor.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- ── TOPIC: AZURE HIERARCHY & GOVERNANCE ──────────────────────── -->
           <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
