@@ -2326,6 +2326,203 @@ Get-Mailbox <span class="var">-Identity</span> <span class="str">"support@contos
   </div>
 </div>
 
+<!-- ── TOPIC: TEAMS EMERGENCY CALLING ────────────────────────────── -->
+<div class="topic" data-reviewed="2026-11">
+  <div class="topic-header">
+    <span class="topic-icon">🆘</span>
+    <span class="topic-name">Teams Emergency Calling — Emergency Addresses, Dynamic Locations, Emergency Policies &amp; Remote Workers</span>
+    <span class="topic-badge">Teams • Voice</span>
+    <span class="topic-chev">▶</span>
+  </div>
+  <div class="topic-body">
+    <div class="concept-card">
+      <div class="concept-label">Emergency addresses</div>
+      <div class="concept-title">An Emergency Location Is a Validated Civic Address With a Geo Code, and Each Place Inside It Gets a Location ID of Its Own</div>
+      <div class="concept-desc">
+        Every part of Teams emergency calling hangs off an <strong class="c-cyan">emergency address</strong>, the civic,
+        street address of a place of business. A <strong class="c-cyan">place</strong> narrows it to a floor, building,
+        wing or office, and one address can hold any number of places. Creating an address creates a unique location ID
+        for it, and adding a place creates another for the address and place together, so a building with one named
+        floor carries two; the location ID is what gets assigned to a user, a number or a site. The address on a user is
+        that user's <strong class="c-cyan">registered address</strong>, which Microsoft also calls the static emergency
+        address or address of record. An address must be validated before it can be assigned to a user or to a network
+        identifier, and it can carry a <strong class="c-cyan">geo code</strong>, a latitude and longitude that some
+        countries use to route calls from dynamic locations and that an address must have before a network identifier
+        can point at it. The map search in the Teams admin center, which Microsoft recommends, checks the address against
+        Azure Maps and validates and geocodes it in one step; where no match comes back, a dropped pin creates it by
+        hand. Microsoft's Calling Plans want the building number, street, city, postal code, latitude, longitude and
+        organization name everywhere, a state or province in Canada, Israel, Italy and the United States, and a company
+        tax ID in eleven European countries and Singapore; in Belgium, France, Germany, Ireland, the Netherlands and
+        Spain a number activates only when its address matches its area code. A validated address can be changed only
+        in some regions, so the usual fix is to delete it and create a new one; a location can be deleted only once no
+        users or numbers are assigned to it, and a location, its users and their numbers must all be in one country.
+        <!-- fact: an emergency address is a civic address, the physical or street address of a place of business; a place is typically a floor, building, wing or office number, and an emergency address can have an unlimited number of places; creating an emergency address creates a unique location ID, adding a place creates a location ID for the address and place together, and the location ID is what is associated with a user or site; a registered address is the emergency address assigned to each user, also called a static emergency address or address of record; an address must be marked validated before it is assigned to a user or a network identifier, and addresses defined with the map search in the Teams admin center are validated and get a geo code automatically; geo codes, latitude and longitude, are used in some countries and regions to route emergency calls with dynamic locations, and an emergency address must contain one to be assigned to a network identifier; Microsoft recommends creating emergency addresses with the map search; a validated address can be modified only in specific regions, otherwise a new address must be created | source: Microsoft Learn, "Manage emergency calling", updated 2026-03-23, fetched and read | checked: 2026-11 -->
+        <!-- fact: when an emergency address is entered in the Teams admin center, Teams checks Azure Maps, includes the geo codes when a match is found, and otherwise allows the address to be created manually with the PIN drop feature; emergency addresses without geo codes can't be assigned to the network identifiers required for dynamic locations, and addresses more than a couple of years old can't be assigned to network identifiers and need to be re-created | source: Microsoft Learn, "Plan and configure dynamic emergency calling", updated 2026-09-23, fetched and read | checked: 2026-11 -->
+        <!-- fact: Microsoft Calling Plans require a house or building name or number, street name or number, city or town, postal or zip code, latitude, longitude and organization or company name in all countries, a state or province in Canada, Israel, Italy and the United States, a company tax ID in Belgium, Czech Republic, Italy, Netherlands, Norway, Poland, Portugal, Romania, Singapore, Slovakia, Spain and Sweden, and a street type in Italy; to activate a phone number in Belgium, France, Germany, Ireland, Netherlands and Spain, the emergency location's address must match the number's area code; address information can be updated only if the address hasn't been validated, otherwise the location is deleted and a new one created; a location can be removed only if no users or phone numbers are assigned to it; the location, users and phone numbers must all be in the same country to assign it | source: Microsoft Learn, "Manage emergency locations for your organization", updated 2026-03-23, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Build the address book with the map search, and rebuild old entries.</strong> An
+          address without a geo code can still be assigned to a user but never to a network identifier, so dynamic
+          calling never finds that building, and Microsoft warns that addresses more than a couple of years old have to
+          be re-created before a network identifier can use them.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Dynamic emergency calling</div>
+      <div class="concept-title">Dynamic Emergency Calling Matches the Client's Network to a Location: the Access Point First, Then the Switch Port, the Switch and the Subnet</div>
+      <div class="concept-desc">
+        A softphone moves, so a registered address is right only while its user sits at the desk it names.
+        <strong class="c-cyan">Dynamic emergency calling</strong>, available with Calling Plans, Operator Connect, Teams
+        Phone Mobile and Direct Routing, has the Teams client find out where it is: at startup, periodically after that
+        and whenever its network connection changes, it sends what it can see of the network to the network settings
+        and to the <strong class="c-cyan">Location Information Service</strong>, the LIS. The location it gets back
+        travels with any emergency call, so the provider can pick the right Public Safety Answering Point, the PSAP, and
+        tell its dispatcher where the caller is; routing such calls automatically depends on the country, and Calling
+        Plans and Microsoft's Operator Connect and Teams Phone Mobile partners provide it for users in the United States
+        and Canada. The admin fills the LIS with network identifiers, each tied to an emergency location: wireless access
+        points by BSSID <span class="acro-exp">(Basic Service Set Identifier)</span>, Ethernet switches by chassis ID, switch ports, and subnets, one at a time in the Teams admin
+        center or many at once from CSV <span class="acro-exp">(Comma-Separated Values)</span> or TSV <span class="acro-exp">(Tab-Separated Values)</span> templates. The first match wins, in a fixed order: the access point, then
+        the switch and port, then the switch, then the subnet. Two more objects live in the network settings.
+        <strong class="c-cyan">Network sites</strong>, collections of subnets, hand the client the emergency policies of
+        the site it is in. <strong class="c-cyan">Trusted IP <span class="acro-exp">(Internet Protocol)</span> addresses</strong>, the enterprise's external internet
+        addresses, decide whether the client is inside the corporate network: a policy or location lookup by IP address
+        happens only when the client's external address matches one, while switch, port and access point lookups happen
+        whatever the address. A subnet in a network site returns no location until it is defined again in the LIS, some
+        changes take up to four hours to reach clients, and a cloud proxy that rewrites clients' source addresses breaks
+        the lookups. Subnet locations work on every Teams client, Wi-Fi locations on all but Teams phones, and switch
+        locations, read through LLDP <span class="acro-exp">(Link Layer Discovery Protocol)</span>, on Windows 10 and later, on macOS with LLDP software added, on Teams phones and on
+        Teams Rooms. <span class="volatile" data-checked="2026-11">The Teams web client supports none of it, security
+        desk notification included</span>, so Microsoft's advice is a calling policy that turns off web PSTN calling for
+        its users.
+        <!-- fact: dynamic emergency calling for Calling Plans, Operator Connect, Teams Phone Mobile and Direct Routing routes emergency calls and notifies security personnel based on the Teams client's connected location; the client sends a location request with its network connectivity information during startup, periodically after, and when a network connection changes; a network settings site match gives the client that site's emergency calling policies, and a Location Information Service match gives it an emergency location; the match order is WAP, Ethernet switch and port, Ethernet switch, subnet, and the first match is used; the emergency service provider uses the location data to determine the appropriate PSAP, route the call to it and give the dispatcher the caller's location; automatic routing to the right PSAP depends on the country or region, and Calling Plans, Operator Connect partners and Teams Phone Mobile partners provide dynamic emergency routing services for users in the United States and Canada | source: Microsoft Learn, "Plan and configure dynamic emergency calling", updated 2026-09-23, fetched and read | checked: 2026-11 -->
+        <!-- fact: network sites consist of a collection of subnets and are used for dynamic policy assignment; trusted IP addresses are the internet external IP addresses of the enterprise network, and a dynamic policy or location based on the endpoint's IP address is attempted only if the external address matches one, while Ethernet switch (PortID or ChassisID) and wireless access point (BSSID) requests are made regardless; some network settings changes can take up to four hours to propagate to clients; cloud proxy deployments that modify the source IP addresses from Teams clients don't support network configuration setting lookups; subnets used in network sites must be redefined in the Location Information Service to render dynamic locations; network identifiers are added one at a time or uploaded with CSV or TSV templates in the Teams admin center; for Calling Plan, Operator Connect and Teams Phone Mobile users, dynamic security desk notification needs trusted IP addresses and network sites and dynamic locations alone need only trusted IP addresses, and for Direct Routing users, dynamic enablement of emergency calling or dynamic security desk notification needs both, and neither need requires network settings | source: Microsoft Learn, "Plan and configure dynamic emergency calling", updated 2026-09-23, fetched and read | checked: 2026-11 -->
+        <!-- fact: subnet locations are supported on all Teams clients, WiFi-based locations on all Teams clients except Teams phones, and Ethernet switch (LLDP) locations on Windows 10.0 or later, Mac OS with LLDP enablement software, Teams phones from a given Teams app version, and Teams Rooms on Windows and Android; dynamic emergency calling, including security desk notification, isn't supported on the Teams web client, and a Teams calling policy with Web PSTN calling turned off prevents web client users from calling PSTN numbers; on Windows, an IPv6 address assigned through stateful DHCPv6 can be reported with a /128 prefix length, so a client can match a network site and receive its emergency policies without matching an emergency location through IPv6 LIS subnet matching; the supported alternatives are the corresponding IPv4 subnet for dual-stack endpoints, a switch or switch port identifier for IPv6-only wired endpoints and the access point's BSSID for IPv6-only wireless endpoints, and per-device /128 LIS subnet entries shouldn't be created because IPv6 addresses can change | source: Microsoft Learn, "Plan and configure dynamic emergency calling", updated 2026-09-23, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>You need</th><th>Network settings to configure, besides the LIS</th></tr></thead>
+          <tbody>
+            <tr><td>Dynamic locations only</td><td>Trusted IP addresses alone</td></tr>
+            <tr><td>A security desk notification that follows the user</td><td>Trusted IP addresses and network sites</td></tr>
+            <tr><td>Emergency calling itself switched on by location, a Direct Routing need</td><td>Trusted IP addresses and network sites</td></tr>
+            <tr><td>Neither</td><td>None</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Prove each IPv6 <span class="acro-exp">(Internet Protocol version 6)</span> location with a test call, not with a site match.</strong> Windows can
+          report a stateful DHCPv6 address with a /128 prefix, so a client matches its network site, gets the site's
+          policies, and still finds no LIS subnet. Microsoft's fixes leave address assignment alone: the IPv4 <span class="acro-exp">(Internet Protocol version 4)</span> subnet for a
+          dual-stack machine, the switch or switch port for a wired IPv6-only one, the access point's BSSID for a wireless
+          one, and never a /128 entry per device, which goes stale as addresses change.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Emergency policies</div>
+      <div class="concept-title">Two Emergency Policies: the Calling Policy Decides Who Hears About the Call, the Call Routing Policy Decides Where Direct Routing Sends It</div>
+      <div class="concept-desc">
+        The <strong class="c-cyan">emergency calling policy</strong> works with all four ways out to the phone network and
+        sets what happens around an emergency call. Each emergency number in it gets a notification mode for the people
+        to tell, usually the security desk: a Teams chat message only; the message, with the recipients conferenced into
+        the call muted, able to listen to the caller and the PSAP operator but not to speak; or the message, with the
+        recipients conferenced in muted but free to unmute and take part. In both conferenced modes a PSTN number, the
+        security desk's own line, can be dialed into the call too, joining muted for good in the first and unmuted in
+        the second, where it mutes only with the phone's own button. Numbers can be treated differently, so a test call
+        to 933 need not alert anyone. The same policy carries the <strong class="c-cyan">external location lookup
+        mode</strong> for people working away from the corporate network, and an emergency service disclaimer, a banner
+        of up to 250 characters reminding users to confirm their address for E911, which a user can dismiss and which
+        comes back each time Teams restarts. The <strong class="c-cyan">emergency call routing policy</strong> is for
+        Direct Routing only, because Calling Plans, Operator Connect and Teams Phone Mobile users get their country's
+        emergency numbers from their usage location automatically. It turns dynamic emergency calling on and lists the
+        emergency dial strings, each with optional <strong class="c-cyan">dial masks</strong>, so a visitor who dials
+        112, the number in most of Europe, reaches 911 in the United States, and each with a PSTN usage whose route leads
+        to a SIP <span class="acro-exp">(Session Initiation Protocol)</span> trunk kept for emergency calls or to an ELIN gateway; every string and mask may appear only once in a
+        policy. Both policies are assigned to users, where the global, Org-wide default can be edited but not renamed or
+        deleted, and to network sites, and while a user is at a site that has one, the site's policy overrides the
+        user's. Direct Routing needs two things more: the SBC <span class="acro-exp">(Session Border Controller)</span> set to carry the location in the call's INVITE as
+        PIDF/LO, which is PidfloSupported on Set-CsOnlinePSTNGateway, and either an Emergency Routing Service provider,
+        in the United States and Canada, or an SBC configured for an Emergency Location Identification Number, ELIN,
+        application. The PSTN usage and the route are the same objects as in
+        <span class="xref">Teams Voice — Phone System, Calling Plans, Direct Routing &amp; Operator Connect</span>.
+        <!-- fact: emergency calling policies apply to Calling Plans, Operator Connect, Teams Phone Mobile and Direct Routing, and let users configure their emergency address at remote locations, configure emergency numbers and configure who is notified when a user calls emergency services; the notification modes are send notification only, a Teams chat message; conferenced in but muted, where Teams recipients can listen to the caller and the PSAP operator but can't unmute; and conferenced in and unmuted, where Teams recipients join muted and can unmute; in either conferenced mode a PSTN number of a user or group can be dialed into the call, joining muted without unmuting in the first mode and unmuted in the second, where it mutes with the phone's local mute control; External location lookup mode lets users configure their emergency address outside the corporate network; the global (Org-wide default) policy can be edited but not renamed or deleted; policies are assigned to users and network sites, and a network site's policy overrides the user's when the user is at that site | source: Microsoft Learn, "Manage emergency calling policies in Microsoft Teams", updated 2026-10-20, fetched and read | checked: 2026-11 -->
+        <!-- fact: extended notification settings per emergency number can handle a call to the emergency test number 933 without notifying the security desk; the emergency service disclaimer is a custom banner set in the Teams emergency calling policy, limited to 250 characters, that users can dismiss when they confirm their address and that reappears when Teams is restarted | source: Microsoft Learn, "Manage emergency calling", updated 2026-03-23, fetched and read | checked: 2026-11 -->
+        <!-- fact: emergency call routing policies set the emergency numbers and the routing of emergency calls for Direct Routing, and with Shared Calling on Calling Plans and Operator Connect are only used to identify emergency numbers; turning on Dynamic emergency calling makes Teams retrieve policy and location information and include it in the emergency call; the route pattern must match the emergency dial string exactly, and Teams clients no longer send Direct Routing emergency calls with a plus sign in front of the dial string; emergency dial masks, separated by semicolons, translate alternate numbers such as 112 into the dial string such as 911; the PSTN usage record's route should point to a SIP trunk dedicated to emergency calls or to an ELIN gateway that routes emergency calls to the nearest PSAP; dial strings and dial masks must be unique within a policy; site-assigned emergency call routing policies can't be used where Shared Calling for Calling Plans or Operator Connect is configured in the same tenant with Direct Routing | source: Microsoft Learn, "Manage emergency call routing policies for Direct Routing", updated 2026-09-17, fetched and read | checked: 2026-11 -->
+        <!-- fact: Direct Routing needs the PSTN gateway's PidfloSupported parameter set to True, with Set-CsOnlinePSTNGateway or in the Teams admin center, so that location information is added to the outgoing emergency call's INVITE, and either a connection to an Emergency Routing Service provider in the United States and Canada or an SBC configured for an ELIN application; the emergency call routing policy applies only to Direct Routing, while Calling Plan, Operator Connect and Teams Phone Mobile users are automatically enabled for emergency calling with the emergency numbers of their usage location | source: Microsoft Learn, "Plan and configure dynamic emergency calling", updated 2026-09-23, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Question</th><th>Emergency calling policy</th><th>Emergency call routing policy</th></tr></thead>
+          <tbody>
+            <tr><td>Works with</td><td>Calling Plans, Operator Connect, Teams Phone Mobile and Direct Routing</td><td>Direct Routing; with Shared Calling on Calling Plans or Operator Connect, only to name the emergency numbers</td></tr>
+            <tr><td>Decides</td><td>Who is notified and how, address entry away from the office, the disclaimer</td><td>Emergency numbers, dial masks and their PSTN route, and dynamic emergency calling on or off</td></tr>
+            <tr><td>Assigned to</td><td>Users and network sites, a site's policy winning while the user is there</td><td>The same, except that sites are out when Shared Calling and Direct Routing share a tenant</td></tr>
+            <tr><td>PowerShell</td><td>New-CsTeamsEmergencyCallingPolicy, Grant-CsTeamsEmergencyCallingPolicy</td><td>New-CsTeamsEmergencyCallRoutingPolicy, Grant-CsTeamsEmergencyCallRoutingPolicy</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Write the emergency voice route without a plus sign.</strong>
+          <span class="volatile" data-checked="2026-11">Teams clients no longer put a "+" in front of a Direct Routing
+          emergency dial string</span>, so a voice route pattern that expects one no longer matches the call. Test the
+          route from a client at every site, not the policy on screen.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Remote workers and the PSAP</div>
+      <div class="concept-title">Away From the Office, Teams Ranks Five Kinds of Address, and the Kind Decides Whether the Call Goes Straight to the PSAP</div>
+      <div class="concept-desc">
+        Microsoft's page on remote locations ties this to two US laws for multi-line telephone systems, Kari's Law and
+        the RAY BAUM'S Act that extends it, whose requirements cover direct 911 dialing, notification and a dispatchable
+        location, accurate whether the caller is in the building or at home. For the home, Teams uses the operating
+        system's location services where the admin or the user allows them: with the external location lookup mode
+        turned on in the user's emergency calling policy, Teams suggests an address, which the user confirms, edits or
+        replaces on the Calls tab. A confirmed address is saved against the network the client is on, used
+        automatically whenever the client returns to that network, and cleared when the user signs out. When an
+        emergency number is dialed, Teams takes the first address it has from five, in order: a dynamic one from the
+        LIS; one the user confirmed or edited for this network; one the operating system suggested; one the user typed
+        that the service did not resolve; and last, the static address the admin put on the user's number. How the
+        address was obtained decides the routing in the United States, for Calling Plans, Operator Connect partners and
+        certified Direct Routing emergency providers alike: some calls go straight to the PSAP, others are screened for
+        accuracy first and then transferred. The experience is for Teams desktop on Windows and Mac; Teams phones have
+        no work-from-home experience, and Teams mobile detects location automatically but takes no typed address.
+        Calling Plan, Operator Connect and Teams Phone Mobile users in the United States and Canada can test by dialing
+        933, which reaches a bot that reads back the calling number, the address and whether a real call would go
+        straight to the PSAP or be screened first; Direct Routing customers in the United States arrange a test service
+        with their Emergency Routing Service provider.
+        <!-- fact: the article describes support for 911 emergency calling location information in the United States and Microsoft's compliance with the RAY BAUM'S Act for Multi Line Telephone Systems, which extends the Kari's Law requirements, and links the FCC's pages on dispatchable location for 911 calls and on the Kari's Law and RAY BAUM'S Act 911 direct dialing, notification and dispatchable location requirements for multi-line telephone systems; the caller's location sent to the PSAP must be accurate onsite or working from home; Teams uses the operating system's location services, if permitted by the administrator or user, to suggest an address the user can confirm, edit or replace, and a confirmed, edited or entered address is saved on the client for the network it is connected to and cleared when the client signs out; the location precedence is a dynamically acquired LIS address, an address the user confirmed or edited for the local network, an address suggested by the operating system, an address entered manually without service resolution, and the administrator's static address on the user's phone number; dynamically acquired addresses, operating system addresses confirmed by the user, addresses edited through or entered through autosuggest and confirmed, and static addresses on Common Area Phones or Teams Rooms route direct to the PSAP, while unconfirmed operating system addresses, manually edited or manually entered addresses, static addresses on the user or number and null are screened and transferred, a behavior supported in the United States for Calling Plan users, Operator Connect partners and Direct Routing certified emergency calling service providers; ExternalLocationLookupMode in the emergency calling policy lets users add, edit or confirm an emergency address on the Calls tab; the work-from-home experience is for Teams desktop on Windows and Mac, Teams phones don't support it, and Teams mobile supports automatic location detection but not the user-entered experience | source: Microsoft Learn, "Emergency addresses for remote locations", updated 2026-09-17, fetched and read | checked: 2026-11 -->
+        <!-- fact: Calling Plan, Operator Connect and Teams Phone Mobile users in the United States or Canada can use the predefined test emergency number 933, which routes to a bot that echoes back the calling line ID, the emergency address or location, and whether an actual emergency call would be automatically routed to the PSAP or screened first; Direct Routing customers in the United States should coordinate with their ERSP for a test service | source: Microsoft Learn, "Plan and configure dynamic emergency calling", updated 2026-09-23, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Where the address came from</th><th>The call goes</th></tr></thead>
+          <tbody>
+            <tr><td>Dynamic, from the admin's LIS</td><td>Straight to the PSAP</td></tr>
+            <tr><td>The operating system, confirmed by the user</td><td>Straight to the PSAP</td></tr>
+            <tr><td>The operating system, not confirmed</td><td>Screened, then transferred</td></tr>
+            <tr><td>The operating system, edited through autosuggest</td><td>Straight to the PSAP</td></tr>
+            <tr><td>The operating system, edited by hand and confirmed</td><td>Screened, then transferred</td></tr>
+            <tr><td>Typed by the user and confirmed</td><td>Screened, then transferred</td></tr>
+            <tr><td>Picked from autosuggest and confirmed</td><td>Straight to the PSAP</td></tr>
+            <tr><td>Static, on a common area phone or a Teams Room</td><td>Straight to the PSAP</td></tr>
+            <tr><td>Static, on the user's number</td><td>Screened, then transferred</td></tr>
+            <tr><td>None at all</td><td>Screened, then transferred</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Teach home workers to pick the suggestion, not to type.</strong> A typed address and
+          the static one on a number both go to screening first, while an address picked from autosuggest and confirmed
+          goes straight to the PSAP, one step fewer on the call where every step costs time.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ── TOPIC: TEAMS CALL QUALITY ─────────────────────────────── -->
 <div class="topic" data-reviewed="2026-11">
   <div class="topic-header">
