@@ -947,6 +947,17 @@ const READERS = [
     ["page compression", "", "data/sql-server-maintenance-indexes-statistics-dbcc-checkdb-resou"],
     ["partition switching", "", "data/sql-server-maintenance-indexes-statistics-dbcc-checkdb-resou"],
     ["fill factor", "", "data/sql-server-maintenance-indexes-statistics-dbcc-checkdb-resou"],
+    // ── hundred-and-forty-second wave: DP-300's automation gap, as a new topic, added before it ──
+    ["sql server agent", "", "data/sql-server-agent-elastic-jobs-jobs-schedules-alerts-operator"],
+    ["sql agent job", "", "data/sql-server-agent-elastic-jobs-jobs-schedules-alerts-operator"],
+    ["elastic jobs", "", "data/sql-server-agent-elastic-jobs-jobs-schedules-alerts-operator"],
+    ["elastic job agent", "", "data/sql-server-agent-elastic-jobs-jobs-schedules-alerts-operator"],
+    ["database mail", "", "data/sql-server-agent-elastic-jobs-jobs-schedules-alerts-operator"],
+    ["fail safe operator", "", "data/sql-server-agent-elastic-jobs-jobs-schedules-alerts-operator"],
+    ["msdb", "", "data/sql-server-agent-elastic-jobs-jobs-schedules-alerts-operator"],
+    ["agent subsystem", "", "data/sql-server-agent-elastic-jobs-jobs-schedules-alerts-operator"],
+    ["idempotent script", "", "data/sql-server-agent-elastic-jobs-jobs-schedules-alerts-operator"],
+    ["multiserver administration", "", "data/sql-server-agent-elastic-jobs-jobs-schedules-alerts-operator"],
     // ── fiftieth wave: the product-names class, each name read on its owner's page, added before any edit ──
     ["microsoft configuration manager", "", "endpoint/microsoft-configuration-manager-mecm"],
     ["wdac", "", "endpoint/app-control-for-business-managed-installers-audit-mode-the-a"],

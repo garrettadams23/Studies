@@ -3009,6 +3009,159 @@ p99                 =  4,000 ms  ← this is what a user experiences
             </div>
           </div>
 
+<div class="topic" data-reviewed="2026-11">
+            <div class="topic-header">
+              <span class="topic-icon">⏰</span>
+              <span class="topic-name">SQL <span class="acro-exp">(Structured Query Language)</span> Server Agent &amp; Elastic Jobs — Jobs, Schedules, Alerts, Operators, Proxies &amp; Database Mail</span>
+              <span class="topic-badge">Automation • SQL Server</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">Jobs and schedules</div>
+                <div class="concept-title">A Job Is Steps, Schedules and a History in msdb, and the Agent That Runs It Is Off Until Someone Starts It</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">SQL Server Agent</strong> is the Windows service that runs scheduled
+                  administrative tasks, called <strong class="c-cyan">jobs</strong>, in SQL Server and Azure SQL Managed
+                  Instance, and keeps their definitions and history in the msdb database. A job is one or more
+                  <strong class="c-cyan">job steps</strong>, each a task of its own: a T-SQL statement, a PowerShell script,
+                  an operating system command, an SSIS package or an Analysis Services command. Each step has its own retry
+                  count and interval, and its own next step on success and on failure, so a job can branch. A job runs on a
+                  <strong class="c-cyan">schedule</strong>, in response to an alert, or on demand through sp_start_job; one
+                  schedule can serve many jobs and one job can have many schedules, set for a single time, a recurrence,
+                  whenever Agent starts, or whenever the CPU <span class="acro-exp">(Central Processing Unit)</span> is idle by a definition the administrator sets.
+                  sp_help_jobhistory, or View History in SQL Server Management Studio, shows how each run ended, and
+                  multiserver administration runs the same jobs across many instances. Two defaults catch people out: the
+                  Agent service is disabled when SQL Server is installed unless autostart was chosen, and a job running
+                  when a failover cluster instance fails over does not resume on the new node; it is logged as started,
+                  with no entry for completion or failure, so it appears never to end.
+                  <!-- fact: SQL Server Agent is a Windows service that executes scheduled administrative tasks called jobs in SQL Server and Azure SQL Managed Instance, storing job information in SQL Server, with jobs listed in the dbo.sysjobs table in msdb; jobs contain one or more job steps, each its own task such as a Transact-SQL statement, an SSIS package or an Analysis Services command; jobs run on schedules, in response to alerts, or through the sp_start_job stored procedure; a schedule can run a job whenever SQL Server Agent starts, whenever CPU utilization is at a level defined as idle, once at a specific date and time, or on a recurring schedule, and more than one job can share a schedule and more than one schedule can apply to a job; the service is disabled by default when SQL Server is installed unless autostart is chosen; jobs running at a failover cluster instance failover don't resume after failover and are logged as started without entries for completion or failure, appearing never to end; multiserver administration automates tasks common across instances; alerts respond to SQL Server events, performance conditions or WMI events by notifying operators or running a job; operators hold contact information, don't define a security principal, and are notified by e-mail, pager or net send, the pager and net send options to be removed in a future version, with e-mail and pager requiring Database Mail; users outside sysadmin get access through the SQLAgentUserRole, SQLAgentReaderRole and SQLAgentOperatorRole fixed database roles in msdb; Transact-SQL job steps use EXECUTE AS to run as the job owner and other job steps run in the context of a proxy, each proxy corresponding to a security credential and associated with subsystems whose restrictions are enforced even when the proxy's principal could otherwise run the task; only sysadmin members can create proxies; the ActiveX Script subsystem is to be removed | source: Microsoft Learn, "SQL Server Agent overview", updated 2025-12-01, fetched and read | checked: 2026-11 -->
+                  <!-- fact: a job step can set retry attempts and a retry interval; only job owners or members of the sysadmin role can modify jobs, only sysadmin can change the job owner, assigning a job to another login doesn't guarantee sufficient permissions to run it, and jobs with steps requiring proxy accounts fail if the new owner lacks access to those proxies | source: Microsoft Learn, "Create a SQL Server Agent job", updated 2025-12-01, fetched and read | checked: 2026-11 -->
+                  <!-- fact: the SQL Server Agent job history log is viewed in SQL Server Management Studio through View History or with sp_help_jobhistory in msdb | source: Microsoft Learn, "View the SQL Server Agent job history", updated 2025-12-01, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Set Agent to start automatically, and watch for the job that never
+                    finished.</strong> Agent is off after a default installation, and a job cut short by a failover leaves a
+                    start and no ending; a check that only looks for failures sees neither.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Alerts, operators and Database Mail</div>
+                <div class="concept-title">An Alert Turns an Error, a Counter or a WMI <span class="acro-exp">(Windows Management Instrumentation)</span> Event Into a Notification or a Job, and Database Mail Carries the Message</div>
+                <div class="concept-desc">
+                  An <strong class="c-cyan">alert</strong> is Agent's automatic response to an event. SQL Server writes its
+                  events to the Windows application log, and Agent compares what arrives there with the alerts defined: by
+                  error number, such as 2571 for an unauthorized attempt to run DBCC; by severity, such as 15 for T-SQL
+                  syntax errors; optionally limited to one database, or to messages containing some text. An alert can
+                  also watch a performance counter rising above, falling below or equal to a value, such as Lock Wait Time
+                  above 30 minutes, firing a few seconds late because counters are sampled; or a WMI event, chosen by a WQL <span class="acro-exp">(WMI Query Language)</span>
+                  query. Its response is to run a job, to notify <strong class="c-cyan">operators</strong>, or both. An
+                  operator is a name and contact details, not a security principal; e-mail is the method to use, since
+                  pager and net send are to be removed, and a <strong class="c-cyan">fail-safe operator</strong> is
+                  notified when the operators responsible cannot be paged or Agent cannot reach its tables in msdb. E-mail
+                  goes through <strong class="c-cyan">Database Mail</strong>, which is off by default: sp_send_dbmail
+                  queues the message through Service Broker and returns at once, and a separate process, DatabaseMail.exe,
+                  sends it over SMTP <span class="acro-exp">(Simple Mail Transfer Protocol)</span>, so SQL Server keeps queuing while that process or the mail server is down, and a
+                  profile can list several accounts to fail over between. Only sysadmin configures it, senders need the
+                  DatabaseMailUserRole role in msdb, and every message and attachment sent is kept in msdb for audit. It
+                  exists in SQL Server and Managed Instance, not in Azure SQL Database.
+                  <!-- fact: SQL Server events are entered into the Windows application log, which SQL Server Agent reads and compares with defined alerts; alerts respond to SQL Server events by error number, for example 2571 for unauthorized attempts to invoke DBCC, or by severity level, for example 15 for syntax errors in Transact-SQL, optionally limited to a database or to text in the event message; to SQL Server performance conditions by object, counter, instance and a threshold the counter rises above, falls below or becomes equal to, for example Lock Wait Time exceeding 30 minutes, with a small delay of a few seconds because performance data is sampled periodically; and to WMI events by namespace and a WQL query | source: Microsoft Learn, "SQL Server Agent alerts", updated 2025-12-01, fetched and read | checked: 2026-11 -->
+                  <!-- fact: operators are aliases for people or groups that receive electronic notification when jobs have completed or alerts have been raised, with a unique name and contact information for e-mail, pager or net send, and the pager and net send options will be removed in a future version; the fail-safe operator is notified when the operators responsible for an alert could not be paged or SQL Server Agent cannot access system tables in msdb, and can't be deleted without reassigning or removing fail-safe duty | source: Microsoft Learn, "Operators", updated 2017-01-19, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Database Mail sends e-mail through an external SMTP server and is available in the SQL Server Database Engine and Azure SQL Managed Instance but not in Azure SQL Database and elastic pools; the component that delivers e-mail runs outside SQL Server in a separate process, DatabaseMail.exe, and SQL Server continues to queue messages even if that process stops or fails, sending them once it or the SMTP server comes online; sp_send_dbmail adds a request to a Service Broker queue and returns immediately; a profile can specify more than one SMTP server through failover accounts; Database Mail stored procedures are disabled by default, configuring it requires the sysadmin role and sending requires the DatabaseMailUserRole database role in msdb; copies of messages and attachments sent are kept in msdb for auditing | source: Microsoft Learn, "Database Mail", updated 2026-02-20, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Alert on</th><th>Defined by</th><th>Example</th></tr></thead>
+                    <tbody>
+                      <tr><td>A SQL Server event</td><td>Error number or severity, optionally a database or message text</td><td>Error 2571, an unauthorized DBCC attempt</td></tr>
+                      <tr><td>A performance condition</td><td>Object, counter, instance and a threshold</td><td>Lock Wait Time rising above 30 minutes</td></tr>
+                      <tr><td>A WMI event</td><td>A namespace and a WQL query</td><td>An event on the computer Agent runs on</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Notify a distribution list, and name a fail-safe operator.</strong> An operator
+                    who changes jobs takes the alerts with them; Microsoft's advice for Managed Instance is an e-mail group
+                    rather than a person, and the fail-safe operator catches what the named ones miss.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Security</div>
+                <div class="concept-title">Agent Gives Each Job Step Only the Rights It Needs: msdb Roles for People, Proxies and Subsystems for Steps</div>
+                <div class="concept-desc">
+                  Outside sysadmin, access to Agent comes from three fixed database roles in msdb, SQLAgentUserRole,
+                  SQLAgentReaderRole and SQLAgentOperatorRole, and a login in none of them cannot use Agent at all. Only a
+                  job's owner or sysadmin can modify a job, only sysadmin can change its owner, and handing a job to another
+                  login does not hand over the permissions to run it. A T-SQL step runs with EXECUTE AS, as the job's
+                  owner. Every other kind of step runs through a <strong class="c-cyan">proxy</strong>: an object that maps
+                  to a credential, a Windows account stored in SQL Server, which only sysadmin can create, and which is
+                  granted one or more <strong class="c-cyan">subsystems</strong>, the kinds of step it may run, such as
+                  operating system commands, PowerShell or SSIS packages. Agent checks the subsystem each time the step
+                  runs, and enforces it even when the account behind the proxy could do more: a proxy for a member of
+                  sysadmin still cannot run an SSIS step without the SSIS subsystem. Members of the three msdb roles can use
+                  only the proxies they have been granted, and a job moved to an owner without access to its proxies fails.
+                  The ActiveX Script subsystem is to be removed.
+                  <!-- fact: each SQL Server Agent proxy corresponds to a security credential storing information about a Windows user account, the credential being created first; SQL Server Agent checks subsystem access for a proxy each time the job step runs and fails the step if the proxy no longer has access; creating a proxy doesn't change the credential user's permissions; only members of sysadmin can create, modify or delete proxy accounts, and other users must be in one of the SQL Server Agent fixed database roles in msdb to use proxies | source: Microsoft Learn, "Create a SQL Server Agent proxy", updated 2025-09-07, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Give each proxy one credential and the one subsystem it needs.</strong>
+                    Subsystems are enforced whatever the account could otherwise do, so a narrow proxy limits a mistaken
+                    or misused step to the one kind of work it was made for.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Managed Instance and elastic jobs</div>
+                <div class="concept-title">Azure SQL Database Has No Agent: Elastic Jobs Run T-SQL Across Target Groups Found at Run Time, and Managed Instance Keeps a Smaller Agent</div>
+                <div class="concept-desc">
+                  Managed Instance has SQL Server Agent built in, always running, with its settings read-only, and its SQL Agent jobs, as Microsoft's pages for it call them, take T-SQL,
+                  operating system command, PowerShell, SSIS and some replication steps, schedules, and Database Mail
+                  notification, for which the profile must be named AzureManagedInstance_dbmail_profile. A schedule set to
+                  start with Agent starts after every failover. <span class="volatile" data-checked="2026-11">Alerts,
+                  proxies, pager and net send, CPU-idle schedules and Merge replication steps are among what it does not
+                  support, and its job history is fixed at 1,000 rows, 100 per job.</span> Azure SQL Database has no Agent
+                  at all, and Microsoft's answer there is <strong class="c-cyan">elastic jobs</strong>: an
+                  <strong class="c-cyan">elastic job agent</strong>, an Azure resource, keeps everything in a job database,
+                  an Azure SQL database of its own, ideally new and empty and at S1 or higher, and runs jobs whose steps are
+                  T-SQL scripts, each against <strong class="c-cyan">target groups</strong> of single databases, elastic
+                  pools or whole logical servers, with any database included or excluded. Servers and pools are enumerated
+                  when the job runs, so a database created yesterday is in tonight's run, which Agent cannot do; targets
+                  can span servers, subscriptions and regions; and every time is UTC <span class="acro-exp">(Coordinated Universal Time)</span>. The agent signs in to its targets
+                  with a user-assigned managed identity, Microsoft's recommendation, or with database-scoped credentials,
+                  one method for all its targets. Steps retry on failure, so their scripts must be idempotent, and a
+                  schedule set to start in the past runs the moment it is enabled, catching up the run it missed.
+                  <span class="volatile" data-checked="2026-11">The agent's tier sets how many targets it works on at once,
+                  100 at the default JA100 up to 800 at JA800, and after a regional failover or move the agent must be
+                  recreated and started in the new region.</span>
+                  <!-- fact: SQL Agent isn't available in Azure SQL Database or Azure Synapse Analytics, where job automation with elastic jobs is recommended; in SQL Managed Instance, job steps can be Transact-SQL, OS command or PowerShell, SSIS and replication steps, with merge replication and queue reader not supported; a schedule that starts whenever SQL Server Agent starts is activated after every failover; e-mail notification requires Database Mail with a profile named AzureManagedInstance_dbmail_profile; an operator should ideally be an email distribution group rather than an individual whose responsibilities can change; SQL Agent settings are read only, SQL Agent is always running, job history retention is fixed at 1,000 total records and a maximum of 100 per job, and pager, net send, alerts, proxies and schedules triggered by an idle CPU aren't supported | source: Microsoft Learn, "Automate management tasks using SQL Agent jobs in Azure SQL Managed Instance", updated 2026-07-07, fetched and read | checked: 2026-11 -->
+                  <!-- fact: elastic jobs run Transact-SQL against one or many databases in Azure SQL Database on a schedule or on demand, with all dates and times in UTC; an elastic job agent is the Azure resource that creates, runs and manages jobs and stores its metadata in a job database, which should be a new, empty Azure SQL Database with a recommended service objective of DTU S1 or higher; job steps specify a T-SQL script, target groups and credentials, with customizable timeout and retry policies; target groups contain logical servers, elastic pools and single databases, with includes and excludes, servers and pools being enumerated dynamically at run time, which SQL Agent can't do, and they can span servers, pools, subscriptions and regions; the agent authenticates with Microsoft Entra authentication through a user-assigned managed identity, the recommended option, or with database-scoped credentials, one method for all targets of an agent; T-SQL scripts must be idempotent because failed scripts are retried automatically; a job schedule that begins in the past executes immediately when enabled; the agent tiers JA100, the default, JA200, JA400 and JA800 allow 100 to 800 concurrent targets; after a failover or move to a new Azure region the elastic job agent must be recreated and started there | source: Microsoft Learn, "Elastic jobs in Azure SQL Database", updated 2026-09-10, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th></th><th>SQL Server Agent</th><th>Agent in Managed Instance</th><th>Elastic jobs</th></tr></thead>
+                    <tbody>
+                      <tr><td>Runs in</td><td>SQL Server, on premises or on a virtual machine</td><td>Managed Instance, always on</td><td>An elastic job agent, for Azure SQL Database</td></tr>
+                      <tr><td>Targets</td><td>Its instance, or many through multiserver administration</td><td>Its instance</td><td>Target groups enumerated at run time</td></tr>
+                      <tr><td>Steps</td><td>T-SQL, operating system commands, PowerShell, SSIS, Analysis Services, replication</td><td>T-SQL, operating system commands, PowerShell, SSIS, some replication</td><td>T-SQL</td></tr>
+                      <tr><td>Security context</td><td>The job owner for T-SQL, proxies for the rest</td><td>The job owner for T-SQL; no proxies</td><td>A user-assigned managed identity or database-scoped credentials</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Write every elastic job script so that running it twice changes
+                    nothing.</strong> A step that failed partway is retried, so a script that creates a table must first
+                    check whether it exists, as Microsoft's own example does.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
 <div class="topic" data-reviewed="2026-08">
             <div class="topic-header">
               <span class="topic-icon">🧑‍💼</span>
