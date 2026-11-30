@@ -10760,6 +10760,219 @@ az vm run-command invoke --name web01 -g rg-prod --command-id RunPowerShellScrip
             </div>
           </div>
 
+          <!-- ── TOPIC: FABRIC WORKSPACES & CAPACITIES ───────────────────── -->
+          <div class="topic" data-reviewed="2026-11">
+            <div class="topic-header">
+              <span class="topic-icon">🧱</span>
+              <span class="topic-name">Fabric Workspaces &amp; Capacities — Capacity Units, Throttling, Workspace Roles, Item Permissions, Domains, Endorsement &amp; Spark Settings</span>
+              <span class="topic-badge">Azure • Data</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">Capacity and licenses</div>
+                <div class="concept-title">A Capacity Is the Compute Every Workspace on It Shares, and F64 Is Where a Free License Can View Reports</div>
+                <div class="concept-desc">
+                  Microsoft Fabric runs in a Microsoft Entra tenant, and its compute comes from a <strong class="c-cyan">capacity</strong>:
+                  a pool of resources, sized by its SKU <span class="acro-exp">(Stock Keeping Unit)</span> in capacity units, that every workspace assigned to it shares. F capacities are
+                  bought through Azure and billed by the second, with a one-minute minimum and no commitment, or reserved for a year at
+                  a lower price; they run from F2, with 2 capacity units, up to F8192, and Microsoft calls them the recommended
+                  capacities for Fabric. The trial gives 60 days on the equivalent of an F64. Each person also holds a license.
+                  <strong class="c-cyan">Free</strong>, assigned at the first sign-in, creates Fabric items such as lakehouses and
+                  notebooks in a workspace on an F or trial capacity; <strong class="c-cyan">Pro</strong> is needed to create Power BI <span class="acro-exp">(Business Intelligence)</span>
+                  items outside My workspace and share them; and <strong class="c-cyan">Premium Per User</strong> gives one person most
+                  of Power BI's Premium features but provisions no Fabric capacity, so it cannot run a lakehouse, a warehouse or a
+                  notebook. F64 is the line for readers: on a smaller F capacity everyone viewing Power BI content needs Pro, Premium Per
+                  User or a trial, and on F64 or larger a Free license with the Viewer role is enough.
+                  <span class="volatile" data-checked="2026-11">Microsoft is retiring the Power BI Premium per-capacity P SKUs, which
+                  also run Fabric for customers on an Enterprise Agreement, and points new and current customers to F capacities
+                  instead.</span>
+                  <!-- fact: a Fabric capacity resides in a tenant and is a distinct resource pool whose size determines the computation power available; F capacities are purchased through Azure, billed per second with a one-minute minimum and no commitment, with an option of a yearly reservation, and are the recommended capacities for Fabric; the SKU table runs from F2 with 2 capacity units to F8192 with 8,192, and the trial is equivalent to F64 for 60 days; a Free license is assigned automatically at first sign-in and lets a user create non-Power BI Fabric items in a workspace on an F or trial capacity; a Pro license is needed to create Power BI items in workspaces other than My workspace and share them; Premium Per User gives most Power BI Premium features per user, is more cost effective for fewer than 250 users, and does not provision a Fabric capacity, so it cannot create or run lakehouses, warehouses or notebooks; on F SKUs smaller than F64 each user viewing Power BI content needs Pro, PPU or an individual trial, and on F64 or larger a Free license with a viewer role can view it; P capacities are available to customers with them on an active Enterprise Agreement, and Microsoft is retiring the Power BI Premium per-capacity SKUs and recommends F SKUs | source: Microsoft Learn, "Understand Microsoft Fabric licenses and capacity", updated 2026-06-15, fetched and read | checked: 2026-11 -->
+                  <span class="xref">Azure Data Integration &amp; Analytics — Data Factory, Fabric, Databricks, Synapse &amp; Stream Analytics</span>
+                  places Fabric among Azure's other analytics services.
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Need</th><th>What to buy</th><th>Why</th></tr></thead>
+                    <tbody>
+                      <tr><td>Lakehouses, warehouses and notebooks</td><td>An F capacity, with Free licenses</td><td>Premium Per User provisions no Fabric capacity</td></tr>
+                      <tr><td>Power BI readers across a large organization</td><td>F64 or larger, with Free licenses and the Viewer role</td><td>Below F64, every reader needs Pro or Premium Per User</td></tr>
+                      <tr><td>Power BI's Premium features for under 250 people</td><td>Premium Per User</td><td>Cheaper than a capacity at that size, and runs no Fabric workloads</td></tr>
+                      <tr><td>Creating and sharing Power BI content</td><td>Pro, or an F capacity</td><td>Pro is required to collaborate in a Pro workspace</td></tr>
+                      <tr><td>Trying Fabric</td><td>The 60-day trial</td><td>The equivalent of an F64</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Count the readers before choosing the size.</strong> Below F64 every person who opens a
+                    report needs a paid license of their own, so the smallest capacity can be the costlier choice once a large audience
+                    is counted.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Throttling</div>
+                <div class="concept-title">Fabric Lets an Operation Burst Past Its Capacity, Spreads the Cost Over Minutes or a Day, Then Throttles in Stages</div>
+                <div class="concept-desc">
+                  Fabric meters a capacity in 30-second <strong class="c-cyan">timepoints</strong>, 2,880 in a day.
+                  <strong class="c-cyan">Bursting</strong> lets an operation use more compute than the SKU provides, so it finishes
+                  sooner, and <strong class="c-cyan">smoothing</strong> then spreads what it consumed over future timepoints: an
+                  interactive operation over at least five minutes and up to 64, and a background operation over 24 hours, which is
+                  why scheduled jobs can all start at once without a spike. A background job that used one capacity unit for an hour
+                  adds about 2.1% to every timepoint of an F2's day. <span class="volatile" data-checked="2026-11">When a capacity runs past what it has, throttling comes in
+                  stages, measured by how much future capacity is used up: up to 10 minutes is overage protection, and nothing slows;
+                  past 10 minutes, new interactive operations wait 20 seconds; past an hour, new interactive operations are refused
+                  while background ones still start; and past 24 hours, every new request is refused until the usage is paid off.</span>
+                  Throttling is decided per capacity, so one overloaded capacity leaves the others running, and when one capacity reads
+                  OneLake items another produced, the reading capacity's state decides whether its calls are throttled. Spark on
+                  on-demand billing runs pay as you go, outside bursting and smoothing.
+                  <!-- fact: throttling occurs when operations consume more capacity unit seconds than the SKU allows and is applied at the capacity level, so other capacities can run normally, and when one capacity produces OneLake items and another consumes them, the consuming capacity's throttling state determines whether calls are throttled; bursting lets operations temporarily use more compute than the SKU provides, and smoothing distributes consumed usage over future 30-second timepoints, 2,880 in 24 hours; interactive operations are smoothed over a minimum of five minutes and up to 64 minutes, background operations over 24 hours, so scheduled jobs can all run simultaneously without spikes; a background operation of 1 capacity unit hour contributes about 2.1% to each timepoint of an F2; usage up to 10 minutes of future capacity is overage protection without throttling, from 10 to 60 minutes new interactive jobs are delayed 20 seconds, from 60 minutes to 24 hours interactive jobs are rejected while background operations can start, and beyond 24 hours all requests are rejected until the consumed capacity is paid off; bursting and smoothing do not apply when on-demand billing for Apache Spark is enabled | source: Microsoft Learn, "Understand the Fabric capacity throttling policy", updated 2026-08-14, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Future capacity used</th><th>Stage</th><th>What happens</th></tr></thead>
+                    <tbody>
+                      <tr><td>Up to 10 minutes</td><td>Overage protection</td><td>Nothing is throttled</td></tr>
+                      <tr><td>10 minutes to an hour</td><td>Interactive delay</td><td>New interactive operations wait 20 seconds</td></tr>
+                      <tr><td>An hour to 24 hours</td><td>Interactive rejection</td><td>New interactive operations are refused; background ones still start</td></tr>
+                      <tr><td>Over 24 hours</td><td>Background rejection</td><td>Every new request is refused until the usage is paid off</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Give the work that must not wait a capacity of its own.</strong> Throttling is decided per
+                    capacity, so a runaway job on a shared one delays every interactive query beside it, and nothing on a separate
+                    capacity.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Roles and permissions</div>
+                <div class="concept-title">Four Workspace Roles Reach Every Item in a Workspace, and Item Permissions and OneLake Security Narrow From There</div>
+                <div class="concept-desc">
+                  A workspace has four roles, given to people, security groups, Microsoft 365 groups, distribution lists or service
+                  principals, and someone in several groups gets the highest role among them. A role applies to every item in the
+                  workspace. <strong class="c-cyan">Viewer</strong> reads content, sees run output and queries lakehouses and
+                  warehouses through the SQL <span class="acro-exp">(Structured Query Language)</span> analytics endpoint; <strong class="c-cyan">Contributor</strong> adds creating, writing and
+                  running items, and reading data through Spark and the OneLake API <span class="acro-exp">(Application Programming Interface)</span>; <strong class="c-cyan">Member</strong> adds people
+                  at its own level or below and lets others reshare; and <strong class="c-cyan">Admin</strong> alone deletes the
+                  workspace, adds admins, creates a workspace identity and connects the workspace to a Git repository.
+                  <strong class="c-cyan">Item permissions</strong> share one item without a role. Read is always granted and lets the
+                  recipient find and open the item, and the sharer can add Edit, Share, ReadData for the SQL analytics endpoint,
+                  ReadAll for Spark and OneLake, Build on a semantic model, or Execute; Read alone does not reach the data underneath.
+                  Inside the data, the SQL analytics endpoint and the warehouse take permissions and row-level security in SQL, a
+                  semantic model takes rules written in DAX, and <strong class="c-cyan">OneLake security</strong> defines roles on an
+                  item that narrow reading to chosen folders and tables, down to rows and columns. A revoked item permission can take
+                  up to two hours to end for someone who is signed in.
+                  <!-- fact: workspace roles are Admin, Member, Contributor and Viewer, assignable to individuals, security groups, Microsoft 365 groups, distribution lists and service principals, and a user in several groups gets the highest permission; only Admin can update and delete the workspace, add or remove admins, create a workspace identity and connect the workspace to a Git repository; Admin and Member can add members or others with lower permissions and allow others to reshare; Admin, Member and Contributor can write or delete items, execute notebooks and pipelines and read data through OneLake APIs and Spark (ReadAll); all four roles can view content, view execution output, connect to the SQL analytics endpoint and read data with T-SQL through the TDS endpoint (ReadData) | source: Microsoft Learn, "Roles in workspaces in Microsoft Fabric", updated 2026-04-24, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Read permission is always granted when sharing, so the recipient can discover the item in the OneLake catalog and open it; other item permissions are Edit, Share, Read All with SQL analytics endpoint, Read all with Apache Spark, Subscribe to OneLake events, Build on a semantic model and Execute; when a permission is revoked it can take up to two hours to take effect for a signed-in user | source: Microsoft Learn, "Share items in Microsoft Fabric", updated 2025-04-06, fetched and read | checked: 2026-11 -->
+                  <!-- fact: workspace roles apply to all items within the workspace; read permission on an item does not allow access to underlying data in SQL or OneLake; compute permissions are set in the SQL analytics endpoint through SQL commands, with row-level security in the warehouse, and in semantic models through DAX; OneLake security lets users create custom roles in a lakehouse granting read only to specified tables and folders | source: Microsoft Learn, "Permission model", updated 2025-05-22, fetched and read | checked: 2026-11 -->
+                  <!-- fact: OneLake security roles are defined on an item and scoped down to folders, tables, schemas, rows and columns, the data plane, while workspace roles and item permissions are the control plane | source: Microsoft Learn, "Data security in OneLake", updated 2026-09-01, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Capability</th><th>Admin</th><th>Member</th><th>Contributor</th><th>Viewer</th></tr></thead>
+                    <tbody>
+                      <tr><td>Read content, see run output, query through the SQL analytics endpoint</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+                      <tr><td>Read data through Spark and OneLake</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+                      <tr><td>Create, write and run items</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+                      <tr><td>Add people at the same level or below, allow resharing</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+                      <tr><td>Delete the workspace, add admins, connect Git, create a workspace identity</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Share the item, not the workspace.</strong> A workspace role reaches every item in it; a
+                    reader who needs one lakehouse gets that item's permissions and, where the rows matter, a OneLake security role,
+                    and nothing else.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Domains and endorsement</div>
+                <div class="concept-title">Domains Sort Workspaces by Business Area for Finding Data, Not for Access, and Endorsement Marks What to Trust</div>
+                <div class="concept-desc">
+                  A <strong class="c-cyan">domain</strong> gathers workspaces by business area, which is how Fabric does a data mesh:
+                  every item in a workspace takes its domain as metadata, readers filter the OneLake catalog by it, subdomains divide
+                  it further, and some tenant settings can be delegated to it so each department sets its own. Three roles run
+                  domains. A Fabric admin creates, edits and deletes them and names their admins and contributors; a domain admin,
+                  ideally the business owner, edits the description and image, names contributors, assigns workspaces and overrides
+                  the settings delegated to the domain, but cannot rename or delete it or add other domain admins; and a domain
+                  contributor is a workspace admin allowed to assign their own workspaces to it. A domain changes nobody's access:
+                  who sees and opens an item still depends on workspace roles and item permissions, and every user can see every
+                  domain. <strong class="c-cyan">Endorsement</strong> marks what to trust, with three badges.
+                  <strong class="c-cyan">Promoted</strong> means the creator thinks the item is ready to share and reuse, and anyone
+                  with write permission can promote it. <strong class="c-cyan">Certified</strong> means a reviewer the Fabric admin
+                  authorized has checked it against the organization's standards; anyone can ask, and certification can be delegated
+                  to domain admins so each domain has its own reviewers. <strong class="c-cyan">Master data</strong> marks the
+                  authoritative source for a kind of data, such as product codes or customer lists, goes only on items that hold
+                  data, such as lakehouses and semantic models, and is applied only by people the Fabric admin names. Every item but
+                  a Power BI dashboard can be promoted or certified, and both certification and master data stay off until a Fabric
+                  admin turns them on.
+                  <!-- fact: a domain logically groups data relevant to an area, by associating workspaces with it, and all items in the workspace receive the domain attribute; users can filter the OneLake catalog by domain; some tenant-level settings can be delegated to the domain level; subdomains fine-tune the grouping; Fabric admins create, edit and delete domains and specify domain admins and contributors; domain admins update the description, define contributors, associate workspaces, set the domain image and override delegated settings, but cannot delete the domain, change its name or add other domain admins; domain contributors are workspace admins authorized to assign their workspaces to the domain; domain assignment does not affect item visibility or accessibility, which depend on workspace roles and item permissions, and all users can see all domains | source: Microsoft Learn, "Fabric domains", updated 2025-05-01, fetched and read | checked: 2026-11 -->
+                  <!-- fact: endorsement badges are Promoted, Certified and Master data; any user with write permissions on an item can promote it; any user can request certification, but only users specified by a Fabric administrator can certify, and certification enablement can be delegated to domain administrators for different reviewers per domain; master data marks a core, authoritative source such as product codes or customer lists, applies only to items that contain data, such as lakehouses and semantic models, and only users specified by the Fabric administrator can apply it; all items except Power BI dashboards can be promoted or certified; certification and master data are available only if a Fabric administrator has enabled them | source: Microsoft Learn, "Endorsement overview", updated 2024-07-11, fetched and read | checked: 2026-11 -->
+                  <span class="xref">Data Mesh — Domain-Owned Data as a Product, and When It Is the Wrong Answer</span> weighs
+                  whether an organization needs domains at all.
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Badge</th><th>What it means</th><th>Who applies it</th></tr></thead>
+                    <tbody>
+                      <tr><td>Promoted</td><td>The creator thinks it is ready to share and reuse</td><td>Anyone with write permission on the item</td></tr>
+                      <tr><td>Certified</td><td>A reviewer checked it against the organization's standards</td><td>Reviewers a Fabric admin names, for the tenant or per domain</td></tr>
+                      <tr><td>Master data</td><td>The authoritative source for a kind of data</td><td>People a Fabric admin names, and only on items that hold data</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Never treat a domain as a security boundary.</strong> Assigning a workspace to a Finance
+                    domain hides nothing from anyone; restricting Finance's data is still the work of its workspace roles and item
+                    permissions.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Spark and OneLake settings</div>
+                <div class="concept-title">Every Workspace Starts With a Starter Pool, and Its Admin Sets the Pools, Environments, Timeouts and Job Lifetimes</div>
+                <div class="concept-desc">
+                  Changing a workspace's Spark settings takes its Admin role. Every workspace gets a
+                  <strong class="c-cyan">starter pool</strong>: prehydrated, medium-sized nodes, configured to suit the capacity's SKU,
+                  that start a Spark session in 5 to 10 seconds, with the maximum nodes and executors adjustable. A
+                  <strong class="c-cyan">custom pool</strong> sets node size, autoscale within a maximum, dynamic allocation of
+                  executors and even a single node, provided the capacity admin leaves customized workspace pools on, which is the
+                  default; making a custom pool the workspace default stretches session start to about three minutes. An
+                  <strong class="c-cyan">environment</strong> holds a runtime version, libraries and compute properties, one can be the
+                  workspace default, and the admin decides whether notebooks and Spark job definitions may set their own compute
+                  through one. Two settings guard the capacity: Spark admits jobs optimistically unless the admin reserves maximum
+                  cores for active jobs, and a <strong class="c-cyan">maximum job lifetime</strong> ends any user-submitted job that runs
+                  past it, notebooks run by a pipeline included, while system jobs such as table maintenance run to completion.
+                  Interactive sessions expire after 20 minutes unless the admin sets another timeout. OneLake has a setting of its own:
+                  <strong class="c-cyan">shortcut caching</strong> holds files read through a shortcut to another cloud in the
+                  workspace's cache for 1 to 28 days, the retention restarting each time a file is read, to cut egress costs.
+                  <!-- fact: a starter pool is created automatically with each workspace, prehydrated with medium-size nodes and a default configuration based on the capacity SKU, giving a 5 to 10 second Spark session start, and admins can customize its max nodes and executors; custom Spark pools set node size, autoscale, dynamic executor allocation and single-node clusters, and need the capacity admin's Customized workspace pools option, enabled by default; changing the default pool to a custom pool can lengthen session start to about 3 minutes; changing Spark settings requires the workspace admin role; an environment configures compute properties, runtime and library dependencies and can be set as the workspace default, and the admin can allow or disallow item-level compute customization through environments; jobs use optimistic job admission by default unless Reserve maximum cores for active Spark jobs is enabled; interactive sessions expire after 20 minutes by default; Set maximum job lifetime terminates user-submitted jobs, including notebook runs orchestrated through a pipeline, that run longer than the limit, while system-managed jobs such as table maintenance continue to completion | source: Microsoft Learn, "Data Engineering workspace administration settings in Microsoft Fabric", updated 2026-08-10, fetched and read | checked: 2026-11 -->
+                  <!-- fact: shortcut caching stores files read through external shortcuts in a cache for the Fabric workspace to reduce egress costs for cross-cloud access, with a retention period of 1 to 28 days that resets each time the file is accessed | source: Microsoft Learn, "OneLake shortcuts", updated 2026-11-05, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Setting</th><th>What it controls</th><th>Default or range</th></tr></thead>
+                    <tbody>
+                      <tr><td>Default pool</td><td>Starter pool or a custom pool for sessions</td><td>Starter pool; sessions start in 5 to 10 seconds</td></tr>
+                      <tr><td>Job admission</td><td>Optimistic admission or reserved maximum cores</td><td>Optimistic</td></tr>
+                      <tr><td>Session timeout</td><td>When idle interactive sessions expire</td><td>20 minutes</td></tr>
+                      <tr><td>Maximum job lifetime</td><td>Ends user-submitted jobs that run past a limit</td><td>None until an admin turns it on</td></tr>
+                      <tr><td>Shortcut caching</td><td>Cache for files read through shortcuts to other clouds</td><td>Retention of 1 to 28 days</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Set a maximum job lifetime before the first runaway notebook.</strong> A stuck job holds
+                    capacity until someone notices, and system jobs such as table maintenance are exempt, so the limit costs nothing
+                    that Fabric runs on the workspace's behalf.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- ── TOPIC: AZURE-NATIVE IAC ─────────────────────────────────── -->
           <div class="topic" data-reviewed="2026-09">
             <div class="topic-header">
