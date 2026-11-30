@@ -971,6 +971,15 @@ const READERS = [
     ["cloud witness", "", "cloud/sql-server-hadr-on-azure-always-on-availability-groups-failo"],
     ["basic availability group", "", "cloud/sql-server-hadr-on-azure-always-on-availability-groups-failo"],
     ["ltr backup", "", "cloud/sql-server-hadr-on-azure-always-on-availability-groups-failo"],
+    // ── hundred-and-forty-fourth wave: DP-300's platform edges, as cards in three topics, added before them ──
+    ["sql server enabled by azure arc", "", "cloud/azure-arc-governing-what-isnt-in-azure-from-inside-azure"],
+    ["extended security updates sql", "", "cloud/azure-arc-governing-what-isnt-in-azure-from-inside-azure"],
+    ["sql best practices assessment", "", "cloud/azure-arc-governing-what-isnt-in-azure-from-inside-azure"],
+    ["sql database in fabric", "", "cloud/azure-data-integration-analytics-data-factory-fabric-databri"],
+    ["bacpac", "", "cloud/azure-migration-cloud-adoption-framework-strategies-azure-ca"],
+    ["dacpac", "", "cloud/azure-migration-cloud-adoption-framework-strategies-azure-ca"],
+    ["sqlpackage", "", "cloud/azure-migration-cloud-adoption-framework-strategies-azure-ca"],
+    ["export bacpac", "", "cloud/azure-migration-cloud-adoption-framework-strategies-azure-ca"],
     // ── fiftieth wave: the product-names class, each name read on its owner's page, added before any edit ──
     ["microsoft configuration manager", "", "endpoint/microsoft-configuration-manager-mecm"],
     ["wdac", "", "endpoint/app-control-for-business-managed-installers-audit-mode-the-a"],
