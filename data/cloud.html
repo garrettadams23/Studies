@@ -9243,6 +9243,187 @@ az vm run-command invoke --name web01 -g rg-prod --command-id RunPowerShellScrip
             </div>
           </div>
 
+          <!-- ── TOPIC: SQL SERVER HA/DR ON AZURE ───────────────────────── -->
+          <div class="topic" data-reviewed="2026-11">
+            <div class="topic-header">
+              <span class="topic-icon">🛟</span>
+              <span class="topic-name">SQL <span class="acro-exp">(Structured Query Language)</span> Server HA/DR on Azure — Always On Availability Groups, Failover Cluster Instances, Log Shipping &amp; the Managed Instance Link</span>
+              <span class="topic-badge">AZURE • SQL HA/DR</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">Availability groups</div>
+                <div class="concept-title">An Availability Group Fails Databases Over Together, and Its Commit Mode Decides Between Speed and Waiting for the Secondary</div>
+                <div class="concept-desc">
+                  An <strong class="c-cyan">Always On availability group</strong> is a set of user databases that fail
+                  over together: one primary replica, read-write, and one to eight secondary replicas, each on its own SQL
+                  Server instance, that receive the primary's transaction log, harden it and apply it, and that can
+                  optionally serve reads and some backups. Failover happens at the level of the replica, so a problem
+                  inside one database, such as a lost data file, does not by itself trigger one, and a secondary is not a
+                  backup: the databases still need their own. For high availability on Windows the replicas sit on the
+                  nodes of one Windows Server Failover Cluster, whose quorum counts every node, and clients connect through
+                  an <strong class="c-cyan">availability group listener</strong>, a name that leads them to the primary or
+                  to a readable secondary. Each replica runs in one of two modes. In <strong class="c-cyan">synchronous
+                  commit</strong>, the primary confirms a transaction only after the secondary has hardened its log, which
+                  costs latency and makes automatic failover possible once the secondary is synchronized; in
+                  <strong class="c-cyan">asynchronous commit</strong>, the primary does not wait, which suits a disaster
+                  recovery replica far away, and the only failover is a <strong class="c-cyan">forced failover</strong>,
+                  with possible data loss. Up to five replicas can be synchronous since SQL Server 2019. The full feature is
+                  in Enterprise edition; Standard has the <strong class="c-cyan">basic availability group</strong>, for a
+                  single database.
+                  <!-- fact: Always On availability groups are a high-availability and disaster-recovery solution, described for the Enterprise edition, with basic availability groups for a single database in the Standard edition; an availability group supports a failover environment for a set of user databases that fail over together, one set of read-write primary databases and one to eight sets of secondary databases, optionally readable and usable for some backups; secondary databases aren't backups; it fails over at the level of an availability replica, and failovers aren't caused by database issues such as a database becoming suspect due to the loss of a data file or corruption of a transaction log; the primary replica sends transaction log records to every secondary, which hardens and applies them; for high availability on Windows each replica resides on a different node of the same Windows Server Failover Cluster, whose quorum is based on all nodes; an availability group listener is a server name clients connect to, directed to the primary replica or a read-only secondary; SQL Server 2019 increases the maximum number of synchronous replicas to five | source: Microsoft Learn, "What is an Always On availability group?", updated 2026-01-26, fetched and read | checked: 2026-11 -->
+                  <!-- fact: in synchronous-commit mode the primary waits for the secondary to confirm it has hardened the log before confirming the transaction to the client, emphasizing high availability over performance at the cost of transaction latency, and once synchronized supports manual and optionally automatic failover; a synchronous secondary that exceeds the session timeout, 10 seconds by default, is marked NOT SYNCHRONIZING; in asynchronous-commit mode the primary doesn't wait, suiting disaster recovery over considerable distances, the secondary never becomes synchronized, and the only failover is forced failover with possible data loss | source: Microsoft Learn, "Differences between availability modes for an Always On availability group", updated 2025-06-26, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th></th><th>Synchronous commit</th><th>Asynchronous commit</th></tr></thead>
+                    <tbody>
+                      <tr><td>The primary confirms a transaction</td><td>After the secondary hardens the log</td><td>At once</td></tr>
+                      <tr><td>Failover</td><td>Planned manual, or automatic, once synchronized</td><td>Forced only, with possible data loss</td></tr>
+                      <tr><td>Fits</td><td>Replicas close together, for high availability</td><td>A replica far away, for disaster recovery</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Keep backing up the primary; a secondary is not a backup.</strong> A secondary
+                    receives every change the primary makes, a mistaken DELETE included, within moments; only a backup, or
+                    a deliberately delayed copy, still holds the data from before it.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">On Azure virtual machines</div>
+                <div class="concept-title">On Azure VMs the Cluster Cannot Broadcast Its Address, So the Listener Needs Several Subnets, a Load Balancer or a Distributed Network Name</div>
+                <div class="concept-desc">
+                  On SQL Server on Azure virtual machines, an availability group is the same feature on the same Windows
+                  Server Failover Cluster, with Azure's network underneath. On premises, a listener's IP <span class="acro-exp">(Internet Protocol)</span> address follows
+                  the primary because the cluster broadcasts the new address mapping after a failover; Azure, like every
+                  public cloud, does not allow that broadcast. So the recommended design places the replicas in several
+                  subnets of one virtual network, giving the listener an address in each; a group in a single subnet
+                  needs either a virtual network name behind an Azure Load Balancer, which probes to find the primary, or
+                  a <strong class="c-cyan">distributed network name</strong>, which fails over faster because no load
+                  balancer has to notice. The VMs go in one availability set, which keeps them off the same hardware and
+                  the same update, or across availability zones, which survives the loss of a datacenter but adds latency
+                  between replicas, slowing synchronous commits and widening what an unplanned failover can lose;
+                  Microsoft's advice is to test the design under load. A domain controller VM is needed for the cluster's
+                  Active Directory domain. And Azure's own healing protects the VM, not the SQL Server inside it: the
+                  instance can fail while the VM is healthy, which is why the HA/DR design is the customer's.
+                  <!-- fact: Always On availability groups on Azure VMs are similar to on-premises ones and rely on the Windows Server Failover Cluster, with extra considerations for VM redundancy and routing traffic; SQL Server VMs should be in the same availability set or different availability zones, availability sets protecting from equipment failure and updates within a datacenter and zones from the failure of a datacenter, with zones adding network latency that can increase synchronization time, delay the primary and increase the chance of data loss in an unplanned failover, so the solution should be tested under load; deploying the VMs to multiple subnets in the same virtual network negates the need for an Azure Load Balancer or a distributed network name, while a single subnet needs a virtual network name with an Azure Load Balancer or a distributed network name; failover is faster with a DNN listener because there is no need to wait for the load balancer to detect the failure; on premises the cluster uses gratuitous ARP to broadcast the listener's new IP-to-MAC mapping, and broadcasting isn't allowed on any public cloud, so a single-subnet group relies on a load balancer whose probe finds the primary; a single-subnet group can be migrated to multiple subnets | source: Microsoft Learn, "Always On availability group on SQL Server on Azure VMs", updated 2025-09-17, fetched and read | checked: 2026-11 -->
+                  <!-- fact: it is up to the customer to ensure that database systems have HADR capabilities meeting their RTO, RPO and SLA, because Azure's built-in high-availability mechanisms protect the VM but not SQL Server running inside it, and the SQL Server instance can fail while the VM is online and healthy; business continuity features are Always On availability groups for HA and DR, failover cluster instances for HA using shared storage at the instance level, which can be combined with availability groups, log shipping for DR, which needs an Azure file share, backup and restore with Azure Blob storage for DR, and Azure Site Recovery for DR by replicating VMs; Windows Server Failover Clustering requires an Active Directory domain, so a domain controller VM is needed | source: Microsoft Learn, "Business continuity and HADR for SQL Server on Azure VMs", updated 2025-09-17, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Deploy the replicas in several subnets from the start.</strong> It removes the
+                    load balancer or distributed network name the listener would otherwise depend on, and moving a
+                    single-subnet group later is a migration Microsoft documents because people need it.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Failover cluster instances and log shipping</div>
+                <div class="concept-title">A Failover Cluster Instance Protects the Instance on Shared Storage, and Log Shipping Keeps a Copy That Can Run Deliberately Behind</div>
+                <div class="concept-desc">
+                  A <strong class="c-cyan">failover cluster instance</strong>, an FCI, protects the whole instance rather
+                  than a set of databases: one SQL Server instance installed across the nodes of a Windows Server Failover
+                  Cluster, seen on the network as a single server, with its files on storage every node can reach and
+                  only the active node using it. On Azure virtual machines that shared storage is Azure shared disks,
+                  premium file shares, Storage Spaces Direct or Azure Elastic SAN <span class="acro-exp">(Storage Area Network)</span>, each with its own limits on operating
+                  system and SQL Server version, availability zones, FILESTREAM and MSDTC; quorum can use a disk witness,
+                  a <strong class="c-cyan">cloud witness</strong> or a file share witness; and connectivity follows the
+                  availability group's rule, several subnets or else a load balancer or a distributed network name. An FCI
+                  can itself be a replica in an availability group, for protection at both levels.
+                  <strong class="c-cyan">Log shipping</strong> is the simplest of the three: a backup job takes the primary
+                  database's transaction log, a copy job moves the backup to each secondary and a restore job applies it
+                  there, with an optional monitor server recording each step and raising alerts. It never fails over by
+                  itself: a secondary is brought online by hand, can serve limited reads between restores, and can be held
+                  deliberately behind, so a mistake on the primary can be undone from a copy that has not yet received it.
+                  On Azure virtual machines it needs an Azure file share for the backups.
+                  <!-- fact: a failover cluster instance provides high availability through redundancy at the server-instance level, a single instance of SQL Server installed across Windows Server Failover Cluster nodes and possibly subnets, appearing on the network as a single instance and failing over from one node to another; shared storage holds the SQL Server files, accessible only by the active node; on Azure VMs the shared storage options are Azure shared disks, premium file shares, Storage Spaces Direct and Azure Elastic SAN, differing in minimum operating system and SQL Server versions, VM availability, FileStream and MSDTC support; quorum can use a disk witness, a cloud witness or a file share witness; multiple subnets negate the need for an Azure Load Balancer or distributed network name, while a single subnet needs a virtual network name with an Azure Load Balancer or a distributed network name | source: Microsoft Learn, "Failover cluster instances with SQL Server on Azure Virtual Machines", updated 2025-09-15, fetched and read | checked: 2026-11 -->
+                  <!-- fact: log shipping backs up the transaction log at the primary server instance, copies the log backup to the secondary server instances and restores it there, through backup, copy and restore jobs, with an optional monitor server recording history and status and raising alerts; it doesn't automatically fail over, and a secondary database can be brought online manually; secondary databases support limited read-only access between restore jobs, in the STANDBY state; a user-specified delay between backup and restore can let unchanged data be retrieved from a secondary after an accidental change on the primary | source: Microsoft Learn, "About log shipping (SQL Server)", updated 2026-02-23, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Technology</th><th>Protects</th><th>Fails over</th><th>For</th></tr></thead>
+                    <tbody>
+                      <tr><td>Availability group</td><td>A set of databases</td><td>Automatically, with synchronous commit</td><td>High availability, and disaster recovery across zones or regions</td></tr>
+                      <tr><td>Failover cluster instance</td><td>The whole instance, on shared storage</td><td>Automatically, to another node</td><td>High availability</td></tr>
+                      <tr><td>Log shipping</td><td>One database</td><td>Only by hand</td><td>Disaster recovery, with an optional delay</td></tr>
+                      <tr><td>Backup to Azure Blob storage</td><td>Backups</td><td>Never; a restore</td><td>Disaster recovery</td></tr>
+                      <tr><td>Azure Site Recovery</td><td>The VM</td><td>By replicating the VM to a second site</td><td>Disaster recovery</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Choose by what must survive: a database, an instance or a mistake.</strong> An
+                    availability group keeps databases running, a failover cluster instance keeps the instance running, and
+                    only a delayed copy or a backup brings back data that someone changed on purpose.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Managed Instance</div>
+                <div class="concept-title">The Managed Instance Link Extends an Availability Group to Azure, and a Failover Group Moves a Whole Instance to Another Region</div>
+                <div class="concept-desc">
+                  The <strong class="c-cyan">Managed Instance link</strong> replicates databases in near real time between
+                  SQL Server, hosted anywhere, and Azure SQL Managed Instance, over a <strong class="c-cyan">distributed
+                  availability group</strong>. <span class="volatile" data-checked="2026-11">From SQL Server 2016, 2017
+                  and 2019 it replicates one way: a manual failover to the managed instance is possible in a disaster, but
+                  it breaks the link, and there is no failback. From SQL Server 2022 it is disaster recovery in both
+                  directions, with either side as the initial primary, failover and failback, kept running for months or
+                  years. A link carries one database, or, from SQL Server 2022 with the required update, every database of
+                  an existing availability group.</span> It is also the migration route with the least downtime, and it
+                  works with the Enterprise, Developer and Standard editions and with both Managed Instance tiers. Within
+                  Azure, a <strong class="c-cyan">failover group</strong> replicates all the user databases of one managed
+                  instance to another in a different region, with read-write and read-only listener endpoints whose names
+                  do not change through a geo-failover. Microsoft recommends the customer-managed failover policy: a
+                  Microsoft-managed failover happens only in a widespread regional outage, for every group in the region at
+                  once, after a grace period of at least an hour. Azure SQL Database's own geo-replication and failover
+                  groups are in <span class="xref">Azure Databases — SQL Database, Managed Instance &amp; Cosmos DB</span>.
+                  <!-- fact: the Managed Instance link uses distributed availability groups to replicate databases in near real time from SQL Server hosted anywhere to Azure SQL Managed Instance, or from Managed Instance to SQL Server 2022 or later; from SQL Server 2016, 2017 and 2019 replication is one way, and a manual failover to the managed instance breaks the link with failback not supported; with SQL Server 2022 and SQL Server 2025 it supports disaster recovery with failover and failback, either side being the initial primary, run for months and even years; migration through the link offers minimal downtime compared with all other options; single-database mode replicates one database per link, and multiple-database mode, from SQL Server 2022 with the required service update, all databases of an existing availability group; the link works with the General Purpose and Business Critical tiers and the Enterprise, Developer and Standard editions of SQL Server | source: Microsoft Learn, "Overview of the Managed Instance link", updated 2026-11-20, fetched and read | checked: 2026-11 -->
+                  <!-- fact: failover groups manage the replication and failover of all user databases from one SQL managed instance to another in a different Azure region, with read-write and read-only listener endpoints that remain unchanged during geo-failovers; the customer managed failover policy is recommended, and Microsoft managed failover is initiated only for all failover groups in a region during a widespread outage, after a grace period that can't be set below one hour, and shouldn't be relied on for testing or implementing a disaster recovery plan | source: Microsoft Learn, "Failover groups overview & best practices - Azure SQL Managed Instance", updated 2025-09-11, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Rehearse failover with the customer-managed policy; never wait for
+                    Microsoft's.</strong> Microsoft's own guidance is not to rely on a Microsoft-managed failover, which
+                    comes an hour or more into a regional outage, if it comes at all.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Backups beyond the platform</div>
+                <div class="concept-title">Long-Term Retention Keeps Chosen Full Backups for Up to Ten Years, and Backup to URL <span class="acro-exp">(Uniform Resource Locator)</span> Writes SQL Server's Own Backups to Azure Storage</div>
+                <div class="concept-desc">
+                  Azure SQL Database and Managed Instance keep their automatic backups for point-in-time restore for 1 to
+                  35 days. <strong class="c-cyan">Long-term retention</strong>, LTR, copies chosen full backups to separate
+                  redundant Azure Blob storage and keeps them for up to ten years, with no effect on the workload, each LTR
+                  backup restorable as a new database. Its policy has four parameters, weekly, monthly and yearly retention
+                  and the week of the year whose backup the yearly rule keeps: W=12, M=12, Y=10 and WeekOfYear=20 keep
+                  every weekly backup for 12 weeks, the first of each month for 12 months and the one from the twentieth
+                  week for ten years. A changed policy applies only to backups taken afterwards, and a new one starts by
+                  copying the most recent full backup. SQL Server itself, on a virtual machine or anywhere else, writes
+                  backups to Azure with <strong class="c-cyan">backup to URL</strong>: BACKUP and RESTORE against a URL in
+                  Azure Blob storage, authenticated through a SQL Server credential that holds either the storage account
+                  key, which writes page blobs, or a shared access signature, which writes block blobs and is preferred from
+                  SQL Server 2016, since it is safer, cheaper and can stripe a large backup across several blobs. SQL Server
+                  2022 adds S3-compatible object storage as a target.
+                  <!-- fact: long-term retention can be configured for up to 10 years for Azure SQL Database, including Hyperscale, and Azure SQL Managed Instance, beyond the 1 to 35 days of short-term retention of automatic backups; it copies specified automatically created full backups to redundant Azure Blob storage in a background job with no performance impact, and LTR backups are restored as a new database; the policy combines weekly backup retention (W), monthly backup retention (M), yearly backup retention (Y) and the week of the year (WeekOfYear), with W=12 weeks, M=12 months, Y=10 years and WeekOfYear=20 as an example; changes to the LTR policy apply only to future backups; when an LTR policy is first enabled the most recent full backup is copied to long-term storage | source: Microsoft Learn, "Long-term retention backups - Azure SQL Database and Azure SQL Managed Instance", updated 2026-11-06, fetched and read | checked: 2026-11 -->
+                  <!-- fact: SQL Server 2012 Service Pack 1 CU2 and SQL Server 2014 introduced backup to a URL pointed at Azure Blob Storage using T-SQL; a SQL Server credential stores the authentication, either the storage account name and access key or a shared access signature token; with the storage key page blobs are used and with a shared access signature block blobs, and block blobs are preferred from SQL Server 2016 because a shared access signature is safer, a backup can be written to multiple block blobs for performance and larger databases, and block blobs are cheaper; SQL Server 2022 adds backup to S3-compatible object storage | source: Microsoft Learn, "SQL Server backup to URL for Azure Blob Storage", updated 2026-02-09, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Set the retention policy the day the database goes live.</strong> Automatic
+                    backups age out after at most 35 days, and long-term retention can keep only what still exists, from
+                    the latest full backup on; an audit asking for last year's data needs a policy from last year.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- ── TOPIC: AZURE DATA INTEGRATION & ANALYTICS ─────────────────── -->
           <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
