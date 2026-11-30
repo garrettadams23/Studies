@@ -917,6 +917,17 @@ const READERS = [
     ["contained database user", "", "cloud/securing-azure-sql-entra-authentication-tde-always-encrypted"],
     ["column encryption key", "", "cloud/securing-azure-sql-entra-authentication-tde-always-encrypted"],
     ["database encryption key", "", "cloud/securing-azure-sql-entra-authentication-tde-always-encrypted"],
+    // ── hundred-and-fortieth wave: DP-300's query performance gap, as a new topic, added before it ──
+    ["query store sql server", "", "data/sql-server-query-performance-query-store-dmvs-execution-plan"],
+    ["plan forcing", "", "data/sql-server-query-performance-query-store-dmvs-execution-plan"],
+    ["dynamic management views", "", "data/sql-server-query-performance-query-store-dmvs-execution-plan"],
+    ["head blocker", "", "data/sql-server-query-performance-query-store-dmvs-execution-plan"],
+    ["sql server blocking", "", "data/sql-server-query-performance-query-store-dmvs-execution-plan"],
+    ["automatic plan correction", "", "data/sql-server-query-performance-query-store-dmvs-execution-plan"],
+    ["intelligent query processing", "", "data/sql-server-query-performance-query-store-dmvs-execution-plan"],
+    ["compatibility level", "", "data/sql-server-query-performance-query-store-dmvs-execution-plan"],
+    ["parameter sniffing", "", "data/sql-server-query-performance-query-store-dmvs-execution-plan"],
+    ["plan regression", "", "data/sql-server-query-performance-query-store-dmvs-execution-plan"],
     // ── fiftieth wave: the product-names class, each name read on its owner's page, added before any edit ──
     ["microsoft configuration manager", "", "endpoint/microsoft-configuration-manager-mecm"],
     ["wdac", "", "endpoint/app-control-for-business-managed-installers-audit-mode-the-a"],

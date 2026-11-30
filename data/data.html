@@ -956,6 +956,106 @@
               </div>
             </div>
           </div>
+<div class="topic" data-reviewed="2026-11">
+            <div class="topic-header">
+              <span class="topic-icon">🏎️</span>
+              <span class="topic-name">SQL <span class="acro-exp">(Structured Query Language)</span> Server Query Performance — Query Store, DMVs, Execution Plans, Blocking &amp; Automatic Tuning</span>
+              <span class="topic-badge">Performance • SQL Server</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">Execution plans and Query Store</div>
+                <div class="concept-title">The Plan Cache Keeps Only the Latest Plan; Query Store Keeps the History, So a Regression Can Be Undone by Forcing the Old One</div>
+                <div class="concept-desc">
+                  SQL Server's Query Optimizer turns each statement into an <strong class="c-cyan">execution plan</strong>:
+                  the order the tables are read in, the method for each, an index seek, an index scan or a table scan, and
+                  how rows are joined, filtered, aggregated and sorted, chosen from the query, the schema and the
+                  statistics. The general method is in <span class="xref">Reading Query Plans — EXPLAIN ANALYZE</span>; what
+                  is particular to SQL Server is what happens when a plan changes. Plans change when statistics, schemas or
+                  indexes change, and the plan cache holds only the latest one and drops plans under memory pressure, so a
+                  query that was fast yesterday can be slow today with nothing left to compare. <strong class="c-cyan">Query
+                  Store</strong> keeps a history of queries, their plans and their runtime statistics in time windows, and,
+                  since SQL Server 2017 and in Azure SQL Database, their wait statistics too. A plan regression can then be
+                  fixed in minutes by <strong class="c-cyan">plan forcing</strong>, which makes the optimizer use a known
+                  good plan with no change to the application. Query Store is on by default for new Azure SQL databases and
+                  managed instances and for new databases from SQL Server 2022; on SQL Server 2016 to 2019 it must be turned
+                  on.
+                  <!-- fact: the Query Optimizer builds query execution plans from the query, the database schema and the database statistics; an execution plan defines the sequence in which source tables are accessed, the methods used to extract data from each table such as an index or a table scan, and the methods to compute, filter, aggregate and sort | source: Microsoft Learn, "Execution plan overview", updated 2026-01-26, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Query Store captures a history of queries, plans and runtime statistics, separated by time windows; plans change with statistics, schema and index changes, the plan cache stores only the latest plan and evicts plans under memory pressure; Query Store retains multiple plans per query and can force a specific plan, plan forcing, without changing applications, resolving a regression in a very short time; from SQL Server 2017 and Azure SQL Database it tracks wait stats per query; it's enabled by default for new Azure SQL Database and Azure SQL Managed Instance databases and, in READ_WRITE mode, for new databases from SQL Server 2022, but not by default in SQL Server 2016, 2017 and 2019; it can't be enabled for master or tempdb | source: Microsoft Learn, "Monitor performance by using the Query Store", updated 2025-08-21, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Turn Query Store on before the slow day, not on it.</strong> It can only
+                    compare against a plan it recorded; enabled after the regression, it starts its history with the bad
+                    plan.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">DMVs and blocking</div>
+                <div class="concept-title">Dynamic Management Views Show the Server's State Now, and a Blocking Chain Is Read From Its Head</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Dynamic management views</strong> and functions, every one in the sys schema and
+                  named dm_*, return the server's internal state: sessions, requests, waits, locks and more, scoped to the
+                  server or to a database. They need VIEW SERVER STATE or VIEW DATABASE STATE, or the narrower performance
+                  permissions from SQL Server 2022, and their columns can change between releases, so production code names
+                  its columns rather than selecting all of them. <strong class="c-cyan">Blocking</strong> is normal in a
+                  database that locks: one session holds a lock and another waits for a conflicting one, and it only
+                  becomes a problem when it lasts. The way in is to find the head blocker, the session at the start of the
+                  chain that is not itself waiting, then the statement and transaction holding its locks, then why it holds
+                  them so long, from sys.dm_exec_sessions and its neighbors, or from Extended Events, since SQL Trace and
+                  SQL Server Profiler are deprecated. The fix is almost always in the query or the transaction's design.
+                  <span class="xref">Locking &amp; MVCC — Concurrency Without Chaos</span> explains why databases lock at all.
+                  <!-- fact: dynamic management objects include dynamic management views (DMVs) and functions (DMFs), return server state information to monitor health, diagnose problems and tune performance, are server-scoped or database-scoped, live in the sys schema with names dm_*; their schemas can change in future releases, so SELECT * shouldn't be used in production code; permissions are VIEW SERVER STATE or VIEW DATABASE STATE in SQL Server 2019 and earlier, and VIEW SERVER PERFORMANCE STATE and related permissions from SQL Server 2022 | source: Microsoft Learn, "System dynamic management views and functions", updated 2026-07-07, fetched and read | checked: 2026-11 -->
+                  <!-- fact: blocking is normal in a lock-based relational database, occurring when one session holds a lock and another attempts to acquire a conflicting lock, while persistent or long-running blocking degrades throughput and causes timeouts; troubleshooting identifies the head blocker, the query and transaction holding locks for a prolonged period, why, and resolves it by redesigning the query and transaction; data comes from DMVs such as sys.dm_exec_sessions and from Extended Events, and SQL Trace and SQL Server Profiler are deprecated | source: Microsoft Learn, "Understand and resolve SQL Server blocking problems", updated 2026-11-17, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Kill the head blocker only after reading what it holds.</strong> Ending the
+                    session clears today's chain and rolls back its work; the transaction that stayed open is what builds
+                    tomorrow's.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Automatic tuning and IQP</div>
+                <div class="concept-title">Automatic Tuning Forces the Last Good Plan for You, and Intelligent Query Processing Arrives With the Compatibility Level</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Automatic tuning</strong>, from SQL Server 2017 and in Azure SQL Database and
+                  Managed Instance, watches for plan choice regressions, such as parameter sensitivity, often called parameter
+                  sniffing, and its
+                  <strong class="c-cyan">automatic plan correction</strong> forces the last known good plan when one
+                  regresses. Azure SQL Database and SQL database in Microsoft Fabric add automatic index management, which
+                  creates the indexes a workload needs and drops the ones it does not use. <strong class="c-cyan">Intelligent
+                  query processing</strong>, IQP, is a family of optimizer features, such as cardinality estimation
+                  feedback and optional parameter plan optimization, that improve existing workloads with little effort to
+                  adopt; all of them are in Azure SQL Database and Managed Instance, and many are switched on by raising a
+                  database's compatibility level.
+                  <!-- fact: automatic tuning, from SQL Server 2017 (14.x) and in Azure SQL Database, Azure SQL Managed Instance and SQL database in Microsoft Fabric, identifies and fixes performance issues caused by query execution plan choice regressions; automatic plan correction identifies problematic plans such as parameter sensitivity or parameter sniffing issues and forces the last known good plan before the regression; automatic index management, in Azure SQL Database and SQL database in Microsoft Fabric, identifies indexes that should be added and indexes that should be removed | source: Microsoft Learn, "Automatic tuning", updated 2024-10-25, fetched and read | checked: 2026-11 -->
+                  <!-- fact: the intelligent query processing (IQP) feature family improves the performance of existing workloads with minimal implementation effort; all IQP features are available in Azure SQL Managed Instance and Azure SQL Database; some features depend on the database compatibility level, and workloads become eligible by enabling the applicable compatibility level; features include optional parameter plan optimization (OPPO) and cardinality estimation feedback for expressions at compatibility level 170 | source: Microsoft Learn, "Intelligent query processing in SQL databases", updated 2026-09-01, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Symptom</th><th>Where to look first</th></tr></thead>
+                    <tbody>
+                      <tr><td>A query was fast yesterday and is slow today</td><td>Query Store: has its plan changed? Force the old one</td></tr>
+                      <tr><td>Everything waits, nothing burns CPU <span class="acro-exp">(Central Processing Unit)</span></td><td>Blocking: the head of the chain, from the DMVs</td></tr>
+                      <tr><td>The same query is fast for some parameters, slow for others</td><td>Parameter sensitivity: automatic plan correction, or IQP's plan optimizations</td></tr>
+                      <tr><td>One query is always slow</td><td>Its execution plan, its indexes and its statistics</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Raise the compatibility level deliberately, with Query Store watching.</strong>
+                    It changes the optimizer's behavior for every query at once; with a history recorded first, any plan that
+                    gets worse can be forced back while the rest keep the gain.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
 <div class="topic" data-reviewed="2026-09">
             <div class="topic-header">
               <span class="topic-icon">🚀</span>
