@@ -6250,6 +6250,182 @@ az account set <span class="var">--subscription</span> <span class="str">"Prod"<
                SECTION: MICROSOFT AZURE — DEPTH & TROUBLESHOOTING
                ══════════════════════════════════════════════════════════════ -->
 
+          <!-- ── TOPIC: MICROSOFT FOUNDRY ──────────────────────────────────── -->
+          <div class="topic" data-reviewed="2026-11">
+            <div class="topic-header">
+              <span class="topic-icon">🏭</span>
+              <span class="topic-name">Microsoft Foundry — the Foundry Resource and Projects, Model Deployments, Quotas &amp; Keyless Access</span>
+              <span class="topic-badge">Azure • AI</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">The resource and its projects</div>
+                <div class="concept-title">One Foundry Resource Governs, Projects Isolate the Work, and the Storage, Secrets and Search Beside Them Stay Separate Resources</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Microsoft Foundry</strong> puts AI <span class="acro-exp">(Artificial Intelligence)</span> agents, models and tools under one Azure resource with
+                  tracing, evaluations, role-based access, networking and policy in common. The <strong class="c-cyan">Foundry
+                  resource</strong> is a Microsoft.CognitiveServices account of kind AIServices, the provider Azure OpenAI and the
+                  Speech, Language and Vision services share, so an Azure OpenAI resource upgraded to Foundry keeps its endpoint,
+                  its keys, its custom policies and its role assignments. It is where governance lives: networking, security,
+                  connections and model deployments. A <strong class="c-cyan">Foundry project</strong> is a subresource of it, the
+                  development boundary where a team builds agents, runs evaluations and keeps files, reusing the resource's
+                  deployments and connections without asking IT again. Storage, Key Vault and Foundry IQ, which is Azure AI Search,
+                  are connected resources with their own governance, so their networking and access are set on them, not on
+                  Foundry. Most new APIs <span class="acro-exp">(Application Programming Interface)</span> work at project scope, but some services reach only the resource: the Translator API,
+                  for one. A single developer exploring needs one resource with one project; a workload that only calls Azure
+                  OpenAI for completions, with no agents or evaluations, can stay on a standalone Azure OpenAI resource.
+                  <!-- fact: Microsoft Foundry unifies agents, models and tools under a single management grouping with tracing, monitoring, evaluations, unified RBAC, networking and policies under one Azure resource provider namespace; an Azure OpenAI resource can be upgraded to a Foundry resource while preserving its endpoint, API keys and existing state; hub-based projects are accessible in the Foundry (classic) portal, and new investments focus on Foundry projects in the new portal; previous names map to current ones: Azure AI Studio and Azure AI Foundry to Microsoft Foundry, Azure AI Services to Foundry Tools, the Foundry (classic) portal to Foundry, the Assistants API (Agents v0.5 and v1) to the Responses API (Agents v2), monthly api-version parameters to v1 stable routes under /openai/v1/, the hub plus Azure OpenAI plus Azure AI Services resource model to a single Foundry resource with projects, and threads, messages, runs and assistants to conversations, items, responses and agent versions | source: Microsoft Learn, "What is Microsoft Foundry?", updated 2026-08-13, fetched and read | checked: 2026-11 -->
+                  <!-- fact: the Foundry resource is Microsoft.CognitiveServices/accounts of kind AIServices, supporting agents, evaluations, Azure OpenAI, Speech, Vision, Language and Content Understanding, and a Foundry project is the subresource Microsoft.CognitiveServices/accounts/projects; Foundry shares the Microsoft.CognitiveServices provider namespace with Azure OpenAI, Speech, Vision and Language, so upgrading from Azure OpenAI keeps existing custom Azure policies and RBAC actions; the Foundry resource is where networking, security, connections and model deployments are managed, and projects are development boundaries that reuse existing deployments and connections; connected resources such as Storage, Key Vault and Foundry IQ (Azure AI Search) are independent Azure resources whose networking and access are managed separately; most new APIs are available at project scope, but some capabilities, such as the Translator API, only at the Foundry resource level; one resource with one project is the recommended default for a single developer, and a standalone Azure OpenAI resource might suffice for completions without agent hosting or evaluation | source: Microsoft Learn, "Microsoft Foundry architecture", updated 2026-08-21, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Earlier name or model</th><th>What Microsoft calls it now</th></tr></thead>
+                    <tbody>
+                      <tr><td>Azure AI Studio, then Azure AI Foundry</td><td>Microsoft Foundry</td></tr>
+                      <tr><td>Azure AI Services</td><td>Foundry Tools</td></tr>
+                      <tr><td>A hub with Azure OpenAI and Azure AI Services resources beside it</td><td>One Foundry resource with projects; hub-based projects live on in the Foundry (classic) portal</td></tr>
+                      <tr><td>The Assistants API: threads, messages, runs, assistants</td><td>The Responses API: conversations, items, responses, agent versions</td></tr>
+                      <tr><td>A monthly api-version parameter</td><td>Stable v1 routes under /openai/v1/</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Read the date on every Foundry tutorial.</strong> Foundry has carried three names and two API
+                    models, and a guide written for hubs, threads and runs still works only in the classic portal it was
+                    written for.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Deployment types</div>
+                <div class="concept-title">A Deployment Type Decides Where Prompts Are Processed and How They Are Paid For, and Global Standard Is the Default</div>
+                <div class="concept-desc">
+                  Deploying a model through the serverless API means choosing a deployment type, which settles three things: where
+                  prompts and responses are processed, how the tokens are paid for, and how steady the latency is; open-source and
+                  custom models on managed compute do not use these types. There are three families.
+                  <strong class="c-cyan">Standard</strong> types are pay-per-token and best effort;
+                  <strong class="c-cyan">provisioned</strong> types reserve capacity in provisioned throughput units, each a PTU, and give
+                  guaranteed throughput with less latency variance; <strong class="c-cyan">batch</strong> types process large
+                  asynchronous jobs within 24 hours at half the price. Each family comes in a global form, processing anywhere in
+                  Azure; a <strong class="c-cyan">data zone</strong> form, keeping processing inside the United States, the
+                  European Union, which follows the EU Data Boundary and can include EFTA countries such as Norway and Switzerland,
+                  or Asia Pacific; and, for standard and provisioned, a geography form. Data at rest stays in the resource's Azure
+                  geography whatever the type. New models arrive in global types first, then data zone, then geography, which has
+                  no guaranteed date, so Microsoft's advice is to start with <strong class="c-cyan">Global Standard</strong>,
+                  the cheapest with the broadest regions and the highest default quota, and move only for data residency,
+                  reserved throughput or batch work. A Developer type, with a 24-hour lifetime and no SLA <span class="acro-exp">(Service Level Agreement)</span>, exists only to
+                  evaluate fine-tuned models.
+                  <span class="volatile" data-checked="2026-11">Some models can also be called by name with no deployment at all,
+                  through instant access, in preview.</span>
+                  <!-- fact: deployment types apply to the serverless API deployment option, not to open-source and custom models on managed compute, and determine where data is processed, how it is paid for and performance characteristics; the categories are standard (pay-per-token), provisioned (reserved capacity) and batch (discounted asynchronous processing), plus Developer for fine-tuned model evaluation; data at rest stays in the designated Azure geography, while global types may process inference in any Azure region, data zone types only within the US, EU or APAC data zone, and Standard and Regional Provisioned types within the customer-specified Azure geography; Microsoft recommends starting with Global Standard, which launches first, has the lowest price, the broadest region coverage and the highest default quota; new deployment types arrive in the order global, data zone, geography, the last without a guaranteed date; the SKU codes are GlobalStandard, GlobalProvisionedManaged, GlobalBatch, DataZoneStandard, DataZoneProvisionedManaged, DataZoneBatch, Standard, ProvisionedManaged and DeveloperTier; batch types carry a 50% discount with a 24-hour target; provisioned types use reserved PTU with guaranteed throughput and lower latency variance, standard types are best effort; Developer deployments have a 24-hour lifetime and no SLA; the EU data zone follows the Azure EU Data Boundary, which can include EFTA countries such as Norway and Switzerland; instant access (preview) lets supported models be called by name without a deployment | source: Microsoft Learn, "Deployment types for Microsoft Foundry Models", updated 2026-08-06, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Deployment type</th><th>Processed in</th><th>Paid as</th><th>Fits</th></tr></thead>
+                    <tbody>
+                      <tr><td>Global Standard</td><td>Any Azure region</td><td>Per token</td><td>The default; new models first</td></tr>
+                      <tr><td>Global Provisioned</td><td>Any Azure region</td><td>Reserved PTUs</td><td>Steady high volume, low latency variance</td></tr>
+                      <tr><td>Global Batch</td><td>Any Azure region</td><td>Half price, within 24 hours</td><td>Large jobs nobody waits for</td></tr>
+                      <tr><td>Data Zone Standard, Provisioned, Batch</td><td>The US, EU or Asia Pacific zone</td><td>As their global twins</td><td>Data residency at zone level</td></tr>
+                      <tr><td>Standard, Regional Provisioned</td><td>The resource's Azure geography</td><td>Per token, or reserved PTUs</td><td>Residency inside one geography</td></tr>
+                      <tr><td>Developer</td><td>Any Azure region</td><td>Per token, no SLA</td><td>Evaluating a fine-tuned model for 24 hours</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Decide residency before the model.</strong> A data zone or geography requirement rules
+                    out the global types, and with them the newest models, which arrive there first; finding that out after the
+                    application is built on one is a rebuild.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Quota and rate limits</div>
+                <div class="concept-title">Quota Is a Subscription's Tokens per Minute for One Model in One Region, Shared Out Among Its Deployments</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Quota</strong> is granted to a subscription per region, per model and per deployment
+                  type, in tokens per minute. Each deployment takes a share when it is created, and that share becomes its
+                  enforced rate limit, so a 240,000 tokens-per-minute quota can be one deployment of 240,000, two of 120,000, or
+                  any mix across resources in that region that stays under the total. A requests-per-minute limit is set in
+                  proportion: six requests per minute for every 1,000 tokens per minute on older chat models, other ratios for
+                  reasoning models, which is why a deployment script that assumes one ratio misallocates quota. Because quota is
+                  shared out this way, a region allows 30 resources and more than one deployment of the same model in a
+                  resource. Seeing quota takes <strong class="c-cyan">Cognitive Services Usages Reader</strong> at subscription
+                  scope, since a resource or resource group assignment does not reach the subscription's usage API, and asking for
+                  more is a request in the Foundry portal, for tokens per minute or for PTUs, that may need the Quota Request
+                  Operator role. Requests are not guaranteed: those from customers using their quota come first, and free-tier
+                  subscriptions cannot ask.
+                  <!-- fact: quota is assigned to a subscription per region, per model and per deployment type in tokens per minute (TPM); TPM assigned to a deployment maps directly to its rate limit, and the total across deployments of that model in the region can't exceed the quota, for example 240,000 TPM as one deployment of 240K or two of 120K; a requests per minute (RPM) limit is set proportionally, at 6 RPM per 1,000 TPM for older chat models and other ratios for o-series models, which matters for programmatic deployment; the maximum resources per region is 30 and more than one deployment of the same model in a resource is allowed; viewing quota needs the Cognitive Services Usages Reader role at subscription scope, because resource group or resource assignments don't authorize the subscription-scoped Usages API; quota increases for TPM or PTU are requested in the Foundry portal (public preview), may need the Quota Request Operator role, aren't guaranteed, are prioritized for customers actively using their quota, and aren't available to free tier (Tier 0) subscriptions | source: Microsoft Learn, "Manage Azure OpenAI in Microsoft Foundry Models quota (classic)", updated 2026-05-04, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Give quota to the deployments that use it.</strong> Tokens per minute parked on a test
+                    deployment are unavailable to production, and an increase request is weighed by how much of the quota the
+                    subscription uses, so idle allocations work against the next request too.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Keyless access and roles</div>
+                <div class="concept-title">An API Key Bypasses Every Role, So Foundry Is Called With Entra ID Tokens and Granted With Its Own Roles</div>
+                <div class="concept-desc">
+                  A Foundry resource accepts API keys, and a key grants full access with no role restrictions at all, which is why
+                  Microsoft recommends <strong class="c-cyan">Microsoft Entra ID</strong> authentication instead. Keyless calls
+                  use DefaultAzureCredential from the Azure Identity library, which takes the developer's az login session on a
+                  laptop and the managed identity on an Azure host, so the same code runs in both places, requesting tokens for
+                  the https://ai.azure.com/.default scope. On an Azure OpenAI resource, inference needs
+                  <strong class="c-cyan">Cognitive Services OpenAI User</strong> or Contributor, and an assignment can take five minutes to
+                  take effect. Foundry's own roles scope to the resource, a project or a single agent's endpoint: Foundry User is
+                  the least-privilege role for a developer building and testing, Foundry Agent Consumer only calls agents, Foundry
+                  Project Manager manages projects and can grant Foundry User, and Foundry Account Owner manages the resource. The
+                  minimum start is Foundry User on the resource for each developer and for each project's managed identity, which
+                  the portal assigns on its own when the creator can assign roles.
+                  <span class="volatile" data-checked="2026-11">Microsoft renamed these roles from Azure AI User, Azure AI Owner,
+                  Azure AI Account Owner and Azure AI Project Manager, with their IDs and permissions unchanged, and the old names
+                  still show in places.</span>
+                  <!-- fact: RBAC roles apply with Microsoft Entra ID authentication, while key-based authentication grants full access without role restrictions, and Microsoft recommends Entra ID; the minimum assignments are Foundry User on the Foundry resource for the user principal and for the project's managed identity, added automatically through the portal when the creator can assign roles, plus Cognitive Services Usages Reader at subscription scope to view quota; Foundry Agent Consumer gives least-privilege access to interact with agent endpoints; Foundry User is the least-privilege role for developers building and testing agents; Foundry Project Manager manages projects and can conditionally assign Foundry User; Foundry Account Owner grants full access to manage projects and resources; scopes are the Foundry resource, the Foundry project and an individual agent, whose assignments are evaluated only for agent endpoint access; the Foundry roles were recently renamed from Azure AI User, Azure AI Owner, Azure AI Account Owner and Azure AI Project Manager, with role IDs and core permissions unchanged | source: Microsoft Learn, "Role-based access control for Microsoft Foundry", updated 2026-11-18, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Cognitive Services OpenAI User or Cognitive Services OpenAI Contributor lets an identity make inference calls with Entra ID instead of a key, and role assignments can take up to five minutes to take effect; DefaultAzureCredential tries a chain of credentials, using the az login session on a laptop and the managed identity on an Azure host; the sample requests tokens for the https://ai.azure.com/.default scope against the /openai/v1/ endpoint | source: Microsoft Learn, "How to configure Azure OpenAI in Microsoft Foundry Models with Microsoft Entra ID authentication (classic)", updated 2026-08-04, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Treat a Foundry key as an owner's password.</strong> It skips every role the design
+                    depends on, so a production app that still sends one has no least privilege at all, whatever the role
+                    assignments say.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Network isolation</div>
+                <div class="concept-title">Private Endpoints Close the Way In, and the Agent Client Joins a Delegated Subnet for the Way Out</div>
+                <div class="concept-desc">
+                  Network isolation in Foundry has three directions. <strong class="c-cyan">Inbound</strong>, the public network
+                  access setting decides who reaches the resource: Disabled, so only a private endpoint gets in, or Enabled from
+                  selected IP <span class="acro-exp">(Internet Protocol)</span> addresses and networks. <strong class="c-cyan">Outbound from the resource</strong>, the PaaS <span class="acro-exp">(Platform as a Service)</span>
+                  pieces, the project, Storage, Key Vault, a container registry and monitoring, talk over Private Link.
+                  <strong class="c-cyan">Outbound from agents</strong>, the Agent client is injected into a customer-managed,
+                  delegated subnet, so tools reach private data sources and approved endpoints without leaving the customer's
+                  network; there is no compute for the customer to run. A standard agent setup brings its own Storage account, Foundry
+                  IQ index and Cosmos DB database, so everything the Agent Service stores at rest stays in the customer's tenant. Creating the
+                  private endpoint takes Network Contributor on the virtual network and Contributor or Owner on the Foundry
+                  resource, with Private DNS <span class="acro-exp">(Domain Name System)</span> Zone Contributor where the private DNS zone is managed; without approval rights the
+                  connection waits as Pending until the resource owner approves it. <span class="xref">Azure Private Link &amp; Service Endpoints — Private Endpoints, DNS, Your Own Service &amp; Endpoint Policies</span>
+                  covers the mechanics.
+                  <!-- fact: network isolation covers inbound access to the Foundry resource, outbound access from the resource, and outbound access from the Agent client through virtual network injection; the public network access flag sets whether a private endpoint is required, with Enabled from selected IP addresses as an option between public and private; PaaS resources such as the project, storage, Key Vault, container registry and monitoring are isolated with Private Link; the Agent client is injected into a customer-managed, delegated subnet, and customers don't manage separate compute; standard setups bring their own Azure Storage, Foundry IQ (Azure AI Search) and Azure Cosmos DB so agent data at rest stays in the tenant; creating the private endpoint needs Network Contributor on the virtual network and Contributor or Owner on the Foundry resource, plus Private DNS Zone Contributor for a managed private DNS zone, and without approval permissions the connection stays Pending until the owner approves | source: Microsoft Learn, "How to configure network isolation for Microsoft Foundry", updated 2026-09-29, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Lock down the connected resources too.</strong> Storage, Key Vault and Foundry IQ keep
+                    their own network settings, so a Foundry resource behind a private endpoint still leaks if the search index it
+                    reads stays open to the internet.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- ── TOPIC: AZURE HIERARCHY & GOVERNANCE ──────────────────────── -->
           <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
