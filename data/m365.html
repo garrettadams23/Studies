@@ -2384,6 +2384,195 @@ Get-Mailbox <span class="var">-Identity</span> <span class="str">"support@contos
   </div>
 </div>
 
+<!-- ── TOPIC: TEAMS PHONE CALLING FEATURES ───────────────────────── -->
+<div class="topic" data-reviewed="2026-11">
+  <div class="topic-header">
+    <span class="topic-icon">📲</span>
+    <span class="topic-name">Teams Phone Calling Features — Dial Plans, Call Park, Caller ID, Voicemail, Delegation &amp; Shared Calling</span>
+    <span class="topic-badge">Teams • Voice</span>
+    <span class="topic-chev">▶</span>
+  </div>
+  <div class="topic-body">
+    <div class="concept-card">
+      <div class="concept-label">Dial plans</div>
+      <div class="concept-title">A User's Effective Dial Plan Is Their Country's Service Plan Plus One Tenant or User Plan, and It Turns What They Typed Into E.164</div>
+      <div class="concept-desc">
+        Teams turns what a user dials, 333-4444 or a four-digit extension, into a standard number, usually E.164, with
+        a <strong class="c-cyan">dial plan</strong>: a named set of <strong class="c-cyan">normalization rules</strong>,
+        each a pattern and a translation. Dial plans come in three scopes. The service dial plan is Microsoft's, one for
+        each country or region, assigned by the user's usage location and impossible to edit. The tenant dial plan, named
+        Global, and user dial plans are the admin's, and a user has either the tenant plan or a user plan, never both.
+        The two merge into the user's <strong class="c-cyan">effective dial plan</strong>, in which a user plan's rules
+        outrank the tenant's and either outranks the service plan's, so only the patterns the country's service plan
+        lacks need writing: extensions and abbreviated national dialing, typically. A tenant holds up to 1,000 dial
+        plans, and the Teams client normalizes every outbound call through the effective plan, including calls placed
+        from call history and from telephone links. Inbound, Reverse Number Lookup needs every user and resource account
+        to hold a unique number: E.164 for Calling Plans and Operator Connect, 3 to 38 digits for Direct Routing, with an
+        optional extension of 1 to 12 digits after ;ext=, which the caller's dialed number must then carry to match. A
+        number that matches nobody fails, or goes wherever unassigned number routing sends it.
+        <!-- fact: dial plans are named sets of normalization rules that translate dialed numbers into a standard format, typically E.164; the service dial plan is Microsoft-managed, defined per country or region, assigned automatically by usage location and not configurable; the tenant dial plan, named Global, and user dial plans are configurable, and a user is assigned either a tenant or a user dial plan, never both, on top of the service plan; user dial plan rules take precedence over the tenant dial plan, and the tenant dial plan over the service dial plan; the effective dial plan is Service Country, Tenant Global - Service Country, or Tenant User - Service Country; custom plans typically support non-E.164 dialing such as extensions or abbreviated national dialing, and only patterns missing from the service plan are needed; a tenant can have at most 1,000 tenant dial plans; the Teams client normalizes all outbound calls, including from call history and telephone-number links; for inbound Reverse Number Lookup, numbers must be unique, E.164 for Calling Plan and Operator Connect, 3 to 38 digits for Direct Routing, with an optional extension of 1 to 12 digits after ;ext=, which the dialed number must include to match; extensions are required only where users share a main number without a Shared Calling policy; unmatched numbers fail or follow unassigned number routing | source: Microsoft Learn, "Planning Teams dial plans for Teams Phone", updated 2025-04-25, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>What the admin configured</th><th>The user's effective dial plan</th></tr></thead>
+          <tbody>
+            <tr><td>Nothing: Global untouched, no user plan</td><td>Service Country alone</td></tr>
+            <tr><td>The tenant's Global plan edited, no user plan</td><td>Tenant Global - Service Country</td></tr>
+            <tr><td>A user plan assigned</td><td>Tenant User - Service Country</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Write only what the country's plan lacks.</strong> The service plan is always
+          underneath, so a tenant or user plan needs rules for extensions and short codes, not a copy of national
+          dialing; and since an extension becomes part of the match, Microsoft advises one only where users share a main
+          number without Shared Calling.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Calling policies and call park</div>
+      <div class="concept-title">The Calling Policy Switches Teams Phone's Features On and Off, and Call Park Works Only Between Users Who Share a Park Policy</div>
+      <div class="concept-desc">
+        The <strong class="c-cyan">calling policy</strong>, the global one or a custom one, decides what calling users
+        may do. Make private calls is the master switch: off, it turns every calling feature off. Beneath it sit call
+        forwarding and simultaneous ring to people in the organization and to external numbers, voicemail for inbound
+        calls, routing to call groups, delegation, preventing toll bypass, music on hold, busy on busy, spam filtering,
+        SIP <span class="acro-exp">(Session Initiation Protocol)</span> devices and web PSTN calling, which is on by default, among others. <strong class="c-cyan">Call
+        park</strong> holds a call under a code that someone else enters to pick it up: a receptionist parks a call for
+        someone on a factory floor and announces the code over the public address system. It is off by default and has
+        its own call park policy; users must be Enterprise Voice users in TeamsOnly mode and hold the same policy, or
+        retrieval fails. Pickup codes are issued one after another,
+        wrapping round at the end of the range, and a call nobody retrieves rings back the user who parked it.
+        <!-- fact: calling policies control which calling and call forwarding features users have; Make private calls controls all calling capabilities, and turning it off turns off all calling functionality; the settings include call forwarding and simultaneous ringing to people in the organization and to external phone numbers, voicemail for inbound calls, routing to call groups, delegation for inbound and outbound calls, prevent toll bypass, music on hold, busy on busy, web PSTN calling, on by default, spam filtering and SIP devices; the global (Org-wide default) policy or custom policies are assigned | source: Microsoft Learn, "Calling policies in Teams", updated 2026-03-15, fetched and read | checked: 2026-11 -->
+        <!-- fact: call park and retrieve places a call on hold under a unique code that the parker or someone else uses to retrieve it, for example a receptionist announcing the code over the public address system; users must be Enterprise Voice users included in a call park policy, and retrieving fails when users don't have the same policy; pickup codes default to 10-99 and can be a custom range between 10 and 9999, issued in sequence and starting over at the end; the timeout before ringing back is 120-1800 seconds, default 300; call park is off by default, available only in Teams Only mode and not supported on Skype for Business IP phones; it is managed with New-CsTeamsCallParkPolicy and related cmdlets | source: Microsoft Learn, "Configure call park and retrieve in Microsoft Teams", updated 2026-09-24, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Call park setting</th><th>Default</th><th>Allowed</th></tr></thead>
+          <tbody>
+            <tr><td>Call park</td><td>Off</td><td>On or off, per policy</td></tr>
+            <tr><td>Pickup code range</td><td>10 to 99</td><td>Any range within 10 to 9999</td></tr>
+            <tr><td>Park timeout before ringing back</td><td>300 seconds</td><td>120 to 1800 seconds</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Give everyone who parks and picks up the same policy.</strong> A call parked under one
+          call park policy cannot be retrieved by a user on another, which is the first thing to check when a code that
+          is right will not pick up.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Caller ID</div>
+      <div class="concept-title">Caller ID Is a Number and a Name Each Way: Contacts Rename Incoming Calls, and a Caller ID Policy Decides What Goes Out</div>
+      <div class="concept-desc">
+        Caller ID has two parts, the <strong class="c-cyan">calling line ID</strong>, which is the number, and the
+        calling party name. Inbound, Teams replaces what the network sends with a contact's name when the number
+        matches, looking first in the called user's own People contacts, then in contacts in Outlook and Entra ID, then
+        at the name the PSTN call carried and last at its number; it searches only the Mobile phone and Work phone fields
+        and matches only numbers written in E.164 with a leading plus, so two users can see one caller under two names.
+        A call Teams judges to be spam shows as "Spam likely", a label the calling policy can turn off, and a
+        <strong class="c-cyan">caller ID policy</strong> with Block incoming caller ID shows every PSTN caller to its
+        users as Anonymous, a setting they cannot change. Outbound, the caller ID policy sends the user's own number by
+        default, or Anonymous, or a substitute: the Operator Connect or Direct Routing number, or the Calling Plan service
+        or toll-free number, of a resource account used by an auto attendant or call queue, never a number classed for a
+        user. With a substitute number, a calling party name of up to 200 characters, often the company's, can go too,
+        though the PSTN operators decide whether it arrives, and the policy can let users override it to hide their
+        number. A call placed on someone else's behalf, a delegator's, a call queue's or through Shared Calling, carries
+        that account's caller ID, and an emergency call always sends the user's own calling line ID to the PSAP.
+        <!-- fact: caller ID consists of the calling line ID (CLID), the calling party's number, and the calling party name (CNAM); for inbound calls Teams looks up the caller's number in the called user's People contacts, then Outlook and Entra ID contacts, then uses the call's calling party name and then its calling line ID, searching only Mobile phone and Work (Business) phone fields and matching only E.164 numbers starting with a plus, so two users can see the same caller differently; calls Teams detects as possible spam show as Spam likely, which can be turned off in the calling policy; a caller ID policy with Block incoming caller ID shows inbound PSTN callers as Anonymous and isn't available to end users; outbound caller ID is the user's number by default, Anonymous, or a substitute number: an Operator Connect or Direct Routing number, or a Calling Plan service or toll-free number, assigned to a resource account used by an auto attendant or call queue; Calling Plan or Operator Connect numbers classified as User, Direct Routing numbers assigned to users and Skype for Business Server numbers can't be used; the calling party name can be up to 200 characters and depends on PSTN operators for delivery; the policy can allow users to override it; calls on behalf of a delegator, a call queue or with Shared Calling use that account's caller ID; emergency calls always send the user's calling line ID to the PSAP | source: Microsoft Learn, "Manage caller ID for users", updated 2026-03-30, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Store contact numbers in E.164.</strong> Teams matches an incoming number only against
+          Mobile and Work phone fields that start with a plus, so a directory written in local formats shows callers by
+          number, not by name.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Voicemail, call groups and delegation</div>
+      <div class="concept-title">Cloud Voicemail Lands in the Exchange Mailbox, Call Groups Share a User's Calls, and Delegation Lets an Assistant Answer for a Manager</div>
+      <div class="concept-desc">
+        <strong class="c-cyan">Cloud Voicemail</strong> is provisioned automatically for every Teams user and needs no
+        Teams Phone license. A message is an email with the audio and, where enabled, a transcription attached, delivered
+        by SMTP <span class="acro-exp">(Simple Mail Transfer Protocol)</span> to the user's Exchange mailbox, Online or Server, and shown on the Calls tab as well. It comes from
+        noreply@skype.voicemail.microsoft.com, which no mail rule may block, and it is not DKIM-signed; messages shorter
+        than a second are dropped, and a call is recorded and transcribed in the Microsoft 365 region where it arrived.
+        Voicemail policies set the rest: voicemail transcription and its translation are on by default, profanity
+        masking is off, recordings run to five minutes, and a change takes up to five minutes to apply.
+        <span class="volatile" data-checked="2026-11">Automatic voicemail triage with AI <span class="acro-exp">(Artificial Intelligence)</span> is available through Microsoft's
+        Frontier program to tenants whose language is English, and for personal voicemail needs a Microsoft 365 Copilot
+        license and usage-based billing</span>. Two features share one user's calls with colleagues, and both need a
+        Teams Phone license and TeamsOnly mode. <strong class="c-cyan">Group call pickup</strong> lets a call group answer
+        for its owner: a user owns one group of up to 25 members and belongs to up to 25 groups, a group of more than five
+        rings everyone at once, and the calling policy's call groups setting turns it on. <strong class="c-cyan">Call
+        delegation</strong>, which the industry calls <strong class="c-cyan">shared line appearance</strong>, lets a
+        delegate make and receive calls on a delegator's behalf and is on by default in the calling policy; on an
+        outbound call the delegator's licensing, dial-out limits and routing apply, but the delegate stays bound by their
+        own calling policy, so Microsoft advises giving the two the same one.
+        <!-- fact: Cloud Voicemail is set up and provisioned automatically for Teams users and doesn't require a Teams Phone license; voicemail messages are email messages with an audio attachment and transcription if enabled, delivered by SMTP to the user's Exchange mailbox in Exchange Online or Exchange Server and shown in Teams under the Calls tab; mail comes from noreply@skype.voicemail.microsoft.com, which must not be blocked, and isn't DKIM-signed; messages shorter than one second aren't delivered; recording and transcription happen in the Microsoft 365 cloud where the call is processed; automatic voicemail triage with AI is available through the Microsoft Frontier Program, only for tenants whose language is English, and personal voicemail triage requires a Microsoft 365 Copilot license and usage-based billing | source: Microsoft Learn, "Set up Cloud Voicemail", updated 2026-03-15, fetched and read | checked: 2026-11 -->
+        <!-- fact: by default voicemail transcription and transcription translation are enabled, profanity masking isn't, the maximum recording duration is five minutes and editing call answering rules is enabled; the voicemail service caches policies and updates the cache every 5 minutes, so changes can take up to 5 minutes | source: Microsoft Learn, "Manage Cloud Voicemail policies for your users", updated 2026-03-24, fetched and read | checked: 2026-11 -->
+        <!-- fact: call sharing and group call pickup require a Teams Phone license and Teams Only mode; a user can own one call group of up to 25 users and be a member of up to 25 call groups; with more than five members the ring order switches to everyone at once; call groups are enabled with the TeamsCallingPolicy AllowCallGroups setting, and turning them off requires cleaning up call group relationships in the Teams admin center to avoid incorrect call routing | source: Microsoft Learn, "Call sharing and group call pickup", updated 2026-03-24, fetched and read | checked: 2026-11 -->
+        <!-- fact: call delegation is sometimes called shared line appearance, and lets a delegate make or receive calls on behalf of a delegator; it is available only in Teams Only mode, both users need a Teams Phone license, and the delegator needs PSTN connectivity and a number to receive external calls; on an outbound PSTN call on a delegator's behalf, the delegator's settings control licensing, dial-out restrictions and routing, while the delegate stays bound by their own calling policy, so delegates and delegators are recommended to have the same calling policy; delegation is enabled by the AllowDelegation setting, on by default, and turning it off requires cleaning up delegation relationships in the Teams admin center | source: Microsoft Learn, "Configure call forwarding and delegation settings", updated 2026-03-16, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Clean up after switching a sharing feature off.</strong> Turning off call groups or
+          delegation in the calling policy leaves the users' relationships in place, and Microsoft says to remove them in
+          the admin center, or calls keep routing to people who should no longer get them.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Shared Calling and Teams Phone Mobile</div>
+      <div class="concept-title">Shared Calling Gives Light Users an Auto Attendant's Number Instead of Their Own, and Teams Phone Mobile Makes the Mobile Number the Teams Number</div>
+      <div class="concept-desc">
+        <strong class="c-cyan">Shared Calling</strong> suits users who rarely call the PSTN: instead of a number each, they
+        share the number of a resource account tied to an auto attendant, which answers their inbound calls and whose
+        caller ID their outbound calls show. Setting it up takes Teams Phone licenses with voice enabled and no number
+        assigned to the users; a Calling Plan service, Operator Connect or Direct Routing number on the resource account,
+        with an emergency location; a voice routing policy with no PSTN usages; emergency calling enabled; and a
+        <strong class="c-cyan">Shared Calling policy</strong> naming the resource account and, optionally, an
+        <strong class="c-cyan">emergency callback number</strong> or several, because emergency services must be able
+        to call back a user who has no number of their own. Every number in one policy must be of one type and one
+        country, and removing or porting the resource account's number leaves the policy in place while outbound calls
+        fail. Extension dialing is optional, Communications Credits may be needed, and the policy's cmdlets,
+        New-CsTeamsSharedCallingRoutingPolicy and its family, need version 5.5.0 or later of the Teams PowerShell module.
+        <span class="volatile" data-checked="2026-11">Shared Calling is available in the public clouds only, and Calling
+        Plan service numbers in Romania, the Czech Republic, Hungary, Singapore, New Zealand, Australia and Japan cannot
+        be used for it</span>. <strong class="c-cyan">Teams Phone Mobile</strong> serves the opposite user: through a
+        participating mobile operator, a company SIM-enabled mobile number becomes the Teams number, so one business
+        number works in the phone's native dialer and in Teams, and a call moves between them without dropping. It
+        carries user numbers only, not Audio Conferencing or voice application numbers, and mixes with the other ways
+        out in one tenant.
+        <!-- fact: Shared Calling lets users without a dedicated number use the number of a resource account associated with an auto attendant for inbound and outbound PSTN calls, inbound calls connecting to the auto attendant and outbound calls showing its caller ID; the Shared Calling policy configures the resource account used for outbound calls and the emergency numbers used as emergency callback numbers; setup assigns Teams Phone licenses and enables voice without assigning numbers to users, assigns a number to a resource account and associates it with an auto attendant, assigns a location to the resource account, may need Communication Credits, creates a voice routing policy without PSTN usages, enables emergency calling, then creates and assigns the policy, with optional extension dialing; the TeamsSharedCallingRoutingPolicy cmdlets need Teams PowerShell Module 5.5.0 or higher; Shared Calling is available in public clouds only | source: Microsoft Learn, "Plan for Shared Calling", updated 2024-09-17, fetched and read | checked: 2026-11 -->
+        <!-- fact: the resource account can carry a Calling Plan service number, an Operator Connect number or a Direct Routing number; all numbers in a policy must be of the same number type and country; the resource account's number must have a location or emergency address assigned before it is added to a policy; if the number is removed, reassigned or ported, the policy remains but outbound calls fail; emergency callback numbers let emergency services call back a Shared Calling user, who has no dedicated number; Shared Calling isn't supported for Calling Plan service numbers in Romania, the Czech Republic, Hungary, Singapore, New Zealand, Australia and Japan | source: Microsoft Learn, "Configure Shared Calling", updated 2024-09-17, fetched and read | checked: 2026-11 -->
+        <!-- fact: Teams Phone Mobile is a PSTN connectivity option in which a company-provided, SIM-enabled mobile number from a participating operator is also the user's Teams phone number, used through the native dialer or Teams, with calls moving between devices without dropping; it supports user numbers, not Audio Conferencing numbers or voice application numbers, and can be combined with other PSTN connectivity options in the same tenant | source: Microsoft Learn, "Plan for Teams Phone Mobile", updated 2026-08-21, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>How the user is numbered</th><th>The number</th><th>Fits</th></tr></thead>
+          <tbody>
+            <tr><td>A number of their own</td><td>Assigned to the user, from any of the four ways out</td><td>Users who call the PSTN often</td></tr>
+            <tr><td>Shared Calling</td><td>None of their own; the auto attendant's resource account number</td><td>Light users, reached through the auto attendant and calling out under its caller ID</td></tr>
+            <tr><td>Teams Phone Mobile</td><td>Their SIM-enabled mobile number</td><td>Mobile-first users who want one number in the native dialer and in Teams</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Give the shared number its emergency location first.</strong> A Shared Calling user
+          has no number for emergency services to call back, so the resource account's number or the policy's callback
+          numbers stand in for one, and Microsoft requires that number to have a location before it goes into a policy.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ── TOPIC: TEAMS VOICE APPLICATIONS ───────────────────────────── -->
 <div class="topic" data-reviewed="2026-11">
   <div class="topic-header">
