@@ -7292,6 +7292,130 @@ az account set <span class="var">--subscription</span> <span class="str">"Prod"<
             </div>
           </div>
 
+          <!-- ── TOPIC: IMAGE & VIDEO GENERATION IN FOUNDRY ───────────────────── -->
+          <div class="topic" data-reviewed="2026-11">
+            <div class="topic-header">
+              <span class="topic-icon">🎨</span>
+              <span class="topic-name">Image &amp; Video Generation in Foundry — GPT-Image Models, Editing and Inpainting, Sora 2, Content Filters and Content Credentials</span>
+              <span class="topic-badge">Azure • AI</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">Image models</div>
+                <div class="concept-title">The GPT-Image Models Replaced DALL-E 3, and They Differ in Precision, Speed, Resolution and Who May Use Them</div>
+                <div class="concept-desc">
+                  Image generation in Microsoft Foundry runs on OpenAI's <strong class="c-cyan">GPT-image</strong> models, generative
+                  AI <span class="acro-exp">(Artificial Intelligence)</span> models that take a text prompt and optional images and return images, through the image generation API <span class="acro-exp">(Application Programming Interface)</span>, the Responses API or
+                  the Foundry portal's playground. <strong class="c-cyan">DALL-E 3</strong> retired on 4 March 2026: no new
+                  deployments, and existing ones no longer work. The newest models accept custom sizes, both edges in multiples of 16
+                  pixels, an aspect ratio between 1:3 and 3:1 and up to 3,840 pixels on an edge, which reaches 4K, though Microsoft
+                  calls anything above 2560x1440 experimental; the GPT-image-1 series offers three fixed sizes, square, portrait and
+                  landscape. Every model returns one to ten images a request at a chosen quality, and the GPT-image-1 series returns
+                  them only as base64, with no URL <span class="acro-exp">(Uniform Resource Locator)</span> to fetch. Streaming can send up to three partial images while the final one
+                  renders, which gives a user something to look at sooner.
+                  <span class="volatile" data-checked="2026-11">GPT-Image-2.5-Sunburst, GPT-Image-2.5-Flare and GPT-Image-2 are
+                  generally available; GPT-Image-1.5, GPT-Image-1 and GPT-Image-1-Mini are a limited access preview that takes an
+                  application.</span>
+                  <!-- fact: dall-e-3 was retired on March 4, 2026, is no longer available for new deployments, and existing deployments are non-functional; use a gpt-image series model instead; image generation runs through the image generation API or the Responses API, or in the Foundry portal; GPT-Image-2.5-Sunburst is the most capable model for generation and editing, best when editing precision matters most, GPT-Image-2.5-Flare is the fastest for high-quality everyday generation, and GPT-Image-2 is best for high-resolution and 4K generation, all generally available, while GPT-Image-1.5, GPT-Image-1 and GPT-Image-1-Mini are limited access previews requiring an application; the newest models take custom WIDTHxHEIGHT sizes with both edges multiples of 16 px, an aspect ratio between 1:3 and 3:1, no edge above 3,840 px and 655,360 to 8,294,400 total pixels, with resolutions above 2560x1440 experimental; the GPT-image-1 series offers 1024x1024, 1024x1536 and 1536x1024; all return 1 to 10 images per request; the GPT-image-1 series always returns base64-encoded images; streaming returns 1 to 3 partial images before the final result | source: Microsoft Learn, "Azure OpenAI image generation models", updated 2026-04-17, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Model</th><th>Microsoft's note</th><th>Access</th></tr></thead>
+                    <tbody>
+                      <tr><td>GPT-Image-2.5-Sunburst</td><td>The most capable, for when editing precision matters most</td><td>Generally available</td></tr>
+                      <tr><td>GPT-Image-2.5-Flare</td><td>The fastest for high-quality, everyday images</td><td>Generally available</td></tr>
+                      <tr><td>GPT-Image-2</td><td>High resolution and 4K, better editing, more aspect ratios</td><td>Generally available</td></tr>
+                      <tr><td>GPT-Image-1.5, GPT-Image-1</td><td>Realism, instruction-following and multimodal context</td><td>Limited access preview</td></tr>
+                      <tr><td>GPT-Image-1-Mini</td><td>Fast prototyping, bulk and cost-sensitive work</td><td>Limited access preview</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Check the retirement page before a model is built into a product.</strong> DALL-E 3 went
+                    from available to non-functional for every existing deployment, so an image feature needs a model it can move to
+                    and a test that proves the move works.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Editing and the content filter</div>
+                <div class="concept-title">Inpainting Changes Only the Masked Part of an Image, and the Content Filter Can Refuse the Prompt or the Picture</div>
+                <div class="concept-desc">
+                  Every GPT-image model edits as well as generates. <strong class="c-cyan">Inpainting</strong> takes an image, a
+                  mask over the region to change and a prompt saying what goes there, and redraws only that region; variations
+                  produce new takes on an input image. Microsoft's table credits most of the models with advanced face preservation, for
+                  realistic and consistent results, and marks one without it, suited instead to general creative imagery. The
+                  image APIs carry a <strong class="c-cyan">content moderation filter</strong> at both ends: a prompt it judges
+                  harmful generates nothing and fails with a contentFilter error, and an image that was generated can still be
+                  filtered on the way out, with its own message saying so. A content_policy_violation response means the prompt has
+                  to change. A 429 means the rate limit was hit, and Microsoft's answer to that is retries with exponential
+                  backoff.
+                  <!-- fact: the image generation models support inpainting and variations with a mask and prompt, and the comparison table marks advanced face preservation for realistic, consistent results on most models and no dedicated face preservation on one, better for non-portrait, general creative imagery; the Image APIs come with a content moderation filter, so a prompt recognized as harmful generates no image and fails with error code contentFilter, and a generated image can itself be filtered, with the message that the generated image was filtered as a result of the safety system; content_policy_violation means the prompt or output was blocked by the content filter, and 429 Too Many Requests calls for retry logic with exponential backoff | source: Microsoft Learn, "Azure OpenAI image generation models", updated 2026-04-17, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Design the refusal into the interface.</strong> A filtered prompt or picture is a normal
+                    outcome, not an outage, so the app needs words for it that tell the user what to change rather than a generic
+                    error.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Sora 2</div>
+                <div class="concept-title">Sora 2 Turns Text, Images or a Clip Into Video With Sound, as a Job That Runs in the Background</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Sora 2</strong>, OpenAI's video model in Azure OpenAI, makes video from a text prompt, from
+                  images or from a video it generated, with audio in the output, and it can <strong class="c-cyan">remix</strong> an
+                  existing video with targeted changes instead of generating it again. Generation is asynchronous: the app creates a
+                  job with the prompt and the format, polls it through queued, in progress, and completed or failed, then downloads
+                  the result, and billing is by the second of video. It works best with prompts in English or another Latin-script
+                  language, and it can stumble on complex physics, cause and effect such as a bite mark left in a cookie, left and
+                  right, and precise timing such as camera movement. Azure adds input and output moderation, content filtering and
+                  abuse monitoring. According to Microsoft's page, Sora 2 blocks intellectual property and photorealistic content.
+                  <span class="volatile" data-checked="2026-11">Sora 2 is in preview: it makes clips of 1 to 20 seconds at fixed sizes
+                  from 480x480 up to 1920x1080, runs two jobs at a time, holds a job for 24 hours, and takes up to two images, between
+                  which it interpolates, or one input video of up to five seconds; a job can ask for up to four variants, two at 720p
+                  and one at 1080p.</span>
+                  <!-- fact: Sora 2 creates video from text instructions and/or input images or video, with modalities text to video, image to video and generated video to video, supports audio generation in outputs and remix of existing videos with targeted adjustments; it uses the Azure OpenAI v1 API and is billed per second; video generation is asynchronous, with job states queued, in_progress, completed and failed, and the video retrieved after the job finishes; prompts work best in English or other Latin script languages; Sora 2 might have difficulty with complex physics, causal relationships such as bite marks on a cookie, spatial reasoning such as left from right, and precise time-based event sequencing such as camera movement; Sora 2 blocks all IP and photorealistic content, and Azure provides input and output moderation, content filtering and abuse monitoring; Sora 2 is in preview, supports output resolutions 480x480, 480x854, 854x480, 720x720, 720x1280, 1280x720, 1080x1080, 1080x1920 and 1920x1080 and videos of 1 to 20 seconds; multiple variants are disabled for 1080p, up to two for 720p and up to four otherwise; two video creation jobs can run at the same time; jobs are available for up to 24 hours; up to two images can be input, with the video interpolating between them, or one video up to five seconds | source: Microsoft Learn, "Video generation with Sora 2 (preview)", updated 2026-03-18, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Save the video before the job expires.</strong> A finished job is held for 24 hours, so an
+                    app that waits for a person to come back later has to copy the file into its own storage when the job completes.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Content Credentials</div>
+                <div class="concept-title">Every Generated Image Carries a Signed C2PA Manifest That Declares Its Origin, and Anyone Can Check It</div>
+                <div class="concept-desc">
+                  Images generated by Azure OpenAI's image models come with <strong class="c-cyan">Content Credentials</strong>, a
+                  tamper-evident record of where an image came from, built on the open specification of the Coalition for Content
+                  Provenance and Authenticity, C2PA. The record is a manifest attached to the image and digitally signed by a
+                  certificate that traces back to Azure OpenAI, and it holds three fields: a description of AI Generated Image, the
+                  software agent, such as Azure OpenAI ImageGen for the GPT-image-1 series, and when the credentials were created.
+                  There is nothing to set up, since the credentials are applied to every generated image, and anyone can check one
+                  with the Content Credentials Verify site, which shows Microsoft Corporation as the issuer, or with the Content
+                  Authenticity Initiative's open-source tools. Microsoft's page names the DALL-E and GPT-image-1 series and sits in the classic
+                  documentation; it is silent on Sora 2's video.
+                  <!-- fact: all AI-generated images from Azure OpenAI image models include Content Credentials, a tamper-evident way to disclose the origin and history of content, based on the C2PA open technical specification; the manifest attached to the image is cryptographically signed by a certificate that traces back to Azure OpenAI and contains description AI Generated Image, softwareAgent Azure OpenAI DALL-E or Azure OpenAI ImageGen for DALL-E or GPT-image-1 series models, and when, the timestamp of creation; Content Credentials are applied automatically to all generated images from DALL-E and GPT-image-1 series models with no setup; they can be checked with the Content Credentials Verify webpage, which shows credentials issued by Microsoft Corporation, or the Content Authenticity Initiative open-source tools; the page applies to the Foundry (classic) portal | source: Microsoft Learn, "Content Credentials (classic)", updated 2026-01-30, fetched and read | checked: 2026-11 -->
+                  <span class="xref">LLM Evaluation, Guardrails &amp; Diffusion Models</span> explains how diffusion models make an
+                  image in the first place.
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Carry the manifest along when the image moves on.</strong> Content Credentials only help if the
+                    file still carries them, so a pipeline that resizes, recompresses or strips metadata should be tested for whether
+                    the manifest survives.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- ── TOPIC: AZURE HIERARCHY & GOVERNANCE ──────────────────────── -->
           <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
