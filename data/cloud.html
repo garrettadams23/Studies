@@ -11315,6 +11315,171 @@ az vm run-command invoke --name web01 -g rg-prod --command-id RunPowerShellScrip
             </div>
           </div>
 
+          <!-- ── TOPIC: FABRIC LAKEHOUSES & SPARK ───────────────────── -->
+          <div class="topic" data-reviewed="2026-11">
+            <div class="topic-header">
+              <span class="topic-icon">🏞️</span>
+              <span class="topic-name">Fabric Lakehouses &amp; Spark — Tables and Files, Notebooks, Delta Maintenance, V-Order, Structured Streaming &amp; Spark Performance</span>
+              <span class="topic-badge">Azure • Data</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">Lakehouse and notebooks</div>
+                <div class="concept-title">A Lakehouse Splits Into Tables and Files, and Spark Writes What the Other Engines Read</div>
+                <div class="concept-desc">
+                  A <strong class="c-cyan">lakehouse</strong> has two top-level folders. <strong class="c-cyan">Tables</strong> holds
+                  managed Delta tables: Fabric checks what lands there, reads its column names, types, compression and partitioning, and
+                  registers the table so Spark can query it at once; a table in any other format is not discovered until it is
+                  converted to Delta. <strong class="c-cyan">Files</strong> holds everything else, unstructured or not Delta. Every
+                  lakehouse comes with a <strong class="c-cyan">SQL <span class="acro-exp">(Structured Query Language)</span> analytics endpoint</strong>, created with it and needing no setup, a
+                  read-only T-SQL surface over its Delta tables that runs on the same engine as the Fabric Data Warehouse, and its tables
+                  can also be read with KQL <span class="acro-exp">(Kusto Query Language)</span> through an eventhouse endpoint. A <strong class="c-cyan">notebook</strong> works in
+                  PySpark, Scala, Spark SQL or SparkR, and the lakehouse pinned as its default becomes its working directory, so code
+                  reads and writes it by relative path; pinning a different default, or renaming it, needs a session restart, and
+                  further lakehouses can be added beside it. <strong class="c-cyan">High concurrency mode</strong> lets compatible
+                  notebooks and pipeline activities share one running Spark session, each with its own isolated execution state so one
+                  workload's variables cannot overwrite another's, within a single user's boundary; because the session is running
+                  before the next workload arrives, that workload starts much faster, up to 36 times on a custom pool.
+                  <span class="volatile" data-checked="2026-11">Runtime 2.0, on Apache Spark 4.1, is the generally available runtime
+                  Microsoft recommends for production, and Runtime 1.3, on Spark 3.5, has its end of support announced.</span>
+                  <!-- fact: a lakehouse organizes data into Tables, for managed Delta tables, and Files, for unstructured or non-Delta data; a file placed in Tables is checked against supported formats (Delta only), its metadata extracted (column names, data types, compression, partitioning) and the table registered in the metastore for immediate Spark SQL queries; tables in other formats must be converted to Delta to appear; the SQL analytics endpoint queries Delta tables with T-SQL in a read-only editor, and an Eventhouse endpoint runs KQL | source: Microsoft Learn, "What is a lakehouse in Microsoft Fabric?", updated 2026-05-07, fetched and read | checked: 2026-11 -->
+                  <!-- fact: the SQL analytics endpoint is a read-only T-SQL query surface over a lakehouse's Delta tables, provisioned automatically with every lakehouse, running on the same engine as the Fabric Data Warehouse | source: Microsoft Learn, "What is the SQL analytics endpoint for a lakehouse?", updated 2026-11-10, fetched and read | checked: 2026-11 -->
+                  <!-- fact: the default lakehouse is the notebook's runtime working directory and can be read or written with a local path; the session must be restarted after pinning a new lakehouse or renaming the default one; more lakehouses can be added to a notebook | source: Microsoft Learn, "How to use Microsoft Fabric notebooks", updated 2026-04-24, fetched and read | checked: 2026-11 -->
+                  <!-- fact: high concurrency mode lets compatible notebook and pipeline workloads share one running Spark session, each with its own REPL core isolating execution state so variables don't overwrite each other; session sharing stays within a single-user boundary; workloads start much faster, up to 36x for custom pools | source: Microsoft Learn, "High concurrency mode in Apache Spark for Fabric", updated 2026-03-05, fetched and read | checked: 2026-11 -->
+                  <!-- fact: the most recent generally available runtime, recommended for production workloads, is Runtime 2.0 (Apache Spark 4.1), while Runtime 1.3 (Apache Spark 3.5.5) is at release stage EOSA | source: Microsoft Learn, "Apache Spark runtimes in Fabric", updated 2026-10-22, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Way in</th><th>Language</th><th>Can it write?</th></tr></thead>
+                    <tbody>
+                      <tr><td>Notebook or Spark job definition</td><td>PySpark, Scala, Spark SQL, SparkR</td><td>Yes, tables and files</td></tr>
+                      <tr><td>SQL analytics endpoint</td><td>T-SQL</td><td>No, it is read-only</td></tr>
+                      <tr><td>Eventhouse endpoint</td><td>KQL</td><td>No, it queries</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Write through Spark, read through whatever suits the reader.</strong> The SQL analytics
+                    endpoint cannot change a lakehouse table, so loading and reshaping belong in notebooks and pipelines, and T-SQL users
+                    query the result.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Delta maintenance and V-Order</div>
+                <div class="concept-title">OPTIMIZE Compacts Small Files, VACUUM Removes Unreferenced Ones, and V-Order Trades Write Speed for Faster Reads</div>
+                <div class="concept-desc">
+                  Delta tables slow down as small files and dead files pile up, and three maintenance steps answer that.
+                  <strong class="c-cyan">OPTIMIZE</strong> compacts small Parquet files into larger ones for more efficient reads, and
+                  can apply V-Order as it does; <strong class="c-cyan">VACUUM</strong> removes files no longer referenced and older than
+                  the retention threshold; and a third option merges the table's deletion vectors into its Parquet files and deletes the
+                  vector files. Maintenance runs on demand from the lakehouse's Maintenance action, or on a schedule from notebooks, the
+                  REST <span class="acro-exp">(Representational State Transfer)</span> API <span class="acro-exp">(Application Programming Interface)</span> or a pipeline, and only on Delta tables; Hive tables kept as Parquet, ORC, Avro or CSV <span class="acro-exp">(Comma-Separated Values)</span> are not supported.
+                  Microsoft's advice is to run it after a large load or a burst of changes, or when small files and slower reads appear.
+                  <strong class="c-cyan">V-Order</strong> is a write-time arrangement of Parquet files, their sorting, encoding and
+                  compression, that the files stay standard Parquet through: writes take about 15% longer on average, compression can
+                  improve by up to half, and reads get faster, most of all in dashboards, interactive analysis and repeated scans. New
+                  workspaces leave it off, to favor ingestion and transformation, and it is turned on per session, per table property
+                  or per write, or through the read-heavy resource profiles.
+                  <span class="volatile" data-checked="2026-11">A Lakehouse Maintenance activity, which runs OPTIMIZE and VACUUM as a
+                  pipeline step, is in preview.</span>
+                  <!-- fact: table maintenance compacts small files, applies read optimizations and removes unreferenced files; it runs ad hoc from the lakehouse Maintenance action or scheduled through notebooks, pipelines or the REST API; it applies only to Delta tables, not legacy Hive tables in Parquet, ORC, AVRO or CSV; OPTIMIZE compacts small Parquet files into larger files and can apply V-order; VACUUM removes unreferenced files older than the retention threshold; another option merges deletion vectors into parquet files and removes the deletion vector files; run maintenance after major ingestion or update activity or when many small files and slower reads appear; V-order has about a 15% impact on average write times and can provide up to 50% more compression; the Lakehouse Maintenance pipeline activity is in preview | source: Microsoft Learn, "Run Delta table maintenance in lakehouse", updated 2026-03-27, fetched and read | checked: 2026-11 -->
+                  <!-- fact: V-order is a write-time optimization of Parquet layout (row-group distribution, encoding, compression) that helps read-heavy patterns such as dashboarding, interactive analytics and repeated scans, with writes often around 15% slower; files remain open-source Parquet compliant; V-order is disabled by default in new workspaces (spark.sql.parquet.vorder.default false) to favor write-heavy work, and is controlled per session, by the table property delta.parquet.vorder.enabled, or per write option, and the readHeavyforSpark and ReadHeavy resource profiles enable it | source: Microsoft Learn, "Optimize Delta Lake tables with V-order", updated 2026-03-01, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Step</th><th>What it does</th><th>When</th></tr></thead>
+                    <tbody>
+                      <tr><td>OPTIMIZE</td><td>Compacts small Parquet files, optionally applying V-Order</td><td>After large loads, or when reads slow</td></tr>
+                      <tr><td>VACUUM</td><td>Deletes unreferenced files past the retention threshold</td><td>To reclaim space from old versions</td></tr>
+                      <tr><td>Deletion vector cleanup</td><td>Merges deletion vectors into the Parquet files</td><td>After many row deletions and changes</td></tr>
+                      <tr><td>V-Order</td><td>Arranges Parquet at write time for faster reads</td><td>Tables read far more than written</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Turn V-Order on where the data is read, not where it lands.</strong> It costs every write
+                    about 15% and pays back on reads, so a bronze table rewritten all day gains little from it and a gold table behind a
+                    dashboard gains the most.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Structured streaming</div>
+                <div class="concept-title">Structured Streaming Treats a Stream as a Table That Only Grows, and Writes It to Delta in Batches</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Structured streaming</strong> is Spark's fault-tolerant stream engine: it treats a live stream as
+                  a table that new rows are appended to without end. It reads files, CSV, JSON <span class="acro-exp">(JavaScript Object Notation)</span>, ORC and Parquet, and messaging services
+                  such as Kafka and Azure Event Hubs, where a consumer group gives each reading application its own view and position in
+                  the stream, and partitions let several readers work in parallel; high-throughput streams commonly use 32 partitions or
+                  more. A Delta table makes the sink: the stream is written in Delta format with a checkpoint location in the lakehouse's
+                  Files, in append mode, to a managed table, and Delta adds ACID <span class="acro-exp">(Atomicity, Consistency, Isolation, Durability)</span> transactions, compaction and time travel underneath it.
+                  Two settings shape the files it leaves. Partitioning the writes by a column organizes the table for the queries that
+                  filter on it, and a <strong class="c-cyan">trigger</strong> interval gathers events for a set time before writing,
+                  where by default each micro-batch starts as soon as the last one ends, so the table gets fewer, larger files. In production, a Spark job
+                  definition's retry policy restarts a stream that stops unexpectedly, as many times as it is set to, without limit if need be.
+                  <!-- fact: structured streaming is a scalable, fault-tolerant stream processing engine on Spark that treats a live stream as a table continuously appended to; it supports file sources CSV, JSON, ORC and Parquet and messaging services such as Kafka and Azure Event Hubs; consumer groups give each consuming application a separate view of the stream at its own pace and offsets; Event Hubs partitions allow parallel processing, and high-throughput scenarios commonly use 32 or more; a Delta table is the sink, written with format delta, a checkpointLocation such as Files/checkpoint, outputMode append and toTable; Delta Lake provides ACID transactions, upserts, compaction and time travel; partitionBy organizes writes, and by default each microbatch runs as soon as the previous completes, while a trigger interval accumulates data and writes fewer, larger files; a retry policy on a Spark job definition restarts a streaming job that stops unexpectedly, up to infinite retries | source: Microsoft Learn, "Data streaming into a lakehouse with Spark", updated 2026-02-24, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Setting</th><th>What it decides</th></tr></thead>
+                    <tbody>
+                      <tr><td>Consumer group</td><td>Which independent view of the event hub this reader has</td></tr>
+                      <tr><td>Checkpoint location</td><td>Where the stream records its progress</td></tr>
+                      <tr><td>Output mode</td><td>Append, to add only new rows to the table</td></tr>
+                      <tr><td>Partitioning</td><td>How the written files are organized for later queries</td></tr>
+                      <tr><td>Trigger interval</td><td>How much is gathered before each write, and so how large the files are</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Set a trigger interval before the small files appear.</strong> A stream that writes every
+                    micro-batch the moment it is ready leaves a table of tiny files for OPTIMIZE to clean up later; a minute's batching
+                    makes larger files from the start.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Spark performance</div>
+                <div class="concept-title">The Native Engine Runs Supported Operators in Vectorized C++, and Autotune Learns Three Settings From Past Runs</div>
+                <div class="concept-desc">
+                  The <strong class="c-cyan">native execution engine</strong> runs Spark queries through Velox, Meta's C++ acceleration
+                  library, and Apache Gluten, which hands work from the Java virtual machine to native engines: supported operators run
+                  as vectorized, columnar C++, unsupported ones fall back to ordinary Spark without failing, and Spark's own optimizations,
+                  adaptive query execution, column pruning and predicate pushdown among them, stay in force. It needs no code changes,
+                  reads Parquet, Delta and CSV wherever they sit in OneLake, shortcuts included, and is turned on for an environment or
+                  for one session with spark.native.enabled; Spark Advisor shows an alert in the notebook cell when part of a plan falls
+                  back. In Microsoft's TPC-DS benchmark at scale factor 1000 it ran up to six times faster than open-source Spark.
+                  <strong class="c-cyan">Autotune</strong> learns from a workload's history and sets three things for each query: the
+                  number of shuffle partitions, 200 by default; the largest table broadcast to every node in a join, 10 MB by default;
+                  and the most bytes packed into one partition when reading files, 128 MB by default. It is off until
+                  spark.ms.autotune.enabled is set for an environment or a session.
+                  <span class="volatile" data-checked="2026-11">Autotune's query tuning is in preview.</span>
+                  <!-- fact: the native execution engine is a vectorized engine based on Velox, a C++ database acceleration library introduced by Meta, and Apache Gluten (incubating), which offloads JVM-based SQL engines' execution to native engines; supported operators run on a vectorized C++ path with columnar, SIMD-accelerated processing, unsupported ones fall back to JVM-based Spark; it keeps adaptive query execution, cost-based rewrites, column pruning and predicate pushdown; it needs no code changes, works with Parquet, Delta and CSV anywhere in OneLake including shortcuts, and is enabled per environment or per session with spark.native.enabled; Fabric Spark Advisor alerts in the notebook cell output when an operator falls back; in TPC-DS at scale factor 1000 on Delta it reached up to six times faster performance than open-source Spark | source: Microsoft Learn, "Native execution engine for Fabric Data Engineering", updated 2025-10-01, fetched and read | checked: 2026-11 -->
+                  <!-- fact: autotune uses historical execution data to adjust, per query, spark.sql.shuffle.partitions (default 200), spark.sql.autoBroadcastJoinThreshold (default 10 MB) and spark.sql.files.maxPartitionBytes (default 128 MB); it is off by default and enabled with spark.ms.autotune.enabled=true for an environment or a single session; autotune query tuning is in preview | source: Microsoft Learn, "What is autotune for Apache Spark configurations in Fabric?", updated 2026-03-05, fetched and read | checked: 2026-11 -->
+                  <span class="xref">Apache Spark — Big-Data Processing</span> explains the shuffles and skew these settings act on.
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Lever</th><th>What it changes</th><th>Off or on</th></tr></thead>
+                    <tbody>
+                      <tr><td>Native execution engine</td><td>Runs supported operators as vectorized C++</td><td>Turned on per environment or session</td></tr>
+                      <tr><td>Autotune</td><td>Shuffle partitions, broadcast threshold and read partition size, per query</td><td>Off until enabled; in preview</td></tr>
+                      <tr><td>High concurrency mode</td><td>Shares one running session across workloads</td><td>Chosen for notebooks and pipelines</td></tr>
+                      <tr><td>V-Order</td><td>Arranges Parquet for faster reads</td><td>Off in new workspaces</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Read the fallback alerts before crediting the engine.</strong> It hands unsupported operators
+                    back to ordinary Spark without failing, so Spark Advisor's alerts are how to tell whether a slow job was ever
+                    accelerated at all.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- ── TOPIC: AZURE-NATIVE IAC ─────────────────────────────────── -->
           <div class="topic" data-reviewed="2026-09">
             <div class="topic-header">
