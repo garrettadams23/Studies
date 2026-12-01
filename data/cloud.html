@@ -11639,6 +11639,170 @@ az vm run-command invoke --name web01 -g rg-prod --command-id RunPowerShellScrip
             </div>
           </div>
 
+          <!-- ── TOPIC: REAL-TIME INTELLIGENCE ───────────────────── -->
+          <div class="topic" data-reviewed="2026-12">
+            <div class="topic-header">
+              <span class="topic-icon">⚡</span>
+              <span class="topic-name">Real-Time Intelligence — Eventstreams, Eventhouses, Retention and Caching, Update Policies, Windowing &amp; Activator</span>
+              <span class="topic-badge">Azure • Data</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">Eventstreams</div>
+                <div class="concept-title">An Eventstream Brings Events In, Reshapes Them Without Code, and Routes Them to Where They Are Queried or Acted On</div>
+                <div class="concept-desc">
+                  An <strong class="c-cyan">eventstream</strong> takes in real-time events, transforms them and sends them on, all
+                  without code. Its sources include Azure Event Hubs, IoT <span class="acro-exp">(Internet of Things)</span> Hub, Event Grid, MQTT included, Service Bus queues and
+                  subscriptions, and a custom endpoint, a connection string an application or a Kafka client writes to; its Apache Kafka
+                  endpoints let applications send and consume events over the Kafka protocol. Between source and destination sit
+                  no-code transformations: Filter on a field's value, Manage fields to add, remove, rename or retype them, Aggregate for
+                  a sum, minimum, maximum or average over a period, Group by for aggregations across a time window, Union to merge
+                  streams on their shared fields, Expand to make a row of each value in an array, and Join to combine two streams on a
+                  matching condition. Destinations include an eventhouse, written either directly or after processing, a lakehouse,
+                  where events land as Delta tables, Activator, a custom endpoint for systems outside Fabric, and a derived stream,
+                  which carries processed events onward as a stream of its own; the Real-Time hub catalogs the organization's streams
+                  for others to find.
+                  <span class="volatile" data-checked="2026-12">Schema-aware eventstreams, a Spark notebook destination and a SQL <span class="acro-exp">(Structured Query Language)</span>
+                  operator for code-first processing are in preview.</span>
+                  <!-- fact: eventstreams bring real-time events into Fabric, transform them and send them to destinations without code; sources include Azure Event Hubs, Azure IoT Hub, Azure Event Grid (MQTT or non-MQTT), Azure Service Bus queues and topic subscriptions, Azure Data Explorer (preview) and a custom endpoint that applications or Kafka clients reach with a connection string; Apache Kafka endpoints let applications send or consume events with the Kafka protocol; transformations are Filter, Manage fields (add, remove, change data type, rename), Aggregate (sum, minimum, maximum or average over a period), Group by (aggregations across a time window), Union (shared fields with the same name and data type; others dropped), Expand (a row per array value) and Join (two streams on a matching condition); destinations include a custom endpoint, an eventhouse with direct ingestion or event processing before ingestion, a lakehouse in Delta format, a Spark Notebook (preview), a derived stream and Activator; schema-aware eventstreams and the SQL operator are in preview | source: Microsoft Learn, "Overview of Microsoft Fabric eventstreams", updated 2026-09-02, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the Real-Time hub is a centralized catalog in the organization to find, add, explore and share streaming data | source: Microsoft Learn, "What is Real-Time Intelligence?", updated 2026-05-11, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Transformation</th><th>What it does</th></tr></thead>
+                    <tbody>
+                      <tr><td>Filter</td><td>Passes only events whose field matches a condition</td></tr>
+                      <tr><td>Manage fields</td><td>Adds, removes, renames or retypes fields</td></tr>
+                      <tr><td>Aggregate</td><td>Sum, minimum, maximum or average over a period, as each event arrives</td></tr>
+                      <tr><td>Group by</td><td>Aggregations across all events in a time window, by one or more fields</td></tr>
+                      <tr><td>Union</td><td>Merges streams on fields with the same name and type, dropping the rest</td></tr>
+                      <tr><td>Expand</td><td>Turns each value of an array into its own row</td></tr>
+                      <tr><td>Join</td><td>Combines two streams on a matching condition</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Match field names and types before a Union.</strong> It merges only fields that share
+                    both, and drops the rest without complaint, so a column called deviceId in one stream and device_id in the other
+                    leaves the merged stream without it.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Eventhouses and their policies</div>
+                <div class="concept-title">An Eventhouse Holds Databases Built for Events, and Policies Decide What It Retains, Caches and Reshapes on Arrival</div>
+                <div class="concept-desc">
+                  An <strong class="c-cyan">eventhouse</strong> is a container of KQL <span class="acro-exp">(Kusto Query Language)</span> databases that share its capacity, built for
+                  time-based events, structured, semi-structured such as JSON <span class="acro-exp">(JavaScript Object Notation)</span> and XML <span class="acro-exp">(eXtensible Markup Language)</span>, or free text, and able to query billions of
+                  events in seconds; it takes data from eventstreams, software development kits, Kafka, Logstash, dataflows and more, and arranges it by
+                  arrival time for fast search. Policies shape each table. The <strong class="c-cyan">retention policy</strong> removes
+                  data automatically once it passes an age, from one day to 36,500, and 3,650 days unless set; the
+                  <strong class="c-cyan">caching policy</strong> decides how much stays in the hot cache on local SSD <span class="acro-exp">(Solid State Drive)</span>, where queries
+                  run faster and storage costs more, also 3,650 days unless set. An <strong class="c-cyan">update policy</strong> runs a
+                  query whenever data lands in a source table and appends the result to a target table, which can have its own
+                  schema and policies, for example parsing free-text trace lines into structured columns. A
+                  <strong class="c-cyan">materialized view</strong> is one summarize aggregation, over a table or another materialized
+                  view, that stays current as data arrives: created empty it covers only records that arrive afterwards and is ready at
+                  once, while one built over existing records can take a while to finish. With OneLake availability and schema
+                  synchronization turned on, a KQL database can also be queried through a SQL analytics endpoint in near real time.
+                  <!-- fact: eventhouses are databases for storing and analyzing streaming data, querying billions of events in seconds; an eventhouse is a container holding multiple databases that share capacity and resources; they handle time-based streaming events with structured, semistructured (JSON, XML) and unstructured free-text data, from eventstreams, SDKs, Kafka, Logstash, data flows and more, organized automatically by arrival time for fast searching; the SQL analytics endpoint option appears for eventhouses and KQL databases only when OneLake availability and schema synchronization are enabled, giving near-real-time access to KQL data | source: Microsoft Learn, "Eventhouse overview", updated 2026-06-15, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the retention policy automatically removes data from tables or materialized views by age; the default is 3,650 days, the minimum one day and the maximum 36,500 days, or unlimited; the caching policy controls which data is kept in the hot cache on local SSD, improving query performance at higher storage cost, with a default of 3,650 days | source: Microsoft Learn, "Change data policies", updated 2026-03-22, fetched and read | checked: 2026-12 -->
+                  <!-- fact: an update policy appends data to a target table when data is added to the source table, and the target table can have a different schema, retention policy and other policies, for example parsing a free-text trace column into a well-structured schema | source: Microsoft Learn, "Create a table update policy", updated 2024-11-19, fetched and read | checked: 2026-12 -->
+                  <!-- fact: a materialized view is an aggregation query, a single summarize statement, over a source table or another materialized view; an empty view includes records ingested after creation and is available immediately, while one based on existing records can take a while to create depending on the records in the source table | source: Microsoft Learn, "Create and edit materialized views", updated 2026-06-15, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Policy or object</th><th>What it does</th><th>Default</th></tr></thead>
+                    <tbody>
+                      <tr><td>Retention policy</td><td>Removes data past an age</td><td>3,650 days; one day to 36,500, or unlimited</td></tr>
+                      <tr><td>Caching policy</td><td>Holds recent data in the hot cache on SSD</td><td>3,650 days</td></tr>
+                      <tr><td>Update policy</td><td>Transforms arriving rows into a second table as they land</td><td>None until created</td></tr>
+                      <tr><td>Materialized view</td><td>Holds one aggregation current as data arrives</td><td>None until created</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Shorten retention where the data loses its worth.</strong> Both defaults hold a table for
+                    ten years, the hot cache included, so diagnostics nobody reads after a fortnight, Microsoft's own example, should get
+                    a retention to match and a cache shorter still.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Windowing</div>
+                <div class="concept-title">A Tumbling Window Counts Each Event Once, and a Hopping Window Counts It in Every Window That Covers It</div>
+                <div class="concept-desc">
+                  Streams are summarized in windows of time, and the shape of the window decides what a number means. In an
+                  eventstream, Group by aggregates over a time window without code, and the SQL operator writes the window out:
+                  <strong class="c-cyan">TumblingWindow</strong>(minute, 1) makes fixed, non-overlapping one-minute windows, so each
+                  event counts in exactly one, while <strong class="c-cyan">HoppingWindow</strong>(minute, 5, 1) makes five-minute
+                  windows that start every minute, a rolling view in which each event counts in several. System.Timestamp names the
+                  end of each window, HAVING filters the results, and one SQL operator can write to several destinations, all rows to a
+                  lakehouse and the aggregates to an eventhouse. In KQL, <strong class="c-cyan">bin()</strong> rounds a value down to a
+                  multiple of a bin size, so summarize by bin(Timestamp, 1m) makes the same fixed, non-overlapping buckets over data at
+                  rest. KQL's window functions, which compare a row with its neighbors, need a serialized row set, put in order by sort
+                  or by the serialize operator; serializing has a cost, it can prevent parallel execution, so Microsoft advises
+                  serializing the smallest row set the query allows.
+                  <!-- fact: the SQL operator writes stream queries with windowing, for example TumblingWindow(minute, 1) for fixed, nonoverlapping one-minute totals and HoppingWindow(minute, 5, 1) for a five-minute rolling window evaluated every minute, with System.Timestamp AS WindowEnd and HAVING filters; one SQL operator can send data to multiple destinations with multiple SELECT ... INTO statements, such as a lakehouse and an eventhouse | source: Microsoft Learn, "Process events by using a SQL operator", updated 2026-03-04, fetched and read | checked: 2026-12 -->
+                  <!-- fact: bin() rounds values down to an integer multiple of a given bin size and is used frequently with summarize by, grouping scattered values into a smaller set of specific values | source: Microsoft Learn, "bin()", updated 2024-08-11, fetched and read | checked: 2026-12 -->
+                  <!-- fact: window functions operate on multiple rows at a time and require a serialized row set, produced by sorting or the serialize operator; serialization has a non-trivial cost and might prevent query parallelism, so perform it on the smallest row set possible | source: Microsoft Learn, "Window functions overview", updated 2024-08-11, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Window</th><th>Shape</th><th>Where it is written</th></tr></thead>
+                    <tbody>
+                      <tr><td>Tumbling</td><td>Fixed, non-overlapping; each event in one window</td><td>TumblingWindow in the SQL operator; bin() with summarize in KQL</td></tr>
+                      <tr><td>Hopping</td><td>Fixed size, starting at a shorter interval; windows overlap</td><td>HoppingWindow in the SQL operator</td></tr>
+                      <tr><td>No-code</td><td>Aggregations across a time window, by chosen fields</td><td>Group by in the eventstream editor</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Choose the window by the question.</strong> A count per minute for billing wants a
+                    tumbling window, where every event is counted once; a burst detector wants a hopping one, which sees five minutes of
+                    activity again every minute.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Activator</div>
+                <div class="concept-title">Activator Watches Streams per Object and Acts When a Rule Fires, From an Email to a Pipeline Run</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Activator</strong> is Fabric's no-code engine for acting on events. It subscribes to
+                  eventstreams, to Fabric and Azure events, and to Power BI <span class="acro-exp">(Business Intelligence)</span> reports and Real-Time Dashboards, and groups the events it
+                  receives into <strong class="c-cyan">objects</strong> by a shared identifier, every reading from one device or one
+                  bike station, so that rules are evaluated per object. A stateless rule on streaming data responds within
+                  milliseconds; a rule with an aggregation waits on its lookback window and its tolerance for late data, so a
+                  three-hour average may need six hours of history to compute. When a rule fires, Activator can start a Fabric
+                  pipeline, notebook, Spark job, dataflow, copy job or User Data Function, run a Power Automate flow, or send a Teams
+                  message or an email.
+                  <span class="volatile" data-checked="2026-12">Publishing a business event as an action is in preview.</span>
+                  <!-- fact: Fabric Activator is a no-code event detection engine that triggers actions when patterns or conditions are detected, subsecond for stateless rules on streaming data, while rules with aggregations depend on the lookback window and late-arrival tolerance, for example a six-hour lookback for a three-hour average; it connects to eventstreams, Fabric or Azure events, Power BI reports and Real-Time dashboards; events are grouped into objects by a shared identifier such as device_id, and rules are evaluated per object; action targets are Fabric pipelines, notebooks, Spark jobs, dataflows, User Data Functions, copy jobs, publish business event (preview), Power Automate flows, Teams notifications and email | source: Microsoft Learn, "What is Fabric Activator?", updated 2026-04-17, fetched and read | checked: 2026-12 -->
+                  <span class="xref">Streaming &amp; Event Pipelines — Delivery Guarantees and the Lies About Time</span> covers the
+                  event time, watermarks and late data under all of this.
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Action</th><th>Typical use</th></tr></thead>
+                    <tbody>
+                      <tr><td>Email or Teams message</td><td>Tell a person the condition was met</td></tr>
+                      <tr><td>Pipeline, dataflow or copy job</td><td>Move or reload data in response</td></tr>
+                      <tr><td>Notebook or Spark job</td><td>Score, diagnose or reprocess in code</td></tr>
+                      <tr><td>User Data Function</td><td>Run custom business logic</td></tr>
+                      <tr><td>Power Automate flow</td><td>Reach a business process outside Fabric</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Choose the object before writing the rule.</strong> A rule is judged per object, so
+                    grouping by the wrong identifier, a whole site instead of each freezer in it, averages away the one reading the rule
+                    was meant to catch.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- ── TOPIC: AZURE-NATIVE IAC ─────────────────────────────────── -->
           <div class="topic" data-reviewed="2026-09">
             <div class="topic-header">
