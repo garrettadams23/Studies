@@ -11480,6 +11480,165 @@ az vm run-command invoke --name web01 -g rg-prod --command-id RunPowerShellScrip
             </div>
           </div>
 
+          <!-- ── TOPIC: FABRIC DATA WAREHOUSE ───────────────────── -->
+          <div class="topic" data-reviewed="2026-12">
+            <div class="topic-header">
+              <span class="topic-icon">🏬</span>
+              <span class="topic-name">Fabric Data Warehouse — Loading, Object-, Column- and Row-Level Security, Masking, Statistics, Query Insights &amp; Time Travel</span>
+              <span class="topic-badge">Azure • Data</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">Choosing and loading</div>
+                <div class="concept-title">The Warehouse Suits Relational Work With Multi-Table Transactions, and the COPY Statement Loads It Fastest</div>
+                <div class="concept-desc">
+                  Microsoft's decision guide sends work to a <strong class="c-cyan">warehouse</strong> when it is written in T-SQL,
+                  needs transactions that span tables, or holds structured data only, and to a lakehouse when it is written for Spark,
+                  mixes structured and unstructured data, or nobody is sure yet. A warehouse loads in several ways. The
+                  <strong class="c-cyan">COPY</strong> statement gives the highest throughput, reading files from Azure storage accounts
+                  or a lakehouse's folders in OneLake, and can reach the source as the workspace identity, with CREDENTIAL = (IDENTITY =
+                  'Workspace Identity'), while the statement still runs in the caller's own SQL <span class="acro-exp">(Structured Query Language)</span> security context; BULK INSERT remains
+                  for compatibility and behaves as COPY INTO. Pipelines suit code-free loads that recur, run on a schedule or move large
+                  volumes, and dataflows suit code-free loads that reshape the data first. T-SQL itself loads with INSERT...SELECT,
+                  SELECT INTO and CREATE TABLE AS SELECT, reading other warehouses, lakehouses and mirrored databases in the same
+                  workspace by three-part name, or files in Azure storage through <strong class="c-cyan">OPENROWSET</strong>, which reads
+                  Parquet, CSV <span class="acro-exp">(Comma-Separated Values)</span> and JSON <span class="acro-exp">(JavaScript Object Notation)</span> Lines, and a query can join warehouses across the workspace.
+                  <span class="volatile" data-checked="2026-11">For an application that cannot stage files first, the bulk copy API <span class="acro-exp">(Application Programming Interface)</span>, in
+                  preview, takes bcp.exe scripts and bulk-copy calls straight from the client.</span>
+                  <!-- fact: the decision guide recommends Warehouse for T-SQL development, multi-table transactions and structured data only, and Lakehouse for Apache Spark development (Python, Scala, Spark SQL or R), no need for multi-table transactions, and unstructured and structured data or uncertainty | source: Microsoft Learn, "Microsoft Fabric decision guide: Choose between Warehouse and Lakehouse", updated 2026-09-14, fetched and read | checked: 2026-11 -->
+                  <!-- fact: the COPY statement provides the highest data ingestion throughput, supports sources in Azure storage accounts and OneLake lakehouse folders, and can specify CREDENTIAL = (IDENTITY = 'Workspace Identity') to impersonate the workspace identity while the statement runs in the current user's SQL security context; BULK INSERT is supported for compatibility and maps to COPY INTO behavior; the BCP API (preview) supports client-side ingestion with bcp.exe and bulk copy APIs; pipelines suit code-free or low-code workflows that run repeatedly, on a schedule or with large volumes; dataflows suit code-free ingestion with transformations; T-SQL ingestion uses INSERT...SELECT, SELECT INTO and CTAS to read warehouses, lakehouses and mirrored databases in the same workspace by three-part naming, or OPENROWSET over Parquet, CSV or JSONL files in Azure Data Lake or Blob storage, and cross-database queries can span warehouses in a workspace; for highest-throughput file-based ingestion prefer COPY INTO whenever staging is possible | source: Microsoft Learn, "Ingest data into the warehouse", updated 2026-08-27, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Method</th><th>Suits</th></tr></thead>
+                    <tbody>
+                      <tr><td>COPY statement</td><td>Staged files at the highest throughput</td></tr>
+                      <tr><td>Pipelines</td><td>Code-free loads that recur, run on a schedule or move large volumes</td></tr>
+                      <tr><td>Dataflows</td><td>Code-free loads that reshape the data on the way in</td></tr>
+                      <tr><td>INSERT...SELECT, SELECT INTO, CREATE TABLE AS SELECT</td><td>Data held in the workspace, or files read through OPENROWSET</td></tr>
+                      <tr><td>Bulk copy API</td><td>An application that cannot stage files first</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Stage the files and COPY them when speed matters.</strong> Microsoft's own advice for the
+                    fastest file-based load is COPY INTO wherever staging is possible; the client-side route exists for the cases where
+                    it is not.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Security inside the warehouse</div>
+                <div class="concept-title">Four Controls Narrow What a Connected User Sees, and Masking Is the One a Determined User Can Work Around</div>
+                <div class="concept-desc">
+                  Connecting to a warehouse takes at least the Fabric Read permission on it, and from there Fabric's item permissions
+                  and SQL permissions work together. Four controls work inside. <strong class="c-cyan">Object-level security</strong>
+                  sets access to particular objects such as tables and views. <strong class="c-cyan">Column-level security</strong>
+                  grants SELECT on named columns only, so a query that touches another column fails with a permission error.
+                  <strong class="c-cyan">Row-level security</strong> filters rows by group membership or the caller's context, with
+                  predicates written as inline table-valued functions and bound to a table by CREATE SECURITY POLICY. Column- and
+                  row-level security apply only to queries on the warehouse or a SQL analytics endpoint, and a Power BI <span class="acro-exp">(Business Intelligence)</span> report reading
+                  in Direct Lake mode falls back to DirectQuery to respect them, a fallback Fabric makes on its own. <strong class="c-cyan">Dynamic data masking</strong>
+                  changes what query results show, never the stored data, with four masks: default, a full mask by data type; email,
+                  which shows the first letter and a constant .com; random, a number from a chosen range; and custom string, which shows
+                  the first and last characters around padding. Seeing the real values takes UNMASK on the column or CONTROL on the
+                  database, and managing masks takes ALTER ANY MASK. Masking does not stop a user who can query the table from running
+                  query after query to infer values, which is why Microsoft pairs it with column- and row-level security.
+                  <!-- fact: warehouse connectivity requires at least the Fabric Read permission, and Fabric permissions and granular SQL permissions work together; object-level security controls access to specific database objects, column-level security prevents unauthorized viewing of columns, row-level security prevents unauthorized viewing of rows with WHERE clause filter predicates, and dynamic data masking prevents unauthorized viewing of sensitive data with masks | source: Microsoft Learn, "Secure your Fabric Data Warehouse", updated 2026-03-13, fetched and read | checked: 2026-11 -->
+                  <!-- fact: column-level security restricts column access with GRANT SELECT on named columns, and queries that include a denied column fail with a permission error; it applies only to queries on a Warehouse or SQL analytics endpoint, and Power BI queries in Direct Lake mode fall back to Direct Query mode to abide by it | source: Microsoft Learn, "Column-level security in Fabric Data Warehouse", updated 2024-08-21, fetched and read | checked: 2026-11 -->
+                  <!-- fact: row-level security controls access to rows by group membership or execution context, is implemented with the CREATE SECURITY POLICY statement and predicates created as inline table-valued functions, applies only to queries on a Warehouse or SQL analytics endpoint, and Power BI queries in Direct Lake mode fall back to Direct Query mode to abide by it | source: Microsoft Learn, "Row-level security in Fabric Data Warehouse", updated 2024-08-01, fetched and read | checked: 2026-11 -->
+                  <!-- fact: dynamic data masking masks sensitive data in query results without changing the data in the database; the masks are default (full masking by data type), email (first letter and the constant suffix .com), random (a random value in a specified range for numeric types) and custom string (first and last letters with a custom padding string); viewing unmasked data requires UNMASK on the column or CONTROL on the database, and adding or removing masks requires ALTER ANY MASK and ALTER on the table; masking doesn't prevent users connected to the database from running exhaustive queries that expose pieces of the data, so use it with column-level and row-level security | source: Microsoft Learn, "Dynamic data masking in Fabric Data Warehouse", updated 2026-06-25, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Control</th><th>What it limits</th><th>Set with</th></tr></thead>
+                    <tbody>
+                      <tr><td>Object-level security</td><td>Which tables, views and other objects a user reaches</td><td>SQL permissions on the objects</td></tr>
+                      <tr><td>Column-level security</td><td>Which columns a user can select</td><td>GRANT SELECT on named columns</td></tr>
+                      <tr><td>Row-level security</td><td>Which rows a user sees</td><td>A predicate function and CREATE SECURITY POLICY</td></tr>
+                      <tr><td>Dynamic data masking</td><td>What a result shows, not what can be inferred</td><td>A mask on the column; UNMASK to see through it</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Mask for convenience, restrict for secrecy.</strong> A mask spares a support agent from
+                    reading a full card number on screen; a value nobody may learn should sit behind column- or row-level security, which a
+                    clever query cannot get round.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Statistics and query insights</div>
+                <div class="concept-title">Statistics Let the Optimizer Estimate Its Work, and Query Insights Hold Thirty Days of Every User Query</div>
+                <div class="concept-desc">
+                  The warehouse's optimizer weighs the possible plans for a query and chooses the one with the least estimated work, and
+                  <strong class="c-cyan">statistics</strong> are what it estimates from. Fabric creates and maintains statistics
+                  automatically when queries run, and accepts manual, histogram-based single-column statistics too, through CREATE
+                  STATISTICS, UPDATE STATISTICS and DROP STATISTICS, with DBCC SHOW_STATISTICS to read one, in a limited version of each
+                  statement. <strong class="c-cyan">Query insights</strong> collects every query run in a user's context, system queries
+                  excluded, and holds 30 days of it in a set of views: queryinsights.exec_requests_history for each completed request,
+                  exec_sessions_history for completed sessions, long_running_queries ranked by execution time, frequently_run_queries,
+                  and sql_pool_insights for resource allocation, configuration changes and pressure. Admins, Members and Contributors see
+                  the full text of each query.
+                  <!-- fact: the query optimizer enumerates plans and chooses the one with the least estimated work, using statistics; the engine automatically creates and maintains statistics at query time, and users can create, update and drop histogram-based single-column statistics with CREATE STATISTICS, UPDATE STATISTICS and DROP STATISTICS and view them with DBCC SHOW_STATISTICS, in a limited version of these statements | source: Microsoft Learn, "Statistics", updated 2025-12-10, fetched and read | checked: 2026-11 -->
+                  <!-- fact: query insights covers queries run in a user's context only, not system queries, and holds historic query data and insights for 30 days; Admin, Member and Contributor roles can view complete query text; views include queryinsights.exec_requests_history, exec_sessions_history, long_running_queries, frequently_run_queries and sql_pool_insights (resource allocation, configuration changes, pressure and vnode utilization) | source: Microsoft Learn, "Query Insights in Fabric Data Warehouse", updated 2026-11-18, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>View in queryinsights</th><th>What it answers</th></tr></thead>
+                    <tbody>
+                      <tr><td>exec_requests_history</td><td>What ran, one row per completed request</td></tr>
+                      <tr><td>exec_sessions_history</td><td>Which sessions completed</td></tr>
+                      <tr><td>long_running_queries</td><td>Which queries take the most time</td></tr>
+                      <tr><td>frequently_run_queries</td><td>Which queries run most often</td></tr>
+                      <tr><td>sql_pool_insights</td><td>How resources were allocated, and when the warehouse was under pressure</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Read the history before tuning.</strong> A month of real queries, their text and their
+                    times shows which few are worth the effort; a slow query run once a quarter matters less than a middling one run all
+                    day.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Time travel and clones</div>
+                <div class="concept-title">Time Travel Reads a Table as It Was, and a Zero-Copy Clone Saves That State Without Copying the Data</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Time travel</strong> reads data as it existed at a past moment: a SELECT ends with OPTION (FOR
+                  TIMESTAMP AS OF ...), which applies to the whole statement, its joins included, and takes a deterministic timestamp. A
+                  warehouse retains history for a configurable 1 to 120 days, 30 unless changed, while a lakehouse's SQL analytics
+                  endpoint reaches back only as far as the table's VACUUM retention allows. A <strong class="c-cyan">zero-copy
+                  clone</strong>, made with CREATE TABLE ... AS CLONE OF, copies a table almost instantly at minimal storage cost, either
+                  as it is now or as it was at a moment within the retention period, given in UTC <span class="acro-exp">(Coordinated Universal Time)</span>. Microsoft lists its uses: copies for
+                  development and testing, recovery after a failed release or corrupted data, and reports that show the state of the
+                  data at a business moment in the past.
+                  <span class="volatile" data-checked="2026-11">Microsoft's time travel page labels the feature a preview.</span>
+                  <!-- fact: time travel queries data as it existed in the past with the OPTION FOR TIMESTAMP AS OF clause, which applies to the entire statement including joined warehouse tables, needs deterministic values and can only be used in queries that begin with SELECT; warehouse retention for time travel is configurable from 1 to 120 calendar days with a default of thirty; for a lakehouse SQL analytics endpoint time travel is limited by vacuum retention settings; the page labels the capability for warehouse and SQL analytics endpoint items as preview | source: Microsoft Learn, "Query data as it existed in the past", updated 2026-05-19, fetched and read | checked: 2026-11 -->
+                  <!-- fact: table clones are near-instantaneous zero-copy clones with minimal storage costs, created with CREATE TABLE AS CLONE OF, of the current state or a previous point in time within the retention period, with a UTC timestamp; uses include development and testing copies, data recovery after a failed release or data corruption, and historical reports | source: Microsoft Learn, "Clone table in Microsoft Fabric", updated 2026-04-24, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Need</th><th>Use</th></tr></thead>
+                    <tbody>
+                      <tr><td>One query against yesterday's state</td><td>OPTION (FOR TIMESTAMP AS OF ...)</td></tr>
+                      <tr><td>A lasting copy of a table as it is now</td><td>CREATE TABLE ... AS CLONE OF</td></tr>
+                      <tr><td>A lasting copy of a table as it was</td><td>A clone at a point within the retention period</td></tr>
+                      <tr><td>More history than 30 days</td><td>Raise the warehouse's retention, up to 120 days</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Clone the tables a release will touch before it runs.</strong> A clone costs almost nothing
+                    and is a table in its own right, so a failed release can be undone from it without depending on how far back time
+                    travel reaches.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- ── TOPIC: AZURE-NATIVE IAC ─────────────────────────────────── -->
           <div class="topic" data-reviewed="2026-09">
             <div class="topic-header">
