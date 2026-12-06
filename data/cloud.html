@@ -11803,6 +11803,264 @@ az vm run-command invoke --name web01 -g rg-prod --command-id RunPowerShellScrip
             </div>
           </div>
 
+          <!-- ── TOPIC: MONITORING FABRIC ───────────────────────────────── -->
+          <div class="topic" data-reviewed="2026-12">
+            <div class="topic-header">
+              <span class="topic-icon">📈</span>
+              <span class="topic-name">Monitoring Fabric — the Monitor Hub, Workspace Monitoring, Capacity Metrics, Refresh Failures, Alerts &amp; Errors by Item</span>
+              <span class="topic-badge">Azure • Data</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">The Monitor hub</div>
+                <div class="concept-title">The Monitor Hub Lists Every Job Run You Are Allowed to See, and a Run Started by Hand Proves Nothing About the Schedule</div>
+                <div class="concept-desc">
+                  The <strong class="c-cyan">Monitor hub</strong> is Fabric's one pane for job runs, alerts, capacity, applications
+                  and agents; Data Factory's pages call it the Monitoring hub. Any Fabric user can reach it, and each sees only the
+                  activity of items they have permission to view. Its <strong class="c-cyan">Job runs</strong> page puts every item
+                  type that produces jobs in one list, pipelines, notebooks, Dataflow Gen2, copy jobs, Spark job definitions, semantic
+                  models and user data functions among them, though not Dataflow Gen1, with a row per item and a summary of its last
+                  five runs. The list covers a chosen time range, so a run that seems missing may only fall outside it, and it does
+                  not refresh itself: Reload fetches the latest state. Selecting a row shows the run's details, who submitted it and
+                  what invoked it, its run history, and its activities as a table or a Gantt chart; a failed pipeline run can be rerun
+                  whole, from the failed activity or from selected activities, and its upstream and downstream runs show what started
+                  it and what it started in turn. Underneath sits the <strong class="c-cyan">job scheduler</strong>. An item runs at
+                  most 200 jobs at once, and any job past that fails; a job is stopped after 24 days; a schedule expires once its owner
+                  goes 90 consecutive days without signing in to Fabric; and the schedule's owner is whoever created or last modified
+                  the schedule, so taking over an item hands over neither its schedules nor the sign-in they run under. After
+                  repeated consecutive failures, typically 10, the platform disables a schedule, and someone has to restart it.
+                  <span class="volatile" data-checked="2026-12">The Monitor hub and its Job runs page are in preview beside the
+                  classic view, which Data Factory's pages call the legacy Monitoring hub, and a failed pipeline run can be handed to
+                  the Operations agent, also in preview, for a read-only investigation of its likely causes.</span>
+                  <!-- fact: the Monitor hub is the unified observability pane in Fabric, bringing job execution health, alerts, capacity, agents and application telemetry together; any Fabric user can open it but sees only activities for items they have permission to view; it is in preview, and a failed pipeline run can start a read-only Operations agent (preview) investigation that surfaces likely root causes without changing the pipeline | source: Microsoft Learn, "What is the Monitor hub?", updated 2026-09-04, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the Job runs page shows job runs with a summarized history of the last five runs for each item; the time range selector scopes the list, and a missing run may lie outside it; the page doesn't update continuously and Reload shows updates; run details show who submitted the job and what invoked it, the run history, and activities as a table or a Gantt chart; supported items include copy job, Dataflow Gen2, notebook, pipeline, semantic model, Spark job definition and user data function, and Dataflow Gen1 isn't shown | source: Microsoft Learn, "Monitor job runs in the Monitor hub", updated 2026-10-05, fetched and read | checked: 2026-12 -->
+                  <!-- fact: from a pipeline run's details you can rerun the entire pipeline, only failed activities or selected activities, and view the upstream runs that initiated it and the downstream runs it triggered; the preview is reached with Try it now, and Back to legacy Monitor hub returns to the previous experience | source: Microsoft Learn, "Monitor pipeline runs in the new Monitoring hub (preview)", updated 2026-09-02, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Fabric limits each item to 200 concurrent jobs and jobs beyond that automatically fail; jobs run for at most 24 days; schedules expire if a user doesn't log in to Fabric for 90 consecutive days; the schedule owner is the identity that created or last modified the schedule, and taking over an item doesn't transfer its schedules or update their authentication context; a successful on-demand run doesn't confirm a schedule can run; after consecutive failures, typically 10, the scheduler is auto-disabled and must be restarted manually | source: Microsoft Learn, "Job scheduler in Microsoft Fabric", updated 2026-10-29, fetched and read | checked: 2026-12 -->
+                  <span class="xref">Data Factory in Fabric — Pipelines, Activities, Parameters, Triggers, Dataflow Gen2, Copy Job &amp; Mirroring</span>
+                  covers how schedules and event triggers are set in the first place.
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Last run status</th><th>What it means</th><th>What to do</th></tr></thead>
+                    <tbody>
+                      <tr><td>Queued or not started</td><td>The run is waiting for resources</td><td>Wait; if it stays queued, check the capacity</td></tr>
+                      <tr><td>In progress</td><td>The run is executing now</td><td>Watch its duration, and reload for the latest state</td></tr>
+                      <tr><td>Succeeded</td><td>The run finished without error</td><td>Nothing</td></tr>
+                      <tr><td>Failed</td><td>The run ended with an error</td><td>Read the error and the logs in the run details</td></tr>
+                      <tr><td>Canceled</td><td>Someone stopped the run before it finished</td><td>Rerun it if the work still needs doing</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Test the schedule, not the item.</strong> A run started by hand proves the item works for
+                    the person who started it. The schedule runs under its owner's sign-in, so after a takeover, or after the owner
+                    leaves, look at the schedule's owner and its next run rather than trusting a manual success.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Workspace monitoring</div>
+                <div class="concept-title">Workspace Monitoring Writes Each Item's Logs to a Read-Only Eventhouse, Queried With Kusto, From the Moment It Is Switched On</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Workspace monitoring</strong> collects logs and metrics from a workspace's items into a
+                  <strong class="c-cyan">monitoring item</strong>: an eventhouse with a read-only KQL <span class="acro-exp">(Kusto Query Language)</span> database, an eventstream and
+                  an Activator, provisioned in the workspace, or the eventhouse of another workspace's monitoring item, which gathers
+                  several workspaces in one place provided both sit in the same Azure region. Only a workspace admin can switch it on,
+                  the workspace must be on a Power BI <span class="acro-exp">(Business Intelligence)</span> Premium or Fabric capacity, and a Fabric administrator must allow it with the
+                  tenant setting Workspace admins can turn on monitoring for their workspaces. One monitoring item collects for a
+                  workspace at a time, its destination cannot be changed afterwards, and collection is off when the item is created;
+                  once it starts, nothing earlier is backfilled. Anyone with the Contributor role or higher can query the database
+                  with KQL, save queries in a KQL queryset, build a Real-Time Dashboard or a Power BI report on it, or alert on a
+                  query's results. <strong class="c-cyan">ItemJobEventLogs</strong> holds a row for each job of any item, with its
+                  status, its duration in milliseconds, the user or service principal that ran it, and whether it ran on demand or on
+                  a schedule; other tables hold pipeline activity runs, warehouse queries, semantic model operations, mirrored
+                  database runs, eventstream errors, and eventhouse queries, commands and ingestion results. Data is held for 30
+                  days by default, and the retention and caching policies can be changed, with the caching period at most the
+                  retention period. The logs can carry whatever the items carried, parameter values and inputs included, so limit
+                  who can read them: a pipeline's Secure Input and Secure Output settings reduce what it writes there, and Microsoft
+                  warns that they do not guarantee that nothing sensitive is written.
+                  <span class="volatile" data-checked="2026-12">Workspace monitoring is in preview, and an Operations agent added to
+                  a monitoring item cannot be switched off afterwards.</span>
+                  <!-- fact: workspace monitoring collects logs and metrics from supported items into a monitoring item, whose eventhouse or another monitoring item's eventhouse receives the data, centralizing several workspaces; data collection is off when the item is created and earlier activity isn't backfilled; users with at least Contributor can query with KQL, save queries in a KQL queryset, build a Real-Time Dashboard or Power BI report and create alerts on query results; one monitoring item per workspace, the destination can't be changed later, and another monitoring item must be in the same Azure region; the monitoring database is read-only and data is retained 30 days by default; the caching period must be at most the retention period; logs can contain customer-provided data including PII | source: Microsoft Learn, "What is workspace monitoring (preview)?", updated 2026-08-13, fetched and read | checked: 2026-12 -->
+                  <!-- fact: enabling workspace monitoring needs a Power BI Premium or Fabric capacity, the tenant setting Workspace admins can turn on monitoring for their workspaces, the Users can create Fabric items setting, and the workspace admin role; sending data to this monitoring item provisions an eventhouse with a read-only KQL database, an eventstream and an activator; an enabled Operations Agent can't be disabled later; Microsoft recommends as few eventhouses as possible and a central monitoring eventhouse isolated on its own capacity, shielding monitoring from throttling and production from monitoring's usage | source: Microsoft Learn, "Configure workspace monitoring", updated 2026-09-04, fetched and read | checked: 2026-12 -->
+                  <!-- fact: ItemJobEventLogs holds item-level job data including DurationMs, the executing principal's ID and type, JobInvokeType (on demand or scheduled) and JobStatus (Not started, In progress, Completed, Failed); FabricDataPipelinesActivityRunsLogs holds activity-level runs with activity name and type, status, duration and FailureType; Secure Input and Secure Output help protect activity-level information but shouldn't be treated as a guarantee that all sensitive information is removed | source: Microsoft Learn, "Enable workspace monitoring in Microsoft Fabric", updated 2025-12-09, fetched and read | checked: 2026-12 -->
+                  <!-- fact: workspace monitoring gives workspace-level visibility across warehouses, SQL analytics endpoints and warehouse snapshots, and the WarehouseExecutions table is queried with KQL to compare performance and investigate failures | source: Microsoft Learn, "Monitor Fabric Data Warehouse", updated 2026-11-04, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Table</th><th>What it records</th></tr></thead>
+                    <tbody>
+                      <tr><td>ItemJobEventLogs</td><td>A row per job of any item: status, duration, who ran it, on demand or scheduled</td></tr>
+                      <tr><td>FabricDataPipelinesActivityRunsLogs</td><td>Each pipeline activity run: name, type, status, duration and failure type</td></tr>
+                      <tr><td>WarehouseExecutions</td><td>Queries on warehouses and SQL <span class="acro-exp">(Structured Query Language)</span> analytics endpoints, for performance and failures</td></tr>
+                      <tr><td>EventhouseIngestionResultsLogs</td><td>Each queued ingestion into an eventhouse, succeeded or failed</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Give monitoring a capacity of its own.</strong> Microsoft's recommended architecture
+                    centralizes monitoring in as few eventhouses as possible, on their own capacity. Ingestion and queries on
+                    monitoring data continue when a capacity is throttled, but Power BI reports and Activator alerts built on it can
+                    be throttled with it, so the alert meant to report trouble on a capacity can be held up by that same trouble.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Capacity and refresh</div>
+                <div class="concept-title">The Capacity Metrics App Shows Where the Capacity Went, and a Semantic Model's Schedule Switches Itself Off After Four Failures</div>
+                <div class="concept-desc">
+                  The <strong class="c-cyan">Microsoft Fabric Capacity Metrics app</strong> is where capacity consumption is read.
+                  Its Health page covers every capacity you administer and picks out those consuming the most or being throttled; the
+                  Compute page shows 14 days of utilization and throttling, with a matrix of items and operations; the Storage page
+                  covers 30 days; and the Timepoint page drills into one 30-second timepoint to show which interactive and background
+                  operations consumed the most, which is where an overload is diagnosed. Usage arrives 10 to 15 minutes after the
+                  activity, and the app learns of capacities, workspaces and items at its midnight refresh, local time, so an item
+                  created today may not appear until then, or until the app's semantic model is refreshed by hand. The app sends no
+                  alerts; Microsoft points to Fabric capacity overview events for those. Fabric and capacity administrators also have
+                  a Capacities page in the Monitor hub, which rates each capacity Healthy, At risk, Degraded or Paused and can pause
+                  it, resize it, with Azure subscription owner permissions, or set its surge protection and overage limit.
+                  Power BI semantic models report through their own <strong class="c-cyan">refresh history</strong> and failure
+                  emails: the owner is emailed by default when a scheduled refresh fails, and other recipients in the tenant can be
+                  added, but on-demand refreshes and those started by Power Automate send none. Power BI disables a scheduled
+                  refresh after four consecutive failures and emails the owner that it is disabled, does the same at once on an error
+                  that needs a configuration change such as expired credentials, and pauses it after two months in which nobody opened a report or dashboard built on the model.
+                  <span class="volatile" data-checked="2026-12">The Capacities page in the Monitor hub is in preview, as is a
+                  redesigned report inside the Capacity Metrics app, which still starts on its default report.</span>
+                  <!-- fact: the Capacity Metrics app's Health page covers all capacities you're admin of and those consuming most compute or throttling; the Compute page gives a 14-day view with utilization trends, throttling and a matrix of operations; the Storage page covers the past 30 days; the Timepoint page drills into one 30-second timepoint to see which interactive or background operations consumed the most compute and to diagnose overloads; usage data becomes available within 10 to 15 minutes; capacities, workspaces and items refresh with a scheduled semantic model refresh at midnight local time, or after a manual refresh; the app doesn't support alerts, and Fabric capacity overview events serve alerts on capacity health; a redesigned preview report sits beside the default report | source: Microsoft Learn, "What is the Microsoft Fabric Capacity Metrics app?", updated 2026-08-28, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the Manage capacities page (preview) in the Monitor hub shows capacities as Healthy, At risk, Degraded or Paused for Fabric or capacity administrators; actions include pause, resize (Azure subscription owner permissions), reassign workspaces, configure surge protection, set capacity overage limit and delete | source: Microsoft Learn, "Manage capacities in the Monitor hub (preview)", updated 2026-11-06, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Power BI sends refresh failure notifications to the semantic model owner by default and to added recipients with accounts in the Entra tenant; on-demand refreshes and programmatic ones such as through Power Automate don't trigger email; Power BI also emails when the service disables a scheduled refresh after consecutive failures; shared capacity allows eight scheduled refreshes a day, resetting at 12:01 AM local time, and Premium capacity, PPU or Fabric capacity 48; refreshes must complete in under two hours on shared capacity, and on Premium the maximum is five hours; scheduled refresh pauses after two months with no visit to a report or dashboard built on the model | source: Microsoft Learn, "Data refresh in Power BI", updated 2026-09-18, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Power BI deactivates a refresh schedule after four consecutive failures, or an unrecoverable error that needs a configuration change such as invalid or expired credentials, and the threshold can't be changed; Pro allows up to 8 scheduled refreshes a day and PPU, Premium or Fabric capacity up to 48 | source: Microsoft Learn, "Configure scheduled refresh", updated 2026-02-13, fetched and read | checked: 2026-12 -->
+                  <!-- fact: scheduled refreshes for imported semantic models time out after two hours, increased to five hours in Premium workspaces and workspaces on Fabric capacities, per refresh attempt; the Microsoft Entra ID OAuth token expires in about one hour and can expire before a load finishes, failing it with a credentials error | source: Microsoft Learn, "Troubleshoot refresh scenarios", updated 2026-06-25, fetched and read | checked: 2026-12 -->
+                  <span class="xref">Fabric Workspaces &amp; Capacities — Capacity Units, Throttling, Workspace Roles, Item Permissions, Domains, Endorsement &amp; Spark Settings</span>
+                  explains how smoothing and throttling turn a busy hour into delayed or rejected work.
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Semantic model refresh</th><th>Limit</th><th>Applies to</th></tr></thead>
+                    <tbody>
+                      <tr><td>Scheduled refreshes a day</td><td>8</td><td>Shared capacity</td></tr>
+                      <tr><td>Scheduled refreshes a day</td><td>48</td><td>Premium, Premium Per User or Fabric capacity</td></tr>
+                      <tr><td>Time-out for each attempt</td><td>2 hours</td><td>Imported models outside Premium</td></tr>
+                      <tr><td>Time-out for each attempt</td><td>5 hours</td><td>Premium workspaces and Fabric capacities</td></tr>
+                      <tr><td>Failures before the scheduled refresh is disabled</td><td>4 in a row</td><td>Every scheduled refresh</td></tr>
+                      <tr><td>Inactivity before the schedule is paused</td><td>2 months</td><td>No report or dashboard on the model opened</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Fix the cause before switching the schedule back on.</strong> A scheduled refresh disabled
+                    after four failures fails again for the same reason, and re-enabling it unchanged buys four more failures and
+                    another email. Renew the credential, or shrink a load that outlasts its one-hour sign-in token, first.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Alerts</div>
+                <div class="concept-title">A Schedule's Failure Email Is Free but Narrow, an Activator Rule Watches Any Job Event, and One Query Can Watch a Whole Workspace</div>
+                <div class="concept-desc">
+                  Fabric alerts on jobs in two ways, both managed from the Monitor hub's Alerts page.
+                  <strong class="c-cyan">Schedule failure emails</strong> are free: anyone with the Contributor role in the workspace,
+                  or Write permission on the item, adds users or groups from the Microsoft Entra tenant, B2B <span class="acro-exp">(Business to Business)</span> guests included but no
+                  outside addresses, and they are emailed when a scheduled run fails, with the item, the submitter, the error, the
+                  run time in UTC <span class="acro-exp">(Coordinated Universal Time)</span>, a link to the run, and the Activity ID and Request ID for support. Runs started by hand send no
+                  email, and semantic models are not yet on the Schedule failures page, so their owners rely on Power BI's own
+                  refresh emails. <strong class="c-cyan">Activator-based alert rules</strong> cost Activator capacity and need
+                  workspace monitoring switched on, and in return fire on any job event, Started and Succeeded as well as failure,
+                  for pipelines, notebooks, Spark jobs, user data functions, warehouses, lakehouses, mirrored databases, SQL
+                  databases and KQL databases, and can act as well as notify. The Real-Time hub sets the same kind of rule on Job
+                  events and on workspace item events, with the Activator in the same region as the source for Job events. Two more
+                  patterns cover the rest: an Outlook or Teams activity placed after a pipeline activity reports on that one step,
+                  and a KQL queryset over ItemJobEventLogs, with an Activator rule on its results, catches a failure in any pipeline
+                  of the workspace, provided Activator polls more often than the query's window.
+                  <span class="volatile" data-checked="2026-12">Job alerting in the Monitor hub is in preview.</span>
+                  <!-- fact: the Monitor hub manages free notifications for failed scheduled jobs and Activator-based alert rules, which use Activator capacity and billing and support more job events such as Started and Succeeded, richer notifications and automated actions; configuring failure notifications needs Contributor in the workspace or Write on the item; recipients are users or groups in the Entra tenant including B2B guest users, and direct external addresses aren't supported; semantic models aren't yet supported on the Schedule failures page; notifications apply only to scheduled runs; Activator-based alerts need workspace monitoring and support pipeline, Spark job, notebook, user data function, warehouse, lakehouse, mirrored database, SQL database and KQL database jobs; job alerting is in preview | source: Microsoft Learn, "Set up job alerts in the Monitor hub (preview)", updated 2026-09-21, fetched and read | checked: 2026-12 -->
+                  <!-- fact: a failed scheduled run's email includes item name and type, submitter, error details, run time in UTC, a link to view details in the monitoring hub, and Activity ID, Request ID and timestamps | source: Microsoft Learn, "Job scheduler in Microsoft Fabric", updated 2026-10-29, fetched and read | checked: 2026-12 -->
+                  <!-- fact: activity-level alerts add an Outlook or Teams activity after the activity to monitor; a workspace-level alert runs a KQL queryset over ItemJobEventLogs with an Activator rule on it, and Activator must poll more frequently than the KQL query window | source: Microsoft Learn, "Create alerts for pipeline runs", updated 2026-09-02, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Real-Time hub alerts on Job events set an Activator rule on the events, and cross-region configuration isn't supported, so the consumer such as Activator must be in the same region as the event source | source: Microsoft Learn, "Set alerts on Job events in Real-Time hub", updated 2025-12-14, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Real-Time hub can set Activator alerts on Fabric workspace item events, choosing the events, the conditions and the action | source: Microsoft Learn, "Set alerts on Fabric workspace item events in Real-Time hub", updated 2025-12-14, fetched and read | checked: 2026-12 -->
+                  <span class="xref">Real-Time Intelligence — Eventstreams, Eventhouses, Retention and Caching, Update Policies, Windowing &amp; Activator</span>
+                  covers Activator's objects, rules and actions.
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Alert</th><th>Fires on</th><th>Costs or needs</th></tr></thead>
+                    <tbody>
+                      <tr><td>Schedule failure email</td><td>A scheduled run that fails</td><td>Free; Contributor, or Write on the item</td></tr>
+                      <tr><td>Activator-based rule</td><td>Any job event: started, succeeded or failed</td><td>Activator capacity and workspace monitoring</td></tr>
+                      <tr><td>Outlook or Teams activity</td><td>One pipeline activity's outcome</td><td>Nothing beyond the pipeline run</td></tr>
+                      <tr><td>Queryset and Activator rule</td><td>Any failure in the workspace's job log</td><td>Workspace monitoring, and polling faster than the query window</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Alert on the workspace, not item by item.</strong> A rule per pipeline covers the
+                    pipelines that existed when it was written; one query over ItemJobEventLogs covers every pipeline added later as
+                    well, and it is the only one of the four that notices a job nobody thought to watch.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Errors by item</div>
+                <div class="concept-title">Each Fabric Item Records Its Errors in a Place of Its Own, and the Identifiers Beside Them Are What Support Asks For</div>
+                <div class="concept-desc">
+                  Where an error is read depends on the item. A <strong class="c-cyan">pipeline</strong> run's details show each
+                  activity's input, output, error and duration breakdown, export to CSV <span class="acro-exp">(Comma-Separated Values)</span>, and offer a rerun; error 2103 is a required
+                  property left empty and 2105 is invalid JSON <span class="acro-exp">(JavaScript Object Notation)</span>, both authoring mistakes; 3208, an interrupted network connection
+                  to Databricks, usually clears on a retry, and 3200 is a Databricks access token past its default 90 days. A
+                  <strong class="c-cyan">Dataflow Gen2</strong>'s refresh history lists up to 50 refreshes or six months, whichever
+                  comes first, drills into each table and activity, and offers the Mashup engine's detailed logs, ready a few minutes
+                  after the refresh and downloadable for 28 days by anyone with the Viewer role; in the workspace, a red mark in the
+                  Status column flags a failed refresh, or a failed save or validation. A <strong class="c-cyan">notebook</strong>
+                  shows each cell's Spark job progress, its logs filtered to errors and warnings, and the Spark advisor's Info,
+                  Warning and Error advice, which includes error analysis; the Spark application's own page holds the Livy, Prelaunch
+                  and Driver logs, which may be missing when the job was queued or its cluster was never created, and a snapshot of
+                  the notebook's code and parameter values at run time. An <strong class="c-cyan">eventstream</strong>'s Data
+                  insights count runtime errors, deserialization errors for input that cannot be read, data conversion errors for
+                  output that does not fit the expected schema, backlogged input events and watermark delay, and its Runtime logs
+                  carry warning, error and information entries. An <strong class="c-cyan">eventhouse</strong> records each queued
+                  ingestion in EventhouseIngestionResultsLogs, where a status of Permanent or RetryAttemptsExceeded means the retries
+                  or the time limit ran out, and a flag shows whether an update policy caused the failure. In a
+                  <strong class="c-cyan">warehouse</strong>, a transient connection failure is met by waiting five to ten minutes,
+                  opening a fresh connection and retrying; errors 24556 and 24706 are snapshot isolation update conflicts, which
+                  arise even between different rows because the warehouse locks whole tables, so one transaction commits and the
+                  other is retried, with exponential backoff.
+                  <!-- fact: in the legacy Monitoring hub, a pipeline run's activity runs show input and output links, performance details with a Duration breakdown, Export to CSV, a Gantt view, and Rerun of the entire pipeline, from the failed activity or from a selected activity | source: Microsoft Learn, "Monitor pipeline runs in the legacy Monitoring hub", updated 2026-09-02, fetched and read | checked: 2026-12 -->
+                  <!-- fact: error 2103 means a required property's value wasn't provided and 2105 invalid JSON for a property; 3208 means the network connection to Databricks was interrupted, where a retry usually works on the Azure runtime; 3200 is error 403 from an expired Databricks access token, valid for 90 days by default | source: Microsoft Learn, "Troubleshoot pipelines for Data Factory in Microsoft Fabric", updated 2026-03-25, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Dataflow Gen2 refresh history shows up to 50 refreshes or up to six months, whichever comes first; detailed Mashup engine logs appear a few minutes after a refresh, stay available up to 28 days and need at least the Viewer role; a refresh's overview shows its Request ID, Session ID and Dataflow ID; the workspace Status column shows a red exclamation mark for a failed refresh or a failed save or validation | source: Microsoft Learn, "View refresh history and monitor your dataflows", updated 2026-08-07, fetched and read | checked: 2026-12 -->
+                  <!-- fact: a notebook shows a real-time Spark job progress indicator for each cell, cell-level logs that can be filtered by errors and warnings, and Spark advisor advice of three types, Info, Warning and Error | source: Microsoft Learn, "Monitor Spark jobs within a notebook", updated 2023-02-24, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the Spark application detail page's Logs tab holds Livy, Prelaunch and Driver logs, which may not be available if the job is queued or cluster creation fails; the Item snapshots tab holds notebook code and parameter values at execution time | source: Microsoft Learn, "Apache Spark application detail monitoring", updated 2023-02-24, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the Spark advisor offers code optimization advice, performs error analysis and locates the root cause of failures | source: Microsoft Learn, "Apache Spark advisor for real-time advice on notebooks", updated 2023-02-25, fetched and read | checked: 2026-12 -->
+                  <!-- fact: eventstream Data insights include backlogged input events, runtime errors, data conversion errors for output events that can't be converted to the expected output schema, deserialization errors for input events that can't be deserialized, and watermark delay; Runtime logs have three severity levels, warning, error and information | source: Microsoft Learn, "Monitor the status and performance of an eventstream", updated 2026-03-19, fetched and read | checked: 2026-12 -->
+                  <!-- fact: EventhouseIngestionResultsLogs records successful and failed queued ingestions; an IngestionFailureStatus of Permanent or RetryAttemptsExceeded indicates the operation exceeded the maximum retries or time limit after a recurring transient error; IsIngestionOriginatesFromUpdatePolicy indicates whether the failure originated from an update policy | source: Microsoft Learn, "Ingestion results logs", updated 2024-11-06, fetched and read | checked: 2026-12 -->
+                  <!-- fact: for transient connection errors, don't retry at once but wait 5 to 10 minutes, establish a new connection and retry; before contacting support, collect the workspace ID, the Statement ID and Distributed request ID, the exact error text and the time of the failure | source: Microsoft Learn, "Troubleshoot the Warehouse", updated 2025-10-14, fetched and read | checked: 2026-12 -->
+                  <!-- fact: errors 24556 and 24706 are snapshot isolation transactions aborted by update conflicts; Fabric Data Warehouse uses table-level locking, so two transactions modifying different rows of one table can still conflict; retry logic with exponential backoff is recommended; isolation level changes in T-SQL are ignored and snapshot isolation applies | source: Microsoft Learn, "Transactions in Fabric Data Warehouse", updated 2026-06-03, fetched and read | checked: 2026-12 -->
+                  <span class="xref">Fabric Data Warehouse — Loading, Object-, Column- and Row-Level Security, Masking, Statistics, Query Insights &amp; Time Travel</span>
+                  covers query insights, the warehouse's own 30-day record of its queries.
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Item</th><th>Where its errors are</th><th>Worth knowing</th></tr></thead>
+                    <tbody>
+                      <tr><td>Pipeline</td><td>Run details: each activity's input, output, error and duration</td><td>Rerun from the failed activity, not from the start</td></tr>
+                      <tr><td>Dataflow Gen2</td><td>Refresh history, then the detailed logs</td><td>The logs can be downloaded for 28 days</td></tr>
+                      <tr><td>Notebook</td><td>Cell logs, the Spark advisor, the application's Driver log</td><td>No Driver log if the cluster was never created</td></tr>
+                      <tr><td>Eventstream</td><td>Data insights and Runtime logs</td><td>A deserialization error is input the stream cannot read</td></tr>
+                      <tr><td>Eventhouse</td><td>EventhouseIngestionResultsLogs</td><td>Covers queued ingestion</td></tr>
+                      <tr><td>Warehouse</td><td>The error message, with its Statement ID</td><td>Update conflicts are per table, not per row</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Copy the identifiers before closing the error.</strong> Support asks for a warehouse's
+                    workspace ID, Statement ID and Distributed request ID with the exact error and its time, a dataflow's Request ID
+                    and Session ID, and a failure email's Activity ID and Request ID. They are on screen when the error is, and hard
+                    to reconstruct once it is gone.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- ── TOPIC: AZURE-NATIVE IAC ─────────────────────────────────── -->
           <div class="topic" data-reviewed="2026-09">
             <div class="topic-header">
