@@ -11800,6 +11800,64 @@ az vm run-command invoke --name web01 -g rg-prod --command-id RunPowerShellScrip
                   </div>
                 </div>
               </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Choosing an engine</div>
+                <div class="concept-title">Fabric Processes Streams in Three Places, and the Choice Turns on Who Writes the Logic and Where the Output Is Read</div>
+                <div class="concept-desc">
+                  Fabric has three engines for a stream. An <strong class="c-cyan">eventstream</strong> is the no-code one, built on
+                  a canvas: it takes events from databases with change data capture, from Kafka and from
+                  other publish-and-subscribe systems, shapes them with the transformations above or a SQL operator, and routes them
+                  to an eventhouse, a lakehouse, Activator, a derived stream or a custom endpoint. One of Microsoft's decision guides
+                  rates its transformations low and lightweight and the other medium, as stream analytics, and their scenarios choose
+                  it to forward events as they occur, with light shaping and no extraction schedule to manage.
+                  <strong class="c-cyan">Spark Structured Streaming</strong> is the code engine, in a notebook or a Spark job
+                  definition, written in Python, Scala, Spark SQL or R. It reads files, Delta tables, Kafka, Event Hubs and an
+                  eventstream's Kafka-compatible endpoint, carries state for aggregations, deduplication and joins, and its Delta
+                  sink is exactly-once when the source can replay and the checkpoint is durable; to Kafka or a foreach writer it
+                  delivers at least once. The same query runs always on, or on a schedule with an available now trigger, which
+                  processes what has arrived and stops, and the next run resumes from the checkpoint. Micro-batches are the default;
+                  Real-time Mode, on Fabric Runtime 2.0 and later, holds its tasks resident for ultra-low latency, in update output
+                  mode only, reading and writing Kafka-compatible endpoints or a foreach writer and never Delta tables or files.
+                  <span class="volatile" data-checked="2026-12">In Python, Real-time Mode's trigger is set through a bridge to Spark's Java interface, because PySpark does not expose it natively yet.</span>
+                  <strong class="c-cyan">KQL</strong> works inside the eventhouse: an update policy transforms each ingestion into
+                  a second table, and a materialized view deduplicates or aggregates as rows arrive, so a medallion architecture fills
+                  its bronze, silver and gold layers without a schedule, bronze from an eventstream or a table, silver from an update
+                  policy or the eventstream's own processing, gold from materialized views. Microsoft's medallion guidance writes the
+                  raw events to OneLake before any processing, or mirrors the bronze table there, so they can be replayed. The
+                  engines combine: a notebook reads an eventstream from the Real-Time hub with no connection strings or credentials,
+                  and Spark can write back to an eventstream's custom endpoint.
+                  <span class="volatile" data-checked="2026-12">An eventstream can also send its events to a notebook as a destination, which starts the Structured Streaming job; that destination is in preview.</span>
+                  <!-- fact: an eventstream is used for event data ingestion and transformation by data integrators and engineers with SQL, JSON and messaging skills, with no code or low code on a canvas, at medium to high volume; its sources are databases supporting change data capture, Kafka, messaging systems with a publish and subscribe pattern and event streams; its destinations are an eventhouse, a lakehouse, an Activator alert, a derived stream and a custom endpoint; its transformation complexity is low, lightweight; Spark is code in Scala, Python, Spark SQL or R, in a notebook or Spark job definition, with hundreds of Spark libraries and low to high transformation complexity; scenario 3 chooses eventstreams to forward events as they occur without managing extraction schedules | source: Microsoft Learn, "Microsoft Fabric decision guide: copy activity, Copy job, dataflow, Eventstream, or Spark", updated 2025-06-04, fetched and read | checked: 2026-12 -->
+                  <!-- fact: eventstreams are rated for streaming data ingestion and processing with 25+ sources and 4+ destinations, no code or low code, and medium transformation support, stream analytics; as a transformation strategy they are code-free transformation or SQL-based stream analytics with SQL and KQL skills, beside notebooks as code-first for complex transformations; a scenario selects eventstreams to ingest with streaming connectors, apply lightweight transformations and route events to Eventhouse and Activator | source: Microsoft Learn, "Microsoft Fabric decision guide: Choose a data integration strategy", updated 2025-08-08, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Structured Streaming models a stream as an unbounded table; the same query and checkpoint run continuously or periodically with the available-now trigger, which processes the data available when the query starts and then stops, a later run continuing from the checkpoint; sources include files, Delta tables, Kafka, Event Hubs through its Kafka-compatible endpoint and a Fabric eventstream through its Kafka-compatible endpoint; Spark maintains state for aggregations, deduplication and joins; with a replayable source, a durable checkpoint and an idempotent or transactional sink such as Delta Lake it avoids duplicate committed results; Delta and file sinks support exactly-once writes, Kafka and foreach sinks at-least-once delivery; an eventstream custom endpoint is a sink for continued processing; choose the production sink by how downstream consumers use the output, a Delta table for durable analytical data or an eventstream, Event Hubs or Kafka for continued event processing; micro-batch is the default and Real-time Mode requires Runtime 2.0 or later | source: Microsoft Learn, "Overview of Structured Streaming", updated 2026-07-17, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Fabric supports three trigger types, processing time for continuous micro-batches, available now to process the input present at start and then stop, and Real-time Mode; available-now triggers fit incremental ETL, periodic file ingestion, backfills, catch-up processing and pipelines that need checkpoint semantics without a long-running Spark application, each scheduled run resuming from the same checkpoint | source: Microsoft Learn, "Triggers and output modes in Structured Streaming", updated 2026-07-17, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Real-time Mode is available only on Fabric Spark Runtime 2.0 (Spark 4.1) or later, through the Trigger.RealTime API; its long-running tasks stay active while the query runs instead of waiting for micro-batch boundaries; it supports the update output mode only; it is built for Kafka-compatible endpoints, Apache Kafka and Azure Event Hubs through the Kafka connector, and a foreach writer, while Delta tables, lakehouse tables and file sources and sinks are not Real-time Mode targets; it suits event routing, operational alerts, lightweight enrichment and low-latency movement between streaming systems, and micro-batch suits high-throughput lakehouse ingestion, complex aggregations, joins, broad connectors and lower cost; in the initial Spark 4.1 implementation PySpark does not expose the trigger natively, so a JVM bridge through py4j sets it | source: Microsoft Learn, "Real-time mode in Structured Streaming", updated 2026-07-17, fetched and read | checked: 2026-12 -->
+                  <!-- fact: in Real-Time Intelligence the bronze layer ingests through an eventstream or an eventhouse table, and for replay the eventstream can output raw data to OneLake before any transformation, or a bronze table can be mirrored to OneLake; the silver layer comes from event processing in an eventstream or from an update policy into a silver table, with deduplication by a materialized view; the gold layer aggregates with materialized views; without scheduling, data moves from bronze to silver to gold as it arrives | source: Microsoft Learn, "Implement medallion architecture in Real-Time Intelligence", updated 2026-04-20, fetched and read | checked: 2026-12 -->
+                  <!-- fact: when a command adds data to a source table, its update policy appends transformed data to a target table, which can have a different schema and retention policy | source: Microsoft Learn, "Create a table update policy", updated 2024-11-19, fetched and read | checked: 2026-12 -->
+                  <!-- fact: a Fabric notebook adds an eventstream from the Real-Time hub and reads it with Spark Structured Streaming from a preconfigured Read with Spark cell, without any connection strings or credentials | source: Microsoft Learn, "Query eventstream in Microsoft Fabric from a notebook with Spark Structured Streaming", updated 2026-01-27, fetched and read | checked: 2026-12 -->
+                  <!-- fact: an eventstream can route data directly to a Spark notebook as a destination, and publishing the change starts the Spark Structured Streaming job; the feature is in preview | source: Microsoft Learn, "Add a Fabric Spark Notebook destination to an Eventstream (preview)", updated 2025-12-21, fetched and read | checked: 2026-12 -->
+                  <!-- fact: in Real-Time Intelligence stream processing is built into Eventstream for filtering, transforming and routing, and for advanced analytics and custom processing Eventstream integrates with Spark notebooks for code-based processing | source: Microsoft Learn, "What is the difference between Real-Time Intelligence and comparable Azure solutions?", updated 2026-09-01, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Engine</th><th>Logic written as</th><th>Output lands in</th><th>Choose it when</th></tr></thead>
+                    <tbody>
+                      <tr><td>Eventstream</td><td>Operators on a canvas, or SQL in a SQL operator</td><td>An eventhouse, a lakehouse, Activator, a derived stream or a custom endpoint</td><td>Events should move as they arrive, with light shaping and no code</td></tr>
+                      <tr><td>Spark, always on</td><td>Python, Scala, Spark SQL or R in a notebook or Spark job definition</td><td>Delta tables, mostly; or an eventstream, Event Hubs or Kafka</td><td>The logic is heavy, with joins, stateful aggregation or Spark's libraries, or the result is a lakehouse table</td></tr>
+                      <tr><td>Spark, available now</td><td>The same query, started by a schedule</td><td>Delta tables, from where the last run stopped</td><td>Input comes periodically, or a backfill must catch up, and nothing should run between arrivals</td></tr>
+                      <tr><td>Spark, Real-time Mode</td><td>The same, on Runtime 2.0 or later, in update output mode</td><td>Kafka-compatible endpoints or a foreach writer</td><td>Latency matters more than throughput: event routing, operational alerts</td></tr>
+                      <tr><td>KQL in an eventhouse</td><td>Update policies and materialized views</td><td>Tables and views in the eventhouse, queryable as rows arrive</td><td>The events land in an eventhouse anyway, and silver and gold should follow without a schedule</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Choose by where the output is read.</strong> Durable history for reports points to a
+                    Delta table, which Spark writes exactly once; events that other systems act on point to an eventstream or Kafka;
+                    and queries over the freshest events point to an eventhouse, where KQL reshapes rows as they arrive. Microsoft
+                    gives the first two as its rule for Spark's sink.
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
