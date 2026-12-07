@@ -1919,6 +1919,40 @@ check("the error-code lookup answers 0x80070001 with Windows error 1, incorrect 
   `0x80070001 -> ${invalidFunction.hex.join(",")}; negative ${invalidFunction.neg[0]}; ` +
   `bare ${invalidFunction.bare[0]}; words ${invalidFunction.words[0]}; note "${invalidFunction.note}"`);
 
+// After that report, the topics turned out to name fourteen more codes with no
+// row, and reading Microsoft's page for each found three of the pages' meanings
+// wrong. tools/check_error_codes.py keeps every named code answered; this keeps
+// the answers Microsoft's, and the way back to the topic that names the code.
+const namedCodes = await page.evaluate(async () => {
+  document.getElementById("hdr-codes-btn").click();
+  await new Promise(r => setTimeout(r, 150));
+  const input = document.getElementById("ec-input");
+  const rowsFor = async q => {
+    input.value = q; input.dispatchEvent(new Event("input"));
+    await new Promise(r => setTimeout(r, 30));
+    return [...document.querySelectorAll("#ec-rows tr")].map(tr => ({
+      code: tr.querySelector("code")?.textContent || "",
+      meaning: tr.querySelector(".ec-meaning")?.textContent || "",
+      topic: tr.querySelector(".ec-topic")?.dataset.id || "" }));
+  };
+  const out = { mp: await rowsFor("0x87D00269"), dc: await rowsFor("80070774"),
+                tpm: await rowsFor("0x801c03ea"), timeout: await rowsFor("0x80072EE2") };
+  input.value = ""; input.dispatchEvent(new Event("input"));
+  await new Promise(r => setTimeout(r, 30));
+  out.empty = document.getElementById("ec-status").textContent;
+  stClose();
+  return out;
+});
+check("the error-code lookup answers the codes the topics name, in Microsoft's words",
+  namedCodes.mp.length === 1 && /^Required management point not found/.test(namedCodes.mp[0].meaning) &&
+  namedCodes.mp[0].topic === "mecm-deployment-content-troubleshooting" &&
+  namedCodes.dc.length === 1 && namedCodes.dc[0].code === "1908" && /domain controller/.test(namedCodes.dc[0].meaning) &&
+  namedCodes.tpm.length === 1 && /^TPM attestation failed/.test(namedCodes.tpm[0].meaning) &&
+  namedCodes.timeout.length === 1 && namedCodes.timeout[0].code === "12002" &&
+  /codes the site's topics explain/.test(namedCodes.empty),
+  `0x87D00269 -> "${namedCodes.mp[0]?.meaning}" (${namedCodes.mp[0]?.topic}); 80070774 -> ${namedCodes.dc[0]?.code}; ` +
+  `0x801c03ea -> "${namedCodes.tpm[0]?.meaning}"; 0x80072EE2 -> ${namedCodes.timeout[0]?.code}; empty "${namedCodes.empty}"`);
+
 // ── EXPAND is a mode: each domain opened while it is on opens fully ─────────
 // It used to expand the domain on screen and stop there, so the next domain
 // clicked arrived collapsed while the switch still showed on. The owner's

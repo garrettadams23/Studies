@@ -240,7 +240,7 @@ Invoke-Command <span class="kw">-ComputerName</span> DC01,DC02,DC03 <span class=
 </div>
 
 <!-- ── TOPIC: THE THREE CONSOLES ──────────────────────────────── -->
-<div class="topic" data-reviewed="2026-11">
+<div class="topic" data-reviewed="2026-12">
   <div class="topic-header">
     <span class="topic-icon">🛠️</span>
     <span class="topic-name">Server Manager, RSAT <span class="acro-exp">(Remote Server Administration Tools)</span> &amp; <span class="volatile" data-checked="2026-11">Windows Admin Center</span> — Which Console Wins</span>
@@ -315,6 +315,8 @@ Add-WindowsCapability <span class="kw">-Online</span> <span class="kw">-Name</sp
 Add-WindowsCapability <span class="kw">-Online</span> <span class="kw">-Name</span> Rsat.GroupPolicy.Management.Tools~~~~0.0.1.0
 Add-WindowsCapability <span class="kw">-Online</span> <span class="kw">-Name</span> Rsat.Dns.Tools~~~~0.0.1.0</pre>
       <div class="concept-desc verdict">
+        <!-- fact: Add-Capability can fail with 0x800F0954 (CBS_E_NO_OPTIONAL_CONTENT_FOUND_ON_UPDATE_SERVERS) when Group Policy or an intranet update system such as WSUS manages updates, because Windows can't locate the .cab files that it must have in order to install the features | source: Microsoft Learn, "Can't install OpenSSH Features", updated 2026-02-12, fetched and read | checked: 2026-12 -->
+        <!-- fact: Features on Demand and Optional Features like RSAT fail to install with 800F0954 when the client is set to use WSUS; setting Specify settings for optional components and component repair to download repair content and optional features directly from Windows Update can be necessary | source: Microsoft Learn, "Software update management client fix for Microsoft Configuration Manager version 2403", updated 2024-07-24, fetched and read | checked: 2026-12 -->
         In a managed estate this is frequently blocked, because Features on Demand are pulled
         from Windows Update and the policy points at an internal update server that does not
         carry them. If the command fails with an <code>0x800f0954</code>, that is the cause —

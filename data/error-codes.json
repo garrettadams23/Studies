@@ -1,5 +1,5 @@
 {
-  "_comment": "Rows for the error-code lookup in the header (script.js, stOpenErrorCodes). Every row is copied from a Microsoft page that was fetched and read, named by its src key below; nothing is written from memory. 'code' is as Microsoft prints it: decimal for Windows Installer and for Windows system errors, hexadecimal for the rest. The lookup computes the negative decimal form and decodes 0x8007xxxx itself, so neither is stored. 'use' is the first thing to check, from the endpoint topic for the codes it explains and from Microsoft's own description for Intune's. Add a row only from a page you read; record the page under 'sources'.",
+  "_comment": "Rows for the error-code lookup in the header (script.js, stOpenErrorCodes). Every row is copied from a Microsoft page that was fetched and read, named by its src key below; nothing is written from memory. 'code' is as Microsoft prints it: decimal for Windows Installer and for Windows system errors, hexadecimal for the rest. The lookup computes the negative decimal form and decodes 0x8007xxxx itself, so neither is stored. 'use' is the first thing to check, from the topic that names the code and from Microsoft's own description for Intune's; 'topic' is that topic. Every code a page names has a row: tools/check_error_codes.py fails the build otherwise. Add a row only from a page you read; record the page under 'sources'.",
   "sources": {
     "msi": {
       "title": "MsiExec.exe and InstMsi.exe error messages",
@@ -18,6 +18,41 @@
     },
     "win32": {
       "title": "System Error Codes (0-499) (WinError.h)",
+      "site": "Microsoft Learn",
+      "checked": "2026-12"
+    },
+    "win32b": {
+      "title": "System Error Codes (1700-3999) (WinError.h)",
+      "site": "Microsoft Learn",
+      "checked": "2026-12"
+    },
+    "wininet": {
+      "title": "Error Messages (Wininet.h)",
+      "site": "Microsoft Learn",
+      "checked": "2026-12"
+    },
+    "wuerr": {
+      "title": "Windows Update error code list by component",
+      "site": "Microsoft Learn",
+      "checked": "2026-12"
+    },
+    "mdmreg": {
+      "title": "MDM registration error values (MDMRegistration.h)",
+      "site": "Microsoft Learn",
+      "checked": "2026-12"
+    },
+    "autopilot": {
+      "title": "Windows Autopilot known issues",
+      "site": "Microsoft Learn",
+      "checked": "2026-12"
+    },
+    "fod": {
+      "title": "Can't install OpenSSH Features",
+      "site": "Microsoft Learn",
+      "checked": "2026-12"
+    },
+    "tsapp": {
+      "title": "Troubleshoot the Install Application task sequence step",
       "site": "Microsoft Learn",
       "checked": "2026-12"
     }
@@ -42,6 +77,24 @@
       "topic": "app-deployment-error-codes-intune-and-mecm-side-by-side-by-w"
     },
     {
+      "code": "2",
+      "system": "Windows",
+      "name": "ERROR_FILE_NOT_FOUND",
+      "meaning": "The system cannot find the file specified.",
+      "src": "win32",
+      "use": "In a task sequence it is usually content that isn't there: is the package distributed to a DP in the client's boundary group?",
+      "topic": "mecm-osd-task-sequence-failure-triage"
+    },
+    {
+      "code": "5",
+      "system": "Windows",
+      "name": "ERROR_ACCESS_DENIED",
+      "meaning": "Access is denied.",
+      "src": "win32",
+      "use": "In a deployment, check the network access account, the share's permissions, and which account the install runs as.",
+      "topic": "mecm-deployment-content-troubleshooting"
+    },
+    {
       "code": "13",
       "system": "Windows Installer",
       "name": "ERROR_INVALID_DATA",
@@ -54,6 +107,15 @@
       "name": "ERROR_INVALID_PARAMETER",
       "meaning": "One of the parameters was invalid.",
       "src": "msi"
+    },
+    {
+      "code": "112",
+      "system": "Windows",
+      "name": "ERROR_DISK_FULL",
+      "meaning": "There is not enough space on the disk.",
+      "src": "win32",
+      "use": "In a task sequence, check the partition size, and whether the client cache is big enough for the content.",
+      "topic": "mecm-osd-task-sequence-failure-triage"
     },
     {
       "code": "120",
@@ -455,6 +517,15 @@
       "src": "msi"
     },
     {
+      "code": "1908",
+      "system": "Windows",
+      "name": "ERROR_DOMAIN_CONTROLLER_NOT_FOUND",
+      "meaning": "Could not find the domain controller for this domain.",
+      "src": "win32b",
+      "use": "Shown as 80070774 in a hybrid Autopilot join: the domain controller can't be found or reached, or the device can't join the domain. The most common cause is Assign user set in a hybrid join profile.",
+      "topic": "troubleshooting-toolkit-log-reference"
+    },
+    {
       "code": "3010",
       "system": "Windows Installer",
       "name": "ERROR_SUCCESS_REBOOT_REQUIRED",
@@ -462,6 +533,24 @@
       "src": "msi",
       "use": "Success, with a restart wanted. Map it as a soft reboot in Intune and MECM.",
       "topic": "app-deployment-error-codes-intune-and-mecm-side-by-side-by-w"
+    },
+    {
+      "code": "12002",
+      "system": "Windows",
+      "name": "ERROR_INTERNET_TIMEOUT",
+      "meaning": "The request has timed out.",
+      "src": "wininet",
+      "use": "Shown as 0x80072EE2 when a Windows Update scan can't reach WSUS, Configuration Manager or Windows Update: check that the device can reach its update source.",
+      "topic": "mecm-deployment-content-troubleshooting"
+    },
+    {
+      "code": "12007",
+      "system": "Windows",
+      "name": "ERROR_INTERNET_NAME_NOT_RESOLVED",
+      "meaning": "The server name could not be resolved.",
+      "src": "wininet",
+      "use": "Shown as 0x80072EE7. In WinPE, check DNS, and whether the MP's name resolves at all.",
+      "topic": "mecm-osd-task-sequence-failure-triage"
     },
     {
       "code": "0x87D00202",
@@ -498,6 +587,14 @@
       "system": "Configuration Manager",
       "meaning": "The object or subsystem has not been initialized",
       "src": "cm"
+    },
+    {
+      "code": "0x87D00269",
+      "system": "Configuration Manager",
+      "meaning": "Required management point not found. The machine can't communicate with the management point (MP).",
+      "src": "tsapp",
+      "use": "Check that the client can reach its MP. For an MP on a custom website: a default.htm in the site's root, and no HTTP redirection on the default website.",
+      "topic": "mecm-deployment-content-troubleshooting"
     },
     {
       "code": "0x87D0027C",
@@ -666,6 +763,41 @@
       "topic": "app-deployment-error-codes-intune-and-mecm-side-by-side-by-w"
     },
     {
+      "code": "0x800F0954",
+      "system": "Windows",
+      "name": "CBS_E_NO_OPTIONAL_CONTENT_FOUND_ON_UPDATE_SERVERS",
+      "meaning": "Windows can't locate the .cab files that it must have in order to install the features.",
+      "src": "fod",
+      "use": "A Feature on Demand such as RSAT, on a device that takes its updates from WSUS: set the optional component installation and component repair policy to download from Windows Update.",
+      "topic": "server-manager-rsat-windows-admin-center"
+    },
+    {
+      "code": "0x80180013",
+      "system": "Windows",
+      "name": "MENROLL_E_DEVICECAPREACHED",
+      "meaning": "The user has already enrolled too many devices. Delete or unenroll old ones to fix this error.",
+      "src": "mdmreg",
+      "use": "The user can fix it without an admin, by removing devices they no longer use.",
+      "topic": "troubleshooting-toolkit-log-reference"
+    },
+    {
+      "code": "0x80180018",
+      "system": "Windows",
+      "name": "MENROLL_E_USERLICENSE",
+      "meaning": "The license of user is in bad state blocking enrollment; the user will need to call the admin.",
+      "src": "mdmreg",
+      "use": "Check the user's license before anything on the device.",
+      "topic": "troubleshooting-toolkit-log-reference"
+    },
+    {
+      "code": "0x801C03EA",
+      "system": "Windows",
+      "meaning": "TPM attestation failed, causing a failure to join Microsoft Entra ID with a device token.",
+      "src": "autopilot",
+      "use": "Seen in Autopilot self-deploying mode. Check the TPM: one that supports 2.0 but hasn't been upgraded to it fails this way.",
+      "topic": "troubleshooting-toolkit-log-reference"
+    },
+    {
       "code": "0xC0000142",
       "system": "Windows",
       "meaning": "Initialization of the dynamic link library failed. The process is terminating abnormally",
@@ -700,6 +832,15 @@
       "system": "Windows Update Agent",
       "meaning": "Operation was not performed because there are no applicable updates",
       "src": "cm"
+    },
+    {
+      "code": "0x80244010",
+      "system": "Windows Update Agent",
+      "name": "WU_E_PT_EXCEEDED_MAX_SERVER_TRIPS",
+      "meaning": "The number of round trips to the server exceeded the maximum limit.",
+      "src": "wuerr",
+      "use": "Decline superseded updates in WSUS and run its cleanup, so clients can scan efficiently.",
+      "topic": "mecm-deployment-content-troubleshooting"
     },
     {
       "code": "0xC7D14FB5",

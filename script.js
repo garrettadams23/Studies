@@ -3708,7 +3708,7 @@ function stOpenErrorCodes() {
       '<div class="ec-wrap"><table class="ref-table ec-table">' +
       '<thead><tr><th scope="col">Error code</th><th scope="col">System type</th><th scope="col">Use of it</th></tr></thead>' +
       '<tbody id="ec-rows"></tbody></table></div>' +
-      '<p class="st-hint">Windows Installer, Configuration Manager and Intune codes, copied from Microsoft\'s own references. Esc to close.</p>';
+      '<p class="st-hint">Windows Installer, Configuration Manager, Intune and Windows codes, copied from Microsoft\'s own references. Esc to close.</p>';
     const input = body.querySelector("#ec-input");
     const tbody = body.querySelector("#ec-rows");
     const status = body.querySelector("#ec-status");
@@ -3736,7 +3736,7 @@ function stOpenErrorCodes() {
       tbody.innerHTML = shown.map(cell).join("") ||
         '<tr><td colspan="3" class="ec-none">No code or meaning matches. Try the code as the console printed it.</td></tr>';
       status.textContent = empty
-        ? `The ${rows.length} codes the deployment error-codes topic explains. Type any code, in any form, or a word.`
+        ? `The ${rows.length} codes the site's topics explain. Type any code, in any form, or a word.`
         : (note ? note + " " : "") +
           `${rows.length} ${rows.length === 1 ? "match" : "matches"}` +
           (rows.length > shown.length ? `, the first ${shown.length} shown.` : ".");

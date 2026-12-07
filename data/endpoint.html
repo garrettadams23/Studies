@@ -495,7 +495,7 @@ IntuneWinAppUtil.exe <span class="var">-c</span> <span class="str">"C:\Source"</
             </div>
           </div>
 
-          <div class="topic" data-reviewed="2026-08">
+          <div class="topic" data-reviewed="2026-12">
             <div class="topic-header">
               <span class="topic-icon">✈️</span>
               <span class="topic-name">Windows Autopilot — Zero-Touch Provisioning</span>
@@ -603,11 +603,12 @@ Get-WindowsAutopilotInfo <span class="var">-Online</span> <span class="var">-Gro
                   <table class="ref-table">
                     <tr><th>Symptom</th><th>Likely cause</th></tr>
                     <tr><td>Normal OOBE (no branding)</td><td>Device not registered, or profile not assigned yet (wait/sync)</td></tr>
-                    <tr><td>"Something went wrong" (0x80180018 etc.)</td><td>MDM auto-enroll/licensing not configured, or Entra join blocked</td></tr>
+                    <tr><td>"Something went wrong" (0x80180018 etc.)</td><td>The user's license blocks enrollment (0x80180018), MDM auto-enroll not configured, or Entra join blocked</td></tr>
                     <tr><td>Stuck at ESP</td><td>Blocking app failing / detection wrong / timeout too low (see ESP card)</td></tr>
                     <tr><td>Tools</td><td><code>Shift+F10</code> for a console; <code>Autopilot diagnostics</code> page; Event Viewer → <em>DeviceManagement-Enterprise-Diagnostics-Provider</em></td></tr>
                   </table>
                   <div class="concept-desc verdict">
+                    <!-- fact: MENROLL_E_USERLICENSE 0x80180018, the license of user is in bad state blocking enrollment; the user will need to call the admin | source: Microsoft Learn, "MDM registration error values (MDMRegistration.h)", updated 2018-05-31, fetched and read | checked: 2026-12 -->
                     <strong>The console shortcut in the last row is the
                     single most useful thing on this card.</strong> Every
                     symptom above is diagnosed from the device, during the
@@ -1029,7 +1030,7 @@ Conditional Access reads it  ──▶  Grant (compliant OR Entra-joined) / Bloc
             </div>
           </div>
 
-          <div class="topic" data-reviewed="2026-11">
+          <div class="topic" data-reviewed="2026-12">
             <div class="topic-header">
               <span class="topic-icon">🧰</span>
               <span class="topic-name">Troubleshooting Toolkit &amp; Log Reference</span>
@@ -1063,9 +1064,15 @@ MdmDiagnosticsTool.exe <span class="var">-area</span> <span class="str">"Autopil
                     <tr><td><span class="volatile" data-checked="2026-11">Intune admin center</span> → Troubleshooting + Reports</td><td>Per-user/device view, policy &amp; app status, device diagnostics upload</td></tr>
                   </table>
                   <div class="concept-desc verdict">
-                    <strong class="c-amber">Common errors:</strong> <code>0x80180018</code> (MDM
-                    enrollment not allowed / licensing), <code>0x801c03ea</code> (device cap / TPM),
-                    <code>80070774</code> (name resolution). <strong class="c-green">First moves:</strong>
+                    <!-- fact: MENROLL_E_USERLICENSE 0x80180018, the license of user is in bad state blocking enrollment; MENROLL_E_DEVICECAPREACHED 0x80180013, the user has already enrolled too many devices, delete or unenroll old ones | source: Microsoft Learn, "MDM registration error values (MDMRegistration.h)", updated 2018-05-31, fetched and read | checked: 2026-12 -->
+                    <!-- fact: 0x801c03ea indicates that TPM attestation failed, causing a failure to join Microsoft Entra ID with a device token | source: Microsoft Learn, "Windows Autopilot known issues", updated 2026-11-16, fetched and read | checked: 2026-12 -->
+                    <!-- fact: Registering your device for mobile management (Failed: 3, 0x801C03EA): the device has a TPM chip that supports version 2.0 but hasn't yet been upgraded to version 2.0; upgrade the TPM chip to version 2.0 | source: Microsoft Learn, "Troubleshooting Windows device enrollment problems in Intune", updated 2026-03-30, fetched and read | checked: 2026-12 -->
+                    <!-- fact: Error 0x80070774 typically occurs in a Hybrid Microsoft Entra Autopilot scenario and means that the domain controller can't be found or successfully reached, or the device has entered a state that can't join the domain; the most common cause is the Assign user feature used with hybrid join | source: Microsoft Learn, "Troubleshooting Windows device enrollment problems in Intune", updated 2026-03-30, fetched and read | checked: 2026-12 -->
+                    <strong class="c-amber">Common errors:</strong> <code>0x80180018</code> (the
+                    user's license blocks enrollment), <code>0x80180013</code> (the user has enrolled
+                    too many devices), <code>0x801c03ea</code> (TPM attestation failed, so the
+                    Entra join with a device token failed), <code>80070774</code> (in a hybrid join,
+                    the domain controller can't be found or reached). <strong class="c-green">First moves:</strong>
                     confirm licensing, check <code>dsregcmd /status</code>, force a sync, then read the
                     IME logs for Win32 app failures.
                   </div>
@@ -1288,7 +1295,7 @@ MdmDiagnosticsTool.exe <span class="var">-area</span> <span class="str">"Autopil
      ══════════════════════════════════════════════════════════════ -->
 
 <!-- ── TOPIC: MECM CLIENT HEALTH ─────────────────────────────── -->
-<div class="topic" data-reviewed="2026-08">
+<div class="topic" data-reviewed="2026-12">
   <div class="topic-header">
     <span class="topic-icon">🩹</span>
     <span class="topic-name">MECM <span class="acro-exp">(Microsoft Endpoint Configuration Manager)</span> Client Health — Install, Repair &amp; the Cycles</span>
@@ -1362,11 +1369,14 @@ ccmsetup.exe /mp:mp01.contoso.com /forceinstall SMSSITECODE=P01 <span class="str
 <span class="com"># ccmsetup writes to its own folder, NOT C:\Windows\CCM\Logs</span>
 <span class="com">#   C:\Windows\ccmsetup\Logs\ccmsetup.log</span>
 
-<span class="com"># Common ccmsetup exit codes</span>
+<span class="com"># ccmsetup.exe return codes, all six; ccmsetup.log says why</span>
 <span class="com">#   0        success</span>
-<span class="com">#   7        reboot required to finish</span>
-<span class="com">#   1603     generic MSI failure — read the MSI log beside it</span>
-<span class="com">#   0x87d00227  client could not download source from the MP (boundary/firewall/PKI)</span></pre>
+<span class="com">#   6        error</span>
+<span class="com">#   7        reboot required</span>
+<span class="com">#   8        setup already running</span>
+<span class="com">#   9        prerequisite evaluation failure</span>
+<span class="com">#   10       setup manifest hash validation failure</span></pre>
+        <!-- fact: CCMSetup.exe return codes: 0 Success, 6 Error, 7 Reboot required, 8 Setup already running, 9 Prerequisite evaluation failure, 10 Setup manifest hash validation failure; review ccmsetup.log for context | source: Microsoft Learn, "Client installation parameters and properties", updated 2022-04-05, fetched and read | checked: 2026-12 -->
         <div class="concept-desc verdict">
           <strong class="c-amber">The boundary trap:</strong> a client on an IP <span class="acro-exp">(Internet Protocol)</span> with no boundary
           in a boundary group has no site assignment and no content source. It will look
@@ -1379,7 +1389,7 @@ ccmsetup.exe /mp:mp01.contoso.com /forceinstall SMSSITECODE=P01 <span class="str
 </div>
 
 <!-- ── TOPIC: MECM DEPLOYMENT & CONTENT ──────────────────────── -->
-<div class="topic" data-reviewed="2026-08">
+<div class="topic" data-reviewed="2026-12">
   <div class="topic-header">
     <span class="topic-icon">📦</span>
     <span class="topic-name">MECM <span class="acro-exp">(Microsoft Endpoint Configuration Manager)</span> Deployment &amp; Content Troubleshooting</span>
@@ -1422,11 +1432,15 @@ ccmsetup.exe /mp:mp01.contoso.com /forceinstall SMSSITECODE=P01 <span class="str
       <div class="concept-label">Error Reference</div>
       <div class="concept-title">Codes You Will See Weekly</div>
       <div class="dw">
+        <!-- fact: 0x87D00607 Content not found; verify the content for the application is on a distribution point and that the distribution point is accessible to the client | source: Microsoft Learn, "Application installation error codes reference", updated 2022-07-11, fetched and read | checked: 2026-12 -->
+        <!-- fact: Required management point not found (Error: 87D00269): the machine can't communicate with the management point; for an MP on a custom website, a copy of default.htm in the website's root folder and no HTTP redirection on the default website | source: Microsoft Learn, "Troubleshoot the Install Application task sequence step", updated 2026-03-30, fetched and read | checked: 2026-12 -->
+        <!-- fact: system error 5 (0x5) is ERROR_ACCESS_DENIED, Access is denied. | source: Microsoft Learn, "System Error Codes (0-499) (WinError.h)", updated 2025-07-14, fetched and read | checked: 2026-12 -->
         <table class="ref-table">
           <thead><tr><th>Code</th><th>Means</th><th>First move</th></tr></thead>
           <tbody>
             <tr><td>0x87D00324</td><td>Installed successfully but not detected</td><td>Fix the detection method — check it by hand on the device</td></tr>
-            <tr><td>0x87D00269</td><td>No content available at any distribution point</td><td>Confirm distribution finished; check boundary groups</td></tr>
+            <tr><td>0x87D00607</td><td>Content not found</td><td>Confirm distribution finished, and that a DP holding it is reachable from the client; check boundary groups</td></tr>
+            <tr><td>0x87D00269</td><td>Required management point not found: the client can't reach its MP</td><td>Can it reach the MP at all? On a custom website, a default.htm in its root and no HTTP <span class="acro-exp">(HyperText Transfer Protocol)</span> redirection on the default website</td></tr>
             <tr><td>0x80091007</td><td>Content hash mismatch</td><td>Redistribute the package; validate content on the DP</td></tr>
             <tr><td>0x87D01106</td><td>The install command line failed</td><td>Run it manually as SYSTEM with PsExec to see the real error</td></tr>
             <tr><td>1603</td><td>Generic MSI <span class="acro-exp">(Microsoft Installer)</span> failure</td><td>Read the MSI verbose log; usually a prerequisite or a locked file</td></tr>
@@ -1466,6 +1480,9 @@ ccmsetup.exe /mp:mp01.contoso.com /forceinstall SMSSITECODE=P01 <span class="str
           </tbody>
         </table>
         <div class="concept-desc verdict">
+          <!-- fact: 0x80244010 WU_E_PT_EXCEEDED_MAX_SERVER_TRIPS, The number of round trips to the server exceeded the maximum limit. | source: Microsoft Learn, "Windows Update error code list by component", updated 2018-09-18, fetched and read | checked: 2026-12 -->
+          <!-- fact: decline superseded updates in the WSUS server to help clients scan more efficiently; more than 1500 superseded updates can cause software update issues on both the server and client sides; run the WSUS Server Cleanup Wizard | source: Microsoft Learn, "Windows Server Update Services (WSUS) maintenance guide for Configuration Manager", updated 2026-03-30, fetched and read | checked: 2026-12 -->
+          <!-- fact: 0x80072EE2 WININET_E_TIMEOUT, The operation timed out: unable to scan for updates due to a connectivity issue to Windows Update, Configuration Manager, or WSUS | source: Microsoft Learn, "Common Windows Update errors", updated 2026-02-12, fetched and read | checked: 2026-12 -->
           <strong class="c-red">0x80244010</strong> — "exceeded max server round trips" — is the
           classic sign of an unmaintained WSUS: decline superseded updates and run the cleanup
           so the client can finish enumerating. <strong class="c-red">0x80072ee2</strong> is a
@@ -1478,7 +1495,7 @@ ccmsetup.exe /mp:mp01.contoso.com /forceinstall SMSSITECODE=P01 <span class="str
 </div>
 
 <!-- ── TOPIC: MECM OSD / TASK SEQUENCE ───────────────────────── -->
-<div class="topic" data-reviewed="2026-08">
+<div class="topic" data-reviewed="2026-12">
   <div class="topic-header">
     <span class="topic-icon">🧬</span>
     <span class="topic-name">MECM <span class="acro-exp">(Microsoft Endpoint Configuration Manager)</span> OSD <span class="acro-exp">(Operating System Deployment)</span> — Task Sequence Failure Triage</span>
@@ -1531,6 +1548,8 @@ net use \\dp01\SMSPKGD$ /user:CONTOSO\svc-osd</pre>
       <div class="concept-label">Error Reference</div>
       <div class="concept-title">The Usual Suspects</div>
       <div class="dw">
+        <!-- fact: system errors 2 ERROR_FILE_NOT_FOUND, The system cannot find the file specified; 112 (0x70) ERROR_DISK_FULL, There is not enough space on the disk. | source: Microsoft Learn, "System Error Codes (0-499) (WinError.h)", updated 2025-07-14, fetched and read | checked: 2026-12 -->
+        <!-- fact: ERROR_INTERNET_NAME_NOT_RESOLVED 12007, The server name could not be resolved. | source: Microsoft Learn, "Error Messages (Wininet.h)", updated 2018-05-31, fetched and read | checked: 2026-12 -->
         <table class="ref-table">
           <thead><tr><th>Code</th><th>Usually means</th><th>Check</th></tr></thead>
           <tbody>
@@ -1538,8 +1557,6 @@ net use \\dp01\SMSPKGD$ /user:CONTOSO\svc-osd</pre>
             <tr><td>0x80070070</td><td>Disk full</td><td>Partition size, or cache too small for the content</td></tr>
             <tr><td>0x80072EE7</td><td>Name resolution failed in WinPE</td><td>DNS <span class="acro-exp">(Domain Name System)</span> from PE, and whether the MP name resolves at all</td></tr>
             <tr><td>0x80004005</td><td>Generic failure — meaningless on its own</td><td>Ignore the code, read the lines above it</td></tr>
-            <tr><td>0x80220014</td><td>Bad or missing task sequence variable</td><td>A collection variable or Set Variable step that never ran</td></tr>
-            <tr><td>0x87D00267</td><td>No task sequence deployment for this machine</td><td>Collection membership, and whether the deployment is available to unknown computers</td></tr>
             <tr><td>Missing NIC <span class="acro-exp">(Network Interface Card)</span> or storage driver</td><td>PE loads, then nothing works</td><td>Driver package injected into the boot image for the right architecture</td></tr>
           </tbody>
         </table>
@@ -2528,12 +2545,13 @@ Restart-Service IntuneManagementExtension</pre>
       <div class="concept-label">Error Reference</div>
       <div class="concept-title">The Codes That Come Up Weekly</div>
       <div class="dw">
+        <!-- fact: Intune, other installation errors, the table of Windows codes: 0x87D1041C (-2016345060), Application installation succeeded but application is not detected; reasons include the user uninstalling it, package identity that does not match what the device reports, and a self-updating MSI whose product version no longer matches | source: Microsoft Learn, "Intune app installation error reference", updated 2026-03-30, fetched and read | checked: 2026-12 -->
+        <!-- fact: the Intune management extension, which deploys Win32 apps and PowerShell scripts, needs the CDN endpoints for the tenant's region; Allow HTTP Partial response is required for Scripts and Win32 Apps endpoints; SSL traffic inspection isn't supported for *.manage.microsoft.com | source: Microsoft Learn, "Network endpoints for Microsoft Intune", updated 2026-08-21, fetched and read | checked: 2026-12 -->
         <table class="ref-table">
           <thead><tr><th>Code</th><th>Means</th><th>First move</th></tr></thead>
           <tbody>
-            <tr><td>0x87D00324</td><td>Installed, but the detection rule says it is not there</td><td>Run the detection check by hand on the device — the installer is fine</td></tr>
-            <tr><td>0x87D00325</td><td>Detection found it when it should not have</td><td>Usually a leftover key or file from a previous version</td></tr>
-            <tr><td>0x87D300</td><td>Content download failed</td><td>Proxy, TLS <span class="acro-exp">(Transport Layer Security)</span> inspection, or the device cannot reach the CDN <span class="acro-exp">(Content Delivery Network)</span></td></tr>
+            <tr><td>0x87D1041C</td><td>Installed, but the detection rule says it is not there</td><td>Run the detection check by hand on the device — the installer is fine</td></tr>
+            <tr><td>A download that fails or stalls</td><td>The device cannot fetch the content</td><td>The CDN <span class="acro-exp">(Content Delivery Network)</span> endpoints for the tenant's region, open on 443; HTTP <span class="acro-exp">(HyperText Transfer Protocol)</span> partial responses allowed through the proxy; no SSL <span class="acro-exp">(Secure Sockets Layer)</span> inspection of <code>*.manage.microsoft.com</code></td></tr>
             <tr><td>1603</td><td>Generic MSI <span class="acro-exp">(Microsoft Installer)</span> failure</td><td>Read the MSI verbose log; usually a prerequisite or a file in use</td></tr>
             <tr><td>1618</td><td>Another install is already running</td><td>Wait; check for a stuck msiexec or a competing deployment</td></tr>
             <tr><td>3010</td><td>Success, reboot required</td><td>Not a failure — map it as a soft-reboot return code in the app</td></tr>

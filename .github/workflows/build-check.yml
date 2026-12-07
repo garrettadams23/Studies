@@ -209,6 +209,14 @@ jobs:
           python tools/check_paths.py --self-test
           python tools/check_paths.py
 
+      # Every error code a page names, the header's lookup answers. A code with
+      # no row is a claim nobody has checked against Microsoft's page: four of
+      # the first fourteen found that way were wrong.
+      - name: Check the error-code lookup answers every code the pages name
+        run: |
+          python tools/check_error_codes.py --self-test
+          python tools/check_error_codes.py
+
       # build.py derives sw.js's CACHE_VERSION from the built assets, so a
       # stale version here means the service worker would serve an old page.
       - name: Fail if sw.js cache version is stale
