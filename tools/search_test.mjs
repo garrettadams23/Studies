@@ -289,7 +289,19 @@ const CEILINGS = [
   // policy off, beside a table about files. Rewording it would have been prose
   // bent to a test. A tenth is still under the cap, so the guard can still fire,
   // and still far below the hundreds it exists to catch.
-  ["how do i find a file",       share(0.10), "the widened stage losing its remaining nouns"],
+  //
+  // It crept again. In the hundred-and-seventy-eighth wave 170 of 1,694 topics
+  // held both words, 10.04%; the newest was the Power Query topic, whose cards
+  // find a second grain in a table and read a CSV file in its locale. Raising
+  // the ceiling found what the earlier raises had not: the page's cap was a
+  // share of 1,534, a constant, and stood at 184, so 0.11 of the live corpus,
+  // 186, could never have fired. The page takes its share of the live corpus
+  // now, 203, and the guard can fire between the two. About a quarter of the
+  // topics added since the eighteenth wave hold both words, so the share gains
+  // about a point per hundred topics and meets the cap near 1,900. This is the
+  // last raise the guard has: what comes after it is a decision about the
+  // query, not a number.
+  ["how do i find a file",       share(0.11), "the widened stage losing its remaining nouns"],
   ["why is my domain controller", share(0.06), "the widened stage losing its remaining nouns"],
   // The other end of the same rule. These keep one very common content word —
   // work, time, good — and widening them covers a third to a half of the site.

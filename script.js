@@ -2578,8 +2578,14 @@ function runSearch(raw) {
   // The number is set from measurement, not taste. The widest genuinely useful
   // result across the 66-query probe is 60, the largest gated ceiling is 120
   // (`how do i find a file`), and the narrowest degenerate case is 254
-  // (`is it good`). A share rather than a constant, so it tracks the site.
-  const wideCap = Math.max(150, Math.round(1534 * 0.12));
+  // (`is it good`). A share rather than a constant, so it tracks the site —
+  // which for a long time it did not. The share was taken of 1,534, the size of
+  // the site the day it was measured, so the cap stayed at 184 while the site
+  // grew past 1,690 topics, and a test ceiling written as a share of the live
+  // corpus could sit above it and never fire. It is taken of the live corpus
+  // now, the same count tools/search_test.mjs takes.
+  const corpusSize = Object.values(topicIndex()).reduce((n, ids) => n + ids.length, 0);
+  const wideCap = Math.max(150, Math.round(corpusSize * 0.12));
   const tooBroad = () => matchCount > wideCap;
 
   // "Stopped at the first stage that finds anything" has one failure mode, and
