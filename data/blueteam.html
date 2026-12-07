@@ -858,7 +858,7 @@ index=auth <span class="str">"Failed password"</span>
             </div>
           </div>
 
-          <div class="topic" data-reviewed="2026-08">
+          <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
               <span class="topic-icon">🪟</span>
               <span class="topic-name">Windows Event Logs — The IDs That Matter</span>
@@ -921,6 +921,43 @@ index=auth <span class="str">"Failed password"</span>
                   neither is retroactive. Then ship the logs off the host: <strong>local retention is not
                   retention</strong>, because the intruder who cleared 1102 owned the only copy. Forwarding to a
                   collector is what turns these IDs from a list into evidence.
+                  </div>
+                </div>
+              </div>
+              <div class="concept-card">
+                <div class="concept-label">Getting them off the host</div>
+                <div class="concept-title">Windows Event Forwarding Ships Chosen Events to a Collector, and Sentinel Reads the Collector</div>
+                <div class="concept-desc">
+                  Windows Event Forwarding, WEF, is Windows' own way to do what the card above asks. It reads any
+                  operational or
+                  administrative event on a device and forwards the ones a subscription selects to a Windows Event
+                  Collector server. A subscription is either pushed, source initiated, with clients pointed at the
+                  collector by Group Policy, which Microsoft calls the simplest and most scalable, or pulled, collector
+                  initiated, and never both. Microsoft's own design uses two: a baseline subscription every device gets,
+                  and a suspect subscription, collecting more, for the devices someone has added to it. Forwarding is
+                  passive. It cannot turn on a disabled channel, enlarge a log or change an audit policy, so 4688's command
+                  line and 4104 still have to be enabled first, and by default a subscription forwards only events written
+                  after the device received it. Failures are logged on the device, in the Eventlog-forwardingPlugin
+                  Operational channel, where the user never sees them. In Microsoft Sentinel, Windows Security Events via
+                  AMA, the Azure Monitor Agent, fills the SecurityEvent table from each machine, with machines outside Azure
+                  connected through Azure
+                  Arc, and Windows Forwarded Events fills WindowsEvent from the collector's servers.
+                  <!-- fact: Windows Event Forwarding reads any operational or administrative event logged on a device and forwards the events chosen to a Windows Event Collector server; a subscription is pushed (source initiated, clients configured by GPO, the simplest and most scalable) or pulled (collector initiated), not both; Microsoft's design uses a Baseline subscription for all devices and a Suspect subscription for devices added to it, which collects more events; WEF is passive and can't change log size, enable disabled channels, change channel permissions or adjust audit policy; by default a subscription forwards only events generated after the client received it, and read existing events should be set to true for the targeted subscription; the Eventlog-forwardingPlugin/Operational channel logs WEF success, warning and error events without the user noticing; the approximate scaling guide is 0 to 5,000 events per second to SQL or a Security Event Manager, 5,000 to 50,000 to a SEM, and above 50,000 to Hadoop, HDInsight or a data lake | source: Microsoft Learn, "Use Windows Event Forwarding to help with intrusion detection", updated 2025-08-18, fetched and read | checked: 2026-11 -->
+                  <!-- fact: In Microsoft Sentinel, Windows Security Events via AMA streams security events from connected Windows machines into the SecurityEvent table, non-Azure VMs needing Azure Arc, and Windows Forwarded Events streams all Windows Event Forwarding logs from connected Windows Servers using the Azure Monitor Agent into the WindowsEvent table | source: Microsoft Learn, "Find your Microsoft Sentinel data connector", updated 2026-02-05, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Events per second</th><th>Where Microsoft's guide sends them</th></tr></thead>
+                    <tbody>
+                      <tr><td>0 to 5,000</td><td>SQL <span class="acro-exp">(Structured Query Language)</span>, or a security event manager</td></tr>
+                      <tr><td>5,000 to 50,000</td><td>A security event manager</td></tr>
+                      <tr><td>Above 50,000</td><td>Hadoop, HDInsight or a data lake</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Turn on read existing events for the suspect subscription.</strong> Microsoft's
+                    design sets it there, and the reason is the order of things: a device joins that subscription after
+                    something on it looked wrong, and the events that made it look wrong were written before it joined.
                   </div>
                 </div>
               </div>
@@ -1455,7 +1492,7 @@ index=auth <span class="str">"Failed password"</span>
             </div>
           </div>
 
-          <div class="topic" data-reviewed="2026-08">
+          <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
               <span class="topic-icon">🗂️</span>
               <span class="topic-name">Windows Forensic Artifacts</span>
@@ -1508,8 +1545,8 @@ index=auth <span class="str">"Failed password"</span>
                   <table class="ref-table">
                     <tr><th>Artifact</th><th>Why it may legitimately be empty</th></tr>
                     <!-- fact: prefetch holds 1,024 entries on Windows 8 and later, 128 on Windows 7
-                         and earlier | source: Windows prefetcher entry cap, raised with Windows 8 |
-                         checked: 2026-09 -->
+                         and earlier | source: SANS Internet Storm Center diary 29168, "Forensic Value of Prefetch"
+                         (October 2022), fetched and read; Microsoft does not document the cap | checked: 2026-11 -->
                     <tr><td>Prefetch</td><td><strong>Disabled by default on Windows Server</strong>, and capped on client editions &mdash; 1,024 entries since Windows 8, but 128 on Windows 7, which rolls over eight times faster</td></tr>
                     <tr><td>Shimcache / AppCompatCache</td><td>Only written on shutdown &mdash; a live-response capture may not include recent entries</td></tr>
                     <tr><td>Amcache</td><td>Populated by a maintenance task; timing is not reliable to the minute</td></tr>
@@ -1778,7 +1815,7 @@ index=auth <span class="str">"Failed password"</span>
               </div>
             </div>
           </div>
-<div class="topic" data-reviewed="2026-08">
+<div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
               <span class="topic-icon">🧭</span>
               <span class="topic-name">Threat Hunting — Assume Breach, Go Looking</span>
@@ -1836,6 +1873,35 @@ index=auth <span class="str">"Failed password"</span>
                   <em>detection</em> written so the hunt never has to be run manually again, and a
                   <strong>visibility gap</strong> discovered because the data you needed was not being collected.
                   Both should be logged as results, not as reasons the hunt failed.
+                  </div>
+                </div>
+              </div>
+              <div class="concept-card">
+                <div class="concept-label">On Microsoft's stack</div>
+                <div class="concept-title">Hunting in Defender and Sentinel: Graphs for Paths, Notebooks for the Rest, MCP <span class="acro-exp">(Model Context Protocol)</span> for Questions in Plain Words</div>
+                <div class="concept-desc">
+                  Microsoft's tools add three ways to hunt beyond a KQL <span class="acro-exp">(Kusto Query Language)</span> query. Advanced hunting's hunting graph draws
+                  entities as nodes and their relationships as edges, with predefined scenarios such as the attack paths
+                  to a critical asset, an entity's direct connections, or the paths between two entities, so a lateral
+                  route a table hides becomes visible; it needs the Sentinel data lake and at least read access to Security
+                  Exposure Management. The Sentinel graph beneath it also powers the blast radius view in Defender's
+                  incident graph, from a compromised entity to the critical assets it could reach. Jupyter notebooks take
+                  over where the portal stops, for Python machine learning, custom timelines and process trees, or data
+                  from outside Sentinel; the Kqlmagic library runs Sentinel's KQL inside a notebook, the kernel runs on an
+                  Azure virtual machine, and Microsoft's analysts ship notebooks to start from. And Sentinel's MCP server,
+                  hosted by Microsoft behind Entra sign-in, lets an AI <span class="acro-exp">(Artificial Intelligence)</span> client or agent query the data
+                  lake and Defender in natural language through scenario-focused collections of tools.
+                  <!-- fact: The hunting graph in Defender advanced hunting renders entities as nodes and relationships as edges in interactive graphs, with predefined scenarios including Attack paths to critical asset, Entity relationship map and Paths between two entities; access requires an appropriate role, the Microsoft Sentinel data lake and at least read-only access in Microsoft Security Exposure Management | source: Microsoft Learn, "Hunting graph in Microsoft Defender advanced hunting", updated 2026-05-04, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Microsoft Sentinel graph is a unified graph analytics capability that powers graph-based experiences including blast radius analysis in the Defender incident graph, from a compromised entity to critical assets, graph-based hunting in Defender, Attack Path in Security Exposure Management and Defender for Cloud, and Purview Insider Risk Management and Data Security Investigations graphs | source: Microsoft Learn, "What is Microsoft Sentinel graph?", updated 2026-08-07, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Jupyter notebooks extend Microsoft Sentinel for analytics not provided out of the box such as Python machine learning, custom visualizations such as timelines and process trees, and data sources outside Sentinel; the Kqlmagic library runs KQL queries from Sentinel inside a notebook; the kernel runs on an Azure virtual machine; notebooks developed by Microsoft's security analysts are packaged with Sentinel | source: Microsoft Learn, "Jupyter notebooks with Microsoft Sentinel hunting capabilities", updated 2024-03-07, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Microsoft Sentinel's MCP server interface is fully hosted, needs no infrastructure deployment and uses Microsoft Entra for identity; scenario-focused collections of security tools let clients and agents reason over data in the Sentinel data lake and Microsoft Defender in natural language without writing queries; MCP is an open protocol with hosts, clients and servers | source: Microsoft Learn, "What is Microsoft Sentinel's support for MCP?", updated 2026-05-07, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Write down what a natural-language answer was built from.</strong> An
+                    answer from an agent or a generated query is a hunt with its steps hidden; keep the query or the tool
+                    calls behind it with the hunt's record, as this topic asks of any hunt, so the result can be repeated
+                    and turned into a detection.
                   </div>
                 </div>
               </div>
@@ -2716,7 +2782,7 @@ _dmarc.example.com  TXT  <span class="str">"v=DMARC1; p=quarantine; rua=mailto:d
 <!-- /domain-body blueteam -->
 
 <!-- ── TOPIC: WHAT DETECTION ENGINEERING IS ──────────────────── -->
-<div class="topic" data-reviewed="2026-08">
+<div class="topic" data-reviewed="2026-11">
   <div class="topic-header">
     <span class="topic-icon">🏗️</span>
     <span class="topic-name">What Detection Engineering Is — And Why It Split Off From SOC <span class="acro-exp">(Security Operations Center)</span> Analysis</span>
@@ -2761,7 +2827,7 @@ _dmarc.example.com  TXT  <span class="str">"v=DMARC1; p=quarantine; rua=mailto:d
       <div class="concept-label">Concept</div>
       <div class="concept-title">The Failure Mode It Exists to Prevent</div>
       <div class="concept-desc">
-        An unengineered rule set decays in a specific, recognisable way, and every stage of the decay
+        An unengineered rule set decays in a specific, recognizable way, and every stage of the decay
         looks locally reasonable. Recognizing the pattern is most of the argument for the discipline.
       </div>
       <div class="dw">
@@ -3527,7 +3593,7 @@ _dmarc.example.com  TXT  <span class="str">"v=DMARC1; p=quarantine; rua=mailto:d
 </div>
 
 <!-- ── TOPIC: LOG VOLUME & COST ──────────────────────────────── -->
-<div class="topic" data-reviewed="2026-08">
+<div class="topic" data-reviewed="2026-11">
   <div class="topic-header">
     <span class="topic-icon">💰</span>
     <span class="topic-name">Log Volume &amp; Cost — The Detections a Budget Quietly Kills</span>
@@ -3585,7 +3651,7 @@ _dmarc.example.com  TXT  <span class="str">"v=DMARC1; p=quarantine; rua=mailto:d
           </tbody>
         </table>
         <div class="concept-desc verdict">
-          The last row is the one that matters organisationally. "We can save this much, and here are
+          The last row is the one that matters organizationally. "We can save this much, and here are
           the eleven detections that stop working" is a decision someone can own. A quiet filter
           change is not.
         </div>

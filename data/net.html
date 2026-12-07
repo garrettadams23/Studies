@@ -4617,7 +4617,7 @@ aws ec2 authorize-security-group-ingress   --group-id sg-0xyz   --protocol tcp -
 
 <!-- BEGINNER32-NET v1 -->
 <!-- ── TOPIC: DNS Deep-Dive ───────────────────────────────────── -->
-<div class="topic" data-reviewed="2026-07">
+<div class="topic" data-reviewed="2026-11">
   <div class="topic-header">
     <span class="topic-icon">🌐</span>
     <span class="topic-badge">Beginner</span>
@@ -4691,7 +4691,7 @@ dig +trace www.example.com          <span class="com"># walk the full resolution
         resolver you use.<br>
         <em>Fix:</em> DNS-over-HTTPS (DoH) or DNS-over-TLS (DoT) —
         encrypts queries so no one can tamper in transit.<br><br>
-        <strong>DNS Tunnelling</strong> — attacker encodes data inside DNS
+        <strong>DNS Tunneling</strong> — attacker encodes data inside DNS
         queries to exfiltrate data or establish C2 <span class="acro-exp">(Command and Control)</span> (bypasses firewalls).<br>
         <em>Fix:</em> Monitor for unusually long query names, high query
         volume per host, rare TLDs.<br><br>
@@ -6383,7 +6383,7 @@ openssl s_client -connect example.com:443 -servername example.com &lt;/dev/null 
   </div>
 </div>
 
-<div class="topic" data-reviewed="2026-08">
+<div class="topic" data-reviewed="2026-11">
   <div class="topic-header">
     <span class="topic-icon">📦</span>
     <span class="topic-name">MTU <span class="acro-exp">(Maximum Transmission Unit)</span>, Fragmentation &amp; the Half-Loading Website</span>
@@ -6509,7 +6509,7 @@ Step down until it passes: that value + 28 is your real path MTU.</pre>
         <div class="concept-desc verdict">
           <strong class="c-green">Clamping is the pragmatic answer and the ICMP rule is the real
           one.</strong> The clamp only helps TCP; anything over UDP <span class="acro-exp">(User Datagram Protocol)</span> — tunnels inside tunnels, some
-          real-time protocols, DNS responses over a tunnelled path — still needs the message to get
+          real-time protocols, DNS responses over a tunneled path — still needs the message to get
           through. A rule that permits "fragmentation needed" and "packet too big" specifically is a
           small exception to a blanket ICMP block and costs nothing defensively.
         </div>
@@ -6707,7 +6707,7 @@ Nobody hears anything, so media did not.</pre>
 
 
           <!-- ── TOPIC: TCP CONGESTION CONTROL ──────────────────────────────── -->
-          <div class="topic" data-reviewed="2026-08">
+          <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
               <span class="topic-icon">🚦</span>
               <span class="topic-name">TCP <span class="acro-exp">(Transmission Control Protocol)</span> Congestion Control — Why a Fast Link Can Still Be Slow</span>
@@ -6758,7 +6758,7 @@ Nobody hears anything, so media did not.</pre>
                     <tr><td>Delay / model-based (BBR)</td><td>Measured latency &amp; bandwidth</td><td>Estimates the pipe directly; can be unfair to loss-based flows sharing a link</td></tr>
                   </table>
                   <div class="concept-desc verdict">
-                    The recognisable tell: a fast link with high latency that never fills, or a link whose ping
+                    The recognizable tell: a fast link with high latency that never fills, or a link whose ping
                     times soar the moment a big download starts. Both are congestion-control behavior, not a
                     bandwidth shortage — and this is the network-layer face of
                     <span class="xref">Little's Law &amp; Queueing — Why the Wait Explodes Before the Server Is Full</span>,
@@ -7652,7 +7652,7 @@ Nobody hears anything, so media did not.</pre>
 </div>
 
 <!-- ── TOPIC: CUTOVER NIGHTS ─────────────────────────────────── -->
-<div class="topic" data-reviewed="2026-08">
+<div class="topic" data-reviewed="2026-11">
   <div class="topic-header">
     <span class="topic-icon">🌙</span>
     <span class="topic-name">Cutover Nights — Go/No-Go, Comms &amp; Rollback Triggers</span>
@@ -7713,7 +7713,7 @@ Nobody hears anything, so media did not.</pre>
         <div class="concept-desc verdict">
           Test the out-of-band path at the start of the window, not when you need it. Console servers
           and cellular management links fail quietly for months, and the night of the cutover is when
-          everyone finds out. The organisational half of this is
+          everyone finds out. The organizational half of this is
           <span class="xref">Change Management – The Process That Prevents Self-Inflicted Outages</span>
           in the Governance domain.
         </div>
@@ -7835,7 +7835,7 @@ Nobody hears anything, so media did not.</pre>
 </div>
 
 <!-- ── TOPIC: VENDOR FIREWALL CONCEPTS ───────────────────────── -->
-<div class="topic" data-reviewed="2026-08">
+<div class="topic" data-reviewed="2026-11">
   <div class="topic-header">
     <span class="topic-icon">🏭</span>
     <span class="topic-name">Vendor Firewall Concepts — The Ideas Behind the Different Consoles</span>
@@ -7911,10 +7911,12 @@ Nobody hears anything, so media did not.</pre>
         large. Raw firewall throughput with no inspection is the headline; the same device with
         application identification, IPS and TLS <span class="acro-exp">(Transport Layer Security)</span> decryption enabled is a fraction of it. Sizing from
         the headline number is one of the most common and expensive procurement mistakes, and TLS
-        decryption in particular is
-        <span class="volatile" data-checked="2026-08">the heaviest feature on most platforms</span>
-        — check the decrypted throughput figure specifically, because that is the number your
+        decryption in particular is among the heaviest:
+        <span class="volatile" data-checked="2026-11">Fortinet's own matrix rates a FortiGate 40F at
+        5 Gbps of firewall throughput and 310 Mbps with SSL <span class="acro-exp">(Secure Sockets Layer)</span> inspection, about a sixteenth</span>.
+        Check the decrypted throughput figure specifically, because that is the number your
         estate will actually run at.
+        <!-- fact: Fortinet Product Matrix, November 2026: FortiGate 40F firewall throughput 5/5/5 Gbps (1518/512/64-byte UDP), IPS 1 Gbps, NGFW 800 Mbps, threat protection 600 Mbps, SSL inspection (IPS, average HTTPS) 310 Mbps | source: fortinet.com, Fortinet_Product_Matrix.pdf, fetched and read | checked: 2026-11 -->
       </div>
     </div>
   </div>

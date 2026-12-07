@@ -1,21 +1,27 @@
-          <div class="topic" data-reviewed="2026-08">
+          <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
               <span class="topic-icon">🏢</span>
-              <span class="topic-name">Microsoft Endpoint Configuration Manager (MECM)</span>
+              <span class="topic-name">Microsoft Configuration Manager (MECM)</span>
               <span class="topic-badge">On-Prem</span>
               <span class="topic-chev">▶</span>
             </div>
             <div class="topic-body">
               <div class="concept-card">
                 <div class="concept-label">Reference</div>
-                <div class="concept-title">ConfigMgr / SCCM <span class="acro-exp">(System Center Configuration Manager)</span> — What It Is &amp; Where It Fits</div>
+                <div class="concept-title">Configuration Manager (ConfigMgr, SCCM) — What It Is &amp; Where It Fits</div>
                 <div class="concept-desc">
-                  <strong class="c-cyan">MECM</strong> (formerly SCCM, universally called
-                  <em>ConfigMgr</em>) is Microsoft's on-premises platform for managing Windows (and
-                  some Linux/macOS/servers) at scale: application deployment, patching, OS <span class="acro-exp">(Operating System)</span> imaging,
-                  hardware/software inventory, and compliance. It ships in the
-                  <strong>Current Branch</strong> model — a new feature release roughly three times a
-                  year (e.g. <code>2403</code> = 2024, March), applied in-console.
+                  <strong class="c-cyan">MECM</strong> — Microsoft Endpoint Configuration Manager, formerly
+                  SCCM <span class="acro-exp">(System Center Configuration Manager)</span> and universally called <em>ConfigMgr</em> — is Microsoft's on-premises platform for
+                  managing Windows (and some Linux/macOS/servers) at scale: application deployment, patching,
+                  OS <span class="acro-exp">(Operating System)</span> imaging, hardware/software inventory, and compliance. Since October 2022
+                  Microsoft has called it <strong>Microsoft Configuration Manager</strong>, one of the Intune
+                  family, and its documentation says <em>Configuration Manager</em> or <em>ConfigMgr</em>;
+                  MECM is the name most admins still use, and the one this site uses. It ships in the
+                  <strong>Current Branch</strong> model: a new version twice a year since 2023, three a year
+                  before that, each supported for 18 months and named for the year and month it was built,
+                  which is not when it ships. <code>2509</code> reached customers in November 2025. Each one
+                  installs from inside the console.
+                  <!-- fact: Microsoft's Configuration Manager FAQ says the product is part of the Microsoft Intune family of products and is to be called Microsoft Configuration Manager on first reference, Configuration Manager in general use and ConfigMgr where space is short; Microsoft's table of current branch versions lists 2203, 2207 and 2211 in 2022, then two versions a year from 2303 to 2609, which became available on 28 September 2026; 2509 became available on 12 November 2025; each version is supported for 18 months | source: Microsoft Learn, "Microsoft Configuration Manager FAQ" and "Updates and servicing", fetched and read; the Intune family's announcement in October 2022 is from search results | checked: 2026-11 -->
                 </div>
                 <div class="dw">
                   <table class="ref-table">
@@ -287,7 +293,7 @@ dsregcmd /status
             </div>
           </div>
 
-          <div class="topic" data-reviewed="2026-08">
+          <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
               <span class="topic-icon">☁️</span>
               <span class="topic-name">Microsoft Intune — Cloud MDM <span class="acro-exp">(Mobile Device Management)</span> &amp; MAM <span class="acro-exp">(Mobile Application Management)</span></span>
@@ -300,7 +306,7 @@ dsregcmd /status
                 <div class="concept-title">The Cloud Endpoint-Management Service</div>
                 <div class="concept-desc">
                   <strong class="c-cyan">Microsoft Intune</strong> (admin center
-                  <span class="volatile" data-checked="2026-09"><code>intune.microsoft.com</code></span>) manages devices (<strong>MDM</strong>) and apps
+                  <span class="volatile" data-checked="2026-11"><code>intune.microsoft.com</code></span><!-- fact: the link Microsoft Learn uses for the Microsoft Intune admin center, go.microsoft.com/fwlink/?linkid=2109431, redirects to intune.microsoft.com | source: Microsoft Learn Intune walkthrough, fetched, and the link followed one hop | checked: 2026-11 -->) manages devices (<strong>MDM</strong>) and apps
                   (<strong>MAM</strong>) across Windows, macOS, iOS/iPadOS, Android, and Linux — no
                   on-prem infrastructure. Admin scoping uses
                   <strong class="c-cyan">RBAC <span class="acro-exp">(Role-Based Access Control)</span> roles</strong> + <strong>scope tags</strong> (limit which
@@ -405,6 +411,84 @@ IntuneWinAppUtil.exe <span class="var">-c</span> <span class="str">"C:\Source"</
                     setting differently the result is a <em>conflict</em> (neither applies) — the
                     per-setting report shows which policies collided. Keep profiles small and
                     single-purpose.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">The help desk's view</div>
+                <div class="concept-title">Troubleshooting + Support Shows One User's Whole Intune Picture</div>
+                <div class="concept-desc">
+                  Intune's troubleshooting pane is built for the help desk: give a group the Help desk operator role, and an
+                  operator opens <span class="volatile" data-checked="2026-11">Troubleshooting + support, then
+                  Troubleshoot</span>, finds a user by name or email, narrows to one device if there are several, and reads
+                  tabs for the summary, devices, groups, policy, applications, app protection, updates, enrollment
+                  restrictions, diagnostics and any linked ServiceNow incidents. Its troubleshooting covers assignments,
+                  app protection status and enrollment failures, with a suggested fix where Microsoft has one; some
+                  enrollment issues are not captured, and some errors come with no suggestion.
+                  <!-- fact: The Troubleshooting + support pane lets help desk operators and Intune administrators view user information to address help requests, and the Help desk operator role can use it; troubleshooting covers Assignments, App protection status and Enrollment failures, with details and suggested remediation, though certain enrollment issues aren't captured and some errors have no remediation suggestions; an operator selects Troubleshooting + support then Troubleshoot, finds a user by display name or email, and can filter by device; the tabs are Summary, Devices, Groups, Policy, Applications, App protection policy, Updates, Enrollment restrictions, Diagnostics and ServiceNow incidents | source: Microsoft Learn, "Use the Troubleshooting Dashboard to Help Users at Your Company", updated 2024-06-14, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Start from the user, not the device list.</strong> A call is about a person,
+                    and the pane puts that person's devices, policies, apps and enrollment restrictions on one screen, which
+                    is why the help desk gets this role rather than a broader one.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Device query</div>
+                <div class="concept-title">Device Query Asks One Windows Device a KQL Question, and Answers Live</div>
+                <div class="concept-desc">
+                  Device query sends a Kusto Query Language question to one Windows device and returns the answer in real
+                  time, from the device itself rather than from the last inventory report. The device must be managed by
+                  Intune, marked corporate-owned, and Entra joined or hybrid joined, and the request travels over Windows
+                  Push Notification Services, so a device that cannot reach WNS cannot answer. It reads tables such as
+                  Process, WindowsService, WindowsRegistry, WindowsEvent, FileInfo, LocalUserAccount, Tpm and WindowsQfe,
+                  through a subset of KQL: <code>where</code>, <code>project</code>, <code>join</code>,
+                  <code>order by</code>, <code>take</code>, <code>top</code>, <code>count</code> and
+                  <code>distinct</code>, with summarize's aggregations. A result stops at 128 KB of text, and sending stops
+                  at 15 queries a minute. From the results, remote actions such as a restart or a remediation script run
+                  without leaving the page. It takes a role holding the Managed Devices Query permission, and
+                  <span class="volatile" data-checked="2026-11">in the Intune admin center it sits under Devices, Windows,
+                  the device, then Device query in the Monitor section</span>.
+                  <!-- fact: Device query runs a KQL query on a selected Windows device in real time; supported devices are managed by Intune, marked corporate owned, and Microsoft Entra joined or hybrid joined; Windows Push Notification Services is the mandatory transport and the query fails if WNS is blocked; it needs a custom role with the Managed Devices/Query permission; it is under Devices, Windows, a device, then Device Query in the Monitor section of the Intune admin center; supported table operators are count, distinct, join, order by, project, take, top and where, with aggregation functions for summarize; entities include BiosInfo, Certificate, Cpu, DiskDrive, EncryptableVolume, FileInfo, LocalGroup, LocalUserAccount, LogicalDrive, MemoryInfo, OsVersion, Process, SystemEnclosure, SystemInfo, Tpm, WindowsAppCrashEvent, WindowsDriver, WindowsEvent, WindowsQfe, WindowsRegistry and WindowsService; results are limited to 128 KB of characters and queries to 15 a minute; remote device actions can be run from the query results; Microsoft suggests using it for checks that would otherwise need a remote control session, such as a running service, a registry value, an application version or top processes by CPU, and saving recurring queries in the ITSM knowledge base | source: Microsoft Learn, "Device query", updated 2026-09-01, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Ask the device before taking over its screen.</strong> Microsoft's guidance
+                    is to go through the support tasks that normally need a remote control session and check which a
+                    query can answer without one: whether a service is running, a registry key's value, an application's
+                    version, the top processes by CPU <span class="acro-exp">(Central Processing Unit)</span>. The user never notices a query, where a remote session interrupts
+                    them, and the queries that keep coming back belong in the knowledge base, saved. The remediation scripts it can launch are in
+                    <span class="xref">Endpoint Analytics &amp; Proactive Remediations — Measuring and Self-Healing the Fleet</span>.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Enrollment time grouping</div>
+                <div class="concept-title">Enrollment Time Grouping Puts the Device in Its Group Before It Arrives</div>
+                <div class="concept-desc">
+                  Without it, a new device joins its groups after enrollment, by inventory properties and group tags, and
+                  only then does Intune know which apps and policies it needs, which can take up to eight hours. Enrollment
+                  time grouping names a Microsoft Entra security group in the enrollment policy itself, so the device is
+                  added during enrollment and the required apps and configuration assigned to that group arrive at once.
+                  It covers Android Enterprise's fully managed, corporate-owned work profile and dedicated devices, Apple's
+                  automated device enrollment for iPhone, iPad, Apple TV, Vision Pro and the Mac, and Windows 11 through
+                  Autopilot device preparation. The group is static, with assigned membership, and owned by the Intune
+                  Provisioning Client service principal, AppId <code>f1346770-5b25-470b-88bd-d5744ab7952c</code>, which some
+                  tenants list as Intune Autopilot ConfidentialClient.
+                  <!-- fact: Enrollment time grouping adds a Microsoft Entra security group to the enrollment policy so devices are added to it during enrollment, letting Intune deliver the group's required apps and policies on enrollment; without it, devices are grouped after enrollment by inventory properties and group tag IDs, and it can take up to 8 hours to receive all apps and policies; it supports Android Enterprise fully managed, corporate-owned work profile and dedicated devices, Apple automated device enrollment for iOS/iPadOS, tvOS, visionOS and macOS, and Windows 11 through Windows Autopilot device preparation; the group is a static security group with assigned membership and the Intune Provisioning Client service principal, AppId f1346770-5b25-470b-88bd-d5744ab7952c, as an owner, named Intune Autopilot ConfidentialClient in some tenants; Apple ADE support isn't available in some sovereign clouds | source: Microsoft Learn, "Set up enrollment time grouping", updated 2026-06-24, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Give the enrollment group only what the first hour needs.</strong> Required
+                    apps and the policies a user cannot start without belong on the static group the device lands in;
+                    everything that can wait stays on the dynamic groups, which catch up as before. Device preparation's
+                    own use of the same group is in
+                    <span class="xref">Autopilot Device Preparation — The Newer Flow That Deletes the Hardware Hash</span>.
                   </div>
                 </div>
               </div>
@@ -832,7 +916,7 @@ Get-WindowsAutopilotInfo <span class="var">-Online</span> <span class="var">-Gro
   </div>
 </div>
 
-          <div class="topic" data-reviewed="2026-08">
+          <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
               <span class="topic-icon">🔗</span>
               <span class="topic-name">Co-management &amp; Cloud Attach</span>
@@ -871,7 +955,7 @@ Get-WindowsAutopilotInfo <span class="var">-Online</span> <span class="var">-Gro
                 <div class="dw">
                   <table class="ref-table">
                     <tr><th>Feature</th><th>What it gives you</th></tr>
-                    <tr><td>Tenant attach</td><td>Surface ConfigMgr devices in the <span class="volatile" data-checked="2026-09">Intune admin center</span>; run actions/scripts from the cloud (low effort, no client change)</td></tr>
+                    <tr><td>Tenant attach</td><td>Surface ConfigMgr devices in the <span class="volatile" data-checked="2026-11">Intune admin center</span>; run actions/scripts from the cloud (low effort, no client change)</td></tr>
                     <tr><td>Co-management</td><td>Full dual management + workload migration (client must be Entra-joined/registered + enrolled)</td></tr>
                     <tr><td>Cloud Management Gateway (CMG)</td><td>Manage internet-based ConfigMgr clients through Azure — no VPN <span class="acro-exp">(Virtual Private Network)</span>, no inbound firewall</td></tr>
                     <tr><td>Cloud DP (in CMG)</td><td>Serve content to remote clients from Azure</td></tr>
@@ -888,7 +972,7 @@ Get-WindowsAutopilotInfo <span class="var">-Online</span> <span class="var">-Gro
             </div>
           </div>
 
-          <div class="topic" data-reviewed="2026-08">
+          <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
               <span class="topic-icon">🛂</span>
               <span class="topic-name">Conditional Access &amp; Device Compliance</span>
@@ -929,7 +1013,7 @@ Conditional Access reads it  ──▶  Grant (compliant OR Entra-joined) / Bloc
                     <tr><th>Part</th><th>Examples</th></tr>
                     <tr><td>Users/groups</td><td>All users, exclude break-glass admins</td></tr>
                     <tr><td>Target resources</td><td>The Office 365 app group, a specific app, all cloud apps</td></tr>
-                    <tr><td>Conditions</td><td>Device platform, location, client app, <strong>sign-in risk</strong> (P2)</td></tr>
+                    <tr><td>Conditions</td><td>Device platform, location, client app, <strong>sign-in risk</strong> (Entra ID P2)<!-- fact: sign-in risk in a Conditional Access policy comes from ID Protection, and using ID Protection requires Microsoft Entra ID P2 licenses | source: Microsoft Learn, "Conditional Access: Conditions" (updated 2 June 2026) and "What is Microsoft Entra ID Protection?", fetched and read | checked: 2026-11 --></td></tr>
                     <tr><td>Grant controls</td><td>Require MFA <span class="acro-exp">(Multi-Factor Authentication)</span>, <strong>require compliant device</strong>, require Entra hybrid join, require app protection policy</td></tr>
                     <tr><td>Session controls</td><td>App-enforced restrictions, sign-in frequency</td></tr>
                   </table>
@@ -945,7 +1029,7 @@ Conditional Access reads it  ──▶  Grant (compliant OR Entra-joined) / Bloc
             </div>
           </div>
 
-          <div class="topic" data-reviewed="2026-08">
+          <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
               <span class="topic-icon">🧰</span>
               <span class="topic-name">Troubleshooting Toolkit &amp; Log Reference</span>
@@ -976,7 +1060,7 @@ MdmDiagnosticsTool.exe <span class="var">-area</span> <span class="str">"Autopil
                     <tr><td>Registry <code>HKLM\SOFTWARE\Microsoft\Provisioning</code></td><td>Autopilot profile &amp; ESP <span class="acro-exp">(Enrollment Status Page)</span> state</td></tr>
                     <tr><td><code>%ProgramData%\Microsoft\IntuneManagementExtension\Logs</code></td><td>Win32 app &amp; PowerShell-script (IME) logs</td></tr>
                     <tr><td>ConfigMgr <code>C:\Windows\CCM\Logs</code> + CMTrace</td><td>Co-managed/ConfigMgr client</td></tr>
-                    <tr><td><span class="volatile" data-checked="2026-09">Intune admin center</span> → Troubleshooting + Reports</td><td>Per-user/device view, policy &amp; app status, device diagnostics upload</td></tr>
+                    <tr><td><span class="volatile" data-checked="2026-11">Intune admin center</span> → Troubleshooting + Reports</td><td>Per-user/device view, policy &amp; app status, device diagnostics upload</td></tr>
                   </table>
                   <div class="concept-desc verdict">
                     <strong class="c-amber">Common errors:</strong> <code>0x80180018</code> (MDM
@@ -2549,7 +2633,7 @@ Restart-Service IntuneManagementExtension</pre>
 </div>
 
 <!-- ── TOPIC: THREE UPDATE PIPELINES ─────────────────────────── -->
-<div class="topic" data-reviewed="2026-09">
+<div class="topic" data-reviewed="2026-11">
   <div class="topic-header">
     <span class="topic-icon">🧩</span>
     <span class="topic-name">Feature vs Quality vs Driver Updates</span>
@@ -2567,7 +2651,7 @@ Restart-Service IntuneManagementExtension</pre>
             <tr><td>What it is</td><td>A new Windows version</td><td>Monthly cumulative fixes</td><td>Hardware and firmware from vendors</td></tr>
             <tr><td>Cadence</td><td>Annual</td><td>Second Tuesday, plus out-of-band</td><td>Continuous, vendor-driven</td></tr>
             <tr><td>Risk</td><td>High — app compatibility</td><td>Moderate — regressions happen</td><td class="c-red">Underrated — a bad driver is a brick</td></tr>
-            <tr><td>Rollback</td><td><span class="volatile" data-checked="2026-09">10 days by default</span> &mdash; and disk cleanup ends it early</td><td>Uninstall the LCU <span class="acro-exp">(Latest Cumulative Update)</span>, not the SSU <span class="acro-exp">(Servicing Stack Update)</span></td><td>Roll back in Device Manager, or block the update</td></tr>
+            <tr><td>Rollback</td><td><span class="volatile" data-checked="2026-11">10 days by default</span><!-- fact: DISM /Online /Set-OSUninstallWindow sets how many days after an upgrade an uninstall can be started; a value under two or over 60 makes the system use the default of 10 | source: Microsoft Learn, "DISM operating system uninstall command-line options", fetched and read | checked: 2026-11 --> &mdash; and disk cleanup ends it early</td><td>Uninstall the LCU <span class="acro-exp">(Latest Cumulative Update)</span>, not the SSU <span class="acro-exp">(Servicing Stack Update)</span></td><td>Roll back in Device Manager, or block the update</td></tr>
             <tr><td>Controlled by</td><td>Target version, deferral</td><td>Deferral, deadline, pause</td><td>Separate driver policy — or Autopatch</td></tr>
           </tbody>
         </table>
@@ -2845,7 +2929,7 @@ pnputil /delete-driver oem42.inf /uninstall /force</pre>
 </div>
 
 <!-- ── TOPIC: WINDOWS AUTOPATCH ──────────────────────────────── -->
-<div class="topic" data-reviewed="2026-08">
+<div class="topic" data-reviewed="2026-11">
   <div class="topic-header">
     <span class="topic-icon">🤖</span>
     <span class="topic-name">Windows Autopatch — What It Takes Over</span>
@@ -2876,7 +2960,7 @@ pnputil /delete-driver oem42.inf /uninstall /force</pre>
           </tbody>
         </table>
         <div class="concept-desc verdict">
-          <strong class="c-amber">Have the exit path before you enrol.</strong> Coming back
+          <strong class="c-amber">Have the exit path before you enroll.</strong> Coming back
           out means rebuilding rings, deferrals and deadlines by hand — the policies you
           used to have are not waiting for you. Export the current ring configuration
           first; it costs ten minutes and it is the difference between a decision and a
@@ -3285,7 +3369,7 @@ Remove-PSSession $s
 
 
 <!-- ── TOPIC: BITLOCKER AT SCALE ───────────────────────── -->
-<div class="topic" data-reviewed="2026-08">
+<div class="topic" data-reviewed="2026-11">
   <div class="topic-header">
     <span class="topic-icon">🔐</span>
     <span class="topic-name">BitLocker at Scale — Silent Enablement, Key Escrow &amp; Recovery</span>
@@ -3378,11 +3462,34 @@ Remove-PSSession $s
         </div>
       </div>
     </div>
+    <div class="concept-card">
+      <div class="concept-label">Key rotation</div>
+      <div class="concept-title">Rotate a Recovery Key Once It Has Been Read Out Loud</div>
+      <div class="concept-desc">
+        A recovery key the service desk read over the phone is no longer a secret, and Intune can replace it remotely
+        with the BitLocker key rotation device action, on Windows 10 version 1909 or later and Windows 11. It works only
+        where the BitLocker policy already allows it: client-driven recovery password rotation enabled for Microsoft
+        Entra joined, or joined and hybrid joined, devices; recovery information saved to Microsoft Entra ID; and that
+        storage required before BitLocker is turned on. The action is on the device's page, from
+        <span class="volatile" data-checked="2026-11">the Intune admin center's Devices, All devices</span>. Every read
+        of a recovery key is audited, and deleting the Intune object of an Entra joined device suspends BitLocker on its
+        system volume, because the sync that follows removes the volume's key protectors.
+        <!-- fact: An Intune device action remotely rotates the BitLocker recovery key of devices running Windows 10 version 1909 or later or Windows 11; Microsoft Entra joined and hybrid joined devices need the BitLocker policy settings Client-driven recovery password rotation set to enable rotation on Entra joined, or Entra joined and hybrid joined, devices, Save BitLocker recovery information to Microsoft Entra ID enabled, and Store recovery information in Microsoft Entra ID before enabling BitLocker required; the action is under Devices, All devices, on the selected device; all BitLocker recovery key accesses are audited; deleting the Intune object for a BitLocker-protected Microsoft Entra joined device triggers a sync that removes the OS volume's key protectors and leaves BitLocker suspended | source: Microsoft Learn, "Encrypt Windows devices with BitLocker using Intune", updated 2025-11-26, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Make rotation part of every key read-out, not a separate decision.</strong> The policy
+          settings that permit it have to be in place before the day a key is read out, so set them with the rest of the
+          BitLocker policy, and treat a deleted Intune object as a change to the device's encryption, not just to its
+          inventory.
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
 <!-- ── TOPIC: DEFENDER FOR ENDPOINT & INTUNE ───────────────────────── -->
-<div class="topic" data-reviewed="2026-08">
+<div class="topic" data-reviewed="2026-11">
   <div class="topic-header">
     <span class="topic-icon">🛡️</span>
     <span class="topic-name">Defender for Endpoint &amp; Intune — Onboarding, ASR <span class="acro-exp">(Attack Surface Reduction)</span> Rules &amp; Tamper Protection</span>
@@ -3410,7 +3517,7 @@ Remove-PSSession $s
           <tbody>
             <tr><td>1 Connect</td><td>Enable the Intune ↔ Defender connector in both consoles</td></tr>
             <tr><td>2 Onboard</td><td>EDR policy pushes the onboarding package; device registers with the service</td></tr>
-            <tr><td>3 Verify</td><td>Device appears in the <span class="volatile" data-checked="2026-09">Defender portal</span> and the detection test script alerts</td></tr>
+            <tr><td>3 Verify</td><td>Device appears in the <span class="volatile" data-checked="2026-11">Defender portal</span> and the detection test script alerts</td></tr>
             <tr><td>4 Risk flows</td><td>Device risk level becomes a Conditional Access signal</td></tr>
           </tbody>
         </table>
@@ -3450,6 +3557,69 @@ Remove-PSSession $s
           and your own scripts — from disabling Defender. Leave it on; when it blocks a
           legitimate change, make that change through policy, which is the supported path
           through it.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Response actions</div>
+      <div class="concept-title">From a Device's Page: Isolate It, Restrict It, Collect Its State, or Open a Shell on It</div>
+      <div class="concept-desc">
+        A device's page carries Defender for Endpoint's response actions, and every one is tracked in the Action
+        center. Plan 1 has only an antivirus scan, isolation, stopping and quarantining a file, and file indicators;
+        the rest need Plan 2. Isolating a device cuts it off from the network so the attacker can no longer control
+        it or move from it, while it keeps its connection to Defender's service, and containing an unmanaged device
+        makes every onboarded device refuse to talk to it. Restricting app execution applies a code integrity policy
+        that lets only files signed with a Microsoft-issued certificate run. Collecting an investigation package
+        downloads a zip of the device's state, from the autostart registry entries attackers persist in to installed
+        programs, network connections and the ARP <span class="acro-exp">(Address Resolution Protocol)</span> and DNS <span class="acro-exp">(Domain Name System)</span> caches. A live response session opens a remote shell on the
+        device to
+        collect forensic data, run scripts from a library, download files and take or undo remediation actions; it
+        has to be turned on in the advanced features, for servers as a separate setting, and a person's role decides
+        whether they can run the basic commands or the advanced ones.
+        <!-- fact: Response actions on a device page include Manage tags, Initiate automated investigation, Initiate live response session, Collect investigation package, Run antivirus scan, Restrict app execution, Isolate device and Contain device, with activity shown in the Action center; Plan 1 includes only Run antivirus scan, Isolate device, Stop and quarantine a file, and Add an indicator to block or allow a file; isolation helps prevent the attacker from controlling the device and from exfiltration and lateral movement, devices behind web proxies might not recover from network isolation and selective isolation should be used instead, and devices behind a full VPN tunnel can't reach the Defender for Endpoint cloud service once isolated, so split tunneling is recommended; containing a device makes all onboarded devices block incoming and outgoing communication with it; Restrict app execution applies a code integrity policy that only allows files signed by a Microsoft-issued certificate; the Windows investigation package holds autoruns registry content, installed programs and network connection data including the ARP and DNS caches; the page still lists Initiate automated investigation, which Microsoft's automated investigations page says is no longer available for manual triggering from 1 September 2026 | source: Microsoft Learn, "Take response actions on a device in Microsoft Defender for Endpoint", updated 2026-07-23, fetched and read | checked: 2026-11 -->
+        <!-- fact: Live response, in Defender for Endpoint Plan 2, gives instantaneous access to a device through a remote shell connection to collect forensic data, run scripts, send suspicious entities for analysis, remediate threats and hunt; analysts can run basic and advanced commands, download files, upload a PowerShell script or executable to the library and run it, and take or undo remediation actions; live response must be enabled on the Advanced features settings page, live response for servers is a separate recommended setting, unsigned script execution is optional and increases exposure, and which commands a user can run depends on their role | source: Microsoft Learn, "Investigate entities on devices using live response in Microsoft Defender for Endpoint", updated 2026-07-28, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Check the proxy and the VPN <span class="acro-exp">(Virtual Private Network)</span> before isolating.</strong> Microsoft warns that a
+          device behind a web proxy may not recover from isolation, so an isolated device that cannot reconnect after
+          release is a known case, and says to use selective isolation there; and that
+          one behind a full VPN tunnel cannot reach Defender's service once isolated, which split tunneling for
+          Defender's traffic avoids.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Device groups</div>
+      <div class="concept-title">Device Groups Decide Who Sees Which Devices, and How Much Defender Fixes Without Asking</div>
+      <div class="concept-desc">
+        A device group does two jobs. It scopes access: assigned to Microsoft Entra user groups that hold RBAC <span class="acro-exp">(Role-Based Access Control)</span> roles,
+        it limits who sees its devices' alerts and data and who can act on them, and a group with no user groups
+        assigned is open to everyone. And it sets the remediation level, how much Defender remediates on its own.
+        Devices join by a matching rule on name, domain, tags and operating system; a device that matches several
+        groups lands only in the highest-ranked one, and a tenant can hold up to 2,000 groups. Full remediation is
+        Microsoft's recommendation and the default for tenants created on or after 16 August 2020 with no device
+        groups yet, and Microsoft reports that customers on full automation had 40% more high-confidence malware
+        samples removed than those on lower levels. Under the semi-automated levels, pending actions wait in the
+        Action center and time out after seven days, which counts as a rejection.
+        <!-- fact: Device groups, in Defender for Endpoint Plan 1 and Plan 2, limit access to related alerts and data to Microsoft Entra user groups with assigned RBAC roles and set the remediation level for automated investigations; matching rules use device name, domain, tags and OS platform, a device matched to several groups is added only to the highest ranked one, a device group with no Microsoft Entra groups assigned is accessible to all users, and a tenant can have up to 2,000 device groups; remediation levels are No automated response, Semi - Approval required for all folders, Semi - Approval required for non-temporary folders, Semi - Approval required for system folders, and Full remediation | source: Microsoft Learn, "Create and manage device groups in Microsoft Defender for Endpoint", updated 2026-07-02, fetched and read | checked: 2026-11 -->
+        <!-- fact: Full automation is recommended and is the default for tenants created on or after August 16, 2020 with no device groups defined; customers using full automation had 40% more high-confidence malware samples removed than customers using lower levels; semi-automation requires approval for all files, files in core folders such as \windows\*, or files outside temporary folders such as \users\*\downloads\* and \windows\temp\*, with pending actions in the Action Center timing out after seven days, which behaves as a rejection; with no automation, automated investigation doesn't run and no remediation actions are taken or pending, which is not recommended | source: Microsoft Learn, "Automation levels in automated investigation and remediation", updated 2025-04-04, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Remediation level</th><th>Waits for approval on</th></tr></thead>
+          <tbody>
+            <tr><td>Full remediation</td><td>Nothing: actions are taken, and can be undone</td></tr>
+            <tr><td>Semi, system folders</td><td>Files in operating system folders, such as those under Windows</td></tr>
+            <tr><td>Semi, non-temporary folders</td><td>Files outside temporary folders such as Downloads and the temp folders</td></tr>
+            <tr><td>Semi, all folders</td><td>Every file</td></tr>
+            <tr><td>No automated response</td><td>Nothing runs to wait: no remediation is taken or proposed</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Rank the groups on purpose.</strong> A device that matches two rules takes only the
+          higher-ranked group's settings, so a broad group ranked above a narrow one quietly overrides it, both for who
+          can see the device and for how much Defender fixes on it.
         </div>
       </div>
     </div>
@@ -3524,7 +3694,7 @@ Remove-PSSession $s
         <div class="concept-desc verdict">
           <strong class="c-amber">Two known causes of findings that are not real.</strong> The matching does not
           tell 32-bit software from 64-bit, so a CVE that affects only one architecture can be flagged on both;
-          and AppLocker, WDAC <span class="acro-exp">(Windows Defender Application Control)</span> or PowerShell's Constrained Language Mode can stop the scripts Defender for
+          and AppLocker, App Control for Business (formerly WDAC) or PowerShell's Constrained Language Mode can stop the scripts Defender for
           Endpoint collects with. Check both before arguing with the finding. How the ranking fits the general
           process is in <span class="xref">Vulnerability Management — Finding and Fixing Weaknesses</span>.
         </div>
@@ -3671,7 +3841,7 @@ Remove-PSSession $s
       <div class="concept-label">What it is</div>
       <div class="concept-title">App Control Runs Only What a Policy Trusts; AppLocker Is the Older Tool Beside It</div>
       <div class="concept-desc">
-        App Control for Business, which Microsoft called Windows Defender Application Control until its
+        App Control for Business, which Microsoft called Windows Defender Application Control (WDAC) until its
         rename, turns Windows from a place where anything runs unless antivirus objects into one where code
         runs only if a policy trusts it. That covers executables and DLLs <span class="acro-exp">(Dynamic Link Library)</span>, drivers, scripts and MSI
         installers, and interactive PowerShell, which drops into Constrained Language Mode. A rule can trust
@@ -3770,7 +3940,7 @@ Remove-PSSession $s
 </div>
 
 <!-- ── TOPIC: THE INTUNE SUITE ─────────────────────────────────── -->
-<div class="topic" data-reviewed="2026-09">
+<div class="topic" data-reviewed="2026-11">
   <div class="topic-header">
     <span class="topic-icon">🧰</span>
     <span class="topic-name">The Intune Suite — What It Adds, and What Changed in 2026</span>
@@ -3785,15 +3955,14 @@ Remove-PSSession $s
         For several years the answer to &ldquo;can Intune do this?&rdquo; was often &ldquo;yes, for
         more money&rdquo; — a set of premium capabilities sold as a separate per-user add-on. That
         changed:
-        <span class="volatile" data-checked="2026-09">from mid-2026 the Suite capabilities are folded
-        into Microsoft 365 E3 and E5 rather than sold separately, with a list-price rise attached and
-        the capabilities split unevenly between the two tiers</span>. So the useful question inverted.
+        <span class="volatile" data-checked="2026-11">from 2026 Remote Help, Advanced Analytics and Intune
+        Plan 2 are included in Microsoft 365 E3, and E5 adds Endpoint Privilege Management, Enterprise
+        Application Management and Cloud PKI <span class="acro-exp">(Public Key Infrastructure)</span>, rolled out by 1 August, with a list-price rise at each
+        customer's first renewal after 1 July 2026</span>. So the useful question inverted.
         It is no longer &ldquo;is this worth buying?&rdquo; but <strong>&ldquo;what are we already
         entitled to and not using?&rdquo;</strong>
       </div>
-      <!-- fact: Intune Suite capabilities move into M365 E3/E5 from mid-2026, split across tiers |
-           source: vendor licensing announcements, corroborated across several independent write-ups |
-           checked: 2026-09 -->
+      <!-- fact: Microsoft 365 E3 and E5 gain Intune Remote Help, Intune Advanced Analytics and Intune Plan 2, and E5 also Intune Endpoint Privilege Management, Enterprise Application Management and Microsoft Cloud PKI; new commercial pricing for the suites is effective 1 July 2026, at existing customers' next renewal after that date; rollout of these features completes by 1 August 2026 | source: the Microsoft 365 blog, "Advancing Microsoft 365: New capabilities and pricing update" (4 December 2025), and Microsoft's 2026 Microsoft 365 packaging and pricing FAQ, fetched and read | checked: 2026-11 -->
       <div class="dw">
         <table class="ref-table mb-14">
           <tr><th>What people do</th><th>What it costs them</th></tr>
@@ -3827,7 +3996,7 @@ Remove-PSSession $s
           <tr><td>Microsoft Tunnel</td><td>A VPN <span class="acro-exp">(Virtual Private Network)</span> gateway for mobile, run as a container on a Linux host you provide</td><td>A mobile VPN appliance, though not the network work behind it</td></tr>
           <tr><td>Advanced Analytics</td><td>Deeper endpoint analytics: device timelines, anomaly detection, richer device query</td><td>The scripts people write to answer &ldquo;what happened to this device on Tuesday&rdquo;</td></tr>
           <tr><td>Enterprise App Management</td><td>A catalog of pre-packaged third-party applications, with updates handled for you</td><td>Most of a third-party patching product, and the packaging effort behind it</td></tr>
-          <tr><td>Cloud PKI <span class="acro-exp">(Public Key Infrastructure)</span></td><td>A hosted certificate authority issuing directly to enrolled devices</td><td>Running your own issuing authority and connector servers for device certificates</td></tr>
+          <tr><td>Cloud PKI</td><td>A hosted certificate authority issuing directly to enrolled devices</td><td>Running your own issuing authority and connector servers for device certificates</td></tr>
           <tr><td>Endpoint Privilege Management</td><td>Elevation of approved actions for standard users</td><td>Standing local administrator rights. Covered in its own topic here</td></tr>
         </table>
         <div class="concept-desc verdict">
@@ -3920,7 +4089,7 @@ Remove-PSSession $s
 </div>
 
 <!-- ── TOPIC: FIREWALL & REMOVABLE MEDIA ───────────────────────── -->
-<div class="topic" data-reviewed="2026-08">
+<div class="topic" data-reviewed="2026-11">
   <div class="topic-header">
     <span class="topic-icon">🚫</span>
     <span class="topic-name">Firewall &amp; Removable Media Policy — The Two Controls Auditors Ask About</span>
@@ -3980,12 +4149,42 @@ Remove-PSSession $s
         </div>
       </div>
     </div>
+    <div class="concept-card">
+      <div class="concept-label">Connection security rules</div>
+      <div class="concept-title">Connection Security Rules Make the Other Machine Prove Who It Is First</div>
+      <div class="concept-desc">
+        Beside the rules that allow and block, Windows Firewall has connection security rules, which use IPsec <span class="acro-exp">(Internet Protocol Security)</span> to
+        authenticate the peer and, as configured, check the traffic's integrity, encrypt it and refuse replays. The
+        simplest needs only a name: <code>New-NetIPsecRule</code> with its defaults authenticates and integrity-checks
+        inbound traffic with the default main mode and quick mode settings, and like a firewall rule it can be written
+        straight into a GPO <span class="acro-exp">(Group Policy Object)</span>. Domain isolation builds on it. Domain members get rules that require Kerberos authentication
+        of the computer for inbound traffic and request it outbound, so unsolicited traffic from a machine that cannot
+        prove it is a domain member is refused. These rules are one of the things Microsoft says are lost when the
+        firewall is turned off, which is why it advises never disabling it, even behind another firewall product.
+        <!-- fact: Microsoft recommends not disabling Windows Firewall, because that loses benefits such as IPsec connection security rules; an IPsec policy supports network-level peer authentication, data origin authentication, data integrity, data confidentiality (encryption) and replay protection; New-NetIPsecRule with only a display name creates a basic transport mode rule, which can be created in a GPO, with inbound traffic authenticated and integrity checked using the default quick mode and main mode settings; domain isolation gives domain devices IPsec rules that block unsolicited inbound traffic not protected by IPsec, the page's example requiring Kerberos computer authentication for inbound traffic and requesting it for outbound; Get-NetIPsecMainModeSA shows main mode security associations and which peers are connected | source: Microsoft Learn, "Manage Windows Firewall With the Command Line", updated 2026-05-14, fetched and read | checked: 2026-11 -->
+      </div>
+      <pre class="code-block"><span class="com"># Domain isolation: the computer's Kerberos identity, required inbound, requested outbound</span>
+$kerb = New-NetIPsecAuthProposal <span class="kw">-Machine</span> <span class="kw">-Kerberos</span>
+$p1 = New-NetIPsecPhase1AuthSet <span class="kw">-DisplayName</span> "Kerberos Auth Phase1" <span class="kw">-Proposal</span> $kerb <span class="kw">-PolicyStore</span> corp.example.com\domain_isolation
+New-NetIPsecRule <span class="kw">-DisplayName</span> "Basic Domain Isolation Policy" <span class="kw">-Profile</span> Domain <span class="kw">-Phase1AuthSet</span> $p1.Name <span class="kw">-InboundSecurity</span> Require <span class="kw">-OutboundSecurity</span> Request <span class="kw">-PolicyStore</span> corp.example.com\domain_isolation
+
+<span class="com"># Which peers are authenticated right now, and how</span>
+Get-NetIPsecMainModeSA</pre>
+      <div class="dw">
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Know what is not a domain member before requiring authentication.</strong> A rule that
+          requires it inbound refuses unsolicited traffic from every machine that cannot prove membership, and printers,
+          appliances and workgroup servers are on that list too. Kerberos also brings its own failure modes, clock skew
+          first, in <span class="xref">Kerberos in Operations — SPNs, Delegation &amp; Clock Skew</span>.
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
 
 <!-- ── TOPIC: COMPLIANCE POLICIES DEEP ───────────────────────── -->
-<div class="topic" data-reviewed="2026-08">
+<div class="topic" data-reviewed="2026-11">
   <div class="topic-header">
     <span class="topic-icon">✅</span>
     <span class="topic-name">Compliance Policies Deep — Settings, Grace Periods &amp; What Non-Compliant Costs</span>
@@ -4049,6 +4248,37 @@ Remove-PSSession $s
           One day is cruel if the fix is a feature update that takes a maintenance window; a week is
           negligent for a disabled-antivirus flag. Match the clock to how fast the specific issue
           can honestly be resolved.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Custom compliance</div>
+      <div class="concept-title">When the Built-In Settings Run Out, a Discovery Script and a JSON <span class="acro-exp">(JavaScript Object Notation)</span> File Define Compliant</div>
+      <div class="concept-desc">
+        Custom compliance adds settings Intune has no built-in check for. Two parts go into the compliance policy: a
+        discovery script, PowerShell on Windows or a POSIX shell script on macOS and Linux, uploaded to Intune first,
+        which reads the settings on the device and reports them; and a JSON file naming each setting, the value that
+        counts as compliant, and the message that tells the user how to fix it. One script per policy, as many settings
+        per script as it needs. The results sit beside the built-in settings and count the same, Conditional Access
+        included. On Windows the Intune Management Extension runs the script, installing itself first if it is missing;
+        it looks for new scripts and runs discovery every eight hours, and Check Compliance on the device runs it at
+        once, which a push notification cannot.
+        <!-- fact: Custom compliance settings extend Intune's built-in compliance options with a JSON file and a discovery script per platform, both part of the compliance policy; each policy supports one script, and each script can discover multiple settings; the JSON defines the settings, the compliant values and optional messages telling users how to restore compliance; Windows uses a PowerShell script and Linux and macOS a POSIX-compliant shell script, uploaded before the policy is created; custom settings count for Conditional Access like built-in ones; supported platforms are Windows excluding Home, macOS, Ubuntu Desktop 24.04 LTS or 26.04 LTS, and RHEL 9 and 10; on Windows the Intune Management Extension, installed by MSI if missing, checks for new scripts and runs discovery every eight hours and runs scripts when the user selects Check Compliance, and push notifications can't trigger it; errors 65007 script returned failure, 65008 setting missing in the script result, 65009 invalid json for the discovered setting, 65010 invalid datatype for the discovered setting | source: Microsoft Learn, "Use custom compliance settings in Microsoft Intune", updated 2026-11-02, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Error in the compliance report</th><th>What went wrong</th></tr></thead>
+          <tbody>
+            <tr><td>65007</td><td>The script returned a failure</td></tr>
+            <tr><td>65008</td><td>A setting the JSON names is missing from the script's result</td></tr>
+            <tr><td>65009</td><td>The JSON for the discovered setting is invalid</td></tr>
+            <tr><td>65010</td><td>The discovered setting has the wrong data type</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Return every setting the JSON names, as the type the JSON expects.</strong> Two of the
+          four errors are the script and the JSON disagreeing, which a test run on one device catches before the policy
+          reaches a fleet whose access now depends on it.
         </div>
       </div>
     </div>
@@ -4408,7 +4638,7 @@ Remove-PSSession $s
 </div>
 
 <!-- ── TOPIC: IOS & ANDROID ENTERPRISE ───────────────────────── -->
-<div class="topic" data-reviewed="2026-08">
+<div class="topic" data-reviewed="2026-11">
   <div class="topic-header">
     <span class="topic-icon">📱</span>
     <span class="topic-name">iOS &amp; Android Enterprise — Supervision, Work Profiles &amp; MAM <span class="acro-exp">(Mobile Application Management)</span></span>
@@ -4481,7 +4711,7 @@ Remove-PSSession $s
       <div class="concept-label">Where It Fits</div>
       <div class="concept-title">MAM Without Enrollment — the Personal-Phone Answer</div>
       <div class="concept-desc">
-        For the contractor or the employee who will not enrol a personal phone, you do not manage
+        For the contractor or the employee who will not enroll a personal phone, you do not manage
         the device at all — you manage the <em>app</em>. App Protection Policies wrap the corporate
         apps so data cannot be copied out to personal apps, require a PIN to open them, and can wipe
         only the corporate data, all without the device ever being enrolled. This is the same
@@ -4491,12 +4721,35 @@ Remove-PSSession $s
         the company does not own.
       </div>
     </div>
+    <div class="concept-card">
+      <div class="concept-label">Samsung Knox Mobile Enrollment</div>
+      <div class="concept-title">Knox Mobile Enrollment Enrolls Samsung Devices Straight Out of the Box</div>
+      <div class="concept-desc">
+        Samsung's Knox Mobile Enrollment bulk-enrolls company devices into Intune as they are first switched on, as
+        Android Enterprise dedicated, fully managed or corporate-owned work profile devices. It starts with a Samsung
+        Knox account, which Samsung approves in one to two business days, and a profile in the Knox Admin Portal naming
+        Intune as the EMM <span class="acro-exp">(Enterprise Mobility Management)</span>. The profile's custom JSON <span class="acro-exp">(JavaScript Object Notation)</span> looks optional in the portal and is not: Intune needs it, carrying
+        the Intune enrollment token. Devices reach the portal from a Samsung-approved reseller, or through the Knox
+        Deployment App over Bluetooth or NFC <span class="acro-exp">(Near Field Communication)</span>, which suits devices already in use. Android device administrator
+        management, the older route, is deprecated and no longer available for devices with Google Mobile Services.
+        <!-- fact: Samsung Knox Mobile Enrollment bulk enrolls enterprise devices in Intune out of the box, for Android Enterprise dedicated, fully managed and corporate-owned work profile devices; it needs a Samsung Knox account, whose approval can take one to two business days, and a profile in the Knox Admin Portal with Microsoft Intune as the EMM; the custom JSON appears optional but Intune requires it, with {"com.google.android.apps.work.clouddpc.EXTRA_ENROLLMENT_TOKEN": "..."} carrying the enrollment token; devices are uploaded by a Samsung-approved reseller or with the Knox Deployment App over Bluetooth or NFC; Android device administrator management is deprecated and no longer available for devices with access to Google Mobile Services | source: Microsoft Learn, "Enroll devices in Microsoft Intune with Samsung Knox Mobile Enrollment", updated 2023-12-01, fetched and read | checked: 2026-11 -->
+      </div>
+      <pre class="code-block"><span class="com"># The custom JSON the Knox profile needs, with Intune's enrollment token in it</span>
+{"com.google.android.apps.work.clouddpc.EXTRA_ENROLLMENT_TOKEN": "&lt;Intune enrollment token&gt;"}</pre>
+      <div class="dw">
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Fill in the JSON the portal calls optional.</strong> A Knox profile without the
+          enrollment token looks complete and enrolls nothing into Intune, and the account approval's one to two days
+          belong in the rollout plan, not the go-live morning.
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
 
           <!-- ── TOPIC: SHARED, KIOSK & FRONTLINE DEVICES ──────────────────────────────── -->
-          <div class="topic" data-reviewed="2026-08">
+          <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
               <span class="topic-icon">🖥️</span>
               <span class="topic-name">Shared, Kiosk &amp; Frontline Devices</span>
@@ -4533,7 +4786,7 @@ Remove-PSSession $s
               </div>
               <div class="concept-card">
                 <div class="concept-label">The Decision</div>
-                <div class="concept-title">Name the Pattern Before You Enrol the First One</div>
+                <div class="concept-title">Name the Pattern Before You Enroll the First One</div>
                 <div class="concept-desc">
                   The expensive mistake is enrolling a batch of shared tablets as if they were personal devices and
                   discovering the mismatch in production — sign-in friction on a factory floor, licenses consumed
@@ -4542,18 +4795,58 @@ Remove-PSSession $s
                   once, up front.
                 </div>
                 <div class="concept-desc verdict">
-                  Decide kiosk vs shared vs hot-desk per device population, enrol into the matching mode, and test
+                  Decide kiosk vs shared vs hot-desk per device population, enroll into the matching mode, and test
                   the handover between two users before rolling out fifty. Device trust still has to hold —
                   <span class="xref">Device Trust End to End — Enrollment → Compliance → CA → Access</span> —
                   but it has to hold for a device with no single human behind it, which is the part the standard
                   flow was never built for.
                 </div>
               </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Specialty devices</div>
+                <div class="concept-title">Teams Rooms, HoloLens 2 and Zebra: Three Devices Intune Manages on Their Own Terms</div>
+                <div class="concept-desc">
+                  Teams Rooms accept compliance and Conditional Access, but only part of it: requiring a compliant device
+                  is supported on Windows and Android, while requiring MFA <span class="acro-exp">(Multi-Factor Authentication)</span> is not supported for Teams Rooms on Windows,
+                  sign-in frequency and authentication strength are supported on neither, and blocking device code flow
+                  stops the remote sign-in Teams Android devices use. Intune manages HoloLens as a Windows Holographic for
+                  Business device: one still on plain Windows Holographic needs an Edition Upgrade profile first, with the
+                  license from HoloLens's Commercial Suite, and the device can then join Microsoft Entra ID, enroll in bulk
+                  with provisioning packages and run as a kiosk. Zebra's Android devices take Zebra's own settings through OEMConfig on
+                  Android Enterprise, since the older MX profiles belong to device administrator management, deprecated on
+                  devices with Google Mobile Services. Zebra's firmware comes through Intune too: LifeGuard Over-the-Air
+                  updates, LifeGuard OTA for short, for dedicated and fully managed devices, need Intune Plan 2 or the Suite, Managed Google Play,
+                  each device enrolled separately with Zebra's service, and a connector set up in
+                  <span class="volatile" data-checked="2026-11">Tenant administration, Connectors and tokens, Firmware
+                  over-the-air update</span>.
+                  <!-- fact: For Teams Rooms on Windows and on Android, Conditional Access supports Require device to be marked as compliant; Require multifactor authentication is not supported on Teams Rooms on Windows and is supported on Android, phones and panels; sign-in frequency, authentication strength and Require Microsoft Entra hybrid joined device are not supported on either; blocking Device Code Flow prevents the remote sign-in of a Teams Android device; on Windows, Require BitLocker is supported only if BitLocker is enabled first, and Secure Boot is a requirement for Teams Rooms | source: Microsoft Learn, "Supported Conditional Access and Intune device compliance policies for Microsoft Teams Rooms and Teams Android Devices", updated 2026-07-06, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Intune manages devices running Windows Holographic for Business, such as HoloLens, after an Edition Upgrade profile upgrades Windows Holographic to Windows Holographic for Business, with the required license from the HoloLens Commercial Suite; devices can join Microsoft Entra ID, enroll in bulk with provisioning packages, and run as a kiosk with one app or a set of apps | source: Microsoft Learn, "Use Windows Holographic devices with Microsoft Intune", updated 2025-03-17, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Zebra Mobility Extensions profiles in Intune apply to Android device administrator management, and Android Enterprise devices use OEMConfig instead; device administrator management is deprecated and no longer available for devices with Google Mobile Services; Zebra's MX APIs aren't locked down by default, and Zebra's Access Manager can restrict which apps may call them | source: Microsoft Learn, "Use and manage Zebra devices with Zebra Mobility Extensions in Microsoft Intune", updated 2024-06-27, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Intune integrates Zebra LifeGuard Over-the-Air firmware updates for Android Enterprise corporate-owned dedicated and fully managed Zebra devices; it requires Intune Plan 2 or an additional subscription and Zebra's licenses, Managed Google Play, the Mobile apps and Android FOTA permissions, devices enrolled separately with the LG OTA service, and a connector under Tenant administration, Connectors and tokens, Firmware over-the-air update, whose authorization link expires in 10 minutes | source: Microsoft Learn, "Zebra LifeGuard Over-the-Air Integration with Microsoft Intune", updated 2026-07-23, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Device</th><th>Managed as</th><th>The catch</th></tr></thead>
+                    <tbody>
+                      <tr><td>Teams Rooms</td><td>A compliant device under Conditional Access</td><td>No MFA grant on Windows, no sign-in frequency anywhere, and device code flow left open for Android</td></tr>
+                      <tr><td>HoloLens</td><td>Windows Holographic for Business</td><td>A device on plain Windows Holographic needs an Edition Upgrade profile and the Commercial Suite license first</td></tr>
+                      <tr><td>Zebra settings</td><td>OEMConfig on Android Enterprise</td><td>MX profiles are for device administrator, which is deprecated on Google Mobile Services devices</td></tr>
+                      <tr><td>Zebra firmware</td><td>LifeGuard Over-the-Air through Intune</td><td>Plan 2 or the Suite, and each device enrolled with Zebra's service as well</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Write these devices' Conditional Access policies separately.</strong> A
+                    policy written for people, with MFA and sign-in frequency, signs a meeting room out or locks it out,
+                    so the room accounts need their own policy built from the supported list.
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
           <!-- ── TOPIC: BYOD IN PRACTICE ──────────────────────────────── -->
-          <div class="topic" data-reviewed="2026-08">
+          <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
               <span class="topic-icon">📱</span>
               <span class="topic-name">BYOD <span class="acro-exp">(Bring Your Own Device)</span> in Practice — What You Can Actually Require</span>
@@ -4593,7 +4886,7 @@ Remove-PSSession $s
                 <div class="concept-title">Decide With Legal What You Are Actually Requiring, in Writing</div>
                 <div class="concept-desc">
                   BYOD goes wrong when the technical policy and the employment agreement disagree — IT quietly
-                  enrols personal phones into full management, and the first wiped personal device becomes an HR
+                  enrolls personal phones into full management, and the first wiped personal device becomes an HR
                   and legal incident. The requirement has to be co-authored: what the company can see, what it can
                   wipe, and what the employee consents to, stated plainly enough that both sides understood it
                   before enrollment.
@@ -5178,7 +5471,7 @@ Remove-PSSession $s
             </div>
           </div>
           <!-- ── TOPIC: ENDPOINT ANALYTICS & REMEDIATIONS ──────────────────────────────── -->
-          <div class="topic" data-reviewed="2026-09">
+          <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
               <span class="topic-icon">🩺</span>
               <span class="topic-name">Endpoint Analytics &amp; Proactive Remediations — Measuring and Self-Healing the Fleet</span>
@@ -5235,7 +5528,9 @@ Remove-PSSession $s
                     <tr><td>Reporting</td><td>Found vs fixed counts across the group — the proof it worked</td></tr>
                   </table>
                   <div class="concept-desc verdict">
-                    It needs the right entitlement (Windows Enterprise with an E3-or-above style license) and the
+                    Its license requirement is a Windows Enterprise E3 or E5 license for the device's users, which
+                    Microsoft 365 F3, E3 and E5 include, or Education A3 or A5, or Windows VDA; Business Premium alone
+                    is not on the list<!-- fact: Remediations require users of the devices to have Windows Enterprise E3 or E5 (included in Microsoft 365 F3, E3 or E5), Windows Education A3 or A5 (included in Microsoft 365 A3 or A5), or Windows VDA per user | source: Microsoft Learn, "Use Remediations to detect and fix support issues" (updated 4 November 2026), fetched and read | checked: 2026-11 -->. It needs the
                     right run context, and above all a pilot ring — a bad remediation is a fleet-scale change event,
                     not a small script.
                   </div>
@@ -5377,7 +5672,7 @@ Remove-PSSession $s
 </div>
 
           <!-- ── TOPIC: WINDOWS 365 & AVD ──────────────────────────────── -->
-          <div class="topic" data-reviewed="2026-09">
+          <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
               <span class="topic-icon">🖥️</span>
               <span class="topic-name">Windows 365 &amp; Azure Virtual Desktop — Cloud PC vs the Session Farm</span>
@@ -5446,7 +5741,7 @@ Remove-PSSession $s
                 <div class="concept-label">The Decision</div>
                 <div class="concept-title">Choose by Who Operates It, and How Predictable the Need Is</div>
                 <div class="concept-desc">
-                  The choice is organisational as much as technical. Want per-user desktops with the least effort and
+                  The choice is organizational as much as technical. Want per-user desktops with the least effort and
                   a predictable bill — knowledge workers, contractors, turning BYOD <span class="acro-exp">(Bring Your Own Device)</span> into managed — and Windows 365 is
                   the answer: assign a license, manage it like any Intune device. Need to squeeze cost through
                   multi-session density, run specialist or GPU <span class="acro-exp">(Graphics Processing Unit)</span> images, or absorb spiky seasonal scale, and you have
@@ -5460,6 +5755,632 @@ Remove-PSSession $s
                   Windows 365's fixed price. It is the same &ldquo;session, not a box&rdquo; idea
                   <span class="xref">Virtual Desktops — When the Endpoint Is a Session</span> frames generically, now
                   with the two Microsoft products named and priced.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── TOPIC: FSLOGIX ──────────────────────────────────────────── -->
+          <div class="topic" data-reviewed="2026-11">
+            <div class="topic-header">
+              <span class="topic-icon">🗂️</span>
+              <span class="topic-name">FSLogix — Profile Containers, ODFC, Cloud Cache &amp; Application Masking</span>
+              <span class="topic-badge">AVD • Profiles</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">Profile and ODFC containers</div>
+                <div class="concept-title">FSLogix Mounts the Profile From a Share as a Virtual Disk, So Applications Never Know It Roamed</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">FSLogix</strong> keeps a Windows user profile in a virtual hard disk, a VHD or
+                  VHDX file on an SMB <span class="acro-exp">(Server Message Block)</span> share, and mounts it at sign-in, so the profile appears where Windows expects it
+                  under C:\Users and nothing is copied to and from the network. A filter driver redirects the profile at
+                  the file-system level, which matters because many applications cannot work with a profile they can see
+                  is remote. The <strong class="c-cyan">profile container</strong> is the common case: nearly everything
+                  under the user's profile folder goes into it, and unless configured otherwise it holds the Office data
+                  too, in the same file, which is the configuration Microsoft recommends. The
+                  <strong class="c-cyan">ODFC container</strong> holds only Office data, Outlook, OneDrive, Teams,
+                  SharePoint and OneNote among it, and exists for estates that already roam profiles with something
+                  else, traditional roaming profiles or Citrix's, which must then be set to exclude that data; under most
+                  circumstances the two containers are not used together. Some data never roams: the Credentials and
+                  Protect folders are redirected to a local_ folder that is deleted at sign-out, and the identity caches
+                  behind Entra sign-in, with MSIX <span class="acro-exp">(Microsoft Installer for Windows Apps)</span> apps' nonroamable data, are deleted from the container, because roaming
+                  them is not recommended. FSLogix is not limited to virtual desktops, though that is where it earns its
+                  place: Microsoft compares the profile container to User Profile Disks and roaming profiles, which do
+                  the same job by other means.
+                  <!-- fact: FSLogix roams user data between remote session hosts, minimizes sign-in times and provides a local profile experience, eliminating the need for roaming profiles; it redirects user profiles to a storage provider by mounting them, which eliminates the delays of copying profiles to and from a network location; it uses a filter driver to virtualize and redirect the profile at the file system level so applications are unaware the profile is on the network, which matters because many applications can't work properly with a profile stored remotely; an ODFC container redirects only the Office portion of the profile, letting an organization already using an alternate profile solution enable Microsoft 365 applications in multi-session environments; under most circumstances ODFC containers are not used with profile containers simultaneously; FSLogix isn't limited to virtual desktop environments | source: Microsoft Learn, "What is FSLogix?", updated 2026-03-09, fetched and read | checked: 2026-11 -->
+                  <!-- fact: FSLogix containers are VHD(x) files; a profile container holds nearly all files and folders under C:\Users\%username% and may be compared to Microsoft User Profile Disk, roaming profiles or Citrix User Profile Management; unless otherwise configured, the profile container holds all profile and ODFC content in the same VHD(x) file, the recommended configuration; the Microsoft\Protect and Credentials folders are redirected to C:\Users\local_%username%, which is deleted during sign out, and nonroamable MSIX application data and identity data are deleted from the container at sign out, roaming identity data through RoamIdentity not being recommended; the ODFC container stores Office content, including Outlook, OneDrive, Teams, SharePoint and OneNote data, most commonly beside other roaming profile solutions, which must be configured to exclude the ODFC data; Cloud Cache isn't a container type but an optional configuration for both | source: Microsoft Learn, "Types of containers", updated 2025-08-26, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Use one profile container, with Office inside it, unless something else
+                    already roams the profile.</strong> ODFC exists to sit beside another profile product; on a new Azure
+                    Virtual Desktop estate it is a second disk to manage.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Where the containers live</div>
+                <div class="concept-title">Azure Files for Most Estates, Azure NetApp Files at Scale, and Kerberos That Must Speak AES <span class="acro-exp">(Advanced Encryption Standard)</span></div>
+                <div class="concept-desc">
+                  FSLogix containers can live on any SMB share, and for Azure Virtual Desktop Microsoft recommends
+                  <strong class="c-cyan">Azure Files</strong> for most customers: Azure-native, in every region, with
+                  locally, zone- and geo-redundant options, Standard and Premium tiers, and up to 100 TiB per share.
+                  <strong class="c-cyan">Azure NetApp Files</strong> is the enterprise-scale choice, in select regions,
+                  with Standard, Premium and Ultra tiers reaching 460,000 IOPS <span class="acro-exp">(Input/Output Operations Per Second)</span> per volume at about a millisecond, behind a
+                  minimum capacity pool of 1 TiB; Storage Spaces Direct on your own VMs <span class="acro-exp">(Virtual Machine)</span> is the self-managed third. Both
+                  Azure services work with Active Directory or Entra Domain Services, so the share is reached over
+                  Kerberos, and FSLogix's own pages carry a warning about it: the default Kerberos encryption type moves
+                  from RC4 <span class="acro-exp">(Rivest Cipher 4)</span> to AES-SHA1 with <span class="volatile" data-checked="2026-11">the April 2026 Windows Server
+                  update</span>, and shares hosting containers that have not been upgraded to AES-SHA1 may lose access,
+                  so the storage moves first. The change itself is in
+                  <span class="xref">Kerberos Authentication Flow</span>. Antivirus exclusions belong on the same list:
+                  FSLogix's services, drivers and folders, and the VHD and VHDX files on the share, or profiles mount
+                  slowly, time out or crash the service at sign-in.
+                  <!-- fact: Microsoft recommends storing FSLogix profile containers on Azure Files for most Azure Virtual Desktop customers; all FSLogix containers can be stored on SMB file shares; Azure Files is Azure-native, in all regions, with locally redundant, zone-redundant, geo-redundant and geo-zone-redundant options, Standard and Premium tiers and 100 TiB per share; Azure NetApp Files is general purpose to enterprise scale, in select regions, with Standard, Premium and Ultra tiers up to 460K IOPS per volume at about 1 ms latency and a minimum 1 TiB capacity pool; Storage Spaces Direct is self-managed; Azure Files and Azure NetApp Files support native Active Directory and Microsoft Entra Domain Services | source: Microsoft Learn, "Storage options for FSLogix profile containers in Azure Virtual Desktop", updated 2022-10-27, fetched and read | checked: 2026-11 -->
+                  <!-- fact: with the April 2026 Windows Server update the default Kerberos encryption type changes from RC4 to AES-SHA1, and file shares hosting FSLogix containers that aren't upgraded to AES-SHA1 might have access issues, so the upgrade should be completed before the update is installed; antivirus and security tools should exclude the FSLogix executables frxsvc.exe and frxccds.exe, its driver files and directories, and the container VHD and VHDX files with their lock and metadata files on the SMB share, or profile mounting is delayed or times out and the service can crash during logon | source: Microsoft Learn, "Prerequisites", updated 2026-03-09, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Storage</th><th>Fits</th></tr></thead>
+                    <tbody>
+                      <tr><td>Azure Files</td><td>Most estates, in every region, Standard or Premium</td></tr>
+                      <tr><td>Azure NetApp Files</td><td>Enterprise scale, in select regions, from a 1 TiB pool</td></tr>
+                      <tr><td>Storage Spaces Direct</td><td>A self-managed cluster on your own VMs</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Size the share for the morning sign-in, not for capacity.</strong> Every user
+                    mounts a disk at the same hour, and the IOPS at that moment decide how long sign-in takes far more than
+                    the terabytes do.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Cloud Cache</div>
+                <div class="concept-title">Cloud Cache Runs the Profile From a Local Disk and Writes It to Every Share, at a Price in I/O <span class="acro-exp">(Input/Output)</span></div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Cloud Cache</strong> is not a third container but an option on either: the
+                  session runs from a local cache under C:\ProgramData\FSLogix\Cache, and FSLogix writes the changes to
+                  every remote storage provider listed in CCDLocations while reading, or hydrating, from only one. That
+                  insulates a user from short storage problems close by, and with providers in different regions it
+                  becomes part of a business continuity plan. Microsoft is plain about the cost. The VM carries extra I/O
+                  and storage for the local cache; providers should be listed by proximity, then preference; a provider
+                  that falls behind is a sign of underperforming storage, and ping or Test-NetConnection says nothing
+                  about how a provider will perform. If every provider becomes unhealthy, the local cache keeps working and
+                  grows up to the container's maximum size, and if a read cannot be hydrated from any provider, the
+                  session hangs or the machine stops with a blue screen.
+                  <!-- fact: Cloud Cache works with profile and ODFC containers to provide resiliency and high availability, insulating users from short-term or intermittent local storage issues and, with remote storage providers in different regions, serving as part of a BCDR plan; it puts a performance and storage requirement on the VM for extra I/O and the local cache; it uses storage providers in the order of the CCDLocations entries, which should be listed by proximity then preference; only one provider is used to hydrate data but data is written to all providers; a provider behind in updates can indicate an underperforming provider, and ping or Test-NetConnection results are bad indicators of performance; the local cache is created in C:\ProgramData\FSLogix\Cache; if all providers become unhealthy the local cache continues to operate and grows up to the container's maximum size set by SizeInMBs; if a read can't be hydrated from any provider, the result is a session hang or a system crash (BSOD) | source: Microsoft Learn, "Cloud Cache Overview", updated 2025-02-10, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Reach for Cloud Cache when a storage outage costs more than the I/O.</strong>
+                    It buys resilience with every session host's own disk; for a pool in one region on healthy Azure
+                    Files, a plain profile container is the simpler and lighter design.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Rule sets and licensing</div>
+                <div class="concept-title">Rule Sets Hide Apps From Users Who Should Not See Them, and FSLogix Comes With Licenses Most Estates Already Hold</div>
+                <div class="concept-desc">
+                  FSLogix's <strong class="c-cyan">application masking</strong> uses Rule Sets, built in the FSLogix Apps
+                  Rule Editor, to hide an application, a font, a printer or other items, assigned by user, group, IP <span class="acro-exp">(Internet Protocol)</span>
+                  address and other criteria, so one gold image can serve users who are each allowed a different set of
+                  applications; Microsoft's own tutorial scans an installed Google Chrome into a Rule Set and hides it
+                  from chosen users. The entitlement comes with licenses many estates already hold: Microsoft 365 E3, E5,
+                  A3, A5, F1, F3 and Business, Windows 10 Enterprise E3 and E5 and Education A3 and A5, as Microsoft's
+                  page names them, a Remote Desktop Services client or subscriber access license, or an Azure Virtual
+                  Desktop per-user access license. It runs on
+                  Windows 10 and 11 and on Windows Server 2016 to 2025, and Microsoft asks for the latest FSLogix release
+                  before any support case is opened.
+                  <!-- fact: Application Rule Sets manage access to an application, font, printer or other items, controlled by users, groups, IP addresses and other criteria, and significantly decrease the complexity of managing large numbers of gold images | source: Microsoft Learn, "What is FSLogix?", updated 2026-03-09, fetched and read | checked: 2026-11 -->
+                  <!-- fact: the application masking tutorial uses the FSLogix Apps Rule Editor to scan an installed Google Chrome into a Rule Set of hiding rules, test the rules on the system, and assign the Rule Set so Chrome is hidden from specific users | source: Microsoft Learn, "Tutorial: Create and Implement Rule Sets (Application Masking)", updated 2023-03-31, fetched and read | checked: 2026-11 -->
+                  <!-- fact: FSLogix eligibility comes with Microsoft 365 E3/E5, A3/A5 and Student Use Benefits, F1/F3, Microsoft 365 Business, Windows 10 Enterprise E3/E5, Windows 10 Education A3/A5, an RDS CAL or SAL, or an Azure Virtual Desktop per-user access license; FSLogix operates on Windows 10, Windows 11 and Windows Server 2016, 2019, 2022 and 2025; upgrading to the latest FSLogix version is the first requirement when opening a support request | source: Microsoft Learn, "Prerequisites", updated 2026-03-09, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Hide an app with a rule set before building another image for it.</strong>
+                    Each extra image is one more thing to patch every month; a rule set is a file assigned to a group.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── TOPIC: AVD HOST POOLS ───────────────────────────────────────── -->
+          <div class="topic" data-reviewed="2026-11">
+            <div class="topic-header">
+              <span class="topic-icon">🗄️</span>
+              <span class="topic-name">Azure Virtual Desktop Host Pools — Pooled vs Personal, Load Balancing, Start VM <span class="acro-exp">(Virtual Machine)</span> on Connect &amp; Licensing</span>
+              <span class="topic-badge">AVD • Session Hosts</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">Pooled or personal</div>
+                <div class="concept-title">A Host Pool Is Pooled, With Users Spread Across Shared Hosts, or Personal, With One User to a Machine</div>
+                <div class="concept-desc">
+                  A <strong class="c-cyan">host pool</strong> is a set of Azure virtual machines registered to Azure Virtual
+                  Desktop as session hosts, all built from the same image so that every user gets the same desktop, and
+                  application groups decide what it publishes. A <strong class="c-cyan">pooled</strong> host pool
+                  load-balances sessions across its session hosts, with many users on one host at a time, for lower
+                  cost; a user who signs out may land on a different host next time, so profiles belong in FSLogix, and
+                  the hosts are updated by redeploying them from an updated image rather than patched in place. A
+                  <strong class="c-cyan">personal</strong> host pool gives each user one session host, assigned directly
+                  or to the first available host at first sign-in; the user always returns to it, profile data can stay
+                  on its OS <span class="acro-exp">(Operating System)</span> disk, and it is patched like any other Windows machine, through Windows Update or MECM <span class="acro-exp">(Microsoft Endpoint Configuration Manager)</span>. Two
+                  management approaches sit across both: session host configuration, where Azure Virtual Desktop manages
+                  the session hosts' lifecycle for you, and standard, where you create, update and scale them yourself.
+                  A host pool can also be made a validation environment, which shows service updates before they reach
+                  production.
+                  <!-- fact: a host pool is a collection of Azure virtual machines registered to Azure Virtual Desktop as session hosts, which should all be sourced from the same image; application groups control the resources published to users; personal host pools assign each session host to an individual user, directly or automatically to the first available session host, and users always have sessions on their assigned host; pooled host pools load balance user sessions to any session host, with multiple users on one host at the same time, for lower costs; personal session hosts are updated with Windows Updates, Configuration Manager or other software distribution tools, while pooled session hosts are updated by redeploying them from updated images; personal users can store profile data on the VM's OS disk, while pooled users should store it in FSLogix; the two management approaches are session host configuration, where Azure Virtual Desktop manages the session hosts' lifecycle, and standard, where you manage creating, updating and scaling them; a validation environment lets you monitor service updates before the service applies them to production | source: Microsoft Learn, "Azure Virtual Desktop terminology", updated 2024-10-01, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Choose personal for the users who cannot share, not for the ones who would
+                    rather not.</strong> Every personal desktop is a machine to patch and pay for; a pooled host with
+                    FSLogix gives most users the same desktop at a fraction of the hosts.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Load balancing</div>
+                <div class="concept-title">Breadth-First Spreads Sessions for Performance, Depth-First Fills Each Host for Cost, and Drain Mode Empties One</div>
+                <div class="concept-desc">
+                  A pooled host pool places each new session with one of two algorithms, one at a time per pool and
+                  changeable whenever you like. <strong class="c-cyan">Breadth-first</strong> spreads new sessions
+                  evenly across the session hosts, for the best experience, and needs no maximum session limit.
+                  <strong class="c-cyan">Depth-first</strong> fills one session host to its maximum session limit
+                  before starting on the next, for organizations watching cost, because fewer hosts need to be running
+                  when there are fewer users. Both send a user who already has an active or disconnected session back to
+                  that host, even one in <strong class="c-cyan">drain mode</strong>, and neither places a new session on
+                  a host in drain mode, which is how a host is emptied for maintenance. Lowering a host's limit does not
+                  disturb the sessions already on it, and Microsoft warns that when many users connect at once a host
+                  can end up above its maximum session limit. A personal host pool has no algorithm to choose: a user
+                  goes to their assigned host or, if not yet assigned, to the next available one.
+                  <!-- fact: pooled host pools use one of two load balancing algorithms at a time, changeable at any time: breadth-first distributes new user sessions evenly across session hosts to optimize session performance and doesn't require a maximum session limit, and depth-first saturates one session host at a time up to its maximum session limit, suiting cost-conscious organizations that want to scale down the session hosts powered on when there are fewer users; a user with an active or disconnected session is redirected to that session host even if drain mode is enabled, while session hosts in drain mode aren't considered for new sessions; lowering the maximum session limit doesn't affect existing sessions | source: Microsoft Learn, "Configure host pool load balancing in Azure Virtual Desktop", updated 2025-03-20, fetched and read | checked: 2026-11 -->
+                  <!-- fact: under high concurrent connection load the number of sessions created on a session host can exceed the maximum session limit; in personal host pools sessions go to the assigned session host, or if the user isn't assigned to the next available session host | source: Microsoft Learn, "Azure Virtual Desktop terminology", updated 2024-10-01, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Pick depth-first when hosts are switched off, breadth-first when they are
+                    always on.</strong> Filling hosts one at a time only saves money if the empty ones are stopped;
+                    with every host running anyway, spreading the load is free.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Start VM on Connect and autoscale</div>
+                <div class="concept-title">Start VM on Connect Powers On a Session Host When a User Arrives, and a Scaling Plan Runs the Rest</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Start VM on Connect</strong> lets users power on deallocated session hosts as
+                  they need them, so that hosts can stay off the rest of the time. In a personal host pool it starts the
+                  user's assigned host, or one that can be assigned; in a pooled one it starts a host only when none is
+                  running, and the next only when the first reaches its session limit. The price is a slower first
+                  connection while the VM boots, and Windows App tells the user what is happening; it is set per host
+                  pool, for session hosts in Azure or on Azure Local. An <strong class="c-cyan">autoscale scaling
+                  plan</strong> runs the rest. In a pooled host pool it turns session hosts on and off against capacity
+                  thresholds and the schedules you define; in a personal one it starts them on a schedule or through
+                  Start VM on Connect and deallocates or hibernates them when users sign out or disconnect, hibernation
+                  having to be enabled on the hosts first. Of its two methods, power management works in Azure and Azure
+                  Government, while dynamic autoscaling, which only pooled host pools managed through session host
+                  configuration can use, works in Azure alone.
+                  <!-- fact: Start VM on Connect reduces costs by letting end users power on session host VMs only when needed; for personal host pools it only powers on an existing session host already assigned or assignable to a user, and for pooled host pools it powers on a session host only when none are turned on, with more turned on only when the first reaches the session limit; connection time increases while the VM powers on, and Windows App and the Remote Desktop app tell the user a VM is being powered on; it is configured per host pool, for session hosts on Azure and Azure Local | source: Microsoft Learn, "Configure Start VM on Connect", updated 2026-09-01, fetched and read | checked: 2026-11 -->
+                  <!-- fact: autoscale offers two scaling methods, power management and dynamic, and a host pool uses one or the other; power management autoscaling is available in Azure and Azure Government, while dynamic autoscaling is only available in Azure and can only be used for pooled host pools with session host configuration; personal desktop autoscale with hibernation requires the hibernation feature enabled on the session hosts | source: Microsoft Learn, "Create and assign an autoscale scaling plan for Azure Virtual Desktop", updated 2026-09-01, fetched and read | checked: 2026-11 -->
+                  <!-- fact: autoscale for personal host pools starts session host VMs according to schedule or using Start VM on Connect and then deallocates or hibernates them based on the user session state, log off or disconnect, while autoscale for pooled host pools turns VMs on and off based on the capacity thresholds and schedules the customer defines | source: Microsoft Learn, "Azure Virtual Desktop terminology", updated 2024-10-01, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Pair a scaling plan with Start VM on Connect, not one instead of the
+                    other.</strong> The plan keeps hosts off outside the hours it was told about; Start VM on Connect is
+                    what lets the user who works outside them in.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Licensing</div>
+                <div class="concept-title">Every User Needs an Eligible License, and the Session Host's Operating System Decides Which</div>
+                <div class="concept-desc">
+                  Azure Virtual Desktop needs an eligible license for every user, and which one depends on the session
+                  host's operating system and on whether the users are your own. For Windows 11 or Windows 10 Enterprise,
+                  multi-session or not, an internal user is covered by Microsoft 365 E3, E5, A3, A5, F3 or Business
+                  Premium, Windows Enterprise E3 or E5, Windows Education A3 or A5, or Windows VDA per user. For Windows
+                  Server 2016 to 2025 it takes a Remote Desktop Services CAL <span class="acro-exp">(Client Access License)</span> with Software Assurance, per user or per
+                  device, or a Remote Desktop Services user subscription license. Serving external users, the customers
+                  of an application you sell, is a separate case: it needs per-user access pricing, billed through an
+                  enrolled Azure subscription, which cannot cover your own staff and is not available for Windows Server
+                  session hosts at all. Contractors and vendors working for you count as internal users.
+                  <!-- fact: you must provide an eligible license for each user that accesses Azure Virtual Desktop, depending on whether session hosts run a Windows client or Windows Server operating system and on internal or external commercial purposes; for Windows 11 and Windows 10 Enterprise and Enterprise multi-session, internal use is licensed with Microsoft 365 E3, E5, A3, A5, F3, Business Premium or Student Use Benefit, Windows Enterprise E3 or E5, Windows Education A3 or A5, or Windows VDA per user, and external use with per-user access pricing by enrolling an Azure subscription; for Windows Server 2016, 2019, 2022 and 2025, internal use requires a Remote Desktop Services CAL with Software Assurance, per user or per device, or RDS User Subscription Licenses, and external use is not supported because per-user access pricing isn't available for Windows Server; per-user access pricing can only be used for external commercial purposes; internal users include employees, students, and external vendors or contractors | source: Microsoft Learn, "Licensing Azure Virtual Desktop", updated 2025-11-07, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Session host</th><th>Your own users</th><th>External users</th></tr></thead>
+                    <tbody>
+                      <tr><td>Windows 11 or 10 Enterprise, multi-session or not</td><td>Microsoft 365 E3, E5, A3, A5, F3 or Business Premium; Windows E3, E5, A3, A5 or VDA per user</td><td>Per-user access pricing</td></tr>
+                      <tr><td>Windows Server 2016 to 2025</td><td>Remote Desktop Services CAL with Software Assurance, or a user subscription license</td><td>Not supported</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Check the session host's OS before the license count.</strong> A pool built on
+                    Windows Server needs Remote Desktop Services CALs that a Microsoft 365 E3 estate does not already own.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── TOPIC: AVD NETWORKING ───────────────────────────────────────── -->
+          <div class="topic" data-reviewed="2026-11">
+            <div class="topic-header">
+              <span class="topic-icon">🛰️</span>
+              <span class="topic-name">Azure Virtual Desktop Networking — DS Shortpath, DS Multipath, QoS <span class="acro-exp">(Quality of Service)</span> &amp; Private Link</span>
+              <span class="topic-badge">AVD • Network</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">The transport, and its new name</div>
+                <div class="concept-title">Every Session Starts as a TCP <span class="acro-exp">(Transmission Control Protocol)</span> Reverse Connection and Moves to UDP <span class="acro-exp">(User Datagram Protocol)</span> If It Can, Over What Microsoft Now Calls Direct Stream</div>
+                <div class="concept-desc">
+                  Microsoft now brands the streaming stack behind Windows 365 and Azure Virtual Desktop
+                  <strong class="c-cyan">Direct Stream</strong>, a change announced at Ignite 2026, so the features the
+                  AZ-140 study guide calls RDP <span class="acro-exp">(Remote Desktop Protocol)</span> Shortpath and RDP Multipath appear in current documentation as DS
+                  Shortpath and DS Multipath, <span class="volatile" data-checked="2026-11">with the RDP labels left in
+                  the Intune admin center and the Azure portal during the transition</span>. A connection begins with a TCP-based reverse connect transport, which works
+                  through almost any network, then tries UDP: if UDP succeeds the TCP connection is dropped, and if not,
+                  TCP carries the session. <strong class="c-cyan">DS Shortpath</strong> is that UDP transport, built on
+                  Microsoft's Universal Rate Control Protocol, which adds active monitoring of network conditions to UDP,
+                  for more consistent latency and higher throughput. On a managed network, ExpressRoute private peering
+                  or a VPN <span class="acro-exp">(Virtual Private Network)</span>, the client reaches the session host directly, either through a listener and an inbound port
+                  opened on each session host or through STUN with no inbound port at all; on a public network it
+                  connects through STUN directly or, failing that, through a TURN relay. Both public routes are
+                  generally available, in Azure and in Azure Government.
+                  <!-- fact: the streaming stack powering Windows 365 and Azure Virtual Desktop is now branded as Direct Stream, announced at Ignite 2026, and Microsoft's documentation retains RDP terminology where it still appears in the Microsoft Intune admin center and Azure portal during the transition | source: Microsoft Learn, "Azure Private Link with Azure Virtual Desktop", updated 2026-02-23, fetched and read | checked: 2026-11 -->
+                  <!-- fact: DS Shortpath establishes a UDP-based transport between Windows App or the Remote Desktop app and a session host; by default Direct Stream begins a TCP-based reverse connect transport, then tries UDP, dropping TCP if UDP succeeds and otherwise keeping TCP as the fallback; UDP offers better reliability and more consistent latency, TCP reverse connect the best compatibility; for managed networks, such as ExpressRoute private peering or a site-to-site or point-to-site VPN, connections are direct UDP with the DS Shortpath listener and an inbound port allowed on each session host, or direct UDP using STUN with no inbound ports required; for public networks, connections are direct UDP using STUN or, next in order of preference, relayed UDP using TURN; the transport is based on the Universal Rate Control Protocol, which enhances UDP with active monitoring of network conditions; DS Shortpath for public networks via STUN and TURN is generally available in Azure and Azure Government | source: Microsoft Learn, "DS Shortpath for Azure Virtual Desktop", updated 2026-10-23, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Expect UDP, plan for TCP.</strong> A session that cannot open UDP still works
+                    over the reverse connection; it only loses the latency and throughput Shortpath adds, which makes a
+                    blocked UDP path the first thing to rule out when a desktop feels slow.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Multipath and QoS</div>
+                <div class="concept-title">DS Multipath Keeps Backup Paths Ready, and QoS Marks the Packets on the Networks You Manage</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">DS Multipath</strong> needs no configuration beyond an environment that supports
+                  DS Shortpath. Interactive Connectivity Establishment discovers several routes, UDP over STUN and TURN
+                  beside redundant TCP reverse connect paths, keeps the best one active and the others on standby,
+                  switches when the active one degrades, and reconnects by itself once a lost network comes back.
+                  <strong class="c-cyan">QoS</strong> applies only to DS Shortpath on managed networks, never to the
+                  reverse connect transport: a Group Policy has session hosts insert a DSCP <span class="acro-exp">(Differentiated Services Code Point)</span> marker in their packets' IP <span class="acro-exp">(Internet Protocol)</span>
+                  headers, and the network is configured to put marked traffic in a higher-priority queue, which Microsoft
+                  strongly recommends for networks whose links span continents, where bandwidth is scarcer than on the
+                  LAN <span class="acro-exp">(Local Area Network)</span>. On a managed network the same transport can also cap each session's outbound traffic with a
+                  throttle rate.
+                  <!-- fact: DS Multipath improves session stability by monitoring multiple network paths and selecting the most reliable, with no configuration changes needed beyond supporting DS Shortpath; ICE discovers and evaluates multiple DS Shortpath routes using UDP over STUN and TURN, with redundant TCP-based reverse connect paths; backup paths remain on standby and the session switches to the next best path if the active one becomes unstable or fails; if all paths are lost the system attempts to reconnect once connectivity is restored | source: Microsoft Learn, "Use DS Multipath to improve connection reliability to Azure Virtual Desktop", updated 2026-10-23, fetched and read | checked: 2026-11 -->
+                  <!-- fact: QoS policies apply when DS Shortpath for managed networks is enabled and are not supported for the reverse connect transport; a Group Policy Object can direct session hosts to insert a DSCP marker in IP packet headers, and network devices can put marked traffic in a separate, higher-priority queue; QoS is strongly recommended for networks with links that span continents, because their bandwidth is limited compared to the LAN | source: Microsoft Learn, "Implement Quality of Service (QoS) for Azure Virtual Desktop", updated 2021-10-18, fetched and read | checked: 2026-11 -->
+                  <!-- fact: for managed networks, DS Shortpath supports QoS priority through DSCP marks and allows limiting outbound network traffic by specifying a throttle rate for each session | source: Microsoft Learn, "DS Shortpath for Azure Virtual Desktop", updated 2026-10-23, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Mark packets only where you own the network.</strong> A DSCP marker means
+                    nothing to the internet; on a managed WAN <span class="acro-exp">(Wide Area Network)</span> it is what keeps a desktop session ahead of a file copy.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Private Link</div>
+                <div class="concept-title">Private Link for Azure Virtual Desktop Takes Three Kinds of Endpoint: One Global, One per Workspace, One per Host Pool</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Azure Private Link</strong> keeps Azure Virtual Desktop's traffic on the
+                  Microsoft network: users reach the virtual network over a VPN or ExpressRoute, and private endpoints
+                  carry the service's traffic from there. The service has three workflows, each with its own
+                  sub-resource. Initial feed discovery, which finds every workspace assigned to a user, uses the global
+                  sub-resource, and only one such private endpoint can exist across an entire Azure Virtual Desktop
+                  deployment. Feed download, the connection details for a user's application groups, uses the feed
+                  sub-resource, one endpoint per workspace. Connections to host pools, from clients and from session
+                  hosts alike, use the connection sub-resource, one endpoint per host pool. A design can make every part
+                  private, or keep initial feed discovery on public routes and leave the global endpoint out.
+                  <!-- fact: Azure Private Link with Azure Virtual Desktop keeps traffic between the virtual network and the service on the Microsoft network through private endpoints, with users connecting to the virtual network over a VPN or ExpressRoute; three workflows use private endpoints: initial feed discovery, which discovers all workspaces assigned to a user, through the global sub-resource of a workspace, with only one such private endpoint for all Azure Virtual Desktop deployments; feed download through the feed sub-resource, one per workspace; and connections to host pools, for clients and session hosts, through the connection sub-resource, one per host pool; supported scenarios include all parts private, or feed download and connections private with initial feed discovery on public routes, where the global endpoint isn't required | source: Microsoft Learn, "Azure Private Link with Azure Virtual Desktop", updated 2026-02-23, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Workflow</th><th>Sub-resource</th><th>How many</th></tr></thead>
+                    <tbody>
+                      <tr><td>Initial feed discovery</td><td>global</td><td>One for the whole deployment</td></tr>
+                      <tr><td>Feed download</td><td>feed</td><td>One per workspace</td></tr>
+                      <tr><td>Connections to host pools</td><td>connection</td><td>One per host pool</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Create the global endpoint once, where every client can resolve it.</strong>
+                    It serves the whole deployment, so it belongs in the network every user's DNS <span class="acro-exp">(Domain Name System)</span> can reach.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── TOPIC: AVD APPS ─────────────────────────────────────────────── -->
+          <div class="topic" data-reviewed="2026-11">
+            <div class="topic-header">
+              <span class="topic-icon">🧩</span>
+              <span class="topic-name">Azure Virtual Desktop Apps — Application Groups, Workspaces, RemoteApp &amp; App Attach</span>
+              <span class="topic-badge">AVD • Apps</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">Application groups and workspaces</div>
+                <div class="concept-title">An Application Group Publishes a Desktop or a Set of Apps From One Host Pool, and a Workspace Makes It Visible</div>
+                <div class="concept-desc">
+                  An <strong class="c-cyan">application group</strong> controls access to a full desktop or to a chosen
+                  set of applications on the session hosts of a single host pool, and users can be assigned to many
+                  groups across many pools. A <strong class="c-cyan">desktop</strong> application group gives the whole
+                  Windows desktop, in a pooled or a personal host pool; a <strong class="c-cyan">RemoteApp</strong>
+                  application group gives only the applications published to it, and Microsoft's terminology page lists
+                  it for pooled host pools only. A pooled host pool can carry both at once, but only one desktop group
+                  beside any number of RemoteApp groups, and when a user is assigned both on the same host pool, the
+                  pool's preferred application group type decides which one they see; a user in several RemoteApp groups
+                  on one pool sees all of their applications together. Nothing appears to anyone until the group is
+                  associated with a <strong class="c-cyan">workspace</strong>, the logical grouping users actually
+                  browse, and each application group belongs to exactly one workspace.
+                  <!-- fact: an application group controls access to a full desktop or a logical grouping of applications on session hosts in a single host pool, and users can be assigned to multiple application groups across multiple host pools; a desktop application group gives the full Windows desktop and is available with pooled or personal host pools, while a RemoteApp application group gives individual published applications and is available with pooled host pools only; a pooled host pool can have both types at once, but only a single desktop application group per host pool alongside multiple RemoteApp application groups; a host pool's preferred application group type decides what users with both types on the same host pool see; users in multiple RemoteApp application groups on the same host pool get the aggregate of their applications; a workspace is a logical grouping of application groups, each application group must be associated with a workspace for users to see its resources, and an application group can only be assigned to a single workspace | source: Microsoft Learn, "Azure Virtual Desktop terminology", updated 2024-10-01, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Set the preferred type before assigning a user to both groups.</strong> A
+                    user given a desktop and RemoteApp apps on the same pool sees only one of them, and the setting, not
+                    the assignment, decides which.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">RemoteApp</div>
+                <div class="concept-title">RemoteApp Streams One Application, Installed on the Session Host or Attached to It, as if It Ran Locally</div>
+                <div class="concept-desc">
+                  Azure Virtual Desktop offers applications two ways: inside a full desktop, or one at a time with
+                  <strong class="c-cyan">RemoteApp</strong>, where each application appears on its own in Windows App.
+                  Publishing means adding applications to a RemoteApp application group that is associated with a host
+                  pool and a workspace and assigned to users. The applications are either installed locally on the
+                  session hosts, which needs at least one host powered on while they are published, or delivered
+                  dynamically with App Attach. <span class="volatile" data-checked="2026-11">Publishing works in the Azure
+                  portal and in Azure PowerShell, not in the Azure CLI <span class="acro-exp">(Command Line Interface)</span></span>, and needs at least the Desktop
+                  Virtualization Application Group Contributor role on the resource group or subscription.
+                  <!-- fact: applications are made available in Azure Virtual Desktop as part of a full desktop or as individual applications with RemoteApp, published by adding them to an application group associated with a host pool and workspace and assigned to users; RemoteApp application groups stream applications installed locally on session hosts or delivered dynamically with App Attach, presented to users as individual applications in Windows App; publishing uses the Azure portal or Azure PowerShell, not the Azure CLI; at least one session host must be powered on in the host pool; the account needs at least the Desktop Virtualization Application Group Contributor built-in RBAC role on the resource group or subscription | source: Microsoft Learn, "Publish applications with RemoteApp in Azure Virtual Desktop", updated 2026-09-01, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Publish an app on its own when users need the app, not the desktop.</strong>
+                    A RemoteApp user cannot wander a session host's Start menu; a desktop user can, and every installed
+                    tool on the image is then part of what they were given.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">App Attach</div>
+                <div class="concept-title">App Attach Mounts an Application From a Disk Image at Sign-In, So the Golden Image Stays Free of It</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">App Attach</strong> attaches applications to a user session from a package on a
+                  file share instead of installing them on session hosts or images, which keeps custom images simpler and
+                  cheaper to maintain. The applications run in containers that separate them from user data, the
+                  operating system and each other, and they reach users through RemoteApp or inside a desktop.
+                  Permissions apply per application and per user, so a desktop user sees only the App Attach
+                  applications assigned to them; one package serves many host pools, on any session host in the same
+                  Azure region; a new version arrives as a new disk image with no maintenance window, and two versions of
+                  one application can run on the same session host at once. It takes MSIX <span class="acro-exp">(Microsoft Installer for Windows Apps)</span> and MSIX bundles, Appx and
+                  Appx bundles, and App-V packages, and MSIX and Appx images can be CimFS, VHDX or VHD <span class="acro-exp">(Virtual Hard Disk)</span>, VHD not
+                  recommended and CimFS the fastest to mount.
+                  <!-- fact: App Attach dynamically attaches applications from an application package to a user session; applications aren't installed locally on session hosts or images, making custom images easier to create and reducing operational overhead and costs; applications run within containers that separate user data, the operating system and other applications; applications are delivered using RemoteApp or as part of a desktop session; permissions are applied per application per user, and desktop users only see the App Attach applications assigned to them; the same package can be used across multiple host pools; applications can run on any session host running a Windows client or supported Windows Server operating system in the same Azure region as the package; applications can be upgraded with a new disk image without a maintenance window, and users can run multiple versions of the same application concurrently on one session host; usage and health telemetry is available through Azure Log Analytics; package types are MSIX and MSIX bundle, Appx and Appx bundle, and App-V; MSIX and Appx disk images can be CimFS, VHDX or VHD, VHD not recommended, and CimFS mounts and unmounts faster than VHD and VHDX | source: Microsoft Learn, "App Attach in Azure Virtual Desktop", updated 2026-08-26, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Delivery</th><th>Where the app lives</th><th>Updating it</th></tr></thead>
+                    <tbody>
+                      <tr><td>Installed in the image</td><td>On every session host</td><td>A new image, redeployed</td></tr>
+                      <tr><td>App Attach</td><td>In a package on a file share</td><td>A new disk image, no maintenance window</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Keep the image for what everyone needs, and attach the rest.</strong> Every
+                    application baked into an image is one more reason to rebuild it; an attached one updates on its own
+                    schedule.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── TOPIC: AVD CLIENTS ──────────────────────────────────────────── -->
+          <div class="topic" data-reviewed="2026-11">
+            <div class="topic-header">
+              <span class="topic-icon">🖱️</span>
+              <span class="topic-name">Azure Virtual Desktop Clients — Windows App, Redirection, Multimedia Redirection &amp; Teams</span>
+              <span class="topic-badge">AVD • Clients</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">Windows App</div>
+                <div class="concept-title">Windows App Is One Client for Azure Virtual Desktop, Windows 365 and Dev Box, on Every Platform They Run On</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Windows App</strong> is Microsoft's client for remote Windows: it runs on Windows,
+                  macOS, iOS and iPadOS, Android and ChromeOS, in a web browser and on a Meta Quest headset, and it
+                  connects to Azure Virtual Desktop, Windows 365 Cloud PCs and Microsoft Dev Box from all of them. The
+                  exception is Remote Desktop Services, which it does not reach on Windows or in a browser; on Windows,
+                  users keep the Remote Desktop app for it. Signing in
+                  takes a work or school account from the organization; a personal Microsoft account cannot sign in at
+                  all, though a direct connection to a remote PC works without signing in on the platforms that offer it.
+                  <!-- fact: Windows App is available for Windows, macOS, iOS and iPadOS, Android and ChromeOS, web browsers and Meta Quest, and connects to Azure Virtual Desktop, Windows 365 and Microsoft Dev Box on all of them; Remote Desktop Services isn't supported from Windows App on Windows or in a web browser, and to connect to it on Windows users continue to use the Remote Desktop app; signing in requires a Microsoft work or school account provided by the administrator, a personal Microsoft account can't sign in, and remote PC connections on supported platforms work without signing in | source: Microsoft Learn, "What is Windows App?", updated 2026-07-09, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Standardize on Windows App before the first support call.</strong> One client
+                    on every platform means one set of instructions, and the Remote Desktop app stays only where Remote
+                    Desktop Services on Windows still needs it.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Redirection and DS properties</div>
+                <div class="concept-title">Redirection Shares the Local Device's Clipboard, Drives and Peripherals, and the Most Restrictive Setting Wins</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Redirection</strong> lets a remote session use what is on the user's own device,
+                  the clipboard, webcams, USB <span class="acro-exp">(Universal Serial Bus)</span> devices, printers and drives among it, over Direct Stream. On Azure Virtual
+                  Desktop an administrator sets it as <strong class="c-cyan">DS properties</strong> on the host pool,
+                  which the AZ-140 study guide calls RDP <span class="acro-exp">(Remote Desktop Protocol)</span> properties; the same behavior can be set server-side with
+                  Microsoft Intune or Group Policy, or in an .rdp file for a direct connection. Where settings disagree,
+                  the more restrictive one takes precedence wherever it is configured: a host pool that redirects the
+                  clipboard for everyone still loses it on the session hosts a policy has locked down. The same property
+                  list covers display settings and session behavior, each property written as a name, a type and a
+                  value.
+                  <!-- fact: redirection enables users to share resources and peripherals such as the clipboard, webcams, USB devices and printers between a local device and a remote session over Direct Stream; its behavior is configured by an administrator with Microsoft Intune or Group Policy server-side, in an .rdp file, or, for Azure Virtual Desktop and Remote Desktop Services, through the broker as DS properties; a more restrictive setting takes precedence wherever it's configured | source: Microsoft Learn, "Peripheral and resource redirection over Direct Stream", updated 2026-09-17, fetched and read | checked: 2026-11 -->
+                  <!-- fact: Direct Stream has properties that customize a remote session's device redirection, display settings and session behavior, set for Azure Virtual Desktop as host pool DS properties, for Remote Desktop Services on the session collection, and for remote PC connections in the .rdp file, each with a syntax such as alternate shell:s:value | source: Microsoft Learn, "Supported DS properties", updated 2026-08-11, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Treat redirection as data leaving the session.</strong> Clipboard and drive
+                    redirection are the easiest way out of a locked-down desktop, so turn them on for the users who need
+                    them rather than off for the ones who must not have them.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Multimedia redirection and Teams</div>
+                <div class="concept-title">Video and Calls Are Rendered on the Local Device, and Teams Needs SlimCore or the WebRTC Redirector to Do It</div>
+                <div class="concept-desc">
+                  Video and calls are what a remote session does worst, so both are moved to the user's device.
+                  <strong class="c-cyan">Multimedia redirection</strong> sends the video bitstream of a web page's
+                  embedded video to the local device to decode and render in place, and offloads calls in WebRTC-based
+                  calling apps so that audio travels between the device and the telephony server. Teams has its own
+                  optimization, which redirects calls and meetings to the local device through one of two components:
+                  <strong class="c-cyan">SlimCore</strong>, the newer architecture, or the
+                  <strong class="c-cyan">WebRTC Redirector Service</strong>, which the new Teams should keep installed as
+                  a fallback for users who roam to devices that cannot use SlimCore. Session hosts must run Windows 10 or
+                  11 Enterprise, multi-session or not, and N and KN editions are not supported. Classic Teams in VDI <span class="acro-exp">(Virtual Desktop Infrastructure)</span>
+                  environments reached end of support on 1 October 2026 and
+                  <span class="volatile" data-checked="2026-11">reaches end of availability on 1 April 2027</span>, after
+                  which only the new Teams remains.
+                  <!-- fact: multimedia redirection redirects video playback and calls from Azure Virtual Desktop, Windows 365 or Microsoft Dev Box to the local device: video playback redirection sends the bitstream of embedded web video to the local device to decode and render in place, and call redirection offloads WebRTC-based calls so the connection runs between the local device and the telephony app server | source: Microsoft Learn, "Multimedia redirection for video playback and calls in a remote session", updated 2026-11-11, fetched and read | checked: 2026-11 -->
+                  <!-- fact: with media optimizations, Teams on Azure Virtual Desktop redirects calling and meeting functionality to the local device using either SlimCore or the WebRTC Redirector Service; new Teams can use either, and should also have the WebRTC Redirector Service installed so users can fall back to WebRTC when roaming to devices that don't support the new architecture, while classic Teams uses the WebRTC Redirector Service; session hosts must run Windows 10 or 11 multi-session or Enterprise, and N or KN SKUs aren't supported; for the classic Teams app in VDI environments on Windows-based endpoints such as Azure Virtual Desktop, end of support is October 1, 2026 and end of availability is April 1, 2027 | source: Microsoft Learn, "Use Microsoft Teams on Azure Virtual Desktop", updated 2026-06-18, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Test a call from the device users actually own.</strong> Optimization depends
+                    on the client and its platform, so a call that works from a managed laptop can fall back to the
+                    session host's own media path on a tablet.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── TOPIC: AVD IMAGES ───────────────────────────────────────────── -->
+          <div class="topic" data-reviewed="2026-11">
+            <div class="topic-header">
+              <span class="topic-icon">💿</span>
+              <span class="topic-name">Azure Virtual Desktop Images — VM <span class="acro-exp">(Virtual Machine)</span> Image Builder, Custom Image Templates &amp; Azure Compute Gallery</span>
+              <span class="topic-badge">AVD • Images</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">VM Image Builder</div>
+                <div class="concept-title">VM Image Builder Is Packer Run as a Service: Describe the Image, Submit It, and Azure Builds and Distributes It</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Azure VM Image Builder</strong> turns a golden image from a machine built by
+                  hand into a configuration: you describe the image, submit it to the service, and the service builds it
+                  and distributes it. It is built on HashiCorp Packer, the tool <span class="xref">Golden Images as Code —
+                  Packer, and Versioning What You Deploy</span> teaches, so existing scripts, commands and processes
+                  carry over. A build starts from a Windows or Linux image in Azure Marketplace or from an existing
+                  custom image, adds your customizations, and sends the result to Azure Compute Gallery, formerly the
+                  Shared Image Gallery, as a managed image, or as a VHD <span class="acro-exp">(Virtual Hard Disk)</span>; configurations for Azure Virtual Desktop are
+                  among its uses. Building and storing images costs compute, networking and storage, much as building
+                  one by hand would, and the image template it keeps afterwards costs a little storage until it is
+                  deleted.
+                  <!-- fact: with Azure VM Image Builder you create a configuration that describes your image and submit it to the service, where the image is built and then distributed; existing image customization pipelines can migrate while continuing to use existing scripts, commands and processes; configurations can build images for Azure Virtual Desktop; builds start from Windows or Linux images in Azure Marketplace or existing custom images, and results can be hosted in Azure Compute Gallery (formerly Shared Image Gallery), as managed images or as VHDs; VM Image Builder is built on HashiCorp Packer; building and storing images incurs compute, networking and storage costs similar to creating custom images manually, and the kept image template incurs a small storage cost until deleted | source: Microsoft Learn, "Azure VM Image Builder overview", updated 2026-05-19, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Keep the image a build, not a machine someone remembers.</strong> An image
+                    that comes from a template can be rebuilt the day a patch lands; one captured from a VM someone
+                    configured by hand can only be captured again.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Custom image templates</div>
+                <div class="concept-title">Azure Virtual Desktop's Custom Image Templates Put Image Builder Behind a Form, With the Usual Session Host Settings Built In</div>
+                <div class="concept-desc">
+                  Azure Virtual Desktop wraps Image Builder in <strong class="c-cyan">custom image templates</strong>: a
+                  JSON <span class="acro-exp">(JavaScript Object Notation)</span> template of a source image, distribution targets, build properties and customizations, which
+                  Image Builder turns into the image session hosts are created from, generalizing it with Sysprep along
+                  the way. The source can be a supported Marketplace image, an image already in Azure Compute Gallery, a
+                  managed image or another template. Built-in scripts cover what session hosts usually need: language
+                  packs and the default language, time zone redirection, FSLogix with its profile container, DS Shortpath
+                  for managed networks, screen capture protection, Teams optimizations with the WebRTC Redirector
+                  Service, session timeouts, Microsoft Office applications and Windows Updates, and your own scripts can
+                  join them from any publicly reachable location. The build runs as a user-assigned managed identity,
+                  which creates its staging resources in your subscription, and needs a duration long enough for every
+                  script to finish.
+                  <!-- fact: custom image templates in Azure Virtual Desktop are built on Azure Image Builder and tailored for Azure Virtual Desktop; a custom image template is a JSON file of source image, distribution targets, build properties and customizations, which Azure Image Builder uses to create a custom image for session hosts, generalizing the image with sysprep; images can be stored in Azure Compute Gallery or as a managed image or both; the source image can come from Azure Marketplace, an existing Azure Compute Gallery shared image, an existing managed image or an existing custom image template; built-in scripts include installing language packs, setting the default language, enabling time zone redirection, installing FSLogix and configuring Profile Container, enabling DS Shortpath for managed networks, enabling screen capture protection, configuring Teams optimizations including the WebRTC redirector service, configuring session timeouts, adding or removing Microsoft Office applications and applying Windows Updates; custom scripts must be hosted at a publicly available location; a build duration must allow scripts to complete; Azure Image Builder uses a user-assigned managed identity to create resources in the subscription | source: Microsoft Learn, "Custom image templates in Azure Virtual Desktop", updated 2024-05-29, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Put the session host settings in the template, not in a runbook.</strong>
+                    Every built-in script is a step that would otherwise be done by hand on a new host and forgotten on
+                    the next one.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Azure Compute Gallery</div>
+                <div class="concept-title">Azure Compute Gallery Versions and Replicates Images, but Is Itself Regional, So Disaster Recovery Wants Two</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Azure Compute Gallery</strong> gives images, and applications, structure:
+                  versioning and grouping, replication to other regions with replicas in each to scale deployments,
+                  zone-redundant storage where the region has zones, premium storage on locally redundant storage, and
+                  sharing that runs from particular users, service principals and groups to other subscriptions, other
+                  tenants and the community. The gallery itself is not a global resource, so Microsoft's practice for
+                  disaster recovery is at least two galleries in separate regions. It also holds VM applications, which
+                  keep applications out of the image: an image with applications baked in has to be republished every
+                  time one of them changes.
+                  <!-- fact: Azure Compute Gallery provides global replication, versioning and grouping of resources, highly available resources with zone-redundant storage in regions with availability zones, premium storage support with LRS, sharing to the community, across subscriptions and between tenants, and scaling deployments with resource replicas in each region; sharing can be limited to particular users, service principals or groups; the Azure Compute Gallery service isn't a global resource, and for disaster recovery the best practice is at least two galleries in separate regions; VM applications separate application installation from VM images, so a new image isn't needed for every application change | source: Microsoft Learn, "Store and share resources in Azure Compute Gallery", updated 2023-09-20, fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Need</th><th>Reach for</th></tr></thead>
+                    <tbody>
+                      <tr><td>A repeatable image build</td><td>VM Image Builder</td></tr>
+                      <tr><td>The same build with Azure Virtual Desktop's usual settings</td><td>A custom image template</td></tr>
+                      <tr><td>Versions, replication and sharing</td><td>Azure Compute Gallery</td></tr>
+                      <tr><td>An image that survives losing a region</td><td>Two galleries, in two regions</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Version every image and keep the previous one.</strong> A pooled host pool is
+                    rebuilt from its image, so the fastest rollback after a bad update is redeploying from the last
+                    version that worked.
+                  </div>
                 </div>
               </div>
             </div>

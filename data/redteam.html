@@ -671,7 +671,7 @@
               </div>
             </div>
           </div>
-<div class="topic" data-reviewed="2026-07">
+<div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
               <span class="topic-icon">🎯</span>
               <span class="topic-name">Nuclei — Templated Vulnerability Scanning</span>
@@ -713,7 +713,7 @@
                       <tr><td>A template that only reads</td><td>Ordinary traffic, one request per check — the intended case</td></tr>
                       <tr><td>A template that writes, uploads or executes to prove a finding</td><td>A real change on a production system, made by a scan you thought was passive</td></tr>
                       <tr><td>A match on a version banner</td><td>A finding that may be a false positive, because banners lie and backports exist</td></tr>
-                      <tr><td>Several thousand requests in a burst</td><td>The same detection profile as any other scanner, plus a recognisable ordering</td></tr>
+                      <tr><td>Several thousand requests in a burst</td><td>The same detection profile as any other scanner, plus a recognizable ordering</td></tr>
                     </tbody>
                   </table>
                   <div class="concept-desc verdict">
@@ -1079,7 +1079,7 @@ msf&gt; sessions -i <span class="num">1</span>              <span class="com"># 
               </div>
             </div>
           </div>
-<div class="topic" data-reviewed="2026-08">
+<div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
               <span class="topic-icon">🔓</span>
               <span class="topic-name">Mimikatz — Credential Extraction</span>
@@ -1129,7 +1129,7 @@ msf&gt; sessions -i <span class="num">1</span>              <span class="com"># 
                     <tr><td>Local administrator on the host</td><td>Least privilege, and separate admin accounts per tier &mdash; the single biggest lever</td></tr>
                     <tr><td><code>SeDebugPrivilege</code></td><td>Restrict the privilege by policy; it is not needed by ordinary applications</td></tr>
                     <tr><td>LSASS readable</td><td><strong>Credential Guard</strong> moves secrets into VBS <span class="acro-exp">(Virtualization-Based Security)</span>; <strong>RunAsPPL</strong> makes LSASS protected</td></tr>
-                    <tr><td>The binary or its technique runs</td><td>Application control (WDAC / AppLocker). Note that the technique outlives the binary</td></tr>
+                    <tr><td>The binary or its technique runs</td><td>Application control (App Control for Business, formerly WDAC, or AppLocker). Note that the technique outlives the binary</td></tr>
                     <tr><td>Cached credentials worth taking</td><td>Reduce <code>CachedLogonsCount</code>; do not log domain admins into workstations</td></tr>
                   </table>
                   <div class="concept-desc verdict">
@@ -1362,7 +1362,7 @@ msf&gt; sessions -i <span class="num">1</span>              <span class="com"># 
             </div>
           </div>
 
-          <div class="topic" data-reviewed="2026-09">
+          <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
               <span class="topic-icon">⚔️</span>
               <span class="topic-name">Cobalt Strike — The Commercial Standard</span>
@@ -1404,7 +1404,7 @@ msf&gt; sessions -i <span class="num">1</span>              <span class="com"># 
                   that already runs — a phish payload, an exploited service, a stolen credential
                   used for remote execution — and then it has to get out. Both halves can be denied
                   separately, which is why they are worth separating. Application control
-                  (WDAC or AppLocker in enforce mode) denies the loader without knowing
+                  (App Control for Business, formerly WDAC, or AppLocker in enforce mode) denies the loader without knowing
                   anything about Beacon; an authenticated egress proxy with category allowlisting
                   denies the channel without inspecting a single packet, because a stock profile
                   makes a direct outbound connection that simply has nowhere to go.
@@ -2139,7 +2139,7 @@ msf&gt; sessions -i <span class="num">1</span>              <span class="com"># 
             </div>
           </div>
 
-          <div class="topic" data-reviewed="2026-09">
+          <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
               <span class="topic-icon">🪛</span>
               <span class="topic-name">Living off the Land — LOLBAS &amp; GTFOBins</span>
@@ -2188,7 +2188,7 @@ msf&gt; sessions -i <span class="num">1</span>              <span class="com"># 
                 <div class="dw">
                   <table class="ref-table">
                     <tr><th>Why the usual controls miss</th><th>What works instead</th></tr>
-                    <tr><td>The binary is signed by the vendor</td><td>Application control by <em>policy</em> &mdash; WDAC <span class="acro-exp">(Windows Defender Application Control)</span> or AppLocker rules that allow a binary only where it belongs</td></tr>
+                    <tr><td>The binary is signed by the vendor</td><td>Application control by <em>policy</em> &mdash; App Control for Business (formerly WDAC) or AppLocker rules that allow a binary only where it belongs</td></tr>
                     <tr><td>It is legitimately used elsewhere</td><td>Behavioral detection: the parent process and the arguments, not the image name</td></tr>
                     <tr><td>Nothing is written to disk</td><td>Command-line auditing (4688) and script block logging (4104). Without those there is no evidence</td></tr>
                     <tr><td>On Linux, it is a <code>sudo</code> rule</td><td>GTFOBins is a list of what your <code>sudoers</code> file actually grants. Read it against your own file</td></tr>
@@ -2206,7 +2206,7 @@ msf&gt; sessions -i <span class="num">1</span>              <span class="com"># 
               </div>
             </div>
           </div>
-<div class="topic" data-reviewed="2026-09">
+<div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
               <span class="topic-icon">🧗</span>
               <span class="topic-name">Privilege Escalation Scanners — PEAS &amp; PowerUp</span>
@@ -2246,7 +2246,7 @@ msf&gt; sessions -i <span class="num">1</span>              <span class="com"># 
                   makes these scanners the first thing run after a foothold. The second half is
                   where it can be denied: PEAS is an unsigned binary or script that has to be
                   written to disk and executed. Application control in enforce mode
-                  (WDAC or
+                  (App Control for Business, formerly WDAC, or
                   AppLocker with a script rule) refuses it outright, and PowerShell constrained
                   language mode removes PowerUp's ability to do anything useful even when it runs.
                   On Linux the equivalents are a <code>noexec</code> mount on the writable paths
@@ -2270,7 +2270,7 @@ msf&gt; sessions -i <span class="num">1</span>              <span class="com"># 
             </div>
           </div>
 
-          <div class="topic" data-reviewed="2026-09">
+          <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
               <span class="topic-icon">🌉</span>
               <span class="topic-name">Pivoting &amp; Tunneling — Chisel, ligolo-ng &amp; proxychains</span>
@@ -2327,7 +2327,7 @@ msf&gt; sessions -i <span class="num">1</span>              <span class="com"># 
                 <div class="concept-desc verdict">
                   <strong class="c-cyan">The value of a pivot is decided by where the foothold
                   sits, not by which tunneller you picked.</strong> A jump box with routes
-                  everywhere makes any tunnelling tool sufficient; a segmented workstation VLAN <span class="acro-exp">(Virtual Local Area Network)</span> makes the best one
+                  everywhere makes any tunneling tool sufficient; a segmented workstation VLAN <span class="acro-exp">(Virtual Local Area Network)</span> makes the best one
                   worthless. That is the finding to write — not "the operator pivoted", but which
                   segmentation boundary was missing between the two hosts. See
                   <span class="xref">Network Security Architecture — Segmentation, DMZ &amp; Egress Filtering</span>.
@@ -2585,7 +2585,7 @@ msf&gt; sessions -i <span class="num">1</span>              <span class="com"># 
             </div>
           </div>
 
-          <div class="topic" data-reviewed="2026-08">
+          <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
               <span class="topic-icon">🎭</span>
               <span class="topic-name">Cloud Credential Attacks &amp; the Purple-Team Bridge</span>
@@ -2602,9 +2602,11 @@ msf&gt; sessions -i <span class="num">1</span>              <span class="com"># 
                   as nobody rotates it, and the work after stealing it is keeping your grip on the
                   machine you stole it from. A cloud credential is the opposite object. It is a token
                   with <strong class="c-amber">an expiry stamped inside it</strong> —
-                  <span class="volatile" data-checked="2026-09">an hour by default for an instance
-                  role, up to twelve for an assumed session</span> — and it is not bound to the host at
-                  all. Two instincts carried over from the on-prem chain are therefore backwards:
+                  <span class="volatile" data-checked="2026-11">an hour by default for an assumed role
+                  session and up to twelve if the role allows it, while an instance role's credentials are
+                  rotated automatically, the next set issued at least five minutes before the last
+                  expires</span> — and it is not bound to the host at all.
+                  <!-- fact: role sessions from AssumeRole default to 1 hour, from 15 minutes up to the role's maximum session duration setting, which can be 1 to 12 hours; role chaining is limited to one hour; Amazon EC2 IAM role credentials are not subject to the role's maximum session duration; instance role credentials are temporary and rotated automatically, with new credentials available at least five minutes before the old expire | source: AWS IAM User Guide, "Methods to assume a role", and the Amazon EC2 User Guide's page on instance metadata security credentials, fetched and read | checked: 2026-11 --> Two instincts carried over from the on-prem chain are therefore backwards:
                   there is nothing worth persisting <em>on the box</em>, because the box was never the
                   asset; and the operator is not settling in, they are <strong class="c-red">racing a
                   clock</strong>.
@@ -2912,7 +2914,7 @@ msf&gt; sessions -i <span class="num">1</span>              <span class="com"># 
           </div>
 
           <!-- ── TOPIC: LATERAL MOVEMENT AS A DECISION ──────────────────────────────── -->
-          <div class="topic" data-reviewed="2026-08">
+          <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
               <span class="topic-icon">♟️</span>
               <span class="topic-name">Lateral Movement as a Decision, Not a Technique</span>
@@ -2962,7 +2964,7 @@ msf&gt; sessions -i <span class="num">1</span>              <span class="com"># 
                     <tr><td>Pass-the-hash / remote exec</td><td>Anomalous auth; new admin logon to a host</td></tr>
                     <tr><td>Kerberoasting a path forward</td><td>Service-ticket requests with weak encryption</td></tr>
                     <tr><td>Reusing an admin's live session</td><td>Quietest — no new credential, no new logon</td></tr>
-                    <tr><td>Tunnelling to reach a segment</td><td>Unusual internal connections; a proxy where none belongs</td></tr>
+                    <tr><td>Tunneling to reach a segment</td><td>Unusual internal connections; a proxy where none belongs</td></tr>
                   </table>
                   <div class="concept-desc verdict">
                     Note the quietest option is usually <em>not</em> a tool at all — it is reusing access that

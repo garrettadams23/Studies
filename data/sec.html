@@ -1094,7 +1094,7 @@
           <tr><td style="color:var(--cyan)">Software Deployment</td><td>Push MSI <span class="acro-exp">(Microsoft Installer)</span> packages to all machines in an OU</td></tr>
           <tr><td style="color:var(--cyan)">Script Execution</td><td>Run logon/logoff scripts; restrict PowerShell</td></tr>
           <tr><td style="color:var(--cyan)">Security Settings</td><td>Disable guest, rename Administrator, firewall rules</td></tr>
-          <tr><td style="color:var(--cyan)">AppLocker / WDAC <span class="acro-exp">(Windows Defender Application Control)</span></td><td>An allowlist of which executables may run — everything unlisted is blocked</td></tr>
+          <tr><td style="color:var(--cyan)">AppLocker / App Control for Business (formerly WDAC)<!-- fact: Microsoft's page names the feature App Control for Business, previously called Windows Defender Application Control | source: Microsoft Learn, "App Control for Business", fetched and read | checked: 2026-11 --></td><td>An allowlist of which executables may run — everything unlisted is blocked</td></tr>
         </table>
 
         <div class="concept-desc verdict">
@@ -1513,6 +1513,34 @@ entered = <span class="str">"my_secure_pass"</span>
           rejections where the opposite holds. A biometric is also an identifier, not a secret, and it cannot
           be changed after a breach. That is why the strong designs, passkeys among them, match it on the
           device and send only a cryptographic proof.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Entra's own methods</div>
+      <div class="concept-title">Certificate-Based Authentication Without AD FS <span class="acro-exp">(Active Directory Federation Services)</span>, and a Campaign That Nudges People Off Weak MFA</div>
+      <div class="concept-desc">
+        Two Microsoft Entra features turn this topic's ranking into settings. Certificate-based authentication
+        lets users sign in with an X.509 certificate from your own PKI <span class="acro-exp">(Public Key Infrastructure)</span> directly against Entra ID, where it once
+        needed a federated AD FS farm. It is phishing resistant, and the feature itself is free, needing no paid
+        edition of Entra ID, though Microsoft notes that enforcing MFA through Conditional Access does. The
+        administrator decides which certificates count as single-factor and which as multifactor, by issuer or
+        policy OID, and maps certificate fields to user attributes to find the account. A registration campaign
+        moves people up the table: after an interactive sign-in with MFA, targeted users are prompted to set up
+        a passkey or the Microsoft Authenticator app, one of the two at a time across the whole tenant, with users
+        and groups included or excluded. Left Microsoft managed, Microsoft picks the method and the snooze rules,
+        and its Authenticator campaign targets people still using text messages or voice calls; enabled, the
+        administrator picks them, with up to fourteen days of snoozing. A passkey campaign needs the passkey
+        method enabled with self-service setup allowed, and an Authenticator campaign skips users whose
+        Authenticator mode is set to passwordless.
+        <!-- fact: Microsoft Entra certificate-based authentication lets users authenticate directly with X.509 certificates against Entra ID without federated AD FS, is phishing-resistant, is a free feature needing no paid edition of Entra ID, while MFA through Conditional Access requires a licensed edition; it maps certificate fields to user attributes through certificate username bindings, and lets administrators define by issuer or policy OID which certificates are single-factor or multifactor, working with Conditional Access and authentication strengths | source: Microsoft Learn, "Microsoft Entra CBA Overview", updated 2025-03-04, fetched and read | checked: 2026-11 -->
+        <!-- fact: A registration campaign prompts users during an interactive sign-in with MFA to set up a passkey (FIDO2) or Microsoft Authenticator push notifications, targeting one authentication method at a time, not both in the same tenant, with users or groups included or excluded; in the Microsoft managed state Microsoft selects the method and settings, and its Authenticator campaign targets users who perform MFA by voice call or SMS; in the Enabled state the administrator selects the method, 0 to 14 days allowed to snooze and limited snoozes; a passkey campaign needs the passkey (FIDO2) method enabled with Allow self-service setup; an Authenticator campaign needs Authenticator enabled with authentication mode Any or Push, and users whose mode is Passwordless aren't eligible | source: Microsoft Learn, "Run a Registration Campaign to Set Up a Passkey or Microsoft Authenticator", updated 2026-09-15, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc verdict">
+          <strong class="c-amber">A campaign only helps if the old method is retired after it.</strong> Nudging
+          people to a passkey leaves text-message codes working beside it until the authentication methods policy
+          turns them off, and an attacker uses whichever method is weakest.
         </div>
       </div>
     </div>
@@ -2500,6 +2528,170 @@ alert tcp any any -&gt; any 80 (msg:"Possible SQLi";
           enforcement point with no decision behind it is a gateway with a new name, and a decision made once
           at login and never revisited is a VPN with better branding. Ask any product which of the three boxes
           it is, and where the other two come from.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── TOPIC: MICROSOFT SECURITY FRAMEWORKS ─────────────────────── -->
+<div class="topic" data-reviewed="2026-11">
+  <div class="topic-header">
+    <span class="topic-icon">🗺️</span>
+    <span class="topic-name">Microsoft's Security Frameworks — MCRA, the Cloud Security Benchmark &amp; the Security Adoption Framework</span>
+    <span class="topic-badge">SEC • Frameworks</span>
+    <span class="topic-chev">▶</span>
+  </div>
+  <div class="topic-body">
+    <div class="concept-card">
+      <div class="concept-label">Security Adoption Framework</div>
+      <div class="concept-title">Microsoft's Security Adoption Framework Starts From a Business Outcome and Works Down to a Product, With Zero Trust at Every Layer</div>
+      <div class="concept-desc">
+        In November 2026 Microsoft published the <strong class="c-cyan">Microsoft Security Adoption Framework</strong>,
+        SAF, which it describes as a practical operating model for turning business priorities, risk and Zero Trust
+        principles into coordinated action. Four components connect. Business scenarios name the outcome the business
+        wants, such as adopting AI <span class="acro-exp">(Artificial Intelligence)</span> rapidly and securely, or letting people work securely from anywhere. Security
+        disciplines organize the work that manages risk, in three kinds: planning and oversight, technical strategy, and
+        operations. Technologies are what must be protected: identity, endpoints, data, applications, infrastructure,
+        network and AI. Technical solutions turn the requirements into implementation on real products. The components
+        are not a sequence: a program can start from strategy, from an urgent risk, from one initiative, or from a
+        standard it has to meet. SAF builds on guidance that already existed rather than replacing it: the CISO <span class="acro-exp">(Chief Information Security Officer)</span> workshop,
+        the MCRA, the privileged access guidance and the incident-response playbooks are integrated into it, while the
+        Security Development Lifecycle, the Zero Trust assessment and the Zero Trust Workshop complement it.
+        <!-- fact: the Microsoft Security Adoption Framework (SAF) is a practical operating model for turning business priorities, risk, and Zero Trust principles into coordinated action; its four components are business scenarios, security disciplines, technologies (identities, endpoints, applications, data, infrastructure, networks, and AI) and technical solutions; SAF isn't used in a fixed sequence, with starting points including strategy and transformation, a priority risk or problem, a business or technology initiative, a security standard or framework, and current AI security priorities; SAF builds on established Microsoft security guidance rather than replacing it | source: Microsoft Learn, "Microsoft Security Adoption Framework (SAF)", updated 2026-11-06, fetched and read | checked: 2026-11 -->
+        <!-- fact: the CISO workshop, the Microsoft Cybersecurity Reference Architectures (MCRA), the Immutable Laws of Security, the privileged access guidance and the incident-response playbooks are integrated components of SAF; the Microsoft Security Development Lifecycle and the Zero Trust assessment complement SAF; the Zero Trust Workshop is a SAF-aligned experience; the relationships aren't compliance mappings or statements of equivalence | source: Microsoft Learn, "How existing security guidance fits into SAF", updated 2026-11-06, fetched and read | checked: 2026-11 -->
+        <!-- fact: security disciplines in SAF fall into three categories, planning and oversight, technical strategy, and operational | source: Microsoft Learn, "Overview - security disciplines", updated 2026-11-04, fetched and read | checked: 2026-11 -->
+        <!-- fact: SAF's common business scenarios are to rapidly and securely adopt AI including protecting data, to let people do their job securely from anywhere, to minimize business damage from security incidents, to identify and protect critical business assets, and to continuously improve security posture and compliance | source: Microsoft Learn, "Adoption - business scenarios", updated 2026-11-04, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Component</th><th>The question it answers</th><th>Whose focus it is</th></tr></thead>
+          <tbody>
+            <tr><td>Business scenarios</td><td>What outcome does the business need, and what risk stands in the way?</td><td>Business leaders and risk owners</td></tr>
+            <tr><td>Security disciplines</td><td>Who does the security work, and how is it governed?</td><td>Security teams</td></tr>
+            <tr><td>Technologies</td><td>What has to be protected?</td><td>Technology and product teams</td></tr>
+            <tr><td>Technical solutions</td><td>Which products implement it, and how do they run?</td><td>Technology and product teams</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Start from the outcome the business will pay for, not the product already bought.</strong>
+          A security program that begins at the technical solution can only report what it deployed; one that begins at a
+          business scenario can say what risk went down, which is the question the people funding it will ask.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Zero Trust adoption</div>
+      <div class="concept-title">The Zero Trust Adoption Framework Borrowed the Cloud Adoption Framework's Phases and Changed What Scales</div>
+      <div class="concept-desc">
+        Before SAF, Microsoft answered customers who asked where its Zero Trust adoption framework was with a page by that
+        name, last reviewed in May 2025, <span class="volatile" data-checked="2026-11">which SC-100's study guide, skills
+        measured as of 21 October 2026, still names</span>. It reuses the Cloud Adoption Framework's lifecycle, adapted:
+        define strategy, plan, ready, adopt, govern and manage. What changes is the motion. The Cloud Adoption Framework
+        repeats one process for each app brought into the estate; Zero Trust adoption scales in two dimensions, one piece
+        of the architecture, such as data protection, taken across the whole estate, then the next piece, quick wins and
+        foundations first. It organizes the work as five business scenarios, each in four implementation stages, with
+        slides and a workbook for reporting progress to business leaders. <span class="volatile" data-checked="2026-11">The
+        address of the Zero Trust Rapid Modernization Plan, RaMP, now opens SAF's page on technologies.</span>
+        <!-- fact: the Zero Trust adoption guidance answers customers familiar with the Cloud Adoption Framework for Azure who asked where the Zero Trust adoption framework is; the Cloud Adoption Framework's scale motion is repeating its process for each app, while Zero Trust adoption scales in two dimensions, taking a piece of the architecture such as data protection across the entire digital estate and repeating with each additional piece, starting with quick wins and foundational pieces; it uses the Cloud Adoption Framework's lifecycle phases adapted for Zero Trust: define strategy, plan, ready, adopt, govern and manage; its business scenarios are rapidly modernize your security posture, secure remote and hybrid work, identify and protect sensitive business data, prevent or reduce business damage from a breach, and meet regulatory and compliance requirements, each implemented over four implementation stages, with a PowerPoint progress deck and an Excel workbook | source: Microsoft Learn, "Zero Trust adoption framework overview", updated 2025-05-05, fetched and read | checked: 2026-11 -->
+        <!-- fact: the address learn.microsoft.com/security/zero-trust/zero-trust-ramp-overview redirected to /security/zero-trust/deploy/overview, titled "Technologies in the Security Adoption Framework", whose h1 is "Technologies" | source: Microsoft Learn, "Technologies", updated 2026-11-09, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Zero Trust adoption framework, 2025</th><th>Security Adoption Framework, 2026</th></tr></thead>
+          <tbody>
+            <tr><td>Rapidly modernize your security posture</td><td>Continuously improve security posture and compliance</td></tr>
+            <tr><td>Secure remote and hybrid work</td><td>Let people do their job securely from anywhere</td></tr>
+            <tr><td>Identify and protect sensitive business data</td><td>Identify and protect critical business assets</td></tr>
+            <tr><td>Prevent or reduce business damage from a breach</td><td>Minimize business damage from security incidents</td></tr>
+            <tr><td>Meet regulatory and compliance requirements</td><td>Folded into the posture scenario above</td></tr>
+            <tr><td>No scenario</td><td>Rapidly and securely adopt AI, including protecting data</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc">
+          The rows are this site's pairing of two lists, not Microsoft's; Microsoft says its own relationships between
+          guidance are reading paths, not statements of equivalence.
+        </div>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Take one protection across the whole estate before starting the next.</strong> An
+          estate with every control deployed in one corner is not Zero Trust anywhere; one control everywhere is a
+          boundary an attacker meets wherever they land.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">MCRA</div>
+      <div class="concept-title">The MCRA Is a Set of Reference Architectures: a Target State to Copy, and a Checklist of What You Already Own</div>
+      <div class="concept-desc">
+        The <strong class="c-cyan">Microsoft Cybersecurity Reference Architectures</strong>, the MCRA, are a set of
+        technical architectures for Zero Trust adoption and security modernization across what Microsoft calls the
+        hybrid of everything: legacy IT, multicloud, OT and IoT <span class="acro-exp">(Internet of Things)</span>, and AI, drawing on open standards, Microsoft's own products
+        and other vendors' technology. They cover Microsoft's security capabilities, Zero Trust user
+        access, security operations, operational technology, multicloud and cross-platform capabilities, coverage of the
+        attack chain, infrastructure and development security, and the organizational functions of security, beside
+        antipatterns, threat trends and mappings of the capabilities to Zero Trust standards and roles.
+        <span class="volatile" data-checked="2026-11">The latest version, published in June 2026, added Microsoft Agent
+        365 and Microsoft Foundry.</span> In SAF, the MCRA belongs to the security architecture discipline. Microsoft
+        names its uses: a starting template for a target state; a comparison reference against what you own, since
+        organizations often find technology they did not know they had; and a learning tool, with a short description and
+        a documentation link on each capability in presentation mode.
+        <!-- fact: the MCRA provides technical architectures for Zero Trust security adoption and modernization, capturing the end-to-end security journey for the hybrid of everything technology estate across legacy IT, multicloud, OT/IoT, AI and more, using open standards, Microsoft's security solutions and third-party security technologies; the latest version was published in June 2026, changing from the April 2025 version, and added Microsoft Agent 365 and Microsoft Foundry; MCRA includes antipatterns and best practices, threat trends and attack patterns, Zero Trust adoption guidance and mappings of Microsoft capabilities to Zero Trust standards and roles; its diagrams cover Microsoft cybersecurity capabilities, Zero Trust user access, security operations, operational technology, multicloud and cross-platform capabilities, attack chain coverage, infrastructure and development security, and security organizational functions; it is used as a starting template for a security architecture, a comparison reference for security capabilities (organizations often find they have technology they weren't aware of), and a learning tool, with a ScreenTip and documentation link for each capability in presentation mode | source: Microsoft Learn, "Microsoft Cybersecurity Reference Architectures (MCRA)", updated 2026-11-10, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Read the MCRA against your own estate before buying anything.</strong> The comparison use
+          is the cheap one: a capability already licensed and never switched on is a control you can have this quarter,
+          and the diagram is where it shows up.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Cloud security benchmark</div>
+      <div class="concept-title">The Microsoft Cloud Security Benchmark Is the Control Set Behind Defender for Cloud's Recommendations, and Version 2 Adds AI</div>
+      <div class="concept-desc">
+        The <strong class="c-cyan">Microsoft cloud security benchmark</strong>, MCSB, is prescriptive best practice for
+        securing workloads, data and services on Azure and across multicloud, drawn from the Cloud Adoption Framework, the
+        Azure Well-Architected Framework, Microsoft's Secure Future Initiative and the CISO workshop, and from outside
+        standards such as CIS <span class="acro-exp">(Center for Internet Security)</span> Controls, NIST <span class="acro-exp">(National Institute of Standards and Technology)</span> and PCI DSS <span class="acro-exp">(Payment Card Industry Data Security Standard)</span>. It is the standard behind Foundational CSPM <span class="acro-exp">(Cloud Security Posture Management)</span>'s recommendations
+        in <span class="xref">Microsoft Defender for Cloud — Foundational vs Defender CSPM, the Workload Plans &amp;
+        Regulatory Compliance</span>, where its status is tracked on the regulatory compliance dashboard, and Azure Policy
+        is how it is enforced. Its vocabulary is layered: a security domain groups controls; a control says what to achieve
+        without naming a technology, such as DP-1, discover, classify and label sensitive data; a subcontrol gives the
+        steps; and a baseline tailors the controls to a scenario, a compliance framework or an industry.
+        <span class="volatile" data-checked="2026-11">MCSB v2, in preview, supersedes version 1, with twelve domains, among
+        them a new Artificial Intelligence Security domain of seven recommendations, and more than 420 Azure Policy
+        built-in definitions; its baselines are not yet available, and version 1's still are.</span>
+        Each version 2 control carries an ID, its Azure Policy links, the principle, the risk it mitigates, the MITRE
+        ATT&amp;CK <span class="acro-exp">(Adversarial Tactics, Techniques, and Common Knowledge)</span> techniques, implementation guidance and an example, a criticality of must, should or nice to have, and
+        mappings to NIST SP 800-53, PCI DSS v4, CIS Controls v8.1, NIST CSF <span class="acro-exp">(Cybersecurity Framework)</span> 2.0, ISO <span class="acro-exp">(International Organization for Standardization)</span> 27001:2022 and SOC 2 <span class="acro-exp">(Service Organization Control 2)</span>.
+        <!-- fact: the Microsoft cloud security benchmark provides prescriptive best practices and recommendations to improve the security of workloads, data and services on Azure and multicloud environments, with input from the Cloud Adoption Framework, the Azure Well-Architected Framework, the Microsoft Secure Future Initiative, the CISO Workshop and industry standards such as the AWS Well-Architected Framework, CIS Controls, NIST and PCI-DSS, with controls pre-mapped to industry benchmarks; compliance is monitored with the Defender for Cloud regulatory compliance dashboard and guardrails established with Azure Policy; a security domain groups related controls, a security control is a technology-agnostic requirement such as DP-1 discover, classify, and label sensitive data, a subcontrol gives granular implementation guidance, and a baseline is a set of control implementations tailored for a scenario, compliance framework or industry; baselines for MCSB v2 (preview) aren't yet available | source: Microsoft Learn, "Introduction to the Microsoft cloud security benchmark", updated 2025-04-23, fetched and read | checked: 2026-11 -->
+        <!-- fact: MCSB v2 (preview) supersedes MCSB v1, adds an Artificial Intelligence Security domain with seven recommendations and more than 420 Azure Policy built-in definitions; its domains are network security (NS), identity management (IM), privileged access (PA), data protection (DP), asset management (AM), logging and threat detection (LT), incident response (IR), posture and vulnerability management (PV), endpoint security (ES), backup and recovery (BR), DevOps security (DS) and artificial intelligence security (AI); each control has an ID, Azure Policy, security principle, risk to mitigate, MITRE ATT&CK, implementation guidance, implementation example, criticality level (Must have, Should have, Nice to have) and control mappings to NIST SP 800-53 Rev.5, PCI-DSS v4, CIS Controls v8.1, NIST CSF v2.0, ISO 27001:2022 and SOC 2; the mappings only indicate that Azure features can fully or partially address a requirement, which doesn't necessarily translate to full compliance | source: Microsoft Learn, "Overview of Microsoft cloud security benchmark v2 (preview)", updated 2026-01-15, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>ID</th><th>Domain</th><th>What it covers</th></tr></thead>
+          <tbody>
+            <tr><td>NS</td><td>Network security</td><td>Virtual networks, private connections, external attacks, DNS <span class="acro-exp">(Domain Name System)</span></td></tr>
+            <tr><td>IM</td><td>Identity management</td><td>Single sign-on, strong authentication, managed identities, Conditional Access</td></tr>
+            <tr><td>PA</td><td>Privileged access</td><td>The administrative model, admin accounts, privileged access workstations</td></tr>
+            <tr><td>DP</td><td>Data protection</td><td>Discovery and classification, encryption, keys and certificates</td></tr>
+            <tr><td>AM</td><td>Asset management</td><td>Inventory, and approval of services and resources</td></tr>
+            <tr><td>LT</td><td>Logging and threat detection</td><td>Audit logs, native threat detection, a SIEM <span class="acro-exp">(Security Information and Event Management)</span>, retention</td></tr>
+            <tr><td>IR</td><td>Incident response</td><td>Preparation through post-incident activity, automated where it can be</td></tr>
+            <tr><td>PV</td><td>Posture and vulnerability management</td><td>Configuration tracking, scanning, penetration testing</td></tr>
+            <tr><td>ES</td><td>Endpoint security</td><td>EDR <span class="acro-exp">(Endpoint Detection and Response)</span> and anti-malware</td></tr>
+            <tr><td>BR</td><td>Backup and recovery</td><td>Backups at each service tier, validated and protected</td></tr>
+            <tr><td>DS</td><td>DevOps security</td><td>Checks before deployment, threat modeling, software supply chain</td></tr>
+            <tr><td>AI</td><td>Artificial intelligence security</td><td>AI platforms, AI applications, monitoring AI</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">A control mapped to a standard is not that standard met.</strong> Microsoft says so of
+          its own mappings: they show that Azure features can address a requirement fully or in part. The audit still
+          asks for the evidence the standard wants, and the mapping is where to start looking, not the answer.
         </div>
       </div>
     </div>
@@ -4980,6 +5172,156 @@ factory.setXIncludeAware(<span class="kw">false</span>);</pre>
 </div>
 
 
+<!-- ── TOPIC: PRIVILEGED ACCESS STRATEGY ─────────────────────────── -->
+<div class="topic" data-reviewed="2026-11">
+  <div class="topic-header">
+    <span class="topic-icon">🛂</span>
+    <span class="topic-name">Privileged Access Strategy — the Enterprise Access Model, Security Levels &amp; Privileged Access Workstations</span>
+    <span class="topic-badge">SEC • Privileged access</span>
+    <span class="topic-chev">▶</span>
+  </div>
+  <div class="topic-body">
+    <div class="concept-card">
+      <div class="concept-label">Enterprise access model</div>
+      <div class="concept-title">The Enterprise Access Model Turns the AD <span class="acro-exp">(Active Directory)</span> Tier Model's Tiers Into Planes, and Forbids a Lower Plane to Control a Higher One</div>
+      <div class="concept-desc">
+        Microsoft's privileged access strategy sits inside an <strong class="c-cyan">enterprise access model</strong>.
+        The business value is in the data and workload plane: applications, the processes they run and the intellectual
+        property in their data. IT runs those workloads and their infrastructure, on premises or in any cloud, from a
+        management plane, and consistent access control across all of it needs a control plane: centralized enterprise
+        identity, with network access control for older systems such as OT devices. Three kinds of pathway reach the
+        planes: user access, for employees, partners and customers; application access, through APIs <span class="acro-exp">(Application Programming Interface)</span>; and privileged
+        access, for the IT staff and developers who manage the systems. The model asks for Zero Trust on every access,
+        for the same policy inside and outside and for every kind of account, and above all for a hierarchy enforced so
+        that no one controls a higher plane from a lower one, by attack or by abuse of a legitimate process. It grew out
+        of the Active Directory tier model: Tier 0 became the control plane, now including the network where that is the
+        only access control there is; Tier 1 split into the management plane and the data and workload plane; and Tier 2
+        split into user access, which takes in B2B <span class="acro-exp">(Business to Business)</span>, B2C <span class="acro-exp">(Business to Consumer)</span> and public access, and app access.
+        <!-- fact: the enterprise access model places the primary stores of business value in the data/workload plane, the management plane where enterprise IT manages workloads and their infrastructure on-premises, on Azure or a third-party cloud, and the control plane based on centralized enterprise identity systems, often supplemented by network access control for older systems like OT devices; pathways are user access, application access via APIs, and privileged access; it requires enforcing Zero Trust principles on all access, consistent policy across internal and external access and all access methods including users, admins, APIs and service accounts, and enforcing hierarchy to prevent control of higher planes from lower planes via attacks or abuse of legitimate processes; it builds on the AD tier model: Tier 0 expands to become the control plane, including networking where it is the only or best access control option such as legacy OT; Tier 1 splits into the management plane and the data/workload plane; Tier 2 splits into user access, including all B2B, B2C and public access scenarios, and app access for API access pathways; the page says to use the model with the current Microsoft Security Adoption Framework guidance | source: Microsoft Learn, "Enterprise access model", updated 2026-11-10, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>AD tier model</th><th>Enterprise access model</th><th>What it covers</th></tr></thead>
+          <tbody>
+            <tr><td>Tier 0</td><td>Control plane</td><td>Identity and access control for everything, and the network where it is the only control</td></tr>
+            <tr><td rowspan="2">Tier 1</td><td>Management plane</td><td>Enterprise-wide IT management</td></tr>
+            <tr><td>Data and workload plane</td><td>Managing one workload, by IT or by the business unit that owns it</td></tr>
+            <tr><td rowspan="2">Tier 2</td><td>User access</td><td>Employees, partners and customers: B2B, B2C and public access</td></tr>
+            <tr><td>App access</td><td>APIs, and the attack surface they open</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Whatever can change the control plane is part of it.</strong> The server that
+          synchronizes identities, the federation server and the laptop an administrator signs in from all control
+          identity, and each needs the control plane's protection, wherever the inventory says it lives.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Security levels</div>
+      <div class="concept-title">Three Levels, Enterprise, Specialized and Privileged, and Every Role Mapped to One of Them</div>
+      <div class="concept-desc">
+        Microsoft calls privileged access the top security priority at every organization: an attacker who holds it can
+        undermine every other assurance, and human-operated ransomware has made the attack both common and loud, built on
+        credential theft that has grown since the Pass-the-Hash Toolkit of 2008 into a suite of techniques, mostly from
+        Mimikatz. There is no single product that fixes it. The strategy keeps its assurances to three levels, each raising
+        the attacker's cost, and kept simple on purpose, because custom schemes cost more and end up less secure.
+        <strong class="c-cyan">Enterprise</strong> is for every user and every productivity scenario, and the base the
+        other two build on. <strong class="c-cyan">Specialized</strong> is for roles whose compromise would hurt the
+        business: developers of business-critical systems, users of SWIFT terminals, people who see financial results
+        before release, payroll administrators, executives and their assistants, high-impact social media accounts, and
+        administrators of individual high-impact workloads. <strong class="c-cyan">Privileged</strong> is for roles that
+        could easily cause a major incident, typically administrators with rights on most or all enterprise systems. The
+        levels apply to the whole session: the account, the device, any intermediary and the interface.
+        <!-- fact: privileged access should be the top security priority at every organization; an attacker in control of privileged accounts can undermine all other security assurances; human operated ransomware uses privileged access and is loud and disruptive and universally applicable; credential theft attacks grew from pass-the-hash techniques starting with the 2008 Pass-the-Hash Toolkit into a suite of techniques mostly based on Mimikatz; there is no single silver bullet technical solution | source: Microsoft Learn, "Privileged access: Strategy", updated 2024-06-20, fetched and read | checked: 2026-11 -->
+        <!-- fact: the strategy implements a simple three-level system of assurances, enterprise, specialized and privileged, across accounts, devices, intermediaries and interfaces, each level driving up attacker costs; custom solutions create complexity resulting in higher costs and lower security; enterprise suits all enterprise users and productivity scenarios and is the starting point for specialized and privileged; organizations should have documented criteria for specialized and privileged accounts, for example potential business impact over 1 million USD; specialized roles include developers of business critical systems, users of SWIFT terminals, researchers with access to sensitive data, personnel with access to financial reporting prior to public release, payroll administrators, approvers for sensitive business processes, executives and their assistants, high impact social media accounts, and administrators of individual high impact workloads; privileged security is for roles that could easily cause a major incident, typically with administrative permissions on most or all enterprise systems | source: Microsoft Learn, "Privileged access security levels", updated 2020-12-15, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Write the criterion down before naming the roles.</strong> Microsoft's example is a
+          potential business impact over a million dollars. A written threshold settles every argument about whether the
+          payroll administrator is specialized, and a list without one is renegotiated by every role that wants the
+          lighter controls.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Privileged access devices</div>
+      <div class="concept-title">A Session Is Only as Trustworthy as the Device It Starts On, Which Is Why a Privileged Access Workstation Cannot Browse the Web</div>
+      <div class="concept-desc">
+        The clean source principle runs through the whole strategy: an attacker who controls the device can impersonate
+        whoever uses it, or steal their credentials for later, and that undoes every assurance after it, on the account,
+        on intermediaries such as jump servers and on the resource itself. So the device levels follow the security
+        levels. All three are managed by Intune, with a security baseline and Defender for Endpoint. Enterprise and
+        specialized devices allow productivity applications and general web browsing, and a
+        <strong class="c-cyan">privileged access workstation</strong>, a PAW, does not: its browser reaches an approved
+        list of administrative sites and nothing else. Specialized and privileged devices refuse personal enrollment, take
+        away local administrator rights, control which applications run, and install software only through Intune. The
+        hardware is the root of trust: TPM <span class="acro-exp">(Trusted Platform Module)</span> 2.0, BitLocker, UEFI <span class="acro-exp">(Unified Extensible Firmware Interface)</span> Secure Boot, virtualization-based protections and Windows
+        Hello, delivered in a known good state through Windows Autopilot rather than reimaged.
+        <!-- fact: end-to-end Zero Trust security for privileged access requires a strong foundation of device security; an attacker with control of the device can impersonate users on it or steal their credentials, undermining assurances on the account, intermediaries like jump servers, and the resources (the clean source principle); the device profile table for Enterprise, Specialized and Privileged lists all three as managed with a security baseline applied, Defender for Endpoint on all three, deny BYOD enrollment for specialized and privileged, URLs allow most for enterprise and specialized and deny default for privileged, removal of admin rights and applications installed only through management for specialized and privileged, and application execution control (AppLocker) moving from audit to enforced for specialized and enforced for privileged; enterprise and specialized level devices allow productivity applications and general web browsing, but privileged access workstations do not, with browser access limited to a small number of well-known administrative websites; hardware root of trust includes TPM 2.0, BitLocker, UEFI Secure Boot, virtualization and HVCI, Windows Hello, DMA I/O protection and System Guard, deployed with Windows Autopilot from a known good state; the page still calls the management service by its old name, Microsoft Endpoint Manager (MEM), now Microsoft Intune | source: Microsoft Learn, "Securing devices as part of the privileged access story", updated 2026-11-10, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Control</th><th>Enterprise</th><th>Specialized</th><th>Privileged</th></tr></thead>
+          <tbody>
+            <tr><td>Managed by Intune, with a security baseline</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+            <tr><td>Defender for Endpoint</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+            <tr><td>Personal devices refused at enrollment</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+            <tr><td>Web addresses</td><td>Most allowed</td><td>Most allowed</td><td>Denied unless approved</td></tr>
+            <tr><td>Local administrator rights removed</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+            <tr><td>Application control</td><td>No</td><td>Audit, then enforced</td><td>Enforced</td></tr>
+            <tr><td>Software only from Intune</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Give the administrator a second device rather than a second account on the first.</strong>
+          A privileged account used on the laptop that reads email inherits everything that laptop has ever opened; the
+          account is only as clean as the machine it signs in from.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Intermediaries</div>
+      <div class="concept-title">The VPN <span class="acro-exp">(Virtual Private Network)</span>, the Jump Server and the PAM <span class="acro-exp">(Privileged Access Management)</span> Vault Must Keep the Session's Assurances, or They Become the Target</div>
+      <div class="concept-desc">
+        Between the device and the resource there is often an intermediary: a VPN, a jump server, virtual desktops, an
+        access proxy that publishes applications, or a privileged access management service. Each adds a link to the
+        chain, and each must keep the session's assurances or improve them, because attackers go after intermediaries for
+        the credentials stored on them, for the network they reach and for the trust a Zero Trust decision places in them.
+        The attack surface differs: native cloud services such as Privileged Identity Management, Azure Bastion and Entra
+        application proxy expose no operating system to customers or attackers; VPNs and jump servers face the internet
+        and are often neglected, and one unpatched service is enough; and third-party PAM services hosted on premises are
+        a credential away from reach. Jump servers and PAM vaults are the most attractive, with all the eggs in one basket.
+        Before an administrator can sign in at all, the tenant also needs <span class="xref">Break-Glass Accounts — The
+        Ones That Must Work When Everything Else Does Not</span>, which Microsoft wants used from a privileged access
+        workstation too.
+        <!-- fact: intermediaries include VPNs, jump servers, VDI and application publishing through access proxies, and must sustain or improve the Zero Trust assurances of the session; attackers target them to escalate privileges with stored credentials, to get network access, or to exploit trust in the device; native cloud services like Microsoft Entra PIM, Azure Bastion and Microsoft Entra application proxy offer a limited attack surface with no customer access to the underlying operating systems; VPNs and remote desktops or jump servers are frequently exposed to the internet with neglected maintenance, and attackers only need one unpatched service; third-party PIM/PAM services are frequently hosted on-premises or as an IaaS VM; remote desktop or jump servers and third-party PIM/PAM are the most attractive targets, with an all your eggs in one basket dynamic | source: Microsoft Learn, "Securing privileged access intermediaries", updated 2020-12-15, fetched and read | checked: 2026-11 -->
+        <!-- fact: individuals authorized to use emergency access accounts must use a designated, secure workstation or similar client computing environment, such as a privileged access workstation | source: Microsoft Learn, "Manage emergency access admin accounts in Microsoft Entra ID", updated 2026-06-04, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Intermediary</th><th>Attacker opportunity</th><th>What a compromise yields</th></tr></thead>
+          <tbody>
+            <tr><td>Cloud-native: PIM <span class="acro-exp">(Privileged Identity Management)</span>, Azure Bastion, application proxy</td><td>Limited: no operating system to reach</td><td>A connection to one application or server, not the network</td></tr>
+            <tr><td>VPN</td><td>High: internet-facing, often unpatched</td><td>The network</td></tr>
+            <tr><td>Jump server, remote desktop</td><td>High: internet-facing, often neglected</td><td>The network, and the credentials of everyone who used it</td></tr>
+            <tr><td>Third-party PAM, hosted on premises</td><td>Lower exposure, one credential away</td><td>The vault: every credential in it</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Prefer the intermediary with no operating system you have to patch.</strong> A jump
+          server is a server, with its own updates, accounts and cached credentials; a managed service moves that work, and
+          that attack surface, to the provider.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ── TOPIC: OT VS IT & THE PURDUE MODEL ───────────────────────── -->
 <div class="topic" data-reviewed="2026-11">
   <div class="topic-header">
@@ -5229,6 +5571,104 @@ factory.setXIncludeAware(<span class="kw">false</span>);</pre>
 </div>
 
 
+<!-- ── TOPIC: MICROSOFT DEFENDER FOR IOT ───────────────────────────── -->
+<div class="topic" data-reviewed="2026-11">
+  <div class="topic-header">
+    <span class="topic-icon">🏭</span>
+    <span class="topic-name">Microsoft Defender for IoT <span class="acro-exp">(Internet of Things)</span> — Agentless OT Monitoring, Network Sensors &amp; Analytics Engines</span>
+    <span class="topic-badge">SEC • OT</span>
+    <span class="topic-chev">▶</span>
+  </div>
+  <div class="topic-body">
+    <div class="concept-card">
+      <div class="concept-label">Agentless OT monitoring</div>
+      <div class="concept-title">Defender for IoT Watches OT and IoT From the Network, Because the Devices Cannot Carry an Agent</div>
+      <div class="concept-desc">
+        OT and IoT devices speak specialized protocols, put the process before security, and often have no security agent,
+        so they stay unpatched, misconfigured and invisible, and an attacker uses them to pivot deeper.
+        <strong class="c-cyan">Microsoft Defender for IoT</strong> monitors them without an agent, from the network: it
+        discovers devices and how they talk to one another, machine to machine, from its network sensors, from Defender for
+        Endpoint and from third-party sources; finds unpatched devices, open ports, unauthorized applications and
+        connections, and changes to configuration, PLC <span class="acro-exp">(Programmable Logic Controller)</span> code and firmware; keeps full packet captures for investigation; and
+        detects what static indicators miss, such as zero-day and fileless malware and living off the land. It hands its
+        findings to Microsoft Sentinel and to other SIEM <span class="acro-exp">(Security Information and Event Management)</span>, SOAR <span class="acro-exp">(Security Orchestration, Automation, and Response)</span> and XDR <span class="acro-exp">(Extended Detection and Response)</span> tools. Sensors can report to the cloud, stay fully
+        on premises for an air-gapped plant, or mix the two, and the same agentless approach reaches enterprise IoT, such as
+        printers, smart TVs and conferencing systems, through Defender for Endpoint. Where the devices sit in a plant's
+        levels is the subject of <span class="xref">OT vs IT &amp; the Purdue Model — When the Generic Answer Is the Wrong
+        Answer</span>. <span class="volatile" data-checked="2026-11">Microsoft documents it in the Azure portal, with a
+        unified IT and OT experience in the Defender portal in preview, and routes all European traffic to its West Europe
+        datacenter and the rest to East US.</span>
+        <!-- fact: IoT/OT devices and networks are often built using specialized protocols and might prioritize operational challenges over security; devices without embedded security agents might remain unpatched, misconfigured and invisible, and can be soft targets for threat actors looking to pivot deeper; Defender for IoT provides agentless, network layer monitoring and identifies specialized protocols, devices and machine-to-machine (M2M) behaviors; it gathers data from network sensors, Microsoft Defender for Endpoint and third-party sources; it identifies unpatched devices, open ports, unauthorized applications, unauthorized connections, changes to device configurations, PLC code and firmware; it provides full-fidelity PCAPs; it detects threats missed by static IOCs such as zero-day malware, fileless malware and living-off-the-land tactics; it integrates with Microsoft Sentinel and SIEM, SOAR and XDR services; sensors can be cloud-connected, air-gapped and on-premises, or hybrid; enterprise IoT security with Defender for Endpoint covers devices such as printers, smart TVs and conferencing systems; the article discusses Defender for IoT in the Azure portal, with a unified IT/OT experience in the Microsoft Defender portal in preview; all traffic from European regions is routed to the West Europe regional datacenter and traffic from all remaining regions to East US | source: Microsoft Learn, "What is Microsoft Defender for IoT?", updated 2025-01-30, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Listen before you touch.</strong> A sensor on a SPAN port changes nothing on the plant
+          floor; an inventory built that way costs no downtime, and it is the inventory every later control depends on.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Network sensors</div>
+      <div class="concept-title">The Sensor Does the Analysis Where the Traffic Is, and Sends Only What It Found</div>
+      <div class="concept-desc">
+        An <strong class="c-cyan">OT network sensor</strong> runs on a virtual machine or a physical appliance, connects
+        to a SPAN port or a network TAP, and can show risks within minutes of connecting. It reads traffic with OT-aware
+        analytics and deep packet inspection, and collects, analyzes and alerts on the sensor itself, which suits a site with
+        little bandwidth or a slow link: only telemetry and insights travel on to Azure. A cloud-connected sensor still
+        shows everything in its own console, also sends its alerts to Azure for other services to use, and receives
+        Microsoft's threat intelligence packages automatically. A locally managed sensor is seen only through its own console,
+        and its threat intelligence packages are uploaded by hand.
+        <!-- fact: Defender for IoT network sensors are deployed on a virtual machine or a physical appliance and can be cloud-connected or fully on-premises, locally managed; they connect to a SPAN port or network TAP and can provide visibility into risks within minutes of connecting; they use OT/IoT-aware analytics engines and Layer-6 Deep Packet Inspection (DPI); data collection, processing, analysis and alerting take place on the sensor, ideal for low bandwidth or high-latency connectivity, and only telemetry and insights are transferred to the Azure portal; a cloud-connected sensor displays all data in the sensor console and also delivers alert information to Azure, and Microsoft threat intelligence packages can be pushed to it automatically; for locally managed sensors data is viewed from the sensor console and threat intelligence packages are uploaded manually | source: Microsoft Learn, "Microsoft Defender for IoT architecture and components for your OT environment", updated 2025-01-30, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th></th><th>Cloud-connected sensor</th><th>Locally managed sensor</th></tr></thead>
+          <tbody>
+            <tr><td>Where the data is seen</td><td>Its own console, and Azure for alerts</td><td>Its own console only</td></tr>
+            <tr><td>Threat intelligence packages</td><td>Pushed automatically</td><td>Uploaded by hand</td></tr>
+            <tr><td>Fits</td><td>Sites that may send telemetry out</td><td>Air-gapped plants</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">An air-gapped sensor's intelligence is as old as its last manual upload.</strong> Put the
+          upload on the maintenance calendar, or the detections for this year's industrial malware never reach it.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Analytics engines</div>
+      <div class="concept-title">Five Engines, Because an Industrial Network Has a Baseline an Office Network Never Will</div>
+      <div class="concept-desc">
+        The sensors analyze live and recorded traffic with five built-in engines. The policy engine learns the plant's
+        normal behavior, its traffic, users and accesses, and flags departures from it, the behavioral anomaly detection
+        NISTIR 8219 describes; because industrial networks are regular, this baseline shortens the learning period that
+        detections written for IT would need. The other four look for protocol violations, known industrial malware,
+        anomalous machine-to-machine behavior and operational incidents that warn of failing equipment.
+        <!-- fact: Defender for IoT network sensors analyze real-time and pre-recorded traffic with built-in analytics engines; the policy violation detection engine models ICS networks to detect deviations from baseline behavior using Behavioral Anomaly Detection (BAD) as outlined in NISTIR 8219, with examples including unauthorized use of function codes, access to specific objects or device configuration changes, and the ICS baseline shortens the learning curve; the engines are protocol violation detection (for example Illegal MODBUS Operation (Function Code Zero)), policy violation (for example Unauthorized HTTP User Agent), industrial malware detection (Conficker, Black Energy, Havex, WannaCry, NotPetya and Triton, with a Suspicion of Malicious Activity (Stuxnet) alert), anomaly detection of unusual M2M communications (for example Periodic Behavior in Communication Channel, excessive SMB sign-in attempts, PLC scan detected), and operational incident detection (for example Device is Suspected to be Disconnected (Unresponsive), or a Siemens S7 stop PLC command) | source: Microsoft Learn, "Microsoft Defender for IoT architecture and components for your OT environment", updated 2025-01-30, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Engine</th><th>What it finds</th><th>An alert it raises</th></tr></thead>
+          <tbody>
+            <tr><td>Protocol violation</td><td>Packets that break an industrial protocol's specification</td><td>Illegal MODBUS Operation (Function Code Zero)</td></tr>
+            <tr><td>Policy violation</td><td>Departures from the learned or configured baseline</td><td>Unauthorized HTTP <span class="acro-exp">(HyperText Transfer Protocol)</span> User Agent</td></tr>
+            <tr><td>Industrial malware</td><td>Network behavior of known malware, from Conficker to Triton</td><td>Suspicion of Malicious Activity (Stuxnet)</td></tr>
+            <tr><td>Anomaly</td><td>Unusual machine-to-machine communication</td><td>PLC scan detected</td></tr>
+            <tr><td>Operational incident</td><td>Signs of failing or stopped equipment</td><td>Device is Suspected to be Disconnected (Unresponsive)</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Send the operational alerts to the plant, not only to the SOC <span class="acro-exp">(Security Operations Center)</span>.</strong> A device that
+          stopped answering, or a stop command sent to a controller, is an engineer's problem first, and sometimes the
+          first sign of an attack.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ── TOPIC: PHYSICAL SECURITY SYSTEMS ───────────────────────── -->
 <div class="topic" data-reviewed="2026-08">
   <div class="topic-header">
@@ -5383,6 +5823,30 @@ factory.setXIncludeAware(<span class="kw">false</span>);</pre>
           takes leave is either a single point of failure or a fraud in progress, and the control cannot tell
           which until they are away. All five fail the same way, to two people agreeing, which is why they are
           paired with monitoring rather than trusted alone.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Microsoft's tool for it</div>
+      <div class="concept-title">Insider Risk Management Scores Activity Against a Template, With Users Pseudonymized Until It Matters</div>
+      <div class="concept-desc">
+        Microsoft Purview Insider Risk Management turns this program into policies. It correlates signals from
+        Microsoft 365 and Microsoft Graph, and optionally from other sources through connectors, to find data theft,
+        leaks and security violations, with users pseudonymized by default and role-based access and audit logs around
+        who can see what. Every policy starts from a template that fixes its indicators and scoring, and a template can
+        hold up to 100 policies: data theft by departing users, for instance, starts scoring when the HR connector
+        imports a resignation date or the user's Entra account is deleted, and data leaks can start from a
+        high-severity DLP <span class="acro-exp">(Data Loss Prevention)</span> alert. Its analytics can assess the tenant's risk before any policy exists, and a case that
+        grows serious can be escalated to eDiscovery (Premium). The risk levels it assigns are what Adaptive Protection
+        uses to tighten DLP for the users at highest risk.
+        <!-- fact: Microsoft Purview Insider Risk Management correlates signals to identify potential malicious or inadvertent insider risks such as IP theft, data leakage and security violations, using logs from Microsoft 365 and Microsoft Graph; users are pseudonymized by default, with role-based access controls and audit logs; insider risk analytics evaluates potential risks without any policies configured; cases can be escalated to eDiscovery (Premium) | source: Microsoft Learn, "Learn about Insider Risk Management", updated 2026-06-26, fetched and read | checked: 2026-11 -->
+        <!-- fact: Insider Risk Management policy templates define the risk indicators and scoring model; each policy needs a template and each template supports up to 100 policies; the Data theft by departing users template scores exfiltration indicators near resignation and end dates, triggered by the Microsoft 365 HR connector or by the user account being deleted from Microsoft Entra; the Data leaks template can be triggered by a high severity alert from an assigned DLP policy | source: Microsoft Learn, "Learn about Insider Risk Management policy templates", updated 2025-07-18, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Set up the HR connector before the departing-users policy.</strong> The template is
+          built around resignation and termination dates; without them its trigger is the account's deletion from
+          Entra, which in most offboarding comes last.
         </div>
       </div>
     </div>
@@ -5931,6 +6395,129 @@ factory.setXIncludeAware(<span class="kw">false</span>);</pre>
   </div>
 </div>
 
+<!-- ── TOPIC: MICROSOFT SECURITY EXPOSURE MANAGEMENT ───────────────── -->
+<div class="topic" data-reviewed="2026-11">
+  <div class="topic-header">
+    <span class="topic-icon">🧿</span>
+    <span class="topic-name">Microsoft Security Exposure Management — Attack Paths, Choke Points, Initiatives &amp; Defender EASM</span>
+    <span class="topic-badge">SEC • Exposure</span>
+    <span class="topic-chev">▶</span>
+  </div>
+  <div class="topic-body">
+    <div class="concept-card">
+      <div class="concept-label">Exposure Management</div>
+      <div class="concept-title">Exposure Management Puts Endpoints, Identities, Cloud and the Internet-Facing Edge on One Graph, and Works From the Assets That Matter Most</div>
+      <div class="concept-desc">
+        <strong class="c-cyan">Microsoft Security Exposure Management</strong> gives one view of security posture across
+        endpoints, identities, cloud resources and the external attack surface. Its enterprise exposure graph gathers what
+        Microsoft's own products see, and, through Defender for Cloud, Azure, AWS <span class="acro-exp">(Amazon Web Services)</span> and GCP <span class="acro-exp">(Google Cloud Platform)</span>, with connectors for other
+        vendors' tools such as ServiceNow's CMDB <span class="acro-exp">(Configuration Management Database)</span>, Tenable, Qualys and Rapid7; Microsoft aligns it with Gartner's
+        Continuous Threat Exposure Management approach. It is meant for security and compliance administrators, security
+        operations, security architects and the CISO <span class="acro-exp">(Chief Information Security Officer)</span>, and it starts from critical assets: a catalog of predefined
+        classifications marks domain controllers, file servers, databases with sensitive data, groups such as Power Users,
+        roles such as Privileged Role Administrator, and cloud resources as critical, and an organization adds its own
+        crown jewels by custom query or by hand. Posture policies decide which recommendations are evaluated where,
+        starting from a Microsoft-managed baseline, and exemptions record false positives, risks covered by another
+        control and accepted risks. <span class="volatile" data-checked="2026-11">It runs in the Defender portal, in
+        Microsoft's public cloud only, not in national or sovereign clouds, and its overview splits the work into Resolve
+        Now, prioritized fixes for internet-exposed and business-critical assets, and Monitor Exposure.</span>
+        <!-- fact: Microsoft Security Exposure Management provides a unified view of security posture across endpoints, cloud resources and external attack surfaces; with Defender for Cloud integrated in the Defender portal it aggregates signals from Azure, AWS and GCP alongside on-premises signals; its unified exposure graph covers devices, identities, cloud assets and external attack surfaces and aligns with Gartner's Continuous Threat Exposure Management (CTEM) approach; it is available in Public Cloud only, not in national or sovereign clouds; it is aimed at security and compliance admins, SecOps and partner teams, security architects, and CISOs; the Overview dashboard organizes work around Resolve Now, prioritized items across Patch, Mitigate and Fix focused on internet-exposed and business-critical assets, and Monitor Exposure; connectors consolidate third-party data including ServiceNow CMDB, Tenable, Qualys and Rapid7; posture policies define which recommendations are evaluated and where, starting with the Microsoft-managed MDC Baseline Policy, and exemptions exclude false positives, risks covered by another control or accepted risks | source: Microsoft Learn, "What is Microsoft Security Exposure Management?", updated 2026-11-10, fetched and read | checked: 2026-11 -->
+        <!-- fact: predefined critical asset classifications include critical cyber-security assets such as file servers and domain controllers, databases with sensitive data, identity groups such as Power Users, user roles like Privileged Role Administrator, cloud resources from Azure, AWS and GCP, and external assets from third-party integrations; critical assets are identified automatically, with custom queries for the organization's crown jewels, or manually, and appear with a crown indicator | source: Microsoft Learn, "Overview of critical asset management", updated 2025-07-30, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Classify the critical assets before reading a single attack path.</strong> Every path
+          ends at an asset someone marked critical; with only the predefined list, the graph protects domain controllers
+          and misses the payment database nobody tagged.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Attack paths</div>
+      <div class="concept-title">An Attack Path Runs From an Entry Point to a Critical Asset, and a Choke Point Is Where Many of Them Meet</div>
+      <div class="concept-desc">
+        An <strong class="c-cyan">attack path</strong> combines assets and techniques into the route an attacker could take
+        from an entry point to a critical asset, generated by simulating attacks over data from Defender for Endpoint,
+        Defender Vulnerability Management and Defender for Cloud. The paths move with the environment: a new asset, a
+        changed configuration, a user signing in to a machine or joining a group, or new segmentation all change them, and
+        a page can be empty, since the list favors imminent threats over exploration and is only as good as the data and
+        the critical assets behind it. Paths cross from on premises into the cloud. A <strong class="c-cyan">choke
+        point</strong> is a node where many paths converge on their way to critical assets, and the blast radius view shows
+        what its compromise would reach next. Defender for Cloud keeps its own attack path analysis for cloud-only
+        environments, which <span class="xref">Microsoft Defender for Cloud — Foundational vs Defender CSPM, the Workload
+        Plans &amp; Regulatory Compliance</span> covers.
+        <!-- fact: attack paths combine assets and techniques to show end-to-end paths attackers can create from an entry point to critical assets; Security Exposure Management generates them by simulating attack scenarios over data from Defender for Endpoint, Defender Vulnerability Management and Defender for Cloud; the number of attack paths fluctuates with changes such as adding or removing assets, configuration updates, a user logging on or off a machine, a user added to or removed from a group, and new network segmentation; the page may be empty as the experience focuses on imminent threats, and paths may not be representative without workload licenses or fully defined critical assets; choke points are nodes where multiple attack paths converge, and blast radius shows how the compromise of one asset could affect others; Defender for Cloud in the Azure portal has a dedicated attack path analysis experience for cloud-only environments, while this one covers endpoints, cloud and hybrid | source: Microsoft Learn, "Work with attack paths", updated 2026-05-14, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Fix the choke point, not the path.</strong> Closing one path leaves its neighbors;
+          removing the permission or the cached credential where twenty paths meet closes twenty, and the blast radius
+          view is how to show it.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Initiatives</div>
+      <div class="concept-title">Initiatives Turn Posture Into Projects With a Score, a Target and a Trend</div>
+      <div class="concept-desc">
+        Exposure insights gather posture data into <strong class="c-cyan">security initiatives</strong>, each a project
+        with an all-up score, a target score the organization sets, the critical assets it affects, metrics and the
+        recommendations that move them, and a 14-day trend with its history. There are workload initiatives, for
+        endpoints, identity and cloud; horizontal threat initiatives, such as ransomware protection and business email
+        compromise; threat analytics initiatives, built from Microsoft's own threat reports; a Zero Trust initiative,
+        aligned with the Zero Trust adoption framework in <span class="xref">Microsoft's Security Frameworks — MCRA, the
+        Cloud Security Benchmark &amp; the Security Adoption Framework</span>; and an external attack surface management
+        initiative, which can assess the exposure of a vendor as well as the organization's own.
+        <!-- fact: exposure insights aggregate posture data into security initiatives; initiatives include workload initiatives for domains such as endpoints, identity and cloud assets, horizontal threat initiatives such as ransomware protection or business email compromise - financial fraud, threat analytics initiatives based on Microsoft threat analytics reports, a Zero Trust initiative aligned with the Zero Trust adoption framework, and an external attack surface management initiative assessing the organization's or a vendor's external attack surface; each initiative has an all-up score, a target score indicator, the number of critical assets affected, metrics and recommendations | source: Microsoft Learn, "Exposure insights overview", updated 2025-07-30, fetched and read | checked: 2026-11 -->
+        <!-- fact: an initiative page shows a 14 day change trend, the current score, a custom target score the organization can set, associated security recommendations, metrics with trends and drift, history of score changes and related threats | source: Microsoft Learn, "Review security initiatives", updated 2025-07-30, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Set the target score before the first review, not after it.</strong> A target chosen
+          once the current score is known tends to sit just above it; one chosen from the risk the business accepts says
+          how far there is to go.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Defender EASM</div>
+      <div class="concept-title">Defender EASM Finds the Internet-Facing Estate Nobody Listed, Starting From a Few Seeds</div>
+      <div class="concept-desc">
+        <strong class="c-cyan">Microsoft Defender External Attack Surface Management</strong>, Defender EASM, maps the
+        attack surface from outside, the way an attacker sees it, and is what <span class="xref">Mapping Your Own Attack
+        Surface — Domains, Certificates, Cloud, Code &amp; People</span> does by hand, as a service. It starts from
+        discovery seeds, assets known to be the organization's, finds infrastructure with strong connections to them, and
+        recurses, uncovering properties nobody inventoried: domains, IP <span class="acro-exp">(Internet Protocol)</span> address blocks, hosts, email contacts, autonomous
+        system numbers and Whois organizations. Assets land in an inventory as recent or historic, with web applications
+        and third-party dependencies, and dashboards read it for vulnerabilities, compliance and hygiene. It is an Azure
+        resource: Owner and Contributor can change it, Reader can only look, and it does not support access from another
+        tenant, Azure Lighthouse included. The internet data underneath is Microsoft's global data; the labels a customer
+        applies are customer data, kept in the region chosen.
+        <!-- fact: Defender EASM continuously discovers and maps the digital attack surface for an external view of online infrastructure; discovery recursively searches for infrastructure through observed connections to known legitimate assets called discovery seeds, first strong connections then recursion; discovered asset kinds are domains, IP address blocks, hosts, email contacts, autonomous system numbers (ASNs) and Whois organizations; assets are categorized as recent or historic and can include web applications and third-party dependencies; dashboards cover vulnerabilities, compliance and security hygiene; Owner and Contributor can create, delete and edit resources and assets, Reader can only view; Defender EASM does not support cross-tenant resource access, including via Azure Lighthouse; the underlying internet data is global data from Microsoft, while labels customers apply are customer data stored in the selected region | source: Microsoft Learn, "Microsoft Defender External Attack Surface Management overview", updated 2024-02-27, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Question</th><th>Where the answer is</th></tr></thead>
+          <tbody>
+            <tr><td>What do we expose to the internet that nobody listed?</td><td>Defender EASM's discovery and inventory</td></tr>
+            <tr><td>Which internal weakness leads to which critical asset?</td><td>Attack paths, and the choke points on them</td></tr>
+            <tr><td>Are we getting better, area by area?</td><td>Initiatives, their scores and targets</td></tr>
+            <tr><td>What should be fixed first today?</td><td>The prioritized fixes for exposed and critical assets</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Seed it with what you know, then read what it adds.</strong> The value of discovery is
+          the assets the seeds did not name: the forgotten marketing domain, the vendor-hosted login page, the test host
+          still answering on the old certificate.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ── TOPIC: CREDENTIAL EXPOSURE MONITORING ─────────────────── -->
 <div class="topic" data-reviewed="2026-08">
   <div class="topic-header">
@@ -6208,7 +6795,7 @@ factory.setXIncludeAware(<span class="kw">false</span>);</pre>
 </div>
 
 <!-- ── TOPIC: OFFBOARDING AS A CONTROL ───────────────────────── -->
-<div class="topic" data-reviewed="2026-08">
+<div class="topic" data-reviewed="2026-11">
   <div class="topic-header">
     <span class="topic-icon">🚪</span>
     <span class="topic-name">Offboarding as a Security Control — The Checklist and Its Failure Modes</span>
@@ -6260,7 +6847,7 @@ factory.setXIncludeAware(<span class="kw">false</span>);</pre>
       <div class="concept-title">Where the Process Actually Fails</div>
       <div class="concept-desc">
         Offboarding failures are almost always process failures rather than technical ones, and they
-        cluster into five recognisable patterns.
+        cluster into five recognizable patterns.
       </div>
       <div class="dw">
         <table class="ref-table">
@@ -7306,7 +7893,7 @@ invoice = Invoice.objects.get(id=request_id, tenant=current_user.tenant)
 </div>
 
 <!-- ── TOPIC: OAUTH CONSENT PHISHING ─────────────────────────── -->
-<div class="topic" data-reviewed="2026-08">
+<div class="topic" data-reviewed="2026-11">
   <div class="topic-header">
     <span class="topic-icon">🪝</span>
     <span class="topic-name">OAuth <span class="acro-exp">(Open Authorization)</span> Consent Phishing — The Attack That Needs No Password</span>
@@ -7340,7 +7927,7 @@ invoice = Invoice.objects.get(id=request_id, tenant=current_user.tenant)
       <div class="concept-desc">
         Consent screens are written to be reassuring and are read by users who want to get on with
         their work. A small number of scope patterns account for most of the damage, and they are
-        recognisable once you have seen them named.
+        recognizable once you have seen them named.
       </div>
       <div class="dw">
         <table class="ref-table">
@@ -8001,8 +8588,116 @@ POST /token   grant_type=authorization_code
   </div>
 </div>
 
+<!-- ── TOPIC: MICROSOFT ENTRA INTERNET ACCESS ──────────────────────── -->
+<div class="topic" data-reviewed="2026-11">
+  <div class="topic-header">
+    <span class="topic-icon">🌐</span>
+    <span class="topic-name">Microsoft Entra Internet Access — the Identity-Aware Web Gateway, Microsoft Traffic &amp; Universal Tenant Restrictions</span>
+    <span class="topic-badge">SEC • SSE</span>
+    <span class="topic-chev">▶</span>
+  </div>
+  <div class="topic-body">
+    <div class="concept-card">
+      <div class="concept-label">Global Secure Access</div>
+      <div class="concept-title">Global Secure Access Is Microsoft's Security Service Edge, and Traffic Forwarding Profiles Decide What Enters It</div>
+      <div class="concept-desc">
+        Microsoft's Security Service Edge is two products under one name, <strong class="c-cyan">Global Secure
+        Access</strong>: Microsoft Entra Internet Access, for the internet and SaaS <span class="acro-exp">(Software as a Service)</span>, and Microsoft Entra Private Access, for
+        private applications, which <span class="xref">ZTNA — Replacing the VPN, and What Breaks When You Do</span> covers,
+        with Defender for Cloud Apps as the CASB <span class="acro-exp">(Cloud Access Security Broker)</span> beside them. What enters the service is decided by traffic forwarding
+        profiles, evaluated in a fixed order: the Microsoft traffic profile first, then Private Access, then Internet
+        Access, and anything none of them match goes straight out as before. Each profile is assigned to users, groups,
+        devices and device platforms, and when two enabled profiles for the same traffic apply, the client uses the one with
+        the higher priority. Traffic arrives from the Global Secure Access client on the device, or from a remote network
+        such as a branch office. A system profile no administrator sees always carries Microsoft Entra's own
+        authentication traffic, first, whenever any other profile is on. <span class="volatile" data-checked="2026-11">The
+        service is managed in the Microsoft Entra admin center and runs on Microsoft's wide area network, which Microsoft
+        puts at 70 regions and more than 190 edge locations.</span>
+        <!-- fact: Microsoft Entra Internet Access and Microsoft Entra Private Access comprise Microsoft's Security Service Edge (SSE) solution, and Global Secure Access is the unifying term for both and the unified location in the Microsoft Entra admin center; coupled with Microsoft Defender for Cloud Apps as the SaaS-focused CASB; the features are delivered from Microsoft's Wide Area Network, spanning 70 regions and 190+ network edge locations; Internet Access is an identity-based Secure Web Gateway (SWG) acquiring traffic from the desktop client or a remote network such as a branch location | source: Microsoft Learn, "What is Global Secure Access?", updated 2026-04-15, fetched and read | checked: 2026-11 -->
+        <!-- fact: traffic coming through Global Secure Access is evaluated first through the Microsoft access profile, then the Private access profile, and finally the Internet access profile, and traffic that doesn't match isn't forwarded; profiles can be assigned to users, groups, devices and device platforms, and when multiple enabled profiles for the same traffic type apply, only the one with the highest priority is used; the Internet access profile doesn't include destinations available in the Microsoft traffic profile, so both should be enabled for complete coverage; the Microsoft Entra traffic profile is a system profile, not shown in the portal, that handles all authentication and identity-related traffic for Microsoft Entra services, is always on whenever any other profile is active, and has the highest priority in the client policy | source: Microsoft Learn, "Global Secure Access traffic forwarding profiles", updated 2026-09-20, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Order</th><th>Profile</th><th>What it carries</th></tr></thead>
+          <tbody>
+            <tr><td>Always first</td><td>Microsoft Entra traffic</td><td>Sign-in, Graph and certificate validation for Entra itself; a system profile</td></tr>
+            <tr><td>1</td><td>Microsoft traffic</td><td>Exchange Online, SharePoint Online, Teams and other Microsoft services</td></tr>
+            <tr><td>2</td><td>Private Access</td><td>Private applications, through the client</td></tr>
+            <tr><td>3</td><td>Internet Access</td><td>The public internet and SaaS, everything Microsoft's profile does not take</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Turn on the Microsoft traffic profile with Internet Access, not after it.</strong> The
+          Internet Access profile leaves out every destination the Microsoft profile owns, so a gateway enabled alone never
+          sees the mail and file traffic where most data leaves.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Secure web gateway</div>
+      <div class="concept-title">Internet Access Filters the Web by Identity: Filtering Policies, Security Profiles and Conditional Access</div>
+      <div class="concept-desc">
+        <strong class="c-cyan">Microsoft Entra Internet Access</strong> is an identity-centric secure web gateway. Its first
+        control is web content filtering, by web category and by domain name, judged on the URL <span class="acro-exp">(Uniform Resource Locator)</span> for plain HTTP <span class="acro-exp">(HyperText Transfer Protocol)</span> and on the
+        Server Name Indication for HTTPS <span class="acro-exp">(HyperText Transfer Protocol Secure)</span>, with TLS <span class="acro-exp">(Transport Layer Security)</span> inspection for finer categories. Filtering policies are grouped into
+        security profiles, and a security profile is applied by linking it to a Conditional Access policy, so the same
+        site can be open to one group and closed to another, with the user, device, location, risk and compliance signals
+        Conditional Access holds. Inside a profile, policies run in priority order, 100 highest and 65,000 lowest,
+        with gaps of about 100 left for later. A baseline security profile applies to all Internet Access traffic at the
+        lowest priority, as a catch-all, even with no Conditional Access policy linked. Microsoft notes that Defender for
+        Endpoint and Azure Firewall also filter the web; the gateway's additions are identity-aware policy, enforcement at
+        the cloud edge and support for every device platform.
+        <!-- fact: Microsoft Entra Internet Access provides an identity-centric Secure Web Gateway (SWG) for SaaS applications and other Internet traffic; web content filtering is the key introductory feature, controlling access by web categories and FQDNs; for unencrypted HTTP traffic it uses the URL and for HTTPS traffic it uses the Server Name Indication (SNI); filtering policies are grouped into security profiles, which can be linked to Conditional Access policies; within a security profile, policies are enforced by unique priority numbers, 100 highest and 65,000 lowest, with spacing of about 100 recommended; the baseline security profile applies to all traffic even without a Conditional Access policy, at the lowest priority, as a catch-all, and executes even if a Conditional Access policy matches another security profile; similar capabilities exist in Microsoft Defender for Endpoint and Azure Firewall, with Internet Access adding identity-aware policy integration with Microsoft Entra ID, enforcement on the cloud edge, universal support for all device platforms, and TLS inspection for higher fidelity web categorization | source: Microsoft Learn, "Learn about Microsoft Entra Internet Access for all apps", updated 2026-03-12, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Priority</th><th>Policy, in one security profile</th><th>Effect</th></tr></thead>
+          <tbody>
+            <tr><td>100</td><td>Allow one named news site</td><td>That site opens</td></tr>
+            <tr><td>200</td><td>Block the News category</td><td>Every other news site is blocked</td></tr>
+            <tr><td>Lowest</td><td>The baseline security profile</td><td>Applies to everyone's traffic, whatever else matched</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Put the organization-wide blocks in the baseline profile.</strong> It runs for all
+          Internet Access traffic, linked or not, so a user left out of every Conditional Access policy still meets it.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Microsoft traffic and tenant restrictions</div>
+      <div class="concept-title">The Microsoft Traffic Profile Adds a Compliant Network Check and Universal Tenant Restrictions, Which Stop Data Leaving for Another Tenant</div>
+      <div class="concept-desc">
+        The <strong class="c-cyan">Microsoft traffic profile</strong> takes its rules from the Microsoft 365 IP <span class="acro-exp">(Internet Protocol)</span> address and
+        domain list, grouped by workload such as Exchange Online, and each group or rule is set to Forward or Bypass; a new
+        rule arrives forwarding in this profile and bypassed in the Internet Access one. Traffic it carries buys three
+        controls. A Conditional Access policy can require the <strong class="c-cyan">compliant network check</strong>, so
+        an app integrated with Entra ID is reachable only through the organization's own Global Secure Access. Source IP
+        restoration puts the user's real address back into Entra ID's sign-in logs, for detections that depend on it. And
+        <strong class="c-cyan">Universal Tenant Restrictions</strong> apply the tenant restrictions v2 policy on every
+        device with the client or behind a remote network, without a corporate proxy: a user there can sign in only to the
+        tenants the policy allows, which is what stops a personal or a foreign tenant from becoming an exfiltration route.
+        The policy is processed only when an identity from another tenant signs in; members of the home tenant, and guests
+        in it, are not checked against it.
+        <!-- fact: the Microsoft traffic profile derives its traffic forwarding rules from the Microsoft 365 IP and FQDN list, combining related services by traffic category; rules can be set to Forward or Bypass, groups can be enabled or disabled, and traffic available in the Microsoft traffic profile can only be acquired there; a new rule appears in Forward mode in the Microsoft traffic profile and in Bypass mode in the Internet Access profile | source: Microsoft Learn, "Microsoft traffic profile overview", updated 2024-10-11, fetched and read | checked: 2026-11 -->
+        <!-- fact: Internet Access for Microsoft services enables requiring a Compliant Network check in Conditional Access for any Microsoft Entra ID integrated application, Universal Tenant Restrictions to reduce the risk of data exfiltration to unauthorized foreign tenants or personal accounts, and source IP restoration for the Microsoft Entra ID sign-in logs | source: Microsoft Learn, "What is Global Secure Access?", updated 2026-04-15, fetched and read | checked: 2026-11 -->
+        <!-- fact: Universal Tenant Restrictions enhance tenant restrictions v2 (TRv2) by applying tenant restrictions policies to devices with the Global Secure Access client or on a Global Secure Access remote network without steering traffic through a company-managed proxy; users can only sign in to tenants and applications authorized in the TRv2 policy; it requires the Microsoft traffic profile; TRv2 policies are processed only when an identity from a different tenant attempts to sign in, so members of the home tenant and guest users in it are not processed | source: Microsoft Learn, "Turn on Universal Tenant Restrictions", updated 2026-07-29, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Allow the partner tenants by name and block the rest.</strong> Data loss prevention
+          watches what leaves; tenant restrictions decide where a signed-in session may go, and a personal tenant is the
+          destination a content rule most often misses.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ── TOPIC: ZTNA ───────────────────────────────────────────── -->
-<div class="topic" data-reviewed="2026-08">
+<div class="topic" data-reviewed="2026-11">
   <div class="topic-header">
     <span class="topic-icon">🚧</span>
     <span class="topic-name">ZTNA <span class="acro-exp">(Zero Trust Network Access)</span> — Replacing the VPN <span class="acro-exp">(Virtual Private Network)</span>, and What Breaks When You Do</span>
@@ -8096,6 +8791,63 @@ POST /token   grant_type=authorization_code
           <span class="xref">Broken Object-Level Authorization — The Bug in Almost Every API</span>.
           The principle behind the whole architecture is in
           <span class="xref">Zero Trust — Never Trust, Always Verify</span>.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Microsoft's version</div>
+      <div class="concept-title">Entra Private Access: Quick Access to Replace the VPN, Then an App per Segment</div>
+      <div class="concept-desc">
+        Microsoft Entra Private Access is Microsoft's ZTNA. An administrator names the FQDNs <span class="acro-exp">(Fully Qualified Domain Name)</span>, IP addresses and
+        ranges that count as private, and users running the Global Secure Access client reach them without a VPN,
+        through a Microsoft Entra private network connector inside the network that brokers each connection. Each
+        set of private resources is an enterprise application, so it takes user and group assignments and
+        Conditional Access policies like any other app. Quick Access is the one broad app, holding the resources
+        always tunneled through the service, and Microsoft's own guidance calls it a transition state: once Quick
+        Access has replaced the VPN, move resources into per-app Global Secure Access apps, each with its own
+        segment and its own Conditional Access. Setting up Quick Access takes a connector group with at least one
+        active connector, the Global Secure Access Administrator and Application Administrator roles, users and
+        groups assigned to the app, and the Private Access traffic forwarding profile turned on.
+        <!-- fact: Microsoft Entra Private Access lets administrators specify the FQDNs and IP addresses they consider private, and remote users with the Global Secure Access Client installed reach them without a VPN; Quick Access is the primary group of FQDNs, IP addresses and IP ranges always tunneled through the service, and Global Secure Access apps give per-app access to subsets of private resources, for different Conditional Access policies, subsets of users or time frames; each is an enterprise application with a Microsoft Entra private network connector brokering the connection, to which users and groups are assigned and Conditional Access policies applied | source: Microsoft Learn, "Learn about Microsoft Entra Private Access", updated 2026-03-12, fetched and read | checked: 2026-11 -->
+        <!-- fact: Microsoft advises using Quick Access as a transition state and, after it has replaced the VPN, configuring per-app access for application segmentation and per-app controls; configuring Quick Access needs the Global Secure Access Administrator and Application Administrator roles and a connector group with at least one active Microsoft Entra private network connector, minimum version 1.5.3417.0, then assigning users and groups, configuring Conditional Access policies and enabling the Private access traffic forwarding profile | source: Microsoft Learn, "How to configure Quick Access for Global Secure Access", updated 2026-03-25, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th></th><th>Quick Access</th><th>A Global Secure Access app</th></tr></thead>
+          <tbody>
+            <tr><td>Holds</td><td>The primary group of private FQDNs, IP addresses and ranges</td><td>A subset of the private resources</td></tr>
+            <tr><td>How many</td><td>One</td><td>As many as there are segments</td></tr>
+            <tr><td>Conditional Access</td><td>One set of policies for everything in it</td><td>Its own policies, users or time frame</td></tr>
+            <tr><td>Microsoft calls it</td><td>A transition state</td><td>Application segmentation</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          Quick Access holding every subnet is a VPN with a better sign-in: the same flat reach, behind Conditional
+          Access. The segmentation this topic's first card describes arrives only with the per-app apps, so the
+          migration's last step is to empty Quick Access, not to fill it.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">For one web app</div>
+      <div class="concept-title">Application Proxy Publishes an On-Premises Web App Through the Same Outbound Connector</div>
+      <div class="concept-desc">
+        Entra has a narrower answer for web apps. Application proxy publishes an on-premises web application at an
+        external URL <span class="acro-exp">(Uniform Resource Locator)</span>: the user signs in to Entra ID, Conditional Access and MFA <span class="acro-exp">(Multi-Factor Authentication)</span> apply as for any cloud app, and a
+        private network connector on an internal server, the same connector Private Access uses, carries the
+        request to the application over outbound connections only, on ports 80 and 443, so no inbound firewall
+        port opens and the back-end server never takes direct traffic from the internet. It publishes web apps
+        that use Integrated Windows Authentication, with the connector using Kerberos Constrained Delegation, and
+        form-based apps; header-based ones go through PingAccess, a partner service. It is built for remote users:
+        Microsoft says it is not designed for people on the corporate network, and that routing them through it
+        for no reason can cause unexpected performance problems.
+        <!-- fact: Microsoft Entra application proxy provides remote access and SSO to on-premises web applications through an external URL; it consists of the cloud application proxy service and the private network connector, a lightweight agent on an on-premises server, which Microsoft Entra Private Access also uses; the connector uses only outbound connections over ports 80 and 443, so no inbound firewall ports are opened and back-end servers aren't exposed to direct HTTP traffic; on-premises apps can use Conditional Access and MFA; supported apps include web apps using Integrated Windows Authentication, with the connectors using Kerberos Constrained Delegation, and form-based or header-based apps, header-based authentication using PingAccess, a non-Microsoft partner service; it isn't designed for internal users on the corporate network, and internal users using it unnecessarily can cause unexpected performance problems | source: Microsoft Learn, "Publish on-premises apps with Microsoft Entra application proxy", updated 2026-03-10, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Application proxy for one web app, Private Access for the network behind
+          it.</strong> They share the connector, so the choice is about scope: a published URL for a browser, or
+          tunneled FQDNs and addresses for everything else.
         </div>
       </div>
     </div>

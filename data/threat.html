@@ -234,6 +234,40 @@
                   </div>
                 </div>
               </div>
+              <div class="concept-card">
+                <div class="concept-label">Three matrices</div>
+                <div class="concept-title">ATT&amp;CK Is Three Matrices, Enterprise, Mobile and ICS <span class="acro-exp">(Industrial Control System)</span>, and Coverage Is Measured Against the One the Estate Runs</div>
+                <div class="concept-desc">
+                  ATT&amp;CK publishes three matrices, each with its own tactics. Enterprise is the grid above. The
+                  <strong class="c-cyan">Mobile</strong> matrix has twelve tactics for Android and iOS, and still calls its
+                  evasion tactic Defense Evasion, since version 19's split was Enterprise's alone. The
+                  <strong class="c-cyan">ICS</strong> matrix, for industrial control systems, has twelve too, and two of
+                  them exist nowhere else: <strong class="c-amber">Inhibit Response Function</strong>, preventing the
+                  safety, protection, quality assurance and operator intervention functions from responding to a failure
+                  or an unsafe state, and <strong class="c-amber">Impair Process Control</strong>, manipulating, disabling
+                  or damaging the physical process itself. Version 20, released on 13 October 2026, kept all three sets of
+                  tactics and added techniques and campaigns: AI-focused and AI-enabled techniques in Enterprise,
+                  execution and command and control techniques in ICS, campaigns including attacks on U.S. water
+                  utilities, and detection strategies that carry platform and asset context in ICS and allow for what
+                  Android and iOS let a defender see in Mobile.
+                  <!-- fact: the ATT&CK Mobile matrix has 12 tactics: Initial Access, Execution, Persistence, Privilege Escalation, Defense Evasion, Credential Access, Discovery, Lateral Movement, Collection, Command and Control, Exfiltration and Impact; the ICS matrix has 12 tactics: Initial Access, Execution, Persistence, Privilege Escalation, Evasion, Discovery, Lateral Movement, Collection, Command and Control, Inhibit Response Function, Impair Process Control and Impact; the Enterprise matrix still has 15 tactics including Stealth and Defense Impairment; the site's footer reads ATT&CK content v20.1; Inhibit Response Function (TA0107) is the adversary trying to prevent safety, protection, quality assurance and operator intervention functions from responding to a failure, hazard or unsafe state; Impair Process Control (TA0106) is the adversary trying to manipulate, disable or damage physical control processes; ATT&CK v20 started on October 13, 2026 and updates Techniques, Groups, Campaigns and Software for Enterprise, Mobile and ICS, including campaigns covering attacks on U.S. water utilities and an AI-assisted breach of Mexican government infrastructure, AI-focused and AI-enabled Techniques in Enterprise, execution and command and control Techniques in ICS, an un-deprecated Mobile technique, ICS Detection Strategies with platform and Asset context, and Mobile Detection Strategies that account for the visibility limits of Android and iOS | source: MITRE ATT&CK, the Enterprise, Mobile and ICS matrix pages, the TA0106 and TA0107 tactic pages and the Updates page for October 2026 (v20), fetched and read | checked: 2026-11 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Matrix</th><th>Tactics</th><th>Where it differs from Enterprise</th></tr></thead>
+                    <tbody>
+                      <tr><td>Enterprise</td><td>15</td><td>The grid above: Reconnaissance and Resource Development before access, Stealth and Defense Impairment since version 19</td></tr>
+                      <tr><td>Mobile</td><td>12</td><td>No Reconnaissance or Resource Development; one Defense Evasion tactic</td></tr>
+                      <tr><td>ICS</td><td>12</td><td>Evasion, and two tactics of its own: Inhibit Response Function and Impair Process Control</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Map detections to the matrix of the estate they protect.</strong> A plant's
+                    coverage measured against the Enterprise matrix can look complete and still have nothing for Impair
+                    Process Control, which is the tactic that hurts people.
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -3009,7 +3043,7 @@ The victim lands on the real service, logged in, and nothing looks wrong.</pre>
             </div>
           </div>
 
-          <div class="topic" data-reviewed="2026-08">
+          <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
               <span class="topic-icon">🪪</span>
               <span class="topic-name">Infostealers — The Malware That Runs Once and Sells the Result</span>
@@ -3052,7 +3086,7 @@ The victim lands on the real service, logged in, and nothing looks wrong.</pre>
                       <tr><td><strong>Session cookies</strong></td><td>The prize. A valid cookie is a completed login — password unknown, MFA <span class="acro-exp">(Multi-Factor Authentication)</span> already satisfied, no prompt on replay</td></tr>
                       <tr><td>Saved browser passwords</td><td>Decrypted on the victim's own machine, where the key is available by design</td></tr>
                       <tr><td>Autofill data</td><td>Names, addresses, card details, security answers</td></tr>
-                      <tr><td>Crypto wallet files and extensions</td><td>Directly monetisable, which is why stealers proliferated in the first place</td></tr>
+                      <tr><td>Crypto wallet files and extensions</td><td>Directly monetizable, which is why stealers proliferated in the first place</td></tr>
                       <tr><td>Local credential stores</td><td>Password-manager databases, key files, cloud CLI <span class="acro-exp">(Command Line Interface)</span> tokens, SSH <span class="acro-exp">(Secure Shell)</span> keys</td></tr>
                       <tr><td>A machine fingerprint</td><td>Screen size, time zone, user agent — so the buyer can imitate the victim's browser and reduce risk scoring</td></tr>
                       <tr><td>The list of installed software</td><td>Used to price the log. A log from a machine with an enterprise VPN <span class="acro-exp">(Virtual Private Network)</span> client is worth many times a consumer one</td></tr>
@@ -3296,7 +3330,7 @@ The victim lands on the real service, logged in, and nothing looks wrong.</pre>
             </div>
           </div>
 
-          <div class="topic" data-reviewed="2026-08">
+          <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
               <span class="topic-icon">🕸️</span>
               <span class="topic-name">Watering Holes, Drive-Bys &amp; Malvertising — Compromise Without a Phishing Email</span>
@@ -3357,7 +3391,7 @@ The victim lands on the real service, logged in, and nothing looks wrong.</pre>
                 </div>
                 <div class="dw">
                   <pre class="code-block">visitor → profiling script
-            ├ address range in the target organisation?
+            ├ address range in the target organization?
             ├ language, time zone, screen size plausible?
             ├ browser and plugin versions exploitable?
             ├ seen this address before?          → serve nothing

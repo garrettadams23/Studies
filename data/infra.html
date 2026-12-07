@@ -3,7 +3,7 @@
      ══════════════════════════════════════════════════════════════ -->
 
 <!-- ── TOPIC: EDITIONS & LICENSING ────────────────────────────── -->
-<div class="topic" data-reviewed="2026-08">
+<div class="topic" data-reviewed="2026-11">
   <div class="topic-header">
     <span class="topic-icon">🧾</span>
     <span class="topic-name">Windows Server Editions &amp; Licensing — What You Are Actually Buying</span>
@@ -111,7 +111,7 @@
       <div class="concept-label">Failure mode</div>
       <div class="concept-title">Evaluation Media That Quietly Expires</div>
       <div class="concept-desc">
-        <!-- fact: Windows Server evaluation runs 180 days | source: Windows Server evaluation licensing terms | checked: 2026-09 -->
+        <!-- fact: the Windows Server 2025 evaluation edition expires in 180 days, and evaluation versions must be activated over the internet within the first 10 days | source: Microsoft Evaluation Center, Windows Server 2025 page, fetched and read | checked: 2026-11 -->
         Evaluation installs run for 180 days and then begin shutting down hourly. It is a
         reliable source of a mystifying outage roughly six months after someone stood up a
         "temporary" server. Check what you are running before it tells you:
@@ -240,10 +240,10 @@ Invoke-Command <span class="kw">-ComputerName</span> DC01,DC02,DC03 <span class=
 </div>
 
 <!-- ── TOPIC: THE THREE CONSOLES ──────────────────────────────── -->
-<div class="topic" data-reviewed="2026-08">
+<div class="topic" data-reviewed="2026-11">
   <div class="topic-header">
     <span class="topic-icon">🛠️</span>
-    <span class="topic-name">Server Manager, RSAT <span class="acro-exp">(Remote Server Administration Tools)</span> &amp; <span class="volatile" data-checked="2026-09">Windows Admin Center</span> — Which Console Wins</span>
+    <span class="topic-name">Server Manager, RSAT <span class="acro-exp">(Remote Server Administration Tools)</span> &amp; <span class="volatile" data-checked="2026-11">Windows Admin Center</span> — Which Console Wins</span>
     <span class="topic-badge">Server • Tooling</span>
     <span class="topic-chev">▶</span>
   </div>
@@ -260,7 +260,7 @@ Invoke-Command <span class="kw">-ComputerName</span> DC01,DC02,DC03 <span class=
       <div class="dw">
         <table class="ref-table">
           <thead>
-            <tr><th></th><th>Server Manager</th><th>RSAT</th><th><span class="volatile" data-checked="2026-09">Windows Admin Center</span></th></tr>
+            <tr><th></th><th>Server Manager</th><th>RSAT</th><th><span class="volatile" data-checked="2026-11">Windows Admin Center</span></th></tr><!-- fact: Windows Admin Center is a browser-based management product for Windows Server infrastructure, for a single server or cluster, complementing RSAT and System Center; each non-preview version is supported until 30 days after the next is released | source: Microsoft Learn, "Windows Admin Center overview", fetched and read | checked: 2026-11 -->
           </thead>
           <tbody>
             <tr>
@@ -293,7 +293,7 @@ Invoke-Command <span class="kw">-ComputerName</span> DC01,DC02,DC03 <span class=
       <div class="concept-desc verdict">
         <strong>The verdict:</strong> install RSAT on your admin workstation and use it for AD,
         DNS and Group Policy work — the snap-ins remain the most complete tools for those
-        objects. Use <span class="volatile" data-checked="2026-09">Windows Admin Center</span> for everything fleet-shaped: patching status,
+        objects. Use <span class="volatile" data-checked="2026-11">Windows Admin Center</span> for everything fleet-shaped: patching status,
         certificates, event logs, remote PowerShell, and anything on Server Core. Use Server
         Manager to install a role and then close it.
       </div>
@@ -515,7 +515,7 @@ Get-LapsADPassword <span class="kw">-Identity</span> SRV01 <span class="kw">-AsP
      ══════════════════════════════════════════════════════════════ -->
 
 <!-- ── TOPIC: BOUNDARIES ──────────────────────────────────────── -->
-<div class="topic" data-reviewed="2026-08">
+<div class="topic" data-reviewed="2026-11">
   <div class="topic-header">
     <span class="topic-icon">🧱</span>
     <span class="topic-name">AD DS <span class="acro-exp">(Active Directory Domain Services)</span> Boundaries — When to Add an OU, a Domain, or a Forest</span>
@@ -542,7 +542,7 @@ Get-LapsADPassword <span class="kw">-Identity</span> SRV01 <span class="kw">-AsP
           </thead>
           <tbody>
             <tr>
-              <td>Organisational unit</td>
+              <td>Organizational unit</td>
               <td>Policy targets and delegated administration</td>
               <td class="c-green">Free — make as many as you need</td>
             </tr>
@@ -587,10 +587,42 @@ Get-LapsADPassword <span class="kw">-Identity</span> SRV01 <span class="kw">-AsP
     </div>
 
     <div class="concept-card">
+      <div class="concept-label">Delegation</div>
+      <div class="concept-title">Delegate a Task to a Group on an OU: the Password Reset, Not Full Control</div>
+      <div class="concept-desc">
+        Delegating through an OU takes three placements: the people into a group, the objects into an OU, and the
+        delegated task onto that OU for that group. AD DS lets the grant be as narrow as the task: full control of every
+        object in the OU for one group, creating, deleting and managing user accounts for another, and nothing but
+        resetting passwords for a third, inherited down the OU's subtree if wanted. The default OUs and containers stay
+        with the service administrators who own them, and what is delegated goes into new OUs, so data administrators get
+        control without the defaults changing. One grant reaches further than it looks: the right to create objects in an
+        OU carries control of every attribute of each object that person creates, and of anything placed in a container
+        they create.
+        <!-- fact: OUs delegate administration of the objects in them: place the individuals in a group, the objects in an OU, and delegate administrative tasks for the OU to that group; AD DS can delegate at a detailed level, for example full control of all objects in an OU to one group, the right to create, delete and manage user accounts to another, and only the right to reset user passwords to a third, optionally inheritable by OUs in the subtree; default OUs and containers created during installation are best left to service administrators, with additional OUs created for delegated objects; granting the ability to create an object in an OU implicitly grants the ability to manipulate any attribute of any object the user creates, and of objects placed in a container the user creates | source: Microsoft Learn, "Delegating Administration by Using OU Objects", updated 2025-05-12, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>The grant on the OU</th><th>Who it suits</th></tr></thead>
+          <tbody>
+            <tr><td>Full control of every object</td><td>The group that owns the OU outright</td></tr>
+            <tr><td>Create, delete and manage user accounts</td><td>An account administration team</td></tr>
+            <tr><td>Reset user passwords, and nothing else</td><td>The service desk</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Delegate the task, not the OU.</strong> The service desk needs password resets on the
+          user OUs and nothing more, and the right to create objects is the one to grant last, because it hands over
+          every attribute of whatever gets created. The groups that receive the grants are
+          <span class="xref">Group Nesting Strategy — AGDLP, and Why Nested Groups Become a Mess</span>'s subject.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
       <div class="concept-label">Failure mode</div>
       <div class="concept-title">The Default Containers Are Not OUs</div>
       <div class="concept-desc">
-        <code>CN=Users</code> and <code>CN=Computers</code> are containers, not organisational
+        <code>CN=Users</code> and <code>CN=Computers</code> are containers, not organizational
         units, and <strong>Group Policy cannot be linked to them</strong>. Anything created
         without a specified location lands there — which is where every new machine goes when
         someone joins it to the domain in a hurry.
@@ -724,7 +756,7 @@ dcdiag /test:ridmanager /v | Select-String "Available RID Pool"</pre>
 </div>
 
 <!-- ── TOPIC: REPLICATION ─────────────────────────────────────── -->
-<div class="topic" data-reviewed="2026-08">
+<div class="topic" data-reviewed="2026-11">
   <div class="topic-header">
     <span class="topic-icon">🔄</span>
     <span class="topic-name">AD <span class="acro-exp">(Active Directory)</span> Replication — How Changes Travel, and Triage When They Stop</span>
@@ -747,9 +779,7 @@ dcdiag /test:ridmanager /v | Select-String "Available RID Pool"</pre>
             <tr><th>Where</th><th>Normal delay</th><th>Planned by</th></tr>
           </thead>
           <tbody>
-            <!-- fact: site link replication interval defaults to 180 minutes, with 15 minutes
-                 the lowest value a site link accepts | source: Active Directory site link
-                 replInterval default and minimum | checked: 2026-09 -->
+            <!-- fact: the default site link replication interval is 180 minutes and the minimum is 15 | source: Microsoft Learn, "Determining the interval" (updated 12 May 2025), fetched and read | checked: 2026-11 -->
             <tr><td>Within a site</td><td>Seconds — change notification, no schedule</td><td>The KCC <span class="acro-exp">(Knowledge Consistency Checker)</span>, automatically</td></tr>
             <tr><td>Between sites</td><td>Up to 3 hours out of the box — 180 minutes is the site-link default, and compressed</td><td>Site links you configure</td></tr>
             <tr><td>Urgent changes</td><td>Immediate, regardless of schedule</td><td>Account lockout, password changes to the PDC <span class="acro-exp">(Primary Domain Controller)</span></td></tr>
@@ -797,9 +827,11 @@ repadmin /syncall /AdeP</pre>
       <div class="concept-label">Failure mode</div>
       <div class="concept-title">The Tombstone Lifetime, and the DC You Left Switched Off</div>
       <div class="concept-desc">
-        <!-- fact: tombstone lifetime 180 days | source: Active Directory forest functional level defaults since Server 2003 SP1 | checked: 2026-09 -->
+        <!-- fact: the default tombstone lifetime depends on the operating system of the first domain controller installed in the forest; for all currently supported versions of Windows Server it is 180 days; the existing value does not change when a domain controller is upgraded; forests begun on Windows 2000, or on Windows Server 2003 before SP1, have no value set and use 60 days | source: Microsoft Learn, "Lingering objects in an AD DS forest" (updated 12 February 2026), fetched and read, and the AD Administrative Center advanced management article as quoted in search results | checked: 2026-11 -->
         Deletions replicate as tombstones — markers that persist for a fixed lifetime, 180 days
-        on any modern domain. A DC that is offline longer than that has missed the window in
+        by default in a forest built on any supported Windows Server. An older forest keeps the value
+        it began with, as few as 60 days, because upgrading the domain controllers never changes it;
+        read <code>tombstoneLifetime</code> rather than assuming. A DC that is offline longer than that has missed the window in
         which it could learn about those deletions, and Active Directory will
         <strong>refuse to replicate with it</strong> rather than resurrect deleted objects.
       </div>
@@ -1472,7 +1504,7 @@ Get-ADUser <span class="kw">-Filter</span> * <span class="kw">-Properties</span>
 </div>
 
 <!-- ── TOPIC: SERVICE ACCOUNTS ────────────────────────────────── -->
-<div class="topic" data-reviewed="2026-08">
+<div class="topic" data-reviewed="2026-11">
   <div class="topic-header">
     <span class="topic-icon">🤖</span>
     <span class="topic-name">Service Accounts — gMSA <span class="acro-exp">(group Managed Service Account)</span> and Retiring the Shared Password</span>
@@ -1502,9 +1534,10 @@ Get-ADUser <span class="kw">-Filter</span> * <span class="kw">-Properties</span>
       </div>
       <div class="concept-desc verdict">
         <strong>The verdict:</strong> gMSA is the default answer for a domain service. AD <span class="acro-exp">(Active Directory)</span>
-        <!-- fact: gMSA password 240 characters, 30-day rotation | source: Active Directory group managed service account defaults | checked: 2026-08 -->
-        generates a 240-character password, rotates it every 30 days, and the servers authorized
-        to use it retrieve it themselves. Nobody ever knows it, so nobody can leak it.
+        <!-- fact: gMSAs use 240-byte, randomly generated passwords that Windows changes every 30 days; the interval defaults to 30 days when none is given and can only be set when the gMSA is created | source: Microsoft Learn, "Secure group managed service accounts" and "Get started with group managed service accounts", fetched and read | checked: 2026-11 -->
+        generates a random 240-byte password, rotates it every 30 days unless the account was created
+        with another interval, and the servers authorized to use it retrieve it themselves. Nobody ever
+        knows it, so nobody can leak it.
       </div>
     </div>
     <div class="concept-card">
@@ -1601,7 +1634,7 @@ w32tm /stripchart /computer:dc01 /samples:5 /dataonly</pre>
 </div>
 
 <!-- ── TOPIC: HYBRID IDENTITY ─────────────────────────────────── -->
-<div class="topic" data-reviewed="2026-08">
+<div class="topic" data-reviewed="2026-11">
   <div class="topic-header">
     <span class="topic-icon">☁️</span>
     <span class="topic-name">Entra Connect &amp; Hybrid Identity — Choosing How Passwords Are Checked</span>
@@ -1647,7 +1680,7 @@ w32tm /stripchart /computer:dc01 /samples:5 /dataonly</pre>
       <div class="concept-desc">
         The related operational risk is an accidental mass deletion — someone moves an OU out of
         sync scope and the objects are deleted in the cloud. Accidental deletion prevention stops
-        this by default at <span class="volatile" data-checked="2026-09">500 objects</span> per run; know the threshold exists before you meet it.
+        this by default at <span class="volatile" data-checked="2026-11">500 objects</span><!-- fact: Entra Connect's accidental-delete prevention is enabled by default and stops an export with more than 500 deletes; the threshold is changed with Enable-ADSyncExportDeletionThreshold | source: Microsoft Learn, "Prevent accidental deletes" (updated 9 April 2025), fetched and read | checked: 2026-11 --> per run; know the threshold exists before you meet it.
       </div>
       <pre class="code-block">Get-ADSyncExportDeletionThreshold
 Get-ADSyncScheduler                 <span class="com"># is sync even running?</span>
@@ -1812,7 +1845,7 @@ Start-ADSyncSyncCycle <span class="kw">-PolicyType</span> Delta</pre>
         values and let an administrator fix them in a grid before the first sync. Its repository now says it
         was deprecated and has been unsupported since 30 June 2026, with no fixes or security updates, and
         Microsoft's page on running it now returns 404. MS-102's outline, with skills measured as of April
-        2026, still names it. After the first sync, the errors come from sync itself: Entra Connect Health's
+        2026 for an exam retiring on 30 November 2026, still names it. After the first sync, the errors come from sync itself: Entra Connect Health's
         synchronization error report, updated every 30 minutes, names the objects in each conflict.
         <!-- fact: The IdFix repository README says the project is deprecated and no longer supported as of June 30, 2026, with no bug fixes, security updates or support, and the repository to be archived; Microsoft Learn's "install and run IdFix" page returned 404 when fetched in November 2026; the MS-102 study guide (skills measured as of 28 April 2026) lists "Prepare for identity synchronization, including IdFix" | source: github.com/microsoft/idfix README, fetched; learn.microsoft.com/microsoft-365/enterprise/install-and-run-idfix, 404; the MS-102 study guide, fetched | checked: 2026-11 -->
         <!-- fact: Entra Connect Health for sync has a synchronization errors report, updated every 30 minutes with the latest sync attempt's errors; duplicate attribute resiliency has been on by default since 2016, letting new objects provision despite duplicated proxyAddresses or userPrincipalName values without fixing the data; InvalidSoftMatch is raised when a soft match finds an object already carrying a different immutableId, usually two objects sharing a proxyAddresses or UPN value | source: Microsoft Learn, "Troubleshooting errors during synchronization" (fetched and read, November 2026) | checked: 2026-11 -->
@@ -1830,7 +1863,7 @@ Start-ADSyncSyncCycle <span class="kw">-PolicyType</span> Delta</pre>
           <strong class="c-amber">Do not install a retired tool against your directory.</strong> IdFix writes
           to Active Directory, and since June 2026 nobody patches it. The rules it checked are published, so a
           query that checks them is a script you own. An exam outline can trail the product by months, as
-          MS-102's does here. How sync chooses which passwords count once it
+          MS-102's does here, for an exam retiring on 30 November 2026. How sync chooses which passwords count once it
           runs is <span class="xref">Entra Connect &amp; Hybrid Identity — Choosing How Passwords Are Checked</span>.
         </div>
       </div>
@@ -1912,7 +1945,7 @@ Search-ADAccount <span class="kw">-AccountInactive</span> <span class="kw">-Time
      ══════════════════════════════════════════════════════════════ -->
 
 <!-- ── TOPIC: WINDOWS DNS ─────────────────────────────────────── -->
-<div class="topic" data-reviewed="2026-08">
+<div class="topic" data-reviewed="2026-11">
   <div class="topic-header">
     <span class="topic-icon">🧭</span>
     <span class="topic-name">Windows DNS <span class="acro-exp">(Domain Name System)</span> Administration — Zones, Scavenging &amp; Forwarders</span>
@@ -1999,6 +2032,34 @@ Get-DnsServerResourceRecord <span class="kw">-ZoneName</span> corp.example.com <
         because sometimes the public server answers first and knows nothing about your domain.
       </div>
     </div>
+    <div class="concept-card">
+      <div class="concept-label">DNS policies</div>
+      <div class="concept-title">DNS Policies Let One Server Answer by Who Asks, From Where, and When</div>
+      <div class="concept-desc">
+        DNS policies, from Windows Server 2016, let a DNS server choose its answer by criteria such as the client's
+        subnet, the time of day or the query itself, which is how one server does split-brain DNS, geo-location answers
+        and time-of-day redirection. They rest on three objects. A client subnet names the IPv4 <span class="acro-exp">(Internet Protocol version 4)</span> or IPv6 <span class="acro-exp">(Internet Protocol version 6)</span> ranges queries
+        come from. A zone scope is another set of records inside a zone, so one name can hold different addresses in
+        different scopes, and zone transfers carry each scope to the same scope on the secondary. A recursion scope is a
+        set of forwarders and a recursion setting. Query resolution policies decide how queries are answered and zone
+        transfer policies how transfers happen, at the server level or the zone level; the first policy whose criteria
+        match, in processing order, is the one applied, and a server-level policy can only deny or ignore.
+        <!-- fact: DNS Policy is new in Windows Server 2016, for geo-location based traffic management, time-of-day based responses and redirection, split-brain DNS on a single server, query filters, forensics redirection and application load balancing; a client subnet object is an IPv4 or IPv6 subnet queries come from; a zone can have multiple zone scopes, each with its own records, the same record in several scopes with different addresses, and zone transfers happen at the zone scope level; a recursion scope holds a list of forwarders and whether recursion is enabled; query resolution policies and zone transfer policies apply at the server or zone level; the first policy whose criteria the query matches, by processing order, is applied; actions are Allow, the default at zone level, Deny, the default at server level, and Ignore, and server-level policies can only Deny or Ignore; zone scopes carry weights, 3 and 5 meaning answers from the first scope three times in eight | source: Microsoft Learn, "DNS Policies Overview", updated 2022-06-23, fetched and read | checked: 2026-11 -->
+      </div>
+      <pre class="code-block"><span class="com"># Split by where the client is: a subnet, a scope with its own record, a policy joining them</span>
+Add-DnsServerClientSubnet <span class="kw">-Name</span> "EuropeSubnet" <span class="kw">-IPv4Subnet</span> "172.17.44.0/24"
+Add-DnsServerZoneScope <span class="kw">-ZoneName</span> "corp.example.com" <span class="kw">-Name</span> "EuropeZoneScope"
+Add-DnsServerResourceRecord <span class="kw">-ZoneName</span> "corp.example.com" <span class="kw">-A</span> <span class="kw">-Name</span> "www" <span class="kw">-IPv4Address</span> "172.17.97.97" <span class="kw">-ZoneScope</span> "EuropeZoneScope"
+Add-DnsServerQueryResolutionPolicy <span class="kw">-Name</span> "EuropePolicy" <span class="kw">-Action</span> ALLOW <span class="kw">-ClientSubnet</span> "eq,EuropeSubnet" <span class="kw">-ZoneScope</span> "EuropeZoneScope,1" <span class="kw">-ZoneName</span> "corp.example.com"</pre>
+      <div class="dw">
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Order the policies on purpose.</strong> The server applies the first policy that
+          matches and stops, so a broad policy placed early swallows the specific ones after it, and at the server level
+          the only answers are deny and ignore. Weights on zone scopes split answers between sites: scopes weighted 3 and
+          5 send three answers in eight to the first.
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -2067,7 +2128,7 @@ Get-DhcpServerInDC                                       <span class="com"># aut
 </div>
 
 <!-- ── TOPIC: FILE SERVICES ───────────────────────────────────── -->
-<div class="topic" data-reviewed="2026-08">
+<div class="topic" data-reviewed="2026-11">
   <div class="topic-header">
     <span class="topic-icon">📁</span>
     <span class="topic-name">File Services — Share vs NTFS <span class="acro-exp">(New Technology File System)</span> Permissions, DFS <span class="acro-exp">(Distributed File System)</span> &amp; Quotas</span>
@@ -2165,6 +2226,100 @@ New-FsrmQuota <span class="kw">-Path</span> "E:\Shares\Finance" <span class="kw"
         path, per the DFS card above,
         removes the commonest reason the stored intention was pointing at the wrong place to
         begin with.
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Azure File Sync</div>
+      <div class="concept-title">Azure File Sync Keeps the File Server, Moves the Files to Azure, and Leaves the Cold Ones as Placeholders</div>
+      <div class="concept-desc">
+        Azure Files offers file shares in Azure over SMB <span class="acro-exp">(Server Message Block)</span> and NFS <span class="acro-exp">(Network File System)</span>, which clients on Windows, Linux and macOS can mount
+        directly, with access controlled by on-premises Active Directory identities. Azure File Sync keeps the Windows
+        file server in the picture instead: each registered server syncs a folder with one Azure file share, any number
+        of servers can do so, and a change on one reaches the others through the share. With cloud tiering on, a server
+        keeps only the files people use and leaves the rest as placeholders that recall on first open. A server that
+        fails is replaced by installing the agent on a new one and letting the namespace download from Azure.
+        <!-- fact: Azure Files provides fully managed file shares accessible over SMB and NFS, mountable from Windows, Linux and macOS without extra software, with identity-based authentication using on-premises Active Directory, ZRS and GRS redundancy, and a REST API | source: Microsoft Learn, "What is Azure Files?", updated 2026-08-17, fetched and read | checked: 2026-11 -->
+        <!-- fact: Azure File Sync syncs each registered Windows Server with a central Azure file share; deployment is a Storage Sync Service, the agent on each server, server registration, and a sync group linking an Azure file share (cloud endpoint) with a server folder (server endpoint); any number of server caches can sync through the share; disaster recovery is a new server with the agent, downloading the namespace; cloud backup uses Azure Backup snapshots | source: Microsoft Learn, "What is Azure File Sync?", updated 2026-08-17, fetched and read | checked: 2026-11 -->
+        <!-- fact: Cloud tiering keeps frequently accessed files locally and splits cool files into a local namespace and file content stored in the Azure file share, recalled when opened; the volume free space policy tiers cool files to keep a percentage of the volume free, applied per volume, and the date policy tiers files not accessed for a set number of days | source: Microsoft Learn, "Understand Azure File Sync Cloud Tiering", updated 2026-04-09, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Piece</th><th>What it is</th></tr></thead>
+          <tbody>
+            <tr><td>Storage Sync Service</td><td>The Azure resource the servers register with</td></tr>
+            <tr><td>Sync group</td><td>One Azure file share, the cloud endpoint, linked to folders on servers, the server endpoints</td></tr>
+            <tr><td>Volume free space policy</td><td>Tier cool files whenever the volume falls below a set share of free space</td></tr>
+            <tr><td>Date policy</td><td>Tier files nobody has read or written for a set number of days</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Tiering frees disk by leaving placeholders, so anything that reads every file
+          recalls them all.</strong> A full antivirus scan or a backup agent that opens each file can pull a whole share
+          back from Azure, which is why backup moves to Azure Backup's snapshots of the share. The DFS namespace above
+          still decides which server a user reaches; File Sync decides what that server holds.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Protecting Azure Files</div>
+      <div class="concept-title">Share Snapshots Restore Files; Soft Delete Restores the Share; Neither Does the Other's Job</div>
+      <div class="concept-desc">
+        Azure Files has two protections that sound alike and cover different losses. A share snapshot is a
+        read-only, point-in-time copy of the whole share, kept incrementally so each one stores only what changed,
+        and it is how the previous version of a file comes back after the file is deleted or overwritten: up to
+        200 snapshots a share, each kept for up to ten years. Soft delete works at the share level only. Set on the storage account, it keeps a deleted
+        share, snapshots and all, for a retention period of 7 days by default and anything from 1 to 365, and it
+        is on by default for new storage accounts. What neither does is the other's job: soft delete cannot bring
+        back one file from a share that still exists, and Microsoft's snapshot page warns that snapshots do not
+        stop the share or the account being deleted. Azure file share backup takes and manages the snapshots on a
+        schedule, and a lock on the account or resource group covers the account.
+        <!-- fact: A share snapshot is a point-in-time, read-only copy of an SMB or NFS file share, provided at the share level and usable to restore individual files; share snapshots are incremental, storing only data changed since the most recent snapshot; Azure Files supports up to 200 share snapshots per share, retained for up to 10 years; share snapshots don't prevent accidental deletion of a file share or storage account, for which soft delete or a lock on the storage account or resource group is recommended; Azure file share backup can take and manage snapshots | source: Microsoft Learn, "Use Azure Files Share Snapshots", updated 2026-10-26, fetched and read | checked: 2026-11 -->
+        <!-- fact: Soft delete for Azure file shares retains deleted file shares for the retention period and restores a share with all its contents, including snapshots; it works only at the file share level, so individual deleted files are restored from share snapshots or Azure file share backup; it is enabled at the storage account level, on by default for new storage accounts, with a default retention of 7 days and any period between 1 and 365 days | source: Microsoft Learn, "Azure File Share Soft Delete", updated 2026-07-20, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Loss</th><th>Recovered by</th></tr></thead>
+          <tbody>
+            <tr><td>One file deleted or overwritten</td><td>A share snapshot</td></tr>
+            <tr><td>The whole share deleted</td><td>Soft delete, within its retention</td></tr>
+            <tr><td>The storage account deleted</td><td>Neither: a lock on the account or resource group prevents it</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Schedule the snapshots, because nobody takes one by hand before the
+          mistake.</strong> Azure file share backup is the scheduler; the user who wants yesterday's version of a
+          spreadsheet needs a snapshot that already exists.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Identity-based access</div>
+      <div class="concept-title">Azure Files Takes Kerberos From One Identity Source, Then Checks Two Layers of Permission</div>
+      <div class="concept-desc">
+        An SMB share in Azure Files can be opened with the storage account key, which is everything to everyone,
+        or with the user's own identity, which Microsoft recommends for security and which costs nothing extra.
+        Identity-based access uses Kerberos from one of three sources, one per storage account for all its shares:
+        on-premises AD DS <span class="acro-exp">(Active Directory Domain Services)</span>, for existing domains; Microsoft Entra Domain Services, a managed domain in Azure; or
+        Microsoft Entra Kerberos, for Entra-joined clients, FSLogix profiles and machines with no line of sight to
+        a domain controller. Access then needs two things, as on a Windows file server: a share-level permission,
+        and the file or directory permission set from a Windows client with File Explorer or <code>icacls</code>.
+        NFS shares get none of this; identity-based access is SMB only.
+        <!-- fact: Azure Files identity-based authentication over SMB uses Kerberos from one of three identity sources, on-premises AD DS, Microsoft Entra Domain Services or Microsoft Entra Kerberos, with only one source per storage account applying to all its file shares; Entra Kerberos suits Entra-joined clients, FSLogix profiles, macOS clients and clients without domain controller connectivity; access needs a share-level permission and the appropriate file or directory permission, managed from a Windows client with File Explorer or icacls; Microsoft recommends identity-based authentication over the storage account key for security, there's no extra charge, and NFS file shares don't support identity-based authentication | source: Microsoft Learn, "Overview of Azure Files identity-based authentication for SMB access", updated 2026-09-18, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Identity source</th><th>Fits</th></tr></thead>
+          <tbody>
+            <tr><td>On-premises AD DS</td><td>An organization with an existing domain, its clients able to reach a domain controller</td></tr>
+            <tr><td>Microsoft Entra Domain Services</td><td>An organization that uses or needs a managed domain in Azure</td></tr>
+            <tr><td>Microsoft Entra Kerberos</td><td>Entra-joined clients, FSLogix profiles, and clients with no domain controller in reach</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Two layers means two places to look when access is denied.</strong> The share-level
+          permission and the file permission are separate, exactly as share and NTFS permissions are on the file
+          servers this topic began with, and the effective right is what both allow.
+        </div>
       </div>
     </div>
   </div>
@@ -2564,7 +2719,7 @@ Get-ADObject <span class="kw">-Filter</span> <span class="str">'objectClass -eq 
 </div>
 
 <!-- ── TOPIC: HYPER-V & VSPHERE ───────────────────────── -->
-<div class="topic" data-reviewed="2026-08">
+<div class="topic" data-reviewed="2026-11">
   <div class="topic-header">
     <span class="topic-icon">🖥️</span>
     <span class="topic-name">Hyper-V, vSphere &amp; the Open-Source Stack — The Vocabulary That Transfers</span>
@@ -2619,6 +2774,124 @@ Get-ADObject <span class="kw">-Filter</span> <span class="str">'objectClass -eq 
           Gen 2 in place — it is a rebuild. Choose correctly when you create the template, in
           <span class="xref">Windows Server Editions &amp; Licensing — What You Are Actually Buying</span>'s
           licensing context.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Hyper-V's own features</div>
+      <div class="concept-title">Hyper-V's Shortcuts: PowerShell Without a Network, Hyper-V Inside a VM, Two Kinds of Checkpoint, and Replica</div>
+      <div class="concept-desc">
+        PowerShell Direct runs PowerShell inside a Windows VM from its Hyper-V host whatever the VM's network or remoting
+        settings, with <code>Enter-PSSession -VMName</code> or <code>Invoke-Command -VMName</code>, as long as the VM runs
+        on that host and you have its credentials. Nested virtualization runs Hyper-V inside a VM, turned on from the
+        host while the VM is off, on Intel from Windows Server 2016 and on AMD <span class="acro-exp">(Advanced Micro Devices)</span> from Windows Server 2022. Checkpoints come
+        in two kinds: a production checkpoint uses VSS <span class="acro-exp">(Volume Shadow Copy Service)</span> inside the guest and saves no memory, and is the default; a
+        standard checkpoint saves memory state too, and Microsoft warns it can cause consistency problems for systems
+        that replicate, Active Directory among them. Hyper-V Replica keeps an asynchronous copy of a VM on another host,
+        often at another site, for a failover someone starts by hand; it needs no shared storage, and it is on Windows
+        Server only.
+        <!-- fact: PowerShell Direct runs PowerShell in a Windows 10 or Windows Server 2016 or later VM from the Hyper-V host regardless of network configuration or remote management settings, through Enter-PSSession, Invoke-Command or New-PSSession with -VMName; the VM must run locally on the host and be running, and valid VM credentials and Hyper-V administrator rights on the host are required | source: Microsoft Learn, "Manage Windows Virtual Machines with PowerShell Direct", fetched and read | checked: 2026-11 -->
+        <!-- fact: Nested virtualization runs Hyper-V inside a VM; Intel hosts need VT-x and EPT, Windows Server 2016 or Windows 10 or later and VM configuration version 8.0; AMD EPYC or Ryzen hosts need Windows Server 2022 or Windows 11 or later and configuration version 9.3; it is enabled from the host while the VM is off | source: Microsoft Learn, "Run Hyper-V in a Virtual Machine with Nested Virtualization", updated 2025-06-10, fetched and read | checked: 2026-11 -->
+        <!-- fact: Standard checkpoints capture the VM and its memory state and are not a full backup, and can cause data consistency issues for systems that replicate between nodes such as Active Directory; production checkpoints use VSS, or file system freeze on Linux, to make a data-consistent backup without memory state, and are selected by default | source: Microsoft Learn, "Using checkpoints", updated 2024-07-31, fetched and read | checked: 2026-11 -->
+        <!-- fact: Hyper-V Replica replicates VMs between Hyper-V hosts for disaster recovery, keeping an asynchronous offline copy on a secondary host and optionally a third, with failover initiated manually; it needs no shared storage, has a recovery point objective of up to the replication interval, complements failover clustering, which provides local high availability on shared storage, and is not available on Windows client | source: Microsoft Learn, "Hyper-V Replica overview", updated 2025-11-10, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Need</th><th>Hyper-V answer</th><th>What it is not</th></tr></thead>
+          <tbody>
+            <tr><td>Fix a VM whose network is broken</td><td>PowerShell Direct, from its own host</td><td>Remote management: it works only from the host the VM runs on</td></tr>
+            <tr><td>A lab of hosts on one machine</td><td>Nested virtualization</td><td>A production design</td></tr>
+            <tr><td>Undo a change</td><td>A production checkpoint, the default</td><td>A backup, and a standard checkpoint of a DC <span class="acro-exp">(Domain Controller)</span> is a risk</td></tr>
+            <tr><td>Survive losing the site</td><td>Hyper-V Replica to another host</td><td>High availability: failover is manual, and data since the last replication is lost</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Clustering keeps a VM running; Replica gets it back somewhere else.</strong> A
+          failover cluster restarts a VM on another node from shared storage with little or no loss; Replica copies it
+          to a host that shares nothing, which is why the two are used together, one inside a site and one between
+          sites. Why a checkpoint is not a backup is the next topic.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">The host's hardware, in a VM</div>
+      <div class="concept-title">Lending a VM the Host's Hardware: a Session's Devices, a Whole GPU <span class="acro-exp">(Graphics Processing Unit)</span>, a Slice of One, and a Team of NICs <span class="acro-exp">(Network Interface Card)</span></div>
+      <div class="concept-desc">
+        Enhanced session mode lets VMConnect pass the local machine's resources into a VM, drives, the clipboard,
+        printers, audio, smart cards and USB <span class="acro-exp">(Universal Serial Bus)</span> devices, in a window that resizes, with no network connection to the VM
+        needed. The host's enhanced session mode policy and setting must both be on, and the VM must run Windows 10 or
+        Windows Server 2016 or later with Remote Desktop Services enabled. Discrete Device Assignment passes a whole PCIe <span class="acro-exp">(Peripheral Component Interconnect Express)</span>
+        device into a VM, and Microsoft supports two kinds, graphics adapters and NVMe <span class="acro-exp">(Non-Volatile Memory Express)</span> storage. While one is attached the
+        VM loses save and restore, live migration, dynamic memory and a place in a high-availability cluster, and the
+        guest gets everything the device can do, firmware updates included, so it is for trusted tenants. GPU
+        partitioning, on Windows Server 2025, gives each VM a dedicated fraction of a supported GPU through SR-IOV, and
+        the VMs keep live migration where the processors support it. Switch Embedded Teaming builds the team into the
+        Hyper-V virtual switch: up to eight identical adapters, made by listing more than one adapter to
+        <code>New-VMSwitch</code>. On Azure Local it is the only teaming supported, and the older LBFO teaming is not.
+        <!-- fact: VMConnect lets a VM use the local computer's resources, such as display configuration, audio, printers, clipboards, smart cards, USB devices, drives and supported plug and play devices, and enhanced session mode lets the VMConnect window resize; the Hyper-V host must have the Enhanced session mode policy and settings turned on, the computer running VMConnect must run at least Windows 10 or Windows Server 2016, and the VM must have Remote Desktop Services enabled and run at least Windows 10 or Windows Server 2016; one use is troubleshooting a VM without a network connection to it | source: Microsoft Learn, "Use local resources on Hyper-V virtual machine with VMConnect", updated 2025-02-18, fetched and read | checked: 2026-11 -->
+        <!-- fact: Discrete Device Assignment makes physical PCIe hardware directly accessible from within a VM; Microsoft supports two device classes, graphics adapters and NVMe storage devices, for Generation 1 or 2 VMs with Windows 10 or Windows Server 2016 or later guests; devices that use legacy INTx interrupts aren't supported; while a device is attached, VM save and restore, live migration, dynamic memory and adding the VM to an HA cluster aren't available; the whole device passes to the guest with all its capabilities, such as firmware updating, so it should only be used where the tenants of the VMs are trusted | source: Microsoft Learn, "Deploy devices by using Discrete Device Assignment", updated 2025-02-19, fetched and read | checked: 2026-11 -->
+        <!-- fact: GPU partitioning, applying to Windows Server 2025, shares a physical GPU among VMs, each getting a dedicated fraction through the SR-IOV interface with a hardware-backed security boundary; from Windows Server 2025 live migration is supported with GPU partitioning on processors with IOMMU DMA bit tracking, such as AMD EPYC 7003 and 4th Gen Intel Xeon SP, and AMD EPYC 7002 supports partitioning without live migration; supported GPUs include NVIDIA A2, A10, A16, A40, L2, L4, L40, L40S and RTX Pro 6000 Blackwell Server Edition and AMD Radeon PRO V710; the configuration must be homogeneous, the same make, model and partition count; a GPU is assigned as DDA or partitioned, not both; clustering for unplanned downtime needs Windows Server 2025 Datacenter | source: Microsoft Learn, "Partition and share GPUs with virtual machines on Hyper-V", updated 2025-07-18, fetched and read | checked: 2026-11 -->
+        <!-- fact: Switch Embedded Teaming is software teaming included in Windows Server since Windows Server 2016, with up to eight adapters in a team, which must be symmetric, the same make, model, speed and configuration; New-VMSwitch enables embedded teaming by default when multiple adapters are listed; on Azure Local, SET is the only supported teaming technology and other methods such as LBFO aren't supported; Microsoft's Windows Server page on creating a Hyper-V virtual switch links its Switch Embedded Teaming reference to this page | source: Microsoft Learn, "Host network requirements for Azure Local", updated 2026-01-15, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>The VM needs</th><th>Use</th><th>What it costs</th></tr></thead>
+          <tbody>
+            <tr><td>The local machine's drives, clipboard or USB devices, with no network to the VM</td><td>Enhanced session mode, through VMConnect</td><td>Windows 10 or Windows Server 2016 or later in the VM, with Remote Desktop Services on</td></tr>
+            <tr><td>A whole GPU or NVMe device</td><td>Discrete Device Assignment</td><td>No live migration, save and restore, dynamic memory or HA cluster while it is attached, and a guest you trust</td></tr>
+            <tr><td>A share of a GPU</td><td>GPU partitioning, on Windows Server 2025</td><td>A supported GPU, with the same make, model and partition count on every host</td></tr>
+            <tr><td>Teamed adapters under the virtual switch</td><td>Switch Embedded Teaming</td><td>Up to eight identical adapters</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">A device passed through pins the VM to its host.</strong> Discrete Device Assignment
+          gives up live migration and the cluster, which is the price of the whole device; when the VM has to move for
+          patching, a GPU partition on Windows Server 2025 keeps that ability, on processors that support it. A GPU is
+          one or the other, never both.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">The VM's own settings</div>
+      <div class="concept-title">Four Settings Every Hyper-V VM Has: Its Switch, Its Disks, Its Integration Services and Its Memory</div>
+      <div class="concept-desc">
+        A virtual switch is one of three types. An external switch connects VMs to the physical network through a host
+        adapter, which the management operating system can share; internal and private switches are made with
+        <code>New-VMSwitch -SwitchType</code>, NAT <span class="acro-exp">(Network Address Translation)</span> runs on an internal switch, and private virtual switches are one of
+        Hyper-V's tools for isolating a network. A virtual hard disk is VHD or the newer VHDX, chosen by the file
+        extension, and dynamic, fixed or differencing: dynamic is the default, and a differencing disk sits on a parent
+        disk named with <code>-ParentPath</code>. Integration services are the VM's two-way channel to its host, from
+        conveniences such as guest file copy to the synthetic device drivers it needs. A service works only when it is
+        enabled on both host and guest, every one except Guest Service Interface is on by default for Windows guests, and
+        they are managed from the host. Dynamic memory gives a VM startup, minimum and maximum memory, a buffer of 5 to
+        2,000 percent kept in reserve inside it, and a priority from 0 to 100 against the host's other VMs.
+        <!-- fact: Hyper-V virtual switch types are external, internal and private; New-VMSwitch with -NetAdapterName or -NetAdapterInterfaceDescription creates an external switch, which connects VMs to an external network and can let the management operating system share the selected adapter, and -SwitchType Internal or Private creates the others; NAT uses an internal switch | source: Microsoft Learn, "Create and configure a virtual switch with Hyper-V", updated 2025-01-29, fetched and read | checked: 2026-11 -->
+        <!-- fact: Hyper-V isolates networks through VLANs, private virtual switches and software-defined networking, and Dynamic Memory adjusts memory allocation to workload demand | source: Microsoft Learn, "Hyper-V virtualization in Windows Server and Windows", updated 2025-07-28, fetched and read | checked: 2026-11 -->
+        <!-- fact: New-VHD creates virtual hard disks in VHD format or the newer VHDX format, the file name extension determining the format; dynamic is the default type when none is specified, and -Fixed, or -Differencing with -ParentPath, create the other types | source: Microsoft Learn, "New-VHD", updated 2016-12-20, fetched and read | checked: 2026-11 -->
+        <!-- fact: Hyper-V Integration Services use two-way communication with the host, from conveniences such as guest file copy to functional components such as synthetic device drivers; each service must be enabled in both host and guest; all except Guest Service Interface are on by default on Windows guests; Microsoft advises controlling them only from Hyper-V, since a guest service stopped while enabled in Hyper-V is started again, and stopping one may severely affect the host's ability to manage the VM | source: Microsoft Learn, "Manage Hyper-V Integration Services", updated 2025-02-18, fetched and read | checked: 2026-11 -->
+        <!-- fact: Set-VMMemory configures a VM's memory: -DynamicMemoryEnabled, -StartupBytes, -MinimumBytes and -MaximumBytes, -Buffer as the percentage of memory to reserve as a buffer, from 5 to 2000, and -Priority for memory availability relative to other VMs on the host, from 0 to 100 | source: Microsoft Learn, "Set-VMMemory", updated 2016-12-20, fetched and read | checked: 2026-11 -->
+      </div>
+      <pre class="code-block"><span class="com"># A private switch, a differencing disk on a parent, and dynamic memory</span>
+New-VMSwitch <span class="kw">-Name</span> LabNet <span class="kw">-SwitchType</span> Private
+New-VHD <span class="kw">-ParentPath</span> C:\VMs\Base.vhdx <span class="kw">-Path</span> C:\VMs\Lab01.vhdx <span class="kw">-Differencing</span>
+Set-VMMemory Lab01 <span class="kw">-DynamicMemoryEnabled</span> $true <span class="kw">-MinimumBytes</span> 512MB <span class="kw">-StartupBytes</span> 1GB <span class="kw">-MaximumBytes</span> 4GB <span class="kw">-Buffer</span> 20 <span class="kw">-Priority</span> 50
+
+<span class="com"># Guest file copy, the one integration service that starts off</span>
+Enable-VMIntegrationService <span class="kw">-VMName</span> Lab01 <span class="kw">-Name</span> "Guest Service Interface"</pre>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Setting</th><th>The choices</th><th>Worth remembering</th></tr></thead>
+          <tbody>
+            <tr><td>Virtual switch</td><td>External, internal or private</td><td>An external switch can share the host's adapter; NAT uses an internal one</td></tr>
+            <tr><td>Virtual hard disk</td><td>VHD or VHDX; dynamic, fixed or differencing</td><td>The extension picks the format, and dynamic is the default type</td></tr>
+            <tr><td>Integration services</td><td>Each on or off, per VM</td><td>Needed on both host and guest; Guest Service Interface starts off</td></tr>
+            <tr><td>Memory</td><td>Static, or dynamic with startup, minimum and maximum</td><td>Buffer 5 to 2,000 percent; priority 0 to 100</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Manage integration services from Hyper-V, not from inside the guest.</strong> A service
+          stopped in the guest while Hyper-V has it enabled is simply started again, and Microsoft warns that stopping one
+          can badly affect the host's ability to manage the VM, so the switch that matters is the host's.
         </div>
       </div>
     </div>
@@ -3123,7 +3396,7 @@ Get-ADObject <span class="kw">-Filter</span> <span class="str">'objectClass -eq 
 </div>
 
 <!-- ── TOPIC: SAN & FABRIC ───────────────────────────────────── -->
-<div class="topic" data-reviewed="2026-08">
+<div class="topic" data-reviewed="2026-11">
   <div class="topic-header">
     <span class="topic-icon">🔗</span>
     <span class="topic-name">SAN <span class="acro-exp">(Storage Area Network)</span> &amp; Fabric — LUNs <span class="acro-exp">(Logical Unit Number)</span>, Zoning, Multipathing &amp; iSCSI <span class="acro-exp">(Internet Small Computer Systems Interface)</span> vs Fibre Channel</span>
@@ -3222,11 +3495,40 @@ Get-ADObject <span class="kw">-Filter</span> <span class="str">'objectClass -eq 
         </div>
       </div>
     </div>
+    <div class="concept-card">
+      <div class="concept-label">Windows Server's own storage</div>
+      <div class="concept-title">Storage Spaces Direct Pools Servers' Own Drives, and Storage Replica Copies Volumes to Another Site</div>
+      <div class="concept-desc">
+        Storage Spaces Direct is Windows Server's alternative to a SAN: it pools the internal drives of a cluster of
+        two to sixteen physical servers into software-defined storage, with caching on the fastest media, tiers and
+        resiliency managed automatically, and grows by adding drives or servers. Storage Replica copies volumes between
+        servers or clusters, block by block, for disaster recovery. Synchronous replication, within a low-latency site,
+        loses nothing at the file system level when one side fails; asynchronous replication reaches further, over
+        slower links, and the two copies may differ at the moment of failure.
+        <!-- fact: Storage Spaces Direct, a feature of Azure Local and Windows Server, combines internal drives on a cluster of 2 to 16 physical servers into a software-defined pool with cache, tiers, resiliency and erasure coding configured automatically, scaled out by adding drives or servers, with the fastest media used as cache | source: Microsoft Learn, "Storage Spaces Direct overview", updated 2025-02-11, fetched and read | checked: 2026-11 -->
+        <!-- fact: Storage Replica replicates volumes between servers or clusters for disaster recovery, synchronously within a low-latency site with crash-consistent volumes and zero data loss at the file system level, or asynchronously across sites over higher-latency links without a guarantee that both copies are identical at failure, and supports stretch failover clusters | source: Microsoft Learn, "Storage Replica Overview", updated 2025-08-22, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Replication</th><th>Distance</th><th>At failure</th></tr></thead>
+          <tbody>
+            <tr><td>Synchronous</td><td>Within a low-latency site or metro</td><td>Nothing lost at the file system level</td></tr>
+            <tr><td>Asynchronous</td><td>Beyond metro distances, over slower links</td><td>The copies may differ: the latest writes can be lost</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Synchronous replication costs every write a round trip, so distance decides the
+          mode.</strong> Each write waits for the far copy, which is why synchronous belongs within a campus or a
+          city and asynchronous beyond it; choosing synchronous across a long link turns a disaster-recovery feature
+          into a performance problem. Replication is also not backup: a deletion replicates as faithfully as a write.
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
 <!-- ── TOPIC: SMB & NFS AT SCALE ─────────────────────────────── -->
-<div class="topic" data-reviewed="2026-08">
+<div class="topic" data-reviewed="2026-11">
   <div class="topic-header">
     <span class="topic-icon">📂</span>
     <span class="topic-name">SMB <span class="acro-exp">(Server Message Block)</span> &amp; NFS <span class="acro-exp">(Network File System)</span> at Scale — Protocol Behavior, Versions &amp; Why File Workloads Feel Slow</span>
@@ -3309,11 +3611,64 @@ Get-ADObject <span class="kw">-Filter</span> <span class="str">'objectClass -eq 
         </div>
       </div>
     </div>
+    <div class="concept-card">
+      <div class="concept-label">SMB over QUIC <span class="acro-exp">(Quick UDP Internet Connections)</span></div>
+      <div class="concept-title">SMB Over QUIC Puts a File Share on UDP <span class="acro-exp">(User Datagram Protocol)</span> 443 Inside TLS <span class="acro-exp">(Transport Layer Security)</span> 1.3, but Only When the Server Opts In</div>
+      <div class="concept-desc">
+        SMB over QUIC carries SMB inside a QUIC connection, encrypted with TLS 1.3 on UDP port 443, so a user away from
+        the office can reach a file server over the internet without a VPN <span class="acro-exp">(Virtual Private Network)</span> and without exposing TCP <span class="acro-exp">(Transmission Control Protocol)</span> 445; authentication
+        and everything else happen inside the tunnel, and SMB's features work as usual. The server needs Windows Server
+        2022 Datacenter: Azure Edition or any edition of Windows Server 2025, and a certificate. It is off until a file
+        server administrator turns it on, and Windows clients still try TCP first, using QUIC only when TCP fails or when
+        told to, with <code>NET USE /TRANSPORT:QUIC</code> or <code>New-SmbMapping -TransportType QUIC</code>.
+        <!-- fact: SMB over QUIC uses QUIC with TLS 1.3 over UDP port 443 instead of TCP port 445, all SMB traffic including authentication inside the tunnel, with SMB features working normally; servers need Windows Server 2022 Datacenter: Azure Edition or later or any edition of Windows Server 2025 or later, or Windows 11, and a certificate; it is opt-in on the server; Windows clients use TCP by default and try QUIC only when TCP fails or when required with NET USE /TRANSPORT:QUIC or New-SmbMapping -TransportType QUIC; internal DFS namespace names are not recommended for external QUIC clients | source: Microsoft Learn, "SMB over QUIC", updated 2025-07-24, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Publish the server's own name to remote clients, not a DFS path.</strong> A DFS
+          namespace refers clients to internal server names they cannot reach from outside, so Microsoft advises against
+          it for QUIC clients; map remote users straight to the edge server's name in its certificate.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">SMB Direct</div>
+      <div class="concept-title">SMB Direct Puts SMB on RDMA, and SMB Multichannel Is What Switches It On</div>
+      <div class="concept-desc">
+        SMB Direct carries SMB over network adapters with RDMA, so a remote file server performs like local storage for
+        workloads such as Hyper-V and SQL <span class="acro-exp">(Structured Query Language)</span> Server: full throughput, low latency and few CPU cycles spent on the transfer.
+        It has been on by default since Windows Server 2012 and needs two things, RDMA-capable adapters and SMB
+        Multichannel, which is what notices that an adapter can do RDMA and opens two RDMA connections per interface for
+        the session. Turn Multichannel off and SMB Direct goes with it. Windows 10 and 11 can be SMB Direct clients, never
+        the server. RDMA stops at the Hyper-V virtual switch: the virtual adapters a switch creates cannot use it, so SMB
+        Direct carries the host's storage traffic, Hyper-V over SMB among it, not a VM <span class="acro-exp">(Virtual Machine)</span>'s own. From Windows Server 2022 and
+        Windows 11 it also works with SMB encryption, encrypting before the data is placed at a small cost, where
+        encryption used to cost RDMA its direct placement and leave it no faster than TCP.
+        <!-- fact: SMB Direct supports network adapters with RDMA capability, letting a remote file server resemble local storage for workloads such as Hyper-V or SQL Server, with higher throughput, lower latency and lower CPU use; it is automatically configured and enabled by default from Windows Server 2012; it needs RDMA-capable adapters and at least two computers running Windows Server 2012 or later or qualifying Windows 10 editions, and Windows 10 and 11 are client-only; SMB Multichannel detects RDMA capability and creates two RDMA connections per interface, and disabling SMB Multichannel also disables SMB Direct; RDMA-capable adapters aren't directly exposed to a Hyper-V client, and virtual network adapters created by a virtual switch can't support RDMA; RDMA adapters can be teamed with SET from Windows Server 2016; from Windows Server 2022 and Windows 11 SMB Direct supports encryption, with data encrypted before placement at relatively minor cost, where enabling SMB encryption previously disabled direct data placement and made RDMA as slow as TCP | source: Microsoft Learn, "SMB Direct", updated 2025-01-16, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Symptom</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>SMB runs over TCP although both ends have RDMA adapters</td><td>SMB Multichannel is off, and it is what turns SMB Direct on</td></tr>
+            <tr><td>A VM's own SMB traffic never uses RDMA</td><td>Virtual adapters from a virtual switch cannot use RDMA</td></tr>
+            <tr><td>An encrypted share ran no faster than TCP</td><td>Before Windows Server 2022, encryption turned off RDMA's direct placement</td></tr>
+            <tr><td>A Windows 11 machine will not serve SMB Direct</td><td>Windows 10 and 11 are clients only</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">When RDMA adapters move data at TCP speed, check Multichannel first.</strong> SMB
+          Direct is on by default, so the usual way to lose it is switching off the feature it depends on. Teaming RDMA
+          adapters is Switch Embedded Teaming's job, in
+          <span class="xref">Hyper-V, vSphere &amp; the Open-Source Stack — The Vocabulary That Transfers</span>.
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
 <!-- ── TOPIC: STORAGE PERFORMANCE ────────────────────────────── -->
-<div class="topic" data-reviewed="2026-08">
+<div class="topic" data-reviewed="2026-11">
   <div class="topic-header">
     <span class="topic-icon">⚡</span>
     <span class="topic-name">Storage Performance — IOPS <span class="acro-exp">(Input/Output Operations Per Second)</span>, Throughput, Latency &amp; Which One Is Your Limit</span>
@@ -3415,6 +3770,34 @@ Get-ADObject <span class="kw">-Filter</span> <span class="str">'objectClass -eq 
           application can see, and both are the answer more often than anyone expects. The
           hypervisor row connects to
           <span class="xref">Virtualization Fundamentals — Hypervisors, Overcommit &amp; the Noisy Neighbor</span>.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Storage QoS</div>
+      <div class="concept-title">Storage QoS Gives Each VM's Disks a Floor and a Ceiling, Counted in Normalized IOPS</div>
+      <div class="concept-desc">
+        Storage Quality of Service, from Windows Server 2016, manages storage performance for Hyper-V VMs whose disks
+        live on a Scale-Out File Server or on Cluster Shared Volumes, with a failover cluster on the storage side. With no
+        policy at all it stops one VM taking all the storage and starving the rest, and a Policy Manager on the file
+        server cluster watches every running VM's storage from one place. A policy sets a minimum, the reservation, and a
+        maximum, the limit, in normalized IOPS: any IO of 8 KB or less counts as one, and a larger one as several, so a
+        256 KB request is 32. An aggregated policy shares one minimum and maximum among every disk it is assigned to; a
+        dedicated policy gives each disk the same minimum and maximum of its own.
+        <!-- fact: Storage QoS in Windows Server 2016 centrally monitors and manages storage performance for VMs using Hyper-V with a Scale-Out File Server or Cluster Shared Volumes, with a failover cluster required on the storage servers; by default it ensures a single VM cannot consume all storage resources and starve others; a Policy Manager on the file server cluster provides central monitoring; policies set MinimumIOPS, the reservation, and MaximumIOPS, the limit, in normalized IOPS, where any IO of 8KB or smaller is one normalized IO and larger IOs count as multiple, a 256KB request being 32; Aggregated policies, previously SingleInstance, share the minimum and maximum among all flows assigned to them, and Dedicated policies, previously MultiInstance, apply them to each VHD or VHDX separately | source: Microsoft Learn, "Storage Quality of Service", updated 2016-10-10, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Storage QoS policy type</th><th>What the minimum and maximum apply to</th></tr></thead>
+          <tbody>
+            <tr><td>Aggregated, once SingleInstance</td><td>Every disk the policy is assigned to, together: one budget they share</td></tr>
+            <tr><td>Dedicated, once MultiInstance</td><td>Each disk on its own: one rule for many disks alike</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Count in normalized IOPS, or the limit will surprise you.</strong> A VM doing 64 KB
+          reads at 1,000 a second is spending 8,000 normalized IOPS against its limit, not 1,000, which is why a
+          large-block workload hits a ceiling that looked generous on paper.
         </div>
       </div>
     </div>
@@ -3525,7 +3908,7 @@ Get-ADObject <span class="kw">-Filter</span> <span class="str">'objectClass -eq 
 </div>
 
 <!-- ── TOPIC: STORAGE CAPACITY PLANNING ──────────────────────── -->
-<div class="topic" data-reviewed="2026-08">
+<div class="topic" data-reviewed="2026-11">
   <div class="topic-header">
     <span class="topic-icon">📆</span>
     <span class="topic-name">Storage Capacity Planning — Forecasting Growth Before It Becomes an Incident</span>
@@ -3584,7 +3967,7 @@ Get-ADObject <span class="kw">-Filter</span> <span class="str">'objectClass -eq 
       <div class="concept-title">Why Forecasts Are Wrong, and What to Do About It</div>
       <div class="concept-desc">
         Linear extrapolation from the last few months is right often enough to be useful and wrong
-        in specific, recognisable ways. Knowing the ways is what turns a forecast into a plan.
+        in specific, recognizable ways. Knowing the ways is what turns a forecast into a plan.
       </div>
       <div class="dw">
         <table class="ref-table">
@@ -3914,7 +4297,7 @@ Get-ADObject <span class="kw">-Filter</span> <span class="str">'objectClass -eq 
 </div>
 
 <!-- ── TOPIC: VIRTUALISATION TROUBLESHOOTING ─────────────────── -->
-<div class="topic" data-reviewed="2026-08">
+<div class="topic" data-reviewed="2026-11">
   <div class="topic-header">
     <span class="topic-icon">🩺</span>
     <span class="topic-name">Virtualization Troubleshooting — The Storage, Network, Host Triage Order</span>
@@ -4001,7 +4384,7 @@ Get-ADObject <span class="kw">-Filter</span> <span class="str">'objectClass -eq 
         </table>
         <div class="concept-desc verdict">
           The 02:00 row is a scheduling problem masquerading as a performance one, and the fix is
-          organisational rather than technical: stagger the windows. The last row is the reminder
+          organizational rather than technical: stagger the windows. The last row is the reminder
           that "the server is slow" is a claim about a path, and the virtualization layer is only
           one segment of it — <span class="xref">Network Troubleshooting — A Systematic Approach</span>
           takes over where this card stops.
@@ -4721,5 +5104,317 @@ Get-ADObject <span class="kw">-Filter</span> <span class="str">'objectClass -eq 
               </div>
             </div>
           </div>
+
+<div class="topic" data-reviewed="2026-11">
+  <!-- ── TOPIC: RODCS AND DOMAIN CONTROLLERS IN AZURE ─────────────────── -->
+  <div class="topic-header">
+    <span class="topic-icon">🏢</span>
+    <span class="topic-name">Read-Only Domain Controllers &amp; Domain Controllers in Azure — The Branch Office and the Cloud as Sites</span>
+    <span class="topic-badge">AD DS</span>
+    <span class="topic-chev">▶</span>
+  </div>
+  <div class="topic-body">
+    <div class="concept-card">
+      <div class="concept-label">Read-only domain controllers</div>
+      <div class="concept-title">An RODC Holds Everything Except Passwords, and Two Groups Decide Whose It May Keep</div>
+      <div class="concept-desc">
+        A read-only domain controller holds every object and attribute a writable one holds except account passwords,
+        and nothing can be changed on it: changes are made on a writable DC and replicate in. It is meant for branch
+        offices that need a DC nearby but lack the physical security, bandwidth or local expertise for a writable one.
+        Which passwords it may cache is its password replication policy, built from two groups. The Allowed RODC
+        Password Replication group starts empty, so a new RODC caches no one's credentials; the Denied group holds the
+        high-privilege accounts and groups, and wins whenever an account is in both. An RODC can also be staged: an
+        administrator creates its account first and names who may install and run it, which Microsoft calls
+        administrator role separation, so a branch technician who is not a domain admin can finish the job.
+        <!-- fact: Except for account passwords, an RODC holds all the Active Directory objects and attributes a writable domain controller holds, and changes cannot be made on it but are made on a writable DC and replicated; RODCs address branch offices lacking a DC or lacking the physical security, network bandwidth or local expertise to support a writable one; the Allowed RODC Password Replication group has no members by default, so new RODCs do not cache user credentials; the Denied RODC Password Replication group contains high-privilege accounts and groups and supersedes the Allowed group | source: Microsoft Learn, "Active Directory security groups", updated 2025-07-02, fetched and read | checked: 2026-11 -->
+        <!-- fact: An RODC computer account can be staged in Active Directory Administrative Center and a server attached to it during installation, with a delegated administrator account named for it and allowed and denied password replication accounts specified, including the default denied groups Administrators, Server Operators, Backup Operators, Account Operators and the Denied RODC Password Replication Group | source: Microsoft Learn, "Install a Windows Server Active Directory Read-Only Domain Controller (RODC) (Level 200)", applies to Windows Server 2016 to 2025, updated 2025-05-12, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Group</th><th>Starts as</th><th>Means</th></tr></thead>
+          <tbody>
+            <tr><td>Allowed RODC Password Replication</td><td>Empty</td><td>Accounts whose passwords an RODC may cache, so the branch can sign in when the WAN <span class="acro-exp">(Wide Area Network)</span> is down</td></tr>
+            <tr><td>Denied RODC Password Replication</td><td>The high-privilege accounts and groups</td><td>Accounts whose passwords no RODC may cache, whatever the Allowed group says</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Allow the branch's own people and computers, and never empty the Denied
+          group.</strong> An RODC is deployed where it can be stolen, and what it has cached is what a thief takes:
+          Microsoft's own health check flags a Denied group stripped of its default members. Which DC a branch client
+          actually uses is decided by sites, in
+          <span class="xref">Sites &amp; Subnets — Why Clients Authenticate Against the Wrong DC</span>.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Domain controllers in Azure</div>
+      <div class="concept-title">A DC in Azure Is a Site of Its Own, Built for Zones, With Its Database Off the OS <span class="acro-exp">(Operating System)</span> Disk</div>
+      <div class="concept-desc">
+        Extending a domain into Azure means running domain controllers on VMs <span class="acro-exp">(Virtual Machine)</span>, and Microsoft's architecture guidance
+        reads like a checklist. Run at least two, in different availability zones. Give each a static private IP <span class="acro-exp">(Internet Protocol)</span> and no
+        public one, and reach them through Azure Bastion rather than a jump box with a public address. Put the
+        database, its logs and SYSVOL <span class="acro-exp">(System Volume)</span> on a separate persistent data disk, turn on encryption at host, and back AD <span class="acro-exp">(Active Directory)</span> up
+        properly, because a copied VHD <span class="acro-exp">(Virtual Hard Disk)</span> can hold a database that will not start. Set the DCs as the virtual network's
+        DNS <span class="acro-exp">(Domain Name System)</span> servers, and create an AD DS <span class="acro-exp">(Active Directory Domain Services)</span> site for the Azure subnets with a site link to the ones on premises, so
+        replication and sign-in follow the network.
+        <!-- fact: Deploy at least two domain controller VMs in different availability zones; give each NIC a static private IP address instead of DHCP; use Azure Bastion rather than a jump box with a public IP for administrative access; store the AD DS database (NTDS.dit), logs and SYSVOL on a separate persistent data disk; enable encryption at host on supported sizes; do not copy domain controllers' VHD files as backup because the database may be inconsistent; configure DNS-server DCs as custom DNS servers at the virtual network level; create an AD DS site including the Azure subnets and a site link to the on-premises sites | source: Azure Architecture Center, "Deploy AD DS in an Azure Virtual Network", updated 2026-06-16, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Treat the Azure region as a branch office with better locks.</strong> It needs a
+          site, a subnet mapping and a site link like any other location, or clients there authenticate across the WAN
+          against a DC on premises. And a VM snapshot is not an AD backup, for the same reason an image of a running
+          DC never was: the restore that works is in
+          <span class="xref">Domain Controller Recovery — Authoritative vs Non-Authoritative Restore</span>.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="topic" data-reviewed="2026-11">
+  <!-- ── TOPIC: HARDENING WINDOWS SERVER ──────────────────────────────── -->
+  <div class="topic-header">
+    <span class="topic-icon">🛡️</span>
+    <span class="topic-name">Hardening Windows Server — Credential Guard, Protected Users, the OSConfig Baseline &amp; Defender for Servers</span>
+    <span class="topic-badge">Server • Security</span>
+    <span class="topic-chev">▶</span>
+  </div>
+  <div class="topic-body">
+    <div class="concept-card">
+      <div class="concept-label">Keeping credentials out of reach</div>
+      <div class="concept-title">Credential Guard Isolates the Secrets, and Protected Users Stops Them Being Made in the First Place</div>
+      <div class="concept-desc">
+        Credential Guard moves the secrets the LSA <span class="acro-exp">(Local Security Authority)</span> holds, NTLM <span class="acro-exp">(NT LAN Manager)</span> hashes, Kerberos TGTs <span class="acro-exp">(Ticket Granting Ticket)</span> and stored
+        domain credentials, into isolation: an environment that virtualization-based security walls off from the rest
+        of the system, so malware running as an administrator still cannot read them. It can extend to the machine
+        account's password, and runs in audit or enforced mode. The Protected Users group works from the other side, in Active Directory: its members' sign-ins
+        leave fewer secrets behind and their accounts refuse the weak paths. A member cannot authenticate with NTLM, use
+        DES <span class="acro-exp">(Data Encryption Standard)</span> or RC4 <span class="acro-exp">(Rivest Cipher 4)</span> in Kerberos pre-authentication, or be delegated, and its TGTs last four hours and are not renewed
+        beyond that.
+        <!-- fact: Credential Guard uses virtualization-based security so the LSA stores AD secrets in an isolated environment, protecting NTLM password hashes, Kerberos TGTs and application-stored domain credentials against pass-the-hash and pass-the-ticket, even from malware running with admin privileges; protection can extend to machine account passwords, in audit or enforcement mode | source: Microsoft Learn, "Credential Guard", updated 2026-04-27, fetched and read | checked: 2026-11 -->
+        <!-- fact: Protected Users is a global security group that prevents members' credentials from being cached; it needs hosts on Windows 10 or 11 or Windows Server 2012 R2 or later and a domain functional level of 2012 R2 or later; members must be able to use AES for Kerberos; members authenticating to the domain cannot use NTLM, cannot use DES or RC4 in Kerberos preauthentication, cannot be delegated with unconstrained or constrained delegation, and cannot renew TGTs beyond an initial four-hour lifetime, set to 240 minutes; the built-in domain Administrator is always exempt from authentication policies | source: Microsoft Learn, "Protected Users Security Group in Windows Server", updated 2025-06-27, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>A Protected Users member cannot</th><th>So what breaks</th></tr></thead>
+          <tbody>
+            <tr><td>Authenticate with NTLM</td><td>Anything that reaches the account by IP <span class="acro-exp">(Internet Protocol)</span> address or through an NTLM-only app</td></tr>
+            <tr><td>Use DES or RC4 in Kerberos</td><td>Old systems that cannot do AES <span class="acro-exp">(Advanced Encryption Standard)</span></td></tr>
+            <tr><td>Be delegated</td><td>A service that acts on the account's behalf, constrained or not</td></tr>
+            <tr><td>Keep a TGT past four hours</td><td>Long sessions, which must sign in again</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Put admins in Protected Users after testing what they log on to.</strong> Every
+          restriction is the point for an administrator account and a breakage for an app that depends on NTLM or
+          delegation, so add one account first and watch. The built-in Administrator is always exempt, which is one
+          more reason it should be a break-glass account. Kerberos's own failure modes are in
+          <span class="xref">Kerberos in Operations — SPNs, Delegation &amp; Clock Skew</span>.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">The security baseline</div>
+      <div class="concept-title">Windows Server 2025's Baseline Comes in Three Roles, Through OSConfig, and Holds Itself in Place</div>
+      <div class="concept-desc">
+        The Windows Server 2025 security baseline is Microsoft's recommended set of hardening settings, applied with the
+        OSConfig PowerShell module from an elevated session, and it comes in three versions for three roles: domain
+        controller, domain-joined member server, and workgroup server. OSConfig works only on Windows Server 2025. It
+        also corrects drift, putting settings back when something changes them, so a setting managed both by the
+        baseline and by Group Policy with different values flips between the two until one source is removed. After
+        applying the member or workgroup baseline, the local administrator password has to be changed.
+        <!-- fact: The Windows Server 2025 security baseline is a role-aware collection of security settings delivered by OSConfig, installed as a PowerShell module and applied from an elevated session; baselines exist for domain controller, member server (domain-joined) and workgroup member server (non-domain-joined); OSConfig does not support versions earlier than Windows Server 2025; with drift control, one source must be removed if parameters differ, to stop settings changing between sources; the local administrator password must be changed after applying the member server and workgroup member baselines | source: Microsoft Learn, "Configure Security Baselines for Windows Server 2025", updated 2026-06-15, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Pick one owner for each setting before applying the baseline.</strong> OSConfig and
+          Group Policy both enforce, so the same setting from both with different values is a tug of war that never
+          ends; decide which one manages what, and remove the other. Which of a server's settings Group Policy actually
+          applied is in <span class="xref">GPO Troubleshooting — Proving What a Machine Actually Received</span>.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Defender for Servers, and exploit protection</div>
+      <div class="concept-title">Defender for Servers Covers Machines Anywhere, and Exploit Protection Hardens the Processes on Each</div>
+      <div class="concept-desc">
+        Defender for Servers is a plan in Microsoft Defender for Cloud for Windows and Linux machines in Azure, AWS <span class="acro-exp">(Amazon Web Services)</span>,
+        Google Cloud and on premises: posture recommendations against compliance standards, threat protection through
+        its integration with Defender for Endpoint, and vulnerability management. Plan 2 adds agentless machine
+        scanning, and most features no longer need the Log Analytics or Azure Monitor agents. On each machine, exploit
+        protection applies mitigations to the operating system's processes and apps, from Windows Server version 1803
+        on, configured on one device and spread to others as an XML <span class="acro-exp">(eXtensible Markup Language)</span> file through Group Policy, with an audit mode to
+        test first.
+        <!-- fact: Defender for Servers in Microsoft Defender for Cloud protects Windows and Linux machines in Azure, AWS, GCP and on premises, with posture recommendations against compliance standards, integration with Defender for Endpoint and Defender Vulnerability Management; it no longer uses the Log Analytics agent or Azure Monitor Agent for most features, using agentless scanning and Defender for Endpoint instead; Plan 2 provides agentless machine scanning | source: Microsoft Learn, "Overview of Defender for Servers in Defender for Cloud", updated 2026-11-13, fetched and read | checked: 2026-11 -->
+        <!-- fact: Exploit protection applies exploit mitigation techniques to operating system processes and apps, supported from Windows 10 version 1709, Windows 11 and Windows Server version 1803; it can be enabled on one device and distributed as an XML file through Group Policy, has an audit mode, and works best with Defender for Endpoint | source: Microsoft Learn, "Apply mitigations to help prevent attacks through vulnerabilities", updated 2025-03-25, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Run exploit protection's new mitigations in audit mode first.</strong> A mitigation
+          that blocks an old line-of-business app is an outage, and the audit events show which apps would have been
+          stopped. Defender for Servers is where those events and the endpoint alerts meet for servers outside Azure as
+          well as inside it, which is why it pairs with
+          <span class="xref">Azure Arc — Governing What Isn't in Azure From Inside Azure</span>.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">SmartScreen</div>
+      <div class="concept-title">SmartScreen Warns by Default, and the Warning Can Be Clicked Through Unless You Say Otherwise</div>
+      <div class="concept-desc">
+        Microsoft Defender SmartScreen judges web addresses, downloads and apps by reputation: lists of reported phishing
+        and malware sites and of known unsafe programs, a list of files downloaded often enough to be well known, and
+        the signature on a file. Something with no reputation gets a warning. By default the user can bypass it and go
+        on to the site or run the file anyway, so Microsoft recommends blocking instead: Group Policy's
+        <em>Configure Windows Defender SmartScreen</em> enabled with <em>Warn and prevent bypass</em>, and Edge's two
+        <em>Prevent bypassing</em> policies, one for sites and one for downloads. It covers files from the internet, not
+        files on internal shares reached by a UNC <span class="acro-exp">(Universal Naming Convention)</span> path.
+        <!-- fact: Microsoft Defender SmartScreen protects against phishing and malware websites and applications and the download of potentially malicious files, checking visited sites against a dynamic list of reported phishing and malicious software sites, and downloaded files against lists of reported malicious programs and of well-known files, with reputation checks on URLs, apps and the digital signature used to sign a file; it is managed with Group Policy and Intune; it doesn't protect against malicious files on internal locations or network shares, such as UNC paths or SMB shares; the page applies to Windows 11, Windows 10 and Microsoft Edge | source: Microsoft Learn, "Microsoft Defender SmartScreen", updated 2026-11-03, fetched and read | checked: 2026-11 -->
+        <!-- fact: By default SmartScreen lets users bypass warnings; Microsoft recommends enabling Configure Windows Defender SmartScreen with the Warn and prevent bypass option, and enabling the Edge policies Configure Microsoft Defender SmartScreen, Prevent bypassing Windows Defender SmartScreen prompts for sites, and Prevent bypassing of Microsoft Defender SmartScreen warnings about downloads | source: Microsoft Learn, "Available Microsoft Defender SmartScreen settings", updated 2026-05-27, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc verdict">
+          <strong class="c-amber">On a server, the first control is not browsing at all.</strong> AZ-802 lists
+          SmartScreen under the server's operating system, while Microsoft's SmartScreen pages list Windows 10, Windows
+          11 and Edge as what they apply to. Set <em>Warn and prevent bypass</em> wherever it applies, and keep the
+          cheaper rule from <span class="xref">Server Hardening Baseline — The Short List That Removes Most Risk</span>:
+          never browse or read mail from a server.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="topic" data-reviewed="2026-11">
+  <!-- ── TOPIC: MONITORING WINDOWS SERVER ──────────────────────────────── -->
+  <div class="topic-header">
+    <span class="topic-icon">📈</span>
+    <span class="topic-name">Monitoring Windows Server — Performance Monitor, Data Collector Sets, System Insights &amp; Azure Monitor</span>
+    <span class="topic-badge">Server • Monitoring</span>
+    <span class="topic-chev">▶</span>
+  </div>
+  <div class="topic-body">
+    <div class="concept-card">
+      <div class="concept-label">Performance Monitor and data collector sets</div>
+      <div class="concept-title">Record the Counters Before the Problem Comes Back</div>
+      <div class="concept-desc">
+        Performance Monitor shows a server's counters as they move, which helps only while the problem is happening. For
+        one that comes and goes, record them in a data collector set, the saved definition of what to log and for how
+        long. logman builds the same thing from the command line, which is how one definition reaches every server: it
+        creates counter, trace and configuration data collectors, starts and stops them, and imports or exports a data
+        collector set as an XML <span class="acro-exp">(eXtensible Markup Language)</span> file. A counter collector, made with logman create counter, takes the counters, a sample
+        interval, a log format and limits on size and time; a CSV <span class="acro-exp">(Comma-Separated Values)</span> log stops at 2 GB.
+        <span class="volatile" data-checked="2026-11">Windows Admin Center</span> has a Performance Monitor tool of its
+        own, for reading counters from a browser.
+        <!-- fact: logman creates and manages Event Trace Session and Performance logs and supports many functions of Performance Monitor from the command line; logman create makes a counter, trace, configuration data collector or API; logman start and stop start or stop data collection; logman import and export move a data collector set from or to an XML file | source: Microsoft Learn, "logman", updated 2017-10-16, fetched and read | checked: 2026-11 -->
+        <!-- fact: logman create counter takes -c for counters or -cf for a file listing one counter per line, -si for the sample interval, -f for the log format (bin, bincirc, csv, tsv or sql, with a csv log limited to 2 GB), -max for the maximum log size in MB, -cnf to start a new file, -b and -e for begin and end times, -rf to run for a period, -r to repeat daily and -s for a remote computer; its example is logman create counter perf_log -c \Processor(_Total)\% Processor time -max 10 -rf 01:00 | source: Microsoft Learn, "logman create counter", updated 2017-10-16, fetched and read | checked: 2026-11 -->
+        <!-- fact: Windows Admin Center's tools for a server connection include Performance Monitor, to view performance counters and reports, Events, and Azure Monitor, to monitor servers and configure alerts | source: Microsoft Learn, "Manage Servers with Windows Admin Center", updated 2019-11-21, fetched and read | checked: 2026-11 -->
+      </div>
+      <pre class="code-block"><span class="com"># A counter log: total CPU every 15 seconds, at most 200 MB, for four hours</span>
+logman create counter perf_log -c "\Processor(_Total)\% Processor Time" -si 15 -max 200 -rf 04:00:00
+logman start perf_log
+
+<span class="com"># Every collector defined on this server, and whether it is running</span>
+logman query</pre>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>logman create counter option</th><th>What it sets</th></tr></thead>
+          <tbody>
+            <tr><td><code>-c</code>, <code>-cf</code></td><td>The counters, listed, or read from a file with one per line</td></tr>
+            <tr><td><code>-si</code></td><td>The sample interval</td></tr>
+            <tr><td><code>-f</code></td><td>The format: <code>bin</code>, <code>bincirc</code>, <code>csv</code>, <code>tsv</code> or <code>sql</code>; a CSV log is capped at 2 GB</td></tr>
+            <tr><td><code>-max</code>, <code>-cnf</code></td><td>The largest file, in MB, and when to start a new one</td></tr>
+            <tr><td><code>-b</code>, <code>-e</code>, <code>-rf</code>, <code>-r</code></td><td>When to begin and end, how long to run, and whether to repeat daily</td></tr>
+            <tr><td><code>-s</code></td><td>Another computer to run it on</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Build the set once, export it, import it everywhere.</strong> The counter log started
+          after the second slowdown is the one that catches the third, and an imported set logs the same counters at the
+          same interval on the next server, so the two logs can be compared. Which resource a counter points at is in
+          <span class="xref">Performance &amp; Capacity — Finding and Fixing Bottlenecks</span>.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">System Insights</div>
+      <div class="concept-title">System Insights Forecasts on the Server Itself, and Reports to the Event Log</div>
+      <div class="concept-desc">
+        System Insights is predictive analytics built into Windows Server 2019 and later, preinstalled, and it runs
+        entirely on the machine: the data it learns from stays local and nothing needs a cloud connection. Four
+        capabilities are on by default, CPU <span class="acro-exp">(Central Processing Unit)</span> capacity forecasting, networking capacity forecasting for each adapter, total
+        storage consumption forecasting across the local drives, and volume consumption forecasting, and each runs every
+        day at 3 a.m. unless given its own schedule, or on demand from Windows Admin Center or PowerShell. Every
+        prediction is written to the event log, so the forecasts reach whatever already collects the server's events.
+        <!-- fact: System Insights brings predictive analytics to Windows Server 2019 and later, is preinstalled, and runs completely locally, with data collected, persisted and analyzed on the machine and no cloud connectivity required; four capabilities are enabled by default: CPU capacity forecasting, networking capacity forecasting for each network adapter, total storage consumption forecasting across all local drives, and volume consumption forecasting; it is managed through Windows Admin Center or PowerShell, and all prediction results are published to the event log for Azure Monitor or System Center Operations Manager to aggregate | source: Microsoft Learn, "What is System Insights?", updated 2025-06-02, fetched and read | checked: 2026-11 -->
+        <!-- fact: System Insights logs an event each time a capability finishes a prediction, in the Microsoft-Windows-System-Insights/Admin channel: 151 for Ok, 148 for Warning, 150 for Critical, 149 for Error and 132 for None; each default capability is scheduled to run every day at 3am; Get-InsightsCapabilityResult with -History shows the last 30 prediction results; Enable-, Disable- and Invoke-InsightsCapability enable, disable and run a capability | source: Microsoft Learn, "Manage System Insights capabilities in Windows Admin Center", updated 2025-06-04, fetched and read | checked: 2026-11 -->
+      </div>
+      <pre class="code-block"><span class="com"># What it forecasts, and the latest verdict for each</span>
+Get-InsightsCapability
+
+<span class="com"># Forecast now, then read the last 30 results</span>
+Invoke-InsightsCapability <span class="kw">-Name</span> "CPU capacity forecasting"
+Get-InsightsCapabilityResult <span class="kw">-Name</span> "CPU capacity forecasting" <span class="kw">-History</span></pre>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Event ID in Microsoft-Windows-System-Insights/Admin</th><th>The prediction's status</th></tr></thead>
+          <tbody>
+            <tr><td>151</td><td>Ok</td></tr>
+            <tr><td>148</td><td>Warning</td></tr>
+            <tr><td>150</td><td>Critical</td></tr>
+            <tr><td>149</td><td>Error</td></tr>
+            <tr><td>132</td><td>None</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Collect the channel and alert on 148 and 150.</strong> A forecast nobody reads is a
+          volume that still fills, and the events are what carry it to the people on call, through the same collection
+          as every other log in <span class="xref">Windows Event Logs — The IDs That Matter</span>.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Azure Monitor for servers</div>
+      <div class="concept-title">A Data Collection Rule Is a Policy, Not a Pipe</div>
+      <div class="concept-desc">
+        Azure Monitor collects an Azure VM <span class="acro-exp">(Virtual Machine)</span>'s host metrics, CPU, network traffic and disk I/O <span class="acro-exp">(Input/Output)</span>, and its activity log
+        automatically and at no cost. What happens inside the guest is opt-in: enabling enhanced monitoring installs the
+        Azure Monitor agent, starts a default set of guest metrics, as OpenTelemetry metrics for new deployments or the
+        classic logs-based kind, and creates a baseline of recommended alert rules. Microsoft's VM monitoring page calls
+        this enhanced monitoring where AZ-802 says VM Insights, a name that survives in its Performance view. Servers
+        outside Azure join through Azure Arc and are then monitored the same way. Guest logs, the Windows event logs
+        among them, need a data collection rule, and their ingestion and storage are charged.
+      </div>
+      <div class="concept-desc">
+        A data collection rule says what to collect, how to filter or reshape it, and where to send it. It is
+        configuration, not a pipe: no telemetry flows through it. The agent fetches the rules associated with its
+        machine, and each association joins one resource to one rule, so a rule reaches many servers through one
+        association each and a server can take several rules. Microsoft's pattern is a baseline rule for every machine
+        and a workload rule layered onto only the machines that run that workload.
+        <!-- fact: Data collection rules provide a centralized Azure control plane for collection, data shape, processing and routing; a DCR is control-plane configuration, not a data-plane destination, and telemetry doesn't flow through it; a data collection rule association connects one resource to one DCR, so one DCR applies to many resources with one association each and the relationship is many-to-many; Microsoft's example is one DCR as a central IT baseline for every applicable machine with a workload-specific DCR layered onto only the machines that run that workload; identify the resources that use a shared DCR before changing it; the Azure Monitor agent retrieves its associated DCRs after installation | source: Microsoft Learn, "Data collection rules (DCRs) in Azure Monitor", updated 2026-10-20, fetched and read | checked: 2026-11 -->
+        <!-- fact: Azure Monitor collects host metrics (CPU usage, network traffic, disk I/O) and activity logs for Azure VMs automatically at no cost; enabling enhanced monitoring installs the Azure Monitor agent, collects a default set of guest metrics as OpenTelemetry metrics (recommended for new deployments) or logs-based metrics (classic), and creates a baseline set of recommended alert rules; guest logs such as Windows Event Logs need data collection rules, and ingestion and storage charges apply; machines in other clouds and on premises connect through Azure Arc-enabled servers and are monitored by the same methods; the page's related content points to the VM insights Performance view | source: Microsoft Learn, "Monitor virtual machines in Azure", updated 2026-05-26, fetched and read | checked: 2026-11 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>You want</th><th>So</th></tr></thead>
+          <tbody>
+            <tr><td>Guest metrics and logs for one VM</td><td>Enable enhanced monitoring; it creates the rule and the association</td></tr>
+            <tr><td>The same events from every server</td><td>One rule, with an association for each server</td></tr>
+            <tr><td>Extra logs from one kind of server</td><td>A second rule, associated with those servers only</td></tr>
+            <tr><td>To change a shared rule</td><td>List its associations first: every associated server changes with it</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Write rules for policies, not for servers.</strong> A new rule is for a new collection
+          need, not a new machine; a rule per server is a hundred rules to edit the day the baseline changes. Querying
+          what the rules collect is <span class="xref">Azure Monitor, Log Analytics &amp; KQL</span>, and bringing servers
+          outside Azure under the same rules is
+          <span class="xref">Azure Arc — Governing What Isn't in Azure From Inside Azure</span>.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- /domain-body infra -->
