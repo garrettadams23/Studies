@@ -1892,6 +1892,33 @@ check("the error-code lookup answers a code in every form a console prints it",
   `focus ${lookup.focused}; 1603 -> ${lookup.dec[0]}; hex ${lookup.hex[0]}; negative ${lookup.neg[0]}; ` +
   `bare ${lookup.bare[0]}; 0x80070643 -> ${lookup.wrapped[0]}`);
 
+// The owner's report: 0x80070001, seen in Intune, found nothing. The lookup
+// decoded it to Windows error 1, and no row held error 1. Every form a console
+// prints it in, and its meaning in words, has to land on that row now.
+const invalidFunction = await page.evaluate(async () => {
+  document.getElementById("hdr-codes-btn").click();
+  await new Promise(r => setTimeout(r, 150));
+  const input = document.getElementById("ec-input");
+  const rowsFor = async q => {
+    input.value = q; input.dispatchEvent(new Event("input"));
+    await new Promise(r => setTimeout(r, 30));
+    return [...document.querySelectorAll("#ec-rows tr")].map(tr => tr.querySelector("code")?.textContent || "");
+  };
+  const out = { hex: await rowsFor("0x80070001") };
+  out.note = document.getElementById("ec-status").textContent;
+  out.neg = await rowsFor("-2147024895");
+  out.bare = await rowsFor("80070001");
+  out.words = await rowsFor("incorrect function");
+  stClose();
+  return out;
+});
+check("the error-code lookup answers 0x80070001 with Windows error 1, incorrect function",
+  invalidFunction.hex.length === 1 && invalidFunction.hex[0] === "1" &&
+  /error 1 wrapped as an HRESULT/.test(invalidFunction.note) &&
+  invalidFunction.neg[0] === "1" && invalidFunction.bare[0] === "1" && invalidFunction.words[0] === "1",
+  `0x80070001 -> ${invalidFunction.hex.join(",")}; negative ${invalidFunction.neg[0]}; ` +
+  `bare ${invalidFunction.bare[0]}; words ${invalidFunction.words[0]}; note "${invalidFunction.note}"`);
+
 // ── EXPAND is a mode: each domain opened while it is on opens fully ─────────
 // It used to expand the domain on screen and stop there, so the next domain
 // clicked arrived collapsed while the switch still showed on. The owner's

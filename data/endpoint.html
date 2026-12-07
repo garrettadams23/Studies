@@ -2473,7 +2473,7 @@ PsExec64.exe -s -i cmd.exe</pre>
 </div>
 
 <!-- ── TOPIC: APPLICATION TROUBLESHOOTING ────────────────────── -->
-<div class="topic" data-reviewed="2026-08">
+<div class="topic" data-reviewed="2026-12">
   <div class="topic-header">
     <span class="topic-icon">🔎</span>
     <span class="topic-name">Application Troubleshooting — Reading the IME <span class="acro-exp">(Intune Management Extension)</span> Log</span>
@@ -2488,12 +2488,16 @@ PsExec64.exe -s -i cmd.exe</pre>
         Win32 apps and PowerShell scripts are delivered by the Intune Management Extension,
         which keeps its own logs on the device. Read them in this order; the console is a
         summary of what these files already said.
+        <!-- fact: the IME logs are in C:\ProgramData\Microsoft\IntuneManagementExtension\Logs. IntuneManagementExtension.log is the main client log: agent check-in, policy request, policy processing and reporting. AppWorkload.log is the main app workload log: app check-ins, app installs, app applicability and app detection. AppActionProcessor.log has the detection and applicability checks. AgentExecutor.log tracks PowerShell script execution, ClientHealth.log the agent's client health | source: Microsoft Learn, "Troubleshoot Win32 Apps in Microsoft Intune", updated 2025-10-02, fetched and read | checked: 2026-12 -->
+        <!-- fact: in the IME log flow of a Win32 app install, the step after the installer finishes is lpExitCode, the exit code that determines whether it is a success | source: Microsoft Learn, "Support Tip - Understanding the flow behind deployment, delivery, and processing of a Win32 application through Intune", updated 2026-03-30, fetched and read | checked: 2026-12 -->
       </div>
       <div class="dw">
         <table class="ref-table">
           <thead><tr><th>Log</th><th>Answers</th></tr></thead>
           <tbody>
-            <tr><td><code>IntuneManagementExtension.log</code></td><td>Did the app arrive, what did detection decide, what was the exit code</td></tr>
+            <tr><td><code>IntuneManagementExtension.log</code></td><td>Did the extension check in, and which policies did it get and process</td></tr>
+            <tr><td><code>AppWorkload.log</code></td><td>Did the app arrive, what did detection decide, what was the exit code: the <code>lpExitCode</code> line</td></tr>
+            <tr><td><code>AppActionProcessor.log</code></td><td>The detection and applicability checks behind that decision</td></tr>
             <tr><td><code>AgentExecutor.log</code></td><td>What the PowerShell script actually did, and its output</td></tr>
             <tr><td><code>ClientHealth.log</code></td><td>Whether the extension itself is healthy and checking in</td></tr>
             <tr><td>Win32 app cache</td><td>Whether content downloaded at all — under <code>C:\Program Files (x86)\Microsoft Intune Management Extension\Content</code></td></tr>
@@ -2502,7 +2506,7 @@ PsExec64.exe -s -i cmd.exe</pre>
         </table>
         <div class="concept-desc verdict">
           <strong>Read the device logs before the console, because the console is a
-          summary of what they already said.</strong> The management extension's own
+          summary of what they already said.</strong> The management extension's app
           log answers whether the application arrived and what detection decided,
           which is the question the fleet view can only paraphrase — and the script
           log is the only place the actual output of your PowerShell exists. Pull them
@@ -2513,7 +2517,7 @@ PsExec64.exe -s -i cmd.exe</pre>
 C:\ProgramData\Microsoft\IntuneManagementExtension\Logs\
 
 <span class="com"># Follow an install in near real time</span>
-Get-Content <span class="str">'C:\ProgramData\Microsoft\IntuneManagementExtension\Logs\IntuneManagementExtension.log'</span> -Tail 50 -Wait
+Get-Content <span class="str">'C:\ProgramData\Microsoft\IntuneManagementExtension\Logs\AppWorkload.log'</span> -Tail 50 -Wait
 
 <span class="com"># Force the extension to re-check for app assignments</span>
 Restart-Service IntuneManagementExtension</pre>
@@ -6495,7 +6499,7 @@ echo %ERRORLEVEL%</pre>
     </div>
   </div>
 </div>
-<div class="topic" data-reviewed="2026-11">
+<div class="topic" data-reviewed="2026-12">
   <!-- ── TOPIC: APP DEPLOYMENT ERROR CODES ─────────────────────────── -->
   <div class="topic-header">
     <span class="topic-icon">🧾</span>
@@ -6514,6 +6518,8 @@ echo %ERRORLEVEL%</pre>
         MECM's client or Intune's management extension, raises codes that start <code>0x87D</code>. Windows
         itself raises codes that start <code>0x8007</code> or <code>0x8000</code>. Both consoles may also show
         the same code as a negative decimal: 0x87D00324 is -2016410844.
+        <!-- fact: HRESULT From WIN32 Error Code Macro converts a Win32 error code to an HRESULT using the pattern 0x8007XXXX, where XXXX is the first two bytes of the Win32 hex value 0x0000XXXX | source: Microsoft Learn, "[MS-ERREF]: HRESULT From WIN32 Error Code Macro", updated 2020-03-30, fetched and read | checked: 2026-12 -->
+        <!-- fact: system error 1 (0x1) is ERROR_INVALID_FUNCTION, Incorrect function. | source: Microsoft Learn, "System Error Codes (0-499) (WinError.h)", updated 2025-07-14, fetched and read | checked: 2026-12 -->
       </div>
       <div class="dw">
         <table class="ref-table">
@@ -6528,7 +6534,8 @@ echo %ERRORLEVEL%</pre>
 0x80070643   <span class="com"># 0x643 = 1603  the MSI fatal error, as Windows reports it</span>
 0x80070652   <span class="com"># 0x652 = 1618  another installation is already in progress</span>
 0x80070BC2   <span class="com"># 0xBC2 = 3010  success, but a restart is required</span>
-0x80070005   <span class="com"># 0x005 = 5     access denied</span></pre>
+0x80070005   <span class="com"># 0x005 = 5     access denied</span>
+0x80070001   <span class="com"># 0x001 = 1     incorrect function (ERROR_INVALID_FUNCTION)</span></pre>
         <div class="concept-desc verdict">
           <strong class="c-amber">An installer code and an agent code point at different places.</strong> A
           1603 means the installer itself failed, so its log has the answer. A 0x87D code often means the

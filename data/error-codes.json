@@ -1,5 +1,5 @@
 {
-  "_comment": "Rows for the error-code lookup in the header (script.js, stOpenErrorCodes). Every row is copied from a Microsoft page that was fetched and read, named by its src key below; nothing is written from memory. 'code' is as Microsoft prints it: decimal for Windows Installer, hexadecimal for the rest. The lookup computes the negative decimal form and decodes 0x8007xxxx itself, so neither is stored. 'use' is the first thing to check, from the endpoint topic for the codes it explains and from Microsoft's own description for Intune's. Add a row only from a page you read; record the page under 'sources'.",
+  "_comment": "Rows for the error-code lookup in the header (script.js, stOpenErrorCodes). Every row is copied from a Microsoft page that was fetched and read, named by its src key below; nothing is written from memory. 'code' is as Microsoft prints it: decimal for Windows Installer and for Windows system errors, hexadecimal for the rest. The lookup computes the negative decimal form and decodes 0x8007xxxx itself, so neither is stored. 'use' is the first thing to check, from the endpoint topic for the codes it explains and from Microsoft's own description for Intune's. Add a row only from a page you read; record the page under 'sources'.",
   "sources": {
     "msi": {
       "title": "MsiExec.exe and InstMsi.exe error messages",
@@ -15,6 +15,11 @@
       "title": "Intune app installation error reference",
       "site": "Microsoft Learn",
       "checked": "2026-11"
+    },
+    "win32": {
+      "title": "System Error Codes (0-499) (WinError.h)",
+      "site": "Microsoft Learn",
+      "checked": "2026-12"
     }
   },
   "codes": [
@@ -25,6 +30,15 @@
       "meaning": "The action completed successfully.",
       "src": "msi",
       "use": "Success. Nothing to do.",
+      "topic": "app-deployment-error-codes-intune-and-mecm-side-by-side-by-w"
+    },
+    {
+      "code": "1",
+      "system": "Windows",
+      "name": "ERROR_INVALID_FUNCTION",
+      "meaning": "Incorrect function.",
+      "src": "win32",
+      "use": "Find what returned the 1. For an Intune Win32 app, the lpExitCode line in the IME logs is the install command's exit code, and a 1 there came from the installer or script itself, so its own log or output explains it. AppWorkload.log logs app installs; AgentExecutor.log, PowerShell scripts.",
       "topic": "app-deployment-error-codes-intune-and-mecm-side-by-side-by-w"
     },
     {
