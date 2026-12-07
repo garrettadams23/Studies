@@ -11639,6 +11639,423 @@ az vm run-command invoke --name web01 -g rg-prod --command-id RunPowerShellScrip
             </div>
           </div>
 
+          <div class="topic" data-reviewed="2026-12">
+            <!-- ── TOPIC: VIEWS, STORED PROCEDURES & FUNCTIONS IN A FABRIC WAREHOUSE — SQL AND VISUAL QUERY EDITORS, ONELAKE INTEGRATION ── -->
+            <div class="topic-header">
+              <span class="topic-icon">📜</span>
+              <span class="topic-name">Views, Stored Procedures &amp; Functions in a Fabric Warehouse — the SQL <span class="acro-exp">(Structured Query Language)</span> and Visual Query Editors &amp; OneLake Integration for Eventhouses and Semantic Models</span>
+              <span class="topic-badge">Azure • Data</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">Views</div>
+                <div class="concept-title">A View Stores a Query and Not Its Rows, and Granting It Instead of the Table Is How a Warehouse Hands Out Part of One</div>
+                <div class="concept-desc">
+                  A <strong class="c-cyan">view</strong> is a named T-SQL query that callers use like a table, and it keeps the
+                  query, not a copy of its results. Views are created, altered and dropped the same way in a Fabric warehouse and
+                  in a lakehouse's SQL analytics endpoint, and in the endpoint a view leaves the Delta tables beneath it untouched
+                  and makes nothing writable. Microsoft gives four reasons for one: to hide joins and aggregations behind a plain
+                  SELECT, to choose the names, calculations and filters that report readers see, to publish chosen rows and
+                  columns by granting the view rather than its tables, and to keep the columns callers depend on steady while the
+                  tables beneath them move. It is not a performance feature. Nothing is precomputed, and Fabric has neither indexed
+                  nor materialized views.
+                  The definition after AS is one query, not a sequence of statements. It can read tables and other views, join,
+                  filter, calculate and aggregate, and use nonrecursive CTEs <span class="acro-exp">(Common Table Expression)</span> and UNION; it cannot take parameters, call itself,
+                  touch temporary tables or table variables, or hold DECLARE, SET, EXECUTE, SELECT INTO or an OPTION clause.
+                  INSERT, UPDATE and DELETE cannot target a view, and ENCRYPTION, VIEW_METADATA and WITH CHECK OPTION are not
+                  supported. ORDER BY is allowed only with row-limiting syntax such as TOP and even then promises no order, so the sort belongs in the
+                  calling query. Fabric stores the ANSI_NULLS and QUOTED_IDENTIFIER settings in force when the view is created,
+                  so those are set in the batch before it.
+                  <strong class="c-cyan">WITH SCHEMABINDING</strong> ties a view to the objects it reads, named in two parts,
+                  in the same database and column by column, and refuses a change that would break it, such as dropping one of
+                  those columns; it does not freeze the data. CREATE OR ALTER keeps a view's grants, but the binding survives
+                  only if the new definition states it again. A view without it can fall behind a compatible change to its
+                  tables, and EXEC sys.sp_refreshview brings its metadata level with them. It refreshes metadata only and mends
+                  no broken query, and in a SQL analytics endpoint the table's own metadata has to sync from the lakehouse first.
+                  Querying a view takes SELECT on it, and reading its text takes VIEW DEFINITION, granted separately. Workspace
+                  Admins, Members and Contributors can create views, which needs CREATE VIEW in the database and ALTER on the
+                  schema. CREATE USER cannot be run: Fabric creates the database user the first time a GRANT or DENY names a
+                  Microsoft Entra identity. When the view and its tables have one owner, ownership chaining lets a reader query
+                  the view with no permission on the tables, which is what makes a view a way to hand out part of a table. DENY
+                  blocks everyone except the view's owner, and a column-level GRANT can outrank an object-level DENY. None of it
+                  reaches past SQL: someone who can open the same lakehouse data through Spark is not stopped by a view. The
+                  warehouse's own row- and column-level security and dynamic masking are the subject of <span class="xref">Fabric Data Warehouse — Loading, Object-, Column- and Row-Level Security, Masking, Statistics, Query Insights &amp; Time Travel</span>.
+                  <!-- fact: a view is a named T-SQL query used like a table in Fabric Warehouse or the SQL analytics endpoint and stores the query definition, not a copy of results; views can be created, altered and dropped in both, and creating one in the SQL analytics endpoint does not change the underlying Delta tables or make their data writable; uses are hiding joins and aggregations, presenting data for reporting, publishing selected data by granting access to a view instead of tables, and keeping a stable query interface; a view does not improve performance or precompute results; ENCRYPTION, VIEW_METADATA and WITH CHECK OPTION are not supported; a definition can select from tables and views, join, filter, calculate, aggregate, and use nonrecursive CTEs and set operators, and cannot use SELECT INTO, an OPTION clause, temporary tables or table variables, or DECLARE, SET and EXECUTE; parameters, recursive queries, indexed views, materialized views and INSERT, UPDATE or DELETE targeting a view are not supported; ORDER BY only with row-limiting syntax such as TOP, which does not guarantee result order; ANSI_NULLS and QUOTED_IDENTIFIER are saved with the definition | source: Microsoft Learn, "Views in Fabric Warehouse and SQL Analytics Endpoint", updated 2026-11-16, fetched and read | checked: 2026-12 -->
+                  <!-- fact: WITH SCHEMABINDING binds a view to the schema of referenced objects and prevents changes that would invalidate it, such as dropping a referenced table or column, without freezing data; it needs two-part names, objects in the same database and explicit columns, and must be restated in CREATE OR ALTER to be retained; ALTER and CREATE OR ALTER preserve object-level permissions; sys.sp_refreshview refreshes the metadata of a view without schema binding after a compatible schema change, refreshes metadata not data, and does not fix an invalid query; in the SQL analytics endpoint the underlying table's metadata must be synchronized first; workspace Admins, Members and Contributors can create views, which requires CREATE VIEW in the database and ALTER on the schema; querying needs SELECT and reading the definition VIEW DEFINITION; CREATE USER cannot be run and Fabric creates the database user when permissions are granted or denied; ownership chaining can let a view be queried without separate checks on base tables of the same owner; DENY does not restrict the owner; a column-level GRANT can take precedence over an object-level DENY; SQL permissions do not secure other access paths such as Spark | source: Microsoft Learn, "Views in Fabric Warehouse and SQL Analytics Endpoint", updated 2026-11-16, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Fabric Data Warehouse supports T-SQL tables, views, stored procedures, functions, permissions and security roles; views, functions and procedures can be created over the tables of a lakehouse's SQL analytics endpoint, while creating, altering and dropping tables and insert, update and delete are supported only in Warehouse; CREATE USER, materialized views, recursive queries, triggers, synonyms, SET ROWCOUNT and SET TRANSACTION ISOLATION LEVEL are not supported | source: Microsoft Learn, "T-SQL Surface Area in Fabric Data Warehouse", updated 2026-09-16, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <pre class="code-block"><span class="com">-- Three columns of one table, bound to it, for readers who never see the table</span>
+<span class="kw">CREATE OR ALTER VIEW</span> dbo.vw_SalesForReporting
+<span class="kw">WITH SCHEMABINDING</span>
+<span class="kw">AS</span>
+    <span class="kw">SELECT</span> SaleId, CustomerId, Amount
+    <span class="kw">FROM</span> dbo.Sales;
+<span class="kw">GO</span>
+<span class="kw">GRANT SELECT ON</span> OBJECT::dbo.vw_SalesForReporting <span class="kw">TO</span> [SalesReaders];
+<span class="kw">GO</span>
+<span class="com">-- A view without the binding, after a compatible change to its tables</span>
+<span class="kw">EXEC</span> sys.sp_refreshview @viewname = <span class="str">N'dbo.vw_CustomerList'</span>;</pre>
+                  <table class="ref-table">
+                    <thead><tr><th>To do this to a view</th><th>The SQL permission it takes</th></tr></thead>
+                    <tbody>
+                      <tr><td>Create it</td><td>CREATE VIEW in the database and ALTER on the schema</td></tr>
+                      <tr><td>Bind it to what it reads</td><td>REFERENCES on those objects as well</td></tr>
+                      <tr><td>Alter it or refresh its metadata</td><td>ALTER on the view</td></tr>
+                      <tr><td>Drop it</td><td>CONTROL on the view, or ALTER on its schema</td></tr>
+                      <tr><td>Query it</td><td>SELECT on the view, with ownership chaining for the tables</td></tr>
+                      <tr><td>Read its definition</td><td>VIEW DEFINITION on the view</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Grant the view, not the table, and bind it.</strong> A view handed out with SELECT
+                    shows readers the columns chosen for them through ownership chaining, and WITH SCHEMABINDING stops a change to
+                    the table from breaking it unseen; neither protects the same data from Spark, which has to be secured where
+                    Spark reads it.
+                  </div>
+                </div>
+              </div>
+              <div class="concept-card">
+                <div class="concept-label">Functions</div>
+                <div class="concept-title">A Scalar Function Returns One Value and an Inline Table-Valued Function Returns Rows, and a Scalar One Runs Over a Table Only If Fabric Can Inline It</div>
+                <div class="concept-desc">
+                  A warehouse and a SQL analytics endpoint take two kinds of T-SQL function. A
+                  <strong class="c-cyan">scalar user-defined function</strong> accepts parameters and returns one value, a number,
+                  a string or the like, for use inside an expression: a business rule, a conversion or a piece of formatting
+                  written once behind a signature that callers keep. An <strong class="c-cyan">inline table-valued function</strong>
+                  is a single SELECT with parameters that returns a table and is queried in FROM, which makes it the
+                  parameterized view a view cannot be. It can be joined to other tables, handed a column from each row through
+                  APPLY, or used as the filter predicate of a row-level security policy. It has no BEGIN and END, no variables
+                  and no procedural statements; its query decides the columns and their types, Fabric optimizes it together with
+                  the calling statement, and its parameters carry values, never table or column names. Multi-statement
+                  table-valued functions and CLR <span class="acro-exp">(Common Language Runtime)</span> table-valued functions are not supported, and logic better written in Python belongs in
+                  Fabric user data functions, in preview.
+                  A scalar function is held to a stricter rule. To be used in a query over user tables it must be
+                  <strong class="c-cyan">inlineable</strong>, folded into the calling query when that query compiles, and CREATE
+                  FUNCTION refuses a definition that is not. Fabric has two techniques. Expression Block inlining takes
+                  computation that reads no table, view or function, and allows WHILE loops, several RETURN statements, NEWID()
+                  and time-dependent built-ins such as GETDATE(). Scalar UDF inlining takes a function that reads tables, views
+                  and inline table-valued functions or calls other scalar functions, but wants a single RETURN and none of those
+                  constructs. A definition can qualify for one, both or neither, and sys.sql_modules reports which in
+                  is_inlineable and inline_eligibility_mask. WITH INLINE = AUTO creates a function that qualifies for neither, for
+                  standalone use only, such as assigning its result to a variable; it does not make the function usable over a
+                  table. The body cannot change data, run dynamic SQL, call a procedure, use temporary tables or TRY...CATCH,
+                  or call every built-in, RAND() among those it cannot.
+                  The calling query is held to the technique too. Both accept a call in the SELECT list, in WHERE or in a JOIN's
+                  ON clause; only Expression Block inlining accepts a call made directly in GROUP BY, HAVING or ORDER BY, or a
+                  calling query with a CTE; neither accepts ROLLUP, CUBE or GROUPING SETS. If one call in a query relies on Scalar
+                  UDF inlining the whole query must meet that technique's rules, and one that does not fails with
+                  <em>Scalar UDF execution is currently unavailable in this context</em>. Calls nest four levels deep when a
+                  function reads a table, view or inline function, and 32 otherwise.
+                  Arguments follow two sets of rules. In an expression they go in parameter order and may be columns or
+                  expressions, and a parameter's default is used only by passing DEFAULT: the argument cannot be left out, and
+                  NULL passes a null. Called with EXECUTE, a scalar function takes named arguments in any order and may omit
+                  defaulted ones, but only literals, variables or DEFAULT. CALLED ON NULL INPUT, the default, runs the body for
+                  a null argument, and RETURNS NULL ON NULL INPUT skips the body and returns NULL. Calling a scalar function
+                  takes EXECUTE on it, even inside a SELECT, while querying an inline table-valued function takes SELECT, as a
+                  view does.
+                  <!-- fact: a T-SQL scalar UDF accepts input parameters and returns one value for use in expressions in Warehouse or the SQL analytics endpoint and can be created, altered and dropped in both; supported options are INLINE = AUTO, SCHEMABINDING, RETURNS NULL ON NULL INPUT and CALLED ON NULL INPUT, the last being the default; ENCRYPTION, EXECUTE AS, NATIVE_COMPILATION and INLINE = ON or OFF are not supported; the body cannot use data-changing statements, dynamic SQL, stored-procedure calls, temporary tables or TRY...CATCH, nor every built-in such as RAND(); a scalar UDF must be inlineable to be used in a query over user tables; Expression Block inlining covers computation without references to tables, views, inline TVFs or other UDFs and supports WHILE, multiple RETURN statements, NEWID() and time-dependent built-ins; Scalar UDF inlining handles data access and nested UDF calls but needs a single RETURN and excludes WHILE, BREAK, CONTINUE and time-dependent built-ins; CREATE and ALTER FUNCTION reject non-inlineable definitions by default, and WITH INLINE = AUTO allows one for standalone execution only; both techniques support calls in the SELECT list, WHERE and JOIN ON, only Expression Block inlining supports direct calls in GROUP BY, HAVING and ORDER BY and CTEs in the calling query, and neither supports ROLLUP, CUBE or GROUPING SETS; an unsupported context can return the error Scalar UDF execution is currently unavailable in this context; the nesting limit is 4 levels when the body references a table, view or inline TVF and 32 otherwise; in an expression a default is used by passing DEFAULT and the argument cannot be omitted, while EXECUTE allows named arguments, omitted defaults, and only literals, variables or DEFAULT; calling a scalar function requires EXECUTE even in a SELECT; Python logic belongs in user data functions, in preview | source: Microsoft Learn, "Scalar Functions in Microsoft Fabric Warehouse and SQL Analytics Endpoint", updated 2026-12-01, fetched and read | checked: 2026-12 -->
+                  <!-- fact: an inline table-valued function is a named T-SQL query with input parameters that returns a table from a single SELECT, used as a query source in Warehouse or the SQL analytics endpoint and created there without changing Delta tables; it parameterizes a query, can be joined or used through APPLY, and can be a filter predicate in a row-level security policy; unlike a view it accepts parameters, and unlike a procedure its result can be a source; it has no BEGIN END body, local variables, loops or multiple statements; Fabric optimizes it with the calling statement and it precomputes nothing; parameters are values, not table or column names; multi-statement and CLR table-valued functions are not supported; querying it directly requires SELECT, not EXECUTE | source: Microsoft Learn, "Inline Table-Valued Functions in Fabric Warehouse and SQL Analytics Endpoint", updated 2026-11-16, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Fabric Data Warehouse runs scalar UDFs in distributed queries through Expression Block inlining and Scalar UDF inlining, inlining eligible functions automatically at compilation; a definition must be eligible for at least one technique or CREATE FUNCTION returns an error explaining why; sys.sql_modules exposes is_inlineable and inline_eligibility_mask; a function that loops with WHILE is eligible for Expression Block inlining and not Scalar UDF inlining; a function with multiple RETURN statements that reads a table is not inlineable and can be created WITH INLINE = AUTO while it is rewritten to one final RETURN | source: Microsoft Learn, "Create scalar user-defined functions", updated 2026-11-10, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <pre class="code-block"><span class="com">-- A parameterized query source: the rows for one customer</span>
+<span class="kw">CREATE OR ALTER FUNCTION</span> dbo.fn_SalesByCustomer (@CustomerId <span class="kw">int</span>)
+<span class="kw">RETURNS TABLE</span>
+<span class="kw">WITH SCHEMABINDING</span>
+<span class="kw">AS</span>
+<span class="kw">RETURN</span>
+(
+    <span class="kw">SELECT</span> SaleId, Amount
+    <span class="kw">FROM</span> dbo.Sales
+    <span class="kw">WHERE</span> CustomerId = @CustomerId
+);
+<span class="kw">GO</span>
+<span class="com">-- One value from its arguments, one RETURN, no table read: both techniques can inline it</span>
+<span class="kw">CREATE OR ALTER FUNCTION</span> dbo.fn_NetAmount (@Amount <span class="kw">decimal</span>(<span class="num">18</span>, <span class="num">2</span>), @TaxRate <span class="kw">decimal</span>(<span class="num">5</span>, <span class="num">4</span>))
+<span class="kw">RETURNS decimal</span>(<span class="num">18</span>, <span class="num">2</span>)
+<span class="kw">AS</span>
+<span class="kw">BEGIN</span>
+    <span class="kw">RETURN</span> @Amount / (<span class="num">1</span> + @TaxRate);
+<span class="kw">END</span>;
+<span class="kw">GO</span>
+<span class="kw">SELECT</span> s.SaleId, dbo.fn_NetAmount(s.Amount, <span class="num">0.2000</span>) <span class="kw">AS</span> NetAmount
+<span class="kw">FROM</span> dbo.fn_SalesByCustomer(<span class="num">42</span>) <span class="kw">AS</span> s;</pre>
+                  <table class="ref-table">
+                    <thead><tr><th>In the function, or in the query that calls it</th><th>Expression Block inlining</th><th>Scalar UDF inlining</th></tr></thead>
+                    <tbody>
+                      <tr><td>WHILE loops and several RETURN statements</td><td>Yes</td><td>No</td></tr>
+                      <tr><td>NEWID() and time-dependent built-ins such as GETDATE()</td><td>Yes</td><td>No</td></tr>
+                      <tr><td>Reading tables, views or inline table-valued functions</td><td>No</td><td>Yes</td></tr>
+                      <tr><td>Calling other scalar functions</td><td>No</td><td>Yes</td></tr>
+                      <tr><td>A call in the SELECT list, WHERE or JOIN ... ON</td><td>Yes</td><td>Yes</td></tr>
+                      <tr><td>A call directly in GROUP BY, HAVING or ORDER BY, or a CTE in the calling query</td><td>Yes</td><td>No</td></tr>
+                      <tr><td>ROLLUP, CUBE or GROUPING SETS in the calling query</td><td>No</td><td>No</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Write a scalar function to be inlined, and check that it is.</strong> One that reads
+                    a table needs a single RETURN and no loop, and is_inlineable in sys.sql_modules reports whether it made it;
+                    INLINE = AUTO keeps a function compiling while it is rewritten, and is not a way round the rule. When the
+                    result wanted is rows rather than one value, an inline table-valued function, optimized with the calling
+                    query, avoids the question.
+                  </div>
+                </div>
+              </div>
+              <div class="concept-card">
+                <div class="concept-label">Stored procedures</div>
+                <div class="concept-title">A Stored Procedure Runs a Workflow in One Call and Is Granted With EXECUTE, and It Is Not a Transaction Until It Opens One</div>
+                <div class="concept-desc">
+                  A <strong class="c-cyan">stored procedure</strong> is a named set of T-SQL statements run with EXEC: validation,
+                  branching, queries and transformations behind one call that applications and pipelines share, with the rules
+                  inside free to move while the call stays the same. Microsoft's warehouse tutorial uses one to drop, recreate
+                  and reload an aggregate table from fact_sale and dimension_city, and a pipeline runs one through its stored
+                  procedure activity, the subject of <span class="xref">Data Factory in Fabric — Pipelines, Activities, Parameters, Triggers, Dataflow Gen2, Copy Job &amp; Mirroring</span>.
+                  In a warehouse the body can declare variables, branch with IF...ELSE, repeat with WHILE, leave with RETURN,
+                  change data with INSERT, UPDATE, DELETE and MERGE, and create, alter and drop tables; in a SQL analytics
+                  endpoint, whose tables are read-only, it can only read. It cannot create or alter a procedure, view or
+                  function, or run CREATE SCHEMA or USE: those go in batches of their own, GO being a separator client tools
+                  understand rather than a statement. WITH ENCRYPTION and WITH RECOMPILE are the options it takes, and each has
+                  to be restated on ALTER to be kept; EXECUTE AS, NATIVE_COMPILATION, SCHEMABINDING and CLR procedures are not
+                  supported. Calls nest 32 levels deep, recursion counting toward the limit.
+                  Session settings split two ways. SET NOCOUNT ON goes at the top of the body and lapses when the procedure
+                  returns, while QUOTED_IDENTIFIER and ANSI_NULLS are fixed when the procedure is created, from the batch before
+                  it. SET XACT_ABORT, SET ROWCOUNT and SET TRANSACTION ISOLATION LEVEL are not supported, the last because
+                  Fabric enforces snapshot isolation on every transaction. Errors are
+                  raised with THROW and caught with TRY...CATCH, and a procedure call on its own is not atomic: statements that
+                  must succeed or fail together need an explicit BEGIN TRAN and COMMIT inside it, and a failed statement then
+                  rolls the whole transaction back. Transactions can span warehouses in the same workspace; save points,
+                  named and marked transactions and distributed transactions are not supported. How snapshot isolation and table-level locks turn
+                  two concurrent writers into a conflict, and what errors 24556 and 24706 mean, are in <span class="xref">Monitoring Fabric — the Monitor Hub, Workspace Monitoring, Capacity Metrics, Refresh Failures, Alerts &amp; Errors by Item</span>.
+                  Arguments are literals or variables, passed by name or in declared order, and every argument after the first
+                  named one is named too; an expression such as 20 + 5, or a call such as GETDATE(), is not allowed in the call
+                  and goes into a variable first. A default must be a constant or NULL and is used by leaving the argument out or
+                  passing DEFAULT; passing NULL passes a null. Data comes back three ways: result sets, as many as the procedure
+                  selects; OUTPUT parameters, declared and passed with OUTPUT, for single values such as a row count; and a
+                  RETURN code, an integer status rather than a place for business data.
+                  Running a procedure takes EXECUTE on it, and table permissions such as SELECT and INSERT do not apply to it.
+                  Ownership chaining lets its static SQL reach tables with the same owner without the caller holding rights on
+                  them, which is how EXECUTE on a procedure can stand in for rights on the tables it touches; dynamic SQL breaks
+                  the chain and is checked against the caller. A schema-level EXECUTE grant covers every executable object in the
+                  schema, those created later included, so object-level grants are the safer habit. Parameters are also
+                  what keep a procedure safe from SQL injection, because they carry values; a table or column name cannot be a
+                  parameter, and building one from untrusted input is unsafe however it is done.
+                  <!-- fact: a stored procedure is a named group of T-SQL statements saved in Fabric Warehouse or the SQL analytics endpoint and run with EXECUTE or EXEC, used to encapsulate business logic and share queries and transformations across applications and pipelines; in the SQL analytics endpoint a procedure cannot create or modify persisted tables or their data; ENCRYPTION and RECOMPILE are supported and must be included again on ALTER to be retained, while EXECUTE AS, FOR REPLICATION, NATIVE_COMPILATION, SCHEMABINDING and CLR procedures are not; the body can query, declare variables, branch with IF ELSE, loop with WHILE and RETURN, and in Warehouse modify data with INSERT, UPDATE, DELETE and MERGE and create, alter or drop tables; CREATE or ALTER of procedures, views or functions, CREATE SCHEMA and USE are not allowed in the body; SET NOCOUNT ON is supported and reverts when the procedure returns; QUOTED_IDENTIFIER and ANSI_NULLS are saved at creation; SET XACT_ABORT ON, SET ROWCOUNT and SET TRANSACTION ISOLATION LEVEL are not supported because Fabric enforces snapshot isolation; THROW and TRY CATCH handle errors, and a procedure call alone is not atomic, so changes that must succeed or fail together need an explicit transaction; calls nest up to 32 levels including recursion; expressions and function calls such as GETDATE() are not valid arguments directly; a default is a constant or NULL, used by omitting the argument or passing DEFAULT, while passing NULL supplies a null; data returns through result sets, OUTPUT parameters and an integer RETURN code; running requires EXECUTE and table permissions do not apply; a schema-level EXECUTE grant includes current and future executable objects; ownership chaining allows static SQL to reach tables of the same owner while dynamic SQL needs separate checks; parameters avoid SQL injection but cannot replace table or column names | source: Microsoft Learn, "Stored Procedures in Fabric Warehouse and SQL Analytics Endpoint", updated 2026-11-16, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Fabric Data Warehouse transactions are ACID, and if any statement in a transaction fails the entire transaction is rolled back; explicit transactions use BEGIN TRAN, COMMIT TRAN and ROLLBACK TRAN; transactions can span warehouses within the same workspace, including reads from a lakehouse's SQL analytics endpoint; snapshot isolation is enforced on all transactions and an isolation level set in T-SQL is ignored; distributed transactions, save points, named transactions and marked transactions are not supported | source: Microsoft Learn, "Transactions in Fabric Data Warehouse", updated 2026-06-03, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the warehouse tutorial creates a stored procedure, populate_aggregate_sale_by_city, that drops and recreates an aggregate table and inserts into it a query joining fact_sale and dimension_city, then runs it from a new query | source: Microsoft Learn, "Data Warehouse Tutorial: Transform Data with a Stored Procedure in a Warehouse", updated 2025-04-06, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <pre class="code-block"><span class="kw">CREATE OR ALTER PROCEDURE</span> dbo.usp_RebuildSalesSummary
+    @MinAmount <span class="kw">decimal</span>(<span class="num">18</span>, <span class="num">2</span>) = <span class="num">0</span>,
+    @RowsLoaded <span class="kw">int OUTPUT</span>
+<span class="kw">AS</span>
+<span class="kw">BEGIN</span>
+    <span class="kw">SET NOCOUNT ON</span>;
+    <span class="kw">BEGIN TRAN</span>;   <span class="com">-- the two statements land together, or neither does</span>
+        <span class="kw">DELETE FROM</span> dbo.SalesSummary;
+        <span class="kw">INSERT INTO</span> dbo.SalesSummary (CityKey, TotalAmount)
+        <span class="kw">SELECT</span> CityKey, <span class="fn">SUM</span>(Amount)
+        <span class="kw">FROM</span> dbo.Sales
+        <span class="kw">WHERE</span> Amount &gt;= @MinAmount
+        <span class="kw">GROUP BY</span> CityKey;
+        <span class="kw">SET</span> @RowsLoaded = @@ROWCOUNT;
+    <span class="kw">COMMIT</span>;
+<span class="kw">END</span>;
+<span class="kw">GO</span>
+<span class="kw">DECLARE</span> @Rows <span class="kw">int</span>;
+<span class="kw">EXEC</span> dbo.usp_RebuildSalesSummary @MinAmount = <span class="kw">DEFAULT</span>, @RowsLoaded = @Rows <span class="kw">OUTPUT</span>;
+<span class="kw">SELECT</span> @Rows <span class="kw">AS</span> RowsLoaded;
+<span class="kw">GRANT EXECUTE ON</span> OBJECT::dbo.usp_RebuildSalesSummary <span class="kw">TO</span> [PipelineIdentity];</pre>
+                  <table class="ref-table">
+                    <thead><tr><th>Object</th><th>Gives back</th><th>Parameters</th><th>Called as</th><th>Permission to use</th></tr></thead>
+                    <tbody>
+                      <tr><td>View</td><td>Rows, from one query</td><td>None</td><td>A table in FROM</td><td>SELECT</td></tr>
+                      <tr><td>Inline table-valued function</td><td>Rows, from one query</td><td>Values</td><td>A table in FROM, or through APPLY</td><td>SELECT</td></tr>
+                      <tr><td>Scalar function</td><td>One value</td><td>Values; in an expression a default needs DEFAULT</td><td>An expression, or EXECUTE into a variable</td><td>EXECUTE</td></tr>
+                      <tr><td>Stored procedure</td><td>Result sets, OUTPUT parameters and a return code</td><td>Values, some OUTPUT</td><td>EXEC, as a statement of its own</td><td>EXECUTE</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Choose the object by what the caller does with the result.</strong> Rows the caller
+                    joins or filters come from a view, or from an inline table-valued function when they need a parameter; one
+                    value inside an expression comes from a scalar function; and anything that changes data, takes several steps
+                    or must be all or nothing is a stored procedure, with its transaction written inside it.
+                  </div>
+                </div>
+              </div>
+              <div class="concept-card">
+                <div class="concept-label">SQL query editor</div>
+                <div class="concept-title">Every Run in the SQL Query Editor Is Its Own Batch and Its Own Session, So a Transaction Split Across Two Runs Never Commits</div>
+                <div class="concept-desc">
+                  The <strong class="c-cyan">SQL query editor</strong> is the T-SQL editor built into the Fabric portal for a
+                  warehouse, a SQL analytics endpoint and a mirrored database. New SQL query opens a tab with IntelliSense, code
+                  completion, syntax highlighting and parsing and validation in the browser, and the SQL templates list fills it
+                  with code that creates T-SQL objects. It runs DDL <span class="acro-exp">(Data Definition Language)</span>, DML <span class="acro-exp">(Data Manipulation Language)</span> and DCL <span class="acro-exp">(Data Control Language)</span>, so the objects of the last three cards can be
+                  written, run and granted in it. Queries save themselves every few seconds unless autosave is turned off in the
+                  status bar. The results grid shows the first 10,000 rows and can be searched and copied, the Messages tab holds
+                  what the server sent back, and several queries run together give a result for each in a list. Highlighting a
+                  SELECT turns on Save as view; Save as table, which loads the result into a new table with CREATE TABLE AS
+                  SELECT; Open in Excel, which hands Excel the query rather than the rows, to run after signing in; Explore this
+                  data, in preview; and Visualize results, which does not take a query with ORDER BY. Three-part names, the
+                  warehouse, schema and table, join across warehouses, and a query still running when its tab is closed can be
+                  left to finish in the background or canceled.
+                  What it does not keep is a <strong class="c-cyan">session</strong>. Each Run sends one batch, and each batch
+                  gets a session of its own that closes when the batch ends; GO inside a query starts another batch in another
+                  session. So SET statements reach only the batch they are sent with, a USE has to travel in the same request as
+                  the query it serves, and sp_set_session_context is not supported at all. A transaction begun in one Run has
+                  ended by the next: a COMMIT or ROLLBACK run on its own fails for want of a transaction, and the changes made
+                  after a BEGIN TRAN that no COMMIT followed in the same batch are never committed. SQL Server Management Studio
+                  and the MSSQL extension for Visual Studio Code, connected to the same warehouse, hold a session across batches,
+                  and all three work there.
+                  <!-- fact: the SQL query editor in the Fabric portal applies to the SQL analytics endpoint, Warehouse and mirrored databases and provides IntelliSense, code completion, syntax highlighting, client-side parsing and validation; it runs DDL, DML and DCL statements; New SQL query opens it and the SQL templates dropdown populates code to create T-SQL objects; autosave saves every few seconds and can be turned off in the status bar; the results preview shows the first 10,000 rows and can be searched, and the Messages tab shows SQL messages; Save as view, Save as table with CREATE TABLE AS SELECT, Open in Excel, Explore this data in preview and Visualize results act on a highlighted SELECT; Visualize results does not support ORDER BY; three-part names join across warehouses; a query running when its tab closes can keep running in the background or be cancelled; each run opens a separate session closed at the end of execution, so session context is not kept between runs; each Run is a batch request and a session exists only per batch; a transaction begun in one request cannot be committed in another, and changes after BEGIN TRAN in a batch without COMMIT TRAN are not committed; sp_set_session_context is not supported; GO creates a new batch in a new session; USE must be submitted in one request with its query; SET statements for the session, sp_set_session_context across batches and transactions across batches work in SSMS and the MSSQL extension for Visual Studio Code but not in the editor | source: Microsoft Learn, "Query Using the SQL Query Editor", updated 2026-09-09, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <pre class="code-block"><span class="com">-- One Run: the transaction opens and closes inside the batch it was sent in</span>
+<span class="kw">BEGIN TRAN</span>;
+<span class="kw">UPDATE</span> dbo.Customer <span class="kw">SET</span> CustomerType = <span class="str">'VIP'</span> <span class="kw">WHERE</span> CustomerID = <span class="num">3</span>;
+<span class="kw">INSERT INTO</span> dbo.CustomerHistory (CustomerID, CustomerType) <span class="kw">VALUES</span> (<span class="num">3</span>, <span class="str">'VIP'</span>);
+<span class="kw">COMMIT</span>;
+
+<span class="com">-- Two Runs: the first session closes with its transaction uncommitted,</span>
+<span class="com">-- and the second, a new session, has nothing to commit</span>
+<span class="kw">BEGIN TRAN</span>;                                                          <span class="com">-- Run 1</span>
+<span class="kw">UPDATE</span> dbo.Customer <span class="kw">SET</span> CustomerType = <span class="str">'VIP'</span> <span class="kw">WHERE</span> CustomerID = <span class="num">3</span>;
+<span class="kw">COMMIT</span>;                                                              <span class="com">-- Run 2: fails</span></pre>
+                  <table class="ref-table">
+                    <thead><tr><th>Scenario</th><th>SSMS or Visual Studio Code</th><th>SQL query editor in the portal</th></tr></thead>
+                    <tbody>
+                      <tr><td>SET statements that last for the session</td><td>Yes</td><td>No: each Run is a new session</td></tr>
+                      <tr><td>sp_set_session_context across batches</td><td>Yes</td><td>No, and not at all in the editor</td></tr>
+                      <tr><td>A transaction across several batches</td><td>Yes</td><td>No: only inside one Run</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Keep a transaction inside one Run, or run it from a client that keeps its session.</strong>
+                    The editor is for writing, running and granting, and for transactions that fit one batch; anything that leans
+                    on session state, a SET option across several queries or a transaction stepped through statement by
+                    statement, belongs in SQL Server Management Studio or Visual Studio Code.
+                  </div>
+                </div>
+              </div>
+              <div class="concept-card">
+                <div class="concept-label">Visual query editor</div>
+                <div class="concept-title">The Visual Query Editor Builds a Query From Power Query Steps and Writes It as T-SQL, and Only Steps That Fold Can Be Used</div>
+                <div class="concept-desc">
+                  The <strong class="c-cyan">visual query editor</strong> is the no-code way to query a warehouse, a SQL
+                  analytics endpoint or a mirrored database in the portal. New visual query opens a canvas; tables dragged onto
+                  it from the Explorer become queries, and the steps applied to them are Power Query's, laid out in its diagram
+                  view: Keep top rows under Reduce rows, Merge queries as new under Combine, Expand on a merged column to choose
+                  its fields, and Group by under Transform to aggregate them. Microsoft's tutorial, which calls it the visual query builder, keeps the
+                  top 10,000 rows of fact_sale, merges dimension_city with it in an inner join on CityKey, expands TaxAmount, Profit and
+                  TotalIncludingTax, and sums the three by Country, StateProvince and City.
+                  Every step has to <strong class="c-cyan">fold</strong>, Power Query's word for a step it can translate into
+                  the source's own query, because the editor runs only what it can turn into a SELECT. Only a subset of Power
+                  Query's operations is offered, and a step that cannot be translated raises a banner saying the query is not
+                  supported as a warehouse view. View SQL shows the T-SQL the steps produce and Edit SQL script opens it in the
+                  SQL query editor; with tables merged, the script shown is that of the query whose load is enabled, set from its
+                  menu. Save as view stores the query as a view, Save as table runs it into a new table with CREATE TABLE AS
+                  SELECT, Download Excel file and Visualize results take the rows elsewhere, and tables dragged in from other
+                  warehouses make a cross-warehouse query. How folding works, and what stops it, is covered in <span class="xref">Optimizing a Semantic Model — Performance Analyzer, DAX Query View, Incremental Refresh, Direct Lake's Cold and Warm States &amp; Lighter Report Pages</span>.
+                  The editor runs read-only SELECT statements and nothing else, never DDL or DML. Visualize results does not
+                  take a query with ORDER BY here either. Queries save themselves every few seconds into My queries, and a
+                  workspace Viewer, or someone the warehouse was shared with, cannot move one into Shared queries. A warehouse
+                  with more than 750,000 tables, views and columns between them is not supported for modeling, and one with a
+                  very large schema is noticeably longer to work with, because its schema is computed on demand rather than
+                  cached.
+                  <!-- fact: the visual query editor applies to the SQL analytics endpoint, Warehouse and mirrored databases and offers a no-code experience in the Fabric portal; New visual query opens it, tables are dragged from the Object explorer onto the canvas, and it uses the Power Query diagram view; queries are saved automatically every few seconds into My queries, and Viewer-role users or shared recipients cannot move queries to Shared queries; Merge queries as new joins tables, for example DimCity and FactSale on CityKey with an inner join; Download Excel file and Visualize results act on results; Save as view creates a view; View SQL shows the T-SQL for the applied steps and Edit SQL script opens it in the query editor, showing the query with load enabled when tables are merged; Save as table loads results with CREATE TABLE AS SELECT; tables from added warehouses can be merged in a cross-warehouse query; only DQL read-only SELECT statements run, not DDL or DML; only a subset of Power Query operations that support query folding is supported; Visualize results does not support ORDER BY; an untranslatable step shows a banner that the query is not supported as a warehouse view since it cannot be fully translated to SQL; very large schemas are slower because schema information is not cached, and warehouses with more than 750,000 combined tables, views and columns are not supported for modeling | source: Microsoft Learn, "Query Using the Visual Query Editor", updated 2025-09-08, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the tutorial opens New visual query from the New SQL query dropdown, drags fact_sale onto the canvas, keeps the top 10000 rows through Reduce rows, drags dimension_city, merges them with Combine, Merge queries as new, an inner join on CityKey, expands TaxAmount, Profit and TotalIncludingTax, and uses Transform, Group by on Country, StateProvince and City with sums of the three columns | source: Microsoft Learn, "Data Warehouse Tutorial: Create a Query with the Visual Query Builder in a Warehouse", updated 2025-04-06, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Step or action</th><th>What it produces</th></tr></thead>
+                    <tbody>
+                      <tr><td>Reduce rows, Keep top rows</td><td>A smaller set to work on</td></tr>
+                      <tr><td>Combine, Merge queries as new, or the same from a table's menu</td><td>A join, its kind chosen in the Merge dialog</td></tr>
+                      <tr><td>Transform, Group by</td><td>Sums and other aggregations by the columns chosen</td></tr>
+                      <tr><td>View SQL, then Edit SQL script</td><td>The T-SQL behind the steps, opened in the SQL query editor</td></tr>
+                      <tr><td>Save as view</td><td>A view, in a schema the author can create views in</td></tr>
+                      <tr><td>Save as table</td><td>A table, loaded with CREATE TABLE AS SELECT</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Draft on the canvas, keep what View SQL shows.</strong> The canvas is the quickest
+                    way to a first join and a first total, and the T-SQL behind it is what Save as view stores; when a step will
+                    not fold, write that part in the SQL query editor rather than working round it on the canvas.
+                  </div>
+                </div>
+              </div>
+              <div class="concept-card">
+                <div class="concept-label">OneLake integration</div>
+                <div class="concept-title">OneLake Integration Writes an Import Model's Tables, and OneLake Availability an Eventhouse's, as Delta Tables Every Other Engine Can Read</div>
+                <div class="concept-desc">
+                  Two Fabric stores keep data in formats of their own, an import semantic model in Power BI <span class="acro-exp">(Business Intelligence)</span>'s in-memory engine
+                  and an eventhouse in its KQL <span class="acro-exp">(Kusto Query Language)</span> databases, and each can write a copy to OneLake as Delta tables, the table format
+                  every Fabric engine shares, where T-SQL, Spark, notebooks and Direct Lake read it without another copy.
+                  For a semantic model it is <strong class="c-cyan">OneLake integration</strong>, a slider in the model's
+                  settings, for import models on Power BI Premium P or Fabric F capacity only, never Pro, Premium Per User or
+                  Embedded's A and EM SKUs <span class="acro-exp">(Stock Keeping Unit)</span>. Nothing is written until the model refreshes, manually or on schedule; from then on
+                  each refresh refreshes the Delta tables, which between refreshes hold the last successful one, and the refresh
+                  history's OneLake Integration tab shows how long each export took. With the XMLA endpoint open for writing, a
+                  TMSL export command with the delta layout does the same from SQL Server Management Studio, the endpoint being
+                  covered in <span class="xref">Power BI Development Lifecycle — Desktop Projects, TMDL, PBIR, the XMLA Endpoint, Templates, Data Source Files, Shared Semantic Models &amp; Impact Analysis</span>.
+                  Each import table lands in its own subfolder of a folder named after the model with .SemanticModel on the end,
+                  and a lakehouse reaches it through a shortcut: New shortcut, Microsoft OneLake, then the model and its tables,
+                  across workspaces and, through OneLake data sharing, across tenants. Measures, DirectQuery and hybrid tables,
+                  calculation groups and system-managed aggregation tables are not exported; currency values with more than 18
+                  decimal places can lose precision; models in workspaces with customer-managed keys, and Multi-Geo capacities,
+                  are not supported; and old versions of the Delta tables are deleted after three days, so an engine reading an
+                  older one has to move forward. Reading the copy follows the model's own security: workspace Admins, Members and
+                  Contributors and anyone with Write on the model can read it, and users with Read and Build can too, but only
+                  when the model has no row- or object-level security roles. Two tenant settings govern it, Users can create
+                  Fabric items, whose switching off also stops models that export from exporting, and Semantic models can export
+                  data to OneLake.
+                  For an eventhouse it is <strong class="c-cyan">OneLake availability</strong>, turned on in the OneLake section
+                  of a KQL database's or a table's details pane. For a database every new table is copied, and Apply to existing
+                  tables backfills the ones it holds; for a table, only that table. The copy is logical, costs no extra storage,
+                  follows the database's retention policy, and arrives in near real time, the service compacting small Parquet
+                  files behind it; a table switched on before that behavior may still be batched, and turning availability off
+                  and on moves it over. With schema synchronization on as well, Analyze data with, SQL analytics endpoint,
+                  queries the copy in T-SQL, beside a notebook option. While it is on, a table cannot be renamed, have a column's
+                  type altered, take row-level security, or have data deleted, truncated or purged, though adding or removing a
+                  column is allowed. Each of those means turning availability off, doing the work and turning it back on, and
+                  turning it off soft-deletes the copy, which switching it on again backfills. Underneath it is open mirroring:
+                  progress and failures show in the MirroredDatabaseTableExecution table of workspace monitoring, and the
+                  .alter-merge table policy mirroring command partitions the Delta tables. The eventhouse itself, with its
+                  retention and caching policies, is the subject of <span class="xref">Real-Time Intelligence — Eventstreams, Eventhouses, Retention and Caching, Update Policies, Windowing &amp; Activator</span>.
+                  <!-- fact: OneLake integration for semantic models writes data imported into model tables to Delta tables in OneLake, queryable with T-SQL, Python, Scala, PySpark, Spark SQL, R and no-code tools; it is supported on Power BI Premium P and Fabric F SKUs only, not Pro, Premium Per User or Embedded A and EM SKUs, and needs import semantic models; it is turned on in the semantic model settings under OneLake integration; the admin settings Users can create Fabric items, at organization and capacity level, and Semantic models can export data to OneLake govern it, and disabling the first stops configured models exporting; at least one manual or scheduled refresh must run before data is written, and the refresh history has a OneLake Integration tab with export durations; with XMLA read-write a TMSL export command with layout delta can export from SSMS; each import table is a subfolder of a folder named after the model ending in .SemanticModel; lakehouses use OneLake shortcuts, across workspaces and across tenants through OneLake data sharing; workspace Admins, Members, Contributors and users with Write permission get Read on the exported folder, with RLS or OLS roles only write-access users get it, and without them Read plus Build users also do; currency values beyond 18 decimal points can lose precision; BYOK workspaces and Multi-Geo capacities are not supported; measures, DirectQuery tables, hybrid tables, calculation group tables and system managed aggregation tables are not exported; old Delta versions are deleted after three days; exported tables are refreshed with the model and between refreshes reflect the last successful refresh | source: Microsoft Learn, "Learn about Microsoft OneLake Delta table integration in Power BI and Microsoft Fabric", updated 2025-03-10, fetched and read | checked: 2026-12 -->
+                  <!-- fact: turning on OneLake availability creates a logical copy of KQL database data in Delta Lake format queryable by Direct Lake, Warehouse, Lakehouse and notebooks; it can be turned on per database, covering new tables, with Apply to existing tables for historic backfill, or per table; the database retention policy applies to the OneLake data and turning availability off soft deletes it; with schema synchronization the SQL analytics endpoint under Analyze data with queries it in near real time; while on, tables cannot be renamed, column types cannot be altered, row-level security cannot be applied and data cannot be deleted, truncated or purged, though columns can be added or deleted; there is no extra storage cost; it is turned on from the OneLake section of the details pane; data arrives in near real time and the service compacts small Parquet files, while tables enabled earlier may still use delayed batching until availability is turned off and on; it uses open mirroring, monitored through the MirroredDatabaseTableExecution table in workspace monitoring; Delta tables are partitioned with the .alter-merge table policy mirroring command | source: Microsoft Learn, "Turn on OneLake availability for an eventhouse", updated 2026-11-24, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <pre class="code-block"><span class="com">// TMSL, run against the model through the XMLA endpoint: export its import tables as Delta</span>
+{
+  <span class="str">"export"</span>: {
+    <span class="str">"layout"</span>: <span class="str">"delta"</span>,
+    <span class="str">"type"</span>: <span class="str">"full"</span>,
+    <span class="str">"objects"</span>: [ { <span class="str">"database"</span>: <span class="str">"Sales Model"</span> } ]
+  }
+}
+
+<span class="com"># A Fabric notebook: read an eventhouse table's Delta copy from its OneLake path</span>
+df = spark.read.<span class="fn">format</span>(<span class="str">"delta"</span>).<span class="fn">load</span>(
+    <span class="str">"abfss://&lt;workspaceGuid&gt;@onelake.dfs.fabric.microsoft.com/&lt;eventhouseGuid&gt;/Tables/&lt;tableName&gt;"</span>)</pre>
+                  <table class="ref-table">
+                    <thead><tr><th>Store</th><th>Turned on in</th><th>What is copied</th><th>When it lands</th><th>Its catch</th></tr></thead>
+                    <tbody>
+                      <tr><td>Import semantic model</td><td>The model's settings, OneLake integration</td><td>Import tables, not measures, DirectQuery or hybrid tables or calculation groups</td><td>At each refresh</td><td>Nothing is written before a refresh, and old Delta versions go after three days</td></tr>
+                      <tr><td>Eventhouse, a KQL database or table</td><td>The details pane, OneLake section</td><td>New tables, and existing ones with Apply to existing tables</td><td>In near real time</td><td>No renaming tables, altering column types, row-level security, deleting, truncating or purging while it is on</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Read the copy; correct the source.</strong> Both copies trail what they copy, the
+                    model's by a refresh and the eventhouse's by little, and the model's holds none of what its measures compute;
+                    build Spark and T-SQL work on them, and keep the model or the eventhouse as the place data is fixed.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- ── TOPIC: REAL-TIME INTELLIGENCE ───────────────────── -->
           <div class="topic" data-reviewed="2026-12">
             <div class="topic-header">
