@@ -198,6 +198,13 @@ jobs:
       - name: Check the reader-probe's staleness logic
         run: node tools/query_probe.mjs --self-test
 
+      # The pre-splice screen reads the search's matching rules out of
+      # script.js. Its first version restated them from memory and read
+      # `port` inside `report`, which the search does not; the self-test runs
+      # against the real script.js, so a change to the page's rules shows here.
+      - name: Check the pre-splice screen reads the search's rules
+        run: python tools/screen_draft.py --self-test
+
       # Every id in data/related.json resolves, and no topic points at itself.
       - name: Check the related-topics map
         run: python tools/suggest_related.py --check

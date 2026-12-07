@@ -77,6 +77,7 @@ check:
 	$(PY) tools/check_plan_numbers.py --self-test
 	$(PY) tools/check_plan_numbers.py
 	$(NODE) tools/query_probe.mjs --self-test
+	$(PY) tools/screen_draft.py --self-test
 
 ## census: the four reports that measure content rather than gate it
 census:
