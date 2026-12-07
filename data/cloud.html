@@ -13292,6 +13292,375 @@ Parameter = {
             </div>
           </div>
 
+          <div class="topic" data-reviewed="2026-12">
+            <!-- ── TOPIC: OPTIMIZING A SEMANTIC MODEL — PERFORMANCE ANALYZER, DAX QUERY VIEW, INCREMENTAL REFRESH, DIRECT LAKE STATES ── -->
+            <div class="topic-header">
+              <span class="topic-icon">⚡</span>
+              <span class="topic-name">Optimizing a Semantic Model — Performance Analyzer, DAX Query View, Incremental Refresh, Direct Lake's Cold and Warm States &amp; Lighter Report Pages</span>
+              <span class="topic-badge">Azure • Data</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">Performance analyzer</div>
+                <div class="concept-title">A Slow Visual Is a Slow Query, a Slow Render or a Wait, and Performance Analyzer Says Which Before Anything Is Rewritten</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Performance analyzer</strong> times every visual on a report page. In Power BI <span class="acro-exp">(Business Intelligence)</span> Desktop
+                  it is a pane opened from the Optimize ribbon; in the service it opens from the View menu while a report is being
+                  edited. Select Start recording and use the page as a reader would: each interaction, a slicer moved or a page
+                  opened, becomes a section, and under it each visual's load time appears, split into categories.
+                  <strong class="c-cyan">DAX query</strong> runs from the visual sending its query to the semantic model returning
+                  the results, and Microsoft's training calls it the most common bottleneck. Direct query is the time an external
+                  source takes to answer, for DirectQuery tables. Visual display is drawing the visual, web images and geocoding
+                  included. Other is preparing queries, waiting for other visuals and background work, and Evaluated parameters,
+                  in preview, is time spent on field parameters. Each duration runs from a start timestamp to an end one, and most
+                  canvas and visual operations run one after another on a single user interface thread, so a duration includes
+                  time spent queued behind the rest of the page. Refresh visuals times the whole page again, Analyze this visual,
+                  in a visual's corner while recording, times that one alone, and Export saves the pane as a .json file.
+                  Each visual's entry also hands over its query. Copy query copies the DAX query, and for DirectQuery tables the
+                  SQL <span class="acro-exp">(Structured Query Language)</span> or KQL <span class="acro-exp">(Kusto Query Language)</span> it was translated into; Run in DAX query view, in Power BI Desktop only, opens it there, and in the
+                  service the copied query is pasted into DAX query view after Open data model. A visual's query is wordier than
+                  a hand-written one, with variables and a TOPN wrapper that let the visual switch type, and Copilot can simplify
+                  it on request, stripping out the variables and the wrapper.
+                  A measurement means something only when it is taken with care. Clear the visual cache first, an option in the
+                  pane in Power BI Desktop, because a cached result hides what the query really costs; change one thing at a time;
+                  test on production-sized data, since a development model of 1,000 rows says little about one of 10 million;
+                  repeat each measurement; and record a baseline before the first change, so the gain can be shown afterward.
+                  <!-- fact: Performance Analyzer is a pane in Report view of Power BI Desktop, displayed from the Optimize ribbon, and in the Power BI service when editing a report, from the View menu; each interaction has a section identifier describing the action that initiated the new entries; the categories are DAX query, the time between the visual sending the query and the semantic model returning the results, Direct query, the time for the external query to return results when the table storage mode is DirectQuery, Visual display, the time to draw on the screen including retrieving web images or geocoding, Other, the time for preparing queries, waiting for other visuals to complete or other background processing, and Evaluated parameters (preview), the time spent evaluating field parameters; Duration (ms) values are the difference between a start and end timestamp, most canvas and visual operations execute sequentially on a single User Interface thread, and reported durations include time spent queued; refresh visuals gathers timing for all visuals on the current page and analyze this visual refreshes one visual while recording; export creates a .json file; Copy query copies the DAX query and, for DirectQuery tables, the translated query in SQL or KQL; Run in DAX query view isn't available in the Power BI service, where the copied query can be run after selecting open data model and DAX query view; Copilot can simplify a visual's DAX query with the prompt Remove the VARs and TOPN and simplify this DAX query | source: Microsoft Learn, "Use Performance Analyzer to Examine Report Performance", updated 2025-12-01, fetched and read | checked: 2026-12 -->
+                  <!-- fact: DAX query time is the most common bottleneck; clear the visual cache before measuring, an option in the Performance analyzer pane in Power BI Desktop, because cached data can mask actual query performance; a visual's DAX query includes extra VARs, TOPN wrappers and column references that support visual type switching; if DAX query time dominates the problem is in the model or the measure, if visual display time is high the visual is rendering too much data, and if Direct query time is large the external data source or query folding might be the issue; measurements on a development dataset with 1,000 rows don't accurately reflect production performance on a dataset with 10 million rows; repeat measurements, isolate variables by changing one thing at a time, and document baselines; in the five-visual example the product detail table takes 4,500 ms in DAX query, 300 ms in visual display and 4,800 ms in total | source: Microsoft Learn, "Use Performance analyzer to Diagnose Issues", updated 2026-04-06, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <pre class="code-block"><span class="com">-- Microsoft's training example: one page, cache cleared, every visual refreshed (ms)</span>
+Visual                          DAX query   Visual display   Total
+Revenue by region (bar chart)         <span class="num">120</span>               <span class="num">80</span>     <span class="num">200</span>
+Monthly trend (line chart)            <span class="num">150</span>               <span class="num">90</span>     <span class="num">240</span>
+Product detail (table)              <span class="num">4,500</span>              <span class="num">300</span>   <span class="num">4,800</span>
+KPI card                               <span class="num">50</span>               <span class="num">30</span>      <span class="num">80</span>
+Top customers (table)                 <span class="num">180</span>              <span class="num">110</span>     <span class="num">290</span></pre>
+                  <table class="ref-table">
+                    <thead><tr><th>The largest category</th><th>What it points to</th><th>The next move</th></tr></thead>
+                    <tbody>
+                      <tr><td>DAX query</td><td>The measure or the model</td><td>Copy the query and test it in DAX query view, the next card</td></tr>
+                      <tr><td>Direct query</td><td>The external source, or a Power Query step that does not fold</td><td>Read the SQL or KQL the copied query carries, and tune it at the source</td></tr>
+                      <tr><td>Visual display</td><td>A visual drawing too much data</td><td>Fewer data points: a Top N filter, or the detail moved to a drillthrough page</td></tr>
+                      <tr><td>Other</td><td>Waiting on the rest of the page, which shares one thread</td><td>Fewer visuals on the page, the fifth card</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Fix the largest category of the slowest visual, then measure again.</strong> In the
+                    example the product detail table spends 4,500 of its 4,800 ms in its DAX query, so the first row applies and the
+                    other four visuals can wait. A visual whose time is mostly Other is queued, not slow, and the fourth row's cure is
+                    a lighter page rather than a faster model.
+                  </div>
+                </div>
+              </div>
+              <div class="concept-card">
+                <div class="concept-label">DAX query view</div>
+                <div class="concept-title">A Slow Measure Is Rewritten Inside the Visual's Own Query, Where DEFINE MEASURE Tests the Change Before the Model Sees It</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">DAX query view</strong> runs DAX queries against a semantic model: in Power BI Desktop
+                  from its icon on the left, and in the service or the Fabric portal from Write DAX queries, which needs write
+                  permission on the model. A query has a required EVALUATE statement, which says what table comes back, and an
+                  optional DEFINE statement. A measure declared there with DEFINE MEASURE is a
+                  <strong class="c-cyan">query-scoped measure</strong>: it exists only while that query runs, so a rewrite can sit
+                  beside the original and be compared on the same rows while every report page goes on using the model's version.
+                  When the rewrite is right, the CodeLens text above its definition, Update model: Overwrite measure, or the Update
+                  model with changes button writes it into the model. Quick queries in the Data pane write the starting point:
+                  Evaluate shows a measure's result, Define with references and evaluate adds its formula and the formulas of the
+                  measures it calls, and Define all measures in the model lists every formula in one place. Power BI Desktop saves
+                  the query tabs with the file, as .dax files in a DAXQueries folder when the file is saved as a Power BI project;
+                  in the service they are discarded when the browser closes.
+                  Behind every query are two engines. The <strong class="c-cyan">formula engine</strong> works out the query plan
+                  and asks the <strong class="c-cyan">storage engine</strong> for the data and the first aggregations, which it
+                  computes from the compressed columns. DAX Studio, a free, open-source tool that connects to a model in Power BI
+                  Desktop or to a published one through the XMLA endpoint, splits a query's time between the two with Server
+                  Timings, shows the query plan, and measures every table and column. Microsoft's training names the patterns that
+                  cost most: COUNTROWS over a FILTER of the whole fact table, the same expression written twice where a variable
+                  would evaluate it once, an iterator over a large fact table, deeply nested CALCULATE, and a calculated column the
+                  source or Power Query could compute, which compresses less well and is built only after every table has loaded.
+                  A variable can roughly halve the time of a formula that repeats an expression, and an iterator that is fine over
+                  1,000 rows can be the bottleneck over 100 million. Copilot and Fabric's data agents query the model by
+                  generating DAX too, often with tighter timeouts than an interactive report, so a slow measure slows them as well.
+                  Whether a rewrite returns the same numbers, and why, is the subject of
+                  <span class="xref">DAX — Row and Filter Context, CALCULATE, Variables, Iterators, Window Functions &amp; Information Functions</span>.
+                  <!-- fact: DAX queries have a required EVALUATE statement and an optional DEFINE statement; measures created or updated with DEFINE MEASURE are DAX query scoped measures, running only in the context of the DAX query, and can be added to the model with CodeLens update model actions or the Update model with changes button; the Update model: Overwrite measure CodeLens appears when the measure is present in the model with a different formula; in the Power BI service or Fabric portal, Write DAX queries opens DAX query view and requires write permission on the semantic model; quick queries include Define all measures in the model, Evaluate, and Define with references and evaluate, which shows the measure's formula and any other measures it references; query tabs are saved in the file from Power BI Desktop, and in developer mode each tab is a .dax file in the DAXQueries folder; DAX query view tabs are discarded on close when opened from the Power BI service or Fabric portal | source: Microsoft Learn, "DAX Query View", updated 2026-10-22, fetched and read | checked: 2026-12 -->
+                  <!-- fact: when a DAX query is executed, the Formula Engine generates the query plan and retrieves the necessary data and initial aggregations from the Storage Engine | source: Microsoft Learn, "Understand Direct Lake query performance", updated 2025-06-03, fetched and read | checked: 2026-12 -->
+                  <!-- fact: DAX Studio is a free, open-source tool that connects to a local semantic model or to a published semantic model through an XMLA endpoint; Server Timings separates query execution into formula engine and storage engine time; it also shows the logical and physical query plan and model metrics such as table and column sizes, cardinality and compression | source: Microsoft Learn, "Use Performance analyzer to Diagnose Issues", updated 2026-04-06, fetched and read | checked: 2026-12 -->
+                  <!-- fact: variables can cut query time roughly in half for formulas with repeated subexpressions; COUNTROWS(FILTER(Sales, Sales[Amount] greater than 1000)) on a large table is better written CALCULATE(COUNTROWS(Sales), Sales[Amount] greater than 1000); iterator performance scales with table size, so an iterator over 1,000 rows is fine but over 100 million rows can become a bottleneck; each nested CALCULATE creates a new filter context transition, so break complex measures into smaller component measures; Power Query columns compress more efficiently than DAX calculated columns, which are evaluated after all Power Query tables finish loading; KEEPFILTERS preserves existing filter context instead of replacing it; IQ data agents and Copilot chat query the semantic model by generating DAX queries, and AI interactions often have tighter timeout thresholds than interactive reports | source: Microsoft Learn, "Optimize DAX Calculations", updated 2026-04-06, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <pre class="code-block"><span class="com">// The original and the rewrite in one query; neither touches the model until it is written back</span>
+<span class="kw">DEFINE</span>
+    <span class="kw">MEASURE</span> Sales[Large Orders Old] =
+        <span class="fn">COUNTROWS</span> ( <span class="fn">FILTER</span> ( Sales, Sales[Amount] &gt; <span class="num">1000</span> ) )      <span class="com">// tests every row of Sales</span>
+    <span class="kw">MEASURE</span> Sales[Large Orders New] =
+        <span class="fn">CALCULATE</span> ( <span class="fn">COUNTROWS</span> ( Sales ), Sales[Amount] &gt; <span class="num">1000</span> )   <span class="com">// a filter on one column</span>
+<span class="kw">EVALUATE</span>
+<span class="fn">SUMMARIZECOLUMNS</span> (
+    'Date'[Year],
+    <span class="str">"Old"</span>, [Large Orders Old],
+    <span class="str">"New"</span>, [Large Orders New]
+)</pre>
+                  <table class="ref-table">
+                    <thead><tr><th>Pattern</th><th>Why it costs</th><th>The rewrite</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>COUNTROWS ( FILTER ( Sales, … ) )</code></td><td>Tests the whole table, row by row</td><td><code>CALCULATE</code> with a condition on the one column</td></tr>
+                      <tr><td>One expression written twice</td><td>Evaluated each time it appears</td><td>A variable, evaluated once</td></tr>
+                      <tr><td>An iterator over a large fact table</td><td>Its cost grows with the rows it visits</td><td><code>SUM</code> over a stored column that holds the same value, where one exists</td></tr>
+                      <tr><td>Deeply nested <code>CALCULATE</code></td><td>Each level is another filter context transition</td><td>Smaller measures, one filter change each</td></tr>
+                      <tr><td>A calculated column Power Query could compute</td><td>Compresses less well, and is built after every table loads</td><td>A column in Power Query or the source query</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Prove a rewrite on the same rows before it reaches the model.</strong> Define the old
+                    measure and the new one in one query, compare their columns, then compare Server Timings, and overwrite the
+                    model's measure only when both say yes. The first row's rewrite matches the original unless something filters
+                    Sales[Amount] itself, because CALCULATE replaces a filter on the column it names; KEEPFILTERS around the condition
+                    keeps that filter, and the two agree again.
+                  </div>
+                </div>
+              </div>
+              <div class="concept-card">
+                <div class="concept-label">Incremental refresh</div>
+                <div class="concept-title">Incremental Refresh Reloads Only the Recent Partitions, and Only When the Date Filter Reaches the Source</div>
+                <div class="concept-desc">
+                  A model published from Power BI Desktop has a single partition per table, holding every row, and every refresh
+                  reloads all of them. An <strong class="c-cyan">incremental refresh</strong> policy partitions a table by date
+                  instead and refreshes only the latest partitions, on Pro, Premium Per User, Premium and Embedded models. It is
+                  built on two Power Query parameters with reserved, case-sensitive names, <strong class="c-cyan">RangeStart</strong>
+                  and <strong class="c-cyan">RangeEnd</strong>, of the Date/Time type even when the date column holds integer keys
+                  such as 20261207, in which case the parameters are converted to match the column, never the column to match
+                  them. The filter on the date column takes an equals on one bound only: a row equal to both RangeStart and RangeEnd
+                  satisfies two partitions, and the model holds it twice. In Power BI Desktop the parameters load a small slice,
+                  two days in Microsoft's example; in the service the policy overrides them, one query per partition.
+                  Two settings define the policy. Archive data starting before refresh date sets how much history the table holds:
+                  five years means five whole years in year partitions, plus the current year in quarter, month or day partitions.
+                  Incrementally refresh data starting before refresh date sets the span reloaded each time: three days, on a table
+                  gaining 10,000 rows a day, refreshes about 30,000 rows. A partition that leaves the refresh span becomes
+                  historical and is not refreshed again, merges into coarser partitions as it ages, and leaves the model once it
+                  falls outside the archive span. Three options sharpen it. Get the latest data in real time with DirectQuery adds
+                  a DirectQuery partition after the refresh span, which makes the table a hybrid table, needs Premium, Premium Per
+                  User or Embedded, and wants every related table in Dual mode. Only refresh complete days leaves out the day in
+                  progress, and is required with real time. Detect data changes refreshes a period only when the maximum of a
+                  last-update column, not the column the table is partitioned on, has moved since the last refresh.
+                  <strong class="c-cyan">Query folding</strong> decides whether any of it works. The filter has to reach the source
+                  inside the one query each partition sends; when it does not, a pure Import policy still runs, but the mashup
+                  engine may fetch every row of the table and filter locally on every refresh, which is slow and can exhaust the
+                  service or an on-premises data gateway. A native SQL query folds nothing written after it, which is why
+                  Microsoft's folding guidance says incremental refresh cannot use one; the newer incremental refresh overview shows
+                  the way round, RangeStart and RangeEnd written into the native query's own WHERE clause, allowed for a pure Import
+                  policy and never with real time, whose DirectQuery partition must fold. Power BI Desktop warns in the policy dialog
+                  when it cannot confirm folding, and Power Query Diagnostics or a trace at the source settles it. The service
+                  computes the refresh date in UTC <span class="acro-exp">(Coordinated Universal Time)</span> unless a time zone is set in the model's refresh settings, which the XMLA TMSL
+                  refresh command ignores. A refresh is still bound by two hours on Pro and five on Premium, which only a refresh
+                  through the XMLA endpoint on Premium escapes. The first refresh after publishing loads all the history, and a very
+                  large one can be bootstrapped on Premium: the partitions are created empty and processed from SQL Server
+                  Management Studio. From then on the model lives in the service. Publishing it again from Power BI Desktop removes
+                  its partitions and data, it cannot be downloaded as a .pbix, and later schema changes go through the XMLA endpoint,
+                  with the open-source ALM Toolkit or TMSL.
+                  <!-- fact: a model published from Power BI Desktop has a single partition per table containing all rows; incremental refresh is supported for Premium, Premium per user, Pro and Embedded models, and getting the latest data in real time with DirectQuery only for Premium, Premium per user and Embedded; RangeStart and RangeEnd are reserved, case-sensitive Power Query date/time parameters, and for integer surrogate keys in the form yyyymmdd a function converts the parameter values to match the keys; the service overrides the parameters to query data for each partition; Archive data starting before refresh date of five years stores the last five whole years in year partitions plus the current year in quarter, month or day partitions; a three-day refresh period on a table averaging 10,000 new rows per day refreshes roughly 30,000 rows; rows no longer in the refresh period become part of the historical period, which isn't refreshed, historical partitions are merged as they become less granular, and a partition outside the historical period is removed from the model; Only refresh complete days is optional unless real time with DirectQuery is enabled; Detect data changes evaluates the maximum value of a date/time column, which shouldn't be the partitioning column, for each period in the incremental range; with a pure Import policy the mashup engine might apply the filter locally, retrieving all rows, and can run out of resources in the Power BI service or an on-premises data gateway; a nonfolding native query can integrate RangeStart and RangeEnd directly into its SQL, but nonfolding transformations can't be used with real-time data; Power BI Desktop shows a warning in the policy dialog when it can't confirm folding, verifiable with Power Query Diagnostics or a trace at the source; the current date and time is UTC unless a time zone is configured under Refresh, and the XMLA TMSL refresh command doesn't consider it; Pro models have a two-hour refresh limit and Premium five hours, and XMLA endpoint refreshes on Premium have no time limit; very large models on Premium can bootstrap the initial refresh and process partitions from SQL Server Management Studio; after publishing, the model can't be published again from Power BI Desktop, since republishing removes existing partitions and data, can't be downloaded as a .pbix, and on Premium accepts metadata changes through the ALM Toolkit or TMSL | source: Microsoft Learn, "Configure incremental refresh and real-time data for Power BI semantic models", updated 2025-09-24, fetched and read | checked: 2026-12 -->
+                  <!-- fact: verify queries have an equal to on either RangeStart or RangeEnd, but not both, because a row could satisfy the conditions for two partitions and lead to duplicate data; the RangeStart and RangeEnd parameters must be of date/time data type regardless of the data type of the date column, and converting integer surrogate keys to Date/Time would give a non-folding query expression | source: Microsoft Learn, "Configure incremental refresh for Power BI semantic models", updated 2024-12-03, fetched and read | checked: 2026-12 -->
+                  <!-- fact: a query is created for every partition, and a query with filters based on RangeStart and RangeEnd must be executed in a single query; a short RangeStart to RangeEnd period of no more than a few thousand rows that loads slowly likely means the query isn't folding; hybrid tables require related tables in Dual mode; incremental refresh isn't designed for an updated date column at the source, since an update is an insertion and a deletion, and a deletion in the historical range isn't picked up, causing partition-key conflicts; a changed post date can make totals in historical data change or a one-side value appear in two partitions | source: Microsoft Learn, "Troubleshoot incremental refresh and real-time data", updated 2024-04-26, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the Power Query mashup engine can't fold query steps after a native SQL query; incremental refresh can't use a native SQL query, which would force the mashup engine to retrieve all source rows and then apply filters | source: Microsoft Learn, "Query folding guidance in Power BI Desktop", updated 2024-12-30, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <pre class="code-block"><span class="com">// RangeStart and RangeEnd are Date/Time parameters: an equals on one bound only, or a row lands in two partitions</span>
+#<span class="str">"Filtered Rows"</span> = <span class="fn">Table.SelectRows</span> ( dbo_Fact, <span class="kw">each</span> [OrderDate] &gt;= RangeStart <span class="kw">and</span> [OrderDate] &lt; RangeEnd )
+
+<span class="com">// An integer key such as 20261207: convert the parameter, never the column, so the step still folds</span>
+#<span class="str">"Filtered Rows"</span> = <span class="fn">Table.SelectRows</span> ( Data, <span class="kw">each</span> [OrderDateKey] &gt;= <span class="fn">Int32.From</span> ( <span class="fn">DateTime.ToText</span> ( RangeStart, [Format = <span class="str">"yyyyMMdd"</span>] ) ) ),
+#<span class="str">"Filtered Rows1"</span> = <span class="fn">Table.SelectRows</span> ( #<span class="str">"Filtered Rows"</span>, <span class="kw">each</span> [OrderDateKey] &lt; <span class="fn">Int32.From</span> ( <span class="fn">DateTime.ToText</span> ( RangeEnd, [Format = <span class="str">"yyyyMMdd"</span>] ) ) )</pre>
+                  <table class="ref-table">
+                    <thead><tr><th>Setting</th><th>What it decides</th><th>The trap</th></tr></thead>
+                    <tbody>
+                      <tr><td>Archive data starting before refresh date</td><td>How much history the table holds, in year, quarter, month and day partitions</td><td>Older partitions leave the model at the next refresh</td></tr>
+                      <tr><td>Incrementally refresh data starting before refresh date</td><td>The span reloaded on every refresh</td><td>A correction to a row older than the span is never refreshed</td></tr>
+                      <tr><td>Get the latest data in real time with DirectQuery</td><td>A DirectQuery partition after the span, making a hybrid table</td><td>Premium, Premium Per User or Embedded only; every step must fold</td></tr>
+                      <tr><td>Only refresh complete days</td><td>Whether the day in progress is refreshed</td><td>The day is a UTC day unless the model's time zone is set</td></tr>
+                      <tr><td>Detect data changes</td><td>Which periods in the span are refreshed at all</td><td>The last-update column is held in memory: keep only its maximum, or lower its precision</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Prove the filter folds before setting the policy.</strong> Load a slice of a few thousand
+                    rows in Power BI Desktop and time it: Microsoft's troubleshooting guide reads a small slice that loads slowly as a
+                    filter that is not folding. A policy over such a filter still publishes, and then every refresh reads the whole
+                    table, the very refresh it was meant to avoid. Then keep the date column stable at the source. A new date on an
+                    old row is a deletion and an insertion, and when the deletion falls in a historical partition no refresh sees it,
+                    which is where the guide's duplicates and partition-key conflicts come from.
+                  </div>
+                </div>
+              </div>
+              <div class="concept-card">
+                <div class="concept-label">Direct Lake performance</div>
+                <div class="concept-title">A Direct Lake Query Is Only as Fast as the State Its Columns Are In, and the Way the Delta Tables Are Written Decides That State</div>
+                <div class="concept-desc">
+                  A Direct Lake model answers from memory once its columns are there, and every column has to get there first.
+                  Microsoft names four states. <strong class="c-cyan">Cold</strong>: nothing is in memory, and the first query waits
+                  while Direct Lake merges each column's local Parquet dictionaries into one global dictionary, loads the Parquet
+                  column chunks into segments, builds join indexes for the relationships the query crosses, and applies the Delta
+                  table's deletion vectors. <strong class="c-cyan">Semiwarm</strong>: framing dropped only the segments whose Parquet
+                  data was removed, so only new or updated data has to load; memory pressure can leave a model here too.
+                  <strong class="c-cyan">Warm</strong>: every column the query needs is in memory, which Microsoft puts on a par with
+                  Import. <strong class="c-cyan">Hot</strong>: warm, with the engine's caches holding the answers. A column leaves
+                  memory when the model is framed after its Delta table changes, when no query has used it for a while, or under
+                  memory pressure from other work on the capacity, and the next query that needs it pays to load it again. What
+                  keeps a model warm is <strong class="c-cyan">incremental framing</strong>: framing usually keeps each column's
+                  dictionary, adds the new values to it and drops only the segments whose data was removed, so a table that only grows
+                  reloads only what it gained.
+                  That makes the way the tables are loaded a performance setting. Appending only is the ideal. Overwrite discards
+                  everything framing could reuse and forces a cold reload. A batch that deletes from an unpartitioned table can touch
+                  nearly every file: in Microsoft's example, removing one day of 30 touches 95% of the Parquet files. Partitioning
+                  by date confines that to one partition, but the partition column needs fewer than 100 to 200 distinct values, or
+                  the files multiply into small segments that slow every query. Streaming writes small files that need OPTIMIZE daily
+                  or more often. OPTIMIZE itself trades a short cold penalty, because it rewrites files and invalidates their
+                  segments, for fewer and larger segments afterward, so run it rarely, at a weekend or a month end, unless small
+                  files pile up. INFO.STORAGETABLECOLUMNSEGMENTS() shows which segments are resident: query the model until it is
+                  warm, update a Delta table, frame, and run it; if nothing is resident, the load was destructive.
+                  The model setting Keep your Direct Lake data up to date, on by default in the Refresh section of its settings,
+                  frames only the tables whose Delta tables were modified, whenever they are. Turning it off holds the model on its
+                  last frame until an ETL <span class="acro-exp">(Extract, Transform, Load)</span> run finishes, and Power BI suspends it after a refresh fails beyond recovery, resuming once
+                  an on-demand refresh succeeds. On Direct Lake on SQL, fallback adds DirectQuery's cost, and the model property
+                  <strong class="c-cyan">DirectLakeBehavior</strong> chooses what happens: Automatic, the default, falls back
+                  silently; DirectLakeOnly fails the query instead; DirectQueryOnly sends every query through DirectQuery, to
+                  measure what fallback costs. <code>EVALUATE TABLETRAITS()</code> lists each table's fallback reason, None meaning
+                  Direct Lake, and Performance analyzer shows a Direct query time for a visual that fell back. Framing, transcoding
+                  and the guardrails themselves are in
+                  <span class="xref">Semantic Model Storage Modes — Import, DirectQuery, Dual, Direct Lake, Composite Models &amp; the Large Model Format</span>.
+                  <!-- fact: Direct Lake semantic models can be in cold, semiwarm, warm or hot state; cold means the VertiPaq store is empty and a query must load data from Delta tables, merging local Parquet dictionaries into a global VertiPaq dictionary, loading Parquet column chunks into column segments, generating join indexes from the key columns' dictionaries and the one-side key column's segments, and applying Delta deletion vectors; semiwarm means only column segments belonging to removed row groups were dropped during framing, and memory pressure can also cause it; warm means the column data is fully loaded, with query performance on par with import mode; hot means VertiScan caches are populated and queries hit them; with Overwrite the Delta history is erased and Direct Lake must reload all data, dictionaries and join indexes; removing one day out of 30 might affect 95% of the Parquet files; a partition column should have fewer than 100-200 distinct values; near real-time processing proliferates small Parquet files, so run Spark Optimize daily or more often; optimization invalidates column segments, a short-term cold-state penalty, and long-term improves performance, so optimize infrequently such as over weekends or at the end of the month; INFO.STORAGETABLECOLUMNSEGMENTS() wraps DISCOVER_STORAGE_TABLE_COLUMN_SEGMENTS, and segments that aren't resident after framing of a warm model indicate a destructive data loading pattern | source: Microsoft Learn, "Understand Direct Lake query performance", updated 2025-06-03, fetched and read | checked: 2026-12 -->
+                  <!-- fact: a column remains resident until evicted, because the model was refreshed after a Delta table update, no query used the column for some time, or memory pressure; dictionaries usually aren't dropped when incremental framing takes effect and new values are added to them; Keep your Direct Lake data up to date is enabled by default in the Refresh section of the semantic model settings and frames only the tables where data modifications are detected; it can be disabled to allow completion of an ETL process before exposing new data; Power BI suspends automatic updates after a non-recoverable error and resumes them after an on-demand refresh completes without errors; DirectLakeBehavior applies only to Direct Lake on SQL analytics endpoints, with Automatic, the default, falling back silently, DirectLakeOnly failing the query with an error, and DirectQueryOnly always using DirectQuery to measure fallback performance; EVALUATE TABLETRAITS() returns a DirectLakeFallbackInfo column with each table's fallback reason, None meaning Direct Lake mode | source: Microsoft Learn, "How Direct Lake works", updated 2025-09-22, fetched and read | checked: 2026-12 -->
+                  <!-- fact: if the semantic model falls back to DirectQuery mode to process a visual's DAX query, Performance analyzer shows a Direct query performance metric | source: Microsoft Learn, "Learn how to analyze query processing for Direct Lake semantic models", updated 2024-04-24, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <pre class="code-block"><span class="com">// After a load, in DAX query view: are the segments still in memory, and is any table falling back?</span>
+<span class="kw">EVALUATE</span> <span class="fn">INFO.STORAGETABLECOLUMNSEGMENTS</span> ( )
+<span class="kw">EVALUATE</span> <span class="fn">TABLETRAITS</span> ( )   <span class="com">// [DirectLakeFallbackInfo] is None where the table reads Direct Lake</span></pre>
+                  <table class="ref-table">
+                    <thead><tr><th>How the Delta table is loaded</th><th>What framing can reuse</th><th>What the next query pays</th></tr></thead>
+                    <tbody>
+                      <tr><td>Append only</td><td>Every resident segment and dictionary</td><td>Loading the new data alone</td></tr>
+                      <tr><td>Batch deletes, unpartitioned</td><td>Only the files the delete missed, 5% in Microsoft's example</td><td>A near-cold reload</td></tr>
+                      <tr><td>Batch deletes, partitioned by date</td><td>Every partition but the one touched</td><td>That partition, if the column has fewer than 100 to 200 values</td></tr>
+                      <tr><td>Streaming</td><td>Most of it, but small files accumulate</td><td>Slower queries over many small segments, until OPTIMIZE runs</td></tr>
+                      <tr><td>Overwrite</td><td>Nothing</td><td>A full cold load: dictionaries, segments and join indexes</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Load the way the first row does, and measure the others.</strong> A Direct Lake model whose
+                    table is loaded by the last row starts cold after every load, whatever its SKU <span class="acro-exp">(Stock Keeping Unit)</span>, and the first reader after each load pays
+                    for it. Where a table must take deletes, partition it by a coarse date column so the third row applies, and run
+                    INFO.STORAGETABLECOLUMNSEGMENTS() after a load to see which row a pipeline really follows.
+                  </div>
+                </div>
+              </div>
+              <div class="concept-card">
+                <div class="concept-label">Report design</div>
+                <div class="concept-title">Every Visual on a Page Sends Its Own Query, So the Cheapest Gain Is Often Fewer Visuals, Not a Faster Model</div>
+                <div class="concept-desc">
+                  Each visual on a report page sends its own DAX queries, so a page of 30 visuals queries the model 30 times as it
+                  opens, and Microsoft's training sets a guideline of no more than <strong class="c-cyan">eight visuals per
+                  page</strong>. The detail a crowded page was carrying moves to drillthrough pages and report page tooltips, which
+                  load only when a reader asks for them. What each visual asks for matters as much. A table visual with 20 measures
+                  sends one large, complex query; a scatter chart of 100,000 points or a table of 50,000 rows is slow to draw; and the
+                  optimization guide's example is a table visual left unfiltered over more than 100 million rows, whose rows are
+                  loaded into memory and uncompressed at every refresh when its readers want a few dozen. A
+                  <strong class="c-cyan">Top N filter</strong> set above anything a reader needs, 10,000 in that example, changes
+                  nothing they see and cuts the memory sharply. Custom visuals need testing one by one, because a single poorly
+                  optimized visual slows the whole report.
+                  While a report is being built, the Optimize ribbon in Power BI Desktop stops the queries every edit would send.
+                  <strong class="c-cyan">Pause visuals</strong> pauses the whole report: visuals take fields without querying,
+                  show a Visual has pending changes banner, and refresh only when asked, one visual or all of them, and a file saved
+                  paused opens paused. The ribbon's optimization presets decide how much a reader's clicks query. Query reduction turns off
+                  cross-highlighting and cross-filtering and adds an Apply button to the filter pane, and suits DirectQuery;
+                  Interactivity, the default, keeps both and suits Import; Customize opens the query reduction settings to choose
+                  from. A page with many slicers can take Apply all slicers and Clear all slicers buttons, which cut the queries each
+                  slicer change would send.
+                  Dashboards help from the other side. Power BI caches dashboard tiles, all but live report tiles and streaming
+                  tiles, so a dashboard of the visuals readers open most can be the landing page that answers from cache with less
+                  load on the capacity, though under dynamic row-level security the tiles cache per user. For DirectQuery and live
+                  connection models that cache refreshes hourly by default, sending queries for every pinned visual and every
+                  security context.
+                  <!-- fact: each visual on a report page sends separate DAX queries, and a page with 30 visuals queries the model 30 times on load; a table visual with 20 measures generates a large, complex query; a scatter chart with 100,000 points or a table with 50,000 rows takes a long time to render; use drillthrough pages and tooltips to distribute information across pages; as a general guideline, aim for no more than eight visuals per report page | source: Microsoft Learn, "Troubleshoot Common Performance Issues", updated 2026-04-06, fetched and read | checked: 2026-12 -->
+                  <!-- fact: a table left unfiltered over 100M+ rows loads the data into memory and uncompresses it at every refresh; a Top N filter set larger than users need, for example 10,000, leaves the experience unchanged while memory use drops; limit the number of visuals on a report page, using drillthrough pages and report page tooltips for details; poorly optimized custom visuals can affect the performance of the entire report; Power BI caches dashboard tiles except live report tiles and streaming tiles, tiles cache per user under dynamic row-level security, and for DirectQuery and live connection models the cache updates every hour by default, with queries for each security context | source: Microsoft Learn, "Optimization guide for Power BI", updated 2024-12-30, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Pause visuals in the Optimize ribbon pauses the entire report, visuals enter a Visual has pending changes state and send no queries until refreshed or unpaused, and a file saved paused remains paused when reopened; the Query reduction preset turns off cross-highlighting and cross-filtering and adds an Apply button to the filter pane and is best for DirectQuery; Interactivity is the default and best for import mode; Customize opens the Query reduction settings; Apply all slicers and Clear all slicers buttons reduce the visual queries slicers send | source: Microsoft Learn, "Optimize ribbon in Power BI Desktop", updated 2025-11-01, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>On the page</th><th>What it costs</th><th>The change</th></tr></thead>
+                    <tbody>
+                      <tr><td>30 visuals</td><td>30 sets of queries as the page opens, on one shared thread</td><td>Eight at most, the rest on drillthrough pages and tooltips</td></tr>
+                      <tr><td>A table visual with 20 measures</td><td>One large, complex query</td><td>Fewer measures, or the measures split across visuals</td></tr>
+                      <tr><td>A table visual unfiltered over 100 million rows</td><td>Every row loaded into memory at each refresh</td><td>A Top N filter above what readers need, 10,000 in Microsoft's example</td></tr>
+                      <tr><td>A scatter chart of 100,000 points</td><td>Visual display time</td><td>A Top N filter, or a summary with drillthrough to the detail</td></tr>
+                      <tr><td>Slicers over DirectQuery</td><td>A source query for every click</td><td>The Query reduction preset and its Apply button</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Cut the page before tuning the model.</strong> A model twice as fast still answers 30 sets of
+                    queries for the first row's page; the same page cut to eight visuals sends fewer than a third as many, and a reader
+                    who wants the rest drills through to it. Tune the measures afterward, on the visuals that remain.
+                  </div>
+                </div>
+              </div>
+              <div class="concept-card">
+                <div class="concept-label">Troubleshooting</div>
+                <div class="concept-title">A Slow Report Is Traced From the Capacity Down, and the Model's Own Faults Are Found by a Rule Set Before Anyone Reads Every Measure</div>
+                <div class="concept-desc">
+                  Microsoft's troubleshooting guide starts above the report. On a Fabric or Premium capacity, the Fabric Capacity
+                  Metrics app shows whether the capacity often runs short of resources: if it does, manage or scale the capacity;
+                  if not, investigate what the capacity is doing while readers use the report. Shared capacity cannot be monitored,
+                  so the questions there are about pattern. Slow at certain times of day or month, when many readers open it, calls
+                  for more query throughput, from Azure Analysis Services or a Premium capacity. Slow in one region only suggests a
+                  distant source, answered by an architecture change or a tuned on-premises data gateway. Slow on certain devices, clients or
+                  browsers is a support ticket. Slow everywhere and at any time is the report or the model itself, and Performance
+                  analyzer, which cannot watch Premium Per User activity or a capacity. For Power Query, Query Diagnostics, with
+                  Diagnose Step for a single step, records what each query does as it previews or applies; SQL Server Profiler,
+                  which comes with SQL Server Management Studio, traces every DAX and DirectQuery query across a whole session.
+                  Some faults are cheaper to find by rule than by timing. <strong class="c-cyan">Best Practice Analyzer</strong>
+                  checks a model against more than 60 rules on performance, DAX expressions, error prevention and maintenance, and
+                  flags unused columns, high-cardinality keys, missing descriptions and inefficient DAX. In Fabric it is a sample
+                  notebook opened from the semantic model in the service, on the Home ribbon or the Model health menu, run through
+                  semantic link beside a <strong class="c-cyan">Memory Analyzer</strong> notebook that shows the storage taken by
+                  tables, columns and relationships; without Fabric, Tabular Editor runs the same rules against a Power BI Desktop
+                  model or, through the XMLA endpoint, a published one. Run it after building a model or reworking one. What it
+                  finds most is <strong class="c-cyan">cardinality</strong>, the number of distinct values in a column, because
+                  VertiPaq compresses column by column, and a column of 10 values compresses far better than one of 10 million.
+                  The usual offenders are GUIDs <span class="acro-exp">(Globally Unique Identifier)</span> and keys nothing uses, timestamps held to the millisecond where the report needs only
+                  the day, free-text descriptions, and identifiers such as order numbers. The cures are to drop the column, truncate
+                  the timestamp to a date in Power Query, bucket continuous values into bands, or store a prefixed text key such as
+                  SO123456 as a number. Relationships carry cost too: a relationship on a column of millions of GUIDs is slower to
+                  cross than one on an integer surrogate key, filtering both ways makes every query more complex, and REMOVEFILTERS
+                  or ALL over a large table makes the engine evaluate all of it.
+                  <!-- fact: when the report is hosted on a Premium capacity, use the Fabric Capacity Metrics app to determine if the capacity frequently exceeds capacity resources, and manage or scale the capacity, or else investigate capacity activity during typical report usage; on shared capacity it's not possible to monitor capacity health; slow performance at specific times calls for migrating the semantic model to Azure Analysis Services or a Premium capacity, or Performance Analyzer; slowness isolated to a geography or region suggests a remote data source, an architecture change with Azure Analysis Services or optimizing the on-premises data gateway; slowness on specific devices, clients or web browsers calls for a support ticket; otherwise use Performance Analyzer to optimize the report or model | source: Microsoft Learn, "Troubleshoot report performance in Power BI", updated 2024-12-30, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Performance Analyzer can't be used to monitor Premium Per User activities or capacity; Query Diagnostics shows what Power Query is doing when previewing or applying queries, and the Diagnose Step function records detailed evaluation information for each step; SQL Server Profiler is available as part of SQL Server Management Studio | source: Microsoft Learn, "Monitor report performance in Power BI", updated 2024-12-30, fetched and read | checked: 2026-12 -->
+                  <!-- fact: SQL Server Profiler can capture a complete trace of all DAX and DirectQuery SQL queries during a session; Best Practice Analyzer checks a semantic model against more than 60 rules covering performance, DAX expressions, error prevention and maintenance, and flags unused columns, high-cardinality keys, missing descriptions and inefficient DAX patterns; in Fabric it runs as a sample notebook opened from the semantic model in the Power BI service, from the Home ribbon or the Model health dropdown, using semantic link, with a companion Memory Analyzer notebook showing storage statistics for tables, columns and relationships; Tabular Editor includes a BPA feature that runs the same rule set against a Power BI Desktop model or a published model via the XMLA endpoint; relationships on columns with millions of unique values like GUIDs are slower to traverse than integer surrogate keys; bidirectional relationships increase the complexity of query evaluation; REMOVEFILTERS or ALL on large tables make the engine evaluate the entire table | source: Microsoft Learn, "Troubleshoot Common Performance Issues", updated 2026-04-06, fetched and read | checked: 2026-12 -->
+                  <!-- fact: VertiPaq compresses data column by column, and a column with 10 unique values compresses far more efficiently than one with 10 million; high-cardinality candidates are unused GUIDs or surrogate keys, timestamps with high precision, free-text columns and unique identifiers like order numbers; strategies are removing unused columns, truncating datetime to date in Power Query, bucketing continuous values into ranges, removing unnecessary rows, and storing a text order number such as SO123456 as a number | source: Microsoft Learn, "Reduce Cardinality for Better Performance", updated 2026-04-06, fetched and read | checked: 2026-12 -->
+                  <!-- fact: COLUMNSTATISTICS() takes no parameters and returns a table of statistics for every column in every table in the model, with Table Name, Column Name, Min, Max, Cardinality, the number of distinct values, and Max Length; applying a filter from the filter context to it returns an error | source: Microsoft Learn, "COLUMNSTATISTICS function (DAX)", updated 2026-07-13, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <pre class="code-block"><span class="com">// In DAX query view: the ten columns with the most distinct values, where a model's size usually hides</span>
+<span class="kw">EVALUATE</span>
+<span class="fn">TOPN</span> ( <span class="num">10</span>, <span class="fn">COLUMNSTATISTICS</span> ( ), [Cardinality], <span class="kw">DESC</span> )
+<span class="kw">ORDER BY</span> [Cardinality] <span class="kw">DESC</span></pre>
+                  <table class="ref-table">
+                    <thead><tr><th>The symptom</th><th>Where to look</th><th>Microsoft's next step</th></tr></thead>
+                    <tbody>
+                      <tr><td>The capacity often runs short</td><td>The Fabric Capacity Metrics app</td><td>Manage or scale the capacity</td></tr>
+                      <tr><td>Slow at certain times, on shared capacity</td><td>When readers open the report, and how many</td><td>More throughput: Azure Analysis Services or a Premium capacity</td></tr>
+                      <tr><td>Slow in one region</td><td>The distance to the source and the gateway</td><td>An architecture change, or a tuned on-premises data gateway</td></tr>
+                      <tr><td>Slow on certain devices, clients or browsers</td><td>The client</td><td>A support ticket</td></tr>
+                      <tr><td>Slow everywhere, at any time</td><td>The report and the model</td><td>Performance analyzer, then the report, the model or the DAX</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Rule out the capacity before tuning a measure.</strong> A measure made twice as fast on a
+                    capacity that runs short is still waiting its turn, and the first row's fix belongs to the capacity, not the measure. Only the
+                    last row is the work of the five cards before this one, and Best Practice Analyzer is the cheapest way into it.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- ── TOPIC: AZURE-NATIVE IAC ─────────────────────────────────── -->
           <div class="topic" data-reviewed="2026-09">
             <div class="topic-header">
