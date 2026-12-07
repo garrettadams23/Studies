@@ -12536,6 +12536,369 @@ df = spark.read.<span class="fn">format</span>(<span class="str">"delta"</span>)
             </div>
           </div>
 
+          <!-- ── TOPIC: POWER QUERY IN POWER BI DESKTOP ─────────────────────── -->
+          <div class="topic" data-reviewed="2026-12">
+            <div class="topic-header">
+              <span class="topic-icon">🧹</span>
+              <span class="topic-name">Power Query in Power BI <span class="acro-exp">(Business Intelligence)</span> Desktop — Privacy Levels, Credentials, Parameters, Profiling, Errors, Data Types, Unpivoting, JSON <span class="acro-exp">(JavaScript Object Notation)</span>, Reference Queries, Merges &amp; Appends</span>
+              <span class="topic-badge">Azure • Data</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">Sources and privacy</div>
+                <div class="concept-title">Credentials Live in Data Source Settings, and Each Source's Privacy Level Decides What Power Query May Combine With It</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Power Query Editor</strong> opens from Transform data on Power BI Desktop's Home tab.
+                  Every transformation becomes a step in the Applied steps list, run in that order, and the source itself is
+                  never changed: Power Query shapes its own view of the data and loads the result when Close &amp; Apply is
+                  selected. The same engine runs Dataflow Gen2 in Fabric, which is the subject of <span class="xref">Data Factory in Fabric — Pipelines, Activities, Parameters, Triggers, Dataflow Gen2, Copy Job &amp; Mirroring</span>.
+                  A connection's credentials are stored once per data source, not per report. File, Options and settings,
+                  Data source settings lists them under Global permissions, and Edit Permissions, then Edit under Credentials,
+                  changes the sign-in a source uses; Clear Permissions forgets one source's credentials and Clear All
+                  Permissions every source's. For a connector that takes a URL <span class="acro-exp">(Uniform Resource Locator)</span>, the sign-in is saved at a level the author
+                  chooses: saved for https://contoso.com, it covers every address beneath it, so two folders of one SharePoint
+                  site that need different accounts each need their own level.
+                  The same dialog holds each source's <strong class="c-cyan">privacy level</strong>, the isolation Power Query
+                  keeps between it and other sources. <strong class="c-cyan">Private</strong> is for sensitive or confidential
+                  data, and nothing from it folds into another source, not even another private one.
+                  <strong class="c-cyan">Organizational</strong> data can fold into private and organizational sources but not
+                  public ones. <strong class="c-cyan">Public</strong> data can fold into anything. None applies no isolation at
+                  all. The level guards against one source's values being sent to another inside a folded query: a merge of a
+                  private workbook with an organizational SQL <span class="acro-exp">(Structured Query Language)</span> Server table could otherwise put the workbook's rows into the
+                  query SQL Server runs, and Power Query blocks the combination instead. A level set under Global permissions
+                  applies wherever the source is used; Data source settings on the editor's Home tab sets it for the current
+                  file.
+                  The <strong class="c-cyan">Data Privacy Firewall</strong> enforces it by dividing queries into partitions,
+                  groups of steps, and passing every reference between partitions through a gate that can refuse the data or
+                  buffer it, which stops folding at that point. Two sources may share a partition only if their levels let data
+                  flow both ways, which means both Public or both Organizational. Power BI Desktop also refused, until July
+                  2026, a step that referenced another query and opened a data source itself, even with compatible levels; the
+                  July 2026 version turns on a setting under Preview features that allows it, as the Power BI service always
+                  did, and checks the privacy levels just the same. The firewall can be switched off by choosing Ignore the
+                  Privacy Levels and potentially improve performance, also called Fast Combine, but it is off by default for a
+                  reason: it can send confidential data where it should not go, and a semantic model published to the service
+                  does not honor it.
+                  <!-- fact: privacy levels classify a source as None, Private, Organizational or Public; Private holds sensitive or confidential data and cannot fold into other data sources, including other private ones; Organizational can fold into private and organizational sources but not public ones; Public can fold into other sources; Power Query blocks a query such as a merge of a Private workbook with an Organizational SQL Server table where data could be compromised through folding; global privacy levels are set in File, Options and settings, Data source settings, Edit Permissions in Power BI Desktop, and file-level ones from Data source settings on the Power Query editor's Home tab; the option to ignore privacy levels, also called Fast Combine, is not enabled by default, and Ignore the Privacy Levels and potentially improve performance does not work for semantic models, so reports published to the Power BI service do not adhere to it | source: Microsoft Learn, "Privacy Levels in Power Query", updated 2026-08-10, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the Data Privacy Firewall divides M queries into partitions, groups of one or more steps, replaces references between partitions with Value.Firewall calls, and can deny the requested data or buffer it, which prevents further folding; two data sources accessed in one partition must be compatible, which means both Public or both Organizational; the error messages read Formula.Firewall: Query 'Query1' (step 'Source') references other queries or steps, so it may not directly access a data source. Please rebuild this data combination, and Formula.Firewall: Query 'Query1' (step 'Source') is accessing data sources that have privacy levels which cannot be used together. Please rebuild this data combination | source: Microsoft Learn, "Behind the scenes of the Data Privacy Firewall", updated 2025-11-07, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the setting Allow data privacy firewall partitions that reference other partitions to also access data sources, under GLOBAL, Preview features, was introduced in the July 2026 version of Power BI Desktop and is enabled by default from that version, matching the Power BI service; earlier versions blocked a query that references another query and directly accesses a data source even with compatible privacy levels; the capability does not disable the Data Privacy Firewall and privacy levels are still evaluated | source: Microsoft Learn, "Allow data privacy firewall partitions that reference other partitions to also access data sources", updated 2026-06-24, fetched and read | checked: 2026-12 -->
+                  <!-- fact: in Power BI Desktop, File, Options and settings, Data source settings, Global permissions, Edit Permissions and then Edit under Credentials changes the credentials a data source uses; Clear Permissions deletes the credentials for a selected data source and Clear All Permissions for all listed sources; for connectors that take a URL the author selects the level to which the authentication method applies, and a method set for https://contoso.com applies to that address and every subaddress | source: Microsoft Learn, "Authentication in desktop apps", updated 2026-04-08, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Power Query Editor is opened with Transform data on the Home tab of Power BI Desktop; each transformation is saved as a step in the Applied steps section and steps are carried out in the order they appear; the underlying data is not changed; Close and Apply applies the changes and closes the editor | source: Microsoft Learn, "Query Overview in Power BI Desktop", updated 2026-09-19, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <pre class="code-block"><span class="com">// The two refusals, and what each one means</span>
+Formula.Firewall: Query <span class="str">'Query1'</span> (step <span class="str">'Source'</span>) references other queries or steps,
+  so it may not directly access a data source. Please rebuild this data combination.
+<span class="com">// a step that read another query and opened a source; allowed from July 2026 when the levels are compatible</span>
+
+Formula.Firewall: Query <span class="str">'Query1'</span> (step <span class="str">'Source'</span>) is accessing data sources that have privacy
+  levels which cannot be used together. Please rebuild this data combination.
+<span class="com">// two sources in one partition whose levels do not let data flow both ways</span></pre>
+                  <table class="ref-table">
+                    <thead><tr><th>Privacy level</th><th>Its data can fold into</th><th>Microsoft's examples</th></tr></thead>
+                    <tbody>
+                      <tr><td>Private</td><td>No other source, not even another private one</td><td>A text file of stock awards, a workbook of employee reviews</td></tr>
+                      <tr><td>Organizational</td><td>Private and organizational sources, never public ones</td><td>A Word document on an intranet SharePoint site with permissions for a trusted group</td></tr>
+                      <tr><td>Public</td><td>Any source</td><td>A Wikipedia page, a local file of data copied from a public web page</td></tr>
+                      <tr><td>None</td><td>Anything; no isolation is applied</td><td>A controlled development environment, for testing and performance</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Classify every source before blaming the firewall.</strong> Most Formula.Firewall
+                    errors are two sources whose levels cannot share a partition; setting each level honestly, or keeping each
+                    source in its own query, fixes them without Fast Combine, which the service ignores anyway.
+                  </div>
+                </div>
+              </div>
+              <div class="concept-card">
+                <div class="concept-label">Parameters</div>
+                <div class="concept-title">A Parameter Is a Named, Typed Value That Steps and Functions Read, and the Service Can Change Its Value but Never Create One</div>
+                <div class="concept-desc">
+                  A <strong class="c-cyan">parameter</strong> stores one value for reuse, so a file path, a server name, a
+                  threshold or a date can change in one place and every step that reads it follows. Manage Parameters, then New
+                  Parameter, on the Home tab creates one; so does right-clicking a query that returns a simple constant, a date,
+                  a text or a number, and choosing Convert to Parameter, which Convert To Query undoes. Each parameter has a
+                  name, a description shown to whoever supplies the value, a Required box, a type, which Microsoft recommends
+                  always setting, and its current value. Its suggested values are Any value, a List of values with a default
+                  value of its own, or a Query, a list query whose output supplies the choices. The list only suggests: any value
+                  can still be typed.
+                  A parameter is read in two places. As a <strong class="c-cyan">step argument</strong>, once Always allow is
+                  selected in the Parameters group of the View tab, dialogs such as Filter Rows offer a parameter in place of a
+                  fixed value; Microsoft's example filters Orders to a Margin greater than a Minimum Margin parameter of 0.2, and
+                  changing the parameter to 0.3 filters the query again at once. As a <strong class="c-cyan">function
+                  argument</strong>, Create Function on a query that reads parameters turns those parameters into the function's
+                  arguments, and Invoke runs it with a value. List parameters, which hold several values, exist only in Power
+                  Query Online.
+                  Parameters are defined in Power BI Desktop and travel with the semantic model when it is published. In the
+                  service, a model's Settings, under Parameters, shows them and lets their values be edited, but no parameter
+                  can be created there, and Any and Binary parameters, which work in Desktop, are not supported in the service.
+                  A template asks for the values of its parameters when it opens, as <span class="xref">Power BI Development Lifecycle — Desktop Projects, TMDL, PBIR, the XMLA Endpoint, Templates, Data Source Files, Shared Semantic Models &amp; Impact Analysis</span>
+                  describes, and incremental refresh rests on two parameters with fixed names, RangeStart and RangeEnd, the
+                  subject of <span class="xref">Optimizing a Semantic Model — Performance Analyzer, DAX Query View, Incremental Refresh, Direct Lake's Cold and Warm States &amp; Lighter Report Pages</span>.
+                  <!-- fact: a Power Query parameter stores a value for reuse in transformation and data source function arguments and custom function inputs; parameters are created with New Parameter in Manage Parameters on the Home tab or by right-clicking a query whose value is a simple nonstructured constant such as a date, text or number and selecting Convert to Parameter, and Convert To Query reverses it; properties are Name, Description, Required, Type, Suggested Values and Current Value; setting the type is recommended; Suggested Values are Any value, List of values with a Default Value, or Query, a list query; a value outside the list can still be typed; as a step argument the View tab's Parameters group must be set to Always allow, and the example filters Orders by Margin greater than a Minimum Margin parameter of 0.2, then 0.3; Create Function turns referenced parameters into function parameters and Invoke runs it; multi-value or list parameters are available only in Power Query Online | source: Microsoft Learn, "Parameters", updated 2026-04-08, fetched and read | checked: 2026-12 -->
+                  <!-- fact: report creators define query parameters in Power BI Desktop and the parameter settings travel with a published report; in the Power BI service they can be reviewed and edited from Settings, Semantic models, Parameters, but not created; Any and Binary type parameters work in Power BI Desktop and are not supported by the Power BI service | source: Microsoft Learn, "Edit parameter settings in the Power BI service", updated 2025-02-28, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <pre class="code-block"><span class="com">// Filter Rows with a parameter in place of a number: the step Power Query writes</span>
+<span class="kw">let</span>
+    Source = Orders,
+    #<span class="str">"Filtered Rows"</span> = Table.SelectRows(Source, <span class="kw">each</span> [Margin] &gt; #<span class="str">"Minimum Margin"</span>)
+<span class="kw">in</span>
+    #<span class="str">"Filtered Rows"</span>
+<span class="com">// Minimum Margin is a Decimal Number parameter; change its current value and the query filters again</span></pre>
+                  <table class="ref-table">
+                    <thead><tr><th>Where the value is set</th><th>What can be done there</th></tr></thead>
+                    <tbody>
+                      <tr><td>Manage Parameters in Power BI Desktop</td><td>Create, type, describe, suggest values for and change a parameter</td></tr>
+                      <tr><td>Opening a template</td><td>Choose each parameter's value, from the list its definition allows</td></tr>
+                      <tr><td>The semantic model's Settings in the service</td><td>Review and edit values; no new parameters, and no Any or Binary types</td></tr>
+                      <tr><td>Power Query Online</td><td>Everything above, plus list parameters that hold several values</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Put every value that differs between copies of a report in a typed parameter.</strong>
+                    A server name or a cutoff date written into a step has to be found and edited by hand; a parameter is changed
+                    in one place in Desktop, and in the service without republishing.
+                  </div>
+                </div>
+              </div>
+              <div class="concept-card">
+                <div class="concept-label">Profiling</div>
+                <div class="concept-title">Column Quality, Distribution and Profile Describe the First 1,000 Rows Unless Told to Read Them All</div>
+                <div class="concept-desc">
+                  The <strong class="c-cyan">data profiling tools</strong> are switched on in the Data preview group of the View
+                  tab, and Power Query's overview presents them as the way to understand data before shaping it. By default they
+                  profile only the first 1,000 rows. The message at the lower left of the editor, Column profiling based on top
+                  1000 rows, switches them to Column profiling based on entire data set, which is slower and is the only answer
+                  to how many values in the whole column are empty or wrong.
+                  <strong class="c-cyan">Column quality</strong> puts a small bar under each column name and sorts its values
+                  into five categories, each with a percentage: Valid in green, Error in red, Empty in dark gray, Unknown in
+                  dashed green, which means the column holds errors and the rest of its quality cannot be known, and Unexpected
+                  error in dashed red. <strong class="c-cyan">Column distribution</strong> draws each column's values by
+                  frequency, most frequent first, with two counts that are easy to confuse: distinct, the number of different
+                  values, and unique, the number of values that appear exactly once. A key column of a dimension should have as
+                  many distinct values as rows, and so as many unique ones.
+                  <strong class="c-cyan">Column profile</strong> opens one column below the preview, with a column statistics
+                  chart beside its value distribution. A bar can be selected to filter by that value, or right-clicked for the
+                  transformations that apply to it; either section can be copied; and the distribution can be grouped, for
+                  example by text length, which finds the product names that are too long to fit a field.
+                  <!-- fact: the data profiling tools are Column quality, Column distribution and Column profile, enabled in the Data preview group of the View tab in Power Query Desktop; by default profiling uses the first 1,000 rows, and selecting the Column profiling based on top 1000 rows message changes it to Column profiling based on entire data set; column quality labels values Valid in green, Error in red, Empty in dark grey, Unknown in dashed green, which indicates that when there are errors in a column the quality of the remaining data is unknown, and Unexpected error in dashed red, with percentages; column distribution shows frequency sorted from the most frequent value, and distinct is the number of different values while unique is the number of values with a single instance; column profile adds a column statistics chart to the value distribution, with filter by value, copy and group by, for example by text length | source: Microsoft Learn, "Using the data profiling tools", updated 2025-08-28, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>The tool shows</th><th>It means</th><th>Usually next</th></tr></thead>
+                    <tbody>
+                      <tr><td>Error, in red</td><td>Values that failed, most often a type conversion</td><td>The Errors card below: remove, replace or keep them</td></tr>
+                      <tr><td>Empty, in dark gray</td><td>Null or empty values</td><td>Replace them, filter them, or find why the source leaves them</td></tr>
+                      <tr><td>Unknown, dashed green</td><td>The column has errors, so the rest cannot be judged</td><td>Fix the errors first, then read the bar again</td></tr>
+                      <tr><td>Distinct below the row count on a key</td><td>Duplicate keys</td><td>Remove duplicates, or find the second grain hiding in the table</td></tr>
+                      <tr><td>Top 1000 rows in the status bar</td><td>Every figure above is a sample</td><td>Switch to the entire data set before believing a clean bar</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Read the whole column before trusting a green bar.</strong> A thousand clean rows say
+                    nothing about the ten-thousandth, and the setting that changes it sits in the status bar, not in Options.
+                  </div>
+                </div>
+              </div>
+              <div class="concept-card">
+                <div class="concept-label">Errors</div>
+                <div class="concept-title">A Step-Level Error Stops the Load and a Cell-Level Error Lets It Finish, and try Handles the Second Kind Value by Value</div>
+                <div class="concept-desc">
+                  Power Query has two kinds of error. A <strong class="c-cyan">step-level error</strong> stops the query from
+                  loading and shows a yellow pane with three parts: the reason before the colon, such as Expression.Error, the
+                  message after it, and the detail. The common ones are DataSource.NotFound, which means the source cannot be
+                  reached, the credentials are wrong or the file moved, typically a path on someone else's drive D; the column
+                  of the table wasn't found, which means a step names a column the source no longer has, often because someone
+                  renamed it at the source; and Formula.Firewall, from the privacy levels above.
+                  A <strong class="c-cyan">cell-level error</strong> lets the query load and leaves Error in the cells that
+                  failed, which column quality counts. Remove errors, under Remove rows in the Reduce rows group of the Home tab,
+                  drops those rows; Replace errors, under Replace values on the Transform tab, puts a fixed value in their place;
+                  and Keep errors keeps only them, which makes Power Query an audit of its own failures. Microsoft names three
+                  common causes: a type conversion that meets a value such as NA in a whole number column, an operation that
+                  does not apply, such as joining text to a number, and nested values, a table, record or list, in a column of
+                  type Any, which become errors at load.
+                  For control row by row, M's <strong class="c-cyan">try</strong> expression evaluates a value and catches its
+                  error. try with otherwise returns an alternative, try with catch, added in May 2022, does the same through a
+                  function, and try alone returns a record whose HasError field says whether the value failed, with the value or
+                  the error record beside it, so a custom column can test the error's message before deciding.
+                  <!-- fact: Power Query errors are step-level, which prevent the query from loading and show the error reason, message and detail in a yellow pane, and cell-level, which do not prevent loading and show Error in the cell; DataSource.NotFound occurs when the source is inaccessible, the credentials are wrong or the source moved, with the example of a file on a drive D another user does not have; a step that references a column name no longer in the query gives the column of the table wasn't found; Formula.Firewall errors arise from privacy levels or the way sources are combined; Remove errors is under Remove rows in the Reduce rows group of the Home tab, Replace errors under Replace values in the Any column group of the Transform tab, Keep errors under Keep rows, useful for auditing; common cell-level errors are data type conversion errors such as NA in a whole number column, operation errors such as concatenating text with a number, and nested structured values reported as errors, for example in a column of the Any type during load | source: Microsoft Learn, "Dealing with errors in Power Query", updated 2025-06-20, fetched and read | checked: 2026-12 -->
+                  <!-- fact: try [Standard Rate] otherwise [Special Rate] returns the value or the alternative if an error is found, and try [Standard Rate] with catch and a function of no parameters returning [Special Rate] is equivalent; the catch keyword was introduced to Power Query in May of 2022; try alone converts values and errors into a record value with a HasError field and the value or the error record, and a catch function taking a parameter r can test r[Message] | source: Microsoft Learn, "Error handling", updated 2025-07-16, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <pre class="code-block"><span class="com">// A custom column, three ways: an alternative, the same through catch, and a test of the message</span>
+<span class="kw">try</span> [Standard Rate] <span class="kw">otherwise</span> [Special Rate]
+<span class="kw">try</span> [Standard Rate] <span class="kw">catch</span> () =&gt; [Special Rate]
+<span class="kw">try</span> [Standard Rate] <span class="kw">catch</span> (r) =&gt; <span class="kw">if</span> r[Message] &lt;&gt; <span class="str">"Invalid cell value '#REF!'."</span> <span class="kw">then</span> [Special Rate] <span class="kw">else</span> <span class="kw">null</span></pre>
+                  <table class="ref-table">
+                    <thead><tr><th>Error</th><th>Level</th><th>Usual cause</th><th>First fix</th></tr></thead>
+                    <tbody>
+                      <tr><td>DataSource.NotFound</td><td>Step</td><td>Source moved, unreachable, or credentials wrong</td><td>A path everyone can reach, or the credentials in Data source settings</td></tr>
+                      <tr><td>The column of the table wasn't found</td><td>Step</td><td>A step names a column the source renamed or dropped</td><td>Remove or edit the step that names it</td></tr>
+                      <tr><td>Formula.Firewall</td><td>Step</td><td>Privacy levels, or how two sources are combined</td><td>Set each source's level; keep each source in its own query</td></tr>
+                      <tr><td>Error in a cell after Changed Type</td><td>Cell</td><td>A value the new type cannot hold, such as NA</td><td>Fix the source, or Replace errors</td></tr>
+                      <tr><td>Error in a column of type Any</td><td>Cell, at load</td><td>A nested table, record or list</td><td>Expand or remove the column, or give it a type</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Keep errors before removing them.</strong> Remove errors loses rows without saying
+                    which; a query that keeps only the errors shows what failed and why, and the fix usually belongs at the
+                    source rather than in another step.
+                  </div>
+                </div>
+              </div>
+              <div class="concept-card">
+                <div class="concept-label">Data types</div>
+                <div class="concept-title">Power Query Guesses Types From 200 Rows and Reads Dates in the Computer's Locale, So Both Are Worth Setting by Hand</div>
+                <div class="concept-desc">
+                  Every column has a <strong class="c-cyan">data type</strong>, shown by the icon at the left of its header,
+                  and the type decides which transformations the editor offers it. Power Query's types are Text, True/False,
+                  Decimal number, a 64-bit floating-point number, Fixed decimal number, also called Currency, with four digits
+                  after the decimal separator and 19 digits of significance, which never rounds the way floating point can, Whole
+                  number, a 64-bit integer, Percentage, a decimal number with a percent mask, Date/Time, Date, Time,
+                  Date/Time/Timezone, Duration, Binary and Any. Two of them do not reach the model as themselves: a
+                  Date/Time/Timezone column loads as Date/time and a Duration column as Decimal number. Binary cannot be loaded
+                  at all and has to be converted first. Any is the absence of a type; Microsoft recommends never leaving a
+                  column of a query's output as Any.
+                  <strong class="c-cyan">Type detection</strong> is automatic. A database supplies its schema; for Excel, CSV <span class="acro-exp">(Comma-Separated Values)</span>
+                  and text files, Power Query inspects the first 200 rows and adds two steps, Promoted Headers and Changed Type.
+                  Options sets it globally, to always detect, to follow each file's setting or never to detect, and again for the
+                  current file. Two hundred rows can miss the value in row 201 that is not a number, which then fails at refresh
+                  as a cell-level error.
+                  Converting text into a date or a number uses a <strong class="c-cyan">locale</strong>, and Power Query Desktop
+                  takes it from the operating system's regional format. A CSV file of day/month/year dates read on a computer set
+                  to English (United States) produces errors for every day after the 12th, because there is no month 22. The
+                  file's locale can be changed under Regional settings for the current file, or one column can be converted
+                  with Change type, Using locale, choosing English (United Kingdom) for that column alone.
+                  <!-- fact: Power Query data types include Text, True/False, Decimal number, a 64-bit floating-point number, Fixed decimal number or Currency.Type with four digits to the right of the decimal separator and 19 digits of significance, always precise, Whole number, a 64-bit integer, Percentage, a decimal number with a percentage mask, Date/Time, Date, Time, Date/Time/Timezone, which converts to Date/Time in the model, Duration, which converts to a Decimal Number in the model, Binary and Any; avoid leaving columns of the Any type in a query's output; structured sources supply their schema, and for unstructured sources such as Excel, CSV and text files the automatic detection inspects the first 200 rows and adds Promote column headers and Changed type steps; type detection is set globally to always detect, detect according to each file's setting or never detect, and per current file; Power Query Desktop uses the operating system's regional format as the locale, which can be overridden under Current file, Regional settings, or per column with Change type, Using locale, and the example converts day/month/year dates with English (United Kingdom) after English (United States) gives errors because there is no month 22 | source: Microsoft Learn, "Data Types in Power Query", updated 2026-04-08, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the Power Query Editor's data type list has Date/Time/Timezone and Duration, which are not in Table view or Report view; on load a Date/Time/Timezone column converts into Date/time and a Duration column into Decimal number; the Binary data type is not supported outside the Power Query Editor and must be converted before loading into the model; Fixed decimal number corresponds to SQL Server's decimal(19,4) and the Currency type in Analysis Services and Power Pivot | source: Microsoft Learn, "Data types in Power BI", updated 2025-02-26, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Power Query type</th><th>M name</th><th>Loaded into the model as</th></tr></thead>
+                    <tbody>
+                      <tr><td>Decimal number</td><td>type number</td><td>Decimal number, floating point</td></tr>
+                      <tr><td>Fixed decimal number</td><td>Currency.Type</td><td>Fixed decimal number, SQL Server's decimal(19,4)</td></tr>
+                      <tr><td>Whole number</td><td>Int64.Type</td><td>Whole number</td></tr>
+                      <tr><td>Date/Time/Timezone</td><td>type datetimezone</td><td>Date/time</td></tr>
+                      <tr><td>Duration</td><td>type duration</td><td>Decimal number</td></tr>
+                      <tr><td>Binary</td><td>type binary</td><td>Nothing: convert it before loading</td></tr>
+                      <tr><td>Any</td><td>type any</td><td>Whatever the values are, and errors for nested ones</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Type the columns of a file yourself, with its locale.</strong> Detection reads 200
+                    rows in the computer's regional format, so the same file can load cleanly on one laptop and fail on another,
+                    and a money column belongs in Fixed decimal number, not in floating point.
+                  </div>
+                </div>
+              </div>
+              <div class="concept-card">
+                <div class="concept-label">Reshaping</div>
+                <div class="concept-title">Unpivot Other Columns Keeps Up With Columns Added Later, Unpivot Only Selected Columns Does Not, and a Pivot Without Aggregation Fails on Duplicates</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Unpivot</strong> turns columns into rows, one attribute-value pair per cell, in two
+                  new columns named Attribute and Value: a matrix of countries by month becomes one row per country and month,
+                  which a date filter and a relationship can use. There are three commands, and they differ only when the source
+                  gains a column. Unpivot columns and Unpivot other columns both leave the columns that were not unpivoted where
+                  they are and unpivot everything else, so a month added to the source next quarter is unpivoted at refresh;
+                  Unpivot other columns is the one to reach for when the number of columns is not known. Unpivot only selected
+                  columns unpivots the columns named and no others, so the new month stays a column of its own.
+                  <strong class="c-cyan">Pivot</strong> goes the other way: each distinct value of one column becomes a column,
+                  and the values of another are aggregated into it, summed or counted. Don't aggregate, under Advanced, places one
+                  value at each intersection, and gives an error wherever two rows share the same row and column, which is the
+                  pivot telling the author the table has a grain they did not expect. <strong class="c-cyan">Transpose</strong>
+                  turns rows into columns and columns into rows and loses the headers, naming the new columns Column1 onward;
+                  if the headers were in the first row, Use first row as headers puts them back.
+                  <strong class="c-cyan">Group by</strong> collapses rows. Basic groups by one column with one aggregation;
+                  Advanced groups by several and adds several. Its operations are Sum, Average, Median, Min, Max, Percentile,
+                  Count distinct values, Count rows, Count distinct rows and All rows, which keeps each group's rows as a nested
+                  table. Fuzzy grouping groups similar text, scoring pairs with Jaccard similarity and joining them by
+                  agglomerative hierarchical clustering.
+                  Semi-structured text in a column is parsed with <strong class="c-cyan">Parse</strong>, JSON or XML <span class="acro-exp">(eXtensible Markup Language)</span>, on the
+                  Transform tab, which replaces the column, or on the Add column tab, which adds one. JSON becomes Record values
+                  and XML Table values, and the expand button on the header turns the chosen fields into columns, prefixed with
+                  the original column's name if that box stays ticked. The same work in SQL is the subject of <span class="xref">Aggregation — GROUP BY, HAVING &amp; ROLLUP</span>.
+                  <!-- fact: unpivot creates attribute-value pairs in two columns named Attribute and Value; there are three commands, Unpivot columns, Unpivot other columns and Unpivot only selected columns; after Unpivot columns a refresh leaves the column that was not selected untouched and unpivots any new column added to the source table; Unpivot other columns unpivots all columns except the selected ones and is the solution for an unknown number of columns, picking up new date columns; Unpivot only selected columns unpivots only the selected columns, so a new 9/1/2020 column added at refresh remains unchanged | source: Microsoft Learn, "Unpivot columns", updated 2025-07-10, fetched and read | checked: 2026-12 -->
+                  <!-- fact: pivot groups each unique value, aggregates, and pivots the column into a new table; the Advanced option offers Don't aggregate, which places a single value at each intersection and yields an error for every cell where multiple rows share the same combination, such as Country and Date | source: Microsoft Learn, "Pivot columns feature description", updated 2025-07-21, fetched and read | checked: 2026-12 -->
+                  <!-- fact: transpose rotates a table 90 degrees, turning rows into columns and columns into rows; only the contents are transposed and the column headers are lost, the new columns being named Column followed by a sequential number; Use first row as headers promotes the first row to headers | source: Microsoft Learn, "Transpose a table", updated 2024-06-10, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Group by offers basic grouping and advanced grouping, which uses multiple columns and aggregations; operations are Sum, Average, Median, Min, Max, Percentile from 0 to 100, Count distinct values, Count rows, Count distinct rows and All rows, which outputs grouped rows as a table value with no aggregation; fuzzy grouping uses the Jaccard similarity algorithm and agglomerative hierarchical clustering on text | source: Microsoft Learn, "How to GROUP BY or Summarize Rows", updated 2026-04-08, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Parse on the Transform tab transforms the existing column and on the Add column tab adds a new one; JSON text becomes Record values and XML text becomes Table values, which are expanded with the expand icon, with Use original column name as prefix | source: Microsoft Learn, "Parse text as JSON or XML", updated 2024-07-23, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Command</th><th>What it does</th><th>When the source gains a column</th></tr></thead>
+                    <tbody>
+                      <tr><td>Unpivot columns</td><td>Unpivots the selected columns</td><td>The new column is unpivoted too</td></tr>
+                      <tr><td>Unpivot other columns</td><td>Unpivots every column except the selected ones</td><td>The new column is unpivoted too</td></tr>
+                      <tr><td>Unpivot only selected columns</td><td>Unpivots exactly the selected columns</td><td>The new column stays a column</td></tr>
+                      <tr><td>Pivot, Don't aggregate</td><td>One value per row and column</td><td>An error wherever two rows collide</td></tr>
+                      <tr><td>Transpose</td><td>Rows become columns</td><td>The headers are lost; promote the first row</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Unpivot by naming the columns that stay.</strong> A report fed by a spreadsheet gains
+                    a column every month, and Unpivot other columns is the command that keeps working when it does.
+                  </div>
+                </div>
+              </div>
+              <div class="concept-card">
+                <div class="concept-label">Combining and loading</div>
+                <div class="concept-title">A Reference Reads Another Query's Output and a Duplicate Copies Its Steps, a Merge Is a Join, an Append Is a Union, and a Staging Query Should Not Load</div>
+                <div class="concept-desc">
+                  The Queries pane gives two ways to start from an existing query. <strong class="c-cyan">Duplicate</strong>
+                  copies its steps into a new query that owes the original nothing from then on.
+                  <strong class="c-cyan">Reference</strong> creates a new query that starts from the original's output, so a
+                  change to the original flows into every query that references it. A reference shares the definition, not the
+                  work: each query that references another is evaluated independently, together with everything it depends on.
+                  Power BI Desktop refreshes all the model's tables with one shared cache, which often saves a second request to
+                  the source, but not for a source that is not cached, such as a local CSV file, nor when the downstream steps
+                  change what is asked; in the cloud each query refreshes with its own cache.
+                  <strong class="c-cyan">Merge queries</strong> joins two tables on matching values in one or more columns: Merge
+                  queries changes the current query and Merge queries as new adds one. The column names need not match but the
+                  types must, and with several columns the order of selection pairs them. The dialog estimates the matches, and
+                  the right table arrives as a column of nested tables to expand or, in Desktop, to aggregate. There are six join
+                  kinds, the outer joins left, right and full, inner, and the anti joins left and right, which keep only the rows
+                  with no match; fuzzy matching, for text columns only, finds matches that differ slightly. The SQL behind each
+                  kind, and its NULL traps, is the subject of <span class="xref">SQL Joins — Every Type, and the NULL Traps</span>.
+                  <strong class="c-cyan">Append queries</strong> stacks the rows of two tables, or of three or more, in the order
+                  they are chosen. Columns are matched by header: every header from every table appears in the result, and a
+                  table without one of them contributes nulls to it. Append queries adds to the current query and Append queries
+                  as new leaves both tables alone.
+                  A query that exists only to feed others, a staging query or the two halves of an append, should not be loaded
+                  into the model as a table of its own: clearing <strong class="c-cyan">Enable load</strong> keeps it in Power Query
+                  and out of the model. Microsoft's data reduction guidance gives the same advice as Disable Power Query query
+                  load, and <span class="xref">Semantic Model Storage Modes — Import, DirectQuery, Dual, Direct Lake, Composite Models &amp; the Large Model Format</span>
+                  sets that beside removing unused columns and rows.
+                  <!-- fact: duplicating a query creates a copy of the query; referencing a query creates a new query that uses the steps of a previous query without duplicating it, and changes to the original query transfer down to the referenced query | source: Microsoft Learn, "Using the Queries pane", updated 2023-01-09, fetched and read | checked: 2026-12 -->
+                  <!-- fact: if other queries reference a query, each query along with all the queries it depends on is evaluated independently; in a desktop environment a refresh of all the tables in the data model uses a single shared cache, but requests can repeat when the source is not cached, for example local CSV files, when downstream operations alter the request, when the cache is too small, or when queries run at the same time; in a cloud environment each query is refreshed with its own separate cache | source: Microsoft Learn, "Why does my query run multiple times", updated 2024-08-22, fetched and read | checked: 2026-12 -->
+                  <!-- fact: a merge joins two tables on matching values from one or more columns; Merge queries uses the selected query as the left table and Merge queries as new creates a new query; column headers do not need to match but the data types must, and selected columns pair in the order they are selected; the dialog shows an estimated number of matches; the right table arrives as a new column to expand or aggregate, and Power Query Online offers only expand; the join kinds are left outer, right outer, full outer, inner, left anti, which keeps only rows from the left table, and right anti; fuzzy matching is supported only for merges over text columns | source: Microsoft Learn, "Merge Queries Overview", updated 2026-04-08, fetched and read | checked: 2026-12 -->
+                  <!-- fact: append creates a single table by adding the contents of one or more tables to another and aggregates the column headers; when headers differ, all headers appear and a table without a header shows null values in that column; Append queries appends to the current query and Append queries as new to a new query; the dialog has Two tables and Three or more tables modes, and tables are appended in the order selected | source: Microsoft Learn, "Append Queries", updated 2026-04-08, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Power Query queries intended to support data integration with other queries should not be loaded to the model, and their query load should be disabled | source: Microsoft Learn, "Data reduction techniques for Import modeling", updated 2024-12-30, fetched and read | checked: 2026-12 -->
+                  <!-- fact: referencing a query creates a new query that points to the output of an existing one; the tutorial disables loading of a query by clearing its Enable load option | source: Microsoft Learn, "Use Power Query to Transform Data", updated 2026-08-07, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Join kind</th><th>Rows it keeps</th><th>Typical use</th></tr></thead>
+                    <tbody>
+                      <tr><td>Left outer</td><td>All left rows, matching right rows</td><td>Look up a dimension's attributes for every fact row</td></tr>
+                      <tr><td>Right outer</td><td>All right rows, matching left rows</td><td>The same, with the tables the other way round</td></tr>
+                      <tr><td>Full outer</td><td>All rows from both</td><td>Reconcile two lists and see both sides' strays</td></tr>
+                      <tr><td>Inner</td><td>Only rows that match in both</td><td>Keep only what both tables know about</td></tr>
+                      <tr><td>Left anti</td><td>Left rows with no match</td><td>Fact rows whose key the dimension lacks</td></tr>
+                      <tr><td>Right anti</td><td>Right rows with no match</td><td>Dimension rows no fact uses</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Reference for a shared start, duplicate for a fork, and load only what reports
+                    read.</strong> A left anti merge between a fact query and its dimension is the quickest test of the keys a
+                    relationship will need, and every staging query left loaded is a table the model stores for nobody.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- ── TOPIC: SEMANTIC MODEL STORAGE MODES ─────────────────────── -->
           <div class="topic" data-reviewed="2026-12">
             <div class="topic-header">
