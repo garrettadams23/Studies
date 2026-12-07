@@ -13661,6 +13661,389 @@ Top customers (table)                 <span class="num">180</span>              
             </div>
           </div>
 
+          <div class="topic" data-reviewed="2026-12">
+            <!-- ── TOPIC: POWER BI DEVELOPMENT LIFECYCLE — DESKTOP PROJECTS, TMDL, PBIR, XMLA ENDPOINT, REUSABLE ASSETS, IMPACT ANALYSIS ── -->
+            <div class="topic-header">
+              <span class="topic-icon">🗂️</span>
+              <span class="topic-name">Power BI <span class="acro-exp">(Business Intelligence)</span> Development Lifecycle — Desktop Projects, TMDL, PBIR, the XMLA Endpoint, Templates, Data Source Files, Shared Semantic Models &amp; Impact Analysis</span>
+              <span class="topic-badge">Azure • Data</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">Desktop projects</div>
+                <div class="concept-title">Saved as a Project, a Report and Its Model Become Folders of Text Files That Git Can Compare, Which a .pbix Never Was</div>
+                <div class="concept-desc">
+                  A <strong class="c-cyan">Power BI Desktop project</strong>, PBIP, is what Save as produces in Power BI Desktop when
+                  the type chosen is a project rather than a .pbix. The single binary file becomes a folder: a .Report folder with
+                  the report's definition, a .SemanticModel folder with the model's, a .gitignore, and a .pbip file that is only a
+                  pointer to the report folder. Opening the .pbip, or the definition.pbir file inside the report folder, opens the
+                  report, and opens the model beside it for full editing when definition.pbir names the model's folder by a
+                  relative path, a reference called byPath; a reference byConnection, a connection string to a model in a
+                  workspace, opens the report connected to that model and leaves the model out of reach. Because the .pbip is only
+                  a shortcut, a workspace connected to Git exports none, and several reports can share one folder, each opened from
+                  its own definition.pbir.
+                  The folder keeps two things Git should not. .pbi\cache.abf is an Analysis Services backup holding a local copy of
+                  the model's data, and .pbi\localSettings.json holds settings for one person on one computer; the .gitignore that
+                  Power BI Desktop writes excludes both, but it writes one only when the folder and its repository have none.
+                  Without cache.abf a project opens with its whole model definition and no data. Power Query edits saved with Apply
+                  later go into unappliedChanges.json, which Git keeps by default so that unfinished work reaches the branch; apply
+                  them before editing queries anywhere else, because applying them overwrites the queries in the model.
+                  A project reaches a workspace three ways: through Fabric Git integration, through Fabric's APIs <span class="acro-exp">(Application Programming Interface)</span>, or with Publish
+                  in Power BI Desktop. The first two deploy definitions only, and the model then needs a refresh; Publish packs a
+                  temporary .pbix and sends the cached data with it. Microsoft's planning guidance draws the line between the two
+                  formats: a .pbix suits one author publishing through OneDrive refresh, and a project is required to develop in
+                  Power BI Desktop and publish through Git integration, and suits several authors, source control and automation.
+                  Converting between them is Save as in Power BI Desktop and nothing else; there is no supported way to do it from
+                  code. How a workspace connects to a branch, and how deployment pipelines carry the model on to test and
+                  production, are the subject of <span class="xref">Fabric Lifecycle Management — Git Integration, Deployment Pipelines, Deployment Rules &amp; Database Projects</span>.
+                  Some limits come with the folder. A project supports no sensitivity labels. Windows limits a path to 260
+                  characters by default, and long table names push a deep folder past it, so the root folder should be short. A
+                  project cannot be saved straight to OneDrive or SharePoint, and saving it in a synced folder risks failed saves.
+                  Files edited elsewhere must be saved as UTF-8 without a byte order mark, and Power BI Desktop writes CRLF <span class="acro-exp">(Carriage Return Line Feed)</span> line
+                  endings, so Git's autocrlf setting keeps them out of the diffs. Power BI Desktop for Report Server cannot open a
+                  project, and Fabric's REST <span class="acro-exp">(Representational State Transfer)</span> API can neither read nor set the members of a row-level security role or the
+                  partitions an incremental refresh policy made.
+                  <!-- fact: saving as a Power BI Project saves report and semantic model item definitions as folders of plain text files, a .Report folder, a .SemanticModel folder, a .gitignore and a .pbip file; the .pbip file contains a pointer to a report folder and is optional, simply a shortcut, which is why a workspace connected to Git has none; a report can be opened from the .pbip or from definition.pbir, and several reports and models can share one folder; the default .gitignore excludes .pbi/localSettings.json and .pbi/cache.abf and is created only if none exists in the save folder or parent Git repository; deployment to a Fabric workspace is through Fabric Git integration, Fabric APIs or Power BI Desktop publish, which publishes a temporary PBIX with the metadata and the local data cache, while the other options deploy only metadata; PBIX and PBIP convert only through Save as in Power BI Desktop, not programmatically; sensitivity labels are not supported; the Windows path limit is 260 characters by default; a PBIP cannot be saved directly to OneDrive or SharePoint, and a synced folder may cause failed saves; files edited outside must be UTF-8 without BOM; Power BI Desktop uses CRLF and autocrlf is advised; projects are not supported in Power BI Desktop for Report Server; RLS role members and incremental refresh partitions cannot be got or set through the Fabric REST API | source: Microsoft Learn, "Power BI Desktop projects (PBIP)", updated 2026-09-23, fetched and read | checked: 2026-12 -->
+                  <!-- fact: localSettings.json holds settings for the current user and computer and cache.abf is an Analysis Services backup with a local cached copy of the model and data, both ignored by Git by default; without cache.abf Power BI Desktop opens the model with its entire definition but without data; unappliedChanges.json holds Power Query changes saved with Apply later, is saved in Git by default, and applying it overwrites queries edited outside Power BI Desktop | source: Microsoft Learn, "Power BI Desktop project semantic model folder", updated 2026-09-23, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the .pbix format is binary and suits OneDrive refresh and creators who want one file; .pbip files are required to develop content in Power BI Desktop and publish it by using Git integration, and suit source control, several creators and automation | source: Microsoft Learn, "Power BI implementation planning: Develop content and manage changes", updated 2024-12-30, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <pre class="code-block">Sales/
+├── Sales.Report/
+│   ├── definition/              <span class="com"># PBIR: a file per page, visual and bookmark</span>
+│   └── definition.pbir          <span class="com"># byPath: ../Sales.SemanticModel</span>
+├── Sales.SemanticModel/
+│   ├── .pbi/cache.abf           <span class="com"># the model's data, kept out of Git</span>
+│   ├── definition/              <span class="com"># TMDL: a file per table, role and culture</span>
+│   └── definition.pbism
+├── .gitignore                   <span class="com"># **/.pbi/localSettings.json and **/.pbi/cache.abf</span>
+└── Sales.pbip                   <span class="com"># a shortcut to the report folder</span></pre>
+                  <table class="ref-table">
+                    <thead><tr><th>File</th><th>What it holds</th><th>In Git</th></tr></thead>
+                    <tbody>
+                      <tr><td>Sales.pbip</td><td>A pointer to the report folder</td><td>Optional: Git integration exports none</td></tr>
+                      <tr><td>definition.pbir</td><td>The report's settings and its reference to the model, byPath or byConnection</td><td>Yes</td></tr>
+                      <tr><td>The report's definition folder</td><td>The report in PBIR, the next card</td><td>Yes</td></tr>
+                      <tr><td>The model's definition folder, or model.bim</td><td>The model in TMDL, or in TMSL as one JSON <span class="acro-exp">(JavaScript Object Notation)</span> file</td><td>Yes</td></tr>
+                      <tr><td>.pbi\cache.abf</td><td>A local copy of the model's data</td><td>No: the .gitignore excludes it</td></tr>
+                      <tr><td>.pbi\localSettings.json</td><td>One person's settings on one computer</td><td>No</td></tr>
+                      <tr><td>unappliedChanges.json</td><td>Power Query edits saved with Apply later</td><td>Yes, by default</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Commit the definitions, never the cache.</strong> cache.abf is the model's data and
+                    localSettings.json is one person's; the .gitignore Power BI Desktop writes keeps both out, but only in a folder
+                    that has no .gitignore of its own, so a repository that brings one needs both lines added by hand.
+                  </div>
+                </div>
+              </div>
+              <div class="concept-card">
+                <div class="concept-label">TMDL and PBIR</div>
+                <div class="concept-title">TMDL Writes the Model as a File per Table and PBIR Writes the Report as a File per Visual, So Two Authors' Changes Merge Instead of Colliding</div>
+                <div class="concept-desc">
+                  Inside a project the model is kept in one of two formats, as the version in definition.pbism allows: at 1.0 it
+                  must be TMSL, the Tabular Model Scripting Language, one JSON file called model.bim; at 4.0 or above it can be
+                  <strong class="c-cyan">TMDL</strong>, the Tabular Model Definition Language, in a definition folder. TMDL covers
+                  the whole Tabular Object Model, for models at compatibility level 1200 or higher, in a syntax close to YAML <span class="acro-exp">(YAML Ain't Markup Language)</span> in
+                  which indentation marks which object holds which. It writes one file each for the database, the model, the
+                  relationships, the expressions, the data sources and the DAX user-defined functions, and a folder of files each
+                  for tables, roles, cultures and perspectives, a table's columns, measures, hierarchies and partitions living in
+                  its own file. A name holding a dot, an equals sign, a colon, a single quote or a space goes in single quotes, a
+                  description is written above its object after three slashes, and the model file lists its tables with the ref
+                  keyword, so that their order survives a round trip and never shows up as a change.
+                  The report has two formats as well, as definition.pbir allows: PBIR-Legacy, one report.json that nothing else
+                  may edit, and <strong class="c-cyan">PBIR</strong>, the enhanced report format, a definition folder with a file
+                  per page, per visual and per bookmark, each with a published JSON schema that Visual Studio Code uses to check it.
+                  PBIR is generally available and is now the default. Editing and saving a PBIR-Legacy report converts it without
+                  asking, after a backup that Power BI Desktop keeps for 30 days and the service for 28, restored there with
+                  Restore as PBIR-Legacy; a report stays in the old format only if nobody edits it in the service, or if it is
+                  edited in a release of Power BI Desktop from before September 2026. The service caps a PBIR report at 1,000
+                  pages, 1,000 visuals on a page and 300 MB of files. Pages, visuals and bookmarks are named by a 20-character
+                  identifier unless renamed, with letters, digits, underscores and hyphens only, and Power BI Desktop has to be
+                  restarted after a rename. A visual's file can hold data values: a filter on Company equal to Contoso keeps the
+                  word Contoso in visual.json, and so does a slicer's selection.
+                  Editing these files outside Power BI Desktop is supported, within limits. From the August 2026 release a
+                  preview feature, Detect and reload external PBIP changes, shows an Apply external changes banner when a file is
+                  saved elsewhere, and reloads the report, the model or both without reopening the project; Microsoft's page on
+                  TMDL view, written before it, still tells the reader to restart Power BI Desktop, which is what it takes without
+                  the preview. Save in Power BI Desktop first, because it writes nothing to the files until it saves, and applying
+                  external changes discards anything unsaved. report.json, mobileState.json and the two diagram layout files are
+                  not to be edited outside Power BI Desktop at all, the reload does not pick up a change to definition.pbir, and
+                  an automatic date table should be left to Power BI Desktop.
+                  <strong class="c-cyan">TMDL view</strong> is the same language inside Power BI Desktop, and it needs no
+                  project. A table or a measure dragged into its editor is scripted as createOrReplace; Preview shows the model
+                  before and after as a diff, and Apply runs the script. It changes metadata only, so a changed Power Query
+                  expression waits for a refresh, and a renamed field can break the visuals that use it. It reaches what the
+                  interface hides, perspectives and translations among them, and its tabs are saved with the file, in the
+                  TMDLScripts folder of a project. In the service it is in preview, with a view mode and an edit mode, and its
+                  scripts are not kept.
+                  <!-- fact: TMDL is an object model definition syntax for tabular data models at compatibility level 1200 or higher, fully compatible with the Tabular Object Model, text based with a YAML-like grammar in which indentation marks parent and child objects; its folder holds cultures, perspectives, roles and tables folders and root files for the database, model, relationships, expressions, data sources and DAX user-defined functions, and a table's columns, hierarchies and partitions live in the table's file; an object name containing a dot, equals, colon, single quote or whitespace is enclosed in single quotes; descriptions are written with three slashes above the object; the ref keyword preserves collection ordering to avoid source control diffs | source: Microsoft Learn, "Tabular Model Definition Language (TMDL)", updated 2023-12-27, fetched and read | checked: 2026-12 -->
+                  <!-- fact: definition.pbism version 1.0 requires the model as TMSL in model.bim, and version 4.0 or above allows TMSL in model.bim or TMDL in the definition folder; DAX query view tabs are saved in a DAXQueries folder and TMDL view tabs in a TMDLScripts folder | source: Microsoft Learn, "Power BI Desktop project semantic model folder", updated 2026-09-23, fetched and read | checked: 2026-12 -->
+                  <!-- fact: definition.pbir version 1.0 requires PBIR-Legacy in report.json and 4.0 or higher allows PBIR in the definition folder; PBIR stores each page, visual and bookmark in its own file with a public JSON schema; PBIR is generally available and the default report format, and editing and saving a PBIR-Legacy report converts it automatically after a backup kept 30 days by Power BI Desktop and 28 days by the service, restored with Restore as PBIR-Legacy; to keep a report in PBIR-Legacy, do not edit it in the service or use a Power BI Desktop release from before September 2026; the service allows 1,000 pages per report, 1,000 visuals per page and 300 MB for all report files; object names default to a 20-character identifier, may be renamed using word characters or hyphens, and need a restart of Power BI Desktop after renaming; visual.json and bookmarks can persist data values such as a filter on Company equal to Contoso and slicer selections; report.json, mobileState.json and semanticModelDiagramLayout.json do not support external editing | source: Microsoft Learn, "Power BI Desktop project report folder", updated 2026-09-23, fetched and read | checked: 2026-12 -->
+                  <!-- fact: PBIP and PBIR are generally available, while detecting and reloading external PBIP changes is in preview and needs the August 2026 release or later with the Detect and reload external PBIP changes preview feature enabled; Power BI Desktop writes changes to project files only when saved; Apply external changes reloads the report, the model or both, and discards unsaved changes in Power BI Desktop unless the user cancels; during the preview definition.pbir, report.json, mobileState.json and semanticModelDiagramLayout.json cannot be edited outside Power BI Desktop; cache.abf is not reloaded; pending unappliedChanges.json changes should be applied before external expression edits | source: Microsoft Learn, "Edit Power BI Desktop project files outside Power BI Desktop", updated 2026-09-23, fetched and read | checked: 2026-12 -->
+                  <!-- fact: TMDL view is generally available in Power BI Desktop and in preview on the web; dragging objects scripts them as a createOrReplace TMDL script; Preview shows a TMDL diff of the model before and after the script; Apply executes it; it modifies only metadata without refreshing data, so a changed Power Query expression needs a manual refresh, and renaming a field may break visuals; it reaches objects without a graphical interface such as perspectives and translations; tabs are saved with the file and as .tmdl files in the TMDLScripts folder of a PBIP; on the web it has View and Edit modes and scripts are not persisted; the page states that TMDL files changed within a PBIP need a restart of Power BI Desktop to reload | source: Microsoft Learn, "Use Tabular Model Definition Language (TMDL) view in Power BI", updated 2026-07-07, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <pre class="code-block"><span class="com">/// One row per order line</span>
+<span class="kw">table</span> Sales
+
+    <span class="kw">measure</span> 'Sales Amount' = <span class="fn">SUMX</span> ( Sales, Sales[Quantity] * Sales[Net Price] )
+        formatString: <span class="str">$ #,##0</span>
+
+    <span class="kw">column</span> Quantity
+        dataType: int64
+        isHidden
+        sourceColumn: Quantity
+        summarizeBy: none
+
+    <span class="kw">partition</span> 'Sales-Partition' = m
+        mode: import
+        source =
+            <span class="kw">let</span>
+                Source = <span class="fn">Sql.Database</span> ( Server, Database )
+            <span class="kw">in</span>
+                Source</pre>
+                  <table class="ref-table">
+                    <thead><tr><th>Format</th><th>Where it lives</th><th>One file for each</th></tr></thead>
+                    <tbody>
+                      <tr><td>TMDL</td><td>The model's definition folder</td><td>Table, role, culture and perspective, with one more each for the model, relationships, expressions, data sources and functions</td></tr>
+                      <tr><td>TMSL</td><td>model.bim</td><td>Nothing smaller than the whole model, as one JSON document</td></tr>
+                      <tr><td>PBIR</td><td>The report's definition folder</td><td>Page, visual and bookmark, each with a public schema</td></tr>
+                      <tr><td>PBIR-Legacy</td><td>report.json</td><td>Nothing smaller than the whole report, and not to be edited outside Power BI Desktop</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Treat a project's files as data, not only as layout.</strong> A filter, a slicer's
+                    selection or a series' formatting keeps the values it names in the report's files, so a repository holding
+                    PBIR deserves the same access as the model it describes, and a public one deserves a read before its first push.
+                  </div>
+                </div>
+              </div>
+              <div class="concept-card">
+                <div class="concept-label">XMLA endpoint</div>
+                <div class="concept-title">The XMLA Endpoint Makes a Workspace Answer Like an Analysis Services Server, Read-Only Until a Capacity Admin Allows Writes</div>
+                <div class="concept-desc">
+                  Workspaces on Premium, Embedded or Fabric capacity, and Premium Per User workspaces, expose an
+                  <strong class="c-cyan">XMLA endpoint</strong>: XML <span class="acro-exp">(eXtensible Markup Language)</span> for Analysis, the protocol of the Analysis Services engine
+                  that runs every semantic model. A tool connects with the workspace's address in place of a server name,
+                  powerbi://api.powerbi.com/v1.0/myorg/Sales%20Workspace, with the workspace name URI-encoded and myorg standing
+                  for the person's home tenant; a guest from another tenant writes that tenant's domain instead, and a workspace
+                  whose name another workspace shares takes its object ID after the name. The address is copied from the
+                  workspace's settings, and each model in it appears to the tool as a database.
+                  Read-only is on by default, which is enough for Excel, DAX Studio, Power BI Report Builder and queries from SQL <span class="acro-exp">(Structured Query Language)</span>
+                  Server Management Studio, SSMS. Writing, which deploys models, changes metadata and runs TMSL scripts, needs the
+                  XMLA Endpoint setting enabled for Read Write in the capacity's workload settings, where it applies to every workspace on the
+                  capacity, or in Premium Per User's own settings, and the tenant setting Allow XMLA endpoints and Analyze in Excel
+                  with on-premises semantic models, on by default, has to stay on. Workspace contributors and above then act as
+                  Analysis Services database administrators. Anyone else needs Build permission, the fifth card, to connect at
+                  all, and connects as a database reader, under row-level security and without sight of the model's internal
+                  metadata. Nothing that needs a server administrator is supported.
+                  The endpoint is how a model reaches a workspace without Power BI Desktop. Tabular Editor and the Analysis
+                  Services projects in Visual Studio deploy one, ALM Toolkit compares two models and deploys the difference while
+                  keeping the history an incremental refresh policy has loaded, and the SqlServer PowerShell module automates the
+                  rest. A deployment carries no credentials, so the first processing fails until the data source credentials are
+                  entered in the model's settings in the service, and Visual Studio's processing option can be set to Do Not
+                  Process for that first deployment. Refresh through the endpoint escapes the service's limits, 48 refreshes a day
+                  and the scheduled refresh timeout, and it can reach one table or one partition, such as a year of history kept
+                  by an incremental refresh policy, without reloading the rest; it does not update dashboard tile caches.
+                  Three cautions come with writing. A model authored in Power BI Desktop needs enhanced metadata before it can be
+                  written, and once written it cannot be downloaded from the service as a .pbix again, so the original file, or
+                  better its project, stays the source. A model that is a live connection to Analysis Services or to a model in
+                  another workspace, a push model and an Excel workbook model are invisible to the endpoint, and a default
+                  semantic model cannot be changed through it. And writes are faster on a model in the large semantic model
+                  storage format, which Microsoft advises for any model written this way, small ones included.
+                  <!-- fact: Premium, Premium Per User and Embedded workspaces use an XMLA endpoint, the protocol of the Analysis Services engine; read-only is enabled by default for the semantic models workload and read-write is enabled per capacity in the workload settings, applying to all workspaces and models on it, or in Premium Per User settings; the connection is powerbi://api.powerbi.com/v1.0/[tenant name]/[workspace name] with the name URI encoded, myorg for the home tenant and the host tenant's name for guests, and the object ID appended for duplicate workspace names; the tenant setting Allow XMLA endpoints and Analyze in Excel with on-premises semantic models must be enabled and is enabled by default; contributors and above have Write permission, effectively Analysis Services database admins; Build permission makes a user a database reader with RLS honored and no view of internal metadata, and is required for read access through the endpoint; operations needing server admin are not supported; Excel, DAX Studio and Report Builder need read-only, SSMS 18.9 or higher needs read-only to query and read-write to script; Tabular Editor needs read-write for metadata; ALM Toolkit deploys across environments retaining incremental refresh historical data; the SqlServer PowerShell module 21.1.18256 or higher needs read-write; the endpoint cannot set data source credentials, so processing after a first deployment fails until credentials are set in the service, and the Visual Studio processing option can be Do Not Process; refresh through the endpoint is not limited to 48 per day nor to the scheduled refresh timeout, can refresh specific incremental refresh historical partitions, and does not refresh tile caches; writes to a Power BI Desktop model need enhanced metadata and prevent downloading it back as a PBIX; models live connected to Analysis Services or to a model in another workspace, push models and Excel workbook models are not accessible; default semantic models cannot be modified; enabling large models is recommended for write operations | source: Microsoft Learn, "Semantic model connectivity and management with the XMLA endpoint in Power BI", updated 2026-02-05, fetched and read | checked: 2026-12 -->
+                  <!-- fact: PBIX files are upgraded to enhanced semantic model metadata automatically when opened, a format based on the Tabular Object Model that XMLA read and write for Power BI semantic models depends on | source: Microsoft Learn, "Using enhanced semantic model metadata in Power BI Desktop", updated 2025-02-26, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the TMSL refresh command applies to Fabric and Power BI Premium, takes a type of full, clearValues, calculate, dataOnly, automatic, add or defragment and a list of database, table or partition objects, runs in parallel unless throttled with a Sequence command, and accepts applyRefreshPolicy to override an incremental refresh policy | source: Microsoft Learn, "Refresh command (TMSL)", updated 2020-06-22, fetched and read | checked: 2026-12 -->
+                  <!-- fact: third-party tools such as Tabular Editor publish a semantic model through the XMLA read write endpoint, on Premium Per User, Premium or Fabric capacity workspaces; XMLA endpoints can deploy changes to specific model objects instead of the entire model and work only with Fabric or Premium capacity | source: Microsoft Learn, "Power BI implementation planning: Deploy content", updated 2024-12-30, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <pre class="code-block"><span class="com">// In SSMS, connected to the workspace address: a new XMLA query, run as one command</span>
+{
+  <span class="str">"refresh"</span>: {
+    <span class="str">"type"</span>: <span class="str">"full"</span>,
+    <span class="str">"objects"</span>: [
+      { <span class="str">"database"</span>: <span class="str">"Sales Model"</span>, <span class="str">"table"</span>: <span class="str">"Sales"</span>, <span class="str">"partition"</span>: <span class="str">"Sales 2024"</span> }
+    ]
+  }
+}</pre>
+                  <table class="ref-table">
+                    <thead><tr><th>Tool</th><th>What it does through the endpoint</th><th>Needs</th></tr></thead>
+                    <tbody>
+                      <tr><td>SQL Server Management Studio (SSMS)</td><td>DAX, MDX and XMLA queries, TMSL scripts, and refresh of one table or partition</td><td>Read-only to query, read-write to script; version 18.9 or later</td></tr>
+                      <tr><td>Tabular Editor</td><td>Edits and deploys model metadata</td><td>Read-write for metadata</td></tr>
+                      <tr><td>ALM Toolkit</td><td>Compares two models and deploys the difference, keeping incremental refresh history</td><td>Read-write to deploy</td></tr>
+                      <tr><td>DAX Studio</td><td>Queries, traces and timings</td><td>Read-only</td></tr>
+                      <tr><td>SqlServer PowerShell module</td><td>Automates refresh and other management</td><td>Read-write; version 21.1.18256 or later</td></tr>
+                      <tr><td>Excel and Power BI Report Builder</td><td>PivotTables and paginated reports on the model</td><td>Read-only</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Write through the endpoint only to a model whose source is kept elsewhere.</strong>
+                    After the first write, a model authored in Power BI Desktop cannot come back from the service as a .pbix, so the
+                    project in Git, or the original file, is the only copy Power BI Desktop can open again.
+                  </div>
+                </div>
+              </div>
+              <div class="concept-card">
+                <div class="concept-label">Templates and data source files</div>
+                <div class="concept-title">A .pbit Hands Over a Report's Pages, Model and Queries Without the Data, and a .pbids Hands Over Only the Connection</div>
+                <div class="concept-desc">
+                  A <strong class="c-cyan">Power BI template</strong>, a .pbit file, is made with File, Export, Power BI template,
+                  which asks for a description and a place to save it. It holds the report's pages and visuals, the model's
+                  definition with its relationships and measures, and every query and query parameter, but no data, so it is much
+                  smaller than the .pbix it came from. Opening one, by double-clicking it or with File, Import, asks first for the
+                  values of the report's parameters, from the lists their definitions allow, and then for the location of the data,
+                  and the new author connects with their own credentials; the result is a new report with every page, visual,
+                  model item and query of the original. A template is meant for reuse, a standard layout or model structure handed
+                  to others, not for keeping work in progress, which belongs in a project. Like a project's report files, it can
+                  carry data values in its report metadata: a filter on Contoso, or a slicer's selection.
+                  A <strong class="c-cyan">Power BI data source file</strong>, a .pbids, hands over less: one connection, written in
+                  JSON. Opening one in Power BI Desktop asks for credentials to that source and then opens the Navigator, where the
+                  author chooses the tables, with the database and the connection mode asked for as well if the file left them out.
+                  The file holds no credentials and no table or schema names, and it may name one data source only; a second is an
+                  error. The easiest way to make one is from a .pbix connected to the source: File, Options and settings, Data
+                  source settings, choose the source, Export PBIDS. It can also be edited or written by hand, and its mode can be
+                  set to DirectQuery or Import; left out, the author is asked. Any source Power BI Desktop connects to can be named,
+                  except a wiki URL <span class="acro-exp">(Uniform Resource Locator)</span>, a live connection and a blank query.
+                  <!-- fact: Power BI report templates contain the report pages and visuals, the data model definition including schema, relationships and measures, and all query definitions including query parameters, but no data, so they are smaller than a PBIX; they are created with File, Export, Power BI template, which asks for a description; a template opens by double-clicking the .pbit file or with File, Import, Power BI template, then asks for parameter values from each parameter's list and for the location of the data, and the creator connects with their own credentials; report metadata in a template can be saved with data values such as a filter on Contoso or slicer selections | source: Microsoft Learn, "Create and Use Report Templates in Power BI Desktop", updated 2025-10-01, fetched and read | checked: 2026-12 -->
+                  <!-- fact: a PBIDS file prompts for credentials when opened and then shows the Navigator to select tables, and asks for the database and connection mode if the file does not specify them; it supports a single data source and more than one is an error; it holds no authentication information and no table or schema information; it is exported from File, Options and settings, Data source settings, Export PBIDS, or edited or written by hand; mode may be DirectQuery or Import and if missing the user is prompted; supported for all Power BI Desktop connections except Wiki URLs, Live Connect and Blank Query; the SQL Server example uses the tds protocol with server and database in its address | source: Microsoft Learn, "Data sources in Power BI Desktop", updated 2026-05-08, fetched and read | checked: 2026-12 -->
+                  <!-- fact: .pbit files are intended for reuse of a specific report layout or model structure, and should not be used to save and manage content during development | source: Microsoft Learn, "Power BI implementation planning: Develop content and manage changes", updated 2024-12-30, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <pre class="code-block"><span class="com">// Sales.pbids: one source, the mode fixed so that nobody is asked</span>
+{
+  <span class="str">"version"</span>: <span class="str">"0.1"</span>,
+  <span class="str">"connections"</span>: [
+    {
+      <span class="str">"details"</span>: {
+        <span class="str">"protocol"</span>: <span class="str">"tds"</span>,
+        <span class="str">"address"</span>: { <span class="str">"server"</span>: <span class="str">"sql-sales.contoso.com"</span>, <span class="str">"database"</span>: <span class="str">"SalesDW"</span> }
+      },
+      <span class="str">"options"</span>: {},
+      <span class="str">"mode"</span>: <span class="str">"Import"</span>
+    }
+  ]
+}</pre>
+                  <table class="ref-table">
+                    <thead><tr><th>Asset</th><th>Carries</th><th>Leaves out</th><th>Suits</th></tr></thead>
+                    <tbody>
+                      <tr><td>.pbix</td><td>Report, model and data in one binary file</td><td>Nothing, and Git cannot compare it</td><td>One author, OneDrive refresh</td></tr>
+                      <tr><td>Project, .pbip</td><td>Report and model definitions as text, the data only in an ignored cache</td><td>The data, from Git</td><td>Several authors, source control and deployment</td></tr>
+                      <tr><td>Template, .pbit</td><td>Pages, visuals, the model's definition, queries and parameters</td><td>The data and every credential</td><td>A standard starting point for new reports</td></tr>
+                      <tr><td>Data source file, .pbids</td><td>One connection and, if set, its mode</td><td>Credentials, tables and any model</td><td>A new author's first connection</td></tr>
+                      <tr><td>Shared semantic model</td><td>A published model that reports connect to live</td><td>Nothing is copied</td><td>One definition of each measure, the next card</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Hand over the least that does the job.</strong> A .pbids when only the connection
+                    should be common, a template when the layout and the model's structure should be, and a shared semantic model
+                    when the measures themselves must not drift: a template copies the model, so each report made from it owns its
+                    own copy from then on, and a fix to one never reaches the others.
+                  </div>
+                </div>
+              </div>
+              <div class="concept-card">
+                <div class="concept-label">Shared semantic models</div>
+                <div class="concept-title">A Shared Semantic Model Is Reused Through Build Permission and a Live Connection, and Every Report on It Changes When It Does</div>
+                <div class="concept-desc">
+                  Publishing from Power BI Desktop sends the model to the workspace beside the report, and from there it can be a
+                  <strong class="c-cyan">shared semantic model</strong>. Another author chooses Get data, Power BI semantic models,
+                  and finds it in the OneLake catalog, which lists the models in their workspaces and every model they hold Build
+                  permission on and can be filtered to endorsed ones; selecting one connects live. A live connection copies nothing: the report
+                  sends its queries to the published model, row-level security applies as it would on an Analysis Services model,
+                  and the author cannot change the model itself, though report measures and visual calculations can be added.
+                  Adding data of one's own beside it, a spreadsheet for instance, turns the report into a composite model, with its
+                  chain of three and its permissions, the subject of
+                  <span class="xref">Semantic Model Storage Modes — Import, DirectQuery, Dual, Direct Lake, Composite Models &amp; the Large Model Format</span>.
+                  <strong class="c-cyan">Build permission</strong> is what reuse needs. It lets a person build reports, paginated
+                  reports and dashboards on the model, use it from Excel through Analyze in Excel, export its underlying data and
+                  read it through the XMLA endpoint. Contributors and above in its workspace hold it; the model's owner grants it
+                  on the model's Manage permissions page; an Admin or Member publishing an app can grant it to the app's audience;
+                  and someone with Reshare and Build on the model can pass it on when sharing a report built on it. Without it a
+                  person can still view the reports but not edit them or export underlying data, and Read alone still allows
+                  summarized data to be exported. Removing someone from an app does not remove the Reshare and Build it gave them;
+                  that takes a second step on the model. With Build, a free user can author reports on a model hosted on F64 or
+                  larger, or on Premium capacity, saving them only to My workspace, and needs Pro or Premium Per User to share
+                  them; the queries use the hosting capacity's units.
+                  Reuse couples every report to one model. Republishing the .pbix it came from overwrites the shared model, and
+                  every report built on it shows the change at once; deleting the model breaks them all, which is why the service
+                  refuses to delete one used by a report in another workspace. Reports built this way cannot be deployed
+                  automatically through the Power BI REST API, and Publish to web does not work for them. And hiding is not
+                  securing: columns hidden in the model become visible to anyone with Build permission who connects live from Power
+                  BI Desktop.
+                  <!-- fact: a semantic model published from Power BI Desktop can be shared and other authors connect live from Get data, Power BI semantic models, where the OneLake catalog shows the workspaces they belong to and all shared models they have Build permission for, filterable to endorsed ones; in live connection mode the model itself cannot be modified, while report measures, calculated columns, visual calculations and calculated tables can be created; only users with Build permission can connect live; hidden columns become visible to users with Build permission when they connect live in Power BI Desktop; free users can build reports on shared models with Build permission on F64 or Premium capacity, publish only to My workspace and need Pro or Premium Per User to share; RLS is enforced as with SSAS; republishing the original .pbix overwrites the shared model and its report, and reports based on the model reflect the change; deleting the shared model stops reports based on it from working; reports that share a semantic model do not support automated deployment through the Power BI REST API | source: Microsoft Learn, "Connect to semantic models in Power BI", updated 2024-12-03, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Build permission lets users build content on a semantic model such as reports, dashboards and paginated reports, use Analyze in Excel, export underlying data and access the model through the XMLA endpoint; a model used by a report outside its workspace cannot be deleted; workspace Contributors and above have Build permission, owners grant it on Manage permissions, Admins or Members can grant it when publishing an app, and users with Reshare and Build can grant it when sharing; removing Build leaves users able to see the report but not edit it or export underlying data, while Read alone can export summarized data; removing app access does not remove Reshare and Build; free users with Build can create reports on F64 or Premium capacity, save them only to My workspace, need Pro or Premium Per User to share, and their queries consume the hosting capacity's units | source: Microsoft Learn, "Build Permission for Shared Semantic Models", updated 2026-09-11, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Publish to web does not work for a report based on a shared semantic model; promoting and certifying semantic models requires a Pro or Premium Per User license; app audiences need access to semantic models outside the workspace or reports will not open | source: Microsoft Learn, "Introduction to Semantic Models Across Workspaces", updated 2025-06-04, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>How Build is held</th><th>Who grants it</th><th>How it is taken away</th></tr></thead>
+                    <tbody>
+                      <tr><td>Contributor, Member or Admin in the model's workspace</td><td>The workspace role itself</td><td>A role below Contributor, or none</td></tr>
+                      <tr><td>Directly on the model</td><td>The model's owner, on Manage permissions</td><td>Manage permissions</td></tr>
+                      <tr><td>Through an app</td><td>An Admin or Member, when publishing the app</td><td>The app's audience, and then the model's permissions</td></tr>
+                      <tr><td>Through sharing</td><td>Someone holding Reshare and Build</td><td>Manage permissions</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Secure a shared model with roles, not by hiding columns.</strong> Every hidden column
+                    turns visible to each author with Build permission who connects live; row-level security is what a live
+                    connection enforces, so what a reader must not see belongs in a role.
+                  </div>
+                </div>
+              </div>
+              <div class="concept-card">
+                <div class="concept-label">Impact analysis</div>
+                <div class="concept-title">Lineage View Shows One Workspace, and Impact Analysis Follows a Change Downstream Into All the Others</div>
+                <div class="concept-desc">
+                  Every workspace has a <strong class="c-cyan">lineage view</strong>: its items as cards joined by their
+                  connections, with the items in other workspaces that feed them shown one step upstream, and the data sources its
+                  semantic models and dataflows read. Anyone with a role in the workspace can open it, from the workspace toolbar or
+                  an item's menu, though Viewers do not see the data sources. It does not show downstream items in other
+                  workspaces, and between a semantic model and a dataflow it draws the link correctly only when the model connected
+                  through Get data and the Dataflows connector rather than through a hand-written query.
+                  <strong class="c-cyan">Impact analysis</strong> answers the downstream question for any item, a lakehouse, a
+                  warehouse, a dataflow or a semantic model. Opened from the item's card in lineage view or from its details page,
+                  it lists the workspaces and items a change could affect, by type or by
+                  workspace, either the direct children or everything downstream. A data source shows only its direct children,
+                  with its connection string, so the chain is followed from each child in turn. It needs write permission on the
+                  item, and items the person cannot open are counted as Limited access without their names. For a semantic model
+                  the pane adds usage: the views and distinct viewers of each affected report and dashboard over the last 30 days,
+                  not counting today, app usage included, which is what separates a report read by 20,000 people from one read by
+                  three; personal workspaces have no usage metrics. Notify contacts sends one message to the contact lists of every
+                  affected workspace, those the sender cannot see included, with the sender's name on it so replies come back.
+                  Power BI Desktop runs a short form of it on every republish: replacing a published model shows how many
+                  workspaces, reports and dashboards could be affected and asks for confirmation, with a link to the full analysis.
+                  Microsoft is careful that this counts potential impact only, since a model change often breaks nothing
+                  downstream. A model from another workspace, shown in lineage view, cannot be analyzed there, only from its own
+                  workspace.
+                  <!-- fact: impact analysis shows the workspaces and Fabric items that might be affected by a change, as direct children or all downstream items, by type or by workspace; data sources show only direct children and their connection string; it opens from an item's card in lineage view or the Lineage option on its details page; Notify contacts emails the contact lists of the affected workspaces with the sender's name, including workspaces the sender cannot access; it requires write permission on the item, and items without access are listed as Limited access | source: Microsoft Learn, "Impact analysis", updated 2023-05-23, fetched and read | checked: 2026-12 -->
+                  <!-- fact: every workspace has a lineage view showing all its items and their connections, data sources, and upstream connections outside the workspace one level up; downstream items in other workspaces are not shown and impact analysis explores them; any user with a workspace role can open it, but Viewers do not see data sources; lineage between semantic models and dataflows is displayed correctly only if the Get Data UI and the Dataflows connector were used | source: Microsoft Learn, "Lineage in Fabric", updated 2023-11-06, fetched and read | checked: 2026-12 -->
+                  <!-- fact: semantic model impact analysis shows the number of potentially affected workspaces, reports and dashboards and, for each report and dashboard, views and distinct viewers over the last 30 days excluding the current day, including usage through apps, with the example of 20,000 viewers against three; usage metrics are not supported for personal workspaces; impact analysis cannot be run on an external semantic model shown in lineage view; republishing from Power BI Desktop shows the potential impact and asks for confirmation, and the message indicates potential impact only, since model changes often have no adverse effect | source: Microsoft Learn, "Semantic model impact analysis", updated 2025-11-01, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>View</th><th>What it shows</th><th>What it leaves out</th></tr></thead>
+                    <tbody>
+                      <tr><td>Lineage view</td><td>Every item in the workspace and its connections, with sources and upstream items one step away</td><td>Downstream items in other workspaces, and data sources for Viewers</td></tr>
+                      <tr><td>Impact analysis on an item</td><td>Child items or all downstream items, by type or by workspace</td><td>The names of items the person cannot open</td></tr>
+                      <tr><td>Impact analysis on a data source</td><td>Its direct children and its connection string</td><td>Anything further down: follow each child</td></tr>
+                      <tr><td>Impact analysis on a semantic model</td><td>Affected workspaces, reports and dashboards, with 30 days of views and viewers</td><td>Usage in personal workspaces</td></tr>
+                      <tr><td>The republish prompt in Power BI Desktop</td><td>How many workspaces, reports and dashboards could be affected</td><td>Whether anything will actually break</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Weigh a change by its readers, not by its count.</strong> Ten reports nobody opens
+                    matter less than one read by 20,000, and only a semantic model's pane shows the difference; Notify contacts then
+                    reaches every affected workspace, the ones whose names the sender cannot see included.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- ── TOPIC: AZURE-NATIVE IAC ─────────────────────────────────── -->
           <div class="topic" data-reviewed="2026-09">
             <div class="topic-header">
