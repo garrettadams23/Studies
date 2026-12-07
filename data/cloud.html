@@ -12921,6 +12921,377 @@ Profit Margin = <span class="fn">DIVIDE</span> ( [Profit], [Sales] )</pre>
             </div>
           </div>
 
+          <div class="topic" data-reviewed="2026-12">
+            <!-- ── TOPIC: SEMANTIC MODEL RELATIONSHIPS, BRIDGE TABLES, CALCULATION GROUPS & FIELD PARAMETERS ── -->
+            <div class="topic-header">
+              <span class="topic-icon">🔗</span>
+              <span class="topic-name">Semantic Model Relationships — Cardinality, Cross-Filter Direction, Inactive Paths, Bridge Tables, Calculation Groups, Dynamic Format Strings &amp; Field Parameters</span>
+              <span class="topic-badge">Azure • Data</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">Relationships</div>
+                <div class="concept-title">A Relationship Is a Filter Path, Not a Constraint, So a Key With No Match Lands on a Blank Row Instead of Raising an Error</div>
+                <div class="concept-desc">
+                  A <strong class="c-cyan">relationship</strong> in a semantic model propagates filters. A filter on a column of one
+                  table reaches the related table, and the table related to that, for as long as there is a path to follow, and it
+                  always takes the same path. It does not enforce integrity. Each relationship relates one column to one column and
+                  has a <strong class="c-cyan">cardinality</strong>: one-to-many, many-to-one, one-to-one or many-to-many, where the
+                  one side holds unique values. Power BI <span class="acro-exp">(Business Intelligence)</span> Desktop detects the cardinality and can get it wrong, and a refresh that
+                  loads a duplicate into a one-side column fails whole. The shape Microsoft recommends is the star schema: dimension
+                  tables to filter and group by, fact tables to summarize, and a one-to-many relationship from each dimension's key
+                  to the fact table, filtering in one direction.
+                  What a relationship does with a fact row whose key has no match depends on how it is evaluated, and nobody sets
+                  that: Power BI infers it from the cardinality and the sources of the two tables. A
+                  <strong class="c-cyan">regular relationship</strong> has a one side the engine can trust, which every one-to-many
+                  relationship inside one source group has. When a query runs, it expands the fact table into the dimension with LEFT
+                  OUTER JOIN semantics, so a sale whose product key is missing from Product is not dropped. It is counted against a
+                  blank virtual row added to Product, the <strong class="c-cyan">unknown member</strong>, which is the (Blank) a
+                  slicer offers and the unnamed row in a table visual. A key that is BLANK on the fact side lands there too, and
+                  turning off a column's Is Nullable property makes a refresh fail when one arrives. A
+                  <strong class="c-cyan">limited relationship</strong>, which is any relationship with many-to-many cardinality,
+                  even between two unique columns, and any relationship between source groups, joins with INNER JOIN semantics.
+                  There is no blank row, the unmatched sales are in no total, and RELATED cannot read across it. The limited
+                  relationships of composite models are covered in
+                  <span class="xref">Semantic Model Storage Modes — Import, DirectQuery, Dual, Direct Lake, Composite Models &amp; the Large Model Format</span>.
+                  Assume referential integrity, on a one-to-many relationship between two DirectQuery tables in one source group,
+                  turns the source query into an inner join: usually faster, and an understatement of sales wherever the integrity
+                  it assumes is not there.
+                  The blank row is the fingerprint of a broken key, and a useful one: the total still includes those sales, and
+                  the blank row says how much of it no dimension can name. Filtering (Blank) out of a slicer hides the problem;
+                  repairing the keys at the source removes it.
+                  <!-- fact: a model relationship propagates filters applied on the column of one model table to a different model table, for as long as there is a relationship path to follow; relationship paths are deterministic; model relationships don't enforce data integrity; a relationship relates one column in a table to one column in a different table; the four cardinality types are one-to-many, many-to-one, one-to-one and many-to-many, and the one side means the column contains unique values; Power BI Desktop detects the cardinality and can get it wrong; if a refresh attempts to load duplicate values into a one-side column, the entire refresh fails; a relationship is regular when the engine can determine the one side, and all one-to-many intra source group relationships are regular; table expansion from the many to the one side uses LEFT OUTER JOIN semantics and adds a blank virtual row to the one side when no matching value exists, which applies only to regular relationships; blank virtual rows are effectively unknown members; a relationship is limited when it uses many-to-many cardinality, even if one or both columns contain unique values, or when it is cross source group; limited relationships use INNER JOIN semantics, never add blank virtual rows, and RELATED can't be used to retrieve one-side values across them; Assume referential integrity is available only for one-to-many and one-to-one relationships between two DirectQuery tables in the same source group, sends INNER JOIN instead of OUTER JOIN, and eliminates unmatched rows if data integrity is compromised, understating sales | source: Microsoft Learn, "Model relationships in Power BI Desktop", updated 2025-09-05, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Microsoft recommends star schema design principles, dimension tables for filtering and grouping and fact tables for summarization, related by one-to-many relationships | source: Microsoft Learn, "Understand star schema and the importance for Power BI", updated 2024-12-30, fetched and read | checked: 2026-12 -->
+                  <!-- fact: when it isn't appropriate to have missing ID values, disabling the Is Nullable property makes data refresh fail when missing values are sourced | source: Microsoft Learn, "Many-to-many relationship guidance", updated 2025-11-26, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <pre class="code-block"><span class="com">-- The sales counted against the blank row: fact rows whose product key Product does not hold</span>
+Sales With Unknown Product =
+<span class="fn">CALCULATE</span> ( [Sales], <span class="fn">ISBLANK</span> ( 'Product'[Product] ) )</pre>
+                  <table class="ref-table">
+                    <thead><tr><th>Relationship</th><th>Evaluated as</th><th>Cross-filter direction</th><th>A fact row whose key has no match</th></tr></thead>
+                    <tbody>
+                      <tr><td>One-to-many, inside one source group</td><td>Regular</td><td>From the one side, or both ways</td><td>Counted against a blank row on the one side</td></tr>
+                      <tr><td>One-to-one, inside one source group</td><td>Regular, with FULL OUTER JOIN semantics</td><td>Always both ways</td><td>A blank row on whichever side lacks the key</td></tr>
+                      <tr><td>Many-to-many cardinality</td><td>Limited</td><td>From either table, or both ways</td><td>Left out of every total</td></tr>
+                      <tr><td>Any cardinality across source groups</td><td>Limited</td><td>As its cardinality allows</td><td>Left out of every total</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Build the first row and read its blank row.</strong> A one-to-many relationship from a
+                    dimension's key, filtering one way, is the fastest and the one that tells the truth about missing keys. The
+                    third and fourth rows lose those sales without a trace, so reach for them only for the cases the next cards name.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Cross-filter direction</div>
+                <div class="concept-title">Filtering Both Ways Is a Setting Every Query Pays For, So Turn It On Inside the One Measure That Needs It</div>
+                <div class="concept-desc">
+                  A relationship's <strong class="c-cyan">cross-filter direction</strong> decides which way filters flow. A
+                  one-to-many relationship always filters from the one side and can also filter from the many side, which is called
+                  <strong class="c-cyan">bidirectional</strong>; a one-to-one relationship always filters both ways; a many-to-many
+                  relationship filters from either table or from both. Microsoft's guidance is to keep bidirectional relationships to
+                  a minimum. They cost query performance, more as their number grows, and they can confuse readers.
+                  They also make paths ambiguous. With filters flowing both ways, two routes can lead from one table to another, and
+                  Power BI picks between them by priority, a path of one-to-many relationships first and any other path last, then by
+                  weight, which only USERELATIONSHIP changes. Two paths with the same priority and the same weight return an
+                  ambiguous path error, and Power BI Desktop may refuse to save a relationship that would create one, though not
+                  always. Microsoft orders filter propagation from fastest to slowest: one-to-many relationships inside a source group,
+                  many-to-many through an intermediary table with at least one bidirectional relationship, many-to-many cardinality,
+                  and relationships across source groups.
+                  Microsoft names three needs a bidirectional relationship meets, and for two of them it recommends something else.
+                  A many-to-many bridge needs one relationship that filters both ways, which the next card covers, and a one-to-one
+                  relationship filters both ways by definition. Slicer options with data, where choosing Australia in one slicer
+                  leaves only the T-shirt in a product slicer, can come from a bidirectional relationship between Product and Sales,
+                  or from a visual-level filter on the product slicer itself, Total Quantity is not blank, which costs nothing
+                  elsewhere. Dimension-to-dimension questions, how many colors sold to Australian customers or how many countries
+                  bought jeans, use the fact table as a bridge, and <strong class="c-cyan">CROSSFILTER</strong> sets that up inside one
+                  measure. It sets a relationship's direction, Both, OneWay or None, which turns the relationship off, for the
+                  duration of the calculation, overriding the model's setting, and it can only be a filter argument of CALCULATE,
+                  CALCULATETABLE and the opening-balance, closing-balance and to-date total functions such as TOTALYTD. Where two
+                  tables have no relationship at all,
+                  <strong class="c-cyan">TREATAS</strong> applies the rows of a table expression as a filter on columns of the other,
+                  a relationship for one calculation, and drops values the target column does not hold. Microsoft calls it best when
+                  no relationship exists, and points to USERELATIONSHIP when several do.
+                  <!-- fact: for one-to-many relationships the cross filter direction is always from the one side and optionally from the many side (bi-directional); one-to-one relationships always filter from both tables; many-to-many relationships can filter from either table or both; bi-directional relationships can impact negatively on performance and attempting one can create ambiguous filter propagation paths, in which case Power BI Desktop might fail to commit the change, though sometimes it allows ambiguous relationships; Power BI resolves path ambiguity by priority tiers, from a path of one-to-many relationships first to any other path last, then by weight, which is equal unless USERELATIONSHIP is used; multiple paths with the same priority and weight return an ambiguous path error; filter propagation performance from fastest to slowest is one-to-many intra source group relationships, many-to-many achieved with an intermediary table and at least one bi-directional relationship, many-to-many cardinality relationships, and cross source group relationships | source: Microsoft Learn, "Model relationships in Power BI Desktop", updated 2025-09-05, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Microsoft recommends minimizing bi-directional relationships because they can negatively impact query performance and deliver confusing experiences; three scenarios can need them, special model relationships (one-to-one, and many-to-many bridging tables), slicer options with data, and dimension-to-dimension analysis; for slicer options with data Microsoft recommends a visual-level filter on the slicer, Total Quantity is not blank, instead; for dimension-to-dimension analysis it recommends CROSSFILTER in a measure, as in Different Countries Sold, CALCULATE(DISTINCTCOUNT(Customer[Country-Region]), CROSSFILTER(Customer[CustomerCode], Sales[CustomerCode], BOTH)); in the example, slicing by Australia leaves the product slicer showing only T-shirt | source: Microsoft Learn, "Bi-directional relationship guidance", updated 2024-12-27, fetched and read | checked: 2026-12 -->
+                  <!-- fact: CROSSFILTER sets the cross-filtering direction, None, Both, OneWay, OneWay_LeftFiltersRight or OneWay_RightFiltersLeft, for a relationship for the duration of the query, overriding any existing setting; it can only be used in functions that take a filter as an argument, such as CALCULATE, CALCULATETABLE and the TOTALYTD family; the innermost CROSSFILTER prevails when CALCULATE expressions are nested | source: Microsoft Learn, "CROSSFILTER function", updated 2023-10-20, fetched and read | checked: 2026-12 -->
+                  <!-- fact: TREATAS applies the result of a table expression as filters to columns from an unrelated table; values that do not exist in the column are ignored; it is best for use when a relationship does not exist between the tables, and USERELATIONSHIP should be considered when there are multiple relationships | source: Microsoft Learn, "TREATAS function", updated 2023-10-20, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <pre class="code-block"><span class="com">-- Both directions for one measure, on a relationship the model keeps single</span>
+Different Countries Sold =
+<span class="fn">CALCULATE</span> (
+    <span class="fn">DISTINCTCOUNT</span> ( Customer[Country-Region] ),
+    <span class="fn">CROSSFILTER</span> ( Customer[CustomerCode], Sales[CustomerCode], <span class="kw">BOTH</span> )
+)
+
+<span class="com">-- A relationship for one calculation, between two tables that have none</span>
+<span class="fn">CALCULATE</span> ( <span class="fn">SUM</span> ( Sales[Amount] ), <span class="fn">TREATAS</span> ( <span class="fn">VALUES</span> ( DimProduct1[ProductCategory] ), DimProduct2[ProductCategory] ) )</pre>
+                  <table class="ref-table">
+                    <thead><tr><th>The need</th><th>A bidirectional relationship</th><th>Microsoft's alternative</th></tr></thead>
+                    <tbody>
+                      <tr><td>A bridge for a many-to-many relationship</td><td>Required, on one relationship</td><td>None; the next card builds it</td></tr>
+                      <tr><td>Slicer options with data</td><td>Works, and every query pays</td><td>A visual-level filter on the slicer: a measure is not blank</td></tr>
+                      <tr><td>Counting one dimension by another</td><td>Works, and every visual sees it</td><td>CROSSFILTER inside the measure that counts</td></tr>
+                      <tr><td>Two tables with no relationship</td><td>Not possible</td><td>TREATAS inside the measure</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Single direction in the model, both directions in a measure.</strong> Only the first row
+                    needs a relationship set to filter both ways. The second and third rows are the ones to look for in a model that
+                    has several: each has a replacement that costs only the visual or the measure that asked for it.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Many-to-many</div>
+                <div class="concept-title">A Bridge Table Needs One Relationship That Filters Both Ways, and the Totals It Gives Are Right Without Adding Up</div>
+                <div class="concept-desc">
+                  A customer can hold several bank accounts and an account can have several holders. Microsoft's model for that is
+                  a <strong class="c-cyan">bridge table</strong>, AccountCustomer, with one row per pairing of AccountID and
+                  CustomerID, between an Account dimension and a Customer dimension, each related to it one-to-many; a bridge that
+                  holds only the two IDs is a factless fact table. Transactions hang off Account. Built with every relationship
+                  filtering one way, the customer balance comes out wrong in a way that looks plausible: each customer shows 275,
+                  the balance of every account, because the filter from Customer reaches the bridge and stops. The relationship
+                  between Account and AccountCustomer has to filter both ways, and then Customer-91 shows 75 and Customer-92 shows
+                  275. The total stays 275, not 350. It is the balance of all customers, and a joint account counts once in it, so
+                  customer balances are <strong class="c-cyan">non-additive</strong> and the total is right. The rest of Microsoft's
+                  list for a bridge: an ID column in each entity's table, the Is Nullable property off where a missing ID should fail
+                  the refresh, the bridge and the surrogate keys hidden, and any ID left visible taken from the one side, where its
+                  filters perform better. Relating the two dimensions directly needs a many-to-many cardinality between columns
+                  that may hold duplicates, and a dimension's ID column should always be the one side.
+                  Relating two fact tables directly, Order and Fulfillment through a many-to-many relationship on OrderID, works for
+                  a quick look and is not recommended. Visuals can then only filter or group by the Order table's OrderID, and the
+                  relationship is limited, so rows whose keys do not match drop out of the totals without a trace. Shared dimension
+                  tables related one-to-many to both facts are the star schema answer: every relationship regular, and a broken key
+                  shows up as the blank row of the first card.
+                  The last case is a fact stored at a <strong class="c-cyan">coarser grain</strong> than its dimension: sales
+                  targets set per year, or per product category. A yearly target stores the first date of its year and relates
+                  one-to-many to Date, and without more work January shows the whole year's target and every other month is blank.
+                  A category target relates to Product on the Category column, which repeats on both sides, so that relationship is
+                  many-to-many and filters from Product only; grouping by color then shows each color the targets of every
+                  category that uses it. For both, Microsoft's fix is a measure that returns BLANK when a column below the target's
+                  grain filters or groups, and hidden fact columns, so that only the measure can summarize the targets.
+                  <!-- fact: in the bank example, Account and Customer dimension tables are related through a bridging table, AccountCustomer, storing one row per customer-account association, with two one-to-many relationships; a bridging table containing only identifier columns is called a factless fact table; with the filter direction of the Account to AccountCustomer relationship set to single, each customer shows the total balance of 275; it must be set to Both, after which Customer-91 shows 75, Customer-92 shows 275 and the total is 275, not 350, because customer balances are non-additive and the visual total means all customers; guidance: add each entity as a table with an ID column, add a bridging table, create one-to-many relationships between the three tables, set one bi-directional relationship, disable Is Nullable when missing ID values aren't appropriate so refresh fails, hide the bridging table and ID columns not suitable for reporting, and keep any visible ID column on the one side because filters applied there perform better; Microsoft doesn't recommend relating many-to-many dimension tables directly, as dimension tables should always use the ID column as the one side | source: Microsoft Learn, "Many-to-many relationship guidance", updated 2025-11-26, fetched and read | checked: 2026-12 -->
+                  <!-- fact: two fact tables, Order and Fulfillment, can be related directly with a many-to-many relationship on OrderID for quick and simple data exploration, but Microsoft generally doesn't recommend it, because visuals can only filter or group by the Order table OrderID column and, with integrity issues, rows might be omitted due to many-to-many cardinality and limited relationships; instead it recommends a star schema with dimension tables related to both fact tables by one-to-many relationships, all regular, so data integrity issues aren't masked | source: Microsoft Learn, "Many-to-many relationship guidance", updated 2025-11-26, fetched and read | checked: 2026-12 -->
+                  <!-- fact: for a higher grain fact table storing yearly targets, the TargetYear column stores the first date of the target year and relates one-to-many to the Date table; without special logic all months except January summarize the target as BLANK; for a non-date higher grain, the Category column holds duplicates in both Product and Target, so the relationship is many-to-many and should propagate filters in a single direction from the dimension table to the fact table; grouping by Color misrepresents the targets because a color used by products of two categories filters both categories' targets; the guidance is to control summarization with measure logic that returns BLANK when lower-level dimension columns filter or group, as in the Target Quantity measure testing ProductID, Product and Color with ISFILTERED, and to hide summarizable fact table columns | source: Microsoft Learn, "Many-to-many relationship guidance", updated 2025-11-26, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <pre class="code-block"><span class="com">-- Targets set per category: blank wherever a column below the category filters or groups</span>
+Target Quantity =
+<span class="fn">IF</span> (
+    <span class="fn">NOT</span> <span class="fn">ISFILTERED</span> ( 'Product'[ProductID] )
+        &amp;&amp; <span class="fn">NOT</span> <span class="fn">ISFILTERED</span> ( 'Product'[Product] )
+        &amp;&amp; <span class="fn">NOT</span> <span class="fn">ISFILTERED</span> ( 'Product'[Color] ),
+    <span class="fn">SUM</span> ( Target[TargetQuantity] )
+)</pre>
+                  <table class="ref-table">
+                    <thead><tr><th>The case</th><th>Model it with</th><th>What the shortcut gets wrong</th></tr></thead>
+                    <tbody>
+                      <tr><td>Two dimensions, many to many: customers and accounts</td><td>A bridge with both IDs, two one-to-many relationships, one of them filtering both ways</td><td>Filtering one way, every customer shows the balance of all accounts</td></tr>
+                      <tr><td>Two fact tables sharing an ID: orders and fulfillments</td><td>Shared dimensions, each one-to-many to both facts</td><td>A direct many-to-many relationship groups by one ID only and drops unmatched rows</td></tr>
+                      <tr><td>A yearly target against a daily Date table</td><td>The first date of the year, one-to-many from Date, and a measure that blanks the months</td><td>January carries the whole year and every other month is blank</td></tr>
+                      <tr><td>A category target against a product table</td><td>Many-to-many on Category, filtering from Product only, and a measure that blanks the products</td><td>Each color shows the targets of every category that uses it</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Relate dimensions through a bridge and facts through dimensions.</strong> The first row is
+                    the one place a model needs a relationship that filters both ways, and its totals are right even when they do
+                    not add up. The second row's direct relationship is the one to replace. The third and fourth rows need their
+                    measure as much as their relationship.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Role-playing dimensions</div>
+                <div class="concept-title">Only One Path Between Two Tables Can Be Active, So a Second Date Is Either a Second Table or a Measure</div>
+                <div class="concept-desc">
+                  A Flight table records a departure airport and an arrival airport, and both relate to one Airport table: in star
+                  schema terms Airport is a <strong class="c-cyan">role-playing dimension</strong>, playing two roles. A semantic
+                  model allows one active filter path between two tables, so only one of those relationships can be active, drawn
+                  as a solid line in model view, and the other is an <strong class="c-cyan">inactive relationship</strong>, drawn
+                  dashed. Filters on Airport then reach arrivals only, and no slicer can pick out flights leaving Melbourne.
+                  Microsoft's general advice is to make every relationship active, which means one table per role: Airport renamed
+                  Arrival Airport, a copy named Departure Airport, made as a calculated table in an Import model or as a duplicated
+                  Power Query query in DirectQuery, each related actively to its column. Prefix every column with its role, so
+                  visuals label themselves without ambiguity, and give each table a description, which appears as a tooltip in the
+                  Data pane. The copy adds to model size and refresh duration, and since dimensions are small next to facts it
+                  rarely adds much.
+                  An inactive relationship is the other design, and Microsoft names when it fits: a Sales table with an OrderDate
+                  that every date filter uses and a ShipDate that one measure needs, with no visual that filters by both dates.
+                  <strong class="c-cyan">USERELATIONSHIP</strong> activates the inactive path for one calculation. It works only as
+                  a filter argument of CALCULATE and the other functions that take one, the innermost call wins when calls are
+                  nested, up to ten can be nested, and it changes the path's weight rather than switching anything on for good.
+                  Two side effects travel with the inactive path. Table expansion includes it anyway, so a quarter slicer offers a
+                  BLANK for orders not yet shipped. And <strong class="c-cyan">row-level security</strong> filters never cross an
+                  inactive relationship, even inside a measure that calls USERELATIONSHIP; Microsoft's reference shows the function
+                  returning an error when row-level security is defined on one of the tables it relates. Where a model has security roles,
+                  Microsoft is firmer still about duplicating the dimension.
+                  <!-- fact: there can only be one active filter propagation path between two model tables; additional relationships must be set as inactive and can only be made active during the evaluation of a model calculation, using USERELATIONSHIP; a solid line represents an active relationship and a dashed line an inactive one; using only active relationships means role-playing dimension tables should be duplicated; inactive relationships are also expanded, even when the relationship isn't used by a calculation; USERELATIONSHIP technically modifies the weight of a specific inactive relationship | source: Microsoft Learn, "Model relationships in Power BI Desktop", updated 2025-09-05, fetched and read | checked: 2026-12 -->
+                  <!-- fact: in the flight example, the Airport table is a role-playing dimension related to the DepartureAirport and ArrivalAirport columns of Flight, one relationship active and the other inactive, so the Airport table can't isolate flights by departure airport; the refactored model has Departure Airport and Arrival Airport tables with active relationships and columns prefixed Departure or Arrival; the copy is a calculated table for an Import table, Departure Airport = 'Arrival Airport', or a duplicated Power Query query for a DirectQuery table; descriptions on role-playing tables appear in a tooltip in the Data pane; the extra table increases model size and refresh times, which aren't likely to be excessively large because dimension tables store low row counts; inactive relationships fit when only one measure needs date filter propagation to ShipDate, which can contain BLANKs until the order is shipped, and there's no requirement to simultaneously filter order and ship date periods, as in Orders Shipped = CALCULATE(COUNTROWS(Sales), USERELATIONSHIP('Date'[Date], Sales[ShipDate])); the quarter slicer shows a BLANK option because table expansion considers inactive relationships too; RLS filters only propagate through active relationships and never through inactive ones, even when USERELATIONSHIP is used; Microsoft recommends active relationships whenever possible, especially when RLS roles are defined | source: Microsoft Learn, "Active vs inactive relationship guidance", updated 2024-12-27, fetched and read | checked: 2026-12 -->
+                  <!-- fact: USERELATIONSHIP can only be used in functions that take a filter as an argument, such as CALCULATE and CALCULATETABLE; it cannot be used when row level security is defined for the table, and the documented example returns an error if row level security is defined for DimCustomer; the innermost USERELATIONSHIP prevails when CALCULATE expressions are nested; up to 10 USERELATIONSHIP functions can be nested | source: Microsoft Learn, "USERELATIONSHIP function (DAX)", updated 2023-10-20, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <pre class="code-block"><span class="com">-- The second role as a measure: the inactive ship-date path, for this count only</span>
+Orders Shipped =
+<span class="fn">CALCULATE</span> ( <span class="fn">COUNTROWS</span> ( Sales ), <span class="fn">USERELATIONSHIP</span> ( 'Date'[Date], Sales[ShipDate] ) )
+
+<span class="com">-- The second role as a table: a calculated copy, with its own active relationship to Flight</span>
+Departure Airport = 'Arrival Airport'</pre>
+                  <table class="ref-table">
+                    <thead><tr><th>Design</th><th>A visual filtered by both roles</th><th>Which measures see the second role</th><th>Row-level security</th></tr></thead>
+                    <tbody>
+                      <tr><td>One table, both relationships active</td><td>Not allowed: two active paths between two tables</td><td>None</td><td>Not applicable</td></tr>
+                      <tr><td>One table, the second relationship inactive</td><td>No</td><td>Only those that call USERELATIONSHIP</td><td>Never filters through the inactive path</td></tr>
+                      <tr><td>One table per role, every relationship active</td><td>Yes</td><td>All of them, with no DAX</td><td>Filters through every path</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Copy the dimension, unless one or two measures are all the second role is for.</strong>
+                    The third row costs a small table and serves every visual. The second row fits Microsoft's ship-date case
+                    exactly, and stops fitting the day a report must slice by both roles or the model gains a security role.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Calculation groups</div>
+                <div class="concept-title">A Calculation Item Rewrites Whichever Measure Is in Context, So the First Calculation Group Changes Every Measure in the Model</div>
+                <div class="concept-desc">
+                  Sales, orders and margin, each wanted month to date, year to date, for the prior year and as the change from it,
+                  is a dozen near-identical measures and more with every new one. A <strong class="c-cyan">calculation group</strong>
+                  replaces them with one table whose column lists <strong class="c-cyan">calculation items</strong>, each a DAX
+                  expression written around <strong class="c-cyan">SELECTEDMEASURE</strong>, a reference to whatever measure is in
+                  context when the item applies. Year to date is written once, for every measure. Put the group's column on a
+                  matrix's columns or in a slicer and its items apply to the measures in the visual; filter it inside CALCULATE and
+                  a measure applies one item to one measure. SELECTEDMEASURE can appear only in a calculation item or a format
+                  string expression.
+                  Calculation groups need compatibility level 1500 or higher, which every Power BI semantic model has, and they
+                  work with explicit measures only, the ones written as a New measure. An implicit measure, a column dropped into a
+                  visual and summed there, is DAX generated inline that no item can reach. So the first group created in Power BI
+                  Desktop comes with a prompt to turn on the model's <strong class="c-cyan">Discourage implicit measures</strong>
+                  property: the summation symbol leaves the columns in the Data pane, a column can no longer go into a visual as a
+                  value, and the implicit measures visuals hold keep working. The first group changes more than that. From then
+                  on Power BI reads every measure in the model as the variant data type, until the last group is removed, and a
+                  measure that returns text can break. A measure reused as a dynamic format string needs FORMAT ( [Measure], "" )
+                  to be read as text again, and an item that does arithmetic should test ISNUMERIC ( SELECTEDMEASURE () ) first,
+                  or visuals show "Cannot convert value ... of type Text to type Numeric".
+                  An item applies only when exactly one item of its group is in the filter context. Two items selected, none, or a
+                  name that does not exist leave the group unfiltered, and the measure comes back unchanged, unless the group
+                  defines a <code>multipleOrEmptySelectionExpression</code> or a <code>noSelectionExpression</code> that returns
+                  something else: Microsoft's examples list the selections as text, or convert to a default currency when no
+                  currency is chosen. Two groups on one measure combine by <strong class="c-cyan">precedence</strong>. The item of
+                  the higher group wraps the other's, so with a group that adds 2 at precedence 100 and one that doubles at
+                  precedence 200, a measure of 10 becomes ( 10 + 2 ) × 2 = 24, and only the highest group's dynamic format string
+                  applies. An item can call another item of its group through a separate CALCULATE, which Microsoft calls sideways
+                  recursion; no other recursion is allowed. An Ordinal column sorts the items in visuals and leaves precedence
+                  alone. The limits: no object-level security on a group's own table, and an item that refers to a secured object
+                  returns a generic error; no row-level security on a group; and no Detail Rows expressions or smart narrative
+                  visuals.
+                  <!-- fact: calculation groups are supported at the 1500 and higher compatibility level, which includes all Power BI semantic models; they work with explicit DAX measures and don't work with implicit measures, which Power BI generates as inline DAX; the DiscourageImplicitMeasures property must be true to create calculation groups; when selections are not defined, multiple, empty and no selections leave the calculation group not filtered, while a defined multipleOrEmptySelectionExpression or noSelectionExpression is evaluated instead, with examples returning the list of selected filters and converting to US Dollar when no currency is selected; with the default selectionExpressionBehavior the group returns SELECTEDMEASURE() for multiple selections; in the precedence example a measure of 10 with a Plus 2 item at precedence 100 and a Times 2 item at precedence 200 evaluates as ((10) + 2) * 2 = 24; the highest precedence calculation group dynamic format string is the only one applied, and a measure's own dynamic format string is lower precedence than any calculation group; sideways recursion through separate CALCULATE statements is allowed and other types of recursion aren't supported; calculation groups are only applied if a single calculation item from the group is in filter context; the Ordinal property doesn't change precedence; object level security on calculation group tables isn't supported and an item referring to an OLS-secured object returns a generic error; row level security isn't supported on calculation groups; Detail Rows Expressions and smart narrative visuals aren't supported | source: Microsoft Learn, "Calculation groups in Analysis Services tabular models", updated 2023-09-11, fetched and read | checked: 2026-12 -->
+                  <!-- fact: if the discourage implicit measures property is off, Power BI Desktop prompts to turn it on when creating a calculation group; with a calculation group in the model, Power BI no longer shows the summation symbol next to data columns in the Data pane and blocks adding data columns to visuals directly as values, while existing implicit measures continue to work; calculation items only apply to explicit measures; as soon as a calculation group is added, Power BI reports use the variant data type for all measures, reverting when all calculation groups are removed; a dynamic format string measure reused this way can show an error, fixed with FORMAT([Dynamic format string], ""); non-numeric measures show the error Cannot convert value ... of type Text to type Numeric, avoided by testing ISNUMERIC(SELECTEDMEASURE()) in the calculation item; a measure such as Orders YOY% can apply a calculation item with CALCULATE([Orders], 'Time Intelligence'[Time Calculation] = "YOY%") | source: Microsoft Learn, "Create calculation groups in Power BI", updated 2025-02-26, fetched and read | checked: 2026-12 -->
+                  <!-- fact: SELECTEDMEASURE is used by expressions for calculation items or dynamic format strings to reference the measure that is in context, and can only be referenced in the expression for a calculation item or format string | source: Microsoft Learn, "SELECTEDMEASURE function (DAX)", updated 2023-10-20, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <pre class="code-block"><span class="com">-- Calculation items of a group named Period, column Calculation: each rewrites the measure in context</span>
+YTD  = <span class="fn">CALCULATE</span> ( <span class="fn">SELECTEDMEASURE</span> (), <span class="fn">DATESYTD</span> ( 'Date'[Date] ) )
+PY   = <span class="fn">CALCULATE</span> ( <span class="fn">SELECTEDMEASURE</span> (), <span class="fn">SAMEPERIODLASTYEAR</span> ( 'Date'[Date] ) )
+YOY  = <span class="fn">SELECTEDMEASURE</span> () - <span class="fn">CALCULATE</span> ( <span class="fn">SELECTEDMEASURE</span> (), 'Period'[Calculation] = <span class="str">"PY"</span> )
+YOY% = <span class="fn">DIVIDE</span> (
+           <span class="fn">CALCULATE</span> ( <span class="fn">SELECTEDMEASURE</span> (), 'Period'[Calculation] = <span class="str">"YOY"</span> ),
+           <span class="fn">CALCULATE</span> ( <span class="fn">SELECTEDMEASURE</span> (), 'Period'[Calculation] = <span class="str">"PY"</span> )
+       )
+
+<span class="com">-- One item on one measure, as a measure of its own</span>
+Orders YOY% = <span class="fn">CALCULATE</span> ( [Orders], 'Period'[Calculation] = <span class="str">"YOY%"</span> )</pre>
+                  <table class="ref-table">
+                    <thead><tr><th>Selection on the group</th><th>No selection expression (the default)</th><th>Selection expression defined</th></tr></thead>
+                    <tbody>
+                      <tr><td>One item</td><td>The item applies</td><td>The item applies</td></tr>
+                      <tr><td>Two or more items</td><td>Group not filtered: the measure unchanged</td><td><code>multipleOrEmptySelectionExpression</code></td></tr>
+                      <tr><td>An item that does not exist</td><td>Group not filtered: the measure unchanged</td><td><code>multipleOrEmptySelectionExpression</code></td></tr>
+                      <tr><td>Nothing selected</td><td>Group not filtered: the measure unchanged</td><td><code>noSelectionExpression</code></td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Write the multiple-selection expression before a slicer meets the group.</strong> In the
+                    second row, a reader who ticks year to date and prior year sees the plain measure under a heading that names
+                    two calculations, and nothing says the number is neither. An expression that returns BLANK or a message makes
+                    the second and third rows visible; the fourth row's default is usually the one a report wants.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Format strings and field parameters</div>
+                <div class="concept-title">FORMAT Turns a Number Into Text, a Dynamic Format String Does Not, and a Field Parameter Swaps the Field Instead of the Format</div>
+                <div class="concept-desc">
+                  FORMAT returns text, even from a number, and a chart cannot plot text. A
+                  <strong class="c-cyan">dynamic format string</strong> is a second DAX expression on a measure, set up by choosing
+                  Dynamic in the Format list of the Measure tools ribbon, that returns the format string for the current context
+                  while the measure keeps its numeric data type. Microsoft's example shows sales in each country's currency: a
+                  table of format strings, one row per country or region, and SELECTEDVALUE picking the one in context, with a
+                  dollar format when there is none or several. The expression can refer to the measure by name or through
+                  SELECTEDMEASURE. Calculation groups take the same patterns, and the difference is scope: a measure's dynamic
+                  format string formats that measure, and a calculation item's formats every measure the item applies to, such as
+                  a percentage format on a YOY% item. Switching the measure back to a static format discards the expression, with
+                  no undo. Microsoft's list of snags: a visual whose Display units are Auto can override the format, so set them to
+                  None; the Show as table view of a combo chart ignores it; it works on model measures only, not on report
+                  measures in a live connect report; and in a composite model over a remote model, measures of the local model
+                  cannot use dynamic format strings, and remote measures that have one cannot be given another.
+                  A <strong class="c-cyan">field parameter</strong> changes what a visual shows rather than how it looks. Modeling,
+                  New parameter, Fields builds a calculated table with one row per field: a display name, a NAMEOF reference to the
+                  field and an order number. A slicer on it lets a reader choose the column a visual groups by or the measures it
+                  shows; columns go in a visual's axis wells and measures in its values wells. The slicer lists field names by
+                  default, and Show values of the selected field turns it into a hierarchy slicer of the fields' values, for
+                  parameters of columns only. Keep to the three columns per field: Microsoft calls extra ones unsupported. The
+                  limits: a date column in a field parameter loses the Date Hierarchy Power BI builds for it automatically, unless
+                  Year, Quarter, Month and Day are listed as fields of their own; AI <span class="acro-exp">(Artificial Intelligence)</span> visuals and Q&amp;A do not work with field
+                  parameters; ticking no fields is the same as ticking all of them; a live connection needs a local model first;
+                  implicit measures cannot be fields; and a field parameter cannot be the linked field of a drill-through or
+                  tooltip page, though the fields inside it can.
+                  <!-- fact: dynamic format strings solve a problem with the FORMAT function, which returns all results as strings, even numeric data types, causing problems with visuals like charts; with a dynamic format string the measure keeps its data type; it is created by selecting Dynamic in the Format listbox of the Measure tools ribbon; the same DAX patterns work in calculation groups, but a measure's dynamic format string is scoped to that individual measure; returning to a static format string has no undo; the example expression is SELECTEDVALUE('Country/Region Currency Format Strings'[Format], "\$#,0.00;(\$#,0.00);\$#,0.00"); the measure can be referenced directly by name or through SELECTEDMEASURE(); known problems: Display units set to Auto might affect how the format string appears, so change them to None; the Show as table view for combo charts doesn't use the dynamic format string; dynamic format strings apply only to model measures, not report measures in a live connect report; with DirectQuery for Analysis Services, local model measures are blocked from using dynamic format strings and remote model measures with dynamic format strings are blocked from changing to another format string | source: Microsoft Learn, "Create dynamic format strings for measures", updated 2026-05-16, fetched and read | checked: 2026-12 -->
+                  <!-- fact: a YOY% calculation item can turn on Dynamic format string with #,##0.00% to display as a percentage | source: Microsoft Learn, "Create calculation groups in Power BI", updated 2025-02-26, fetched and read | checked: 2026-12 -->
+                  <!-- fact: field parameters are created with Modeling, New parameter, Fields, and let report readers change the measures or dimensions they analyze; column-based field parameters go in axis field wells and measure-based ones in values field wells; a slicer shows field names by default, and Show values of the selected field turns it into a hierarchy slicer, available only for field parameters that contain columns; the DAX defines, for each field, a name, a NAMEOF column reference and an order number, and extra columns are not supported; known limitations: a date column with auto date/time loses its Date Hierarchy unless the hierarchy levels Year, Quarter, Month and Day are added explicitly; AI visuals and Q&A aren't supported; selecting no fields is the same as selecting all fields; parameters can't be created in live connection data sources without a local model; implicit measures can't be used; field parameters can't be the linked fields of a drill-through or tooltip page, though the individual fields referenced within them can | source: Microsoft Learn, "Use Field Parameters in Power BI Reports", updated 2026-06-09, fetched and read | checked: 2026-12 -->
+                  <!-- fact: NAMEOF returns the name of a table, column, measure or calendar as a text string, by default the fully qualified, escaped name | source: Microsoft Learn, "NAMEOF function (DAX)", updated 2026-07-08, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <pre class="code-block"><span class="com">-- The format string expression of a Sales measure: the currency of the country or region in context</span>
+<span class="fn">SELECTEDVALUE</span> ( 'Country/Region Currency Format Strings'[Format], <span class="str">"\$#,0.00;(\$#,0.00);\$#,0.00"</span> )
+
+<span class="com">-- A field parameter: display name, field reference, order</span>
+Parameter = {
+    ( <span class="str">"Customer"</span>, <span class="fn">NAMEOF</span> ( 'Customer'[Customer] ), <span class="num">0</span> ),
+    ( <span class="str">"Category"</span>, <span class="fn">NAMEOF</span> ( 'Product'[Category] ), <span class="num">1</span> ),
+    ( <span class="str">"Color"</span>, <span class="fn">NAMEOF</span> ( 'Product'[Color] ), <span class="num">2</span> ),
+    ( <span class="str">"Product"</span>, <span class="fn">NAMEOF</span> ( 'Product'[Product] ), <span class="num">3</span> )
+}</pre>
+                  <table class="ref-table">
+                    <thead><tr><th>The need</th><th>The tool</th><th>What it applies to</th></tr></thead>
+                    <tbody>
+                      <tr><td>A number shown in the format its context calls for, still a number</td><td>A dynamic format string on the measure</td><td>That one measure</td></tr>
+                      <tr><td>One format rule for a calculation, whatever the measure</td><td>A format string expression on a calculation item</td><td>Every measure the item applies to</td></tr>
+                      <tr><td>Text, such as a dynamic title</td><td>FORMAT, inside a measure that returns text</td><td>That measure, which becomes text</td></tr>
+                      <tr><td>Readers choosing which column or measure a visual shows</td><td>A field parameter</td><td>The visuals that use it</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Format with a format string, swap with a parameter, and keep FORMAT for text.</strong>
+                    The third row is the only place FORMAT belongs, because a chart cannot plot what it returns. The first two rows
+                    keep a number a number, and the fourth changes what a visual shows rather than how it looks.
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
           <!-- ── TOPIC: AZURE-NATIVE IAC ─────────────────────────────────── -->
           <div class="topic" data-reviewed="2026-09">
             <div class="topic-header">
