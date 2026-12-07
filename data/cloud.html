@@ -12498,6 +12498,429 @@ az vm run-command invoke --name web01 -g rg-prod --command-id RunPowerShellScrip
             </div>
           </div>
 
+          <div class="topic" data-reviewed="2026-12">
+            <!-- ── TOPIC: DAX — CONTEXT, CALCULATE, VARIABLES, ITERATORS, WINDOW & INFORMATION FUNCTIONS ── -->
+            <div class="topic-header">
+              <span class="topic-icon">🔣</span>
+              <span class="topic-name">DAX — Row and Filter Context, CALCULATE, Variables, Iterators, Window Functions &amp; Information Functions</span>
+              <span class="topic-badge">Azure • Data</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">Evaluation context</div>
+                <div class="concept-title">Row Context Is a Current Row, Not a Filter, So a Calculated Column That Sums the Fact Table Gives Every Row the Same Answer</div>
+                <div class="concept-desc">
+                  DAX is the formula language of the semantic models in Power BI <span class="acro-exp">(Business Intelligence)</span>, Analysis Services and Power Pivot in Excel, and a
+                  model's calculations are written in it: measures, calculated columns, calculated tables and row-level security
+                  rules, and on a single visual, visual calculations. Every DAX expression is evaluated in a context, and there are two
+                  kinds. <strong class="c-cyan">Row context</strong> is the current row: a calculated column is evaluated once for
+                  each row of its table, and an iterator such as SUMX evaluates its expression once for each row of the table it is
+                  given. <strong class="c-cyan">Filter context</strong> is the set of filters on model columns when a measure is
+                  evaluated: slicers, the Filters pane, a selection in another visual, and the visual's own grouping, which filters
+                  each cell by its row and column headers, with everything those filters reach by following relationships. A measure
+                  has no value of its own. Microsoft's overview says its result cannot be determined without context, and each cell
+                  of a visual, a total included, is a separate evaluation in its own filter context.
+                  The part that surprises is that <strong class="c-cyan">row context does not filter</strong>. Microsoft's training
+                  adds a calculated column to the Customer table that sums Sales and labels each customer Low under $2,500 and High
+                  above it. Every customer comes out High, and a pie chart over the column has a single slice, because the sum sees
+                  the current customer's row and no filter, and adds up every sale in the table. Wrapping the sum in CALCULATE applies
+                  the current row's values as filters, which is <strong class="c-cyan">context transition</strong>, and the second
+                  slice appears. A measure referenced in row context transitions by itself, so referring to a Revenue measure gives
+                  the same fix, and where the table has a unique column, the transition only needs to filter that one: CustomerKey.
+                  Where a calculation lives decides when it runs. A calculated column or table is computed at refresh and stored,
+                  so it costs refresh time and model size and never answers to a slicer, but a column, loaded or calculated, is
+                  what a report can use as a slicer, a filter or a row or column header. A measure is computed on demand
+                  in each cell's filter context, and can be a visual's value or a visual-level filter and nothing else. Explicit
+                  measures matter beyond Power BI's own visuals: Analyze in Excel queries the model in Multidimensional Expressions,
+                  which cannot define the implicit measures a visual creates by summarizing a column, so only explicit measures reach
+                  it. This topic is the language. Which tables a filter reaches is decided by the model's relationships, their
+                  cardinality and their direction, and those are a subject of their own.
+                  <!-- fact: DAX is a formula expression language used in Analysis Services, Power BI and Power Pivot in Excel; DAX formulas are used in measures, calculated columns, calculated tables and row-level security; the result of a measure cannot be determined without context, and a separate query is run for each cell in the results; calculated column values are recalculated only when the table or a related table is refreshed or the model is unloaded and reloaded | source: Microsoft Learn, "DAX overview", updated 2023-10-20, fetched and read | checked: 2026-12 -->
+                  <!-- fact: there are two types of context: row context, the current row, used to evaluate calculated column formulas and expressions used by table iterators, and filter context, used to evaluate measures and representing filters applied directly to model columns and filters propagated by model relationships; explicit measures are required when the model is queried with MDX, as with Analyze in Excel, and MDX cannot define implicit measures; a calculated table uses Import storage mode | source: Microsoft Learn, "DAX glossary", updated 2023-10-20, fetched and read | checked: 2026-12 -->
+                  <!-- fact: a Customer Segment calculated column classifying customers as Low when SUM(Sales[Sales Amount]) is under $2,500 and High otherwise assigns every customer High, because the sum isn't evaluated in a filter context, and the pie chart shows one segment; CALCULATE without filter expressions applies the row context values as filters, known as context transition, and two segments display; when a unique column is on the table only that column is filtered, CustomerKey in the example; referencing a measure in row context makes context transition automatic | source: Microsoft Learn training, "Perform context transition", updated 2025-06-12, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Power BI has five calculation options: custom columns in M, calculated columns, calculated tables, measures and visual calculations; custom columns, calculated columns and calculated tables are computed at data refresh and saved, measures and visual calculations are computed on demand; custom and calculated columns have row context, measures filter context and visual calculations visual context; custom columns are stored in the table, calculated columns, calculated tables and measures in the model and visual calculations in the visual; only measures and visual calculations change with user interaction; custom and calculated columns are used in slicers, filters, rows and columns, and measures and visual calculations as a value in a visual and in visual-level filters | source: Microsoft Learn, "Use calculation options in Power BI Desktop", updated 2025-11-04, fetched and read | checked: 2026-12 -->
+                  <!-- fact: report visuals that group apply implied filters, slicers filter the report page, and report users cross-filter or cross-highlight visuals by selecting visual elements | source: Microsoft Learn training, "Understand filter context", updated 2025-06-12, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <pre class="code-block"><span class="com">-- Every customer is High: in row context, SUM sees no filter and adds up all of Sales</span>
+Customer Segment = <span class="fn">IF</span> ( <span class="fn">SUM</span> ( Sales[Sales Amount] ) &lt; <span class="num">2500</span>, <span class="str">"Low"</span>, <span class="str">"High"</span> )
+
+<span class="com">-- Context transition: the current row's CustomerKey becomes a filter on Sales</span>
+Customer Segment = <span class="fn">IF</span> ( <span class="fn">CALCULATE</span> ( <span class="fn">SUM</span> ( Sales[Sales Amount] ) ) &lt; <span class="num">2500</span>, <span class="str">"Low"</span>, <span class="str">"High"</span> )</pre>
+                  <table class="ref-table">
+                    <thead><tr><th>Calculation</th><th>Computed</th><th>Evaluated in</th><th>Stored in</th><th>Can be used as</th></tr></thead>
+                    <tbody>
+                      <tr><td>Custom column, in Power Query's M</td><td>At refresh</td><td>Row context, before the data reaches the model</td><td>The table</td><td>A slicer, a filter, a row or a column</td></tr>
+                      <tr><td>Calculated column</td><td>At refresh</td><td>Row context</td><td>The model</td><td>A slicer, a filter, a row or a column</td></tr>
+                      <tr><td>Calculated table</td><td>At refresh</td><td>Its own expression, returning a table</td><td>The model, as an Import table</td><td>A table like any other, relationships included</td></tr>
+                      <tr><td>Measure</td><td>On demand, cell by cell</td><td>Filter context</td><td>The model, as a formula</td><td>A visual's value, or a visual-level filter</td></tr>
+                      <tr><td>Visual calculation</td><td>On demand</td><td>The rows of one visual</td><td>That visual</td><td>A value on that visual</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">A measure, unless the result has to slice or group.</strong> The fourth row is the
+                    default because it is the only one evaluated in the reader's filter context; the first two are for values a report
+                    filters or groups by, and of those the custom column is the cheaper home for anything the source rows already
+                    hold, as the Import card of <span class="xref">Semantic Model Storage Modes — Import, DirectQuery, Dual, Direct Lake, Composite Models &amp; the Large Model Format</span>
+                    explains. When a calculated column that aggregates another table shows the same number on every row, look for the
+                    missing context transition first.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">CALCULATE</div>
+                <div class="concept-title">CALCULATE Overwrites the Filter on Each Column It Names, KEEPFILTERS Intersects Instead, and a Boolean Argument Beats FILTER Over a Table</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">CALCULATE</strong> evaluates an expression in a modified filter context, and CALCULATETABLE
+                  does the same for an expression that returns a table. Each filter argument takes one of three forms: a Boolean
+                  expression such as <code>'Product'[Color] = "Blue"</code>, a table expression, most often FILTER, or a filter
+                  modifier function. The rule to learn first is what an argument does to a filter already in place. On a column
+                  that is not yet filtered it adds a filter; on a column that is, it <strong class="c-cyan">overwrites</strong> the
+                  filter there. So a Blue Revenue measure, the sum of Sales with Color set to Blue, is right in a table grouped by
+                  category, where it adds a Color filter, and in a table grouped by color it shows blue's revenue on every row, the
+                  Red row included, because it replaces each row's own Color filter. <strong class="c-cyan">KEEPFILTERS</strong>
+                  turns overwrite into intersect: the argument and the existing filter both apply, and the Red row goes blank.
+                  Filters on columns the arguments do not name are left alone either way.
+                  A Boolean argument has rules. It may reference the columns of one table only, no measure, no nested CALCULATE, and
+                  no function that scans or returns a table unless an aggregation wraps it, so
+                  <code>'Sales'[OrderDateKey] = MAX ( 'Sales'[OrderDateKey] )</code> is allowed. Within those rules Microsoft
+                  recommends a Boolean over FILTER whenever possible, because an Import table is an in-memory column store built to
+                  filter columns. <code>CALCULATE ( [Sales], FILTER ( 'Product', 'Product'[Color] = "Red" ) )</code> returns the
+                  right number, but FILTER evaluates its condition for every visible row of Product and the rows it returns replace
+                  the filters on that table; <code>KEEPFILTERS ( 'Product'[Color] = "Red" )</code> gives the same result as a filter
+                  on one column. FILTER is for a condition a Boolean cannot express, one involving a measure, another column or an
+                  OR, and then over a column's values rather than a whole table: sales for the months that made a profit iterate
+                  <code>VALUES ( 'Date'[Month] )</code> and keep those where <code>[Profit] &gt; 0</code>.
+                  The modifiers remove, keep or reroute filters. REMOVEFILTERS clears filters from a table or columns and returns
+                  nothing; ALL and ALLEXCEPT clear filters and also return tables, and where only clearing is meant, Microsoft says to
+                  use REMOVEFILTERS. Revenue as a share of all channels divides the sum by the same sum with the channel filter
+                  removed, 26.74% for Internet and 73.26% for Reseller in Microsoft's sample model. ALLSELECTED clears only the
+                  filters applied inside the query, the visual's own rows and columns, and keeps those that come from outside it,
+                  such as slicers, which makes it the denominator of a visual total: a share of what the reader selected, where
+                  REMOVEFILTERS gives a share of everything. USERELATIONSHIP engages an inactive relationship for one calculation,
+                  and CROSSFILTER changes a relationship's filter direction or disables it.
+                  <!-- fact: CALCULATE evaluates an expression in a modified filter context, and CALCULATETABLE does the same for an expression returning a table; filters can be Boolean filter expressions, table filter expressions or filter modifier functions; a Boolean filter can reference columns from a single table, can't reference measures, can't use a nested CALCULATE and can't use functions that scan or return a table unless passed to aggregation functions, and can contain an aggregation returning a scalar such as 'Sales'[OrderDateKey] = MAX('Sales'[OrderDateKey]); a filter on columns not in the filter context is added, and one on columns already in it overwrites the existing filters, unless wrapped in KEEPFILTERS; modifiers are REMOVEFILTERS, ALL, ALLEXCEPT, ALLNOBLANKROW, KEEPFILTERS, USERELATIONSHIP, which engages an inactive relationship, and CROSSFILTER, which modifies filter direction or disables a relationship; ALL and its variants also return tables, and REMOVEFILTERS should be used to remove filters where the tool supports it; Revenue % Total Channel with REMOVEFILTERS('Sales Order'[Channel]) returns 26.74% for Internet and 73.26% for Reseller | source: Microsoft Learn, "CALCULATE function (DAX)", updated 2026-06-29, fetched and read | checked: 2026-12 -->
+                  <!-- fact: CALCULATE([Sales], FILTER('Product', 'Product'[Color] = "Red")) evaluates the filter expression for each row of the Product table and replaces any filters applied to the Product table; CALCULATE([Sales], KEEPFILTERS('Product'[Color] = "Red")) achieves it more efficiently and preserves existing filters on the Color column; pass filter arguments as Boolean expressions whenever possible because Import model tables are in-memory column stores optimized to filter columns; use FILTER only when necessary, for comparisons involving measures, other columns or the OR operator, as in Sales for Profitable Months, CALCULATE([Sales], FILTER(VALUES('Date'[Month]), [Profit] is greater than 0)) | source: Microsoft Learn, "Avoid using FILTER as a filter argument in DAX", updated 2021-08-25, fetched and read | checked: 2026-12 -->
+                  <!-- fact: by default, filter arguments for CALCULATE replace all existing filters over the same columns, and filters on other columns remain unaltered; with KEEPFILTERS, the existing filters and the filter arguments are intersected | source: Microsoft Learn, "KEEPFILTERS function (DAX)", updated 2023-10-20, fetched and read | checked: 2026-12 -->
+                  <!-- fact: ALLSELECTED ignores filters applied inside the query and keeps filters that come from outside, retaining explicit filters and contexts other than row and column filters, and can be used to obtain visual totals | source: Microsoft Learn, "ALLSELECTED function (DAX)", updated 2023-10-20, fetched and read | checked: 2026-12 -->
+                  <!-- fact: REMOVEFILTERS clears filters from the specified tables or columns and can only be used to clear filters, not to return a table | source: Microsoft Learn, "REMOVEFILTERS function (DAX)", updated 2023-10-20, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <pre class="code-block">Blue Revenue =
+<span class="fn">CALCULATE</span> ( <span class="fn">SUM</span> ( Sales[Sales Amount] ), 'Product'[Color] = <span class="str">"Blue"</span> )   <span class="com">-- overwrites a Color filter</span>
+
+Blue Revenue Kept =
+<span class="fn">CALCULATE</span> ( <span class="fn">SUM</span> ( Sales[Sales Amount] ), <span class="fn">KEEPFILTERS</span> ( 'Product'[Color] = <span class="str">"Blue"</span> ) )   <span class="com">-- intersects with it</span>
+
+Revenue % Total Channel =
+<span class="fn">DIVIDE</span> (
+    <span class="fn">SUM</span> ( Sales[Sales Amount] ),
+    <span class="fn">CALCULATE</span> ( <span class="fn">SUM</span> ( Sales[Sales Amount] ), <span class="fn">REMOVEFILTERS</span> ( 'Sales Order'[Channel] ) )
+)</pre>
+                  <table class="ref-table">
+                    <thead><tr><th>Filter argument</th><th>What it does to the filter context</th><th>Reach for it when</th></tr></thead>
+                    <tbody>
+                      <tr><td>A Boolean: <code>'Product'[Color] = "Blue"</code></td><td>Replaces the filter on that column, or adds one if there is none</td><td>The condition names one table's columns and no measure, and should override the visual</td></tr>
+                      <tr><td><code>KEEPFILTERS</code> around a Boolean</td><td>Intersects with the filter already on that column</td><td>The visual may already filter the column, and that filter must still apply</td></tr>
+                      <tr><td><code>FILTER ( VALUES ( column ), test )</code></td><td>Keeps the column's visible values that pass a test evaluated for each one</td><td>The test needs a measure, another column or an OR</td></tr>
+                      <tr><td><code>FILTER ( table, test )</code></td><td>Tests every visible row of the table and filters the table by the rows that pass</td><td>Rarely: the second row says the same faster</td></tr>
+                      <tr><td><code>REMOVEFILTERS</code></td><td>Clears filters from a table or columns, and returns nothing</td><td>The denominator of a share of everything</td></tr>
+                      <tr><td><code>ALLSELECTED</code></td><td>Clears the visual's own filters and keeps the slicers' and the page's</td><td>The denominator of a share of what the reader selected</td></tr>
+                      <tr><td><code>USERELATIONSHIP</code>, <code>CROSSFILTER</code></td><td>Engages an inactive relationship, or changes or disables one's direction</td><td>A second date column, or a direction one measure needs</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Start at the first row and leave it for a reason the row names.</strong> A Boolean is the
+                    fast form, KEEPFILTERS the same with the reader's filter kept, and FILTER over a column's values the form for a
+                    condition only a measure can decide. The fourth row is the one to search an existing model for: it is correct and
+                    slow, and the second row says the same thing on one column.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Variables</div>
+                <div class="concept-title">A Variable Is Evaluated Once, Where It Is Defined, So a CALCULATE Wrapped Around It Changes Nothing</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan"><code>VAR</code></strong> names the result of an expression, a scalar or a table, and <code>RETURN</code> gives the
+                  formula's result. Microsoft's reference states the rule that matters: once DAX has calculated a variable's value,
+                  the value does not change, even when the variable is referenced inside another expression. Its guidance puts the
+                  consequence plainly, that variables are always evaluated outside the filters the RETURN expression applies. So a
+                  measure that stores the sum of Sales in a variable and returns CALCULATE of that variable with Color set to Blue
+                  returns the sales of whatever colors the cell already shows, all of them in a card with no Color filter: CALCULATE
+                  changes the filter context for evaluating its expression, and its expression is now a constant. The fingerprint is a CALCULATE that changes nothing, often after a formula was tidied
+                  by moving an expression into a variable.
+                  The same rule is what makes variables worth using. A value needed twice is computed once: Microsoft's
+                  year-over-year growth measure, rewritten to hold the prior year's sales in a variable, gives the same result in
+                  about half the query time. A RETURN that outputs one variable, with the real expression commented out, debugs a
+                  formula a step at a time. And because a variable is evaluated before any filter the RETURN expression sets, it can
+                  hold the outer row's value inside a nested iteration, the job EARLIER and EARLIEST did before variables existed,
+                  functions Microsoft says modelers found difficult to understand. Its rank of product subcategories stores the
+                  current subcategory's sales in a variable and counts the subcategories whose sales are higher, plus one.
+                  The rules are short. A name uses letters and digits, does not start with a digit, may start with a double
+                  underscore, takes no delimiters or spaces, and cannot be a reserved word or an existing table's name. A variable
+                  can refer to measures and to variables defined before it, a measure cannot refer to a variable defined outside its
+                  own expression, and a table variable's columns cannot be referenced as <code>TableName[ColumnName]</code>.
+                  <strong class="c-cyan">User-defined functions</strong> carry the same choice into reusable code. A function is
+                  declared with the FUNCTION keyword, needs compatibility level 1702 or higher, and is generally available in Power
+                  BI Desktop and the Power BI service as of the June 2026 release. Each parameter has a mode. A
+                  <code>val</code> parameter is evaluated once, before the function runs, and inherits the caller's row context and
+                  filter context, as a variable would; an <code>expr</code> parameter is evaluated inside the function, wherever and
+                  however often the function uses it, and inherits only the filter context, as a measure reference would. A function
+                  that wraps CALCULATE around a <code>val</code> parameter has the variable's trap. Functions cannot recurse or be
+                  overloaded, and object-level security on a measure does not carry over to a function that refers to it.
+                  <!-- fact: VAR stores the result of an expression as a named variable; after DAX calculates the values for a variable expression, those values don't change, even if the variable is referenced in another expression; the expression returns a scalar or table value; names support a-z, A-Z and 0-9, digits aren't valid as the first character, a double underscore prefix is allowed, delimiters, spaces, reserved keywords and names of existing tables aren't allowed; measures can't refer to variables defined outside the measure expression; variables can refer to measures and to previously defined variables; columns in table variables can't be referenced with TableName[ColumnName] syntax | source: Microsoft Learn, "VAR keyword (DAX)", updated 2026-07-08, fetched and read | checked: 2026-12 -->
+                  <!-- fact: storing the same period last year in a variable used twice lets the Sales YoY Growth % measure produce the correct result in about half the query time; a RETURN that outputs the variable simplifies debugging; variables are always evaluated outside the filters the RETURN expression applies, which achieves the same result as EARLIEST, and EARLIER and EARLIEST were difficult to understand and use; the Subcategory Sales Rank calculated column stores the current subcategory's sales in a variable and counts subcategories with higher sales, plus one | source: Microsoft Learn, "Use variables to improve your DAX formulas", updated 2021-08-25, fetched and read | checked: 2026-12 -->
+                  <!-- fact: DAX user-defined functions use the FUNCTION keyword, require database compatibility level 1702 or higher, and are generally available in Power BI Desktop and Power BI Service as of the June 2026 release; a val parameter is evaluated eagerly before entering the function body and inherits both the row context and the filter context of the caller, and an expr parameter is evaluated lazily within the function body, possibly multiple times, and inherits only the filter context; recursion and function overloading are not supported; object-level security does not transfer to functions | source: Microsoft Learn, "Use DAX user-defined functions", updated 2025-09-15, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <pre class="code-block"><span class="com">-- TotalSales is computed before CALCULATE runs, so the Blue filter changes nothing</span>
+Blue Sales Wrong =
+<span class="kw">VAR</span> TotalSales = <span class="fn">SUM</span> ( Sales[Sales Amount] )
+<span class="kw">RETURN</span> <span class="fn">CALCULATE</span> ( TotalSales, 'Product'[Color] = <span class="str">"Blue"</span> )
+
+<span class="com">-- The prior year computed once and used twice: the same result in about half the time</span>
+Sales YoY Growth % =
+<span class="kw">VAR</span> SalesPriorYear = <span class="fn">CALCULATE</span> ( [Sales], <span class="fn">PARALLELPERIOD</span> ( 'Date'[Date], <span class="num">-12</span>, MONTH ) )
+<span class="kw">RETURN</span> <span class="fn">DIVIDE</span> ( [Sales] - SalesPriorYear, SalesPriorYear )</pre>
+                  <table class="ref-table">
+                    <thead><tr><th>Where the value comes from</th><th>When it is evaluated</th><th>What a CALCULATE around its use changes</th></tr></thead>
+                    <tbody>
+                      <tr><td>A variable</td><td>Once, where it is defined</td><td>Nothing: it is already a value</td></tr>
+                      <tr><td>A measure reference</td><td>Each time it is used, in the context of that place</td><td>The filters, and in row context the row too, through context transition</td></tr>
+                      <tr><td>An expression written in place</td><td>Each time it is reached</td><td>The filters CALCULATE sets</td></tr>
+                      <tr><td>A function's <code>val</code> parameter</td><td>Once, before the function runs, in the caller's context</td><td>Nothing inside the function</td></tr>
+                      <tr><td>A function's <code>expr</code> parameter</td><td>Inside the function, wherever it is used</td><td>The filters the function sets</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">A variable holds a value; a measure reference holds a question.</strong> Put in a variable
+                    what must stay fixed, the outer row's sales in a rank or the prior year in a growth rate, and leave a measure
+                    reference wherever CALCULATE has to reach. The first row is the trap: an expression moved into a variable to tidy
+                    a formula changes what the formula means whenever a CALCULATE stands between the variable and its use.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Iterators</div>
+                <div class="concept-title">An Iterator's Table Decides the Grain, and a Measure Inside It Turns Each Row of That Table Into a Filter</div>
+                <div class="concept-desc">
+                  An <strong class="c-cyan">iterator</strong> takes a table and an expression and evaluates the expression once for
+                  each row of the table, in row context: SUMX, AVERAGEX, MINX, MAXX, COUNTX, PRODUCTX and RANKX among them, and
+                  FILTER, which returns the rows that pass. The table itself is evaluated in the filter context, so under a visual
+                  filtered to fiscal year 2020 an iterator over Sales sees only that year's rows. SUM is shorthand: Power BI converts
+                  it to SUMX over the column internally, with the same performance, so the X is not what costs; how many rows are
+                  iterated and what each one evaluates is. An iterator reaches beyond one column, multiplying quantity, unit price and
+                  one minus the discount on each line before summing, and reads a related table's column, the product's list
+                  price, through RELATED: Microsoft names SEARCH and LOOKUPVALUE as expensive inside an iterator over a large
+                  table, and RELATED as the faster way to the related row.
+                  The table decides the grain. AVERAGEX over Sales averages revenue per order line; AVERAGEX over the distinct sales
+                  order numbers, evaluating a Revenue measure for each, averages revenue per order, and the two differ whenever
+                  orders have more than one line. Both are correct, and only one answers a given question.
+                  A measure inside an iterator triggers <strong class="c-cyan">context transition</strong> for every row: the row's
+                  values become filters, and the measure is evaluated as if a visual had a cell for that row. That is how a total
+                  that is not a simple sum gets made. Microsoft's Sales Commission pays 15% of revenue in the United States and 10%
+                  elsewhere; written as revenue times a rate chosen when one country is visible, it returns BLANK on the total row,
+                  where several are. Iterated over the regions in the filter context, with CALCULATE turning each region into a
+                  filter, it returns a total that is the sum of each region's own commission. The cost is one evaluation per row, so
+                  iterate the smallest table that has the grain, the distinct regions, not the Sales rows behind them.
+                  <strong class="c-cyan">RANKX</strong> ranks the value of an expression among its values over a table. Over
+                  <code>ALL ( 'Product'[Product] )</code>, which clears the visual's filter on products, every product is ranked.
+                  The order is descending by default and ties skip: two products tied for tenth are followed by twelfth, and DENSE
+                  makes it eleventh. On the total row RANKX shows 1, because the total is ranked too and stands alone, and a
+                  HASONEVALUE guard returns BLANK there instead. A BLANK is ranked as zero, and since Decimal Number values are
+                  floating point, two values that look equal can compare unequal: rank a Fixed Decimal Number column, or round first.
+                  <!-- fact: iterator functions with an X suffix such as SUMX, COUNTX, MINX and MAXX are the equivalents of single-column summarization functions, and specialized iterators exist for filtering, ranking and semi-additive calculations; every iterator requires a table and an expression; Power BI internally converts SUM to SUMX, and both measures return the same result with the same performance; iterators evaluate the expression for each row using row context, and the table is evaluated in filter context, so a visual filtered by fiscal year FY2020 leaves only that year's sales rows; iterators over large tables with complex expressions can slow performance, SEARCH and LOOKUPVALUE can be expensive, and RELATED performs better; AVERAGEX over Sales averages revenue per order line, and AVERAGEX over VALUES('Sales Order'[Sales Order]) with [Revenue] averages per sales order; RANKX with ALL('Product'[Product]) ranks all products, ranks descending and skips ranks for ties by default, two products tied for tenth followed by twelfth, and DENSE assigns eleventh; the total row of the rank measure shows one, and an IF(HASONEVALUE('Product'[Product]), …) guard makes the total blank | source: Microsoft Learn training, "Use iterator functions", updated 2026-10-15, fetched and read | checked: 2026-12 -->
+                  <!-- fact: a Sales Commission measure, [Revenue] times IF(HASONEVALUE('Sales Territory'[Country]), IF(VALUES('Sales Territory'[Country]) = "United States", 0.15, 0.1)), returns BLANK on the total because multiple Country values are in filter context, and a value multiplied by BLANK is BLANK | source: Microsoft Learn training, "Examine filter context", updated 2025-06-12, fetched and read | checked: 2026-12 -->
+                  <!-- fact: SUMX over VALUES('Sales Territory'[Region]) with CALCULATE([Revenue] * IF(VALUES('Sales Territory'[Country]) = "United States", 0.15, 0.1)) produces a Sales Commission total for all regions, the iterator expression using CALCULATE to transition row context to filter context | source: Microsoft Learn training, "Perform context transition", updated 2025-06-12, fetched and read | checked: 2026-12 -->
+                  <!-- fact: RANKX treats an expression or value that evaluates to BLANK as 0 for numbers; Skip is the default for ties and Dense gives the next rank value; Decimal Number values are stored as IEEE 754 floating point numbers with inherent precision limits, so comparisons can return unexpected results, and changing the data type to Fixed Decimal Number or rounding with ROUND avoids them | source: Microsoft Learn, "RANKX function (DAX)", updated 2023-10-20, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <pre class="code-block"><span class="com">-- The same revenue, averaged per order line and per order: the iterator's table is the grain</span>
+Revenue Avg Order Line =
+<span class="fn">AVERAGEX</span> ( Sales, Sales[Order Quantity] * Sales[Unit Price] * ( <span class="num">1</span> - Sales[Unit Price Discount Pct] ) )
+Revenue Avg Order =
+<span class="fn">AVERAGEX</span> ( <span class="fn">VALUES</span> ( 'Sales Order'[Sales Order] ), [Revenue] )
+
+<span class="com">-- A total that adds each region's own rate, not one rate applied to the total</span>
+Sales Commission =
+<span class="fn">SUMX</span> (
+    <span class="fn">VALUES</span> ( 'Sales Territory'[Region] ),
+    <span class="fn">CALCULATE</span> ( [Revenue] * <span class="fn">IF</span> ( <span class="fn">VALUES</span> ( 'Sales Territory'[Country] ) = <span class="str">"United States"</span>, <span class="num">0.15</span>, <span class="num">0.1</span> ) )
+)</pre>
+                  <table class="ref-table">
+                    <thead><tr><th>Iterate over</th><th>One evaluation per</th><th>What it answers</th></tr></thead>
+                    <tbody>
+                      <tr><td>The fact table, Sales</td><td>Order line</td><td>Anything computed from a line's own columns: quantity times price times one minus the discount</td></tr>
+                      <tr><td><code>VALUES ( 'Sales Order'[Sales Order] )</code>, with a measure</td><td>Order</td><td>An average per order rather than per line</td></tr>
+                      <tr><td><code>VALUES ( 'Sales Territory'[Region] )</code>, with CALCULATE</td><td>Region</td><td>A total that adds up each region's own rule</td></tr>
+                      <tr><td><code>ALL ( 'Product'[Product] )</code>, inside RANKX</td><td>Product, every one of them</td><td>A rank that ignores the visual's own filter on products</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Choose the iterator's table before its expression.</strong> The table is the grain: the
+                    same revenue over the first row's table and the second's gives two averages, both correct, of which only one
+                    answers the question asked. The third row is the one a total gets wrong without, because a rate that depends on
+                    the row has no single value on the total row.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Window functions</div>
+                <div class="concept-title">OFFSET, INDEX and WINDOW Count Rows of Their Relation, Not Calendar Days, So a Three-Day Window Is Three Days With Sales</div>
+                <div class="concept-desc">
+                  DAX's <strong class="c-cyan">window functions</strong> find rows by position in a sorted, partitioned table,
+                  its <strong class="c-cyan">relation</strong>. OFFSET returns the row a given number of rows before or after the
+                  current one; INDEX returns the row at an absolute position, counted from the start or, when negative, from the
+                  end; WINDOW returns every row between two positions, each relative to the current row or absolute in the
+                  partition. RANK and ROWNUMBER return the current row's position: RANK lets ties share a rank, skipping by
+                  default or dense, and ROWNUMBER is unique and raises an error at run time when a tie cannot be broken. All five
+                  work in calculated columns, calculated tables, measures and visual calculations.
+                  The inversion is in the unit. A window is measured in rows of the relation, not in values of the column it is
+                  sorted by. Microsoft's three-day average price sorts a relation built from Sales by date, and the window of
+                  two rows back to the current one covers three days on which the product sold, not necessarily three
+                  consecutive calendar days: a product that sells every other day averages over five. A window over calendar
+                  days needs a relation with a row for every day. Left out, the relation defaults to ALLSELECTED of the columns
+                  named in ORDERBY and PARTITIONBY, so the slicers on the report page still shape it. The current row is found from the
+                  outer filter context; when the sort and partition columns cannot single out each row, DAX looks for more
+                  columns that can and raises an error if there are none, and MATCHBY names them, which a fact table with no key
+                  columns needs. A row that does not exist is not an error either: OFFSET past the edge of a partition, or INDEX
+                  at zero or beyond the end, returns an empty table, and RANK returns BLANK on total rows.
+                  A <strong class="c-cyan">visual calculation</strong> writes the same thing against the visual instead of the
+                  model, with shortcuts: PREVIOUS and NEXT for OFFSET, FIRST and LAST for INDEX, RUNNINGSUM, MOVINGAVERAGE and
+                  RANGE for WINDOW, and COLLAPSE and COLLAPSEALL for a percent of parent or of grand total. Its Axis parameter
+                  follows the visual's rows or columns and its Reset parameter restarts at a level of the hierarchy, where a
+                  measure has to name fields in PARTITIONBY. It works on the visual's aggregated data, so it often performs better
+                  than the equivalent measure, and it cannot reach the model: RELATED, RELATEDTABLE and USERELATIONSHIP are not
+                  available. It also stays on its visual. It cannot be reused in another visual, is left out of exported data,
+                  cannot be pinned to a dashboard or published to the web, and cannot be used as a dynamic format string.
+                  The functions are DAX's version of the window functions in SQL <span class="acro-exp">(Structured Query Language)</span>, covered in <span class="xref">Window Functions — Analytics Without Collapsing Rows</span>,
+                  where the default frame is a range of values and here the window is always a count of rows.
+                  <!-- fact: WINDOW returns multiple rows positioned within the given interval; from and to are relative (REL, the default) to the current row or absolute (ABS, 1-based, negative counting from the end of the partition); the relation, if omitted, defaults to ALLSELECTED() of all columns in orderBy and partitionBy; if orderBy and partitionBy cannot uniquely identify every row, WINDOW tries to find the least number of additional columns and returns an error if none can be found; an empty table is returned when the window is outside the partition; reset is available in visual calculations only; the 3-day Average Price example over SUMMARIZE(ALLSELECTED('Sales'), 'Date'[Date], 'Product'[Product]) ordered by date and partitioned by product consists of three days on which the product had sales, not necessarily three consecutive calendar days; the RunningSum example uses WINDOW(1, ABS, 0, REL, ALLSELECTED('Date'[Fiscal Year], 'Date'[Month Number Of Year]), PARTITIONBY('Date'[Fiscal Year])) and restarts for every fiscal year | source: Microsoft Learn, "WINDOW function (DAX)", updated 2026-07-08, fetched and read | checked: 2026-12 -->
+                  <!-- fact: OFFSET returns a single row positioned before or after the current row by a given delta; an empty table is returned if the delta shifts to a row that does not exist within the partition; a PreviousYearSales measure uses CALCULATE(SUM(FactInternetSales[SalesAmount]), OFFSET(-1, , ORDERBY(DimDate[CalendarYear]))); without MATCHBY the calculated column example over FactInternetSales returns an error because the table has no key columns | source: Microsoft Learn, "OFFSET function (DAX)", updated 2023-10-20, fetched and read | checked: 2026-12 -->
+                  <!-- fact: INDEX returns a row at an absolute 1-based position, negative positions counting from the last row, and returns an empty table when position is out of the boundary, zero or BLANK | source: Microsoft Learn, "INDEX function (DAX)", updated 2023-10-20, fetched and read | checked: 2026-12 -->
+                  <!-- fact: RANK handles ties with DENSE or SKIP, defaulting to SKIP, and returns a blank value for total rows; RANK, ROWNUMBER, INDEX and OFFSET apply to calculated columns, calculated tables, measures and visual calculations | source: Microsoft Learn, "RANK function (DAX)", updated 2023-10-20, fetched and read | checked: 2026-12 -->
+                  <!-- fact: ROWNUMBER returns the unique ranking for the current context; if the orderBy and partitionBy columns cannot uniquely identify every row and no additional columns can be found, an error is returned when a tie is detected at run time | source: Microsoft Learn, "ROWNUMBER function (DAX)", updated 2023-10-20, fetched and read | checked: 2026-12 -->
+                  <!-- fact: a visual calculation is a DAX calculation that runs on a visual instead of in the semantic model; it operates on aggregated data and often performs better than equivalent measures; USERELATIONSHIP, RELATED and RELATEDTABLE are not available; FIRST and LAST are shortcuts to INDEX(1) and INDEX(-1), PREVIOUS and NEXT to OFFSET(-1) and OFFSET(1), RUNNINGSUM, MOVINGAVERAGE and RANGE to WINDOW, and COLLAPSE and COLLAPSEALL evaluate at a higher level and at the total level of the axis; Axis and Reset reference the visual structure and are available only in visual calculations, and RUNNINGSUM([Sales Amount], HIGHESTPARENT) restarts for each year in a Year, Quarter, Month, Day hierarchy; visual calculations cannot be copied or reused across visuals, cannot be set or used as dynamic format strings, cannot be pinned to dashboards or used with Publish to web, and data exports exclude their results | source: Microsoft Learn, "Visual calculations overview", updated 2026-10-13, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <pre class="code-block"><span class="com">-- In the model: a running sum by month that restarts every fiscal year, in any visual</span>
+RunningSum =
+<span class="fn">SUMX</span> (
+    <span class="fn">WINDOW</span> (
+        <span class="num">1</span>, <span class="kw">ABS</span>, <span class="num">0</span>, <span class="kw">REL</span>,
+        <span class="fn">ALLSELECTED</span> ( 'Date'[Fiscal Year], 'Date'[Month Number Of Year] ),
+        <span class="fn">PARTITIONBY</span> ( 'Date'[Fiscal Year] )
+    ),
+    [Total Sales]
+)
+
+<span class="com">-- On one visual: the same sum as a visual calculation, restarting at the top level of its rows</span>
+Running sum = <span class="fn">RUNNINGSUM</span> ( [Sales Amount], <span class="kw">HIGHESTPARENT</span> )</pre>
+                  <table class="ref-table">
+                    <thead><tr><th>Function</th><th>Returns</th><th>The question it answers</th><th>Visual calculation shortcut</th></tr></thead>
+                    <tbody>
+                      <tr><td>OFFSET</td><td>One row, a number of rows before or after the current one</td><td>Previous year, next month</td><td>PREVIOUS, NEXT</td></tr>
+                      <tr><td>INDEX</td><td>One row at a fixed position, from the start or the end</td><td>Versus the first month, versus the last</td><td>FIRST, LAST</td></tr>
+                      <tr><td>WINDOW</td><td>Every row between two positions</td><td>Running sum, moving average</td><td>RUNNINGSUM, MOVINGAVERAGE, RANGE</td></tr>
+                      <tr><td>RANK</td><td>The current row's position, ties sharing it</td><td>Rank within a year</td><td>None; it works in a visual calculation as it is</td></tr>
+                      <tr><td>ROWNUMBER</td><td>A unique position, or an error on a tie it cannot break</td><td>A row number that must not repeat</td><td>None; it works in a visual calculation as it is</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Name the question's shape, then decide where the answer lives.</strong> One row away
+                    is the first row, one fixed row the second, a span the third. The shortcut in the last column is the better
+                    tool when the number belongs to one visual's layout; the function in a measure is the only one when another
+                    visual, an export or a dashboard tile has to show the same number, because a visual calculation stays on the
+                    visual it was written on.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Information functions and BLANK</div>
+                <div class="concept-title">A Total Row Is the Same Measure With Fewer Filters, So a Guard Has to Ask Which Level the Cell Is On, Not How Many Values It Sees</div>
+                <div class="concept-desc">
+                  A total in a table or matrix is not computed by adding the rows above it. It is the measure evaluated once more, in a
+                  cell whose filter context lacks the row's filter, which is why a commission rate chosen per country has no value
+                  there and a rank shows 1. A measure that has to behave differently on a total asks the filter context where it
+                  is, and DAX's <strong class="c-cyan">information functions</strong> are how it asks.
+                  <strong class="c-cyan">HASONEVALUE</strong> is TRUE when the filter context has narrowed a column to one
+                  distinct value, the same test as counting the rows of VALUES and comparing with one.
+                  <strong class="c-cyan">SELECTEDVALUE</strong> returns that one value, or an alternate result, BLANK unless one is
+                  given, when there are none or several. It is the same as IF, HASONEVALUE and VALUES nested, and Microsoft
+                  recommends it over that older pattern, whose guard existed because comparing VALUES to a single value raises an
+                  error when several rows come back. <strong class="c-cyan">ISINSCOPE</strong> asks something else: whether the
+                  column is the level of the hierarchy the current cell is grouped at.
+                  The difference shows on subtotals. Microsoft's percent-of-parent measure tests ISINSCOPE on Subcategory, then on
+                  Category, and divides by a different parent at each level, so the grand total reads 100% and each category its
+                  share of it. Written with HASONEVALUE instead, the first test also passes on a category's subtotal whenever
+                  that category has one subcategory left in the filter context, and that subtotal reads 100% instead of the
+                  category's share of the total, while its neighbors read correctly. That is the fingerprint of a guard that
+                  counted values when it meant to ask the level. <strong class="c-cyan">ISFILTERED</strong> answers a third
+                  question, whether a column or its table is filtered directly, and ISCROSSFILTERED also counts a filter that
+                  arrives from a related table. These functions are not supported in DirectQuery mode inside calculated columns
+                  or row-level security rules.
+                  The value to return when there is nothing meaningful is <strong class="c-cyan">BLANK</strong>, not zero. Report
+                  visuals drop a grouping whose measures are all BLANK, so a profit margin written as DIVIDE without an alternate
+                  result lists only the customers with sales. Given an alternate result of 0, or wrapped in IF and ISBLANK to
+                  return 0, the same measure turns a sparse calculation into a dense one: in Microsoft's example the table tries to
+                  show all 18,484 customers in the model, renders slowly and uses more memory than it needs, and the visual's Show
+                  items with no data option is there for the report that does want the empty rows. DIVIDE returns BLANK, or the
+                  alternate result, when the denominator is zero or BLANK, and tests the denominator faster than an IF; when the
+                  denominator is a constant, the / operator skips the test. ISERROR and IFERROR can degrade performance
+                  significantly, because they add storage engine scans, and most of the errors they catch come from unexpected
+                  BLANKs, zeros or data type conversions that Power Query or a DIVIDE removes at the cause.
+                  <!-- fact: ISINSCOPE returns TRUE when the specified column is the level in a hierarchy of levels; the example % of Parent measure is SWITCH(TRUE(), ISINSCOPE(DimProduct[Subcategory]), DIVIDE(SUM(Sales Amount), CALCULATE(SUM(Sales Amount), ALLSELECTED(DimProduct[Subcategory]))), ISINSCOPE(DimProduct[Category]), DIVIDE(SUM(Sales Amount), CALCULATE(SUM(Sales Amount), ALLSELECTED(DimProduct[Category]))), 1) * 100, returning 100.00 on the grand total and 0.28 for Accessories; the function is not supported in DirectQuery mode when used in calculated columns or row-level security rules | source: Microsoft Learn, "ISINSCOPE function (DAX)", updated 2023-10-20, fetched and read | checked: 2026-12 -->
+                  <!-- fact: HASONEVALUE returns TRUE when the context for columnName has been filtered down to one distinct value only; an equivalent expression is COUNTROWS(VALUES(columnName)) = 1 | source: Microsoft Learn, "HASONEVALUE function (DAX)", updated 2023-10-20, fetched and read | checked: 2026-12 -->
+                  <!-- fact: SELECTEDVALUE returns the value when the context for columnName has been filtered down to one distinct value only, otherwise alternateResult, which defaults to BLANK(); it is equivalent to IF(HASONEVALUE(columnName), VALUES(columnName), alternateResult) | source: Microsoft Learn, "SELECTEDVALUE function (DAX)", updated 2023-10-20, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the IF, HASONEVALUE and VALUES pattern is defensive because comparing a table of multiple rows to a scalar value results in an error; Microsoft recommends SELECTEDVALUE, which achieves the same outcome more efficiently | source: Microsoft Learn, "Use SELECTEDVALUE instead of VALUES", updated 2021-08-25, fetched and read | checked: 2026-12 -->
+                  <!-- fact: ISFILTERED returns TRUE when a column or a column of a table is filtered directly; a column or table is cross-filtered when a filter is applied to it, any column of its table, or any column of a related table, and ISCROSSFILTERED returns TRUE then | source: Microsoft Learn, "ISFILTERED function (DAX)", updated 2023-10-20, fetched and read | checked: 2026-12 -->
+                  <!-- fact: measures that convert BLANK to zero, with IF(ISBLANK([Sales]), 0, [Sales]) or DIVIDE([Profit], [Sales], 0), turn a sparse calculation into a dense one and force Power BI to use more memory; a table visual grouping by customer then attempts to display all 18,484 customers in the model; Microsoft recommends that measures return BLANK when a meaningful value cannot be returned, because report visuals by default eliminate groupings when summarizations are BLANK, and Show Items With No Data displays them when needed | source: Microsoft Learn, "Avoid converting BLANKs to values", updated 2021-08-25, fetched and read | checked: 2026-12 -->
+                  <!-- fact: DIVIDE returns BLANK when the denominator is zero or BLANK and no alternate result is passed; it is better optimized for testing the denominator than the IF function; Microsoft recommends DIVIDE when the denominator is an expression that could return zero or BLANK and the divide operator when the denominator is a constant | source: Microsoft Learn, "DIVIDE function vs. divide operator (/)", updated 2021-08-25, fetched and read | checked: 2026-12 -->
+                  <!-- fact: ISERROR and IFERROR can significantly degrade the performance of calculations because they increase the number of storage engine scans; most evaluation-time errors are due to unexpected BLANKs or zero values, or invalid data type conversion; Microsoft recommends avoiding them in favor of quality data loaded through Power Query, IF tests and error-tolerant functions such as DIVIDE | source: Microsoft Learn, "Appropriate use of error functions", updated 2021-08-25, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <pre class="code-block"><span class="com">-- Percent of parent, after Microsoft's ISINSCOPE example: a different parent at each level</span>
+% of Parent =
+<span class="fn">SWITCH</span> (
+    <span class="fn">TRUE</span> (),
+    <span class="fn">ISINSCOPE</span> ( DimProduct[Subcategory] ),
+        <span class="fn">DIVIDE</span> ( [Sales], <span class="fn">CALCULATE</span> ( [Sales], <span class="fn">ALLSELECTED</span> ( DimProduct[Subcategory] ) ) ),
+    <span class="fn">ISINSCOPE</span> ( DimProduct[Category] ),
+        <span class="fn">DIVIDE</span> ( [Sales], <span class="fn">CALCULATE</span> ( [Sales], <span class="fn">ALLSELECTED</span> ( DimProduct[Category] ) ) ),
+    <span class="num">1</span>
+)
+
+<span class="com">-- BLANK, not zero, where there is nothing to show: no alternate result</span>
+Profit Margin = <span class="fn">DIVIDE</span> ( [Profit], [Sales] )</pre>
+                  <table class="ref-table">
+                    <thead><tr><th>Function</th><th>The question it asks</th><th>On a total row</th><th>Reach for it when</th></tr></thead>
+                    <tbody>
+                      <tr><td>ISINSCOPE</td><td>Is this cell grouped at this column's level?</td><td>FALSE</td><td>The result changes by level: a percent of parent, a rank hidden on totals</td></tr>
+                      <tr><td>HASONEVALUE</td><td>Has the filter context left exactly one value of the column?</td><td>TRUE whenever a filter leaves one value</td><td>A calculation that means something only for one value</td></tr>
+                      <tr><td>SELECTEDVALUE</td><td>Which value, if only one is left?</td><td>The alternate result, unless a filter leaves one value</td><td>A title or a rule that reads one selection; it replaces IF, HASONEVALUE and VALUES nested</td></tr>
+                      <tr><td>ISFILTERED, ISCROSSFILTERED</td><td>Is the column filtered directly, or also through a relationship?</td><td>Whatever the filters on the report make it</td><td>A measure that behaves differently once a reader has filtered</td></tr>
+                      <tr><td>DIVIDE</td><td>Is the denominator zero or BLANK?</td><td>Not a guard on totals</td><td>Every ratio whose denominator is an expression, with no alternate result</td></tr>
+                      <tr><td>IFERROR, ISERROR</td><td>Did the expression raise an error?</td><td>Not a guard on totals</td><td>Rarely: they add storage engine scans, and the error usually has a cause to remove</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Guard by scope, not by count.</strong> The first row is the test for a subtotal, because
+                    only it asks which level the cell is on; the second and third ask how many values the filters left, and a
+                    slicer can leave one on a total row. Every ratio gets the fifth row with no alternate result, because BLANK,
+                    not zero, is what lets a visual leave out the rows with nothing to show, and the last row is the one to remove
+                    from a model that has it.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- ── TOPIC: AZURE-NATIVE IAC ─────────────────────────────────── -->
           <div class="topic" data-reviewed="2026-09">
             <div class="topic-header">
