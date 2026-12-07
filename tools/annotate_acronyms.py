@@ -121,8 +121,15 @@ def build_pattern(terms):
     # The trailing lookahead also rejects hyphen/slash compounds — SHA-256,
     # OS-native, DNS/NTP — where a bracket in the middle would read badly. Those
     # occurrences are simply passed over; a later plain mention still gets one.
+    #
+    # A dot inside a name is the same case, and for a long time it was not
+    # treated as one. Three expansions sat in front of a dot: `NTDS.dit` and
+    # `initrd.img`, file names a reader copies, and DAX's `VAR.S`, where the
+    # bracket said *Value-Added Reseller* in the middle of a variance function.
+    # A dot followed by a letter or digit is part of the name; a full stop ends a
+    # sentence and is followed by a space or by nothing, so it still takes one.
     return re.compile(
-        r"(?<![A-Za-z0-9_&/-])(" + alt + r")s?(?![A-Za-z0-9_])(?![-/][A-Za-z0-9])"
+        r"(?<![A-Za-z0-9_&/-])(" + alt + r")s?(?![A-Za-z0-9_])(?![-/.][A-Za-z0-9])"
     )
 
 
@@ -362,6 +369,18 @@ EDGE_FIXTURES = [
      '<div class="topic"><p>A Ticket Granting Ticket is issued.</p></div>', 1),
 ]
 
+# A dotted name is one name. Each case is (name, html, expected annotations).
+DOTTED_FIXTURES = [
+    ("a dot inside a name is passed over, as a hyphen is",
+     '<div class="topic"><p>Copy the TGT.dat file.</p></div>', 0),
+    ("a full stop still takes the expansion",
+     '<div class="topic"><p>The service issues a TGT. It lives ten hours.</p></div>', 1),
+    ("and so does the end of the text",
+     '<div class="topic"><p>The service issues a TGT.</p></div>', 1),
+    ("the dotted name is passed over, and a later plain mention gets it",
+     '<div class="topic"><p>Copy TGT.dat, which holds a TGT.</p></div>', 1),
+]
+
 
 def self_test():
     """The window must not move when only the markup around it does."""
@@ -374,7 +393,7 @@ def self_test():
         ok = got == want
         failures += not ok
         print(f"  {'ok  ' if ok else 'FAIL'} {name}  (added={got}, expected={want})")
-    for name, html_in, want in EDGE_FIXTURES:
+    for name, html_in, want in EDGE_FIXTURES + DOTTED_FIXTURES:
         _, got = annotate(html_in, terms, pattern, alternates)
         ok = got == want
         failures += not ok
@@ -387,7 +406,8 @@ def self_test():
         ok = got[0] == got[1]
         failures += not ok
         print(f"  {'ok  ' if ok else 'FAIL'} {name}  (plain={got[0]}, dense={got[1]})")
-    total = len(DENSITY_FIXTURES) + len(ALTERNATE_FIXTURES) + len(EDGE_FIXTURES)
+    total = (len(DENSITY_FIXTURES) + len(ALTERNATE_FIXTURES) + len(EDGE_FIXTURES)
+             + len(DOTTED_FIXTURES))
     print(f"\nself-test: {total} fixtures, {failures} failure(s).")
     return 1 if failures else 0
 
