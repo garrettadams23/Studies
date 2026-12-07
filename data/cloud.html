@@ -14072,6 +14072,371 @@ Parameter = {
             </div>
           </div>
 
+          <!-- ── TOPIC: DATE TABLES AND TIME INTELLIGENCE IN POWER BI ─────────────────────── -->
+          <div class="topic" data-reviewed="2026-12">
+            <div class="topic-header">
+              <span class="topic-icon">📅</span>
+              <span class="topic-name">Date Tables &amp; Time Intelligence in Power BI <span class="acro-exp">(Business Intelligence)</span> — Mark as Date Table, Auto Date/Time, Calendar-Based Time Intelligence, Semi-Additive Measures, Quick Measures, Statistical Functions &amp; Column Properties</span>
+              <span class="topic-badge">Azure • Data</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+
+              <div class="concept-card">
+                <div class="concept-label">Date table</div>
+                <div class="concept-title">A Date Table Has One Row per Date, No Missing Days and Whole Years, and Classic Time Intelligence Needs It Marked</div>
+                <div class="concept-desc">
+                  A <strong class="c-cyan">date table</strong> stores one row per date, and it is the table most reports filter
+                  and summarize by: years, quarters, months. Microsoft's design guidance lists what makes one. Its date column
+                  is of type date or date/time, its values are unique, never blank and without a missing day, and it spans
+                  whole years, which need not be calendar years. A source with a date dimension, as a data warehouse
+                  usually has, should supply it, so the organization keeps one definition of time, and a
+                  DirectQuery model whose source has none should have one added at the source. Otherwise the table is
+                  generated, in Power Query or in DAX. CALENDAR takes a start date and an end date; CALENDARAUTO reads the
+                  earliest and latest dates the model holds outside calculated columns and tables, and widens them to whole
+                  years ending in the month its one argument names, December when it is left out. A second copy for a
+                  <strong class="c-cyan">role-playing</strong> date, a ship date beside an order date, is a calculated table
+                  whose expression is the first table's name. Microsoft suggests building the configured date table into a
+                  Power BI Desktop template and sharing it with every modeler.
+                  <strong class="c-cyan">Mark as date table</strong>, on the table's right-click menu or the Table tools
+                  ribbon, tells the model which table and which column hold its dates. Desktop then checks the column: unique
+                  values, no nulls, contiguous dates from the first to the last, and, for a Date/Time column, the same time of
+                  day on every value. Marking removes the hidden tables that auto date/time built, and any visual or DAX
+                  expression written against them stops returning what it did. Microsoft's pages say marking is required for
+                  the Classic time intelligence functions, for relationships on a column that is not a date, such as a
+                  whole-number key written 20241231, and for advanced date filters in Excel PivotTables built on Power BI data;
+                  with the calendar-based time intelligence it now recommends, marking is needed only in specific
+                  circumstances. The relationships themselves, and the inactive one a role-playing date needs, belong to the topic on
+                  semantic model relationships, linked below.
+                  <!-- fact: a date table stores one row per date and supports filtering and summarizing by periods; DAX time intelligence needs at least one date table, whose date column is of type date or date/time, holds unique values, no BLANKs and no missing dates, and spans full years that need not be calendar years; it must be marked as a date table for Classic time intelligence but not for the recommended Calendar-based time intelligence except in specific circumstances; techniques are Auto date/time, connecting with Power Query to an existing date dimension, generating with Power Query or with DAX CALENDAR or CALENDARAUTO, and cloning with DAX, as Ship Date = 'Date' for a role-playing dimension; a DirectQuery model whose source lacks a date table should have one added to the source; a Power BI Desktop template with a fully configured date table should be shared with every modeler | source: Microsoft Learn, "Design guidance for date tables in Power BI Desktop", updated 2024-12-30, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Mark as date table is on the table's right-click menu and the Table tools ribbon; Desktop validates that the column contains unique values, no null values and contiguous date values, and for Date/Time the same timestamp across each value; marking removes the built-in automatically created date tables and visuals or DAX expressions based on them no longer work properly; marking is required for Classic time intelligence functions, for relationships on columns of a type other than Datetime such as whole-number surrogate keys formatted yyyymmdd like 20241231, and for advanced date filters in Excel PivotTables or PivotCharts based on Power BI data; it is not needed with the recommended Calendar-based time intelligence unless in specific circumstances | source: Microsoft Learn, "Set and use date tables in Power BI Desktop", updated 2025-09-15, fetched and read | checked: 2026-12 -->
+                  <!-- fact: CALENDARAUTO returns a single Date column of contiguous dates; MinDate and MaxDate are the earliest and latest dates in the model not in a calculated column or calculated table, and the range runs from the start of the fiscal year of MinDate to the end of the fiscal year of MaxDate; fiscal_year_end_month is an integer from 1 to 12, defaulting to 12; with model dates from July 1, 2018 to June 30, 2019, CALENDARAUTO() returns January 1, 2018 to December 31, 2019 and CALENDARAUTO(3) returns April 1, 2018 to March 31, 2020 | source: Microsoft Learn, "CALENDARAUTO", updated 2023-10-20, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <pre class="code-block"><span class="com">-- Microsoft's calculated date table, cut to five columns, and a second copy for ship dates</span>
+Date =
+<span class="fn">ADDCOLUMNS</span> (
+    <span class="fn">CALENDAR</span> ( <span class="fn">DATE</span> ( <span class="num">2010</span>, <span class="num">1</span>, <span class="num">1</span> ), <span class="fn">DATE</span> ( <span class="num">2030</span>, <span class="num">12</span>, <span class="num">31</span> ) ),
+    <span class="str">"Year"</span>, <span class="fn">YEAR</span> ( [Date] ),
+    <span class="str">"Month Number"</span>, <span class="fn">MONTH</span> ( [Date] ),
+    <span class="str">"Month Name"</span>, <span class="fn">FORMAT</span> ( [Date], <span class="str">"MMMM"</span> ),
+    <span class="str">"Quarter"</span>, <span class="str">"Q"</span> &amp; <span class="fn">FORMAT</span> ( [Date], <span class="str">"Q"</span> )
+)
+Ship Date = <span class="str">'Date'</span>
+<span class="com">-- CALENDARAUTO ( 6 ) reads the model's own dates instead and returns whole years ending in June</span></pre>
+                  <table class="ref-table">
+                    <thead><tr><th>Where the date table comes from</th><th>When Microsoft points to it</th></tr></thead>
+                    <tbody>
+                      <tr><td>A date dimension in the source, through Power Query</td><td>Whenever the source has one, a data warehouse above all; for DirectQuery, add one to the source</td></tr>
+                      <tr><td>Generated in Power Query</td><td>No source table, and one shared definition wanted, for example from a dataflow</td></tr>
+                      <tr><td>CALENDAR or CALENDARAUTO in DAX</td><td>No source table; CALENDARAUTO returns whole years of the model's own dates</td></tr>
+                      <tr><td>A calculated table naming another, Ship Date = 'Date'</td><td>A second, role-playing date</td></tr>
+                      <tr><td>Auto date/time</td><td>Simple models, ad hoc work and exploration only</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Build one date table, mark it, and start every model from it.</strong> A template carrying a configured date table gives every modeler the same years, months and fiscal calendar, and marking it is what Classic time intelligence and an integer date key both require.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Auto date/time</div>
+                <div class="concept-title">Auto Date/Time Builds a Hidden Table for Every Date Column, and Microsoft Advises Turning It Off Once the Model Has Its Own</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Auto date/time</strong> is a data load option. With it on, Power BI Desktop creates
+                  a hidden table for each date column in an Import table whose type is date or date/time and which is not the
+                  many side of a relationship. Each is a calculated table built with CALENDAR, holding Date and six calculated
+                  columns, Day, MonthNo, Month, QuarterNo, Quarter and Year, and related to the column it serves; it covers
+                  whole calendar years, so dates from March 20, 2016 to October 23, 2019 make 1,461 rows. It carries a Date
+                  Hierarchy of Year, Quarter, Month and Day, which is what a report author sees in place of the column. The
+                  tables are hidden even from modelers, missing from the Fields pane, Model view and Table view, and DAX
+                  cannot name them: Desktop accepts Sales[OrderDate].[Date], which is not correct DAX and which it rewrites
+                  internally to the hidden column.
+                  Microsoft's guidance lists what that costs. The option applies to all date columns or to none. Its years
+                  are calendar years and cannot be changed, and no week or other period can be added. Its Quarter, Month and
+                  Day values do not carry the year, so a visual of months without the year adds up every January there is.
+                  Each date column filters only its own table, so a single date filter cannot reach both sales and budget.
+                  Every hidden table adds to the model's size and its refresh time, and none of them can be used from Analyze
+                  in Excel, from paginated reports' Analysis Services query designers or from report tools other than Power
+                  BI. It is set globally, for new files, and for the current file, and both are on in a new installation;
+                  turning it off for the current file removes the tables. The advice is to keep it only for calendar periods
+                  and simple models, ad hoc work or exploration, and otherwise to turn the global option off.
+                  <!-- fact: Auto date/time is a data load option that creates a hidden auto date/time table for each date column when the table storage mode is Import, the column type is date or date/time and the column is not the many side of a relationship; each is a calculated table using CALENDAR with six calculated columns Day, MonthNo, Month, QuarterNo, Quarter and Year, related to the model date column, containing full calendar years, so March 20, 2016 to October 23, 2019 gives 1,461 rows; it defines a Date Hierarchy of Year, Quarter, Month and Day; the tables are permanently hidden, absent from the Fields pane, Model view and Table view, and cannot be referenced directly by DAX; Desktop accepts COUNT(Sales[OrderDate].[Date]), which is not correct DAX syntax and is transposed internally; the option is set globally for new files and for the current file, both default to on for a new installation, and turning it off for the current file removes the tables | source: Microsoft Learn, "Apply auto date/time in Power BI Desktop", updated 2025-02-28, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Auto date/time applies to all date columns in Import tables not on the many side of a relationship and cannot be set per column; it uses calendar periods only and cannot be customized or extended with weeks; Quarter, Month and Day values do not include the year, so grouping by month without year summarizes across all years; each date column gets its own hidden table, so one time filter cannot propagate to several tables such as sales and sales budget; each table increases model size and refresh time; it cannot be used with Analyze in Excel, paginated report Analysis Services query designers or non-Power BI report designers; keep it only for calendar periods and simplistic requirements, ad hoc models or exploration, otherwise use a date dimension or CALENDAR or CALENDARAUTO, and disable the global option | source: Microsoft Learn, "Auto date/time guidance in Power BI Desktop", updated 2025-12-11, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Auto date/time</th><th>A date table of your own</th></tr></thead>
+                    <tbody>
+                      <tr><td>One hidden table per date column, each adding size and refresh time</td><td>One table, related to every fact table that needs it</td></tr>
+                      <tr><td>Calendar years only, no weeks, no fiscal year</td><td>Any columns the business uses, fiscal years and weeks included</td></tr>
+                      <tr><td>Filters only the table its column is in</td><td>One date slicer filters sales and budget together</td></tr>
+                      <tr><td>Hidden from DAX, Analyze in Excel and other report tools</td><td>A table like any other, visible to every tool</td></tr>
+                      <tr><td>Nothing to build</td><td>Built once, then copied from a template</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Turn the global option off, and give each model a date table.</strong> The hidden tables cost size and refresh time for every date column, and the first time a report needs a fiscal year, a week or one filter across two fact tables, they cannot supply it.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Classic time intelligence</div>
+                <div class="concept-title">Classic Time Intelligence Reads a Marked Date Column: Year to Date, the Same Period Last Year, Shifts and Rolling Windows</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Classic time intelligence</strong> is the set of DAX functions that take a date
+                  column and return a set of dates for CALCULATE to filter by, or the total over those dates. It needs a date
+                  table set as one, with no missing date between the first and the last, or it returns an error; it assumes a
+                  Gregorian calendar or a shifted one, such as a fiscal year starting on July 1; it has no week-based
+                  calculations; and in specific cases it performs poorly.
+                  <strong class="c-cyan">TOTALYTD</strong> returns the year-to-date total of an expression, and DATESYTD the
+                  year-to-date dates. Both take an optional year-end date, a string such as "6/30" for a fiscal year end of
+                  June 30, read in the locale of the client where the workbook was created and without its year;
+                  TOTALQTD and TOTALMTD do the same for quarters and months. <strong class="c-cyan">SAMEPERIODLASTYEAR</strong>
+                  returns the dates in context moved back one year, the same set DATEADD with −1 and YEAR returns. DATEADD
+                  moves dates by a number of years, quarters, months or days, forward for a positive number and back for a
+                  negative one. PARALLELPERIOD moves the first and last dates and then fills out any partial month, quarter
+                  or year, so with a few months of this year selected it returns the whole of last year. DATESINPERIOD starts
+                  at a date and runs a number of intervals from it, which makes rolling windows. None of these may be used
+                  in a calculated column or a row-level security rule in DirectQuery mode. Microsoft also advises against the
+                  alternative of adding offset columns to the date table, which inflates the model. How CALCULATE applies
+                  the dates these functions return is the subject of
+                  <span class="xref">DAX — Row and Filter Context, CALCULATE, Variables, Iterators, Window Functions &amp; Information Functions</span>.
+                  <!-- fact: Classic time intelligence requires a date table set as one; the date column must have no missing dates between first and last or an error is thrown; it is optimized for Gregorian or shifted Gregorian calendars such as fiscal years starting July 1, provides no week-based calculations, and performs poorly in specific scenarios; Microsoft advises against alternative techniques that add offset columns to date tables except for specific use cases, because they inflate models | source: Microsoft Learn, "Implement time-based calculations in Power BI", updated 2025-09-15, fetched and read | checked: 2026-12 -->
+                  <!-- fact: TOTALYTD(expression, dates or calendar, filter, year_end_date) evaluates the year-to-date value; year_end_date is an optional string literal defaulting to December 31, in the locale of the client where the workbook was created, its year ignored, and "6/30" sets a fiscal year end in an EN-US locale; the function is not supported in DirectQuery mode in calculated columns or RLS rules | source: Microsoft Learn, "TOTALYTD", updated 2023-10-20, fetched and read | checked: 2026-12 -->
+                  <!-- fact: DATESYTD returns a table of the year-to-date dates in the current context, with an optional year_end_date permitted only with the date column syntax | source: Microsoft Learn, "DATESYTD", updated 2023-10-20, fetched and read | checked: 2026-12 -->
+                  <!-- fact: SAMEPERIODLASTYEAR returns the dates in the current context shifted one year back, the same dates as DATEADD(dates, -1, year) | source: Microsoft Learn, "SAMEPERIODLASTYEAR", updated 2023-10-20, fetched and read | checked: 2026-12 -->
+                  <!-- fact: DATEADD shifts dates forward for a positive number_of_intervals and back for a negative one, by year, quarter, month or day, with week only for a calendar reference; extension and truncation parameters apply only with a calendar reference | source: Microsoft Learn, "DATEADD", updated 2023-10-20, fetched and read | checked: 2026-12 -->
+                  <!-- fact: PARALLELPERIOD shifts the first and last dates of the current set by the intervals and returns all contiguous dates between them, filling out any partial month, quarter or year to the complete interval | source: Microsoft Learn, "PARALLELPERIOD", updated 2023-10-20, fetched and read | checked: 2026-12 -->
+                  <!-- fact: DATESINPERIOD returns the dates beginning at a start date and continuing for a number and type of intervals, suited to pass as a filter to CALCULATE, with an optional endbehavior parameter | source: Microsoft Learn, "DATESINPERIOD", updated 2026-06-29, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <pre class="code-block"><span class="com">-- Year to date, with a fiscal year ending on June 30, written in an en-US locale</span>
+Sales YTD = <span class="fn">TOTALYTD</span> ( [Sales], <span class="str">'Date'</span>[Date], <span class="str">"6/30"</span> )
+
+<span class="com">-- The same dates one year earlier; DATEADD ( 'Date'[Date], -1, YEAR ) returns the same set</span>
+Sales PY = <span class="fn">CALCULATE</span> ( [Sales], <span class="fn">SAMEPERIODLASTYEAR</span> ( <span class="str">'Date'</span>[Date] ) )
+
+<span class="com">-- The whole previous year, however little of this year is selected</span>
+Sales Full PY = <span class="fn">CALCULATE</span> ( [Sales], <span class="fn">PARALLELPERIOD</span> ( <span class="str">'Date'</span>[Date], <span class="num">-1</span>, <span class="kw">YEAR</span> ) )
+
+<span class="com">-- A rolling twelve months, ending on the last date in context</span>
+Sales 12M = <span class="fn">CALCULATE</span> ( [Sales], <span class="fn">DATESINPERIOD</span> ( <span class="str">'Date'</span>[Date], <span class="fn">MAX</span> ( <span class="str">'Date'</span>[Date] ), <span class="num">-12</span>, <span class="kw">MONTH</span> ) )</pre>
+                  <table class="ref-table">
+                    <thead><tr><th>Function</th><th>Returns</th><th>With March to May of this year selected</th></tr></thead>
+                    <tbody>
+                      <tr><td>TOTALYTD, DATESYTD</td><td>The total, or the dates, from the start of the year</td><td>January 1 to May 31</td></tr>
+                      <tr><td>SAMEPERIODLASTYEAR</td><td>The same dates a year earlier</td><td>March to May of last year</td></tr>
+                      <tr><td>DATEADD, −1, QUARTER</td><td>The dates moved by any number of intervals</td><td>December to February</td></tr>
+                      <tr><td>PARALLELPERIOD, −1, YEAR</td><td>The shifted period, filled out to whole intervals</td><td>All of last year</td></tr>
+                      <tr><td>DATESINPERIOD, −12, MONTH</td><td>A run of intervals from one date</td><td>The twelve months before the last date</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Write the shift in a measure, against the marked date table.</strong> One TOTALYTD or SAMEPERIODLASTYEAR serves every visual, where offset columns in the date table inflate the model, and the year-end string is the one place a fiscal year needs stating.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Calendar-based time intelligence</div>
+                <div class="concept-title">Calendar-Based Time Intelligence Names a Calendar Defined on a Table, Handles Any Calendar and Weeks, and Is Still a Preview</div>
+                <div class="concept-desc">
+                  Microsoft now recommends <strong class="c-cyan">calendar-based time intelligence</strong>, a preview, for
+                  the best performance and the most flexibility, at a higher cost to set up. A calendar is metadata on a
+                  table saying which of its columns represent which units of time, and a time intelligence function names the
+                  calendar where it named a date column: TOTALYTD with [Sales] and 'Fiscal Calendar'. Because the calendar
+                  says how time is divided, it can be Gregorian, shifted Gregorian, a retail 4-4-5, 4-5-4 or 5-4-4 calendar,
+                  a 13-month calendar or a lunar one; the dates may be sparse, so a store closed at weekends needs no row for
+                  Saturday; it adds week-based functions, such as TOTALWTD for week-to-date totals; and some calculations run
+                  faster than their classic forms.
+                  It is turned on under File, Options and settings, Options, Preview features, Enhanced DAX Time
+                  Intelligence, and Desktop must then be restarted. Calendar options, on the table's right-click menu or the Table tools
+                  ribbon, creates, edits and deletes calendars and holds Mark as date table; TMDL view and external tools can
+                  define them too. A calendar assigns columns to categories, each with one primary column and any number of
+                  associated ones: Year, Quarter, Month, Week and Date are complete, identifying a period alone, while
+                  categories such as Month of Year and Day of Week are partial and need a complete one beside them. Real-time
+                  checks, among them a unique calendar name and periods that can be identified, must pass before a calendar
+                  saves; offline checks, run with Validate data, look for blanks and for the one-to-many steps between
+                  levels.
+                  DATEADD and SAMEPERIODLASTYEAR shift sideways only; every other function can shift up a level, and clears
+                  filters on columns the calendar tags as time-related. The preview has limits: no calendars authored in the
+                  service, none with live connections or composite models, auto date/time not to be mixed with custom
+                  calendars, row-level security on a fact table that defines a calendar giving unexpected results, fewer than
+                  200 columns in the table, and no nesting of these functions.
+                  <!-- fact: Microsoft recommends calendar-based time intelligence (preview) for the best performance and highest flexibility; its comparison rates auto-date/time virtually zero setup, hard management and low flexibility, classic time intelligence medium setup, easy management and low flexibility, and calendar-based high setup, medium management and high flexibility; calendars are metadata definitions added to a table indicating which columns represent which attributes of time, one or more per table, referenced in functions such as TOTALYTD ( [Sales], 'Fiscal Calendar' ); benefits are any calendar including Gregorian, shifted Gregorian, retail 445, 454 and 544, 13-month and lunar, sparse dates, week-based calculations such as TOTALWTD for week-to-date totals, and performance improvements; it is enabled with the Enhanced DAX Time Intelligence preview feature under File, Options and settings, Options, Preview features, then a restart; Calendar options on the table's right-click menu or the Table tools ribbon creates, edits and deletes calendars and offers Mark as date table, and TMDL or external tools can define them; each category has a primary column and zero or more associated columns; Year, Quarter, Month, Week and Date are complete categories and Quarter of Year, Month of Year, Week of Year, Day of Week and others are partial; real-time validations (unique calendar name, single association, period uniqueness, consistent categorization) must be fixed to save, and offline validations run with Validate data; DATEADD and SAMEPERIODLASTYEAR allow only lateral shifts while all other functions allow hierarchical shifts and clear context on time-related columns; considerations: RLS on a fact table that defines a calendar can give unexpected results, calendars cannot be authored in the Power BI service, auto date/time should not be used with custom calendars, calendars cannot be used with live connected or composite models, the table must have fewer than 200 columns, and calendar time intelligence functions cannot be nested | source: Microsoft Learn, "Implement time-based calculations in Power BI", updated 2025-09-15, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <pre class="code-block"><span class="com">-- With the preview on, the calendar's name stands where a date column stood</span>
+Sales YTD Fiscal = <span class="fn">TOTALYTD</span> ( [Sales], <span class="str">'Fiscal Calendar'</span> )
+Quantity WTD = <span class="fn">TOTALWTD</span> ( [Total Quantity], <span class="str">'ISO-454'</span> )
+
+<span class="com">-- Nesting is not supported; Microsoft's form of the same request</span>
+Day Before Last Month = <span class="fn">CALCULATETABLE</span> ( <span class="fn">PREVIOUSDAY</span> ( <span class="str">'Calendar'</span> ), <span class="fn">PREVIOUSMONTH</span> ( <span class="str">'Calendar'</span> ) )</pre>
+                  <table class="ref-table">
+                    <thead><tr><th>Tool</th><th>Setup</th><th>Management</th><th>Flexibility</th><th>Microsoft's note</th></tr></thead>
+                    <tbody>
+                      <tr><td>Auto date/time</td><td>Virtually none</td><td>Hard</td><td>Low</td><td>A hidden table per date column enlarges the model</td></tr>
+                      <tr><td>Classic time intelligence</td><td>Medium</td><td>Easy</td><td>Low</td><td>A marked date table; Gregorian or shifted Gregorian only</td></tr>
+                      <tr><td>Calendar-based time intelligence</td><td>High</td><td>Medium</td><td>High</td><td>Any calendar, weeks, sparse dates; a preview</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Use calendars where the calendar is not Gregorian or weeks matter, and test before production.</strong> A retail or 13-month year has no classic answer, but the feature is a preview with no service authoring and no composite models, so a model that must ship today keeps a marked date table beside it.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Semi-additive measures</div>
+                <div class="concept-title">A Balance Adds Up Across Products but Not Across Days, So a Semi-Additive Measure Reads One Date per Period</div>
+                <div class="concept-desc">
+                  Some facts are <strong class="c-cyan">snapshots</strong>: an inventory level or an account balance, loaded
+                  for each date. Microsoft's time intelligence module puts the rule plainly: such values can be summarized
+                  across any dimension except date. Stock in two product categories adds up; yesterday's stock and today's
+                  do not. PL-300 calls a measure that follows the rule a <strong class="c-cyan">semi-additive
+                  measure</strong>, and the module calls its subject snapshot calculations. Its example sets the trap first: a
+                  UnitsBalance column whose default summarization is Sum, dropped into a matrix by month, adds thirty daily
+                  balances together. The measure it writes instead sums UnitsBalance on one date, the last date of each
+                  period, with LASTDATE inside CALCULATE. That returns a blank for the current month, because its last date
+                  has no row yet, and the same happens wherever balances are not recorded at weekends.
+                  <strong class="c-cyan">LASTNONBLANK</strong> fixes it: it walks the dates in context from the latest back
+                  and returns the last one for which an expression is not blank, and since it evaluates that expression row
+                  by row, the expression needs CALCULATE to see each date as a filter. LASTNONBLANKVALUE returns the value
+                  itself rather than the date, with the column added to the filter context. CLOSINGBALANCEMONTH evaluates an
+                  expression at the last date of the month in context and OPENINGBALANCEMONTH at the end of the month before,
+                  with WEEK, QUARTER and YEAR forms of each, and all of them take a calendar as well as a date column. The
+                  module ends by hiding the UnitsBalance column, so that it cannot be summed again.
+                  <!-- fact: fact data is sometimes stored as snapshots in time, such as inventory stock levels or account balances, loaded periodically; snapshot values can be summarized across any dimension except date; adding UnitsBalance with default summarization Sum to a matrix is how not to summarize a snapshot; Stock on Hand = CALCULATE(SUM(Inventory[UnitsBalance]), LASTDATE('Date'[Date])) returns BLANK for June 2020 because no record exists for the last date, and balances may also be missing on weekends; LASTNONBLANK iterates the dates in descending order and returns the last date producing a non-BLANK result, and because it evaluates its expression in row context CALCULATE is needed; the UnitsBalance column is then hidden to prevent inappropriate summarizing | source: Microsoft Learn, "Additional time intelligence calculations", updated 2025-06-12, fetched and read | checked: 2026-12 -->
+                  <!-- fact: CLOSINGBALANCEMONTH evaluates the expression at the last date of the month in the current context, taking dates or a calendar and an optional filter, and is not supported in DirectQuery mode in calculated columns or RLS rules | source: Microsoft Learn, "CLOSINGBALANCEMONTH", updated 2023-10-20, fetched and read | checked: 2026-12 -->
+                  <!-- fact: OPENINGBALANCEMONTH evaluates the expression at the date corresponding to the end of the previous month in the current context, taking dates or a calendar | source: Microsoft Learn, "OPENINGBALANCEMONTH", updated 2023-10-20, fetched and read | checked: 2026-12 -->
+                  <!-- fact: LASTNONBLANK returns the last value in the column, filtered by the current context, where the expression is not blank, as a one-row, one-column table | source: Microsoft Learn, "LASTNONBLANK", updated 2023-10-20, fetched and read | checked: 2026-12 -->
+                  <!-- fact: LASTNONBLANKVALUE evaluates an expression filtered by the sorted values of a column and returns the last non-blank value of the expression; unlike LASTNONBLANK, the column is added to the filter context for the evaluation | source: Microsoft Learn, "LASTNONBLANKVALUE", updated 2023-10-20, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <pre class="code-block"><span class="com">-- Microsoft's module: the balance on the last date in each period that has one</span>
+Stock on Hand =
+<span class="fn">CALCULATE</span> (
+    <span class="fn">SUM</span> ( Inventory[UnitsBalance] ),
+    <span class="fn">LASTNONBLANK</span> ( <span class="str">'Date'</span>[Date], <span class="fn">CALCULATE</span> ( <span class="fn">SUM</span> ( Inventory[UnitsBalance] ) ) )
+)
+
+<span class="com">-- The balance at the end of the month in context, and at the end of the month before</span>
+Closing Stock = <span class="fn">CLOSINGBALANCEMONTH</span> ( <span class="fn">SUM</span> ( Inventory[UnitsBalance] ), <span class="str">'Date'</span>[Date] )
+Opening Stock = <span class="fn">OPENINGBALANCEMONTH</span> ( <span class="fn">SUM</span> ( Inventory[UnitsBalance] ), <span class="str">'Date'</span>[Date] )</pre>
+                  <table class="ref-table">
+                    <thead><tr><th>Function</th><th>The date it reads</th><th>A blank on that date gives</th></tr></thead>
+                    <tbody>
+                      <tr><td>LASTDATE inside CALCULATE</td><td>The last date in context</td><td>A blank result</td></tr>
+                      <tr><td>LASTNONBLANK</td><td>The last date whose expression is not blank</td><td>The balance from the latest date that has one</td></tr>
+                      <tr><td>CLOSINGBALANCEMONTH, QUARTER, YEAR</td><td>The last date of the month, quarter or year</td><td>A blank result</td></tr>
+                      <tr><td>OPENINGBALANCEMONTH, QUARTER, YEAR</td><td>The last date of the period before</td><td>A blank result</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Write a balance as a measure that reads one date, and hide the column.</strong> A visible balance column with Sum as its default summarization is the semi-additive error waiting for its first matrix by month, and LASTNONBLANK is the form that survives a weekend with no snapshot.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Quick measures and statistics</div>
+                <div class="concept-title">Quick Measures Write DAX From a Dialog and Show It, and DAX's Statistical Functions Supply Medians, Percentiles and Deviations</div>
+                <div class="concept-desc">
+                  A <strong class="c-cyan">quick measure</strong> is DAX written from a dialog. New quick measure, on a
+                  field's menu in the Fields pane or a value's menu in a visual's Values well, offers calculations in six
+                  families: aggregates per category, such as an average or a weighted average; filtered values and their
+                  differences; time intelligence, from year-to-date totals to year-over-year change and a rolling average;
+                  totals, such as a running total; mathematical operations, among them a correlation coefficient; and text,
+                  such as a star rating. The result is an ordinary measure that every visual in the report can use, and its
+                  DAX appears in the formula bar, which is the feature's second use: a year-over-year formula to read and
+                  then adapt. Quick measures need a model that can be changed, with SQL <span class="acro-exp">(Structured Query Language)</span> Server Analysis Services tabular live
+                  connections the exception; time intelligence ones cannot be made in DirectQuery mode; their DAX uses only
+                  commas between arguments, so Desktop in a language with a decimal comma breaks them; and a date table of
+                  your own must be marked for their time intelligence. Suggestions from Copilot, in natural language, now
+                  live in DAX query view.
+                  DAX's <strong class="c-cyan">statistical functions</strong> cover what a column's distribution needs.
+                  MEDIAN takes a column's numbers, ignoring blanks, and does not accept dates, text or logical values;
+                  MEDIANX takes an expression over a table. PERCENTILE.INC and PERCENTILE.EXC return the k-th percentile for
+                  k from 0 to 1, inclusive and exclusive, interpolating between values. STDEV.S treats the column as a sample
+                  and divides by n − 1, and needs at least two values that are not blank; STDEV.P treats it as the whole
+                  population. VAR.S and VAR.P do the same for variance, each with an X form, and the family runs on to
+                  RANKX, GEOMEAN, LINEST and the normal, t and chi-squared distributions. Why a median or a percentile tells
+                  more than a mean is the subject of
+                  <span class="xref">Percentiles &amp; Latency — Why p99 Beats the Mean, and How to Aggregate It Wrongly</span>.
+                  <!-- fact: New quick measure is on the menu of any item in the Fields pane and of any value in a visual's Values well; calculation types are Aggregate per category (average, variance, max, min, weighted average per category), Filters (filtered value, difference and percentage difference from filtered value, sales from new customers), Time intelligence (year-, quarter- and month-to-date totals, year-over-year, quarter-over-quarter and month-over-month change, rolling average), Totals (running total, total for category with and without filters applied), Mathematical operations (addition, subtraction, multiplication, division, percentage difference, correlation coefficient) and Text (star rating, concatenated list of values); the measure is available to any visual and its DAX appears in the formula bar; quick measures are only available if the model can be modified, SSAS tabular live connections excepted; time intelligence quick measures cannot be created in DirectQuery mode; their DAX uses only commas as argument separators, so a language with commas as decimal separators makes them not work properly; a custom date table must be marked for time intelligence quick measures | source: Microsoft Learn, "Use quick measures for common calculations", updated 2025-09-15, fetched and read | checked: 2026-12 -->
+                  <!-- fact: quick measure suggestions in natural language are available in DAX query view using Copilot to write and explain DAX queries; visual calculations can create calculations such as running totals directly in a visual | source: Microsoft Learn, "Quick measure suggestions with Copilot", updated 2024-10-07, fetched and read | checked: 2026-12 -->
+                  <!-- fact: DAX statistical functions include MEDIAN, MEDIANX, PERCENTILE.EXC, PERCENTILE.INC and their X forms, STDEV.P, STDEV.S, STDEVX.P, STDEVX.S, VAR.P, VAR.S, VARX.P, VARX.S, RANK.EQ, RANKX, GEOMEAN, LINEST, NORM.DIST, T.DIST, CHISQ.DIST and SAMPLE | source: Microsoft Learn, "Statistical functions", updated 2023-10-20, fetched and read | checked: 2026-12 -->
+                  <!-- fact: MEDIAN returns the median of the numbers in a column; blanks are ignored and logical values, dates and text are not supported; MEDIAN(Table[Column]) is equivalent to MEDIANX(Table, Table[Column]) | source: Microsoft Learn, "MEDIAN", updated 2023-10-20, fetched and read | checked: 2026-12 -->
+                  <!-- fact: PERCENTILE.INC returns the k-th percentile of values in a range where k is from 0 to 1 inclusive, interpolating when the percentile falls between two values | source: Microsoft Learn, "PERCENTILE.INC", updated 2023-10-20, fetched and read | checked: 2026-12 -->
+                  <!-- fact: STDEV.S returns the standard deviation of a sample population using n-1 in the denominator, filters out blank rows, returns an error with fewer than 2 non-blank rows, and STDEV.P is for the entire population | source: Microsoft Learn, "STDEV.S", updated 2023-10-20, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <pre class="code-block"><span class="com">-- A median and a 90th percentile, which a few large orders cannot drag the way they drag an average</span>
+Median Order = <span class="fn">MEDIAN</span> ( Sales[Order Value] )
+P90 Order = <span class="fn">PERCENTILE.INC</span> ( Sales[Order Value], <span class="num">0.9</span> )
+
+<span class="com">-- Spread: a sample divides by n − 1, the whole population by n</span>
+Order Spread = <span class="fn">STDEV.S</span> ( Sales[Order Value] )
+Order Spread All = <span class="fn">STDEV.P</span> ( Sales[Order Value] )</pre>
+                  <table class="ref-table">
+                    <thead><tr><th>Pair</th><th>The difference</th></tr></thead>
+                    <tbody>
+                      <tr><td>STDEV.S and STDEV.P</td><td>A sample, dividing by n − 1, against the whole population, dividing by n</td></tr>
+                      <tr><td>VAR.S and VAR.P</td><td>The same split, for variance</td></tr>
+                      <tr><td>PERCENTILE.INC and PERCENTILE.EXC</td><td>k from 0 to 1 inclusive, against k strictly between them</td></tr>
+                      <tr><td>MEDIAN and MEDIANX</td><td>A column's numbers, against an expression evaluated row by row over a table</td></tr>
+                      <tr><td>A quick measure and a written measure</td><td>DAX from a dialog, which can then be read and edited, against DAX written by hand</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Use a quick measure to see the DAX, then own the DAX.</strong> The dialog writes a working year-over-year change in seconds, and the formula bar shows how; the measure that ships is the one a modeler can read, rename and correct, and a median belongs beside every average a skewed column produces.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Column properties</div>
+                <div class="concept-title">Sort by Column, Data Category, Format, Summarization and Display Folders Are Set Once in the Model, and Every Report Follows Them</div>
+                <div class="concept-desc">
+                  A column's <strong class="c-cyan">properties</strong> travel with the semantic model, so they are set once
+                  and every report built on it behaves the same. <strong class="c-cyan">Sort by column</strong> fixes the
+                  commonest complaint: a Month Name column lists April, August, December, February until it is sorted by
+                  Month Number. It is set on the Column tools tab in Report view, and the two columns must be at the same
+                  grain, each month name matching exactly one month number; a column with duplicates is refused, a month
+                  number stored as text sorts 1, 10, 11, 2, and a key column ignores the setting. Data category says what a
+                  column's values are, which matters most for maps: a code such as AL could be Alabama, a US state, or
+                  Albania, a country, and the category decides which the map draws. Categories that do not fit the column's
+                  data type are not offered.
+                  A <strong class="c-cyan">format string</strong>, chosen from the Format list or typed as a custom string,
+                  changes how a value is shown and never the value, so it still sorts and sums as a number; FORMAT in DAX
+                  instead returns text, which sorts alphabetically and cannot be plotted. Summarization sets what a numeric
+                  column does when it is dropped into a visual: Don't summarize suits an ID column that must never be summed,
+                  and the default summarization of each field is set by the model's owner. A display folder, typed in the
+                  Properties pane of Model view, gathers fields into folders. In Model view several tables can be selected
+                  with Ctrl and changed together, hiding them at once. The model itself has a Discourage implicit measures
+                  property, which takes the summation sign off columns so that reports aggregate only through measures. A
+                  format string that changes with context is a dynamic format string, which the topic on semantic model
+                  relationships covers. Setting all of this on the model rather than in each report is the argument of
+                  <span class="xref">The Semantic Layer &amp; Metrics</span>.
+                  <!-- fact: Sort by Column sets the sort order of one column by another, as Month Name by Month Number instead of alphabetically April, August, December, February; it is on the Column tools tab, reached in Report view; both columns must be at the same level of granularity, each value must have exactly one matching value in the sort-by column or Cannot use this column for sorting appears, month numbers stored as text sort wrongly, a column marked as a key column ignores its sort order, and in the service a visual can use Sort axis with the sort field added as a tooltip | source: Microsoft Learn, "Sort one column by another column in Power BI", updated 2026-07-13, fetched and read | checked: 2026-12 -->
+                  <!-- fact: a column's data category, set from Data category in the Properties area of the Column tools tab, tells Power BI how to treat its values in visuals; a GeoCode such as AL could mean Alabama or Albania, AR Arkansas or Argentina, CA California or Canada; categories that do not work with the column's data type are disabled | source: Microsoft Learn, "Specify data categories in Power BI Desktop", updated 2024-07-25, fetched and read | checked: 2026-12 -->
+                  <!-- fact: a format string changes how a value is displayed, not the value, so calculations, sorting and filtering use the full value; a model format string is set from the Format dropdown or a custom format string in the Properties pane or ribbon, or formatString in TMDL, and applies to columns and measures in every report; DAX formatting with FORMAT returns text, which charts cannot plot and which sorts alphabetically; a dynamic format string is a DAX expression returning a format string for a measure | source: Microsoft Learn, "Display format strings overview", updated 2026-11-18, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Do Not Summarize treats each value separately, for a numeric ID column Power BI shouldn't sum; semantic model owners can set the default summarization for each field in Power BI Desktop | source: Microsoft Learn, "Work with aggregates (sum, average, and so on) in Power BI", updated 2025-11-01, fetched and read | checked: 2026-12 -->
+                  <!-- fact: fields can be organized into display folders by entering a folder name under Display folder in the Properties pane of Model view | source: Microsoft Learn, "Create measures for data analysis in Power BI Desktop", updated 2025-10-01, fetched and read | checked: 2026-12 -->
+                  <!-- fact: in Model view several tables can be selected with the Ctrl key and a change in the Properties pane, such as the is hidden setting, applies to all of them | source: Microsoft Learn, "Work with Modeling view in Power BI Desktop", updated 2024-09-03, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the semantic model's Discourage implicit measures property stops showing the summation symbol next to columns so that measures are used to aggregate, and can improve Filter pane performance | source: Microsoft Learn, "Work with Model explorer", updated 2025-02-28, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Property</th><th>Set where</th><th>What it fixes</th></tr></thead>
+                    <tbody>
+                      <tr><td>Sort by column</td><td>Column tools, in Report view</td><td>Month names in alphabetical order; needs one sort value per name</td></tr>
+                      <tr><td>Data category</td><td>Column tools, Properties</td><td>A code read as the wrong place on a map</td></tr>
+                      <tr><td>Format</td><td>The ribbon or the Properties pane; formatString in TMDL</td><td>Decimals, currency and dates shown one way in every report</td></tr>
+                      <tr><td>Summarization</td><td>Power BI Desktop, by the model's owner</td><td>An ID column summed; a balance summed over days</td></tr>
+                      <tr><td>Display folder</td><td>Properties pane, Model view</td><td>A field list too long to read</td></tr>
+                      <tr><td>Is hidden</td><td>Properties pane, several tables at once with Ctrl</td><td>Keys and helper columns in the report author's way</td></tr>
+                      <tr><td>Discourage implicit measures</td><td>The semantic model's properties</td><td>Columns aggregated without the logic a measure carries</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Set sort, category, format and summarization in the model before the first report.</strong> Each one fixed in a visual is fixed once per visual and lost in the next; fixed on the column, it is right in every report, including the ones other people build.</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
           <div class="topic" data-reviewed="2026-12">
             <!-- ── TOPIC: OPTIMIZING A SEMANTIC MODEL — PERFORMANCE ANALYZER, DAX QUERY VIEW, INCREMENTAL REFRESH, DIRECT LAKE STATES ── -->
             <div class="topic-header">
