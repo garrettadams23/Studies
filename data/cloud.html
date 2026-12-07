@@ -12119,6 +12119,385 @@ az vm run-command invoke --name web01 -g rg-prod --command-id RunPowerShellScrip
             </div>
           </div>
 
+          <!-- ── TOPIC: SEMANTIC MODEL STORAGE MODES ─────────────────────── -->
+          <div class="topic" data-reviewed="2026-12">
+            <div class="topic-header">
+              <span class="topic-icon">🧮</span>
+              <span class="topic-name">Semantic Model Storage Modes — Import, DirectQuery, Dual, Direct Lake, Composite Models &amp; the Large Model Format</span>
+              <span class="topic-badge">Azure • Data</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">Choosing a storage mode</div>
+                <div class="concept-title">Storage Mode Is a Property of Each Table, and Microsoft's Advice Is Import Until Size, Freshness or the Source's Own Security Rules It Out</div>
+                <div class="concept-desc">
+                  A Power BI <span class="acro-exp">(Business Intelligence)</span> semantic model has no single storage mode; each <strong class="c-cyan">table</strong> has its own.
+                  <strong class="c-cyan">Import</strong> holds a compressed copy of the data inside the model.
+                  <strong class="c-cyan">DirectQuery</strong> holds only metadata and sends each visual's question to the source as
+                  native queries. <strong class="c-cyan">Dual</strong> holds a copy and can also query the source, and the service
+                  chooses between them query by query. <strong class="c-cyan">Direct Lake</strong>, which exists only in Microsoft
+                  Fabric, reads Delta tables in OneLake into memory as queries need them, in two forms, Direct Lake on OneLake and
+                  Direct Lake on SQL <span class="acro-exp">(Structured Query Language)</span>. A <strong class="c-cyan">hybrid table</strong> splits one fact table into Import partitions
+                  and a DirectQuery partition. A model whose tables use different modes, or whose DirectQuery tables come from
+                  different sources, is a <strong class="c-cyan">composite model</strong>; a model of Import tables alone, from
+                  however many sources, is not. A report with no model of its own, live connected to a published one, is a thin
+                  report, and the measures written in it are stored in the report. Import and Direct Lake are both answered in
+                  memory by the VertiPaq engine, and DirectQuery federates each query to the source, which is why Microsoft expects
+                  the first two to outperform it as visuals load. Licensing splits them too: Import and DirectQuery work under any
+                  Fabric or Power BI license, Fabric's free one included, and Direct Lake needs a Fabric capacity. The choice is mostly
+                  made once. Most tables take their mode when they are added; a DirectQuery table can later become Import or
+                  Dual but cannot go back, except in web modeling and in live editing in Power BI Desktop, whose version control can
+                  reverse it; a Direct Lake on OneLake table can be converted to Import with semantic link labs in a Fabric
+                  notebook; and a whole Import model cannot be switched to DirectQuery at all.
+                  <!-- fact: Power BI semantic models have three modes, Import, DirectQuery and Composite; a Composite model sets each table's storage mode to Import, DirectQuery or Dual, and a Dual table is both Import and DirectQuery, the service choosing the more efficient mode query by query; modelers typically set dimension-type tables to Import or Dual and fact-type tables to DirectQuery; a hybrid table has one or more Import partitions and one DirectQuery partition | source: Microsoft Learn, "Semantic model modes in the Power BI service", updated 2025-02-28, fetched and read | checked: 2026-12 -->
+                  <!-- fact: table storage modes are Import, Direct Lake on OneLake, Direct Lake on SQL, DirectQuery, DirectQuery on Power BI semantic models, Dual and Hybrid; a live connect report has no local semantic model, is sometimes called a thin report, and stores the measures its author creates in the report; for most tables the storage mode is set only when the table is added; a DirectQuery table can be changed to Import or Dual but not back to DirectQuery, except in Power BI web modeling and live editing in Power BI Desktop, which have version control; a Direct Lake on OneLake table can be converted to Import with semantic link labs in Fabric notebooks | source: Microsoft Learn, "Table storage mode in Power BI semantic models", updated 2025-10-01, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Direct Lake and Import queries are processed by the VertiPaq engine whereas DirectQuery federates queries to the source, and Direct Lake and Import queries normally outperform DirectQuery when loading and interacting with visuals; storage mode is a property of a table, and a model with tables in different storage modes is a composite model; Direct Lake requires a Fabric capacity subscription, while Import and DirectQuery work with any Fabric or Power BI license including Fabric Free licenses; Direct Lake is especially useful when replicating the entire data volume into an Import table is impractical or impossible | source: Microsoft Learn, "Direct Lake overview", updated 2026-09-02, fetched and read | checked: 2026-12 -->
+                  <!-- fact: import tables from one or more data sources are not a composite model until mixed with non-import tables, and the same rule applies to Direct Lake tables; a model of DirectQuery tables is composite when those tables use different data sources | source: Microsoft Learn, "Use composite models in Power BI", updated 2025-12-01, fetched and read | checked: 2026-12 -->
+                  <!-- fact: use import by default and move beyond it only when latency, size, governance, security or architecture require it; Pro import models can schedule up to 8 refreshes per day and Premium and PPU up to 48; DirectQuery can pass the user's identity through SSO so the source enforces its own security rules; an entire Import model cannot be toggled to DirectQuery | source: Microsoft Learn, "DirectQuery in Power BI", updated 2025-09-25, fetched and read | checked: 2026-12 -->
+                  <!-- fact: whenever possible, develop a model in import mode, which provides the greatest design flexibility and best performance; DirectQuery is recommended for tables with large data volumes or near real-time needs, Import for tables not used to filter or group DirectQuery or hybrid fact tables and for sources DirectQuery does not support, Dual for dimension tables likely to be queried with DirectQuery fact tables from the same source, and hybrid for fact tables that need the latest changes in real time | source: Microsoft Learn, "Composite model guidance in Power BI Desktop", updated 2024-12-30, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Mode</th><th>Where a visual's data comes from</th><th>How it gets fresher</th><th>Choose it when</th></tr></thead>
+                    <tbody>
+                      <tr><td>Import</td><td>A compressed copy, loaded whole into the capacity's memory</td><td>A refresh: up to 8 scheduled a day on Pro, 48 on Premium or PPU</td><td>The data fits in memory and a few refreshes a day are fresh enough</td></tr>
+                      <tr><td>DirectQuery</td><td>The source, queried as each visual loads</td><td>Every query reads the source as it stands</td><td>The data is too large to import, must be fresher than scheduled refresh allows, or the source must apply each user's permissions itself</td></tr>
+                      <tr><td>Dual</td><td>The cached copy when it can answer, otherwise the source</td><td>A refresh, for the cached copy</td><td>A dimension table filters DirectQuery fact tables from the same source</td></tr>
+                      <tr><td>Direct Lake</td><td>Delta tables in OneLake, loaded into memory column by column as queries need them</td><td>Framing: a refresh of metadata only, a few seconds, automatic by default</td><td>The data is in Fabric's Delta tables, and copying it into Import would cost too much time or memory</td></tr>
+                      <tr><td>Hybrid table</td><td>Import partitions for older rows, one DirectQuery partition for the latest</td><td>An incremental refresh policy with its real-time option, on Premium</td><td>The latest rows must be live and the history fast</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Import until something rules it out.</strong> Microsoft's DirectQuery guidance begins with
+                    "use import by default", and its composite guidance advises developing in import mode whenever possible. Move a
+                    table
+                    off Import for a reason you can name: the data outgrows memory or the refresh window, the report needs fresher
+                    data than 48 refreshes a day, or the source must enforce each user's permissions itself. In Fabric, large Delta
+                    tables in OneLake are the case Direct Lake was made for.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Import</div>
+                <div class="concept-title">Import Compresses the Data About Tenfold, but Loads All of It Into Memory to Answer Anything, and More Than Twice That to Refresh</div>
+                <div class="concept-desc">
+                  An Import table's data is compressed by the <strong class="c-cyan">VertiPaq</strong> storage engine and stored
+                  with the model. Microsoft expects about tenfold compression, so 10 GB of source data becomes roughly 1 GB, but to
+                  answer a query, or to refresh, the data must be loaded fully into the capacity's memory; only the large semantic model
+                  storage format, in the last card, pages data in on demand. In exchange Import offers the whole of DAX, with calculated
+                  columns, calculated tables and measures. A full refresh removes all data from all tables and loads it again from the
+                  source, the cost incremental refresh exists to avoid. A refresh also costs
+                  memory. The model's first copy goes on answering report queries as the refresh builds a second, so the memory the
+                  model uses more than doubles, and every query run during the refresh adds temporary memory of its own. By default a
+                  model may reach 1 GB, which is all shared capacity hosts, and the same format is what lifts that limit. Within any
+                  limit the cheapest gain is a smaller model, and Microsoft's data reduction
+                  guidance lists the ways, most of them decided in Power Query before the data reaches the model. Two are less
+                  obvious. VertiPaq stores numbers with value encoding and text with a hash dictionary, so a numeric column costs
+                  less than the same values held as text. And a DAX calculated column compresses less well than a Power Query
+                  custom column and is built only after every table has loaded, so a column that Power Query or the source query
+                  can compute should be computed there. Queries that only feed other queries should have their load disabled, and Power
+                  BI Desktop's automatic hidden calendar tables, one for every column of calendar values, can be switched off.
+                  <!-- fact: imported data is stored, and when queried or refreshed it must be fully loaded into the memory of the Power BI capacity; VertiPaq compresses it, and with about tenfold compression 10 GB of source data can compress to about 1 GB; Import supports the entire set of DAX functions, with calculated columns, calculated tables and measures; a full refresh removes all data from all tables and reloads it from the data source, and incremental refresh avoids truncating and reloading entire tables | source: Microsoft Learn, "Semantic model modes in the Power BI service", updated 2025-02-28, fetched and read | checked: 2026-12 -->
+                  <!-- fact: shared capacity can host models up to 1 GB; data reduction techniques are removing unnecessary columns and rows, grouping by and summarizing, where grouping by month could achieve a possible 99% reduction in model size at the cost of day-level and order-line reporting, optimizing column data types because numeric data uses value encoding and text uses hash encoding, preferring Power Query custom columns over DAX calculated columns, which typically compress less efficiently and are built once all Power Query tables are loaded, disabling Power Query query load for queries that only support other queries, disabling auto date/time, which creates hidden tables for each date column, and switching large fact tables to DirectQuery | source: Microsoft Learn, "Data reduction techniques for Import modeling", updated 2024-12-30, fetched and read | checked: 2026-12 -->
+                  <!-- fact: refreshing a semantic model causes the memory it uses to more than double, because the original copy of data remains available for active queries while another copy is processed by the refresh, and each DAX query run during the refresh consumes temporary memory on top | source: Microsoft Learn, "What is Power BI Premium?", updated 2026-06-15, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Technique</th><th>What shrinks</th><th>What it costs</th></tr></thead>
+                    <tbody>
+                      <tr><td>Remove columns no report or relationship uses</td><td>That column's dictionary and storage</td><td>Nothing, until someone asks for the column</td></tr>
+                      <tr><td>Remove rows, by entity or by period</td><td>Rows the reports never show</td><td>Scope a later report might have used</td></tr>
+                      <tr><td>Group by and summarize</td><td>Rows; grouping order lines by month could cut the model by a possible 99%</td><td>Every detail below the chosen grain</td></tr>
+                      <tr><td>Numeric types for numeric values</td><td>Value encoding replaces a hash dictionary</td><td>A type conversion in Power Query</td></tr>
+                      <tr><td>Custom columns in Power Query, not DAX calculated columns</td><td>Better compression and a faster load</td><td>Logic only DAX can express stays a calculated column</td></tr>
+                      <tr><td>Large fact tables in DirectQuery</td><td>The fact table's whole footprint</td><td>Query speed, and load on the source</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Shrink the model before buying memory for it.</strong> Every column and row an Import
+                    model holds is held twice during a refresh, so the reductions above are cheaper than a larger capacity. Take them
+                    in order: columns first, then rows, then grain, because each later step gives up more of what a report could
+                    show.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">DirectQuery</div>
+                <div class="concept-title">DirectQuery Turns Each Visual Into Queries Against the Source, So the Source's Speed and Rules Become the Report's</div>
+                <div class="concept-desc">
+                  A <strong class="c-cyan">DirectQuery</strong> table holds no data, only the metadata describing it. When a visual
+                  loads, Power BI sends native queries, SQL for a relational source, and the source does the work, which is why
+                  DirectQuery suits data too large to import or needed fresher than scheduled refresh allows. Everything has to
+                  translate. Power Query's steps must fold into a single native query, and a step that cannot fold causes errors until
+                  it is simplified or the table switches to Import; DAX is limited to functions the source's language can express; a
+                  calculated
+                  column may use only row-level expressions over columns of its own table; and a calculated table is always imported,
+                  which makes the model composite. The service gives each query 4 minutes before the visual fails with a timeout,
+                  and any query or intermediate step that returns more than 1,000,000 rows fails, a limit Premium capacities can
+                  raise with the Max Intermediate Row Set Count setting. Microsoft's target is a visual in under 5 seconds; past 30
+                  seconds usability degrades, and every user, visual and dashboard tile multiplies the load on the source. Results
+                  can disagree in small ways. Caches show a visual's last result until the page is refreshed, visuals on one page
+                  run their queries at slightly different moments, times are held only to the second, and there is no automatic
+                  calendar hierarchy, so the model needs a calendar table of its own. Power BI's engine also ignores case and
+                  assumes the source has removed duplicate rows, so against a case-sensitive source two values that differ only in
+                  case are counted as one; normalize the case in the source query or in Power Query. Security can be the reason
+                  to choose DirectQuery when nothing else requires it. With single sign-on, each user's identity reaches
+                  the source, which applies its own rules; without it, every viewer queries with the same stored credentials, and
+                  row-level security has to be defined in the model.
+                  <!-- fact: DirectQuery models don't import data and consist only of metadata, and queries are sent to the source as native queries; DirectQuery suits data too large to import and near real-time needs beyond scheduled refresh limits, which are eight times a day for shared capacity and 48 times a day for a Premium capacity; DAX formulas are limited to functions that can be transposed to native queries, and calculated tables are not supported | source: Microsoft Learn, "Semantic model modes in the Power BI service", updated 2025-02-28, fetched and read | checked: 2026-12 -->
+                  <!-- fact: confirm query folding with View Native Query in Power Query Editor; transformations must condense into a single native query, and nonfoldable steps can cause errors that require simplification or switching to Import; any query or intermediate operation that returns more than 1,000,000 rows fails, and Premium capacities can raise the limit with Max Intermediate Row Set Count; the service enforces a 4-minute timeout per query; aim for visual refresh times under 5 seconds, since more than 30 seconds degrades usability; caches can show prior results until refresh, and visuals are not always time consistent; there is no automatic date hierarchy and time precision is limited to seconds; calculated columns are limited to row-level expressions that fold; because the engine is case insensitive and assumes the source eliminated duplicate rows, values that differ only by case are treated as duplicates against a case-sensitive source, so normalize casing in the source query or Power Query Editor; unless SSO is configured, DirectQuery uses stored credentials for all viewers and RLS is defined in the model; DirectQuery tiles refresh hourly by default, configurable from every 15 minutes to weekly, and with row-level security each user runs separate tile queries | source: Microsoft Learn, "DirectQuery in Power BI", updated 2025-09-25, fetched and read | checked: 2026-12 -->
+                  <!-- fact: a calculated column on an imported table can refer to other tables, but a calculated column on a DirectQuery table can refer only to columns on the same table | source: Microsoft Learn, "Table storage mode in Power BI semantic models", updated 2025-10-01, fetched and read | checked: 2026-12 -->
+                  <!-- fact: whenever possible, optimize DirectQuery data sources with appropriate indexes for efficient joins, filtering and grouping | source: Microsoft Learn, "Composite model guidance in Power BI Desktop", updated 2024-12-30, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Limit</th><th>Value</th><th>What runs into it</th></tr></thead>
+                    <tbody>
+                      <tr><td>Query timeout</td><td>4 minutes per query in the service</td><td>A slow source query; the visual shows a timeout error</td></tr>
+                      <tr><td>Intermediate result</td><td>1,000,000 rows, raisable on Premium</td><td>A visual, or a step inside one, that brings back more rows than that</td></tr>
+                      <tr><td>Response target</td><td>Under 5 seconds; past 30, usability degrades</td><td>Source latency, multiplied by visuals and users</td></tr>
+                      <tr><td>Dashboard tiles</td><td>Refreshed hourly by default, configurable from every 15 minutes to weekly</td><td>Many tiles and many users, and with row-level security a separate query per user</td></tr>
+                      <tr><td>Time precision</td><td>Whole seconds</td><td>Milliseconds held in the source</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Prove the steps fold before choosing DirectQuery.</strong> View Native Query in the
+                    Power Query Editor shows whether a step reaches the source as one query. Then index the source for the joins,
+                    filters and grouping the visuals send, because every click on the report lands there.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Direct Lake</div>
+                <div class="concept-title">Direct Lake Pages Delta Tables From OneLake Into VertiPaq as Queries Need Them, and Its Refresh Moves a Pointer, Not the Data</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Direct Lake</strong> is a storage mode only Fabric has. Its tables point at Delta tables
+                  in OneLake, written by a lakehouse, a warehouse or another Fabric item, and its queries run in VertiPaq as
+                  Import's do, with comparable speed. What differs is how the data arrives. A refresh, called
+                  <strong class="c-cyan">framing</strong>, copies no data: it reads the metadata of the latest version of each
+                  Delta table and points the model at that version's files, which takes a few seconds. By default the model
+                  reframes itself as its Delta tables change; turning that automatic sync off leaves the model on the version it
+                  last framed until someone refreshes it. Data enters memory only when a query needs a column, a load called
+                  <strong class="c-cyan">transcoding</strong>, so the data a model covers can exceed the capacity's memory, and
+                  only what queries touch takes up room in it. That moves the work upstream: Direct Lake is only as fast as its
+                  Delta tables are well kept, with V-Order applied, few Parquet files, and segments of 1 million to 16 million rows.
+                  Two habits of whoever writes the tables matter most. Loading with Overwrite erases the Delta log, so the model
+                  cannot reframe incrementally and every column loads again from cold. And a framed model is pinned to one Delta
+                  commit version, so VACUUM must leave that version's Parquet files in place until the model is framed again, or
+                  its queries fail on files that no longer exist. The guardrails in the table are set by the Fabric SKU <span class="acro-exp">(Stock Keeping Unit)</span> and checked
+                  per query, except the model size in OneLake, which applies to the whole model. Crossing one stops a Direct Lake
+                  on OneLake model as it would an Import model: its refresh fails, and it cannot be queried until the Delta tables
+                  are optimized back inside the limits. A Direct Lake on SQL model with fallback enabled answers through
+                  DirectQuery instead, more slowly, and its refresh succeeds with a warning. Max memory is not a guardrail: past
+                  it, column data pages in and out of memory, and queries slow down. The rest of its rules concern data shape.
+                  Columns on the one side of a relationship must hold unique values, or queries fail; related columns must share
+                  a data type; complex Delta types, binary and GUID <span class="acro-exp">(Globally Unique Identifier)</span> columns must be converted first; strings stop at 32,764
+                  Unicode characters; and NaN <span class="acro-exp">(Not a Number)</span> is not supported. The model must sit in the same region as its source's workspace,
+                  a shortcut from a lakehouse in the model's own region being the workaround; it cannot be created in My
+                  workspace; it reaches its sources through cloud connections only, never a gateway; and it has no hybrid tables,
+                  no model partitions, since the Delta table is partitioned instead, and no user-defined aggregations.
+                  <span class="volatile" data-checked="2026-12">Power BI Premium's P SKUs, which share the guardrails of their F
+                  counterparts, are being retired, and Microsoft directs deployments to Fabric's F SKUs instead.</span>
+                  <!-- fact: Direct Lake is a Power BI semantic model table storage mode in Microsoft Fabric that loads data from Delta tables in OneLake into memory; it is processed by the VertiPaq engine with query performance comparable to Import mode; a Direct Lake refresh copies only metadata, known as framing, which can take a few seconds and updates references to the latest files in OneLake, whereas an Import refresh copies the data; analyzed data volumes can exceed the capacity's max memory limits because only the data needed to answer a query is loaded into memory | source: Microsoft Learn, "Direct Lake overview", updated 2026-09-02, fetched and read | checked: 2026-12 -->
+                  <!-- fact: for Direct Lake on OneLake the latest data is loaded by default, and to refresh manually instead you turn off automatic sync in the scheduled refresh settings; a refresh is also called a reframing | source: Microsoft Learn, "Table storage mode in Power BI semantic models", updated 2025-10-01, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Direct Lake performance depends on well-tuned Delta tables for column loading, called transcoding; apply V-Order and keep the number of Parquet files small; for large tables Direct Lake prefers large segments of between 1 million and 16 million rows; loading with the Overwrite option erases the Delta log, so Direct Lake cannot use incremental framing and must reload all data; a framed Direct Lake model references a particular Delta commit version, which the Delta table must keep until the model is framed again, otherwise queries error when Parquet files no longer exist | source: Microsoft Learn, "Understand Direct Lake query performance", updated 2025-06-03, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Direct Lake requires a Fabric capacity license, with guardrails per SKU for Parquet files per table, row groups per table, rows per table in millions, max model size in OneLake and max memory: F2 to F8 1,000, 1,000, 300, 10 GB and 3 GB; F16 1,000, 1,000, 300, 20 GB and 5 GB; F32 1,000, 1,000, 300, 40 GB and 10 GB; F64, FT1 or P1 5,000, 5,000, 1,500, unlimited and 25 GB; F128 or P2 5,000, 5,000, 3,000, unlimited and 50 GB; F256 or P3 5,000, 5,000, 6,000, unlimited and 100 GB; F512 or P4 10,000, 10,000, 12,000, unlimited and 200 GB; F1024 or P5 and F2048 to F8192 10,000, 10,000, 24,000, unlimited and 400 GB; max memory is not a guardrail but the upper limit of data that can be paged in, and excessive paging affects performance; if guardrails are exceeded, a Direct Lake on OneLake refresh fails and the model cannot be queried until the Delta tables are optimized, while Direct Lake on SQL falls back to DirectQuery if fallback is enabled and the refresh succeeds with a warning; the max model size guardrail is evaluated at the model level and the others per query; Power BI Premium per-capacity P SKUs are being retired and new deployments should use F SKUs | source: Microsoft Learn, "Direct Lake overview", updated 2026-09-02, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Direct Lake tables do not support complex Delta column types, and binary and GUID types are unsupported; related columns' data types must match; one-side relationship columns must contain unique values and queries fail on duplicates; string values are limited to 32,764 Unicode characters; NaN is not supported; a Direct Lake model cannot be created in a workspace in a different region from its source, a shortcut in a lakehouse in the other region being the workaround; Direct Lake models cannot be created in My Workspace; Direct Lake supports only cloud connections and cannot operate through any gateway; Direct Lake has no hybrid tables, no model table partitions, partitioning being done at the Delta table level, and no user-defined aggregations | source: Microsoft Learn, "Direct Lake overview", updated 2026-09-02, fetched and read | checked: 2026-12 -->
+                  <span class="xref">Fabric Lakehouses &amp; Spark — Tables and Files, Notebooks, Delta Maintenance, V-Order, Structured Streaming &amp; Spark Performance</span>
+                  covers OPTIMIZE, V-Order and VACUUM on the tables themselves.
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Fabric SKU</th><th>Parquet files and row groups per table</th><th>Rows per table</th><th>Model size in OneLake</th><th>Max memory</th></tr></thead>
+                    <tbody>
+                      <tr><td>F2, F4, F8</td><td>1,000 each</td><td>300 million</td><td>10 GB</td><td>3 GB</td></tr>
+                      <tr><td>F16</td><td>1,000 each</td><td>300 million</td><td>20 GB</td><td>5 GB</td></tr>
+                      <tr><td>F32</td><td>1,000 each</td><td>300 million</td><td>40 GB</td><td>10 GB</td></tr>
+                      <tr><td>F64, FT1, P1</td><td>5,000 each</td><td>1,500 million</td><td>Unlimited</td><td>25 GB</td></tr>
+                      <tr><td>F128, P2</td><td>5,000 each</td><td>3,000 million</td><td>Unlimited</td><td>50 GB</td></tr>
+                      <tr><td>F256, P3</td><td>5,000 each</td><td>6,000 million</td><td>Unlimited</td><td>100 GB</td></tr>
+                      <tr><td>F512, P4</td><td>10,000 each</td><td>12,000 million</td><td>Unlimited</td><td>200 GB</td></tr>
+                      <tr><td>F1024, P5, up to F8192</td><td>10,000 each</td><td>24,000 million</td><td>Unlimited</td><td>400 GB</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Treat the Delta tables as part of the model.</strong> Direct Lake moves the cost of an
+                    Import refresh to whoever writes the tables: append or merge rather than overwrite, run OPTIMIZE so file and row
+                    group counts stay inside the SKU's guardrails, and set VACUUM's retention longer than the gap between framings.
+                    When a Direct Lake on OneLake model stops answering after a load, rule out a guardrail first, by the table's file
+                    and row group counts.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Two kinds of Direct Lake</div>
+                <div class="concept-title">Direct Lake on OneLake Never Falls Back; Direct Lake on SQL Falls Back to DirectQuery, and the Choice Turns on Where the Security Is Defined</div>
+                <div class="concept-desc">
+                  Direct Lake comes in two forms, which differ in what they read and in what happens when they cannot.
+                  <strong class="c-cyan">Direct Lake on OneLake</strong> reads Delta tables from one or more Fabric items, through
+                  shortcuts too, and never falls back to DirectQuery. It can sit in a composite model beside Import tables, added
+                  in web modeling, and DirectQuery tables, added with XMLA tools, and it is the form that works with OneLake
+                  security. <strong class="c-cyan">Direct Lake on SQL</strong> uses a single Fabric item and relies on its SQL analytics
+                  endpoint to find tables and views and to check permissions, and it cannot be combined
+                  with other storage modes in one model. When it cannot read a Delta table directly, it falls back to DirectQuery
+                  through that endpoint: for a SQL view, when the item enforces row-, column- or object-level security in SQL,
+                  or when a guardrail is crossed. A model property, <strong class="c-cyan">Direct Lake behavior</strong>, decides
+                  whether fallback is allowed, and with fallback disabled those queries fail instead. Fallback is slower, and even
+                  unused it costs something, because allowing it means hybrid query plans; Microsoft advises disabling it where
+                  possible. Security is where the two part most. Direct Lake on OneLake reads the files, so the SQL endpoint's
+                  row-level security never applies to it: its queries succeed, unfiltered by those rules, and each user needs
+                  access to the files themselves. Direct Lake on SQL honors the endpoint's rules by falling back. By default both use
+                  single sign-on, checking that the querying user can read the data, so a report's viewers need more than Read on the
+                  report and the model: Read on the Fabric item and <code>SELECT</code> on its tables for Direct Lake on SQL, or Read
+                  with a OneLake security role or ReadAll for Direct Lake on OneLake, which workspace Viewers lack until granted. A
+                  fixed-identity cloud connection lets every user read through one
+                  identity instead; configured together with single sign-on, the user's permissions are checked at query time and
+                  the fixed identity frames and transcodes at refresh. Power BI Desktop and the OneLake catalog create only Direct
+                  Lake on OneLake models; a SQL analytics endpoint offers both, defaulting to OneLake when the endpoint is in user
+                  identity mode and to SQL when it is in delegated mode. In TMDL view the connector tells them apart: Azure Data
+                  Lake Storage for OneLake, SQL Server or <code>OneLake.SqlAnalytics()</code> for SQL.
+                  <span class="volatile" data-checked="2026-12">Calculated columns and calculated tables that refer to Direct Lake
+                  on OneLake tables are in preview, the columns limited to user context, and Direct Lake on SQL supports
+                  neither.</span>
+                  <!-- fact: Direct Lake on OneLake can use data from one or more Fabric data sources with Delta tables, natively or through shortcuts, does not fall back to DirectQuery through the SQL analytics endpoint, and can have Import tables added in Power BI web modeling and DirectQuery tables with XMLA tools; Direct Lake on SQL uses a single Fabric data source, uses the SQL analytics endpoint for Delta table and SQL view discovery and permission checks, cannot be combined with DirectQuery or Dual tables in the same model, and falls back to DirectQuery when it cannot load data directly from a Delta table, such as for a SQL view or when the warehouse uses SQL-based granular access control; the semantic model property Direct Lake behavior controls the fallback; when the SQL analytics endpoint enforces row-level security, Direct Lake on OneLake queries succeed without SQL-based RLS applied and require access to the files in OneLake, while Direct Lake on SQL falls back unless fallback is disabled, in which case queries fail; a Direct Lake on OneLake table cannot be based on a non-materialized SQL view; calculated tables over Direct Lake on OneLake are in preview and calculated columns are user context only in preview, and Direct Lake on SQL supports neither | source: Microsoft Learn, "Direct Lake overview", updated 2026-09-02, fetched and read | checked: 2026-12 -->
+                  <!-- fact: use Direct Lake on OneLake for faster query performance, multiple Fabric items or shortcuts, composite modeling with Import or DirectQuery tables, OneLake security, calculated columns or tables over Direct Lake tables in preview, and consistent behavior without DirectQuery fallback in DirectLakeOnly mode; use Direct Lake on SQL when depending on SQL analytics endpoint RLS, CLS or OLS in delegated identity mode, when the model uses tables or views from a single source, or when unsupported scenarios should fall back; Power BI service creation from the OneLake catalog and Power BI Desktop support only Direct Lake on OneLake, and the SQL analytics endpoint page supports both, defaulting to OneLake in user identity mode and SQL in delegated mode; Direct Lake on OneLake uses the Azure Data Lake Storage connector and Direct Lake on SQL the SQL Server connector or OneLake.SqlAnalytics() | source: Microsoft Learn, "Develop Direct Lake semantic models", updated 2026-09-02, fetched and read | checked: 2026-12 -->
+                  <!-- fact: fallback relies on hybrid query plans that support both DirectQuery and VertiScan, with performance tradeoffs even when Direct Lake does not need to fall back, so disable DirectQuery fallback if possible | source: Microsoft Learn, "Understand Direct Lake query performance", updated 2025-06-03, fetched and read | checked: 2026-12 -->
+                  <!-- fact: by default Direct Lake uses SSO with the identity of the current user; workspace Contributors and above can read OneLake data and Viewers cannot; with an explicit fixed-identity connection, not every user needs read permission, and with both SSO and a fixed identity, the current user's permissions are checked at query time and the fixed identity is used for framing and transcoding at refresh; with SSO, Direct Lake on SQL needs Read on the Fabric item and SELECT on the tables, and Direct Lake on OneLake needs Read on the item and a OneLake security role or ReadAll | source: Microsoft Learn, "Integrate Direct Lake security", updated 2025-09-22, fetched and read | checked: 2026-12 -->
+                  <span class="xref">Fabric Data Warehouse — Loading, Object-, Column- and Row-Level Security, Masking, Statistics, Query Insights &amp; Time Travel</span>
+                  covers the SQL rules that send Direct Lake on SQL back to DirectQuery.
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Question</th><th>Direct Lake on OneLake</th><th>Direct Lake on SQL</th></tr></thead>
+                    <tbody>
+                      <tr><td>Sources</td><td>One or more Fabric items with Delta tables, shortcuts included</td><td>One Fabric item, through its SQL analytics endpoint</td></tr>
+                      <tr><td>SQL views</td><td>Not supported; a lakehouse materialized view makes a Delta table instead</td><td>Supported, by falling back to DirectQuery</td></tr>
+                      <tr><td>When it cannot read Delta directly</td><td>No fallback; a crossed guardrail fails refresh and queries</td><td>Falls back to DirectQuery, unless fallback is disabled</td></tr>
+                      <tr><td>Security from the SQL endpoint</td><td>Not applied; OneLake security or access to the files instead</td><td>Applied, through fallback</td></tr>
+                      <tr><td>Other storage modes in the model</td><td>Import and DirectQuery tables</td><td>None</td></tr>
+                      <tr><td>Created from</td><td>Power BI Desktop, the OneLake catalog or a SQL analytics endpoint</td><td>A SQL analytics endpoint</td></tr>
+                      <tr><td>Deployment pipelines</td><td>M parameters and parameter rules; no data source rules</td><td>Data source rules</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Choose by where the security is defined.</strong> Rules written in the SQL analytics
+                    endpoint, in delegated identity mode, need Direct Lake on SQL, which honors them by falling back. A model that
+                    should never fall back, reads several items or uses OneLake security takes Direct Lake on OneLake, and its
+                    row-level security must be written in the model or in OneLake, because the endpoint's rules do not follow it.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Composite models</div>
+                <div class="concept-title">A Composite Model Joins Its Sources Through Limited Relationships, Which Drop Rows That Do Not Match and Carry One Source's Values Into Another's Queries</div>
+                <div class="concept-desc">
+                  A composite model groups its tables into <strong class="c-cyan">source groups</strong>: every Import table, from
+                  whatever source, forms one group with any Direct Lake tables, and each DirectQuery source is a group of its own.
+                  A relationship inside a group is regular unless it is many-to-many; a relationship between groups is always
+                  <strong class="c-cyan">limited</strong>, and a relationship drawn across sources starts as many-to-many whatever
+                  the real cardinality, though it can be changed. A limited relationship joins with inner-join semantics, so rows
+                  with no match on the other side vanish from results; in Microsoft's example a target for a year missing from the
+                  calendar table never appears. Totals and subtotals each cost a source query of their own, DAX cannot fetch
+                  one-side values from the many side across sources, and a visual that must pass many values from one source to
+                  another can fail outright: past 1 million distinct values, the lower-grain query fails. Microsoft advises join
+                  columns under 50,000 distinct values between groups, and consistent data in every group.
+                  <strong class="c-cyan">Dual</strong> is the fix when facts and dimensions share a source: Dual dimension tables
+                  answer slicers from the cache and join DirectQuery fact tables at the source, which avoids limited relationships,
+                  and Power BI Desktop works out the minimum set of dimension tables to set to Dual, following one-to-many
+                  relationships to their one side. Dual carries DirectQuery's constraints, and a query that touches a DirectQuery
+                  column goes wholly to the source, so a stale cache and the source can disagree; Microsoft calls Dual a
+                  performance optimization, to use only where that cannot break a business requirement. A
+                  <strong class="c-cyan">hybrid table</strong> applies the idea inside one table: Import partitions for history
+                  and one DirectQuery partition for the latest rows, made most easily by an incremental refresh policy with Get the
+                  latest data in real time with DirectQuery, on Premium capacity only. Hybrid tables take no aggregations; a
+                  user-defined aggregation, at least ten times smaller than the table it summarizes, goes on a DirectQuery table.
+                  A composite model can also extend someone else's published model: live connected to it,
+                  <strong class="c-cyan">Make changes to this model</strong> converts the connection to DirectQuery and builds a
+                  local model on top, where tables and measures can be added and display names and format strings overridden. Such
+                  chains run three models deep at most, and a fourth fails. The owner needs Build permission on each source model,
+                  viewers need Read on every model in the chain, and a tenant setting, Allow DirectQuery connection to Power BI
+                  semantic models, on by default, governs publishing them. Combining sources also moves data between them. A query
+                  to one source can carry values from another, product managers' names from an Excel sheet inside a SQL query's
+                  <code>WHERE</code> clause, visible to any database administrator who reads traces; a Power BI Desktop file from an
+                  untrusted
+                  author can use the credentials of whoever loads it to send one source's data to another; a viewer of a model
+                  built on another can query any table of the source model that row-level security does not protect; and
+                  row-level security does not cross sources, since rules apply only where they are defined and none can be defined
+                  on a remote table. KPIs <span class="acro-exp">(Key Performance Indicator)</span>, row-level security and translations are not brought across from a source model.
+                  <!-- fact: a source group is a collection of items from a DirectQuery source or from all import sources; all imported sources form one source group, and Direct Lake and import tables are the same source group; intra source group relationships are regular unless many-to-many, and cross source group relationships are always limited; cross-source relationships are created as many-to-many regardless of actual cardinality and can be changed; DAX functions cannot retrieve one-side values from the many side; separate source queries are sent for each total or subtotal level; a lower-grain source query fails if the cardinality exceeds 1 million; join columns across source groups should ideally have 50,000 or fewer distinct values; composite types are DirectQuery to another Power BI semantic model in Power BI Desktop only, DirectQuery tables from different sources and Import with DirectQuery in Desktop and the service, Import with Direct Lake in Power BI web modeling only, and DirectQuery with Direct Lake through XMLA only; Make changes to this model converts a live connection to a DirectQuery connection with a local model; chains of more than three are not supported and result in errors; the owner needs Build permission on the source models and viewers generally need Read on the composite model and its sources; the tenant setting allowing DirectQuery connections to Power BI semantic models is enabled by default, and disabling it stops publishing composite models on semantic models; a query to one source can include values from another, visible to database administrators who view traces or audit logs; a Power BI Desktop file from an untrusted source can send information retrieved with the opener's credentials to another source; a user of a report on Model C can query any table in Model A not protected by RLS; RLS applies only on the source where it is defined and cannot be defined on a remote table; KPIs, row level security and translations are not imported from the source | source: Microsoft Learn, "Use composite models in Power BI", updated 2025-12-01, fetched and read | checked: 2026-12 -->
+                  <!-- fact: setting dimension tables to Dual reduces limited relationships, which normally involve at least one DirectQuery table where join logic cannot be pushed to the source; Power BI Desktop calculates the minimum set of dimension tables to set to Dual, traversing only to the one side of one-to-many relationships; Dual tables have the same functional constraints as DirectQuery tables; queries that refer to Dual tables return data from the cache if possible and otherwise revert to DirectQuery, and a query combining a Dual column with a DirectQuery column does not hit the cache; values from an out-of-date cache can differ from the source; the Dual storage mode is a performance optimization to use only where it does not compromise business requirements | source: Microsoft Learn, "Table storage mode in Power BI semantic models", updated 2025-10-01, fetched and read | checked: 2026-12 -->
+                  <!-- fact: if the objective is only to extend an existing model with more data, add the data to the existing source whenever possible; limited relationships use INNER JOIN semantics and eliminate rows when related values don't match, so a target for 2023 does not show when the Date table lacks that year; strive for data integrity across source groups; hybrid tables don't support aggregations; an aggregation's row count should be at least a factor of 10 smaller than the underlying table; relationship columns across source groups should store fewer than 50,000 unique values | source: Microsoft Learn, "Composite model guidance in Power BI Desktop", updated 2024-12-30, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the easiest way to create a hybrid table is an incremental refresh policy with the option Get the latest data in real time with DirectQuery (Premium only), and Power BI supports hybrid tables only in workspaces on Premium capacities | source: Microsoft Learn, "Semantic model modes in the Power BI service", updated 2025-02-28, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Composite model</th><th>Where it can be built</th></tr></thead>
+                    <tbody>
+                      <tr><td>DirectQuery to another Power BI semantic model, with or without local tables</td><td>Power BI Desktop only</td></tr>
+                      <tr><td>DirectQuery tables from different sources</td><td>Power BI Desktop and the Power BI service</td></tr>
+                      <tr><td>Import and DirectQuery tables together</td><td>Power BI Desktop and the Power BI service</td></tr>
+                      <tr><td>Import and Direct Lake tables together</td><td>Power BI web modeling only</td></tr>
+                      <tr><td>DirectQuery and Direct Lake tables together</td><td>XMLA tools only</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Prefer one source group where you can.</strong> Microsoft's first advice for extending a
+                    model is to add the data to its existing source. Every relationship between groups is limited, drops unmatched
+                    rows and sends more queries, so set dimensions that share a source with their facts to Dual, hold keys between
+                    groups to low cardinality, and check a composite model's totals against the source before trusting them.
+                  </div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Large semantic models</div>
+                <div class="concept-title">The Large Semantic Model Storage Format Lifts the 1 GB Limit to the Capacity's Memory, and Is Worth Enabling for XMLA Writes Even on Small Models</div>
+                <div class="concept-desc">
+                  A semantic model's default size limit is 1 GB. The <strong class="c-cyan">large semantic model storage
+                  format</strong> raises it to the capacity's memory, or to a lower maximum its administrator sets, on any Fabric F
+                  SKU, Premium P SKU, Embedded A SKU or Premium Per User workspace; a Pro workspace on Reserved Capacity for Pro
+                  Workspaces can enable it but stays at 1 GB. A model needs the format to grow past 10 GB, and because Power BI
+                  Desktop uploads at most 10 GB, a larger model reaches its size by refreshing in the service, which Microsoft's
+                  steps pair with an incremental refresh policy. The format also speeds XMLA write operations, so Microsoft advises
+                  enabling it for any model written through XMLA tools, small ones included; Pro workspaces support no XMLA writes
+                  at all. It is switched on in the model's settings, or chosen as a workspace's default storage format so that
+                  models created there start with it, and PowerShell can move a model to it with the PremiumFiles storage mode.
+                  Behind it sits memory management. The models on a capacity can add up to more than its memory, because inactive
+                  ones are evicted and loaded again when queried, and on-demand load, on by default for large models, pages in only
+                  the data a query needs. Large models use segments of 8 million rows, as Azure Analysis Services does. Three
+                  limits come with the format: push models cannot use it, a model that has it must stay in its region, so its
+                  workspace cannot move to a capacity in another region, and it exists only in regions with Azure Premium Files
+                  Storage.
+                  <!-- fact: the default size limit is 1 GB; with the Large semantic model storage format the size limit equals the Fabric capacity size or the maximum set by the capacity administrator; for Pro workspaces assigned to Reserved Capacity for Pro Workspaces the limit is 1 GB; the setting can be enabled for Fabric F SKUs, Premium P SKUs, Embedded A SKUs, Premium Per User and Pro workspaces on Reserved Capacity for Pro Workspaces; it is required for models to grow beyond 10 GB and improves XMLA write performance, so enable it for XMLA write operations even for small models, and Pro workspaces do not support XMLA writes; the Power BI Desktop upload is limited to 10 GB and models grow beyond that in the service on refresh, with steps that configure incremental refresh and load history by refreshing; it can be set per model or as a workspace's default storage format, and PowerShell sets TargetStorageMode PremiumFiles; eviction lets the sum of model sizes exceed the capacity's memory, and on-demand load, enabled by default for large models, pages in relevant data; the default segment size is 8 million rows, as in Azure Analysis Services; models close to half the capacity size, for example a 12 GB model on a 25 GB capacity, may exceed the available memory during refreshes, and the enhanced refresh REST API or the XMLA endpoint can perform fine-grained refreshes to fit; push models do not support the format; large models are available only in regions with Azure Premium Files Storage, and a workspace with a large model cannot be reassigned to a capacity in another region | source: Microsoft Learn, "Large semantic models in Power BI Premium", updated 2025-06-17, fetched and read | checked: 2026-12 -->
+                  <!-- fact: max memory per SKU is 3 GB for F2, F4 and F8, 5 GB for F16, 10 GB for F32, 25 GB for F64, 50 GB for F128, 100 GB for F256, 200 GB for F512 and 400 GB for F1024 through F8192; it is an upper bound for semantic model size, and memory must be reserved for refreshes and queries, so the permitted size may be smaller | source: Microsoft Learn, "What is Power BI Premium?", updated 2026-06-15, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Where the model lives</th><th>Largest it can be</th></tr></thead>
+                    <tbody>
+                      <tr><td>Shared capacity, on Pro</td><td>1 GB</td></tr>
+                      <tr><td>A Pro workspace on Reserved Capacity for Pro Workspaces</td><td>1 GB, large format or not</td></tr>
+                      <tr><td>A Fabric or Premium capacity, large format on</td><td>The SKU's max memory, 25 GB on F64 for example, or the administrator's lower cap</td></tr>
+                      <tr><td>Power BI Desktop's upload, anywhere</td><td>10 GB; beyond that, growth comes from refresh in the service</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Budget for half.</strong> Max memory is an upper bound, not a target: a refresh holds two
+                    copies and every query borrows more, so a model near half its SKU's memory can fail to refresh, Microsoft's
+                    example being 12 GB on a 25 GB capacity. Past that point, refresh tables or partitions separately through the
+                    enhanced refresh API <span class="acro-exp">(Application Programming Interface)</span> or the XMLA endpoint, or move up a SKU.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- ── TOPIC: AZURE-NATIVE IAC ─────────────────────────────────── -->
           <div class="topic" data-reviewed="2026-09">
             <div class="topic-header">
