@@ -73,7 +73,7 @@ the row needs was already running. Three are left, and all three want a stopwatc
 | Gates | **48**, and the same 48 in `make all` and in CI | `check_gates.py` |
 | Gate results | check · smoke **169** · search **59** · resilience **64** · axe 33/33 · mobile 16/16 · visual 2/2 · backup 3/3. The error-code lookup added one check to each of smoke, mobile and axe's two themes, the expand switch one to smoke, and the owner's 0x80070001 one more to smoke, and the codes the topics name one more. Visual is 0/2 in the container that ran the last session, and that is not a regression: its Playwright is 1.63.0, whose Chromium 153 draws the chip labels about 10% wider than the 1.56.0 CI pins (Chromium 141), and CI matched the same baselines 2/2 on 2026-10-11. `visual_test.mjs` names both versions now, and refuses `--update` under any Playwright but the pinned one | `make all` |
 | Cards ending on a table with no verdict | **10**, all deliberate lookup tables in `military` — two of the original twelve turned out to have a judgement their table was carrying silently | `lint_content.py` |
-| Session records | **12** here, **512** in `plan-archive.md` | `check_plan_numbers.py` |
+| Session records | **13** here, **512** in `plan-archive.md` | `check_plan_numbers.py` |
 
 **`make all` is the contract — and it held a claim it could not keep.** *If it passes, CI
 passes* was written when `check_gates.py` was added, because the workflow had been red on
@@ -6656,6 +6656,80 @@ conditional formatting, slicing and filtering, the report page, when to choose a
 narrative visual and report pages — read on Microsoft Learn first, with its census queries written before the draft
 and the draft screened before the splice.
 
+## 185. What shipped — the hundred-and-eightieth wave, the report the path was missing
+
+Recorded below as *Session — the hundred-and-eightieth wave, and two answers the screen could not see*. §184's
+queue, PL-300's third gap, as a new `cloud` topic placed after *Optimizing a Semantic Model* and before *Power BI
+Development Lifecycle*: *Building a Power BI Report — Choosing a Visual, the Format Pane, Report Themes, Conditional
+Formatting, Slicers &amp; Filters, Paginated Reports &amp; Copilot*. Four of the path's seven gaps remain.
+
+| Card | What it says | Read on |
+|---|---|---|
+| Choosing a visual | Microsoft's visuals sorted by what each helps a reader see, from comparison and trend, part to whole and distribution to exact figures, targets and the AI visuals, and its checklist's four questions; the visual Power BI picks for a field selected first; preview visuals, and the Q&A visual's deprecation in December 2026; custom visuals from AppSource, what certification adds, the organizational store and a .pbiviz file, and Microsoft's three warnings about them | Microsoft Learn's *Visualizations overview in Power BI*, 19 November 2026, *Add visualizations to a Power BI report*, 1 December 2025, and *What are custom visuals in Power BI and where can I get them?*, 15 December 2025 |
+| The Format pane | The Visual tab and what belongs to a type, theme colors against More colors, data labels and total labels; the General tab's sections, from size, position, title and heading level through Data format, header icons and tooltips to alt text; Reset to default; and with nothing selected, the page: its canvas types and sizes, vertical alignment, page view and the author's aids | *Get started formatting report visualizations*, 1 September 2026, *Format pane General tab overview*, 24 April 2026, and *Apply page size and settings in a Power BI report*, 31 August 2026 |
+| Report themes | The base theme and a custom theme layered over it; the Themes gallery and its built-in themes, Copilot's among them; a theme color as a position in the palette and a color from More colors as a value; what a visual formatted by hand keeps and what Reset to default removes; the theme file's four parts, its schema and what it cannot carry; a measure that returns a theme color's name | *Use report themes in Power BI*, 31 August 2026, cited twice, and *Create custom report themes in Power BI Desktop*, 31 August 2026 |
+| Conditional formatting | The fx button and the table's own menu; gradient, rules and field value; a rule in Percent as a share of the range, and percentages entered as decimals; a text status colored through a measure that returns text, and a SELECTEDVALUE switch that keeps a category one color; data bars, icons and web URLs; titles and subtitles from a measure, USERCULTURE, and where expression-based titles stop; NaN, and printed backgrounds | *Conditional formatting in Power BI visuals*, 1 July 2026, *Apply conditional formatting in tables and matrices*, 1 December 2025, and *Create expression-based titles and subtitles*, 17 February 2026 |
+| Slicing and filtering | The Filters pane's three levels and drillthrough; automatic and manual filters and the five kinds that arrive with use, with what an author can do to each; basic and advanced filtering; cross-highlighting against cross-filtering; locked and hidden filters, the hidden pane, report settings, persistent filters and the Apply button; the slicer's forms, Select all stored inverted, pasted values, the relative time slicer in UTC, and sync slicers | *Filters and highlighting in Power BI reports*, 29 August 2025, *Types of filters in Power BI reports*, 1 November 2025, *Add a filter to a report in Power BI*, 1 October 2025, *Format filters in Power BI reports*, 21 October 2026, *Slicers overview in Power BI*, 19 October 2026, and *Create a relative time slicer or filter in Power BI*, 21 April 2026 |
+| Paginated reports | Exploration against printing, and the long table that scrolls in one and runs to pages in the other; Microsoft's reasons to choose a paginated report, from exact layouts and VB.NET expressions to rendering formats, native queries, parameters, subreports, the tablix and mail merge; Report Builder and .rdl, SSRS compatibility, embedded data sources, the gateway, the licenses that publish, what the service does with one, and the paginated report visual | *When to use paginated reports in Power BI*, 30 December 2024, *What are paginated reports in Power BI?*, 1 December 2025, and *Visualizations overview in Power BI* for the visual |
+| Copilot | What it needs, from the tenant switch to a paid capacity and the region; Suggest content for this report, a page from a prompt, and what Copilot won't do to one; the Q&A switch and the three models it creates no page for, implicit measures disabled among them; the narrative visual, which reads the canvas, can't be edited and changes only when its button is pressed; and Microsoft's preparation guide for the model, with the 200 characters of a description Copilot reads | *Create and edit Power BI reports with Copilot*, 6 July 2026, *Create a narrative visual with Copilot for Power BI*, 11 May 2026, and *Optimize your semantic model for Copilot in Power BI*, 6 July 2026 |
+
+**Twenty-three pages fetched and read, twenty-two cited.** The pages are Power BI's own, from its documentation's
+sections on visuals, creating reports, guidance and paginated reports, and the scope is the eleven skills the PL-300
+study guide, read for the hundred-and-seventy-seventh wave, lists under *Create reports*. Twenty-five
+anchors cite twenty-two pages, each by its ms.date. *Visualizations overview in Power BI* is cited three times, twice
+in the first card and once in the paginated card for the paginated report visual, because the visual's own page, at
+the address its name suggests, returned Microsoft's 404 page. *Use report themes in Power BI* is cited twice. One page
+was read and not cited: *Change settings for Power BI reports*, 1 November 2025, read for the report settings the
+slicing card names, which *Format filters in Power BI reports* states in the words the card uses.
+
+**Two spans.** Two of the first card's claims will change without the card changing: the Q&A visual is *scheduled
+to be deprecated in December 2026*, which is this month, and custom visuals are licensed through the *Microsoft 365
+admin center*, a console's name, which `check_volatility.py` flagged as a fourth console candidate until it was dated.
+Both are spans now, and the candidates are back to three. Whoever rechecks the first should read the Copilot card
+with it: Copilot builds a page only with the model's Q&A feature switch on, and neither page says whether that switch
+outlives the Q&A visual. The same card draws one consequence its source leaves to the reader. Copilot creates no page
+for a model with implicit measures disabled, which the card reads as the *Discourage implicit measures* property the
+date-table topic describes, so a model set up that way gives up Copilot's report pages.
+
+**Links and the path.** The topic carries ten links both ways: *Optimizing a Semantic Model*, *Date Tables &amp; Time
+Intelligence in Power BI*, *DAX — Row and Filter Context*, *Semantic Model Relationships*, *Power BI Development
+Lifecycle*, *The Semantic Layer &amp; Metrics*, which the Copilot card's last paragraph names, *Web Accessibility
+(a11y) — WCAG &amp; ARIA*, for the General tab's heading level and alt text, *Descriptive vs Inferential*, *Power BI
+Governance*, and *Theming &amp; Dark Mode*, whose semantic tokens are the web's form of a theme color held as a
+position. The PL-300 path grows from 28 steps to 29, the topic after *Optimizing a Semantic Model* and before
+*Descriptive vs Inferential*, where the path turns from modeling the data to visualizing it. Its blurb says three gaps
+are filled, names the four that remain, and opens the third skill area with building the report.
+
+**The screen, and the two it could not see.** `tools/screen_draft.py` read the draft before the splice and flagged four
+queries, through four words: *already*, *changed*, *group* and *fail*. Each came out of the visible text, and a second
+run flagged none. The first build then moved two queries the screen does not look at: *blast radius incident graph*
+went from 11 cards to 56, and *azure firewall premium idps* from 1 to 10. Neither was near the line, wide or a zero,
+and the draft held neither query's words. Both moved through the search's relaxation, which drops a query's commonest
+word while four times as many topics hold it as hold its rarest, down to two words, and then answers with the rarer
+word alone when the other is that common and the rarer alone finds ten cards or fewer. One more topic holding *graph*, through
+*geography* and *Background graphics*, made it common enough to drop; one more holding *premium*, through *Premium Per
+User*, made *idps* alone the answer. A location field *such as a city*, a tenant's *region*, a browser *set to print
+backgrounds* and *PPU*, which `cloud` already used six times, put both back. The screen reads only whether the draft
+holds a query's words. One that counted, for every query, how many topics hold each of its words with and without
+the draft, and ran the relaxation on both counts, would have flagged both; that is the screen's next rule.
+
+**Four narrowed, through two words.** *Onelake shortcuts* and *onelake integration for semantic models* answered with
+ten cards before the splice through *onelake* alone, and *image builder managed identity* and *visual query builder*
+with ten through *builder* alone. Ten is `NARROW`. The topic's *OneLake* and its *Report Builder* made each word's
+answer eleven cards, so the search keeps a second word and answers with 7, 7, 3 and 4. Every one still holds its wanted card.
+
+**The page budget** fell by nine topics, to ~164. This topic cost the page 53,730 bytes with its links and its path
+step, so the 1.1 MB left holds about 20 topics like it, four fewer than the last wave counted. It is the longest of
+the three gap topics, 44,616 and 47,093 bytes before it, because it carries ten of the eleven skills the study guide
+lists under *Create reports*; the eleventh, visual calculations, is the DAX topic's and already on the path. The next
+gap holds the thirteen listed under *Enhance reports for usability and storytelling*.
+
+**The queue.** PL-300's fourth gap: a report made usable and told as a story — bookmarks, custom tooltips,
+interactions between visuals, navigation, sorting, the sync slicers this topic names in one sentence, the Selection
+pane, drillthrough, export settings, mobile layouts, personalized visuals, accessible design and automatic page
+refresh — read on Microsoft Learn first, with its census queries written before the draft and the draft screened
+before the splice. Before it, the screen's next rule.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -7610,5 +7684,43 @@ suite were run again on the final build, and `make check` once more with the scr
 4 commits · 1 topic, 7 cards · 31 anchors · PL-300 path 27 -> 28 steps · topics 1,694 -> 1,695
 16 census queries, 0 of 16 -> 16 of 16 · census 1,732 of 1,754, 0 unexplained · dated claims 1,403 -> 1,434
 expansions inside a dotted name 3 -> 0 · pre-splice screen committed as tools/screen_draft.py · gates 47 -> 48
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the hundred-and-eightieth wave, and two answers the screen could not see
+
+§184's queue, PL-300's third gap. *Content ideas* §185 is the table.
+
+### Read first
+
+Twenty-three pages were read before the census queries were run, from Power BI's documentation on visuals, the
+Format pane, custom visuals, report themes, conditional formatting, expression-based titles, filters and their
+types, slicers, the relative time slicer, page size, report settings, paginated reports, Copilot's report pages and
+narrative visual, and preparing a model for Copilot. Twenty-two are cited. One more address, for the paginated
+report visual's own page, returned Microsoft's 404 page, and the visualizations overview carries that claim.
+
+### The order, kept
+
+The sixteen queries were written before the draft and measured a site without the topic, 0 of 16. The draft was
+screened by `tools/screen_draft.py` before the splice: it flagged four queries through four words, the words came
+out, and a second run flagged none.
+
+### What the gates found
+
+The linter found `>` in five fact comments, menu paths such as *File > Options*, now `&gt;`. A helper that wrapped
+the draft's long lines split two acronym expansions, and the build's annotator wrote both back whole, beside their
+acronyms. `check_volatility.py` counted a fourth console candidate, the *Microsoft 365 admin center*, now a span.
+
+The first build answered all 16 and put nothing over 60, and moved two older queries the screen does not look at:
+*blast radius incident graph* from 11 cards to 56 and *azure firewall premium idps* from 1 to 10, through the
+search's relaxation rather than through the draft's words. Three rewordings put the first back in the second build,
+and *PPU* the second in the third; §185 explains both and names the rule the screen needs next. Four queries narrowed
+through `NARROW` and kept their answers. `make check` passed its 48 gates on the first full run, and every browser
+suite passed.
+
+```
+2 commits · 1 topic, 7 cards · 25 anchors, 2 spans · PL-300 path 28 -> 29 steps · topics 1,695 -> 1,696
+16 census queries, 0 of 16 -> 16 of 16 · census 1,748 of 1,770, 0 unexplained · dated claims 1,434 -> 1,461
+2 older queries moved by the relaxation, found by the census and not the screen, and put back
 48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
