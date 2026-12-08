@@ -73,7 +73,7 @@ the row needs was already running. Three are left, and all three want a stopwatc
 | Gates | **48**, and the same 48 in `make all` and in CI | `check_gates.py` |
 | Gate results | check · smoke **169** · search **59** · resilience **64** · axe 33/33 · mobile 16/16 · visual 2/2 · backup 3/3. The error-code lookup added one check to each of smoke, mobile and axe's two themes, the expand switch one to smoke, and the owner's 0x80070001 one more to smoke, and the codes the topics name one more. Visual is 0/2 in the container that ran the last session, and that is not a regression: its Playwright is 1.63.0, whose Chromium 153 draws the chip labels about 10% wider than the 1.56.0 CI pins (Chromium 141), and CI matched the same baselines 2/2 on 2026-10-11. `visual_test.mjs` names both versions now, and refuses `--update` under any Playwright but the pinned one | `make all` |
 | Cards ending on a table with no verdict | **10**, all deliberate lookup tables in `military` — two of the original twelve turned out to have a judgement their table was carrying silently | `lint_content.py` |
-| Session records | **4** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
+| Session records | **5** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
 
 **`make all` is the contract — and it held a claim it could not keep.** *If it passes, CI
 passes* was written when `check_gates.py` was added, because the workflow had been red on
@@ -6948,6 +6948,82 @@ topic after *Power BI Reports for Every Reader*, and its blurb says the first fi
 choice between them. Read on Microsoft Learn first, with its census queries written before the draft and both screens
 run before the splice.
 
+## 189. What shipped — the hundred-and-eighty-fourth wave, distribution
+
+Recorded below as *Session — the hundred-and-eighty-fourth wave, and the setting named in the reader's words*. §188's
+queue: PL-300's sixth gap, as a new `cloud` topic placed after *Patterns &amp; Trends in Power BI* and before *Power
+BI Development Lifecycle*: *Distributing Power BI Content — Workspace Apps, Org Apps, Dashboards, Subscriptions &amp;
+Data Alerts*. Its seven cards follow the study guide's skills from *Configure and update an app* to *Configure
+subscriptions and data alerts*, with the distribution method first and embedding last. Six of the path's seven gaps
+are filled, and one remains.
+
+| Card | What it says | Read on |
+|---|---|---|
+| Choosing a distribution method | Sharing against distribution, and the four places a reader meets content; the Share dialog's three kinds of link, Reshare and Build, and its limits; a workspace role for the people who build and an app for everyone else; the model every share hands over, and the license a free reader needs | *Power BI implementation planning: Content distribution and sharing*; *Share and collaborate on Power BI reports and dashboards* |
+| Workspace apps | Create app's three tabs; up to 25 audiences, the two options that apply to all of them, and the app's reach; the workspace as staging and *Update app* as the release; who publishes and who may update; pushing an app to end users; what breaks underneath | *Publish a workspace app in Power BI*; *Roles in workspaces in Power BI* |
+| Org apps | Many to a workspace, made from New; what they hold and what they can't; no versions and nothing to install; access that follows membership both ways, models in other workspaces included; who can change what an org app grants | *Get started with org apps* |
+| Dashboards | One canvas of tiles from many reports, made in the service only; the pin and what a tile drops; *Pin live*; *Add a tile*; themes and the phone's layout; when tiles refresh | *Introduction to dashboards for Power BI designers*; *Create a Power BI dashboard from a report*; *Pin an entire report page to a Power BI dashboard as a live tile*; *Add images, videos, and more to your dashboard*; *Use dashboard themes in the Power BI service*; *Data refresh in Power BI*; two training units |
+| Subscriptions | Who can subscribe, the limits and the schedule; *after data refresh*; the full-report attachment; subscribing others, guests and external recipients; the snapshot that shows the owner's data; *Include my changes* and *Run now*; dynamic per recipient | *Email subscriptions for reports and dashboards in the Power BI service*; *Dynamic per recipient subscriptions for reports* |
+| Data alerts | A tile's alert: the tiles it works on, the refresh it waits for, the one person who sees it and its limits; a report's alert through Activator, *Set alert* and *Add alert*, its conditions and where it is kept | *Data alerts in the Power BI service*; *Create an alert in Power BI report*; *Configure data alerts*, a training unit |
+| Embedding and Publish to web | The Teams tab and the SharePoint web part, which keep every permission and grant none; Publish to web, its tenant setting, its limits and its embed codes; embedding in an application and the SKUs it needs | *Collaborate with Power BI in Teams*; *Embed Power BI reports and workspace apps in SharePoint Online*; *Publish to web from Power BI*; the planning page |
+
+**Twenty-six pages read, twenty-one cited.** Twenty-eight addresses were fetched before the census, and the two
+training modules' overviews, *Create dashboards in Power BI* and *Manage workspaces in Power BI service*, came back
+without their text. Of the 26 that read, 33 anchors cite 21, each by its ms.date: the workspace app page and the
+subscriptions page four times each, org apps three times, the planning page, the sharing page, the dashboards
+introduction and data alerts twice each, and thirteen pages once. Read and not cited: *Workspace apps in Power BI*,
+which says from the reader's side what the publishing page says from the author's; the dashboard tiles introduction;
+Fabric's own *Roles in workspaces*, which Power BI's page covers for apps; and two training units, the module's
+introduction and Quick Insights, which the topic doesn't need. The planning page is the oldest source, dated December
+2024, and the topic takes its definitions and its advice from it, with one requirement, the SKUs that embedding in an
+application needs. Learn names one capacity three ways, *Premium capacity* on the subscription and alert pages,
+*Premium or Fabric capacity* on the dynamic subscription page and *P SKUs and F64 or larger* on the sharing page; the
+topic says *a P SKU* where a page says *Premium capacity* and adds *F64 or larger* only where the page does.
+
+**What the two screens found.** `tools/screen_draft.py` flagged three older queries whose every word the draft held:
+*port already in use*, at 60, through *already*; *date time group*, recorded as wide by two, through *time*; and *the
+user changed their name*, at 59, through *changed*. The words came out, and a second run flagged only two broad
+queries whose notes carry no counts, *which of these two alerts do i work first* and *nobody owns this service*. The
+draft screen then answered 19 of the 20 and found a loss, three widenings and a miss. The loss was *activator rule*:
+the draft's *the alert is an Activator rule* was an exact phrase, which the search answers before it relaxes anything,
+so two cards came back and the one that answers the query, *Real-Time Intelligence*, was not among them. The sentence
+now says a report's alerts *come from Activator*. Two widenings were the capacity names again, *azure firewall premium
+idps* from 1 card to 10 through *Premium* and *fabric mirroring* from 5 to 8 through *Fabric*, and the
+hundred-and-eighty-second wave's wording held them: *PPU*, *a P SKU*, *an F SKU* and *F64 or larger*. The miss was the
+reader's word: *push apps to end users* found nothing new, because the draft said *pushing* and never *end users*,
+while Learn heads the feature *Automatically install apps for end users* and says it can *push the apps to users*. A
+second run answered all 20 and found three narrowings. *no experience but i want the job*, from 17 cards to 9, went
+through *experience*, an incidental word, and the word went, as such words did in the hundred-and-eighty-third wave;
+*sync* went too, from the alert sentence, which took the topic out of *sync slicers across pages* but not the
+narrowing, because that came from *slicers*. A third run moved the twenty, 40 older queries that found the topic as
+one more card, the one widening below, and two that narrowed and kept their answers through words the topic is about:
+*sync slicers across pages* from 10 cards to 3, through the *slicers* a live page keeps and *Include my changes*
+sends, and *alert policy email notifications* from 20 to 10, through *alert*.
+
+**The widening that stays.** *bidirectional relationship power bi* goes from 2 cards to 7 and keeps the one that
+answers it. Before the topic, the search held it to the cards with both *bidirectional* and *BI*; the topic is the
+twenty-eighth card to hold *BI*, four times the seven that hold *bidirectional*, and at four times the search drops
+the commoner word. Any Power BI topic would have done it, and the next one will be the seventh gap's, so it is
+recorded here rather than written around.
+
+**Links and the path.** Eleven links both ways: *Fabric Workspaces &amp; Capacities*, for the workspace roles and the
+capacity a free reader needs; *Power BI Development Lifecycle*, for the workspace an app is staged in; *Building a
+Power BI Report* and *Power BI Report Interactivity*, for the visuals a dashboard pins and the slicers a live page
+keeps; *Power BI Reports for Every Reader*, for the phone layout a dashboard has its own version of; *Patterns &amp;
+Trends in Power BI*, for the anomalies a report finds and an alert watches for; *Real-Time Intelligence*, for
+Activator; *Sensitivity Labels &amp; DLP*, for the label an attachment carries and its email doesn't; *Database
+Security*, for row-level security and the snapshot that ignores it; *External Collaboration*, for the B2B guests a
+link can name and the external recipients a subscription reaches only from a paid capacity; and *Microsoft 365
+Groups*, for the groups a subscription can't send to. The PL-300 path grows from 32 steps to 33, the topic after
+*Fabric Workspaces &amp; Capacities* in the fourth skill area, where the study guide lists the app, dashboard,
+distribution and subscription skills between the workspace and the gateway, and its blurb says the first six gaps are
+filled.
+
+**The queue.** PL-300's seventh gap: row-level security in a semantic model, its roles and their DAX filters, dynamic
+rules through `USERPRINCIPALNAME`, group membership and testing a role, with sensitivity labels applied to Power BI
+items. Read on Microsoft Learn first, with its census queries written before the draft and both screens run before the
+splice.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -7588,5 +7664,45 @@ a change to a living section, so it is named here rather than made.
 2 commits · 1 topic, 7 cards · 32 anchors, 1 span · PL-300 path 31 -> 32 steps · topics 1,698 -> 1,699
 20 census queries, 0 of 20 -> 20 of 20 · census 1,806 of 1,828, 0 unexplained · dated claims 1,503 -> 1,536 · 12 records archived
 draft screen: 1 trade and 2 misses found on the first draft and fixed before the splice; 56 predicted, 56 measured
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the hundred-and-eighty-fourth wave, and the setting named in the reader's words
+
+§188's queue: PL-300's sixth gap. *Content ideas* §189 is the table.
+
+### Read first
+
+Twenty-eight addresses on Microsoft Learn, fetched before the census queries were written: the workspace app's
+publishing page and its reader's page, the sharing page and the implementation planning page on distribution, org
+apps, the workspace roles in Power BI and in Fabric, six on dashboards (the introduction, creating one from a report,
+a live page, tiles, *Add a tile* and themes), email subscriptions and dynamic per recipient ones, data alerts and
+Activator's alerts on a report, data refresh, Teams, SharePoint Online and Publish to web, and seven pieces of two
+training modules, *Create dashboards in Power BI* and *Manage workspaces in Power BI service*. The study guide's skills
+for *Create and manage workspaces and assets* were read again from the copy the hundred-and-seventy-seventh wave
+fetched, and the seven cards follow them. The modules' two overviews came back without their text; twenty-one of the
+twenty-six that read are cited.
+
+### The order, kept
+
+The twenty queries were written before the draft, from the study guide's words and Learn's, and measured a site
+without the topic, 0 of 20. The draft was screened before the splice, twice by the word screen and three times by the
+draft screen. The word screen flagged three and a second run flagged only two broad queries whose notes carry no
+counts; the draft screen found a loss, three widenings and a miss on the first run and two incidental narrowings on the
+second, and a third run moved the twenty, the queries that found one card more, two that narrowed and kept their
+answers, and the one widening any Power BI topic would now cause.
+
+### What the gates found
+
+The linter passed the splice on its first run, and the annotator added eleven expansions, *BI* in the title, *B2B*,
+*CSV*, *UTC*, *JSON*, *KPI*, *PDF*, *SVG*, *SKU*, *URL* and *XML*. The social card and the plan's measured-state rows
+were brought up to date after the census, before `make check` ran, and it passed. The census after the build answered
+all 20, put nothing over 60, and agreed with the draft screen's third run on every one of the 63 queries that moved.
+The topic and its links and path step cost the page 40,746 bytes, so the 0.89 MB left holds about 22 topics like it.
+
+```
+2 commits · 1 topic, 7 cards · 33 anchors · PL-300 path 32 -> 33 steps · topics 1,699 -> 1,700
+20 census queries, 0 of 20 -> 20 of 20 · census 1,826 of 1,848, 0 unexplained · dated claims 1,536 -> 1,569
+draft screen: 1 loss, 2 widenings and 1 miss found on the first draft and fixed before the splice, 1 widening kept; 63 predicted, 63 measured
 48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
