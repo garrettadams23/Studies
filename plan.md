@@ -73,7 +73,7 @@ the row needs was already running. Three are left, and all three want a stopwatc
 | Gates | **48**, and the same 48 in `make all` and in CI | `check_gates.py` |
 | Gate results | check · smoke **169** · search **59** · resilience **64** · axe 33/33 · mobile 16/16 · visual 2/2 · backup 3/3. The error-code lookup added one check to each of smoke, mobile and axe's two themes, the expand switch one to smoke, and the owner's 0x80070001 one more to smoke, and the codes the topics name one more. Visual is 0/2 in the container that ran the last session, and that is not a regression: its Playwright is 1.63.0, whose Chromium 153 draws the chip labels about 10% wider than the 1.56.0 CI pins (Chromium 141), and CI matched the same baselines 2/2 on 2026-10-11. `visual_test.mjs` names both versions now, and refuses `--update` under any Playwright but the pinned one | `make all` |
 | Cards ending on a table with no verdict | **10**, all deliberate lookup tables in `military` — two of the original twelve turned out to have a judgement their table was carrying silently | `lint_content.py` |
-| Session records | **5** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
+| Session records | **6** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
 
 **`make all` is the contract — and it held a claim it could not keep.** *If it passes, CI
 passes* was written when `check_gates.py` was added, because the workflow had been red on
@@ -7024,6 +7024,88 @@ rules through `USERPRINCIPALNAME`, group membership and testing a role, with sen
 items. Read on Microsoft Learn first, with its census queries written before the draft and both screens run before the
 splice.
 
+## 190. What shipped — the hundred-and-eighty-fifth wave, the semantic model's security
+
+Recorded below as *Session — the hundred-and-eighty-fifth wave, and the permission that switches the rules off*.
+§189's queue: PL-300's seventh gap, as a new `cloud` topic placed after *Distributing Power BI Content* and before
+*Power BI Development Lifecycle*: *Securing a Power BI Semantic Model — Model Permissions, Row-Level Security, Dynamic
+Rules, Role Membership, Object-Level Security &amp; Sensitivity Labels*. Its eight cards follow the study guide's
+skills under *Secure and govern Power BI items*, from *Configure access to semantic models* to *Apply sensitivity
+labels*, with the permissions first, because they decide whether any rule applies, and the labels last, split in two.
+All seven of the path's gaps are filled.
+
+| Card | What it says | Read on |
+|---|---|---|
+| Semantic model permissions | Read, Build, Reshare and Write, and what only the owner configures; the permissions each workspace role carries; the Share dialog's three checkboxes; the Manage permissions page's three tabs and the app grants it can't remove; what taking Build away leaves; Build for a reader on a free license; Write, which no rule applies to | *Semantic model permissions*; *Share access to a semantic model*; *Manage semantic model access permissions*; *Build permission for shared semantic models*; *Power BI implementation planning: Report consumer security planning* |
+| Row-level security roles | The workflow; Manage roles, the default editor and the DAX editor; TRUE, FALSE, a role with no rules and a model with no roles; commas in every locale; dimension tables, active relationships and LOOKUPVALUE; the security option that filters both ways; Import, DirectQuery, Direct Lake and a live connection | *Row-level security (RLS) with Power BI*; *Row-level security (RLS) guidance in Power BI Desktop*; *Semantic model permissions*; *Configure row-level security with the static method*, a training unit |
+| Dynamic row-level security | A role per value against one role and a mapping table; USERPRINCIPALNAME, USERNAME in Desktop and in the service, and CUSTOMDATA; unexpected values and the rule that ends in FALSE(); the UPN a guest presents and the *Who Am I* measure; a renamed UPN | *Configure row-level security with the dynamic method* and *Apply good modeling practices*, two training units; the RLS page; the RLS guidance |
+| Role membership | The Security page and who sees it; the members a role takes and the three it refuses; guests inside a security group; additive roles; the reader in no role | The RLS page; the RLS guidance |
+| Testing a role | View as in Desktop; Test as role, *Now viewing as* and *Viewing*; what it can't test; the tester's own identity under a dynamic rule; the checklist for wrong rows | The RLS page; the static method unit; the RLS guidance |
+| Object-level security | Tables, columns and their metadata; None and Read; TMDL view and Tabular Editor; Viewers only; measures, relationship chains, the field that can't be found and the features it turns off; mixing it with RLS; perspectives | *Object-level security (OLS)*; *Restrict access to Power BI model objects*, a training unit in each of two modules; the planning page |
+| Sensitivity labels | What can be labeled; the tenant setting and the licenses; applying in the service and in Desktop, and removing only in Desktop; who can switch a protected label; a label that decides no access in the service, the export paths that carry its protection, *.csv* and a failed export; the encrypted *.pbix* | *Sensitivity labels in Power BI*; *How to apply sensitivity labels in Power BI*; *Enable sensitivity labels in Fabric and Power BI*; *Sensitivity label change enforcement* |
+| Label inheritance and policies | Upon creation; from data sources and what that needs; downstream, by user consent or fully automated, and its 80 items; the default and mandatory label policies and what neither covers | *Sensitivity labels in Power BI*; *Sensitivity label inheritance from data sources*; *Sensitivity label downstream inheritance*; *Default label policy for Fabric and Power BI*; *Mandatory label policy for Fabric and Power BI* |
+
+**Twenty-nine pages read, twenty-one cited.** Twenty-nine addresses were fetched before the census, and all came back
+with their text. 32 anchors cite 21 of them, each by its ms.date: the RLS page five times, the RLS guidance four
+times, the permissions page, the planning page, the static method unit and the labels overview twice each, and fifteen
+pages once. Read and not cited: the DAX reference pages for `USERNAME` and `USERPRINCIPALNAME`, which say less than
+the training unit about the difference that matters; *Bi-directional relationship guidance*, whose security option the
+RLS page covers; *Sensitivity label inheritance upon update*; the module's introduction and summary; the single
+sign-on unit, whose one fact the topic needs, that Test as role can't test such a model, the RLS page states; and the
+older module's unit on restricting model data, which the newer pages cover. The oldest source is *Sensitivity label
+change enforcement*, dated August 2022, cited once, for who can switch a protected label.
+
+**Where Learn disagrees with itself.** Five places, and the topic says what each page says rather than choosing one
+where the reader can't test it. *Who adds role members*: the RLS page, dated May 2026, says anyone with Contributor or
+higher, and the RLS guidance, dated December 2024, says only model owners and workspace admins. *A reader in no role*:
+the static method unit, dated June 2026, says RLS *will not apply* to someone with access who isn't in a role, while
+the RLS page says such a user typically sees no data and the permissions page says a reader with only Read or Build
+can't read the model's data unless a role takes them in; the topic follows the two pages, and the unit's sentence
+holds only for a reader with Write. *OLS in Desktop*: the planning page says there is no interface and names Tabular
+Editor, the newer training unit calls TMDL view a preview, and the OLS page describes TMDL view without calling it
+one. *Mixing OLS with RLS*: the 2024 module says one role can't hold both and to make separate roles, and the 2026
+module says rules from different roles can't be combined. *The downstream default*: the downstream page labels user
+consent *(default)* and, further down, says the fully automated setting is on by default once labels are enabled. The
+TMDL sample takes the OLS page's explicit `metadataPermission: none` with the training unit's role, table and column,
+where the unit writes the shorthand `columnPermission Salary = none`.
+
+**What the two screens found.** A scan for the words earlier waves had to take out found *already* twice, *sometimes*
+and *two* twice before either screen ran, and they came out. `tools/screen_draft.py` then flagged two older queries
+whose every word the draft held: *i cannot remember any of this*, at 56, through *remembering*, which went, and *the
+user says the file is gone*, which it counted as staying at 0. The draft screen answered all 20 and found that one
+stale: a recorded zero that returned 34 through the draft's *gone*, in two table cells. It found a loss too, *export
+underlying data* from 4 cards to 2, because the draft held the exact phrase, which the search answers before it
+relaxes anything; and three widenings, *intune provisioning client group owner* from 3 to 18 through *owner* and
+*ownership*, *direct guest join* from 1 to 9 through the *join* of a table heading, and *dynamic per recipient
+subscription* from 2 to 3 through *dynamic*. The phrase and the three words went, and a probe of the six put each back
+where it began but the last. The census after the build answered all 20, put nothing over 60, and moved 65 older
+queries that found the topic as one more card, two more than the draft screen counted before the fixes, which it was
+not run again to see; five that narrowed and kept their answers, four DAX queries through *DAX*, which the topic's
+rules are written in, and *paginated report vs power bi report* through *paginated*; and the one widening.
+
+**The widening that stays.** *dynamic per recipient subscription* goes from 2 cards to 3 and keeps *Distributing Power
+BI Content*, the card that answers it. Dynamic RLS is the topic's own word and one of its 20 queries, and the topic is
+the card that took *dynamic* to four times the rarest of the query's other words, where the search drops the commoner
+word. *bidirectional relationship power bi*, recorded in §189 as the widening the next Power BI topic would keep,
+holds at 7: the topic says *both directions* and never *bidirectional*.
+
+**Links and the path.** Twelve links both ways: *Distributing Power BI Content*, for the sharing that hands over the
+model these rules protect; *Fabric Workspaces &amp; Capacities*, for the workspace roles that carry Write; *Power BI
+Governance*, for the shared and certified model; *Semantic Model Relationships*, for the active relationships and the
+cross-filter direction a rule travels along; *DAX — Row and Filter Context*, for the language the rules are written
+in; *Optimizing a Semantic Model*, for Performance analyzer and what a rule costs; *Power BI Development Lifecycle*,
+for TMDL view; *Database Security*, for row-level security as a database enforces it; *Fabric Data Warehouse*, for the
+object-, column- and row-level security a warehouse enforces in SQL; *Sensitivity Labels &amp; DLP*, for the labels as
+Purview creates and publishes them; *External Collaboration*, for the B2B guests whose identity a dynamic rule has to
+match; and *Microsoft 365 Groups*, for the groups a role refuses. The PL-300 path grows from 33 steps to 34, the topic
+before *Database Security* in the fourth skill area, where the study guide lists the semantic model's access, its
+roles, their membership and the labels, and its blurb says all seven gaps are filled.
+
+**The queue.** PL-300's list is closed. The next exam path from the guides fetched in the hundred-and-fifty-third wave
+that still wait: AZ-120 and three AB exams, each study guide read again before any census. This file is 7,832 lines
+after this record, 168 short of the line where the fifth risk reopens, and a wave's record runs to about 125, so the
+archive comes within two waves.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -7704,5 +7786,47 @@ The topic and its links and path step cost the page 40,746 bytes, so the 0.89 MB
 2 commits · 1 topic, 7 cards · 33 anchors · PL-300 path 32 -> 33 steps · topics 1,699 -> 1,700
 20 census queries, 0 of 20 -> 20 of 20 · census 1,826 of 1,848, 0 unexplained · dated claims 1,536 -> 1,569
 draft screen: 1 loss, 2 widenings and 1 miss found on the first draft and fixed before the splice, 1 widening kept; 63 predicted, 63 measured
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the hundred-and-eighty-fifth wave, and the permission that switches the rules off
+
+§189's queue: PL-300's seventh gap. *Content ideas* §190 is the table.
+
+### Read first
+
+Twenty-nine addresses on Microsoft Learn, fetched before the census queries were written: the RLS page and Microsoft's
+RLS guidance, object-level security, the DAX reference for `USERNAME` and `USERPRINCIPALNAME`, four pages on a
+semantic model's permissions (the permissions, sharing a model, managing its access and Build), the report consumer
+planning page, *Bi-directional relationship guidance*, nine on sensitivity labels (the overview, applying, enabling,
+change enforcement, inheritance from data sources, downstream and upon update, and the default and mandatory label
+policies), and nine units of two training modules, *Secure Data Access in Power BI* and *Enforce Power BI model
+security*. The study guide's six skills under *Secure and govern Power BI items* were read again from the copy the
+hundred-and-seventy-seventh wave fetched; the four that were the gap, from *Configure access to semantic models* to
+*Apply sensitivity labels*, are the eight cards, and the two before them, workspace roles and item-level access, were
+already *Fabric Workspaces &amp; Capacities*. All twenty-nine came back with their text; twenty-one are cited.
+
+### The order, kept
+
+The twenty queries were written before the draft, from the study guide's words and Learn's, and measured a site
+without the topic, 0 of 20. The draft was scanned for the words earlier waves had to take out, screened once by the
+word screen and once by the draft screen, and the six queries the screens flagged were probed again after the fixes.
+The word screen flagged two, one through an incidental word; the draft screen found a stale zero, a loss and three
+widenings, and the probe put back all but the widening through the topic's own *dynamic*.
+
+### What the gates found
+
+The linter passed the splice on its first run, and the annotator added six expansions, *BI* in the title, *SKU*,
+*REST*, *API*, *SQL* and *PDF*. The census after the build answered all 20, put nothing over 60, and moved 65 older
+queries that found the topic as one more card, five that narrowed and kept their answers, and the one widening. A
+thirty-second anchor, for the training unit that tells authors to prefer `USERPRINCIPALNAME`, was added after the
+census and before the rows were checked. The social card and the plan's measured-state rows were brought up to date
+before `make check` ran, and it passed. The topic and its links and path step cost the page 45,295 bytes, so the 0.85
+MB left holds about 19 topics like it.
+
+```
+2 commits · 1 topic, 8 cards · 32 anchors · PL-300 path 33 -> 34 steps, all seven gaps filled · topics 1,700 -> 1,701
+20 census queries, 0 of 20 -> 20 of 20 · census 1,846 of 1,868, 0 unexplained · dated claims 1,569 -> 1,601
+draft screen: 1 stale zero, 1 loss and 2 widenings found and fixed before the splice, 1 widening kept; 63 predicted before the fixes, 65 measured
 48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
