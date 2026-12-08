@@ -2633,6 +2633,83 @@ first 2 gaps are filled.
 SAP solutions, and deploying through the SAP Deployment Automation Framework and Azure Center for SAP solutions — read
 on Microsoft Learn first. This file is 3,485 lines after this record.
 
+## 194. What shipped — the hundred-and-eighty-ninth wave, SAP compute
+
+Recorded below as *Session — the hundred-and-eighty-ninth wave, and the setting the search read as a word*. §193's
+queue: AZ-120's third gap, as a new `cloud` topic placed after *SAP on Azure Identity &amp; RISE* and before *Azure
+Monitor &amp; KQL*: *SAP on Azure Compute — Choosing a Certified VM, the VM Extension for SAP, Images, and Deployment by
+Framework or Workload Center*, under the *Azure • SAP* badge. Its seven cards follow the study guide's compute skills
+in order: the VM, what its size decides, the extension SAP requires, where the operating system comes from,
+infrastructure as code, and the 2 automated deployments the study guide names.
+
+| Card | What it says | Read on |
+|---|---|---|
+| Choosing the VM | SAP Note 1928533 for NetWeaver-based applications and every database but HANA; the Certified IaaS Platforms directory for HANA and the products on it; the M-series' Msv3 and Mdsv3 Medium and High Memory sizes; vCPUs as threads, Hyperthreading's 30 to 40% and a thread's 65 to 70%; the benchmark listing not for sizing; bandwidth by size; 65% average CPU, and 30% as oversized | *SAP certifications and configurations on Microsoft Azure*; the units *Explore Azure Virtual Machines* and *Examine Azure Virtual Machine compute considerations* |
+| What the size decides | Bandwidth metered on egress only, and what doesn't move the limit; flows and the recommended connections by vCPU count, half for network virtual appliances; disk limits and fixed-size VHD uploads; constrained vCPU sizes and the license they cut; resizing, deallocation and availability sets; per-second billing; scaling up and out, AnyDB without sharding, HANA scale-out on M128s and the standby node on Azure NetApp Files | The units on network bandwidth, data flows, constrained vCPU sizes, scaling and scaling considerations |
+| The extension SAP requires | Support through SAP; SAP Host Agent's notes; the 2 versions and when the new one is needed; uninstalling before switching; the managed identity, Reader, management.azure.com and SAP Host Agent 7.21 PL 47; `Set-AzVMAEMExtension` and `az vm aem set`; Owner privileges and the identity that removes the need; publisher and types for a template; restarting SAP Host Agent; the readiness and health checks; the standard version's 15 to 30 minutes and when to configure it again | *Implement the Azure VM extension for SAP solutions* and its new-version and standard-version pages |
+| Where the OS comes from | The deployment guide's 3 scenarios: Marketplace with the VM Agent, a generalized image by sysprep or `waagent -deprovision` captured as a managed image, and a non-generalized VHD; SAP's Linux editions and their registration; the steps after each; custom images from Azure Compute Gallery in the Workload Center | *Azure Virtual Machines deployment for SAP NetWeaver*; *Prepare Azure Virtual Machines for a manual installation of SAP HANA* |
+| Infrastructure as code | Resource Manager behind every tool; declarative, idempotent templates; the SAP NetWeaver Quickstart Templates and the Marketplace solution's downloadable template; Bicep beside ARM in the study guide, with its own topic; Terraform under a restricted service principal; Ansible's control machine, playbooks and modules | Six units on automating and deploying SAP on Azure |
+| SAP Deployment Automation Framework | Terraform and Ansible, HANA and NetWeaver with AnyDB; standalone, distributed and highly available; green-field and brown-field; the control plane, workload zone and system, what each holds and where it lives; the default tier sizes and load balancers; managed identities or service principals; the 3 scripts in order; the software download into the SAP library | Six SDAF pages |
+| Azure Workload Center for SAP | The rename, in a dated span; the Virtual Instance for SAP solutions and the Workload Virtual Instance; what the instance shows and does; the prerequisites, roles and minimum size; the supported S/4HANA releases and images; recommendations from SAPS and memory; the 4 deployment types; media in `sapbits` with the bill of materials; the install wizard, the fence agent's service principal, and detection | Five Workload Center pages |
+
+**Forty pages fetched, thirty-one read and cited.** Twenty-five documentation pages and fifteen training units were
+fetched before the census queries were written. 33 anchors cite 31 pages, each by its ms.date: *Explore Azure Virtual
+Machines* and *Deploy S/4HANA infrastructure with Azure Workload Center for SAP* twice each and the other twenty-nine
+once. Nine fetched pages weren't read for this topic: the extension's troubleshooting page and the SAP HANA operations
+guide, which belong with the storage and operations gaps; four SDAF pages, on planning, getting started, new or
+existing deployments and running Ansible; and three Workload Center pages, on registering an existing system, the
+Workload Virtual Instance and the FAQ. The oldest anchor date is the extension overview's, June 2021.
+
+**Where Learn disagrees with itself, and what it renamed.** The rename first: every Workload Center page, updated in
+November 2026, says Azure Center for SAP solutions is now Azure Workload Center for SAP, the generally available service
+continuing as the Virtual Instance for SAP solutions beside a Workload Virtual Instance in limited preview, while the
+study guide and the training keep the old name. The topic uses the new name inside a dated span, and the path blurb
+says *formerly*. Then 3 disagreements. The new version's page calls the CLI extension *Azure Enhanced Monitoring (AEM)*
+and the standard version's page *Azure Event Management*; the topic takes the first, which matches the extension's
+publisher, `Microsoft.AzureCAT.AzureEnhancedMonitoring`. The Workload Center's deployment page supports S/4HANA 1909,
+2020, 2021 and 2022, each ISS 00, while its install page offers 1909 SPS03 and 2020 SPS 03 beside 2021 and 2022 ISS 00;
+the topic follows the deployment page. And the control plane page recommends managed identities, while the workload
+zone page says the framework deploys with service principals; the topic puts the recommendation on the control plane.
+One more thing seen on the way: several pages carry a later *Last updated* in their footer than in their ms.date — the
+extension overview 2023-04-25 against 2021-06-22, the supportability matrix 2026-11-09 against 2026-04-02 — and the
+anchors cite the ms.date, as every anchor on the site does.
+
+**What the two screens found.** The hazard scan found *times*, *works*, *first*, *ownership*, which holds *owner*, and
+*networking*, which holds *working*, with *SID* and *NSGs*, before either screen ran; all came out but the feature
+name *accelerated networking* and the role name *Owner*. The word screen listed six older queries holding every word:
+three past 60 before the draft and three at 50, 50 and 51. The first draft screen answered 27 of 28 and left 1 unmoved, and
+of the older queries it lost 1 and widened 1. *sap hana certified iaas platforms*, the hundred-and-eighty-seventh wave's, lost its card because
+the draft held the directory's name as an exact phrase, and the strict phrase answered with the new topic alone;
+reworded, the query finds both. *m-series sap hana* didn't move because the draft said *M-family*. *entra verified id*
+went from 8 cards to 13 because the relaxation stage drops a word held by at least four times as many topics as the
+rarest, *id* sat just under four times *verified*, and the extension's `msi_res_id` setting, which the search folds to
+*msi res id*, added one more topic holding *id*. The second draft screen, after those fixes and a guess that took the
+word *ID* out of the prose, answered all 28 and still showed *entra verified id* widened, which is how the setting
+was found; it left the visible text for the fact
+anchor, and the draft injected by hand put the query back at 8 cards.
+
+**What the census after the build found.** What the screens said: 1,928 of 1,950, 0 unexplained. 98 counts moved, 90
+by exactly one, and the other 8 were 5 new queries and the 3 narrowings the screens predicted, each keeping its card.
+No acronym entry changed, so there was nothing for the census to find that the draft screen couldn't see. The topic,
+its links and its path step cost the page 44,332 bytes, about two thirds of the last wave's 65,231, from seven cards
+instead of ten.
+
+**Links and the path.** Fifteen links both ways: *SAP on Azure Planning* and *SAP on Azure Identity &amp; RISE*, the
+gaps before it; *Azure Compute &amp; Storage*, for the VM families beyond SAP's list; *Azure Virtual Desktop Images*,
+*Golden Images as Code* and *VM Lifecycle*, for custom images, generalizing and versioning; *Azure-Native IaC*,
+*Infrastructure as Code* and *Configuration Management — Ansible &amp; the Alternatives*, for the tools the framework
+is built from; *Azure Workload Identity*, for the managed identities the extension, the framework and the Workload
+Center act through; *Azure Hierarchy, RBAC Scopes &amp; Policy*, for the roles they need; *Azure Networking*, for the
+hub and spokes the framework deploys into; *High Availability*, for the clustered tiers; *Cloud Cost Control*, for
+deallocation and rightsizing; and *Azure Troubleshooting Playbook*, for the quota a deployment fails on. The AZ-120
+path grows from 31 steps to 32, the topic after *Azure-Native IaC* in the second skill area, and its blurb says the
+first 3 gaps are filled.
+
+**The queue.** AZ-120's fourth gap: SAP networking and storage — Accelerated Networking, proximity placement groups
+and the latency an SAP workload needs, the storage types for SAP, disk striping against simple volumes, disk caching
+and Write Accelerator, and volumes on Azure NetApp Files and Azure Files — read on Microsoft Learn first. This file is
+3,604 lines after this record.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -3481,5 +3558,47 @@ budget's estimate fell from ~120 to ~110.
 28 census queries, 0 of 28 -> 28 of 28 · census 1,900 of 1,922, 0 unexplained · dated claims 1,635 -> 1,676 · topics 1,702 -> 1,703
 word screen: 6 listed, none moved to the line; draft screen: 1 widened and 1 zero fixed, then 104 predicted, 104 measured
 acronym dictionary: a third ECC meaning widened 1 query 11 -> 56 through the acronym domain, taken out, ECC unannotated in cloud
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the hundred-and-eighty-ninth wave, and the setting the search read as a word
+
+§193's queue: AZ-120's third gap. *Content ideas* §194 is the table.
+
+### Read first
+
+Forty pages on Microsoft Learn, fetched before the census queries were written: twenty-five documentation pages — the
+SAP certifications page and the NetWeaver deployment guide, the extension's overview, new-version, standard-version and
+troubleshooting pages, the SAP HANA operations guide, ten SDAF pages and eight Workload Center pages — and fifteen units
+of three training modules, on Azure compute for SAP, automating SAP deployments, and deploying 2-tier and 3-tier
+systems. Thirty-one were read and are cited; the nine fetched and not read are named in §194.
+
+### The order, kept
+
+The twenty-eight queries were written before the draft, from the study guide's words and the pages', and measured a
+site without the topic, 0 of 28: eighteen zeros and ten that found other cards. The draft was scanned for the words
+earlier waves had to take out, screened by the word screen and the draft screen, fixed, screened again, fixed once
+more for the query the second screen still widened, checked by injecting the draft for the six queries that had
+moved, and only then spliced.
+
+### What the gates found
+
+The linter passed the splice on its first run, and the annotator added twenty-two expansions, among them *ARM* as
+Azure Resource Manager, *I/O*, *LVM* and *YAML*. The topic was written without *SPN*, *BOM*, *NSG*, *NVA*, *VIS* and
+*ACSS*: the dictionary reads the first 2 as Service Principal Name and Byte Order Mark, the wrong senses here, and the
+rest are spelled out, as is the security identifier sysprep strips, because *SID* in an SAP topic means a system. The
+finding of the wave is a code token: `msi_res_id`, which the search folds to *msi res id* and so counts as the word
+*id*, was enough to tip the relaxation ratio for *entra verified id*, a query on a different subject in a different
+domain. Code in a card is searchable text, and its separators are word breaks. The second draft screen caught it before
+the splice, so the census after the build had nothing new to say. `check_volatility.py` counted no new console
+candidate, and the count stays at the three recorded as false positives. The social card and the plan's measured-state
+rows were brought up to date before `make check` ran, and it passed. The topic and its links and path step cost the page
+44,332 bytes, so the 0.69 MB left holds about 16 topics like it, and the page budget's estimate fell from ~110 to ~104.
+
+```
+2 commits · 1 topic, 7 cards · 33 anchors, 1 span · AZ-120 path 31 -> 32 steps, 3 of 7 gaps filled
+28 census queries, 0 of 28 -> 28 of 28 · census 1,928 of 1,950, 0 unexplained · dated claims 1,676 -> 1,710 · topics 1,703 -> 1,704
+word screen: 6 listed, none moved to the line; draft screen: 1 lost, 1 unmoved, 1 widened, fixed; census: 98 moved, 90 by one, 8 as screened
+search text: msi_res_id read as the word id, tipping entra verified id 8 -> 13; taken out of the visible text
 48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
