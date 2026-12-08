@@ -16553,6 +16553,370 @@ RETURN
             </div>
           </div>
 
+          <!-- ── TOPIC: SECURING A POWER BI SEMANTIC MODEL ─────────────────── -->
+          <div class="topic" data-reviewed="2026-12">
+            <div class="topic-header">
+              <span class="topic-icon">🔐</span>
+              <span class="topic-name">Securing a Power BI <span class="acro-exp">(Business Intelligence)</span> Semantic Model — Model Permissions, Row-Level Security, Dynamic Rules, Role Membership, Object-Level Security &amp; Sensitivity Labels</span>
+              <span class="topic-badge">Azure • Data</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+
+              <div class="concept-card">
+                <div class="concept-label">Semantic model permissions</div>
+                <div class="concept-title">Four Permissions Control a Semantic Model, and Write Is the One That Switches Row-Level Security Off</div>
+                <div class="concept-desc">
+                  A semantic model carries four permissions. <strong class="c-cyan">Read</strong> lets a person open and
+                  interact with the reports and other content that read from it. <strong class="c-cyan">Build</strong> lets
+                  them build new content on it, a report, a composite model, a PivotTable through Analyze in Excel, and find
+                  the content that uses it; Microsoft calls Build mainly a discoverability feature.
+                  <strong class="c-cyan">Reshare</strong> lets them grant others access to the model, and
+                  <strong class="c-cyan">Write</strong> lets them republish it. Scheduled refresh, credentials and automatic
+                  aggregations are configured only by the person who owns the model. A workspace role grants permissions without anyone
+                  asking: Admin and Member carry all four, Contributor carries Read, Build and Write, and Viewer carries
+                  Read alone. Outside the roles there are three routes. The <strong class="c-cyan">Share semantic
+                  model</strong> dialog grants Read plus whichever of its three checkboxes are ticked, Write, Reshare or
+                  Build, and Read alone when all are cleared. A report link or an app can pass permissions down to the model.
+                  And the model's <strong class="c-cyan">Manage permissions</strong> page grants them directly. That page,
+                  which needs Admin or Member in the model's workspace to open, has three tabs: Direct access, for people
+                  and groups; Links, for report links that reach the model; and Access via related items, for access an org
+                  app granted. A permission an app granted can't be removed there directly: clear it on the app's Audience
+                  tab, republish the app, then remove what is left. Taking Build away leaves a person able to view reports
+                  on the model, but not to edit them or export more than summarized data, and removing someone from an app doesn't
+                  remove the Reshare and Build it gave them. With Build, a reader on a free license can create a report on
+                  a model hosted on a P SKU <span class="acro-exp">(Stock Keeping Unit)</span> or an F SKU of F64 or larger, but must save it to My workspace and can't share
+                  it. For security the permission that matters is Write. RLS is not applied to Contributors, Members, Admins
+                  or anyone granted Write on the model, because they can edit it, so to configure access to semantic models
+                  whose rows must be filtered, give readers Read, or Read and Build, and nothing more.
+                  <!-- fact: four levels of permission control access to semantic models: Read (access and interact with reports and other solutions that read data from the semantic model), Build (build new content from the semantic model and find content that uses it, build composite models), Reshare (grant semantic model access), Write (republish the semantic model); only a semantic model owner can configure scheduled refresh, credentials and automatic aggregations; Build permission is primarily a discoverability feature; a workspace role implicitly grants permissions on the semantic models in the workspace; an Admin or Member can grant permissions on the manage permissions page; users with only read or build permission can't read data from a model with RLS unless they belong to one of its roles, users with write permission can regardless | source: Microsoft Learn, "Semantic model permissions", updated 2025-10-01, fetched and read | checked: 2026-12 -->
+                  <!-- fact: sharing a semantic model needs Reshare; Allow recipients to modify this semantic model grants Read and Write, Allow recipients to share this semantic model grants Read and Reshare, Allow recipients to build content with the data associated with this semantic model grants Read and Build; clearing all checkboxes gives Read | source: Microsoft Learn, "Share access to a semantic model", updated 2026-08-28, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the manage permissions page has three tabs, Links, Direct access and Access via related items such as org apps; opening it needs an Admin or Member role in the workspace; permissions granted through an app can't be modified from the Direct access tab: clear the options on the app's Audience tab, republish the app, then remove the permissions individually | source: Microsoft Learn, "Manage semantic model access permissions", updated 2026-08-28, fetched and read | checked: 2026-12 -->
+                  <!-- fact: a free user with Build can create a report from a shared semantic model stored on F64 or higher or Premium capacity but must save it to My workspace and can't share it; users with at least a Contributor role have Build on the workspace's models; after Build is removed people can still see the report but can no longer edit it or export underlying data; removing access to an app doesn't automatically remove Reshare and Build | source: Microsoft Learn, "Build permission for shared semantic models", updated 2026-09-11, fetched and read | checked: 2026-12 -->
+                  <!-- fact: RLS is enforced for users with Read and for users with Read and Build; it isn't enforced for users with Write, granted by the Contributor, Member or Admin workspace roles or the per-item Write permission | source: Microsoft Learn, "Power BI implementation planning: Report consumer security planning", updated 2024-12-30, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Permission</th><th>What it allows</th><th>Workspace roles that carry it</th></tr></thead>
+                    <tbody>
+                      <tr><td>Read</td><td>Open reports and other content that read the model</td><td>Admin, Member, Contributor, Viewer</td></tr>
+                      <tr><td>Build</td><td>Build reports, composite models and Analyze in Excel workbooks on it</td><td>Admin, Member, Contributor</td></tr>
+                      <tr><td>Reshare</td><td>Grant other people access to the model</td><td>Admin, Member</td></tr>
+                      <tr><td>Write</td><td>Edit and republish the model, with no RLS or OLS applied</td><td>Admin, Member, Contributor</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Give readers Read, give report authors Build, and keep Write with the people who maintain the model.</strong> Every Contributor sees every row, so a workspace whose model filters rows holds its readers as Viewers, and authors who must see only their own rows build from a separate workspace with Build.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Row-level security roles</div>
+                <div class="concept-title">A Row-Level Security Role Holds a DAX Rule per Table, and Only the Rows That Return TRUE Stay Visible</div>
+                <div class="concept-desc">
+                  To implement row-level security roles, the model author defines roles and rules in Power BI Desktop,
+                  publishes, adds members to each role in the service, and tests. In Desktop, Modeling, Manage roles, New
+                  creates a role, and its name can't contain a comma. The author picks a table and writes its rule under
+                  Filter data, either in the default editor, which builds simple comparisons, or after Switch to DAX editor,
+                  which takes any DAX filter expression that returns true or false and is the only way to write a dynamic
+                  rule. The rule is evaluated for each row of its table: rows that return TRUE are visible and the rest are
+                  removed. So a role whose rule is FALSE() sees nothing, a role with no rules sees every row of every table,
+                  and a model with no roles filters nothing for anyone. The DAX editor separates arguments with commas even
+                  in a locale, such as French or German, that normally uses semicolons. A rule reaches other tables through
+                  relationships, and only through active ones, so Microsoft's guidance is to put rules on dimension tables,
+                  let well-designed relationships carry them to the fact tables, and avoid LOOKUPVALUE where a relationship
+                  would do. A relationship's <strong class="c-cyan">Apply security filter in both directions</strong> option
+                  lets a rule cross it both ways; Microsoft ties it to dynamic security based on a user name or login ID, and
+                  a table in several relationships that filter both ways can have it on only one. RLS is defined this way for
+                  Import and DirectQuery models, and Direct Lake models support it too; for a live connection to Analysis
+                  Services, the roles live in the Analysis Services model instead. Every rule is added to every query its
+                  members run, which makes RLS a model design question as much as a security one.
+                  <!-- fact: the RLS workflow is to define roles and rules in Power BI Desktop using DAX filter expressions, publish, add members to roles in the service, and validate with Test as role; Modeling tab, Manage roles, New; a role can't be defined with a comma; the default editor; a DAX filter evaluates TRUE/FALSE for each row and only rows that return TRUE are visible; dynamic rules such as username() or userprincipalname() can only be defined using DAX; Switch to DAX editor; use commas to separate DAX function arguments even in locales that normally use semicolons, such as French or German; the Apply security filter in both directions checkbox, selected when dynamic RLS based on username or login ID is implemented; a table in multiple bi-directional relationships can have it selected for only one | source: Microsoft Learn, "Row-level security (RLS) with Power BI", updated 2026-05-13, fetched and read | checked: 2026-12 -->
+                  <!-- fact: RLS can be configured for imported models and DirectQuery models; for Analysis Services or Azure Analysis Services live connections RLS is configured in the model, and roles can't be defined in Power BI Desktop for those connections; Direct Lake semantic models support RLS, and filters still apply if a query falls back to DirectQuery | source: Microsoft Learn, "Row-level security (RLS) with Power BI", updated 2026-05-13, fetched and read | checked: 2026-12 -->
+                  <!-- fact: a role that includes no rules provides access to all rows of all model tables | source: Microsoft Learn training, "Configure row-level security with the static method", updated 2026-06-16, fetched and read | checked: 2026-12 -->
+                  <!-- fact: a rule returns no rows when its expression evaluates to FALSE; RLS filters are applied automatically to every DAX query; it's often more efficient to enforce RLS filters on dimension tables and rely on relationships to propagate them; RLS filters only propagate through active relationships, so avoid LOOKUPVALUE when relationships could achieve the same result | source: Microsoft Learn, "Row-level security (RLS) guidance in Power BI Desktop", updated 2024-12-30, fetched and read | checked: 2026-12 -->
+                  <!-- fact: users with Read or Build only can't read data unless they belong to an RLS role; when RLS isn't defined, users with write, read or build permission can read the model's data | source: Microsoft Learn, "Semantic model permissions", updated 2025-10-01, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Rule on the table</th><th>Rows a member of the role sees</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>[Region] = "West"</code></td><td>Only rows whose Region is West, and the fact rows related to them</td></tr>
+                      <tr><td><code>TRUE()</code></td><td>Every row</td></tr>
+                      <tr><td><code>FALSE()</code></td><td>No rows</td></tr>
+                      <tr><td>No rule on any table</td><td>Every row of every table</td></tr>
+                      <tr><td>No roles in the model</td><td>Every row, for every reader</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Filter the dimension and let the relationships carry it.</strong> A rule on a fact table, or one that looks values up instead of following a relationship, costs every query its members run; Performance analyzer, run with and without View as, shows how much.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Dynamic row-level security</div>
+                <div class="concept-title">Dynamic RLS Compares a Column to USERPRINCIPALNAME(), So One Role Replaces a Role per Region</div>
+                <div class="concept-desc">
+                  A static rule names a fixed value, <code>[Department] = "Game"</code>, and needs one role per value. A
+                  dynamic rule asks who is signed in. When a model table stores each person's email address, the rule
+                  <code>[Email] = USERPRINCIPALNAME()</code> on that table lets one role filter for everyone, and adding or
+                  removing a salesperson is a refresh of that table, not a role edit. Three DAX functions return an identity.
+                  <strong class="c-cyan">USERPRINCIPALNAME()</strong> always returns the user principal name (UPN).
+                  <strong class="c-cyan">USERNAME()</strong> returns DOMAIN\username in Power BI Desktop but the UPN in the
+                  service and Power BI Report Server, so a rule that compares USERNAME() to email addresses can return
+                  nothing in Desktop and the right rows once published. <strong class="c-cyan">CUSTOMDATA()</strong>
+                  returns a string an embedding application passes through the REST <span class="acro-exp">(Representational State Transfer)</span> API <span class="acro-exp">(Application Programming Interface)</span>. Dynamic rules need the DAX editor.
+                  Microsoft's guidance is to test them for unexpected values as well as expected ones: when an embedding app
+                  passes a job role as the user name, a rule that shows internal rows to "Worker" and TRUE() to anything else
+                  shows every row to a misspelling, so the safer rule tests each expected value and ends in FALSE(). For
+                  guests from another organization, USERPRINCIPALNAME() usually returns an address like user@partner.com
+                  but can return a #EXT# form, depending on the tenant's configuration, so the mapping table must hold
+                  what the function actually returns. A measure that returns the identity, which Microsoft suggests naming
+                  Who Am I, placed on a card shows it. And a reader whose UPN is renamed, after a name change, sees no data
+                  until the mapping table holds the new one.
+                  <!-- fact: dynamic rules suit a model table that stores username or email address values; one role replaces four; userprincipalname() compares the email address in the Employees table with the email used to sign in; USERNAME or USERPRINCIPALNAME returns the Power BI authenticated user as text; CUSTOMDATA returns a custom string passed from an embedding application via the Power BI REST API; USERNAME returns DOMAIN\username in Power BI Desktop and the UPN in the Power BI service; USERPRINCIPALNAME always returns the user principal name format | source: Microsoft Learn training, "Configure row-level security with the dynamic method", updated 2026-06-16, fetched and read | checked: 2026-12 -->
+                  <!-- fact: username() is in the format DOMAIN\username within Power BI Desktop and the UPN within the Power BI service and Power BI Report Server; for B2B guests USERPRINCIPALNAME() typically returns an email-like identifier and in some configurations a guest UPN in the #EXT# format; examples [UserEmail] = USERPRINCIPALNAME(), [UserDomain] = USERNAME(), [AppRole] = CUSTOMDATA() | source: Microsoft Learn, "Row-level security (RLS) with Power BI", updated 2026-05-13, fetched and read | checked: 2026-12 -->
+                  <!-- fact: test dynamic rules for expected and unexpected values; with embedding the app can pass any value as the effective identity; IF(USERNAME() = "Worker", [Type] = "Internal", TRUE()) returns all rows for any other value such as Wrker, the improved rule nests IF(USERNAME() = "Manager", TRUE(), FALSE()); a user can see no data when their UPN isn't stored, is entered incorrectly, or changes after a name change; add a measure returning USERNAME, named something like Who Am I, to a card visual | source: Microsoft Learn, "Row-level security (RLS) guidance in Power BI Desktop", updated 2024-12-30, fetched and read | checked: 2026-12 -->
+                  <!-- fact: use the USERPRINCIPALNAME function instead of the USERNAME function, which provides consistency when validating roles in Power BI Desktop and the Power BI service; strive to create fewer roles by using dynamic rules; create rules that filter dimension tables instead of fact tables; rigorously validate RLS and OLS by testing all roles | source: Microsoft Learn training, "Apply good modeling practices", updated 2024-09-25, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <pre class="code-block"><span class="com">-- Static: one role per value, on the Department table</span>
+[Department] = <span class="str">"Game"</span>
+
+<span class="com">-- Dynamic: one role for everyone, on the table that maps people to regions</span>
+[Email] = <span class="fn">USERPRINCIPALNAME</span> ()
+
+<span class="com">-- An embedding app passes a job role: an unexpected value returns no rows</span>
+<span class="fn">IF</span> (
+    <span class="fn">USERNAME</span> () = <span class="str">"Worker"</span>,
+    [Type] = <span class="str">"Internal"</span>,
+    <span class="fn">IF</span> ( <span class="fn">USERNAME</span> () = <span class="str">"Manager"</span>, <span class="fn">TRUE</span> (), <span class="fn">FALSE</span> () )
+)</pre>
+                  <table class="ref-table">
+                    <thead><tr><th>Function</th><th>In Power BI Desktop</th><th>In the service</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>USERPRINCIPALNAME()</code></td><td>The UPN</td><td>The UPN, or a #EXT# form for some guests</td></tr>
+                      <tr><td><code>USERNAME()</code></td><td>DOMAIN\username</td><td>The UPN</td></tr>
+                      <tr><td><code>CUSTOMDATA()</code></td><td>Not set</td><td>The string an embedding app passed</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Write the rule against USERPRINCIPALNAME() and the table against what it returns.</strong> The function is the same in Desktop and the service, which USERNAME() is not, and a guest's identity is checked by showing it, not by assuming it.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Role membership</div>
+                <div class="concept-title">Fill Each Role With Security Groups, Not People, and Know Which Members a Role Refuses</div>
+                <div class="concept-desc">
+                  Roles are defined in Desktop and filled in the service: on the semantic model, More options, Security opens
+                  the <strong class="c-cyan">Row-Level Security</strong> page, where each role takes members by email
+                  address or name. The page appears only when the model has roles. The current RLS article says anyone with
+                  Contributor or higher sees it, with Build, or owning the model, also needed in some cases, while Microsoft's
+                  older RLS guidance says only whoever owns the model and workspace admins can add members. To configure row-level security
+                  group membership, a role accepts users, including users outside the organization, distribution groups,
+                  mail-enabled groups and Microsoft Entra security groups. Microsoft 365 groups are not supported and can't
+                  be added to any RLS role, groups created in Power BI can't be added, and service principals can't be
+                  added, so RLS isn't applied for an app whose final effective identity is a service principal. Guests inside
+                  a security group may not resolve; Microsoft's workaround is to add each guest to the role by email
+                  address, or to use dynamic RLS with USERPRINCIPALNAME() where there are many. Membership is where the surprises are.
+                  RLS roles are additive: a user in several roles sees the union of their filters, so someone in a role
+                  whose rule is FALSE() and in another whose rule is TRUE() sees every row, and the "once denied, always
+                  denied" principle of SQL <span class="acro-exp">(Structured Query Language)</span> Server permissions doesn't hold. Microsoft's advice is one role per reader, built
+                  to grant all they need. And a user who is in no role sees no data: with RLS on the model, a reader
+                  holding only Read or Build reads nothing until a role takes them in.
+                  <!-- fact: Security takes you to the Row-Level Security page where members are added to a role; users with the workspace Contributor role or higher see the Security option and can assign users, and semantic model ownership or Build permission might also be required; security can be managed only on models with roles defined; members are added by email address or name of the user or security group; groups created in Power BI can't be added; members external to the organization can be added; distribution groups, mail-enabled groups and Microsoft Entra security groups are supported; Microsoft 365 groups aren't supported and can't be added to any RLS roles; security groups that contain B2B guests might not work, add guests directly by email address or use dynamic RLS with USERPRINCIPALNAME(); service principals can't be added to an RLS role, so RLS isn't applied for apps using a service principal as the final effective identity; users who aren't assigned to any RLS role typically see no data | source: Microsoft Learn, "Row-level security (RLS) with Power BI", updated 2026-05-13, fetched and read | checked: 2026-12 -->
+                  <!-- fact: when a report user is assigned to multiple roles RLS filters become additive and the user sees the union of those filters; unlike SQL Server database object permissions the once denied always denied principle doesn't apply; a user in a FALSE() role and a TRUE() role sees all rows; strive to create a single role that grants all a user's permissions; only semantic model owners or workspace admins can add members to roles; map security groups to roles whenever possible | source: Microsoft Learn, "Row-level security (RLS) guidance in Power BI Desktop", updated 2024-12-30, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Member</th><th>Can it be a member of an RLS role?</th></tr></thead>
+                    <tbody>
+                      <tr><td>A user, by email address or name</td><td>Yes, including users outside the organization</td></tr>
+                      <tr><td>A Microsoft Entra security group</td><td>Yes, though guests inside it may not resolve</td></tr>
+                      <tr><td>A distribution group or mail-enabled group</td><td>Yes</td></tr>
+                      <tr><td>A Microsoft 365 group</td><td>No</td></tr>
+                      <tr><td>A group created in Power BI</td><td>No</td></tr>
+                      <tr><td>A service principal</td><td>No, so RLS doesn't apply to an app that runs as one</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">One role per reader, filled with security groups.</strong> Groups keep membership in Microsoft Entra ID, where it is managed anyway, and a reader who lands in a second role through a second group quietly sees both roles' rows.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Testing a role</div>
+                <div class="concept-title">Test a Role With View As in Desktop and Test as Role in the Service, Then Sign In as a Real Reader for Anything Dynamic</div>
+                <div class="concept-desc">
+                  In Power BI Desktop, Modeling, <strong class="c-cyan">View as</strong> renders the report as one or more
+                  roles, or as Other user for a dynamic rule, and choosing it again with None returns to normal. In the
+                  service, on the Row-Level Security page, More options next to a role, <strong class="c-cyan">Test as
+                  role</strong> opens the report as that role. The header names the role being applied; Now viewing as
+                  switches to another role, a combination of roles, or a specific person, and Viewing switches to another
+                  report on the same model, though only reports in the model's own workspace. Back to Row-Level Security
+                  ends the test. A dashboard can't be tested; Test as role redirects to the report published with the model.
+                  It doesn't support DirectQuery models with single sign-on, where the only check is signing in as a real
+                  Viewer, or paginated reports, and it can't validate Q&amp;A, Quick insights or Copilot. For a dynamic rule,
+                  Test as role evaluates USERPRINCIPALNAME() with your own identity, not the person simulated, so it can't
+                  show what a particular guest or service principal sees; only that reader's own sign-in can. When a role
+                  returns the wrong rows, Microsoft's checklist is: relationships mapped to the wrong columns or filtering in
+                  the wrong direction, since only active relationships carry a rule; the both-directions security
+                  option set wrongly; empty tables; wrong values loaded; a reader mapped to several roles; and aggregation
+                  tables the rules don't filter the same way as the detail.
+                  <!-- fact: More options next to the role, Test as role; dashboards can't be tested and redirect to the report published with the model; the header shows the role applied; Now viewing as tests other roles, a combination of roles, or a specific person; Viewing tests other reports connected to the model, only in the same workspace; Back to Row-Level Security returns to normal viewing; Test as role doesn't work for DirectQuery models with SSO, sign in as an actual Viewer instead; Q&A visualizations, Quick insights visualizations and Copilot can't be validated; it doesn't work for paginated reports; it uses your own identity for dynamic RLS, so USERPRINCIPALNAME() returns your UPN and it can't show what a B2B guest or service principal sees | source: Microsoft Learn, "Row-level security (RLS) with Power BI", updated 2026-05-13, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Modeling tab, View as Roles renders the report as the selected role; selecting View as roles again and None undoes it | source: Microsoft Learn training, "Configure row-level security with the static method", updated 2026-06-16, fetched and read | checked: 2026-12 -->
+                  <!-- fact: measure RLS cost with Performance Analyzer, comparing visual query durations without RLS and with the View As command; if RLS produces unexpected results check incorrect relationships in column mappings and filter directions, RLS filters only propagate through active relationships, the Apply security filter in both directions property, tables with no data, incorrect values loaded, a user mapped to multiple roles, and aggregation tables that RLS rules don't filter consistently with details | source: Microsoft Learn, "Row-level security (RLS) guidance in Power BI Desktop", updated 2024-12-30, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Symptom</th><th>Likely cause</th></tr></thead>
+                    <tbody>
+                      <tr><td>A reader sees every row</td><td>They have Write, through Contributor or higher, or a role whose rule is TRUE() or empty</td></tr>
+                      <tr><td>A reader sees no rows</td><td>They're in no role, or their UPN isn't in the mapping table in the form the function returns</td></tr>
+                      <tr><td>A reader sees too many rows</td><td>They're in several roles, and roles are additive</td></tr>
+                      <tr><td>Some visuals ignore the rule</td><td>The rule needs a relationship that is inactive or filters one way only</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Test the identity, not only the role.</strong> A static role is proven by Test as role; a dynamic one is proven only when a real reader, guests included, signs in and sees their own rows.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Object-level security</div>
+                <div class="concept-title">Object-Level Security Hides a Table or Column From a Role, and Its Readers See a Field That Can't Be Found</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Object-level security</strong> (OLS) secures specific tables or columns, and their
+                  names and metadata, from report viewers: OLS can hide a column, such as salary, from some users of a Power
+                  BI model while others see it. Like RLS, it lives in model roles. Each table or column gets a
+                  metadataPermission of None, which hides it from the role, or Read. Everything is unrestricted by default,
+                  and when only columns are restricted, the table itself must not be None. There is no dialog for it: the
+                  current OLS article writes a createOrReplace script in <strong class="c-cyan">TMDL view</strong>, reviewed
+                  with Preview and run with Apply, or uses Tabular Editor from the External tools ribbon, while Microsoft's
+                  2024 planning guidance still says Desktop has no interface for OLS and names only Tabular Editor. OLS
+                  applies only to Viewers; Admin, Member and Contributor can edit the model and see everything. A measure
+                  can't be secured, but a measure that references a secured column is restricted with it. A table can't be
+                  secured if it breaks a relationship chain: with A related to B and B to C, securing B would stop a query on
+                  A from reaching C. Readers without permission get a message that the field can't be found in every visual
+                  that uses it, which Microsoft warns looks like a broken report, so a separate model or report for each
+                  audience may serve better. Models with OLS don't support Quick insights, smart narrative visuals or the
+                  Excel Data Types gallery. Learn's training modules disagree on mixing OLS with RLS: the 2024 module says
+                  one role can't hold both, and the 2026 module says rules from different roles can't be combined. A
+                  perspective, like a hidden column, is not security; a user can still query what it leaves out.
+                  <!-- fact: OLS secures specific tables or columns from report viewers, and can restrict object names and metadata; it's defined within model roles with TMDL view or external tools such as Tabular Editor; a createOrReplace script defines a role with metadataPermission none (hidden from that role) or read (visible); Preview before Apply; Tabular Editor from the External tools ribbon; users without permission receive a message that the field can't be found for all visuals using that field; OLS only applies to Viewers, Admin, Member and Contributor have Edit permission so it doesn't apply to them; models with OLS aren't supported with Quick insights visualizations, smart narrative visualizations and the Excel Data Types gallery | source: Microsoft Learn, "Object-level security (OLS)", updated 2026-06-30, fetched and read | checked: 2026-12 -->
+                  <!-- fact: OLS restricts tables and columns and their metadata, so DMVs can't retrieve them; perspectives aren't a security feature; objects can be set to None or Read, and when restricting specific columns the table must not be None; a restricted object makes the report look broken, so separate models or reports may be better; you can't mix RLS and OLS in the same role; you can't set table-level security if it breaks a relationship chain, for example A to B and B to C can't secure B; measures can't be secured but a measure that references secured objects is automatically restricted | source: Microsoft Learn training, "Restrict access to Power BI model objects", updated 2024-09-25, fetched and read | checked: 2026-12 -->
+                  <!-- fact: TMDL view for Power BI Desktop, described as currently in preview, can add OLS rules with a script such as columnPermission Salary = none; row-level security and object-level security cannot be combined from different roles because it could introduce unintended access to secured data | source: Microsoft Learn training, "Restrict access to Power BI model objects", updated 2026-06-16, fetched and read | checked: 2026-12 -->
+                  <!-- fact: there isn't currently an interface in Power BI Desktop to set up OLS, Tabular Editor can be used; any measure that references a restricted column is restricted | source: Microsoft Learn, "Power BI implementation planning: Report consumer security planning", updated 2024-12-30, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <pre class="code-block">createOrReplace
+
+    role 'All Employees (no HR)'
+        modelPermission: read
+
+        tablePermission Employee
+            columnPermission Salary
+                metadataPermission: none</pre>
+                  <table class="ref-table">
+                    <thead><tr><th>Setting in the role</th><th>What its members get</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>metadataPermission: none</code> on a table</td><td>The table and its metadata are hidden</td></tr>
+                      <tr><td><code>metadataPermission: none</code> on a column</td><td>The column is hidden; the rest of the table stays</td></tr>
+                      <tr><td><code>read</code>, or no setting</td><td>Visible, the default</td></tr>
+                      <tr><td>A measure over a hidden column</td><td>Restricted with the column</td></tr>
+                      <tr><td>A table in the middle of a relationship chain</td><td>Can't be secured</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Before adding OLS, ask whether a separate report would serve.</strong> OLS is the right tool when a column must not exist for a role at all; when it is used, test every visual as that role, because a missing field reads to the viewer as a fault.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Sensitivity labels</div>
+                <div class="concept-title">Sensitivity Labels Classify Power BI Items, Follow the Data Out Through Supported Exports, and Grant No Access in the Service</div>
+                <div class="concept-desc">
+                  Sensitivity labels come from Microsoft Purview Information Protection, and in Power BI they apply to
+                  semantic models, reports, dashboards, dataflows, paginated reports and .pbix files. An admin enables them
+                  in the admin portal's tenant settings, under Information protection, with <strong class="c-cyan">Allow
+                  users to apply sensitivity labels for content</strong>, for the entire organization, the default, or for
+                  specific security groups. To apply sensitivity labels in Power BI, a user needs the organization's Azure
+                  Information Protection P1 or P2 licensing, a Pro or PPU license, and edit permission on the item; on a free
+                  license only items in My workspace can be labeled. In the service, a report's or dashboard's More options,
+                  Settings, Sensitivity label sets it, as does the Semantic models or Dataflows tab of a model's or
+                  dataflow's settings. In Power BI Desktop, Sensitivity on the toolbar sets it and the status bar shows it,
+                  and a label can be removed only in Desktop. A label that applies protection can be switched or removed only
+                  by whoever applied it or by someone its usage rights in Purview allow. In
+                  the service a label grants and denies nothing: access is decided by Power BI permissions alone, and the
+                  label's encryption applies only to data leaving through a supported export: Excel, PDF <span class="acro-exp">(Portable Document Format)</span>, PowerPoint
+                  exported as an image, Analyze in Excel, a PivotTable with a live connection for Microsoft 365 E3 and
+                  above, and Download the .pbix, which takes the more restrictive of the report's and model's labels. A
+                  .csv export carries no label or protection, and an admin can block the unsupported paths. If the label
+                  can't be applied, the export fails. In Desktop an encrypting label does control access: a user without
+                  rights under it can't open the .pbix.
+                  <!-- fact: sensitivity labels from Purview Information Protection can be applied in Power BI Desktop and the service, to semantic models, reports, dashboards and dataflows, and to .pbix files; labels apply to paginated reports in the service; in the service labeling doesn't affect access, which is managed solely by Power BI permissions, and encryption is applied only to data that leaves via a supported export path; in Desktop labels with encryption affect access, and a user without sufficient permissions can't open the .pbix; supported paths: export to Excel, PDF and PowerPoint (Export as image only), Analyze in Excel, PivotTable with a live connection for Microsoft 365 E3 and above, Download to .pbix, where the more restrictive label applies when report and model differ; labels and protection aren't applied to .csv or other unsupported paths, which the admin can block; export fails if a label can't be applied | source: Microsoft Learn, "Sensitivity labels in Power BI", updated 2025-11-25, fetched and read | checked: 2026-12 -->
+                  <!-- fact: applying a label needs a Pro or PPU license and Edit permission, with a Free license only in My workspace; in the service, More options, Settings, Sensitivity label for reports and dashboards, and the Semantic models or Dataflows tab for models and dataflows; in Desktop the Sensitivity option on the toolbar, and the label shows in the status bar; labels can be removed only in Power BI Desktop | source: Microsoft Learn, "How to apply sensitivity labels in Power BI", updated 2025-06-05, fetched and read | checked: 2026-12 -->
+                  <!-- fact: tenant setting Allow users to apply sensitivity labels for content in the Information protection section, The entire organization (default) or Specific security groups, with Except specific security groups; an Azure Information Protection Premium P1 or Premium P2 license is required, and applying labels also needs Pro or PPU | source: Microsoft Learn, "Enable sensitivity labels in Fabric and Power BI", updated 2025-06-05, fetched and read | checked: 2026-12 -->
+                  <!-- fact: changing or removing a label with protection settings requires being the user who applied it or holding the OWNER, EXPORT, or EDIT and EDITRIGHTSDATA usage rights | source: Microsoft Learn, "Sensitivity label change enforcement", updated 2022-08-29, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Data leaves Power BI by</th><th>Label and protection</th></tr></thead>
+                    <tbody>
+                      <tr><td>Export to Excel or PDF</td><td>Applied</td></tr>
+                      <tr><td>Export to PowerPoint</td><td>Applied with Export as image only</td></tr>
+                      <tr><td>Analyze in Excel, or a live PivotTable</td><td>Applied, taken from the model</td></tr>
+                      <tr><td>Download the .pbix</td><td>The more restrictive of the report's and model's labels</td></tr>
+                      <tr><td>Export to .csv</td><td>Not applied</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">A label guards the exit, and permissions guard the door.</strong> Labeling a model confidential stops no one in the service from opening it; RLS, OLS and the model's permissions do that, and the label protects what leaves.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Label inheritance and policies</div>
+                <div class="concept-title">Labels Flow From Data Sources, to New Content and Downstream, and a Purview Policy Can Set a Default or Require One</div>
+                <div class="concept-desc">
+                  Power BI moves labels so labeled data doesn't end up in unlabeled items. Upon creation, a report or
+                  dashboard built on a labeled model or report takes its label, whatever the downstream setting says. From
+                  data sources, a model importing from Excel files on OneDrive or SharePoint Online, Azure Synapse Analytics
+                  or Azure SQL Database takes the source's label when the tenant setting <strong class="c-cyan">Apply
+                  sensitivity labels from data sources to their data in Power BI</strong> is on; it needs Import mode and
+                  enhanced metadata, doesn't reach files behind a gateway, takes the most restrictive label when sources
+                  differ, and never overwrites a manual or more restrictive label. Sensitivity label downstream inheritance
+                  passes a label set on a semantic model or report to the content built on it. In user-consent mode a
+                  checkbox, ticked by default, sits beside the label selector, and the label reaches only the downstream
+                  items the user can edit. In fully automated mode, the tenant setting <strong class="c-cyan">Automatically
+                  apply sensitivity labels to downstream content</strong>, it goes everywhere with no checkbox, and labels
+                  that came from data sources travel downstream only in this mode. Learn's downstream page calls user
+                  consent the default and, further down, says the automated setting is on by default once labels are
+                  enabled, so check the tenant. In both modes more than 80 downstream items stop it entirely, and it never
+                  overwrites a manual label or replaces one with a less restrictive label. Label policies come from Purview.
+                  A default label policy, set with Apply this default label to Power BI content, labels new items and
+                  unlabeled .pbix files as users open them. A mandatory label policy, powerbimandatory in PowerShell, makes
+                  users apply a label before they can save new items, save changes to unlabeled ones, or save or publish an
+                  unlabeled .pbix. Neither applies to service principals and APIs, and the mandatory policy doesn't cover
+                  scorecards, Dataflow Gen1 and Gen2, or streaming models and dataflows.
+                  <!-- fact: new reports and dashboards created in the service inherit the label of the parent semantic model or report | source: Microsoft Learn, "Sensitivity labels in Power BI", updated 2025-11-25, fetched and read | checked: 2026-12 -->
+                  <!-- fact: inheritance from data sources supports Excel files on OneDrive or SharePoint Online, not behind a gateway, Azure Synapse Analytics and Azure SQL Database; the tenant setting Apply sensitivity labels from data sources to their data in Power BI must be enabled; the most restrictive label is chosen; labels from data sources never overwrite manually applied labels or more restrictive labels; supported only for semantic models with enhanced metadata | source: Microsoft Learn, "Sensitivity label inheritance from data sources", updated 2026-07-13, fetched and read | checked: 2026-12 -->
+                  <!-- fact: downstream inheritance never overwrites labels applied manually or with a less restrictive label; inheritance upon creation occurs even if the downstream tenant setting is off; user consent mode (default) shows a checkbox, selected by default, and applies the label only to downstream items the user can edit; fully automated mode is controlled by the tenant setting Automatically apply sensitivity labels to downstream content, which is enabled by default when Allow users to apply sensitivity labels for content is enabled; limited to 80 items, above which no downstream inheritance takes place; labels inherited from data sources propagate downstream only in fully automated mode | source: Microsoft Learn, "Sensitivity label downstream inheritance", updated 2026-07-13, fetched and read | checked: 2026-12 -->
+                  <!-- fact: a default label policy applies a default label to new items and to new or unlabeled .pbix files as they're opened, enabled with Apply this default label to Power BI content in Purview or powerbidefaultlabelid with Set-LabelPolicy | source: Microsoft Learn, "Default label policy for Fabric and Power BI", updated 2025-03-03, fetched and read | checked: 2026-12 -->
+                  <!-- fact: a mandatory label policy requires a label before saving new items, saving changes to unlabeled items, or saving or publishing unlabeled .pbix files; enabled with Require users to apply a label to their Fabric and Power BI content or powerbimandatory with Set-LabelPolicy; not supported for service principals and APIs; doesn't apply to scorecards, Dataflow Gen 1 and Gen 2, streaming semantic models and streaming dataflows | source: Microsoft Learn, "Mandatory label policy for Fabric and Power BI", updated 2025-12-02, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>How a label arrives</th><th>When</th><th>What it never does</th></tr></thead>
+                    <tbody>
+                      <tr><td>Upon creation</td><td>A report or dashboard is built on labeled content</td><td>Wait for any setting</td></tr>
+                      <tr><td>From a data source</td><td>A model imports from a labeled Excel, Synapse or SQL source</td><td>Overwrite a manual or more restrictive label</td></tr>
+                      <tr><td>Downstream</td><td>A label is set on a model or report</td><td>Reach past 80 items, or overwrite a manual label</td></tr>
+                      <tr><td>Default policy</td><td>A user creates or opens an unlabeled item</td><td>Apply to service principals or APIs</td></tr>
+                      <tr><td>Mandatory policy</td><td>A user saves or publishes</td><td>Cover scorecards, dataflows or streaming items</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Turn on inheritance from data sources and fully automated downstream inheritance together.</strong> A label taken from a source stops at the model unless the automated mode is on, which leaves every report on that model unlabeled.</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
           <div class="topic" data-reviewed="2026-12">
             <!-- ── TOPIC: POWER BI DEVELOPMENT LIFECYCLE — DESKTOP PROJECTS, TMDL, PBIR, XMLA ENDPOINT, REUSABLE ASSETS, IMPACT ANALYSIS ── -->
             <div class="topic-header">
