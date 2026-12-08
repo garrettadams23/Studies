@@ -15218,6 +15218,344 @@ Sales Title =
             </div>
           </div>
 
+          <!-- ── TOPIC: POWER BI REPORT INTERACTIVITY ─────────────────────── -->
+          <div class="topic" data-reviewed="2026-12">
+            <div class="topic-header">
+              <span class="topic-icon">🔖</span>
+              <span class="topic-name">Power BI <span class="acro-exp">(Business Intelligence)</span> Report Interactivity — Bookmarks, Buttons, Drillthrough, Tooltips, Edit Interactions, the Selection Pane, Sorting &amp; Sync Slicers</span>
+              <span class="topic-badge">Azure • Data</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+
+              <div class="concept-card">
+                <div class="concept-label">Interactions between visuals</div>
+                <div class="concept-title">Selecting a Data Point Cross-Filters or Cross-Highlights the Rest of the Page, and Edit Interactions Chooses Which, Pair by Pair</div>
+                <div class="concept-desc">
+                  On a report page, selecting a data point in one visual changes the others: by default every visual
+                  <strong class="c-cyan">cross-filters</strong> and <strong class="c-cyan">cross-highlights</strong> the rest of
+                  the page. Selecting a state on a map highlights that state's part of a column chart and filters a line chart to
+                  that state alone. The two are different. Cross-highlighting, in column and bar charts, keeps the unrelated data
+                  on the visual, dimmed; cross-filtering, in line charts, scatter charts and maps, removes it as a filter would,
+                  and those three can only be cross-filtered, never cross-highlighted. Selecting the value again, or empty space
+                  in the same visual, clears it. Ctrl+click selects several data points and the page answers for all of them.
+                  Dragging a rectangle, the lasso, across a line, area, scatter, treemap or map visual selects every
+                  point it overlaps, adding to the selection with Shift and toggling with Ctrl, up to 3,500 data
+                  points at once, and the keyboard reaches the same rectangle with Ctrl+Right arrow into the plot area
+                  and S. A rectangle dragged across the canvas instead selects the visuals that lie wholly inside it,
+                  and a group only when the whole group does.
+                  An author with edit permission decides the rest with <strong class="c-cyan">Edit interactions</strong>, on the
+                  Format tab in Power BI Desktop or under Visual interactions in the service's Editing view. With one visual
+                  selected, every other visual on the page shows three icons, Filter, Highlight and None, the one in force in bold,
+                  and the choice holds for that pair of visuals and is saved with the report, so every reader gets it. None is how
+                  a total or a target stays still while the reader clicks around it, and how a slicer is kept off one visual,
+                  since slicers filter every visual on the page, other slicers included, by default. Drilling is the exception
+                  to the defaults: drilling down in one visual leaves the others alone until <strong class="c-cyan">Apply drill
+                  down filters to</strong>, on the Format tab, is set to Entire page, the setting the service calls Drilling
+                  filters other visuals. One combination goes wrong: a matrix built from fields in different tables,
+                  cross-highlighted by selections at different levels of its hierarchy, puts errors on the other visuals.
+                  <!-- fact: by default, visualizations on a report page cross-filter and cross-highlight the other visualizations on the page; selecting a state on a map highlights the column chart and filters the line chart; by default, drilling one visualization has no impact on the others; with edit permission, Format &gt; Edit interactions in Desktop, or Visual interactions with the Edit interactions toggle in the service's Editing view, adds filter and highlight icons to the other visualizations, the bolded icon being the one applied, with Filter, Highlight and None as the choices; line charts, scatter charts and maps can only be cross-filtered, not cross-highlighted; the changes are saved with the report; Format &gt; Apply drill down filters to &gt; Entire page in Desktop, or Drilling filters other visuals in the service, makes drilling change the other visuals; a matrix with fields from different tables, cross-highlighted by selecting multiple items at different levels of the hierarchy, gives errors on the other visuals | source: Microsoft Learn, "Change how visuals interact in a Power BI report", updated 2026-04-21, fetched and read | checked: 2026-12 -->
+                  <!-- fact: cross-highlighting in visuals such as column and bar charts doesn't remove the unrelated data, which stays visible but dimmed; cross-filtering in visuals such as line charts, scatter charts and maps leaves only the related data visible; selecting the value again or any empty space in the same visual removes the highlighting | source: Microsoft Learn, "Filters and highlighting in Power BI reports", updated 2025-08-29, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Ctrl+click selects multiple data points; dragging a rectangle over the canvas selects the visuals entirely inside it, and selects a group only when the entire group is inside; within a visual, a rectangle drawn with Ctrl toggles points and with Shift only adds them; the keyboard reaches rectangle select with Ctrl and the right arrow into the plot area and the S key; line, area, scatter chart, treemap and maps support lasso select; the maximum number of data points selected at once is 3,500 | source: Microsoft Learn, "Multiselect data elements, data points, and visuals in Power BI", updated 2025-11-01, fetched and read | checked: 2026-12 -->
+                  <!-- fact: by default, slicers filter all other visuals on the report page, including other slicers, and Edit interactions with None stops a slicer from filtering a visual | source: Microsoft Learn, "Slicers overview in Power BI", updated 2026-10-19, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Choice</th><th>What the other visual does</th><th>When</th></tr></thead>
+                    <tbody>
+                      <tr><td>Filter</td><td>Shows only the data related to the selection</td><td>The only choice for line charts, scatter charts and maps</td></tr>
+                      <tr><td>Highlight</td><td>Keeps all its data and dims the unrelated part</td><td>Bar and column charts, to show the part against the whole</td></tr>
+                      <tr><td>None</td><td>Ignores the selection</td><td>A total, a target, or a visual a slicer should leave alone</td></tr>
+                      <tr><td>Drilling filters other visuals</td><td>Follows the drilled visual down its hierarchy</td><td>Off by default; Entire page turns it on</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Decide what each click should move before a reader clicks.</strong> The defaults make every visual answer every other, so a figure that has to stay whole, a total against its target, is set to None from the visuals that would otherwise change it.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Bookmarks</div>
+                <div class="concept-title">A Bookmark Captures a Page's State, and Its Data, Display and Current Page Options Decide What Selecting It Puts Back</div>
+                <div class="concept-desc">
+                  A <strong class="c-cyan">bookmark</strong> captures the state of a report page: the page itself, its filters, its
+                  slicers with their type and selections, cross-highlighting, sort order, drill location, which objects are visible,
+                  and focus or Spotlight mode. Selecting it puts the page back in that state. There are two kinds. A
+                  <strong class="c-cyan">report bookmark</strong> is made by an author with edit permission, from the Bookmarks pane
+                  on the View tab in Power BI Desktop or the View menu in the service's Editing view, and travels with the report to
+                  every reader. A <strong class="c-cyan">personal bookmark</strong> is made by anyone viewing the report in the
+                  service, for themselves, and can't be grouped, or reordered beyond choosing which one opens by default.
+                  Each report bookmark has four options, under its More options menu. <strong class="c-cyan">Data</strong> puts back
+                  filter and slicer selections; <strong class="c-cyan">Display</strong> puts back visibility and Spotlight;
+                  <strong class="c-cyan">Current page</strong> opens the page the bookmark was made on, and without it the bookmark
+                  acts on whichever page is open; and <strong class="c-cyan">All visuals</strong> or
+                  <strong class="c-cyan">Selected visuals</strong> decides whether it touches every visual on the page or only those
+                  selected when it was made or updated, so that different bookmarks can drive different parts of one page. A
+                  bookmark that switches views, between a chart and a table, for instance, with Data still on resets the filters the reader
+                  had set at every switch, which is why Microsoft advises turning Data off for such bookmarks.
+                  Bookmarks are dragged into the order they should be presented in, and View in the Bookmarks pane plays them as a
+                  slide show, in Desktop and in the service in either editing or reading view. Ctrl-selecting bookmarks and
+                  choosing Group puts them in a group, and View started from a bookmark in a group plays that group alone. Ungroup
+                  deletes the group and keeps its bookmarks, so taking one bookmark out of a group means ungrouping and grouping
+                  the rest again. After a visibility change in the Selection pane, a bookmark has to be updated, from its More
+                  options menu, or it keeps what it captured before. Three cautions: a custom visual may not support bookmarks, a
+                  slicer added to a page after its bookmarks were made is cleared, and a bookmark stores the state of visuals, not
+                  where they sit, so a visual moved after the bookmark was made stays where it was moved.
+                  <!-- fact: a bookmark saves the current page, filters, slicers including slicer type and state, visual selection state such as cross-highlight filters, sort order, drill location, visibility of an object through the Selection pane, and the focus or Spotlight mode of any visible object; creating report bookmarks needs edit permission, from View &gt; Bookmarks in Desktop or by enabling the Bookmarks pane from View in the service's Editing view; anyone viewing a report in the service can create a personal bookmark; personal bookmarks can't be rearranged except to choose the default view, and groups of personal bookmarks can't be created | source: Microsoft Learn, "Create report bookmarks in Power BI to share insights and build stories", updated 2025-12-01, fetched and read | checked: 2026-12 -->
+                  <!-- fact: a bookmark's options are Data (filter and slicer states), Display (visibility and spotlight), Current page (when disabled, the bookmark applies its settings to whichever page is being viewed) and All visuals or Selected visuals (only the visuals selected before creating or updating the bookmark); Microsoft advises turning off data properties so that filters aren't reset when users switch views by selecting a bookmark; bookmarks are reordered by drag and drop and View plays them as a slide show in Desktop and in the service in Edit or Reading mode; Ctrl-selecting bookmarks and choosing Group creates a group; View from a bookmark in a group shows only that group, and from one not in a group plays every bookmark; Ungroup deletes the group but not the bookmarks, and removing one member means ungrouping and grouping again; after changing visibility in the Selection pane, a bookmark is refreshed with Update; custom visuals may not support bookmarks; a slicer added to a page with existing bookmarks is cleared; bookmarks apply to the state of visuals, not their location on the page | source: Microsoft Learn, "Create report bookmarks in Power BI to share insights and build stories", updated 2025-12-01, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Option</th><th>Puts back</th><th>The choice</th></tr></thead>
+                    <tbody>
+                      <tr><td>Data</td><td>Filters and slicer selections</td><td>Off for a bookmark that only switches the view, so the reader's filters survive</td></tr>
+                      <tr><td>Display</td><td>Which objects are visible, and Spotlight</td><td>Off for a bookmark that only sets filters</td></tr>
+                      <tr><td>Current page</td><td>The page it was made on</td><td>Off to act on whichever page is open</td></tr>
+                      <tr><td>All or Selected visuals</td><td>Every visual, or those selected when it was made</td><td>Selected visuals when several bookmarks each drive part of one page</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Turn Data off on a bookmark that only changes the view.</strong> Left on, every switch between chart and table puts back the filters of the moment the bookmark was made, and the reader's own selections are lost.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">The Selection pane</div>
+                <div class="concept-title">The Selection Pane Lists Every Object on the Page, Shows and Hides Them, and Groups and Layers Them, and a Hidden Slicer Still Filters</div>
+                <div class="concept-desc">
+                  The <strong class="c-cyan">Selection pane</strong>, on the View tab in Power BI Desktop and on the View menu when a
+                  report is being edited in the service, lists every object on the current page. Its eye icon hides or shows an
+                  object, and a bookmark records what was visible when it was made, which is how one page holds both a chart and a
+                  table and two bookmarks show one or the other. A hidden slicer goes on filtering the page, so several bookmarks
+                  with different slicer settings make one page tell several stories, and a page can be filtered by a slicer no
+                  reader can see.
+                  <strong class="c-cyan">Groups</strong>, a Power BI Desktop feature, are made by Ctrl-selecting visuals, buttons,
+                  text boxes, shapes or images and choosing Group under Group on the Format tab, and from then on move, resize and
+                  layer as one object. The Selection pane shows them; there they can be nested, renamed with a double-click, and
+                  given or relieved of members by dragging, and the pane's order is the <strong class="c-cyan">layer order</strong>,
+                  which decides what lies on top where objects overlap. Hiding a group hides every visual in it, and their own eye
+                  icons gray out; one visual inside a visible group can still be hidden alone. On the canvas, a first click on a
+                  grouped visual selects the group and a second selects the visual, a click in the empty space between grouped
+                  visuals selects nothing unless the group has a background color, and selecting two groups offers to merge them
+                  rather than nest them. Grouping needs the modern visual header, the option Use the modern visual header with
+                  updated styling options under Options, Current file, Report settings.
+                  <!-- fact: the Selection pane is on the View tab in Desktop and on the View menu when editing a report in the service, lists all objects on the current page, and toggles an object's visibility with the eye icon; the visibility of each object is saved with a bookmark; slicers continue to filter a report page whether they're visible or not, so bookmarks with different slicer settings make a single page appear different; with bookmarks in use, changing an object's visibility reverts it to the default setting, and right-clicking a bookmark and selecting Update records the new visibility | source: Microsoft Learn, "Create report bookmarks in Power BI to share insights and build stories", updated 2025-12-01, fetched and read | checked: 2026-12 -->
+                  <!-- fact: grouping applies to Power BI Desktop and covers buttons, textboxes, shapes, images and visuals; Ctrl-select and Format &gt; Group &gt; Group creates a group, treated as a single object; the Selection pane displays groups, which can be nested, and dragging in it adds visuals to a group, removes them, or nests groups; overlap is decided by the Layer order list; double-clicking a group name renames it, and right-click ungroup removes it; hiding a group hides all its visuals, whose eye buttons gray out, and a single visual in a group can be hidden alone; selecting a visual in a group selects the group and a second click the visual; empty space within a group selects nothing; selecting two groups and right-clicking offers to merge them; with a background color, clicking the space between visuals selects the group; grouping needs Options &gt; Current file &gt; Report settings &gt; Visual options &gt; Use the modern visual header with updated styling options | source: Microsoft Learn, "Group visuals in Power BI Desktop reports", updated 2026-02-17, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Task</th><th>In the Selection pane</th><th>What to know</th></tr></thead>
+                    <tbody>
+                      <tr><td>Show one view, hide another</td><td>The eye icon</td><td>Update each bookmark afterward, or it keeps the old visibility</td></tr>
+                      <tr><td>Move several objects as one</td><td>Ctrl-select, then Group</td><td>Groups nest, and dragging changes their members</td></tr>
+                      <tr><td>Put one object in front of another</td><td>Drag it up the layer order</td><td>The list's order is what overlaps what</td></tr>
+                      <tr><td>Hide a whole group</td><td>The group's eye icon</td><td>Its visuals' own eye icons gray out</td></tr>
+                      <tr><td>Hide a slicer</td><td>The eye icon</td><td>It still filters the page</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Hide with the Selection pane, then update the bookmark.</strong> A visibility change isn't in a bookmark until the bookmark is updated, and a slicer hidden from view keeps filtering, so a page that looks unfiltered may not be.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Buttons and navigators</div>
+                <div class="concept-title">A Button Carries One Action in Five States, and a Navigator Builds Its Buttons From the Report's Pages or Bookmarks and Keeps Them in Step</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Buttons</strong> come from Buttons on the Insert ribbon in Power BI Desktop,
+                  or on the menu bar in the service's Editing view, and need edit permission to create. A button has
+                  five states, Default, On hover, On press, Disabled, which drillthrough uses, and Loading, while an
+                  action runs, and its Shape and Style cards, fill images included, are set state by state; Rotation
+                  applies to all of them. Its action is one of <strong class="c-cyan">Back</strong>, to the previous
+                  page; <strong class="c-cyan">Bookmark</strong>; <strong class="c-cyan">Drill through</strong>, to a
+                  drillthrough page filtered to the reader's selection; <strong class="c-cyan">Page
+                  navigation</strong>, to another page with no bookmark involved; <strong class="c-cyan">Bookmark
+                  navigation</strong>, to a state saved in a bookmark; Q&amp;A, which opens the Q&amp;A Explorer for
+                  questions in plain language; Web URL <span class="acro-exp">(Uniform Resource Locator)</span>; Apply all slicers or Clear all slicers; and Data function,
+                  which calls a user data function and is offered only while the <span class="volatile" data-checked="2026-12">translytical task flows preview</span> is
+                  on. An action's fields can't take a numeric measure as their value. In Desktop, and in the service
+                  while editing, Ctrl+click follows a button. Shapes and images can carry page navigation as well, and
+                  a button's tooltip is hidden when its text matches the button's own, for the sake of accessibility
+                  tools.
+                  A <strong class="c-cyan">navigator</strong>, from Buttons, Navigator, saves building those buttons one by one. A
+                  <strong class="c-cyan">page navigator</strong> makes a button for each page, labeled with the page's display
+                  name, in page order, with the current page selected, and adds, removes and relabels its buttons as pages are
+                  added, removed and renamed; its Pages settings decide whether hidden pages and tooltip pages appear. A
+                  <strong class="c-cyan">bookmark navigator</strong> does the same for bookmarks, all of them or one bookmark group,
+                  which is why two navigators in one report need two groups. Allow deselection lets the reader clear every button
+                  and land on the bookmark named in Launch on deselection, which Hide deselection bookmark keeps off the navigator.
+                  Both kinds take a grid layout, horizontal, vertical or grid, and a Selected state with its own formatting. A
+                  report has only one active bookmark, so two bookmark navigators whose bookmarks overlap can each show a
+                  selection that isn't the one in force, and an export of the report doesn't show which button is selected.
+                  One button can also choose its destination as the report runs. A one-column table of page names, typed in with
+                  Enter data and shown as a single-select slicer, feeds the conditional formatting (fx) of a Page navigation
+                  button's Destination, and the names have to match the pages exactly. Microsoft's accessibility advice for a
+                  bookmark navigator is an alt text naming what it changes, 2025 sales data modifier for buttons that switch a
+                  table titled 2025 sales data, and a place beside that content, with nothing focusable, not even a slicer, between
+                  the two.
+                  <!-- fact: creating a button needs edit permission; buttons come from Insert &gt; Buttons in Desktop and from Buttons on the menu bar in the service's Editing view; the states are Default, On hover, On press, Disabled and Loading, the last for an action in progress; Shape and Style are set per state and Rotation applies to all states; fill images are set per state, Disabled being for drillthrough and Loading for data functions; the actions are Back (the previous page, useful for drillthrough pages), Bookmark, Drill through (to a drillthrough page filtered to the selection, without bookmarks), Page navigation (without bookmarks), Bookmark navigation, Q&amp;A (opens a Q&amp;A Explorer window), Web URL, Apply all slicers and Clear all slicers, and Data function (a user data function, only with the translytical task flow preview enabled); an action can't have a numeric measure as the value of any of its fields; Ctrl and select tests a button; page navigation is also supported for shapes and images; a tooltip whose text matches the button text is hidden to enhance readability for accessibility tools | source: Microsoft Learn, "Create and configure buttons in Power BI reports", updated 2025-12-01, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Insert &gt; Buttons &gt; Navigator creates a page navigator or bookmark navigator; a page navigator's labels match page display names, its order matches page order, the selected button is the current page, and it updates as pages are added, removed and renamed, with settings under Pages for showing hidden pages and tooltip pages; a bookmark navigator needs bookmarks, shows all bookmarks by default or a chosen bookmark group, and separate groups are created for different navigators in one report; Allow deselection with Launch on deselection and Hide deselection bookmark gives a deselected state; formatting adds Grid layout (horizontal, vertical, grid, padding) and Selected state; a conditional page-navigation destination uses an Enter data single-column table of page names shown as a single-select slicer, and the button's Destination conditional formatting (fx), matched by exact string; accessibility guidance is alt text naming the content the bookmark navigator modifies, such as 2025 sales data modifier, the buttons placed next to that content, and no unrelated focusable elements such as slicers between them; a report has only one active bookmark at a time, so two navigators controlling overlapping settings may show an unexpected active bookmark; the navigator's selected state isn't reflected in exports | source: Microsoft Learn, "Create page and bookmark navigators", updated 2026-02-05, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Action</th><th>Takes the reader to</th><th>What to know</th></tr></thead>
+                    <tbody>
+                      <tr><td>Back</td><td>The previous page</td><td>Added by itself to a drillthrough page</td></tr>
+                      <tr><td>Bookmark, Bookmark navigation</td><td>A state saved in a bookmark</td><td>The bookmarks have to exist first</td></tr>
+                      <tr><td>Drill through</td><td>A drillthrough page, filtered to the selection</td><td>Disabled while there is no selection to filter on</td></tr>
+                      <tr><td>Page navigation</td><td>Another page</td><td>No bookmark needed; the destination can come from a slicer</td></tr>
+                      <tr><td>Q&amp;A</td><td>The Q&amp;A Explorer</td><td>Questions about the data in plain language</td></tr>
+                      <tr><td>Web URL</td><td>A web page</td><td>Opens in the browser</td></tr>
+                      <tr><td>Apply all or Clear all slicers</td><td>Nowhere; acts on every slicer on the page</td><td>Not on the Filters pane</td></tr>
+                      <tr><td>Data function</td><td>A user data function</td><td>Only with the translytical task flows preview</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Use a navigator rather than a button per page.</strong> It relabels, reorders and reselects itself as pages and bookmarks change, where hand-built buttons have to be fixed one by one.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Drillthrough</div>
+                <div class="concept-title">Drillthrough Opens a Detail Page Filtered to What the Reader Chose, Where Drilling Down Moves Through a Hierarchy Inside One Visual</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Drillthrough</strong> takes a reader from a summary to another page filtered to one value,
+                  a customer, a product or a region. It is a different thing from drill mode, which moves down and up a hierarchy's
+                  levels inside one visual. A drillthrough page is an ordinary page with a field in the Drillthrough section of the
+                  Visualizations pane, the well labeled Add drillthrough fields here; with more than one field the page is filtered
+                  on all of them at once, and Power BI adds a Back button to the page as soon as the first field is in. Its visuals
+                  are built for a single item: a card naming it, a table of its transactions, a line of its trend.
+                  A reader right-clicks a data point in any visual that uses the same field and chooses Drillthrough and the page, or
+                  selects a button whose action is Drill through. When the menu doesn't offer the page, the checks are that the
+                  field is in the visual being right-clicked, is the same field as the one in the well, and isn't aggregated there,
+                  summed or counted; when the page opens but filters wrongly, Microsoft points to a field duplicated or transformed
+                  in Power Query and to relationships that don't carry the filter, with Performance analyzer to watch the queries. A drillthrough button
+                  with no selection to give it a filter context is disabled, which is what its Disabled state is formatted for,
+                  and conditional formatting can show or hide it. In Desktop the Drillthrough menu lists pages in the order of the
+                  page tabs; in the service that order can change.
+                  <strong class="c-cyan">Cross-report drillthrough</strong> reaches a drillthrough page in another report. Both
+                  reports are published to the same workspace, the target report turns the option on in its report settings, the
+                  field names and data types match exactly, the target has a drillthrough page with the field in its well, and
+                  both reports are refreshed after publishing; it works only in the Power BI service.
+                  <!-- fact: drillthrough navigates from one page to another filtered to a specific value, triggered by right-clicking a visual or selecting a button, and differs from drill mode, which moves through hierarchy levels within a single visual; a drillthrough page has fields in the Drillthrough filters well (Add drillthrough fields here) of the Visualizations pane, multiple fields giving compound filtering, and Power BI automatically adds a back button once a field is added; the field must exist in both the source visual and the drillthrough well, and not be aggregated in the source visual; when filters aren't applied correctly, check that the field isn't duplicated or transformed in Power Query, check relationships, and use Performance analyzer; a drillthrough button uses the Drillthrough action and a target page, and conditional formatting shows or hides it; a button can be disabled for missing filter context; cross-report drillthrough needs both reports in the same workspace, the option enabled in the target report's settings, matching field names and data types, a drillthrough page in the target, and both reports refreshed after publishing, and is supported only in the Power BI service; the order of drillthrough pages in the context menu follows the page tabs in Desktop and might differ in the service | source: Microsoft Learn, "Drillthrough in Power BI reports: Navigate to detailed insights", updated 2026-03-02, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th></th><th>Drill down</th><th>Drillthrough</th><th>Report page tooltip</th></tr></thead>
+                    <tbody>
+                      <tr><td>The detail appears</td><td>In the same visual, a level lower</td><td>On another page</td><td>Over the visual, on hover</td></tr>
+                      <tr><td>The reader</td><td>Uses the drill icons</td><td>Right-clicks, or selects a button</td><td>Hovers</td></tr>
+                      <tr><td>Interactive</td><td>Yes, it is the visual itself</td><td>Yes, a whole page</td><td>No: no clicking, tabbing or scrolling</td></tr>
+                      <tr><td>The rest of the page</td><td>Unmoved, unless set to Entire page</td><td>Left behind, with Back to return</td><td>Unmoved</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Use drillthrough when the reader has to work with the detail, and a tooltip when a glance is enough.</strong> A tooltip page can't be clicked, scrolled or tabbed into, and Microsoft's advice for detail that needs interaction is a drillthrough page.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Tooltips</div>
+                <div class="concept-title">A Visual Tooltip Lists Its Fields, a Report Page Tooltip Is a Small Page Filtered to the Point Under the Pointer, and a Help Tooltip Explains the Visual</div>
+                <div class="concept-desc">
+                  Power BI has three kinds of tooltip, and one visual can use all three. The <strong class="c-cyan">visual
+                  tooltip</strong> is the default: the name and value of each field in the visual, plus any field dropped into the
+                  Tooltip well of the Build visual pane, with its aggregation chosen, Sum, Average or Count, or a quick measure, and
+                  drill actions in a footer where the visual can drill. Its options are on the Format pane's General tab, under
+                  Tooltips. <strong class="c-cyan">Tooltip fields only</strong> leaves out the visual's own fields;
+                  <strong class="c-cyan">Sentence format only</strong> writes the values as a sentence from a template in which
+                  {Sales} stands for the hovered point's value of Sales, a name that matches no field is printed as typed, and a
+                  field parameter gives the chosen field's name as {Field parameter} and its value as {Field parameter Fields};
+                  and a measure built on ISINSCOPE keeps the sentence right at every level of a drillable axis. Font, colors and
+                  background are set on the same card, or for every visual in the theme. Bar, column, line, area, treemap,
+                  scatter, bubble, pie, donut, ribbon, funnel and waterfall charts have the full set; tables and matrices have no
+                  Tooltip well.
+                  A <strong class="c-cyan">report page tooltip</strong> is a page drawn to be a tooltip. Its canvas is set to the
+                  Tooltip page size in Canvas settings and viewed at Actual size while it is designed, its Page information card
+                  turns it into a tooltip, and the fields it answers for go into its Tooltip fields, categories and measures alike.
+                  From then on any visual that uses one of those fields shows the page, filtered to the data point under the
+                  pointer, in place of the default tooltip. A visual's Tooltips card can also name the page by hand, for a visual
+                  whose two fields each have a page, or go back to Auto. A line chart shows one tooltip for all its lines, which
+                  its legend doesn't filter, and over a cross-highlighted visual the page shows the highlighted data even when the
+                  pointer is on the faded part. The page isn't interactive, with no slicers, tabbing or scrolling, so its content
+                  has to fit; screen readers can't read it; dashboards don't support it; and Python and R visuals don't appear on
+                  it. A <strong class="c-cyan">Help tooltip</strong>, the third kind, is an icon in the visual's header that shows
+                  short text or a whole report page explaining the visual or how to use it.
+                  <!-- fact: Power BI supports three types of tooltips, usable together on the same visual: visual tooltips, the default, showing the visual's field values and fields added to the Tooltip field well, with formatting and drill actions in the footer; report page tooltips, which replace the default with a report page; and Help tooltips, shown from the Help tooltip icon in the visual header, displaying short text or a full report page that explains the visual or how to interact with it | source: Microsoft Learn, "Tooltips overview", updated 2026-04-24, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the default tooltip shows each field in the visual, fields added to the Tooltip field well in the Build visual pane, and drill actions when supported; tooltip fields take aggregations such as Sum, Average and Count, and quick measures; Format visual &gt; General &gt; Tooltips &gt; Options holds Type (Default or Report page, falling back to the default if no report page tooltip is available), Tooltip fields only, Chart-specific tooltips, Sentence format only with a Sentence template that references fields in curly braces such as {Sales}, an unavailable name rendering exactly as typed, and Bold values; a field parameter is referenced as {Field parameter} for the selected field's name and {Field parameter Fields} for its value; an ISINSCOPE measure in the Tooltip field well keeps a template right at every drill level; Text, Background and the Actions footer are set on the same card, and the theme's Visuals &gt; Tooltip sets them for the report; visuals with the full tooltip experience, including a Tooltip field well, include bar and column, line and area, treemap, scatter and bubble, pie and donut, ribbon, funnel and waterfall charts | source: Microsoft Learn, "Visual tooltips in Power BI", updated 2026-06-07, fetched and read | checked: 2026-12 -->
+                  <!-- fact: a report tooltip page uses the Tooltip page size in Canvas Settings and is viewed with Page View &gt; Actual Size; the Tooltip slider in the Page Information card makes the page a tooltip, and fields dragged into Tooltip fields, categorical or numerical including measures, make it replace the default tooltip in visuals using those fields, filtered by the hovered data point; a visual's Tooltips card can select a tooltip page manually, for example when two fields each have a tooltip, and Auto reverts to the default; a line chart shows one report tooltip for all lines and the legend field doesn't filter it; with cross-highlighting, report tooltips show the highlighted data even over the faded section; report tooltips aren't interactive (no slicers, tabbing or scrolling) and drillthrough is advised for interaction; screen readers can't read report tooltip content; dashboards don't support report page tooltips; Python and R visuals don't currently appear in report tooltips | source: Microsoft Learn, "Create report tooltips in Power BI", updated 2026-03-03, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <pre class="code-block"><span class="com">-- The template, under Format &gt; General &gt; Tooltips &gt; Options, with Sentence format only on</span>
+{Place Label} sold {Units} units, {Sales vs Target %} of its target.
+
+<span class="com">-- Place Label, in the Tooltip well, reads right at both levels of Region and City</span>
+Place Label =
+<span class="fn">SWITCH</span> ( <span class="fn">TRUE</span> (),
+    <span class="fn">ISINSCOPE</span> ( Location[City] ),
+        <span class="fn">SELECTEDVALUE</span> ( Location[City] ) &amp; <span class="str">", "</span> &amp; <span class="fn">SELECTEDVALUE</span> ( Location[Region] ),
+    <span class="fn">ISINSCOPE</span> ( Location[Region] ), <span class="fn">SELECTEDVALUE</span> ( Location[Region] ),
+    <span class="fn">BLANK</span> () )</pre>
+                  <table class="ref-table">
+                    <thead><tr><th>Tooltip</th><th>Built from</th><th>Shows</th><th>Can't</th></tr></thead>
+                    <tbody>
+                      <tr><td>Visual tooltip</td><td>The visual's fields and its Tooltip well</td><td>Values, as a list or a sentence, with drill actions</td><td>Show another visual</td></tr>
+                      <tr><td>Report page tooltip</td><td>A page sized as a tooltip and turned into one</td><td>A small page filtered to the hovered point</td><td>Be clicked, scrolled, or read by a screen reader</td></tr>
+                      <tr><td>Help tooltip</td><td>Text, or a report page</td><td>An explanation of the visual, from its header</td><td>Be read by a screen reader when it is a page</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Keep a tooltip page to what fits at a glance.</strong> It can't scroll and a screen reader can't read it, so whatever a reader has to act on, or has to be able to hear, belongs on the page or behind drillthrough.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Sorting and synced slicers</div>
+                <div class="concept-title">A Reader Sorts a Visual From More Options and a Table by Shift-Clicking Its Headers, and Synced Slicers Carry One Selection Across Pages</div>
+                <div class="concept-desc">
+                  Most visuals sort by one field, some by two, from <strong class="c-cyan">More options</strong>: Sort descending,
+                  Sort ascending, Sort by, to choose the field, and Sort axis. Treemaps, filled maps, scatter charts, gauges,
+                  waterfall charts and cards can't be sorted, nor can a dashboard's tiles. A table sorts by multiple columns:
+                  selecting a header sorts by it, Shift+selecting another adds it as the next key, Shift+selecting the same column
+                  again flips its direction, and Shift+selecting a column that is in the order moves it to the back. The report
+                  keeps a reader's sorts, filters and slicer selections between visits, even in reading view, until
+                  <strong class="c-cyan">Reset to default</strong> puts back the author's; an author can stop readers' changes from
+                  being saved, which grays that button out, and with personalized visuals turned on a reader can also save a sort
+                  as a bookmark. Sorting by a field that isn't in the visual, months in calendar order rather than alphabetical,
+                  is the author's work, through Sort by column, as the topic on date tables describes.
+                  The <strong class="c-cyan">Sync slicers</strong> pane, from the View tab, opens between the Filters and
+                  Visualizations panes and shows, for the selected slicer, two columns of pages: <strong class="c-cyan">Sync</strong>,
+                  the pages its selection applies to, and <strong class="c-cyan">Visible</strong>, the pages it appears on. A synced
+                  copy starts at the same size and position and can then be moved, resized and formatted on its own page, and a
+                  slicer synced to a page without being visible there still filters it, unseen. Separate slicers sync when Advanced
+                  options gives each the same group name, exactly, with Sync field changes to other slicers, Sync filter changes to
+                  other slicers, or both; in a composite model that makes one selection across sources without relying on
+                  cross-source group relationships.
+                  With several slicers on a page, an <strong class="c-cyan">Apply all slicers</strong> button holds every selection
+                  until the reader presses it. Microsoft's arithmetic: with five slicers and six other visuals, each of eleven
+                  selections refreshes all six visuals, 66 visual queries of which 60 are wasted, where the button sends six. A
+                  <strong class="c-cyan">Clear all slicers</strong> button clears them all and refreshes once, where clearing five
+                  slicers one by one sends 24 needless queries. Both act on every slicer on the page, never a chosen few,
+                  and not on the Filters pane. A slicer whose selection hasn't been applied shows a pending clock in its header,
+                  and hiding the page's last Apply all slicers button, with a bookmark, returns the slicers to applying each
+                  selection at once, which is how a bookmark navigator can offer the reader both.
+                  <!-- fact: most visuals sort by one and sometimes two fields; treemaps, filled maps, scatter charts, gauge charts, waterfall charts, cards and visuals on a dashboard can't be sorted; More options offers Sort descending, Sort ascending, Sort by and Sort axis; Shift and a column header adds it to a table's sort order, Shift and the same column again changes the sort direction, and Shift and a column already in the order moves it to the back; reports retain a reader's filters, slicers and sorting even in Reading view, Reset to default reverts them, and a report designer can prevent changes from being saved, which greys out Reset to default; with Personalize visuals enabled, a reader can save a sort as a bookmark without edit permission; sorting by a field not in the visual uses Sort by column and needs edit permission | source: Microsoft Learn, "Change how a chart is sorted in a Power BI report", updated 2025-12-01, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the Sync slicers pane, from View, appears between the Filters and Visualizations panes; the Sync column selects the pages where the slicer's selections apply and the Visible column the pages where it appears; synced slicers start at the same size and position and can be moved, resized and formatted independently; a slicer synced to a page but not visible there still filters that page; separate slicers sync through the same group name entered exactly under Advanced options, with Sync field changes to other slicers, Sync filter changes to other slicers, or both, which is useful in composite models to make the same selection across sources without relying on cross-source group relationships | source: Microsoft Learn, "Slicers overview in Power BI", updated 2026-10-19, fetched and read | checked: 2026-12 -->
+                  <!-- fact: with five slicers and six other visuals, eleven selections make 60 unnecessary visual queries, 66 in all, and an Apply all slicers button brings them down to six; clearing five slicers one by one makes 24 unnecessary visual queries, and Clear all slicers clears them and then updates the visuals; both buttons act on all slicers on the page, can't be limited to some, and don't control the Filters pane; slicers with unapplied selections show a pending clock icon in the slicer header; hiding the last Apply all slicers button makes slicers apply selections instantly again, and two bookmarks with a bookmark navigator let readers choose | source: Microsoft Learn, "Create Apply all and Clear all slicers buttons in Power BI reports", updated 2025-12-01, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>The reader wants</th><th>Use</th><th>Who sets it up</th></tr></thead>
+                    <tbody>
+                      <tr><td>A table sorted by two columns</td><td>Shift+select the second header</td><td>The reader</td></tr>
+                      <tr><td>Months in calendar order</td><td>Sort by column on the month name</td><td>The author, in the model</td></tr>
+                      <tr><td>The author's view back</td><td>Reset to default</td><td>The reader</td></tr>
+                      <tr><td>One selection on every page</td><td>Sync slicers, with Sync and Visible ticked per page</td><td>The author</td></tr>
+                      <tr><td>Several slicer choices, one refresh</td><td>An Apply all slicers button</td><td>The author</td></tr>
+                      <tr><td>Every slicer cleared at once</td><td>A Clear all slicers button</td><td>The author</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Sync the slicers that should follow the reader, and give a page of slicers an Apply all button.</strong> A synced slicer that isn't visible still filters, and without the button a page with several slicers refreshes after every single choice.</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
           <div class="topic" data-reviewed="2026-12">
             <!-- ── TOPIC: POWER BI DEVELOPMENT LIFECYCLE — DESKTOP PROJECTS, TMDL, PBIR, XMLA ENDPOINT, REUSABLE ASSETS, IMPACT ANALYSIS ── -->
             <div class="topic-header">
