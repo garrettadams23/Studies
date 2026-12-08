@@ -73,7 +73,7 @@ the row needs was already running. Three are left, and all three want a stopwatc
 | Gates | **48**, and the same 48 in `make all` and in CI | `check_gates.py` |
 | Gate results | check · smoke **169** · search **59** · resilience **64** · axe 33/33 · mobile 16/16 · visual 2/2 · backup 3/3. The error-code lookup added one check to each of smoke, mobile and axe's two themes, the expand switch one to smoke, and the owner's 0x80070001 one more to smoke, and the codes the topics name one more. Visual is 0/2 in the container that ran the last session, and that is not a regression: its Playwright is 1.63.0, whose Chromium 153 draws the chip labels about 10% wider than the 1.56.0 CI pins (Chromium 141), and CI matched the same baselines 2/2 on 2026-10-11. `visual_test.mjs` names both versions now, and refuses `--update` under any Playwright but the pinned one | `make all` |
 | Cards ending on a table with no verdict | **10**, all deliberate lookup tables in `military` — two of the original twelve turned out to have a judgement their table was carrying silently | `lint_content.py` |
-| Session records | **14** here, **512** in `plan-archive.md` | `check_plan_numbers.py` |
+| Session records | **15** here, **512** in `plan-archive.md` | `check_plan_numbers.py` |
 
 **`make all` is the contract — and it held a claim it could not keep.** *If it passes, CI
 passes* was written when `check_gates.py` was added, because the workflow had been red on
@@ -6816,6 +6816,71 @@ The PL-300 path grows from 29 steps to 30, the topic after *Building a Power BI 
 design and automatic page refresh, from the nine pages already fetched, read on Microsoft Learn first, with its census
 queries written before the draft and both screens run before the splice.
 
+## 187. What shipped — the hundred-and-eighty-second wave, the report for every reader
+
+Recorded below as *Session — the hundred-and-eighty-second wave, and the capacity names that moved the search*. §186's
+queue, as it stood: the second half of PL-300's fourth gap, as a new `cloud` topic placed after *Power BI Report
+Interactivity* and before *Power BI Development Lifecycle*: *Power BI Reports for Every Reader — Mobile Layout,
+Accessibility, Export Data, Personalize Visuals &amp; Automatic Page Refresh*. The fourth gap is filled, and three of
+the path's seven remain.
+
+| Card | What it says | Read on |
+|---|---|---|
+| Mobile layout | Where a mobile layout shows, the phone app held upright, and where it never does, a browser; mobile layout view's canvas and its Page visuals, Visualizations and Selection panes; the three things the canvas doesn't do; auto-create, what it reads and what defeats it | *Create mobile-optimized Power BI reports*; *Mobile layout view in Power BI* |
+| Designing for a phone | Both layouts built together and a page as the template; what to cut; 323 points, one visual under another, six to eight points apart, top to bottom; no scroll bar inside a visual; the four minimum sizes and the visuals in each, with *Card (New)*'s name as the one span | *Best practices for creating mobile-optimized reports* |
+| Accessible design | The three standards; keyboard, screen reader, high contrast, focus mode and Show data table, built in; alt text, tab order, titles, markers, contrast and eight hard color pairs, the author's; the checklist; authoring by keyboard | *Overview of accessibility in Power BI*; *Design Power BI reports for accessibility*; *Create accessible reports in Power BI Desktop* |
+| Export data | Summarized, current-layout and underlying data; three formats with their ceilings and the label each carries; Desktop's .csv; DirectQuery's 16 MB; when underlying data doesn't work; what changes on the way out; the mobile apps | *Export data from a Power BI visualization* |
+| Export settings | The report's three choices and where they're set; the tenant above them and the reader's permissions below; sensitivity labels, Defender for Cloud Apps and dashboard tiles; the gateway timeout | *Export data from a Power BI visualization* |
+| Personalize visuals | The five changes a reader can make and the personal bookmark that keeps them; on and off by report, page and visual; a perspective written in TMDL and chosen per page; the limits, phones and publish to web among them | *Let users personalize visuals in a report* |
+| Automatic page refresh | Fixed interval and change detection; the floor in shared and dedicated capacity; which storage modes support which type; what a refresh costs and the safeguards that slow it | *Automatic page refresh in Power BI* |
+
+**Nine pages read, nine cited.** The nine were fetched in the hundred-and-eighty-first wave and read again for this
+one. Twenty-three anchors cite them, each by its ms.date: the export page five times, the mobile best practices four,
+the accessibility design page, personalized visuals and automatic page refresh three each, mobile layout view twice,
+and the other three once. Two pages say less in one place than in another, and the cards follow the fuller one. The
+export page's walkthrough offers two choices, summarized and underlying data, and its considerations name a third,
+*Data with current layout*, with its own limit, so the card names three. The page refresh page says the Page refresh
+card appears only with a DirectQuery source, and its table then supports Direct Lake and live connections to a semantic
+model, so the card says a DirectQuery source or a live connection that supports it. Microsoft's list of hard color
+pairs spells *grey*; the site writes American English and says *gray*. One span: *Card (New)* is a visual's name that
+will change when the card it replaces is retired.
+
+**What the two screens found.** `tools/screen_draft.py` flagged four older queries whose every word the draft held,
+none through the topic's subject: *the user says the file is gone*, a recorded zero, through *users*, *says* and
+*gone*; *the user changed their name*, at 59, through *changed*; *port already in use*, at 60, through *already*; and
+*it works the first time and fails after that*, recorded as wide, through *fails*. The words came out, *Premium Per
+User* among them, and a second run flagged none. The draft screen then found five moves the word screen cannot see,
+each through a word that changed which word the search lets go: *azure firewall premium idps* from 1 card to 10
+through *Premium P*, the same query the last two waves moved through *Premium Per User*; *fabric mirroring* from 5 to
+8 through *Fabric F*; *optimize for large audience* from 1 to 3 through *audience*; and *conditional formatting rules
+percent* and *data bars conditional formatting*, each trading a card through *conditional* and *percent*. The capacity
+types became *an F or a P SKU*, with *PPU* as before, and a second run moved only the 20 new queries, 56 that found
+the topic as one more card, and eight that narrowed and kept their answers, through words the topic is about:
+*formatting*, *slicer*, *bookmark* and *reset*, *page navigator*, *Direct Lake*, *priority* and *most restrictive*,
+and *limit*, which *csv export row limit*, one of the 20, needs. The census after the build agreed with that run on
+all 84.
+
+**A pattern the screens now name.** Three waves running, a capacity's name has moved *azure firewall premium idps*:
+*premium* sits a card or two from the search's ratio rule, and a topic about a Power BI capacity is likely to hold it. The
+draft screen finds the move before the splice; the word screen can't, because the query's other words aren't in the
+draft. *An F or a P SKU*, or *PPU*, says the same to a reader, and the Fabric capacities topic, one of this topic's
+links, says what an F SKU is and that the P SKUs are being retired.
+
+**Links and the path.** Ten links both ways: *Power BI Report Interactivity*, for personal bookmarks, the Selection
+pane's tab order and the bookmarks auto-create keeps working; *Building a Power BI Report*, for the Format pane, alt
+text and themes; *Web Accessibility (a11y) — WCAG &amp; ARIA*, for contrast, alt text and focus order; *Responsive
+Design — Fluid, Mobile-First*, `web`'s, for the phone layout; *Semantic Model Storage Modes*, for the DirectQuery
+page refresh needs; *Power BI Governance*, for Build permission and the tenant setting above the report; *Sensitivity
+Labels &amp; DLP*, for the label an export carries; *Fabric Workspaces &amp; Capacities*, for the capacity that sets
+page refresh's floor; *Optimizing a Semantic Model*, for Performance analyzer; and *Power BI Development Lifecycle*,
+for TMDL view, where a perspective is written. The PL-300 path grows from 30 steps to 31, the topic after *Power BI
+Report Interactivity*, and its blurb says the first four gaps are filled, the fourth as two topics.
+
+**The queue.** PL-300's fifth gap, patterns and trends in Power BI: the Analyze feature, grouping, binning and
+clustering, AI visuals, reference lines, error bars and forecasting, outliers and anomalies, and Copilot's summary of
+a semantic model. Read on Microsoft Learn first, with its census queries written before the draft and both screens
+run before the splice.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -7845,5 +7910,41 @@ topic and its links and path step cost the page 44,851 bytes, so the 1.0 MB left
 3 commits · 1 tool, 1 topic, 7 cards · 17 anchors, 1 span · PL-300 path 29 -> 30 steps · topics 1,696 -> 1,697
 18 census queries, 0 of 18 -> 18 of 18 · census 1,766 of 1,788, 0 unexplained · dated claims 1,461 -> 1,479
 draft screen: wave 180's 79 and 76 moves reproduced; 3 found on this draft and fixed before the splice
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the hundred-and-eighty-second wave, and the capacity names that moved the search
+
+§186's queue: the second half of PL-300's fourth gap. *Content ideas* §187 is the table.
+
+### Read first
+
+Nine pages were read again before the census queries were run, the nine fetched in the hundred-and-eighty-first wave:
+three on mobile-optimized reports, the overview, mobile layout view and Microsoft's best practices; export data from a
+visualization; personalized visuals; three on accessibility, the overview, designing reports and the tools for
+authors who use them; and automatic page refresh. The study guide's five skills for the gap's second half were checked
+against them first, and *Configure export settings* is the export page's section on admin and designer controls. All
+nine are cited.
+
+### The order, kept
+
+The twenty queries were written before the draft and measured a site without the topic, 0 of 20. The draft was
+screened before the splice, twice by each screen. `screen_draft.py` flagged four, the words came out and a second run
+flagged none; the draft screen found three widenings and two trades, all through capacity names and incidental words,
+they came out, and a second run moved the twenty, the queries that found one card more, and eight that narrowed and
+kept their answers.
+
+### What the gates found
+
+The linter passed the splice on its first run, and the annotator added five expansions, *BI* in the title, *KPI*,
+*WCAG*, *PDF* and *SKU*. The social card and the plan's measured-state rows were brought up to date after the census,
+before `make check` ran, and it passed. The census after the build answered all 20, put nothing over 60, and agreed
+with the draft screen's second run on every one of the 84 queries that moved. The topic and its links and path step
+cost the page 43,457 bytes, so the 1.0 MB left holds about 23 topics like it.
+
+```
+2 commits · 1 topic, 7 cards · 23 anchors, 1 span · PL-300 path 30 -> 31 steps · topics 1,697 -> 1,698
+20 census queries, 0 of 20 -> 20 of 20 · census 1,786 of 1,808, 0 unexplained · dated claims 1,479 -> 1,503
+draft screen: 5 moves found on the first draft and fixed before the splice; 84 predicted, 84 measured
 48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
