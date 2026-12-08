@@ -16238,6 +16238,321 @@ RETURN
             </div>
           </div>
 
+          <!-- ── TOPIC: DISTRIBUTING POWER BI CONTENT ─────────────────────── -->
+          <div class="topic" data-reviewed="2026-12">
+            <div class="topic-header">
+              <span class="topic-icon">📬</span>
+              <span class="topic-name">Distributing Power BI <span class="acro-exp">(Business Intelligence)</span> Content — Workspace Apps, Org Apps, Dashboards, Subscriptions &amp; Data Alerts</span>
+              <span class="topic-badge">Azure • Data</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+
+              <div class="concept-card">
+                <div class="concept-label">Choosing a distribution method</div>
+                <div class="concept-title">Share One Item With a Few People, Give a Team a Workspace Role, and Publish an App to Everyone Else</div>
+                <div class="concept-desc">
+                  Microsoft separates two things. <strong class="c-cyan">Sharing</strong> gives someone access to an item
+                  as part of a creator's day, and <strong class="c-cyan">distribution</strong> is sharing at scale, to an
+                  audience of readers. Readers can meet content in four places: a link to one item, a workspace, an app, or
+                  another service the content is embedded in. A link suits a few people and a few items. The Share dialog
+                  makes a link for <strong class="c-cyan">People in your organization</strong>, which never works for
+                  guests, for <strong class="c-cyan">Specific people</strong>, which can name Microsoft Entra B2B <span class="acro-exp">(Business to Business)</span> guests,
+                  or for <strong class="c-cyan">People with existing access</strong>, which grants nothing; a report link
+                  carries Reshare unless it is cleared and Build only if it is added, while sharing a dashboard grants both
+                  by default, to at most 100 users or groups per share, and a report holds at most 1,000 sharing links. A
+                  workspace role suits the people who build: Admin, Member and Contributor edit, and a Viewer reads every
+                  item in the workspace, semantic models included. An <strong class="c-cyan">app</strong> suits everyone
+                  else. It shows only the content chosen for it, it can't hand a reader write permission by
+                  mistake, and it reaches large groups or the whole organization, which is why Microsoft recommends apps for
+                  distributing content to readers. A report that reached someone in an app can't be shared on by them; the
+                  app's owner adds them and republishes.
+                  Every route shares more than it shows. Read access to a report is read access to its semantic model, and
+                  hiding a table, column, measure or page isn't security; row-level security limits rows and object-level
+                  security limits tables and columns. Sharing needs Pro or PPU unless the content is on a P SKU <span class="acro-exp">(Stock Keeping Unit)</span>, and a
+                  reader with only a free license needs both the report and its model on a P SKU or an F SKU of F64 or
+                  larger.
+                  <!-- fact: content sharing gives others access to an item as part of a creator's day-to-day activities, content distribution is sharing at scale for a wider audience; consumers can view content through links to individual items, workspaces, apps, or non-Fabric experiences where content is embedded; the Viewer workspace role grants read-only access to all content in the workspace; Microsoft recommends distributing content to consumers by using apps, which avoid accidentally giving consumers Write permission and, unlike workspaces, show no nonreporting items such as semantic models | source: Microsoft Learn, "Power BI implementation planning: Content distribution and sharing", updated 2024-12-30, fetched and read | checked: 2026-12 -->
+                  <!-- fact: share link types are People in your organization (doesn't work for external or guest users), Specific people (can include Microsoft Entra B2B guests) and People with existing access (gives no access); report links include Reshare by default and exclude Build by default; sharing a dashboard grants Reshare and Build by default to up to 100 users or groups; each report can't have more than 1,000 sharing links; reports distributed in an app can't be reshared, the app owner adds the person and republishes | source: Microsoft Learn, "Share and collaborate on Power BI reports and dashboards", updated 2026-04-21, fetched and read | checked: 2026-12 -->
+                  <!-- fact: sharing a report also shares access to its semantic model; hiding a table, column, measure, visual or page isn't a security measure; RLS restricts rows and OLS restricts columns and tables; sharing needs Pro or PPU unless content is in Premium capacity, and free recipients need the report and its semantic model in Premium capacity; only P SKUs and F64 or larger let free users with the Viewer role use apps and shared content | source: Microsoft Learn, "Share and collaborate on Power BI reports and dashboards", updated 2026-04-21, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Who needs it</th><th>Method</th><th>What they get</th></tr></thead>
+                    <tbody>
+                      <tr><td>A few named people, one or two items</td><td>Share a link or grant direct access</td><td>Read, with Reshare and Build as chosen</td></tr>
+                      <tr><td>The team that builds the content</td><td>A workspace role</td><td>Every item in the workspace, edited or read by role</td></tr>
+                      <tr><td>A department, a region, the whole organization</td><td>A workspace app or an org app</td><td>Chosen content, read-only unless Build is granted</td></tr>
+                      <tr><td>People who work in Teams or SharePoint</td><td>An embedded report or app</td><td>The same permissions, seen in another service</td></tr>
+                      <tr><td>The public, with nothing confidential in it</td><td>Publish to web</td><td>The report and its data, with no sign-in</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Choose by audience, then secure the model, not the report.</strong> The method decides who can open what; only row-level and object-level security on the semantic model decide which data they read once it is open.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Workspace apps</div>
+                <div class="concept-title">A Workspace App Shows Each of Up to 25 Audiences Its Own Content, and Readers See Changes Only When the App Is Updated</div>
+                <div class="concept-desc">
+                  A <strong class="c-cyan">workspace app</strong>, long called simply a Power BI app, is built from
+                  one workspace, and a workspace has one. <strong class="c-cyan">Create app</strong> opens three tabs. Setup
+                  takes the name, description, theme color, support site and contact, and its advanced settings let readers
+                  with Build save a copy of a report, or let a reader with a direct link open content hidden from their
+                  audience. Content adds reports, paginated reports, dashboards and links, in an order the creator sets.
+                  Audience holds up to 25 <strong class="c-cyan">audiences</strong>, each showing or hiding each item and
+                  granted to users, groups or the entire organization, and two advanced options, which apply to every
+                  audience, let readers share the semantic models or build content on them. The whole app reaches at
+                  most 10,000 users and groups, an audience at most 1,000, and a group counts as one. Building and
+                  updating an app takes Pro or PPU, and reading one takes the same unless the workspace is on a P SKU or an
+                  F64 or larger.
+                  The workspace is the staging area: edits there reach readers only when someone selects
+                  <strong class="c-cyan">Update app</strong>, and content added to a published app starts hidden from every
+                  audience. Admins and Members publish, update and unpublish an app and change its permissions;
+                  a Contributor can update it when an Admin allows it, but can't publish a new one. An administrator can let
+                  a creator push the app to end users: with <strong class="c-cyan">install the app automatically</strong>
+                  chosen at publishing, it appears on each reader's Apps page, though never for the entire organization. What breaks is access underneath: a dashboard tile
+                  whose report is hidden from the audience shows an error, and a report on a semantic model in another
+                  workspace opens only for readers given access to that model, which the app's Build option doesn't reach
+                  either. Removing a report, or unpublishing the app, loses every reader's bookmarks and comments on it,
+                  and an update that removes permissions doesn't take them from readers who have them.
+                  <!-- fact: workspace apps are the app experience previously called Power BI apps; one app per workspace; Setup takes name, description, theme color, support site and contact, with advanced settings to allow users with build permissions to make a copy of reports and to allow access to hidden content via direct links; up to 25 audience groups per app; audiences can be granted to groups, users or the entire organization, with advanced options, applying to all audiences, to allow users to share and to build content with the semantic models; the Content tab adds reports, paginated reports, dashboards and links to other websites in an order the creator sets; a total of 10,000 users and user groups per app and up to 1,000 per audience group, each group counted as one | source: Microsoft Learn, "Publish a workspace app in Power BI", updated 2026-09-24, fetched and read | checked: 2026-12 -->
+                  <!-- fact: creating or updating an app needs Pro or PPU, and app users need Pro or PPU unless the workspace is in Premium capacity or Fabric F64 or higher; the workspace is the staging area and changes aren't live until Update app; newly added content to an already published app is invisible to every audience by default; with an admin's permission a creator can install workspace apps automatically when publishing them and push the apps to users, so the app appears on end users' Apps page, but automatic installation for an entire organization isn't allowed | source: Microsoft Learn, "Publish a workspace app in Power BI", updated 2026-09-24, fetched and read | checked: 2026-12 -->
+                  <!-- fact: dashboard tiles pointing to reports not added to the app or hidden from the audience display an error; Build permissions only apply to semantic models in the same workspace as the app, and models in other workspaces need explicit permissions; removing a report and updating, or unpublishing, loses users' bookmarks and comments; removing app permissions in an update doesn't remove them from users who already have them | source: Microsoft Learn, "Publish a workspace app in Power BI", updated 2026-09-24, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Admin and Member can publish, unpublish and change permissions for an app; Contributors can update the app if the workspace Admin delegates this permission, but can't publish a new app or change who has permission to edit it; only Admin can allow Contributors to update the app | source: Microsoft Learn, "Roles in workspaces in Power BI", updated 2025-12-01, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Step</th><th>Where</th><th>What to check</th></tr></thead>
+                    <tbody>
+                      <tr><td>Create app</td><td>Setup tab</td><td>Name, description, contact; hidden-content and copy settings</td></tr>
+                      <tr><td>Add content</td><td>Content tab</td><td>Every report a dashboard tile or drillthrough points to</td></tr>
+                      <tr><td>Define audiences</td><td>Audience tab</td><td>Up to 25, each item shown or hidden, groups rather than people</td></tr>
+                      <tr><td>Publish app</td><td>Publish</td><td>Readers can read every semantic model the reports use</td></tr>
+                      <tr><td>Update app</td><td>Workspace content view</td><td>New content starts hidden; unhide it per audience</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Treat Update app as the release.</strong> Nothing done in the workspace reaches readers before it, so finish and test there first, and unhide new content for each audience as part of it.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Org apps</div>
+                <div class="concept-title">An Org App Is an Item of Its Own: Many to a Workspace, Live Rather Than Versioned, Opened Without Installing</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Org apps</strong> are the newer evolution of workspace apps, generally available
+                  and made as items in the workspace, like a report, so a workspace can hold as many as its teams need. An Admin, Member or
+                  Contributor creates one from New, Org app, in a workspace on Pro, a trial, a P SKU or an F SKU. They can
+                  hold Power BI reports, paginated reports, notebooks and maps, but not Power BI dashboards or
+                  scorecards. Each has up to 25 audiences, and
+                  each audience is a child item that counts toward the workspace's item limit. The behavior differs where it
+                  matters. Items in an org app aren't copies: a save shows the change to readers at once, with no update
+                  step. Readers don't install it; it appears in item lists such as Recent. Access follows membership both
+                  ways: giving someone the org app gives read access to its items and to the semantic models under its
+                  reports, even in another workspace, and removing them takes that access away, where a workspace app's
+                  author has to remove model access by hand. A reader with the org app can also open its items outside it
+                  from a direct link. Changing what an org app grants needs Write and Reshare on its items and their models,
+                  which in practice means Admins and Members; Contributors can make the other changes. Existing workspace
+                  apps keep working beside org apps and aren't migrated.
+                  <!-- fact: org apps are a newer evolution of workspace apps implemented as Fabric items, generally available, coexisting with workspace apps, which aren't renamed, upgraded or migrated; multiple org apps per workspace; created from New, Org app by admin, member or contributor roles in a workspace of type Pro, Fabric trial, Premium capacity or Fabric capacity; they can include Power BI reports, paginated reports, Fabric notebooks, Fabric Apps (preview), maps and real-time dashboards; dashboards and scorecards aren't eligible items | source: Microsoft Learn, "Get started with org apps", updated 2026-09-24, fetched and read | checked: 2026-12 -->
+                  <!-- fact: org app included items aren't versioned copies and changes are visible immediately after Save; users don't install org apps, which appear in item lists such as Recent; access to the org app grants read access to included items and the underlying semantic models of reports and paginated reports, even in other workspaces, and removing a user revokes that org-app-based access automatically; users with access can view included items outside the org app from a direct link; access-management changes need write and reshare permissions on included items and underlying models, typically admins and members | source: Microsoft Learn, "Get started with org apps", updated 2026-09-24, fetched and read | checked: 2026-12 -->
+                  <!-- fact: each org app supports up to 25 audiences and each audience counts as one child item toward the workspace item limit | source: Microsoft Learn, "Get started with org apps", updated 2026-09-24, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th></th><th>Workspace app</th><th>Org app</th></tr></thead>
+                    <tbody>
+                      <tr><td>Per workspace</td><td>One</td><td>As many as needed</td></tr>
+                      <tr><td>Changes reach readers</td><td>When the app is updated</td><td>When the item is saved</td></tr>
+                      <tr><td>Readers</td><td>Install it, or have it installed</td><td>Open it, with nothing to install</td></tr>
+                      <tr><td>Model access when a reader is removed</td><td>Stays until removed by hand</td><td>Removed with them</td></tr>
+                      <tr><td>Dashboards</td><td>Up to 200</td><td>Not eligible</td></tr>
+                    </tbody>
+                  </table>
+                  <!-- fact: workspace apps can have a maximum of 200 dashboards | source: Microsoft Learn, "Publish a workspace app in Power BI", updated 2026-09-24, fetched and read | checked: 2026-12 -->
+                  <div class="concept-desc verdict"><strong class="c-amber">Choose the workspace app for releases and the org app for access that follows people.</strong> A workspace app shows readers nothing until it is updated, and it holds dashboards; an org app shows every save at once, and takes back what it gave when a reader is removed.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Dashboards</div>
+                <div class="concept-title">A Dashboard Is One Page of Tiles Pinned From Many Reports, Made in the Service, and It Can't Be Filtered</div>
+                <div class="concept-desc">
+                  A <strong class="c-cyan">dashboard</strong> is a single canvas of <strong class="c-cyan">tiles</strong>, the
+                  highlights of a story whose detail lives in reports, where visuals from different reports and semantic
+                  models sit side by side. It exists only in the Power BI service: not in Power BI Desktop, and not made
+                  on a phone, though it can be viewed and shared there. Making one needs edit
+                  permission on the report, so a report shared directly or through an app usually can't be pinned from,
+                  and a dashboard in a workspace other than My workspace needs Pro or PPU. In the report's
+                  editing view, the <strong class="c-cyan">pin</strong> icon on a visual's header sends it to an existing
+                  dashboard or a new one. A tile is a snapshot and a link: its data refreshes, but a line chart made into a
+                  bar chart in the report stays a line chart on the dashboard, and selecting the tile opens the report. A
+                  pinned tile drops the visual's border, shadow, background, title formatting and conditional formatting,
+                  and buttons on it do nothing. <strong class="c-cyan">Pin live</strong>, from the page's More options
+                  menu, pins a whole report page as one live tile whose slicers and filters still work, and the report's
+                  later changes show on it when the page is refreshed. Add a tile places a web content, image, text box,
+                  video or custom streaming data tile directly, and an image needs a public URL <span class="acro-exp">(Uniform Resource Locator)</span> and can't be an SVG <span class="acro-exp">(Scalable Vector Graphics)</span>. A
+                  dashboard <strong class="c-cyan">theme</strong> recolors the tiles, Light by default, from a built-in
+                  choice, custom colors or a JSON <span class="acro-exp">(JavaScript Object Notation)</span> file whose one required property is name, though not on live pages,
+                  images or workbook tiles; Mobile layout, under Edit, picks and arranges the tiles a phone shows.
+                  Tiles refresh with each data refresh of an Import model, and about every hour by default for a model on
+                  DirectQuery.
+                  <!-- fact: a dashboard is a single page, often called a canvas; dashboards are a feature of the Power BI service, not available in Power BI Desktop, and can't be created on mobile devices but can be viewed and shared there; visualizations on a dashboard are tiles pinned from reports, and can come from one or many semantic models and reports; creating a dashboard requires edit permissions on the report, and dashboards in workspaces need Pro or PPU, while My Workspace doesn't | source: Microsoft Learn, "Introduction to dashboards for Power BI designers", updated 2025-12-01, fetched and read | checked: 2026-12 -->
+                  <!-- fact: pin a visualization by selecting the pin icon in Editing view, to an existing or new dashboard; pinned tiles ignore border, shadow and background settings and title and subtitle formatting, conditional formatting isn't applied, and bookmark or filter buttons have no action on a tile; a tile pinned as a line chart stays a line chart when the report visual changes to a bar chart | source: Microsoft Learn, "Create a Power BI dashboard from a report", updated 2026-04-21, fetched and read | checked: 2026-12 -->
+                  <!-- fact: pinning an entire report page from More options, Pin to a dashboard, Pin live, makes live tiles that can be interacted with on the dashboard, and changes in the report editor are reflected in the tile; you can't pin tiles from reports shared with you | source: Microsoft Learn, "Pin an entire report page to a Power BI dashboard as a live tile", updated 2025-12-01, fetched and read | checked: 2026-12 -->
+                  <!-- fact: pinning a report page pins all its visuals at once; all slicers and filters still work and the visuals have the same data as in the report; Microsoft recommends pinning at the tile level first and the entire page only if needed | source: Microsoft Learn training, "Pin a live report page to a dashboard", updated 2026-06-16, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Add a tile places web content, image, text box, video or custom streaming data tiles directly on a dashboard; an image must be at a publicly accessible URL and can't be in SVG format | source: Microsoft Learn, "Add images, videos, and more to your dashboard", updated 2025-12-01, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the default dashboard theme is Light; custom themes can be uploaded as JSON whose only required field is name; dashboard themes can't be applied to pinned live report pages, iframe tiles, SSRS tiles, workbook tiles or images | source: Microsoft Learn, "Use dashboard themes in the Power BI service", updated 2025-12-01, fetched and read | checked: 2026-12 -->
+                  <!-- fact: for DirectQuery models, dashboard tile refreshes happen about every hour, a schedule changeable in the semantic model settings; Import and composite models don't need a separate tile refresh because tiles refresh during each scheduled or on-demand data refresh | source: Microsoft Learn, "Data refresh in Power BI", updated 2026-09-18, fetched and read | checked: 2026-12 -->
+                  <!-- fact: to see a dashboard in mobile view, select the Edit drop-down and Mobile layout, then choose which tiles to show and resize and reorder them | source: Microsoft Learn training, "Set mobile view", updated 2026-06-16, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th></th><th>Dashboard</th><th>Report</th></tr></thead>
+                    <tbody>
+                      <tr><td>Pages</td><td>One</td><td>One or more</td></tr>
+                      <tr><td>Data</td><td>Tiles from many reports and semantic models</td><td>One semantic model</td></tr>
+                      <tr><td>Made in</td><td>The Power BI service only</td><td>Power BI Desktop or the service</td></tr>
+                      <tr><td>Filtering and slicing</td><td>No, except inside a live page tile</td><td>Yes</td></tr>
+                      <tr><td>Data alerts</td><td>On card, gauge and KPI <span class="acro-exp">(Key Performance Indicator)</span> tiles</td><td>Through Activator</td></tr>
+                      <tr><td>Subscriptions</td><td>The dashboard</td><td>A page, or the full report</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Pin single visuals first and whole pages only when they earn it.</strong> A dashboard's value is the few numbers from several reports on one screen; a live page in a tile is a small report.</div>
+                  <!-- fact: dashboards versus reports: one page against one or more pages; one or more reports and semantic models against a single semantic model per report; drilling down only in a pinned report page; not available in Power BI Desktop; no filtering or slicing of a dashboard; alerts on dashboard tiles in certain circumstances, not on reports; subscribe to a dashboard or to a report page | source: Microsoft Learn, "Introduction to dashboards for Power BI designers", updated 2025-12-01, fetched and read | checked: 2026-12 -->
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Subscriptions</div>
+                <div class="concept-title">A Subscription Emails a Snapshot or the Whole Report on a Schedule, and the Snapshot Shows the Owner's Data</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Subscribe</strong>, on a report's or dashboard's menu bar, emails a report page,
+                  a dashboard or a paginated report on a schedule. A subscription for oneself needs access to the item and
+                  Pro, PPU or a workspace on a paid P SKU; the tenant has to allow subscriptions;
+                  and a report or dashboard holds up to 24 of them, each with its own recipients, schedule and frequency.
+                  Repeat runs hourly, daily, weekly or monthly, on the hour or at 15, 30 or 45 minutes past, or
+                  <strong class="c-cyan">after data refresh</strong>, which sends once a day after the first scheduled
+                  refresh. By default a subscription starts the day it is made and ends a year later, and it expires at
+                  midnight UTC <span class="acro-exp">(Coordinated Universal Time)</span> on its end date. The email can carry a link, a preview image of the page and permission to
+                  view the item; in a workspace on a P SKU or PPU it can attach the full report as a
+                  PDF <span class="acro-exp">(Portable Document Format)</span> or PowerPoint file of at most 50 pages and under 25 MB. Sensitivity
+                  labels go on the attachment but not on the email or its preview image. Subscribing others takes Pro or
+                  PPU and the Contributor role or higher; a B2B guest subscribes only themselves; and an
+                  external recipient is sent nothing unless the workspace is on a paid capacity, neither a trial nor
+                  PPU. The trap is row-level security: the snapshot in every recipient's email shows the data
+                  the subscription's owner can see, while the report it links to opens with the recipient's own.
+                  <strong class="c-cyan">Include my changes</strong> sends a report as the subscriber left it, with
+                  filters, slicers, drill state and bookmarks, and Run now sends a test email at once without refreshing
+                  the model. A workspace Admin can edit any subscription in the workspace or take it over when its owner
+                  leaves, and a model whose report or dashboard has a subscription keeps its scheduled refresh even when
+                  nobody opens them for two months. A <strong class="c-cyan">dynamic per recipient</strong> subscription,
+                  for a report in a workspace on a P or an F SKU, reads recipients' email addresses and filter values from
+                  a second semantic model, at most 1,000 rows, and sends each person the report filtered to their value,
+                  much as Reporting Services' data-driven subscriptions do; it doesn't grant access to the report.
+                  <!-- fact: subscribe to Power BI reports, dashboards and paginated reports by email on a schedule; subscribing yourself needs access plus Pro, PPU or a workspace on paid Premium capacity, and the Fabric admin must enable subscriptions; up to 24 subscriptions per report or dashboard with unique recipients, times and frequencies; frequency hourly, daily, weekly, monthly or after data refresh (once daily, after the first scheduled refresh that day); scheduled times on the hour or at 15, 30 or 45 minutes past; start date defaults to creation and end date to a year later, expiring at 12:00 AM UTC | source: Microsoft Learn, "Email subscriptions for reports and dashboards in the Power BI service", updated 2026-10-09, fetched and read | checked: 2026-12 -->
+                  <!-- fact: in a workspace backed by Premium capacity or PPU, attach the full report as PDF or PowerPoint, limited to 50 pages and less than 25 MB; sensitivity labels are applied to attachments but not to the email or preview image; subscribing others needs Pro or PPU with Contributor, Member or Admin role; B2B guests can subscribe only themselves; external recipients only for workspaces on a paid non-PPU capacity, not trial or PPU | source: Microsoft Learn, "Email subscriptions for reports and dashboards in the Power BI service", updated 2026-10-09, fetched and read | checked: 2026-12 -->
+                  <!-- fact: with row-level security, the static image in the subscription email displays data based on the subscription owner, while the report itself opens with the user's permissions; Include my changes updates a subscription with filters, slicers, personalized visuals, cross-filtering, drill, bookmarks, spotlights and focus mode; Run now sends the email without triggering a data refresh; workspace admins can edit and take over subscriptions in their workspace; a subscription stops a model's refresh being paused for two months without visits | source: Microsoft Learn, "Email subscriptions for reports and dashboards in the Power BI service", updated 2026-10-09, fetched and read | checked: 2026-12 -->
+                  <!-- fact: dynamic per recipient subscriptions need a report in a workspace backed by Power BI Premium or Fabric capacity, Build permission on a semantic model holding recipient email addresses and filter values, and Contributor or higher; guests can't create them; similar to SSRS data-driven subscriptions; the recipient model is limited to 1,000 rows; single-value filters only; receiving the email doesn't guarantee access to the report | source: Microsoft Learn, "Dynamic per recipient subscriptions for reports", updated 2026-06-15, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th></th><th>Report or dashboard</th><th>Paginated report</th></tr></thead>
+                    <tbody>
+                      <tr><td>Subscriptions per item</td><td>Up to 24</td><td>No limit</td></tr>
+                      <tr><td>Attachment</td><td>Full report as PDF or PowerPoint, on a P SKU or PPU; none for a dashboard</td><td>PDF, PowerPoint, Excel, Word, CSV <span class="acro-exp">(Comma-Separated Values)</span> or XML <span class="acro-exp">(eXtensible Markup Language)</span></td></tr>
+                      <tr><td>After data refresh</td><td>Yes, once a day</td><td>No; it always reads the source</td></tr>
+                      <tr><td>Group addresses</td><td colspan="2">Distribution groups and mail-enabled security groups, not Microsoft 365 groups</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Never subscribe others to a model with row-level security without reading the snapshot.</strong> Every recipient's email shows what the owner sees; turn the preview image off, or give each reader a subscription of their own.</div>
+                  <!-- fact: paginated report subscriptions: unlimited subscriptions per paginated report, attachments of PDF, PPTX, XLSX, DOCX, CSV and XML up to 25 MB, no After data refresh option, 60-minute execution limit; group aliases supported for distribution groups, dynamic distribution groups and mail-enabled security groups, not Microsoft 365 groups or security groups | source: Microsoft Learn, "Email subscriptions for reports and dashboards in the Power BI service", updated 2026-10-09, fetched and read | checked: 2026-12 -->
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Data alerts</div>
+                <div class="concept-title">A Data Alert Watches One Number on a Dashboard Tile; an Activator Alert Watches a Report Visual</div>
+                <div class="concept-desc">
+                  A <strong class="c-cyan">data alert</strong> is set on a dashboard tile, from the tile's More options,
+                  Manage alerts, with a rule that names a condition, above or below a threshold, and how often it may fire,
+                  at most once an hour or once every 24 hours. It works only on tiles pinned from a report's card, gauge or
+                  KPI visual, only on numbers, so never on a card showing a date or an hour, and only when the data
+                  refreshes: Power BI checks the rules after each refresh and sends nothing for a value that stayed the
+                  same. The alert arrives in the
+                  Notification center and, if chosen, by email, with a link to the tile. Alerts are personal. Only their
+                  owner sees them, even on a shared dashboard; one person can hold 250 across all their models; and they
+                  can't be co-owned, so a new owner recreates them. They can be set in My workspace, on a dashboard shared
+                  with them from a P SKU, or anywhere with Pro; they are kept in step with the mobile apps, can start a
+                  flow in Power Automate, and don't exist in Power BI Desktop. For a report, alerts come from
+                  <strong class="c-cyan">Activator</strong>. <strong class="c-cyan">Set alert</strong> on the ribbon
+                  lists the report's measures and Add alert on a visual's menu starts from that visual, both in editing
+                  view, with edit access, in a workspace on an F or a P SKU, once the tenant shows the button. The
+                  condition is Changes, by an amount or percentage, or Becomes, above, below, equal to, or inside or
+                  outside a range, and the notification goes by email or Teams. The rules are saved in an
+                  Activator item, apply to each series, each table row or each matrix cell, and keep the visual's filters
+                  from when they were made. A rule refined in Activator becomes an advanced alert that the report can no
+                  longer edit.
+                  <!-- fact: data alerts can be set in My Workspace, on dashboards shared from Premium capacity, or with Pro in any workspace; only on tiles pinned from report visuals, and only on gauges, KPIs and cards; only you see alerts you set, even on a shared dashboard; synchronized with the mobile apps, not available in Power BI Desktop, and can be integrated with Power Automate; alerts work only on refreshed data, with notification at most once an hour or once every 24 hours depending on the option, to the Notification center and optionally email | source: Microsoft Learn, "Data alerts in the Power BI service", updated 2026-08-24, fetched and read | checked: 2026-12 -->
+                  <!-- fact: alerts aren't supported for card tiles with date or time measures and work only with numeric data types; duplicate alerts aren't sent for an unchanged value; up to 250 alerts across all models; alerts don't support co-ownership, and transferring ownership means creating a new alert | source: Microsoft Learn, "Data alerts in the Power BI service", updated 2026-08-24, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Power BI report alerts are Activator rules created with Set alert on the ribbon or Add alert on a visual, in editing view, with edit access and a workspace on Fabric capacity and the tenant setting for the Set alert button; conditions Changes (by an amount or percentage, increases, decreases) or Becomes (greater than, less than, equal to, within or outside a range); notifications via Teams or email; alerts are saved in an Activator item; filters at creation are kept; a multi-series visual gets the rule per series and tables and matrices per row or cell; a rule updated in Activator can no longer be edited in the Power BI report | source: Microsoft Learn, "Create an alert in Power BI report", updated 2026-02-09, fetched and read | checked: 2026-12 -->
+                  <!-- fact: data alerts on a dashboard tile are added from the tile's ellipsis, Manage Alerts, + Add Alert Rule, with a threshold above or below a value and a frequency; they go to the Notification Center and can also be emailed | source: Microsoft Learn training, "Configure data alerts", updated 2026-06-16, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th></th><th>Dashboard data alert</th><th>Activator alert</th></tr></thead>
+                    <tbody>
+                      <tr><td>Set on</td><td>A card, gauge or KPI tile</td><td>A measure in a report visual</td></tr>
+                      <tr><td>Condition</td><td>Above or below a threshold</td><td>Changes or Becomes, ranges included</td></tr>
+                      <tr><td>Sent to</td><td>Its owner, in the Notification center and by email</td><td>Anyone named, by email or Teams</td></tr>
+                      <tr><td>Needs</td><td>My workspace, a P SKU, or Pro</td><td>A workspace on an F or a P SKU, edit access</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">A tile's alert fires no more often than its data refreshes.</strong> A threshold on a model refreshed once a night is a morning email, whatever frequency the rule names.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Embedding and Publish to web</div>
+                <div class="concept-title">Teams and SharePoint Embeds Keep Every Permission; Publish to Web Gives a Report and Its Data to Anyone</div>
+                <div class="concept-desc">
+                  Content can be read where people do their work. A <strong class="c-cyan">Power BI tab</strong> in a Teams
+                  channel or chat embeds a report, but not a dashboard, and an org app opened from Teams opens in a browser.
+                  The <strong class="c-cyan">Power BI web part</strong> on a modern SharePoint Online page embeds a report, a
+                  page, a single visual or a whole workspace app, embedding takes Pro or PPU, and it enforces
+                  item permissions and row-level security. Neither grants access: a reader needs the page and the report or
+                  app in Power BI, and in Teams someone without them is told the content isn't available.
+                  <strong class="c-cyan">Publish to web</strong> is the other end. It makes an embed code that anyone on
+                  the internet can open without signing in, and the reader can reach detail in the model that the report
+                  doesn't display. It is off until an administrator turns it on, and Microsoft advises limiting it to
+                  trusted users or groups. It needs edit permission on the model and Reshare on the report, doesn't work
+                  with row-level security, makes one embed code per report, and serves data cached for an hour. Each code
+                  is managed from the workspace's settings, and deleting it breaks every link; a code whose owner the
+                  tenant setting no longer allows shows as Infringed. Access through it isn't logged for auditing, so it is
+                  for data journalism, never for anything confidential. Embedding in an application, for an
+                  organization's own people or for its customers, needs an F, P, A or EM SKU.
+                  <!-- fact: you can't embed Power BI dashboards in the Power BI tab for Microsoft Teams; org apps open in a browser from the Power BI app for Teams; embedding a report in Teams or sending a link doesn't give users permission to view it, and users without permission see a Content isn't available message | source: Microsoft Learn, "Collaborate with Power BI in Teams", updated 2026-06-08, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the Power BI web part for SharePoint Online embeds reports, visuals and complete workspace apps on modern pages, respecting item permissions and RLS; embedding needs Pro or PPU; embedding doesn't grant access, and viewers need access to the SharePoint page and the report or app | source: Microsoft Learn, "Embed Power BI reports and workspace apps in SharePoint Online", updated 2026-11-18, fetched and read | checked: 2026-12 -->
+                  <!-- fact: with Publish to web anyone on the internet can view the report with no authentication, including detail-level data, and anyone can access the model's underlying data even if the report doesn't display it; it needs edit permissions on the model and reshare on the report, isn't available for reports relying on RLS, the admin must enable the tenant setting, one embed code per report, data cached for one hour; deleting an embed code disables its links; Infringed status when the tenant setting no longer allows its owner | source: Microsoft Learn, "Publish to web from Power BI", updated 2025-11-01, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Publish to web doesn't require authentication and access isn't logged for auditing; it suits data journalism; the feature is disabled by default and an administrator should restrict it to trusted users or security groups; embedding content in a custom website or application, and Embed for your organization in an internal application, require an F, P, A or EM SKU | source: Microsoft Learn, "Power BI implementation planning: Content distribution and sharing", updated 2024-12-30, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Where readers see it</th><th>Sign-in</th><th>Row-level security</th></tr></thead>
+                    <tbody>
+                      <tr><td>A Power BI tab in Teams</td><td>Yes</td><td>Enforced</td></tr>
+                      <tr><td>A SharePoint Online page</td><td>Yes</td><td>Enforced</td></tr>
+                      <tr><td>An internal portal, with Embed</td><td>Yes</td><td>Enforced</td></tr>
+                      <tr><td>Any website, with Publish to web</td><td>No</td><td>Not supported: such a report can't use it</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Review the embed codes as often as the apps.</strong> Microsoft's advice is to remove any code that no longer needs to be public, because a forgotten one is still a public copy of the model.</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
           <div class="topic" data-reviewed="2026-12">
             <!-- ── TOPIC: POWER BI DEVELOPMENT LIFECYCLE — DESKTOP PROJECTS, TMDL, PBIR, XMLA ENDPOINT, REUSABLE ASSETS, IMPACT ANALYSIS ── -->
             <div class="topic-header">
