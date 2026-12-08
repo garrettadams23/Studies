@@ -34604,3 +34604,476 @@ and *advanced hunting kql* from 4 to 3. The three queries at 60 stayed there and
 16 census queries, 0 of 16 -> 16 of 16 · census 1,593 of 1,615, 0 unexplained · dated claims 1,177 -> 1,209
 45 gates green · smoke 167 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
+
+## Session — the hundred-and-sixty-ninth wave, two spellings
+
+§173's queue. *Content ideas* §174 is the table.
+
+### Read first
+
+Twenty-four pages on Microsoft Learn, read before the census: three Fabric decision guides; six Structured Streaming
+pages, from the overview to real-time mode, and two on streaming into a lakehouse; the pages on reading an eventstream
+from a notebook and on the eventstream's notebook and lakehouse destinations; the Real-Time Intelligence medallion page;
+the Runtime 2.0 page; and eight pages the topic was built on, fetched again. Ten are cited, each by its ms.date, and
+§174 names the other fourteen and says why the card had to be assembled: no page sets the three engines side by side.
+Two claims are dated in spans: PySpark's missing native trigger for Real-time Mode, and the eventstream's notebook
+destination, in preview.
+
+### What the gates found
+
+The census opened at 5 of 12: five queries found the topic through words its four cards already held, six were zeros and
+one, *available now trigger*, found seven other cards. Before the build, *DP-700* left the card's first line: the
+acronym list expands *DP* as a Distribution Point, and the card reads the same without the exam's name. The first build
+answered 10 of 12. *Medallion architecture* stayed at zero because the card said *medallion design* and the topic never
+said *architecture*. *Exactly-once delta sink* stayed at zero because the card wrote *exactly once* as two words, and
+the search drops a hyphen inside a word on both sides, so the query's first word became *exactlyonce* and the card had
+no such word. The card says *medallion architecture* and *exactly-once* now, and the second build answered 12 of 12.
+Nineteen older queries found the topic as one more card and kept their answers; *which of these two alerts do i work
+first*, wide by record, went from 142 to 143, the three queries at 60 stayed there and *check disk space* at 47.
+
+```
+2 commits · 1 card · 10 anchors, 2 spans · DP-700 path 40 steps, blurb names the choice · topics 1,687
+12 census queries, 5 of 12 -> 12 of 12 · census 1,605 of 1,627, 0 unexplained · dated claims 1,209 -> 1,221
+45 gates green · smoke 167 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the hundred-and-seventieth wave, the model behind the report
+
+§174's queue. *Content ideas* §175 is the table.
+
+### Read first
+
+DP-600's study guide, fetched again: skills measured as of 19 October 2026, last updated 17 November 2026, its skills
+word for word as in the hundred-and-fifty-third wave's copy. The path maps its three skill areas onto 33 existing
+topics, 17 of them in `data`, nine in `cloud`, four in `script`, two in `m365` and one in `ai`, and names five gaps.
+
+### What the gates found
+
+A path wave adds no census queries, and the census stayed at 1,605 of 1,627. The paths gate counted 135 paths and
+2,879 steps, and every hand-written topic is still on one. Before the blurb named a gap, the site's visible text was
+searched for the guide's terms: twelve are absent, and *DAX* and *Direct Lake* appear once each. Each claim the blurb
+makes about a step was checked against that step; sensitivity labels and impact analysis are read only in general
+terms, and the blurb counts impact analysis in Fabric among the gaps. The page budget's estimate fell by one topic, to
+~242, from the path alone.
+
+```
+2 commits · 1 path, 33 steps · 5 gaps named · paths 134 -> 135, steps 2,846 -> 2,879 · topics 1,687
+census 1,605 of 1,627, 0 unexplained
+45 gates green · smoke 167 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the hundred-and-seventy-first wave, a pointer instead of a copy
+
+§175's queue. *Content ideas* §176 is the table.
+
+### Read first
+
+Sixteen addresses on Microsoft Learn, fetched before the census: Power BI's pages on semantic model modes, table storage
+mode, DirectQuery and its model guidance, composite models and their guidance, data reduction for Import, user-defined
+aggregations, Power BI Premium and large semantic models, and Fabric's four Direct Lake pages, from the overview to its
+security. One returned a 404 and one now serves a page read under its own address. Twelve are cited by 28 anchors,
+each by its ms.date, and §176 names the two read and not cited. Two claims are dated in spans: the P SKUs' retirement,
+and the preview of calculated columns and tables over Direct Lake on OneLake.
+
+### What the gates found
+
+The census opened at 0 of 15: five zeros and ten that found other cards, *make changes to this model* among them at 130.
+A scan of the draft for words the search and the site's style treat badly replaced four before the first build: *opens*,
+*says*, *new* and *keep*. The first build answered 15 of 15 and made one recorded verdict stale. *The same query is fast
+sometimes and slow other times*, kept at zero as kind 3 because no topic held all its words, found the new topic, which
+did: the search's all-words stage looks for every word anywhere in a topic, and *sometimes* stood only in the
+DirectQuery card's sentence on why security can decide for DirectQuery. That sentence reads the same without the word,
+and the second build answered 15 of 15 with the verdict true again. Sixty-one older queries found the topic as one more
+card and kept their answers; *onelake security* narrowed from 7 to 2, now that a second topic says the phrase, and
+*optimize and vacuum* from 10 to 4 and *materialized view kql* from 3 to 1, each on a word one more topic now holds.
+*What is a hash*, *the database is slow* and *it works the first time and fails after that*, wide by record, each went
+up by one; the three queries at 60 and *check disk space* at 47 held. The page budget's estimate fell by nine topics, to
+~233: seven long cards cost what an average topic does several times over.
+
+```
+2 commits · 1 topic, 7 cards · 28 anchors, 2 spans · DP-600 path 33 -> 34 steps · topics 1,687 -> 1,688
+15 census queries, 0 of 15 -> 15 of 15 · census 1,620 of 1,642, 0 unexplained · dated claims 1,221 -> 1,251
+45 gates green · smoke 167 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the hundred-and-seventy-second wave, and the fifth risk fires a seventh time
+
+§176's queue, its first half. *Content ideas* §177 is the table.
+
+### Read first
+
+Fifty-seven addresses on Microsoft Learn, fetched before the census: the DAX reference for CALCULATE and its filter
+modifiers, VAR, the window functions and the information functions; Microsoft's DAX guidance on FILTER, variables,
+SELECTEDVALUE, BLANK, DIVIDE and the error functions; user-defined functions; Power BI's pages on calculation options,
+measures, calculated columns and visual calculations; the filter-context and iterator units of Microsoft's DAX
+training; and fifteen pages for the gap's second half. One returned a 404 and one training unit came back without its
+text. Thirty are cited by 31 anchors, each by its ms.date, and §177 names the ten read and not cited.
+
+### What the gates found
+
+The census opened at 0 of 16: ten zeros and six that found other cards, *row context vs filter context* among them at
+12. The first build's annotator expanded the DAX keyword VAR as *Value-Added Reseller*, the one meaning the dictionary
+has for it, and put two expansions before a possessive, *Power BI (Business Intelligence)'s* and *SQL (Structured
+Query Language)'s*. The keyword went into `code`, which the annotator skips, and the two sentences lost their
+possessives. The linter caught a `>` in a fact anchor, a measure's comparison, which now reads *is greater than*. The
+first build answered 16 of 16 and pushed two of the three queries at 60 to 61. *Port already in use* reached the topic
+only through `ports`, the plural the search also tries, which at five letters it matches inside other words: inside
+*exports*, and inside two *report's*, whose apostrophes the search folds away. Three rewordings that read the same took
+it back to 60. *Date time group* reached it through a table named Date, a run time and a table grouped by color, and
+taking every form of one of those words out would have bent eight sentences to the matcher, so it is recorded as wide
+by one and inherent, with the military card that spells the format out inside the set. Twenty-two older queries found
+the topic as one more card and kept their answers, and *semantic model refresh failed* narrowed from 4 cards to the 1
+it wants: *semantic* and *refresh* are each in one more topic now, so *failed* is no longer four times as common as the
+rarer of them, and the search stopped dropping it. The accessibility suite found no axe-core in this container; the
+newest, 4.14.1, flagged the header's error-code button on every scan under its label-content-name-mismatch rule, and
+4.13.0, the version CI pins, scanned 33 of 33 clean. The page budget's estimate fell by nine topics again, to ~224.
+
+This record takes plan.md past 8,000 lines, the fifth risk's reopen condition, and option 1 ran for the seventh time:
+the oldest 45 session records, from the hundred-and-twenty-fourth wave, *the session host the site never named*, to the
+hundred-and-sixty-eighth, moved to the end of `plan-archive.md` in their order, taking plan.md from 8,054 lines to
+6,890. Every line of the records moved, and the two files' total is unchanged. The counts in the *Session records* row,
+the fifth risk's register row and the README moved with them.
+
+```
+2 commits · 1 topic, 6 cards · 31 anchors · DP-600 path 34 -> 35 steps · topics 1,688 -> 1,689
+16 census queries, 0 of 16 -> 16 of 16 · census 1,636 of 1,658, 0 unexplained · dated claims 1,251 -> 1,282 · 45 records archived
+45 gates green · smoke 167 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the hundred-and-seventy-third wave, the census read before the splice
+
+§177's queue, the second gap's other half. *Content ideas* §178 is the table.
+
+### Read first
+
+No address fetched: the fifteen pages the hundred-and-seventy-second wave fetched for this half were read again in
+full, Power BI's guidance on model relationships, the star schema, bidirectional filtering, many-to-many
+relationships and active and inactive relationships; calculation groups in Power BI and in Analysis Services; dynamic
+format strings and field parameters; and the DAX reference for CROSSFILTER, TREATAS, USERELATIONSHIP, SELECTEDMEASURE
+and NAMEOF. Fourteen are cited by 20 anchors, each by its ms.date, and §178 names the one read and not cited.
+
+### What the gates found
+
+The census opened at 0 of 16: five zeros and eleven that found other cards, *field parameters* among them at 20 and
+*bridge table* at 21. This time the drafts were read against the three queries that sat at or over 60 before they were
+spliced, not after. The topic says *date* and *group* on every card, so any *time* would have taken *date time group*
+from 61 to 62: *at query time* became *when a query runs*, *the time intelligence functions that take one* became the
+opening-balance, closing-balance and to-date total functions, and the calculation group Microsoft's pages call *Time
+Intelligence* is *Period* in the card's code, while the anchors keep Microsoft's names. Nothing in the visible text
+says *logs*, *already* or a word with *ports* inside it. The anchors' first draft carried four titles that were not
+their pages' own: *Create calculation groups* without its *in Power BI*, three DAX function pages without their
+*(DAX)*, and a field parameters title that was not the page's; each was corrected from the fetched page's own title before
+the splice. The linter passed first time and the annotator expanded two acronyms, both correctly. The first build
+answered 16 of 16 and moved no query over 60. Twenty-eight older queries found the topic as one more card and kept
+their answers; *setting up a new laptop* widened from 13 cards to 34 and kept its answer, because *new* is now four
+times as common as *laptop* and the search drops it; *secured virtual hub firewall manager* narrowed from 8 to 2 and
+*DAX user-defined functions* from 3 to 2, the rarest word in each now common enough that the next one is kept; and
+*limited relationship* narrowed from 5 to 2, because its phrase is in two topics and the search widens past a phrase
+only when it finds one. The first `make check` failed only on the measured rows this wave moves. The visual suite
+matched 0 of 2 under Playwright 1.63, the version mismatch the forty-second wave traced, and the suites after it
+passed run on their own. The page budget's estimate fell by eight topics, to ~216.
+
+```
+2 commits · 1 topic, 6 cards · 20 anchors · DP-600 path 35 -> 36 steps · topics 1,689 -> 1,690
+16 census queries, 0 of 16 -> 16 of 16 · census 1,652 of 1,674, 0 unexplained · dated claims 1,282 -> 1,302
+45 gates green · smoke 167 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+
+## Session — the hundred-and-seventy-fourth wave, the words a topic cannot say
+
+§178's queue, DP-600's third gap. *Content ideas* §179 is the table.
+
+### Read first
+
+Twenty-six addresses were fetched before the census: Power BI's pages on Performance analyzer, DAX query view, the
+Optimize ribbon, the optimization guide, monitoring and troubleshooting report performance, query folding, data
+reduction and auto date/time; four on incremental refresh, its overview, its configuration, its XMLA endpoint and its
+troubleshooting; five on Direct Lake and one on V-Order; and the six units of Microsoft's training module on optimizing
+a semantic model, whose index page returned no text. One more, the DAX reference for COLUMNSTATISTICS, was fetched
+while drafting, so that the last card's code would rest on a read page rather than on memory. Eighteen are cited by 21
+anchors, each by its ms.date, and §179 names the eight read and not cited, among them the training unit on aggregations,
+left out because it and the Direct Lake overview disagree about whether Direct Lake takes them. Two pages disagreed in
+a way the topic could use: Microsoft's folding guidance, December 2024, says incremental refresh cannot use a native SQL
+query, and the incremental refresh overview, September 2025, shows one that works, RangeStart and RangeEnd written into
+its own WHERE clause. The card says both, and why each is right: a native query folds nothing written after it.
+
+### What the gates found
+
+The census opened at 0 of 16, six zeros and ten that found other cards. One query was rewritten before the topic
+existed: *detect data changes* returned 90 cards on three ordinary words, and *incremental refresh detect data
+changes* returned none. The drafts were screened against the queries at or near 60 before the splice, as the last wave
+learned to, and this topic had more to avoid than the last: *date* and *time* are on every card, so *group* could not
+appear anywhere, and the Parquet term *row group*, which every Direct Lake page uses, is said as Parquet data and
+segments in the visible text and kept only in the anchors; Microsoft's *Delta log* is not said at all, the storage
+modes topic having said it already. The annotator expanded *VARs*, in a sentence quoting Copilot's prompt, as
+*Value-Added Reseller*; the sentence was reworded to say variables, and the six other expansions were right. The linter
+passed first time.
+
+The first build answered 16 of 16 and moved no query over 60, and it made one recorded verdict stale: *the user says the
+file is gone*, a kind 3 zero whose note says a new topic can hold its four words by chance and has twice, found this one
+at 34. The words were *says* in a card title, *user* in Premium Per User and the user interface thread, *file* in .json
+and Parquet files, and one *gone*; *gone* became *removed*, as the note's two earlier rewordings did, and the query went
+back to zero. *Audit standard 180 days* went from 2 to 3 through an *audit column*, and Microsoft's other name for it, a
+*last-update column*, took it back. The second build left sixty-four older queries one card wider with their answers
+kept, three wider by more as the topic's *Copilot* and *KQL* crossed the relaxation ratio, and four narrower, three of
+them phrases now held by two topics. The first `make check` passed all 45 gates and the browser suites after it; the
+visual suite matched 0 of 2 under Playwright 1.63, the mismatch the forty-second wave traced. A proofreading pass then
+reworded five sentences, and the linter, the build, the gates, the smoke suite and the census ran again: the one gate
+to fail was the plan's page budget row, which the added words had moved by one topic. The page budget's estimate fell
+by nine topics, to ~207.
+
+```
+2 commits · 1 topic, 6 cards · 21 anchors · DP-600 path 36 -> 37 steps · topics 1,690 -> 1,691
+16 census queries, 0 of 16 -> 16 of 16 · census 1,668 of 1,690, 0 unexplained · dated claims 1,302 -> 1,323
+45 gates green · smoke 167 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the hundred-and-seventy-fifth wave, a screen that held
+
+§179's queue, DP-600's fourth gap. *Content ideas* §180 is the table.
+
+### Read first
+
+Twenty-three addresses were fetched before the census: DP-600's study guide, for the gap's six skills in Microsoft's
+words; Power BI's four pages on Desktop projects and its page on editing them outside Power BI Desktop; TMDL's reference
+and TMDL view; the XMLA endpoint, enhanced metadata and the TMSL Refresh command; report templates and data sources;
+three pages on shared semantic models and Build permission; Fabric's impact analysis and lineage and Power BI's
+semantic model impact analysis; two of Microsoft's implementation planning articles; and the composite models page. One
+was a guessed address for a training module, which returned 404. Nineteen of the twenty-two read are cited by 21
+anchors, each by its ms.date, and §180 names the three read and not cited and why. Two pairs of pages disagreed, and the
+newer page won each time with the older one named: whether a TMDL file changed outside Power BI Desktop needs a restart
+or is reloaded by a preview feature, and whether PBIR is a new option beside the default report format or the default
+itself.
+
+### What the gates found
+
+The census opened at 0 of 16, eight zeros and eight that found other cards, among them *build permission* at 59. The
+drafts were screened before the splice against every query at or near 60 and every kind 3 zero a new topic has reached
+by chance, the list the last two waves built: no *group*, no *log* or *logs*, no *already*, no *says* or *gone*, and no
+*audit*. The screen held: the first build answered all 16, moved no query over 60 and made no recorded verdict stale,
+and *build permission* narrowed to 2 when its phrase appeared in a second topic.
+
+What failed was elsewhere. The sixteen census entries were first written with the topic's slug cut short, and the slug
+computed from the spliced title with the linter's own function ran two letters further: a slug is the title's first
+60 characters, and those end in the *th* of *the XMLA Endpoint*. The entries were corrected before the first
+build. The annotator expanded *SQL* inside *SQL Server Management Studio*, as it does wherever the site names the tool,
+and its other expansions were right; the linter passed first time. The first `make check` failed one gate of 45: the
+social card was still drawn from 1,691 topics, and `node tools/gen_og_image.mjs` redrew it. The browser suites passed,
+and the visual suite matched 0 of 2 under Playwright 1.63, the mismatch the forty-second wave traced. A proofreading
+pass then made three changes: a verb that agreed with the wrong noun, a sentence in the fifth card rewritten to say
+what the OneLake catalog lists, and a table cell made exact, *a role below Contributor, or none* where it had said only
+*a lower role*. The build, the linter, the gates, the smoke suite and the census ran again, and all 45 gates passed
+with nothing drifted. The page budget's estimate fell by seven topics, to ~200.
+
+```
+2 commits · 1 topic, 6 cards · 21 anchors · DP-600 path 37 -> 38 steps · topics 1,691 -> 1,692
+16 census queries, 0 of 16 -> 16 of 16 · census 1,684 of 1,706, 0 unexplained · dated claims 1,323 -> 1,344
+45 gates green · smoke 167 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the hundred-and-seventy-sixth wave, and the code the lookup could not find
+
+§180's queue, DP-600's fifth and last gap. *Content ideas* §181 is the table. The owner's report of a missing
+error code came in while the wave's gates were due, and shipped first, as its own commit: *Error codes and
+packaging* §6 is its record.
+
+### Read first
+
+Thirteen pages were fetched before the census: Fabric's pages on views, scalar functions, inline table-valued
+functions, creating scalar user-defined functions, stored procedures, transactions and the T-SQL surface area; the two
+query editors and the two warehouse tutorials that use a stored procedure and the visual query builder; and the two
+OneLake pages, for semantic models and for eventhouses. Learn's search API answered the gap's terms with landing
+pages, study guides and training modules, so the addresses were taken from the warehouse's table of contents. All
+thirteen are cited, by 14 anchors.
+
+For the owner's code, 48 Microsoft pages were fetched and searched, Intune's app installation error reference and 39
+Intune troubleshooting articles among them, and none prints 0x80070001. The row is copied from the two pages that
+print its halves, *System Error Codes (0-499)* and [MS-ERREF]'s HRESULT macro, and its first check from Microsoft's
+pages on the IME logs, read in the same pass.
+
+### What the gates found
+
+The census opened at 0 of 16, six zeros and ten that found other cards, *save as view* at 20. The drafts were
+screened before the splice against every query at or near 60 and every kind 3 zero a new topic has reached by
+chance. This time the word left out was *date*, not *group*. The cards cannot avoid *GROUP BY*, and the link to the
+warehouse topic carries *Time Travel* in its name, so *date time group*, recorded as wide by one at 61, needed only
+*date* to grow. With it went *changed*, *log* and *logs*, *already*, *says*, *gone* and *audit*, and the first draft's
+*says* and *gone* were rewritten before the splice. The first build answered 15 of 16. *Visual query builder* still
+found only other cards, because the topic never said *builder*; Microsoft's tutorial calls the editor that, the card
+says so now, and the query is answered. No query crossed 60 and no recorded verdict went stale.
+
+The owner's code moved one older query, *the policy says one thing and we do another*, a card wider, from the IME
+topic's new *policies*; its answer held. The smoke suite gained the check that guards the code, 167 to 168. It was
+committed on a clean tree, the wave's files stashed while its gates ran, and the census was then run again on top of
+it, so the wave's comparison is the one the commits show: 112 older queries one card wider, two wide ones one
+wider, and five explained shifts, all keeping their answers.
+
+The first `make check` on the wave failed one gate of 45: the spelling check found *cancelled* in the SQL query
+editor card, where the site writes *canceled*. One word changed, the build, the linter and the plan numbers ran
+again, and the gates and the browser suites were run from the start.
+
+```
+3 commits · 1 topic, 6 cards · 14 anchors · DP-600 path 38 -> 39 steps · topics 1,692 -> 1,693
+error codes 156 -> 157 · 4 anchors · smoke 167 -> 168
+16 census queries, 0 of 16 -> 16 of 16 · census 1,700 of 1,722, 0 unexplained · dated claims 1,344 -> 1,362
+45 gates green · smoke 168 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the codes the pages named, and three meanings that were wrong
+
+The owner's 0x80070001 raised a question: was it the only code the lookup could not find? It was not. *Error codes and
+packaging* §7 is the table. The hundred-and-seventy-sixth wave was committed and pushed first, its gates green on the
+rerun.
+
+### Read first
+
+Twenty-one Microsoft pages were fetched or read again before a row or a word changed. Fifteen are cited, by 18 anchors: the two System
+Error Codes pages; WinINet's error messages; the Windows Update code list, the common Windows Update errors and the
+WSUS maintenance guide; the MDM registration values; Autopilot's known issues; Intune's Windows enrollment
+troubleshooter; the Install Application step's troubleshooter; Configuration Manager's application error reference and
+client installation properties; the OpenSSH features troubleshooter; Configuration Manager's 2403 client fix; and,
+for the IME card, Intune's app installation error reference and network endpoints. Learn's search answered five codes
+with reference pages and four only with Q&A threads. Two of the four were found again by their symbolic names, and
+two, 0x87D00227 and 0x80220014, have no reference page. The Windows errors went straight to the pages that own them.
+
+### What the gates found
+
+The new gate's first run came before the rows and after the corrections, and it named exactly the twelve codes the
+rows were for. `node --check` caught one clash before a browser started: the smoke suite already had a `named`. The
+IME card's first anchor quoted 0x87D1041C's description from the reference's iOS table. The table of other
+installation errors, where the Windows codes and the self-updating MSIs are, says why the code appears there, and its
+wording replaced the iOS one. Its first replacement still called that table Windows's; the heading was read after
+the browser suites had passed, the anchor corrected, and `make check` and the smoke suite run again on that build.
+
+The record was checked against the threads, too. Its first draft said Learn's search finds 0x80220014 on no page,
+not even a Q&A thread. The two threads that search returned were fetched, and both name it, one beside an OEM image
+and one beside WinPE's network start. Neither says anything about a variable, so the row's removal stands, and the
+sentence says what the threads do say.
+
+The census held at 1,700 of 1,722, with four queries one card wider, each traced to a word the edits added.
+
+```
+1 commit · 7 topics · 18 anchors · error codes 157 -> 169, sources 4 -> 11 · 3 meanings and 1 exit-code list corrected, 2 rows removed
+gates 45 -> 47 · smoke 168 -> 169 · census 1,700 of 1,722, 0 unexplained · dated claims 1,362 -> 1,380
+47 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the hundred-and-seventy-seventh wave, the analyst who reads the model
+
+§181's queue. *Content ideas* §182 is the table. The error-code pass was committed and pushed first, its gates and
+smoke suite green on the rerun.
+
+### Read first
+
+PL-300's study guide, fetched again: skills measured as of 20 April 2026, last updated 30 October 2026, its skills
+word for word as in the hundred-and-fifty-third wave's copy. The path maps its four skill areas onto 26 existing
+topics, nine of them in `cloud`, eight in `data`, four in `cs`, two in `m365` and one each in `script`, `ai` and
+`web`, and names seven gaps.
+
+### What the gates found
+
+A path wave adds no census queries, and the census stayed at 1,700 of 1,722. The paths gate counted 136 paths and
+2,911 steps, and every hand-written topic is still on one. Before the blurb named a gap, the site's visible text was
+searched for 62 of the guide's terms. The first count found 25 absent, and it was wrong by four: *time intelligence*
+matched four topics, and all four were *Real-Time Intelligence*; *mobile layout* matched *for mobile* elsewhere,
+*personalized visuals* matched other kinds of personalization, and *page navigation* matched a browser's shortcuts.
+With each pattern narrowed to the guide's feature, 29 are absent. Each claim the blurb makes about a step was checked
+against that step. Row-level security, sensitivity labels and accessibility are read only in general terms, and the
+blurb says so and counts their Power BI forms among the gaps. The page budget's estimate fell by one topic, to
+~188, from the path alone.
+
+```
+2 commits · 1 path, 26 steps · 7 gaps named · paths 135 -> 136, steps 2,885 -> 2,911 · topics 1,693
+census 1,700 of 1,722, 0 unexplained
+47 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the hundred-and-seventy-eighth wave, and a cap that had stopped counting
+
+§182's queue, PL-300's first gap. *Content ideas* §183 is the table.
+
+### Read first
+
+Twenty-six pages were fetched before the census: Power Query's pages on privacy levels, the Data Privacy Firewall,
+authentication, parameters, the data profiling tools, dealing with errors and M's error handling, data types,
+unpivoting, pivoting, transposing, grouping, parsing JSON and XML, the Queries pane, multiple queries, merges,
+appends, duplicate values and the editor itself; and Power BI's pages on the query overview, common query tasks,
+data types, data sources, firewall partitions, parameters in the service and data reduction for Import models.
+Twenty-three are cited, one anchor each.
+
+### The order that slipped
+
+The plan's order is census queries before the draft. This wave's draft was written while the path wave's gates ran,
+and the sixteen queries were added after it, while it sat in the scratchpad and before the splice. The queries
+still measured a site without the topic, 0 of 16, but they were written by someone who had read the draft, which is
+what the order exists to prevent, and the draft was not screened against the queries at or near the line before the
+splice. The first build's census did that work instead. The next wave writes its queries first.
+
+### What the gates found
+
+The census opened at 0 of 16, five zeros and eleven that found other cards, *reference vs duplicate query* at 25.
+The first build answered 15 of 16: *disable load staging query* found nothing, because the card said *disabling* and
+the search does not stem. The card now quotes the heading Microsoft's data reduction guidance gives that advice under,
+*Disable Power Query query load*, and the query is answered; the first rewording broke the sentence around its link,
+and was fixed before the build. *Date time group*, recorded as wide by one at 61, went to 62, through the topic's
+Date/Time type and Group by command, and its note says wide by two. *Fabric mirroring* narrowed from 7 cards to 5
+and kept its answer. Sixty-eight older queries found the topic as one more card and kept theirs.
+
+Before the build, the linter found a `>` inside a fact comment, now in words, and the spelling check found *grey* in
+the profiling card's prose and table, now *gray*.
+
+The first full run failed two checks. `make check` stopped at the plan's numbers, whose rows were not yet written.
+The search suite failed one of 59, *how do i find a file* at 170 against a ceiling of 169, and §183 tells the rest:
+the page's widening cap was a constant that called itself a share, it now tracks the corpus, and the ceiling is 11%,
+committed on its own. The census was run on both sides of that change and did not move. The gates and the browser
+suites were then run again from the start.
+
+```
+3 commits · 1 topic, 7 cards · 23 anchors · PL-300 path 26 -> 27 steps · topics 1,693 -> 1,694
+16 census queries, 0 of 16 -> 16 of 16 · census 1,716 of 1,738, 0 unexplained · dated claims 1,380 -> 1,403
+search cap 184 -> 203, a share of the live corpus · find-a-file ceiling 10% -> 11%
+47 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the hundred-and-seventy-ninth wave, and the screen written down
+
+§183's queue, PL-300's second gap. *Content ideas* §184 is the table.
+
+### Read first
+
+Thirty-seven pages were read: thirty-five before the census queries were run, from the tables of contents of Power
+BI's documentation, its guidance and the DAX reference — date tables, auto date/time, time intelligence, quick
+measures and Copilot's suggestions, sort by column, data categories, format strings, aggregates, measures, Modeling
+view, Model explorer, the Field list and Table view, and twenty DAX function pages — and the two units of the
+training module on DAX time intelligence after it. Thirty are cited.
+
+### The order, kept
+
+The sixteen queries were written before the draft and measured a site without the topic, 0 of 16. The draft was
+then screened before the splice, by a script rather than by eye, because the wave before showed that a step done by
+eye can be skipped without anything noticing. The script flagged three queries beside the topic's own *week to
+date*; the draft was changed until only *week to date* remained, and then spliced.
+
+### What the gates found
+
+The linter, the build and the first census found nothing to fix: all 16 answered, nothing over 60, no recorded
+verdict stale, the twelve wide queries unmoved. Three queries narrowed through *dataflow* crossing `NARROW`, which
+the page itself confirmed, before and after. `make check` passed its 47 gates on the first full run, and every
+browser suite passed.
+
+Reading the work back for this record found two things the gates could not. The topic said *VAR (Value-Added
+Reseller).S*, an acronym expansion inside a DAX function's name, and two older topics had the same shape; the
+annotator now passes over a dotted name, committed on its own before the wave's content, with the wave's files set
+aside and then restored and rebuilt. And the record's own explanation of one flag, *port* inside *report*, was
+wrong: the search matches a four-letter word whole, and the flag was right only because the search also tries
+*ports*, which is inside *reports*. Checking that in the page turned the scratch script into `tools/screen_draft.py`,
+which reads `SHORT_TERM` and `WIDE_STOP` from `script.js` and is gated by its self-test. The census, `make check` and every browser
+suite were run again on the final build, and `make check` once more with the screen's gate, 48.
+
+```
+4 commits · 1 topic, 7 cards · 31 anchors · PL-300 path 27 -> 28 steps · topics 1,694 -> 1,695
+16 census queries, 0 of 16 -> 16 of 16 · census 1,732 of 1,754, 0 unexplained · dated claims 1,403 -> 1,434
+expansions inside a dotted name 3 -> 0 · pre-splice screen committed as tools/screen_draft.py · gates 47 -> 48
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
