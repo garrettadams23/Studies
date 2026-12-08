@@ -2464,6 +2464,90 @@ the choice between lift and shift, lift-shift-migrate and lift-shift-migrate to 
 This file is 7,917 lines after this record, 83 short of the line where the fifth risk reopens, and a content wave's
 record runs to about 125, so the next wave archives first.
 
+## 192. What shipped — the hundred-and-eighty-seventh wave, planning the SAP landscape
+
+Recorded below as *Session — the hundred-and-eighty-seventh wave, and the names Learn doesn't define*. §191's queue:
+AZ-120's first gap, as a new `cloud` topic placed after *Azure Migration* and before *Azure Monitor &amp; KQL*: *SAP on
+Azure Planning — SAPS Sizing, the SAP Notes That Gate Support, Supported Scenarios, vCPU Quotas, Licensing &amp;
+Support, and the Migration Choice*. Its nine cards follow the nine skills under *Identify requirements for target
+infrastructure*, from *Estimate target sizing for SAP workloads* to *Choose an appropriate SAP workload migration
+strategy and tools*, with a card on what an SAP system is ahead of them, because the rule that a system's tiers stay on
+one side decides half of what follows, and one card each for the migration methods and the order a landscape moves in.
+Its badge, *Azure • SAP*, is new, and the six gaps still open will share it.
+
+| Card | What it says | Read on |
+|---|---|---|
+| An SAP system on Azure | Component, environment, landscape and system; the database and application layers that can't straddle on-premises and Azure; x86-64 only, and the four operating systems a system on AIX, HP-UX, Solaris or a mainframe moves to; compliance and resource organization before any VM | *Plan and implement an SAP deployment on Azure*; *What SAP software is supported on Azure* |
+| SAP Notes that gate support | The four elements of a certified configuration; SAP Note 1928533 and its second table; the Product Availability Matrix; the HANA Hardware Directory and SAP Note 2235581; Oracle under 2039619; 2015553's support prerequisites; 1380654's general ones; a configuration supported on-premises isn't thereby supported on Azure | *What SAP software is supported on Azure*; *Explore general prerequisites for SAP support in public cloud environments* and *Explore the project preparation and planning phase*, two training units; the supported-scenarios page |
+| Sizing in SAPS | SAPS and SAP Note 1928533; memory and CPU, DBMS and application SAPS; benchmarks, SAP Quicksizer, EarlyWatch and DBMS reports; I/O throughput, IOPS and a proof of concept; the database VM before the rest; the summary; theoretical maxima, no over-provisioning, regions | The planning guide; *SAP workload planning and deployment checklist*; the planning-phase unit |
+| Supported scenarios | 2-tier, with HANA nonproduction only; 3-tier, recommended for production; several DBMS or dialog instances per VM; Pacemaker and Windows Server Failover Clustering only; no shared-disk database clusters but MaxDB; the latency between tiers that ends support; Site Recovery and the DBMS layer; Azure VMware Solution; Active Directory against Entra ID | *SAP workload on Azure virtual machine supported scenarios*; the planning-phase unit |
+| Deployment options | Azure VMs, SAP Cloud Appliance Library and RISE with SAP; HANA Large Instances in sunset; production HANA on Certified IaaS Platforms; deployment tools and automation; generation 2; images; a dedicated host; the Azure Extension for SAP | *Identify deployment options for SAP solutions on Azure*, a training unit; the planning guide; the planning-phase unit |
+| Subscriptions and quotas | Total Regional vCPUs and family quotas, standard and spot; deallocated VMs still counting; where usage shows; My quotas and New Quota Request, the Contributor it needs and the regional rise that follows; non-adjustable quotas; quota against capacity and the capacity reservation; reserved instances holding quota; the checklist's core quotas | *Check vCPU quotas*; *Increase VM-family vCPU quotas*; the planning-phase unit |
+| Licensing, cost and support | SAP Note 1380654's licenses; Azure's pricing models and regional prices; the Pricing and TCO calculators; SAP Note 2015553's support contract, Professional Direct and Premier Support; Linux distribution support; the BC-OP components; the TAM contact and the extension | *Explore licensing, pricing, and support of Azure for SAP workloads* and *Price Azure Virtual Machine-based solutions*, two training units; the planning guide; the planning-phase unit |
+| Migration methods | The study guide's three names read as a homogeneous copy, a heterogeneous copy and DMO; classical migration with SWPM; DMO of SUM and its fallback; DMO with system move and its 2 transfer modes; the 2-step path; downtime-optimized DMO and near-zero downtime | Five units of *Explore migration options for SAP on Azure*; *Explore very large database migration*, a training unit |
+| Migration order and the data path | Horizontal and vertical strategies; coupled systems; the production ERP system last; new infrastructure and database tools over VM replication; scaling up; the internet, ExpressRoute and TCP streams; azcopy; 20 TB and 2 TB an hour; DMO's week of uptime processing | *Analyze strategies for migrating SAP systems to Microsoft Azure* and *Analyze the SAP database migration option methodology*, two training units; the planning guide; the checklist; the VLDB unit |
+
+**Twenty-three pages read, eighteen cited.** Eight documentation pages and fifteen training units were read before the
+census, and all came back with their text. Four unit addresses built from the catalog's unit identifiers came back 404,
+because a unit's address isn't its identifier; the module pages gave the real ones. 32 anchors cite 18 pages, each by its
+ms.date: the planning-phase unit six times, the planning guide five times, five pages twice each and eleven once. Read
+and not cited: *Use Azure to host and run SAP workload scenarios*, whose facts the planning guide states; *SAP
+certifications and configurations on Microsoft Azure*, which lists the certified products and adds nothing a card
+needs; the unit on migrating to S/4HANA from SAP Business Suite; the unit on VMs supported for SAP products, which the
+supported-software page covers; and the unit on terms for SAP deployments on Azure. The oldest anchor date is the
+supported-scenarios page's ms.date, January 2022, cited twice, on a page whose own footer says it was last updated in
+June 2026; the anchors keep the ms.date, as every anchor before them did.
+
+**The names Learn doesn't define.** The study guide asks for a choice between *lift and shift*, *lift-shift-migrate*
+and *lift-shift-migrate to HANA*. None of the Learn pages read uses the last two names, Learn's search found no page
+that does, and the training catalog's summaries don't either. The topic says so, and reads the three as the methods
+the pages do describe, sorted by what changes on the way: a homogeneous copy, where the DBMS and the endian order stay
+the same; a heterogeneous one, where the DBMS or the operating system changes; and DMO, which lands on SAP HANA. That
+is the site's reading, said as one, and the table under it is headed *Study guide's name* for that reason.
+
+**Where Learn disagrees with itself.** Three places. *Lift and shift*: the classical-migration unit calls the
+heterogeneous classical migration a *two-step* or *lift and shift* migration, while the two-step unit's lift and shift
+is a homogeneous copy that DMO follows; the topic says the training is loose with the label and tells the reader to read
+what changes. *The network path*: the one-step DMO unit calls ExpressRoute highly recommended, while the planning guide
+and the checklist call the internet the quickest path for many copies and warn that ExpressRoute or a VPN can
+bottleneck, and the VLDB unit says azcopy over the internet is typically faster than ExpressRoute; the topic follows
+the two newer pages. *Multi-SID central services*: the planning-phase unit says SAP Central Services multi-SID
+clusters aren't supported on Linux, and the supported-scenarios page says a SUSE Pacemaker multi-SID cluster is; the
+topic leaves multi-SID to the high availability gap, where it belongs, and *SID* would have been expanded as
+*Security Identifier* in any case.
+
+**What the two screens found.** A scan for the words earlier waves had to take out found *already*, *time* and
+*downtimes*, which carries *times*, before either screen ran, and they came out. `tools/screen_draft.py` then flagged
+*how long to keep logs*, at exactly 60 cards, which the draft would have pushed to 61: its *long* was matched through
+*alongside*, which holds *longs*, the plural the search tries for a four-letter word it otherwise matches whole. Both
+*alongside*s went. It also listed *how does a vpn actually work* at 54, through *frameworks*, which went, and three
+queries already past 60, of which *the database is slow* lost the draft's *slow*. The draft screen answered all 26 and
+found 54 older queries taking the draft as one card more, with nothing narrowed, widened, traded or pushed past 60.
+After it, two sentences were corrected for accuracy, not for search: a 3-tier configuration *supported for every
+combination*, which the page says of each DBMS on the operating systems it names, not of every pairing, and a
+*because* linking Site Recovery's missing validation to database consistency, two sentences the planning guide keeps
+apart. The rewording took *item pairing*, through *pairing*, off the topic, and the census after the build moved the
+26 and 53 older queries that found the topic as one more card, and nothing else.
+
+**What the checks added.** `check_volatility.py` counted the topic as a fourth vendor-console candidate, for naming
+the Azure portal with no dated span. The portal's quota pages are the claim that will age, so two spans date the
+*Usage + quotas* page and the *My quotas* path, and the candidates are back to the three recorded as false positives.
+
+**Links and the path.** Twelve links both ways: *Azure Migration*, for the Cloud Adoption Framework's strategies and
+Azure Catalyst; *Azure Compute &amp; Storage*, for the VM families; *Quotas &amp; Service Limits*, for quotas as an
+outage that isn't a failure; *Landing Zones* and *Azure Hierarchy, RBAC Scopes &amp; Policy*, for the subscription and
+management group design the planning starts with; *SQL Server HA/DR on Azure* and *Failover Clustering*, for the
+database replication and the cluster frameworks support allows; *Azure ExpressRoute*, for the private circuit the data
+path weighs against the internet; *Commitment Discounts* and *Cloud Cost Control*, for the reservation, savings plan
+and budget behind the pricing models; *Storage Performance*, for IOPS against throughput; and *Cloud Fundamentals*,
+for regions and the shared responsibility model SAP Note 1380654 names. The AZ-120 path grows from 29 steps to 30, the
+topic first, ahead of *Azure Migration*, in the first skill area, and its blurb says the first gap is filled.
+
+**The queue.** AZ-120's second gap: the Azure environment around SAP and RISE with SAP — authorization, access
+control and Azure Policy for SAP, authentication and single sign-on for SAP and its SaaS applications, the management
+hierarchy and landing zones for SAP, and networking, compute, storage, data archiving, identity and security that
+connect a RISE landscape — read on Microsoft Learn first. This file is 3,354 lines after this record.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -3217,5 +3301,54 @@ estimate fell by one topic, to ~128, from the path alone.
 ```
 2 commits · 1 path, 29 steps · 7 gaps named · paths 136 -> 137, steps 2,919 -> 2,948 · topics 1,701
 census 1,846 of 1,868, 0 unexplained
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the hundred-and-eighty-seventh wave, and the names Learn doesn't define
+
+§191's queue: AZ-120's first gap. *Content ideas* §192 is the table.
+
+### The archive, before the wave
+
+§191 left this file at 7,917 lines, 83 short of the fifth risk's 8,000, with seven records left to move, so the wave
+began with the move the register's eighth firing had named: the *What shipped* sections §9 to §184, every one of them
+closed, went whole to the end of `plan-archive.md`, under *Content ideas, continued*, in their own commit. The file fell
+to 3,221 lines, and at about 125 lines a content wave the next archive is some thirty-eight waves away.
+
+### Read first
+
+Twenty-three pages on Microsoft Learn, fetched before the census queries were written: eight documentation pages, the
+SAP planning guide, its supported-scenarios page, the planning and deployment checklist, the supported-software page,
+the certifications page, *Use Azure to host and run SAP workload scenarios*, and the two pages on checking and
+raising vCPU quotas; and fifteen units of six training modules from AZ-120's learning paths, found through Learn's
+catalog: seven of *Explore migration options for SAP on Azure*, two on licensing, pricing and support, three on
+SAP-certified configurations, and one each on the checklist's planning phase, SAP terms and very large database
+migration. The study guide's nine skills under *Identify requirements for target infrastructure* were read again from
+the hundred-and-eighty-sixth wave's copy, and they are the cards. All twenty-three came back with their text; eighteen
+are cited.
+
+### The order, kept
+
+The twenty-six queries were written before the draft, from the study guide's words and the pages', and measured a site
+without the topic, 0 of 26: twenty-one zeros and five that found other cards. The draft was scanned for the words
+earlier waves had to take out, screened by the word screen, fixed, screened again by the draft screen, and corrected
+twice for accuracy before the splice.
+
+### What the gates found
+
+The linter passed the splice on its first run, and the annotator added fourteen expansions, among them *RDBMS*, *TCO*
+and *SKU*; the topic was written without *PAM*, *CAL*, *SID* and *ECC*, which the dictionary would have expanded as
+Privileged Access Management, Client Access License, Security Identifier and Elliptic Curve Cryptography, and *SAP*
+itself is annotated only in `military`. The census after the build answered all 26, put nothing over 60, and moved 53
+older queries that found the topic as one more card, and nothing else. `check_volatility.py` counted the topic as a
+fourth console candidate, and two dated spans on the portal's quota pages put it back to three. The social card and the
+plan's measured-state rows were brought up to date before `make check` ran, and it passed. The topic and its links and
+path step cost the page 51,164 bytes, so the 0.79 MB left holds about 16 topics like it, and the page budget's estimate
+fell from ~128 to ~120.
+
+```
+3 commits · 1 archive move, 3,221 lines · 1 topic, 9 cards · 32 anchors, 2 spans · AZ-120 path 29 -> 30 steps, 1 of 7 gaps filled
+26 census queries, 0 of 26 -> 26 of 26 · census 1,872 of 1,894, 0 unexplained · dated claims 1,601 -> 1,635 · topics 1,701 -> 1,702
+word screen: 1 query at 60 kept from 61, 3 incidental words out; draft screen: 54 predicted, 53 measured after 2 accuracy fixes
 48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
