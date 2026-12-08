@@ -179,6 +179,8 @@
  *   node tools/query_probe.mjs --zero       # only the ones that found nothing
  *   node tools/query_probe.mjs --reader "service desk"
  *   node tools/query_probe.mjs --self-test   # the staleness check, on fixtures
+ *   node tools/query_probe.mjs --draft cloud draft.html   # what a topic not yet
+ *                                                         # spliced would move
  */
 
 import { existsSync, readFileSync } from "fs";
@@ -241,6 +243,9 @@ const ONLY_ZERO = args.includes("--zero");
 const CHECK_PLAN = args.includes("--check-plan");
 const READER_ARG = args.includes("--reader");
 const READER = args.includes("--reader") ? args[args.indexOf("--reader") + 1] : "";
+// The draft screen at the end of this file, in place of the census.
+const DRAFT_AT = args.indexOf("--draft");
+const DRAFT = DRAFT_AT >= 0 ? args.slice(DRAFT_AT + 1, DRAFT_AT + 3) : null;
 
 // Grouped by who is asking, because that is how the gaps cluster. A query that
 // has been investigated and left alone deliberately carries `keep`, naming which
@@ -2682,6 +2687,41 @@ function staleReason(keep, hits, want) {
   return null;
 }
 
+// The census's mark for one row: what the reader got, and whether a note says
+// it was meant. One definition, because the draft screen compares two of them.
+function markFor(hits, keep, want) {
+  const missed = Boolean(want) && hits.length > 0 && !hits.includes(want);
+  return !hits.length ? (keep ? "kept" : "ZERO")
+       : missed ? (keep ? "kept" : "MISS")
+       : hits.length > WIDE ? (keep ? "wide" : "WIDE") : "ok";
+}
+
+/**
+ * How one query moved between two runs of the search, card by card.
+ *
+ * Compared as sets, because a count that holds can hide a card traded for
+ * another. The first kind that applies names the move, and the order is the
+ * point: a recorded verdict the move makes false, a wanted card lost and the
+ * line crossed come before the answers a new topic is written to give, and the
+ * draft found as one card more, which is most of what any topic does to the
+ * census, comes last, to be counted rather than read.
+ */
+function moveOf(before, after, keep, want, draftId) {
+  const was = new Set(before), now = new Set(after);
+  const added = after.filter(h => !was.has(h));
+  const removed = before.filter(h => !now.has(h));
+  if (!added.length && !removed.length) return null;
+  if (!staleReason(keep, before, want) && staleReason(keep, after, want)) return "stale";
+  if (want && was.has(want) && !now.has(want)) return "lost";
+  if (before.length <= WIDE && after.length > WIDE) return "crossed";
+  const from = markFor(before, keep, want), to = markFor(after, keep, want);
+  if ((from === "ZERO" || from === "MISS") && to === "ok") return "answered";
+  if (to === "MISS" && from !== "MISS") return "misled";
+  if (after.length < before.length) return "narrowed";
+  if (!removed.length && added.length === 1 && added[0] === draftId) return "one more";
+  return after.length > before.length ? "widened" : "traded";
+}
+
 /**
  * The plan row that quotes this census, checked against what it just counted.
  *
@@ -2814,14 +2854,47 @@ if (args.includes("--self-test")) {
     ["the zeros sentence is read where it stands, not found elsewhere", () => headlineDrift("**5 of 6**, reaching 21 cards. Of the **22** zeros and **1** wrong-card, all", 5, 6, 0, 21, 1).length === 1],
     ["…and passes when it says what the run counts", () => headlineDrift("**5 of 6**. Of the **21** zeros and **1** wrong-card, all", 5, 6, 0, 21, 1).length === 0],
   ];
-  for (const [name, fn] of G) {
+  // The draft screen's two decisions, the mark it shares with the census and
+  // the kind of move, whose order is what makes the list readable: each kind
+  // that outranks another has a fixture where both apply.
+  const cards = n => [...Array(n).keys()].map(i => `d/t${i}`);
+  const H = [
+    ["a zero is ZERO, and kept when a note says so",
+     () => markFor([], "", "") === "ZERO" && markFor([], "kind 3", "") === "kept"],
+    ["cards without the wanted one are a MISS", () => markFor(["a/b"], "", "x/y") === "MISS"],
+    ["more than the line is WIDE, and wide when a note says so",
+     () => markFor(cards(WIDE + 1), "", "") === "WIDE" && markFor(cards(WIDE + 1), "inherent", "") === "wide"],
+    ["the wanted card inside the line is ok", () => markFor(["x/y", "a/b"], "", "x/y") === "ok"],
+    ["the same cards in another order are no move",
+     () => moveOf(["a/b", "c/d"], ["c/d", "a/b"], "", "", "z/new") === null],
+    ["the draft as one card more is counted, not listed",
+     () => moveOf(["a/b"], ["a/b", "z/new"], "", "", "z/new") === "one more"],
+    ["a zero the draft answers is answered", () => moveOf([], ["z/new"], "", "z/new", "z/new") === "answered"],
+    ["…and a miss it answers", () => moveOf(["a/b"], ["a/b", "z/new"], "", "z/new", "z/new") === "answered"],
+    ["fewer cards is narrowed", () => moveOf(cards(10), cards(7), "", "", "z/new") === "narrowed"],
+    ["more cards than the draft is widened", () => moveOf(cards(11), cards(56), "", "", "z/new") === "widened"],
+    ["the same count with a card traded is traded", () => moveOf(["a/b"], ["c/d"], "", "", "z/new") === "traded"],
+    ["over the line is crossed, before widened", () => moveOf(cards(60), cards(61), "", "", "z/new") === "crossed"],
+    ["the wanted card gone is lost, before narrowed",
+     () => moveOf(["x/y", "a/b"], ["a/b"], "", "x/y", "z/new") === "lost"],
+    ["a recorded zero the draft answers makes its note stale, before answered",
+     () => moveOf([], ["z/new"], "kind 3, still zero", "", "z/new") === "stale"],
+    ["a zero answered with the wrong card is misled, before widened",
+     () => moveOf([], ["z/new"], "", "x/y", "z/new") === "misled"],
+  ];
+  for (const [name, fn] of [...G, ...H]) {
     let got;
     try { got = fn(); } catch (e) { got = `threw ${e.message}`; }
     if (got !== true) { bad++; console.log(`FAIL : ${name} — got ${got}`); }
   }
 
-  console.log(`query_probe self-test: ${F.length + G.length} fixtures, ${bad} failure(s).`);
+  console.log(`query_probe self-test: ${F.length + G.length + H.length} fixtures, ${bad} failure(s).`);
   process.exit(bad ? 1 : 0);
+}
+
+if (DRAFT && (DRAFT.length < 2 || !existsSync(DRAFT[1]))) {
+  console.error("usage: node tools/query_probe.mjs --draft DOMAIN DRAFT.html");
+  process.exit(2);
 }
 
 requireBuiltPage();
@@ -2904,6 +2977,95 @@ const wordsFor = (q, want) => page.evaluate(([query, wanted]) => {
   };
 }, [q, want || ""]);
 
+// ── the draft screen ────────────────────────────────────────────────────────
+/**
+ * What a topic not yet spliced would move, measured by the search itself.
+ *
+ * `screen_draft.py` reads a draft for the words of the queries at the edge, by
+ * the search's matching rules, and a query can move without being at the edge
+ * or having its words in the draft. The hundred-and-eightieth wave showed how:
+ * *blast radius incident graph* went from 11 cards to 56 and *azure firewall
+ * premium idps* from 1 to 10, though neither was near the line, wide or a zero
+ * and the draft held neither query. Both moved through the relaxation stage,
+ * which drops a query's commonest word by how many topics hold it, and one more
+ * topic holding *graph* or *premium* was enough. The census after the build
+ * found them, on a page already built, and they were fixed in a spliced topic.
+ *
+ * Restating the relaxation in Python would repeat the mistake the screen's
+ * first version made with the matching rules: a copy, looser than the page. So
+ * this runs the page. It searches every census query on the page as built,
+ * puts the draft into its domain's deferred block as the build would — with the
+ * id `assign_topic_ids()` would stamp and one more topic in the count the
+ * widening cap is a share of — and searches every query again. It prints the
+ * difference card by card, with the line the page shows before and after,
+ * which names the words the search kept.
+ *
+ * Not the build: the draft is read as written. The annotator's expansions
+ * would not reach the index, which strips them, and a topic's related links and
+ * path steps are not in the index at all. A screen, not the census.
+ */
+if (DRAFT) {
+  const [domain, file] = DRAFT;
+  const rows = READERS.flatMap(([reader, qs]) =>
+    qs.map(([q, keep, want]) => ({ reader, q, keep, want })));
+  for (const r of rows) r.before = await hitsFor(r.q);
+  const put = await page.evaluate(([dom, html]) => {
+    const src = domainSection(dom)?.querySelector("script.domain-src");
+    if (!src) return { error: `the page has no domain called ${JSON.stringify(dom)}` };
+    const at = html.indexOf(TOPIC_OPEN);
+    if (at < 0) return { error: "the draft holds no topic" };
+    if (html.indexOf(TOPIC_OPEN, at + TOPIC_OPEN.length) >= 0)
+      return { error: "the draft holds more than one topic; screen one at a time" };
+    const label = plainLabel(firstInner(html, RE_TOPIC_NAME));
+    if (!label) return { error: "the draft's topic has no topic-name to take an id from" };
+    const base = slugify(label);
+    const taken = new Set(Object.values(topicIndex()).flat());
+    let id = base;
+    for (let n = 2; taken.has(id); n++) id = `${base}-${n}`;
+    const cut = at + TOPIC_OPEN.length;
+    src.textContent += "\n" + html.slice(0, cut) + ` id="${id}"` + html.slice(cut);
+    topicIndex()[dom] = [...(topicIndex()[dom] || []), id];
+    _domainTopics.delete(dom);
+    return { id: `${dom}/${id}` };
+  }, [domain, readFileSync(file, "utf-8")]);
+  if (put.error) {
+    console.error(`error: ${put.error}`);
+    await browser.close();
+    process.exit(2);
+  }
+  for (const r of rows) r.after = await hitsFor(r.q);
+  await browser.close();
+
+  const LISTED = ["stale", "lost", "crossed", "misled", "widened", "traded", "narrowed", "answered"];
+  const kinds = new Map([...LISTED, "one more"].map(k => [k, []]));
+  for (const r of rows) {
+    const kind = moveOf(r.before.hits, r.after.hits, r.keep, r.want, put.id);
+    if (kind) kinds.get(kind).push(r);
+  }
+  console.log(`The draft, read as ${put.id}, against the page as built:\n`);
+  for (const kind of LISTED) {
+    for (const r of kinds.get(kind)) {
+      console.log(`  ${kind.padEnd(8)}  ${JSON.stringify(r.q).padEnd(40)} ` +
+                  `${String(r.before.hits.length).padStart(3)} -> ${String(r.after.hits.length).padEnd(3)}` +
+                  `  (${r.reader})`);
+      if (kind === "stale") console.log(`            ${staleReason(r.keep, r.after.hits, r.want)}`);
+      if (kind !== "answered") {
+        console.log(`            before: ${r.before.note.slice(0, 100)}`);
+        console.log(`            after:  ${r.after.note.slice(0, 100)}`);
+      }
+    }
+  }
+  const n = k => kinds.get(k).length;
+  const moved = [...kinds.values()].reduce((sum, v) => sum + v.length, 0);
+  console.log(`\n${rows.length} quer(ies) · ${moved} moved: ${n("answered")} answered · ` +
+              `${n("one more")} found the draft as one card more · ${n("narrowed")} narrowed · ` +
+              `${n("widened")} widened · ${n("traded")} traded a card · ${n("crossed")} crossed ${WIDE} · ` +
+              `${n("lost")} lost their card · ${n("misled")} answered with the wrong card · ` +
+              `${n("stale")} made a recorded verdict stale.`);
+  console.log("\nA screen, not the census: the census after the build is still the test.");
+  process.exit(0);
+}
+
 let total = 0, zeros = 0, explained = 0, wide = 0, wrong = 0;
 const unexplained = [];
 
@@ -2955,9 +3117,7 @@ for (const [reader, queries] of READERS) {
   if (!show.length) continue;
   console.log(`\n${reader}\n`);
   for (const [q, hits, keep, missed, want, absent] of show) {
-    const mark = !hits.length ? (keep ? "kept" : "ZERO")
-               : missed       ? (keep ? "kept" : "MISS")
-               : hits.length > WIDE ? (keep ? "wide" : "WIDE") : "ok  ";
+    const mark = markFor(hits, keep, want).padEnd(4);
     const tail = missed ? (keep || `wanted ${want}`)
                : hits.length > WIDE ? (keep || "a tenth of the site — investigate")
                : hits.length ? hits[0]

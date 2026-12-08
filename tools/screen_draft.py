@@ -45,9 +45,25 @@ be wrong in: on the hundred-and-seventy-eighth wave's topic the first version
 flagged seven queries, four of which that topic had grown and three it had not.
 The census after the build is still the test.
 
+## What it cannot see, and the screen that can
+
+A query that moves without its words in the draft. The hundred-and-eightieth
+wave's draft held neither *blast radius incident graph* nor *azure firewall
+premium idps*, and the first build moved them from 11 cards to 56 and from 1 to
+10: the relaxation drops a query's commonest word by how many topics hold it,
+and the draft was one more topic holding *graph* and *premium*. This file asks
+whether the draft holds a query; that is a question of counts.
+
+`query_probe.mjs --draft DOMAIN draft.html` answers it without restating a rule:
+it runs the page's own search on every census query, puts the draft into the
+built page as the build would, runs every query again, and lists every query
+that moved, card by card. Run this file first, because it is fast and names the
+word; run that one second, because it is the search.
+
 Usage:
     node tools/query_probe.mjs > census-before.txt      # before the splice
     python3 tools/screen_draft.py census-before.txt draft.html
+    node tools/query_probe.mjs --draft cloud draft.html  # every query, on the page
     python3 tools/screen_draft.py --self-test
 """
 

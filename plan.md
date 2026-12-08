@@ -125,6 +125,14 @@ appended — the headings are stable, the numbers are a hint.
 15  PUSH       git push -u origin <branch>
 ```
 
+**A new topic's loop has grown three steps since this was written, and their order is the point.**
+Its census queries go into `tools/query_probe.mjs` before DRAFT, and run once on the page without
+it, so they measure a site that does not yet answer them. Between DRAFT and SPLICE the draft is
+screened twice: `python3 tools/screen_draft.py census-before.txt draft.html` for the queries at the
+edge whose words it holds, which is fast and names the word, and `node tools/query_probe.mjs --draft
+<domain> draft.html` for every query, on the built page with the draft put in, which is the search
+itself. What either flags is fixed in the draft, and the census after the build is still the test.
+
 ## 2. Ordering constraints that are not preferences
 
 | Must run before | Because |
