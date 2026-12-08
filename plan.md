@@ -2548,6 +2548,91 @@ control and Azure Policy for SAP, authentication and single sign-on for SAP and 
 hierarchy and landing zones for SAP, and networking, compute, storage, data archiving, identity and security that
 connect a RISE landscape — read on Microsoft Learn first. This file is 3,354 lines after this record.
 
+## 193. What shipped — the hundred-and-eighty-eighth wave, the Azure around SAP and RISE
+
+Recorded below as *Session — the hundred-and-eighty-eighth wave, and the word the dictionary carried*. §192's queue:
+AZ-120's second gap, as a new `cloud` topic placed after *SAP on Azure Planning* and before *Azure Monitor &amp; KQL*:
+*SAP on Azure Identity &amp; RISE — Entra SSO for SAP and Its SaaS Apps, RBAC, Azure Policy &amp; Landing Zones, and
+Connecting a RISE Landscape*, under the *Azure • SAP* badge the first gap's topic introduced. Its ten cards follow the
+study guide's second group of skills in two halves. The first six are the Azure environment around any SAP landscape:
+whose subscription the landscape runs in, the landing zone and policy it inherits, the roles that run it, and how users
+sign in to SAP, to SAP GUI with MFA, and to SAP's cloud applications, with provisioning behind them. The last three are
+RISE with SAP: the network into SAP's subscription, the on-premises path, DNS and the internet, and the data, archive
+and security services the customer brings.
+
+| Card | What it says | Read on |
+|---|---|---|
+| Your subscriptions or SAP's | SAP on the organization's own Azure VMs against RISE with SAP in SAP's subscription and tenant; what the customer's side holds; who takes an Azure support case; documenting every interface and its owner; Azure Center for SAP solutions and Azure Monitor for SAP solutions unsupported with RISE | *Integrate Azure with SAP RISE managed workloads*; *Azure identity and security services with SAP RISE* |
+| Landing zones for SAP | Naming, subscriptions, management groups and Azure Policy before deployment planning; the checklist's foundation services; platform and workload landing zones; Platform, Corp, Online, Local, Sandboxes and Decommissioned; no org chart and no workload RBAC at a management group; a dated span on the Cloud Adoption Framework's SAP pages, which open general ones now | The planning guide; the checklist; *What is an Azure landing zone?*; *Management groups*; four Cloud Adoption Framework SAP addresses |
+| Azure Policy and RBAC for SAP | Evaluation, compliance and remediation, inherited from a management group; initiatives and exclusions; a role assignment's principal, definition and scope; the 4 fundamental roles; the 3 built-in roles of Azure Center for SAP solutions and the 2 managed identity roles beside them; identity at every level; segregation of duties, read-only access to the Backup vault and a resource guard | *Explore Azure Policy*, *Explore management groups* and *Explore access management*, three training units; *Azure RBAC for Azure Workload Center for SAP*; *Explore Azure Virtual Machine authentication, authorization, and access control*, a unit; *Secure Azure infrastructure for SAP applications* |
+| Signing in to SAP | SSO and MFA rather than passwords; SAML or OpenID Connect in a browser, SNC with X.509 or Kerberos for SAP GUI, native browsers since the Fiori app ended in 2022; NetWeaver's SAML, its version floor and one instance per tenant, transaction SAML2, the https:// provider name, the metadata, SHA-256 and identity federation; Kerberos SPNEGO's service account, SETSPN, CommonCryptoLib, keytab and SNC name; RISE's SSO table | *Identity management and authentication for SAP*; *Configure SAP NetWeaver for Single sign-on with Microsoft Entra ID*; *Integrate Active Directory with SAP single sign-on (Kerberos-SPNEGO)*, a unit; *Azure identity and security services with SAP RISE* |
+| MFA for SAP GUI and directories | Entra Private Access with the Global Secure Access client, recommended, against SAP's Secure Login Service on BTP; domain controllers on Azure VMs, their sites, read-only controllers and global catalogs; Entra Domain Services and its limits; Linux against Active Directory 3 ways | *Azure identity services with SAP RISE*, *Explore primary scenarios using Active Directory Domain Services and Azure Virtual Machines*, *Discover Microsoft Entra Domain Services* and *Integrate Linux with Active Directory Domain Services*, four units |
+| BTP and SAP's SaaS applications | Cloud Identity Services as the proxy and Entra ID as the leading identity provider; the trust on both sides; SAML started at either end, and OpenID Connect; Identity Federation off by default; who decides whether a token is issued and who decides roles; the 2021 guide's shadow users, assignment turned off and role collections by object ID; a subaccount per identity need; the production IAS tenant; 3 certificates, metadata by import only, and the expiry notice | *Configure SAP Cloud Identity Services for Single sign-on with Microsoft Entra ID*; *Scenario - Using Microsoft Entra ID to secure access to SAP platforms and applications* |
+| Provisioning and SAP Identity Management | SuccessFactors inbound, preferred over its SSO; SAP HCM through Integration Suite; Entra to Cloud Identity Services to the applications; S/4HANA on-premises through Cloud Identity Directory and Cloud Connector; ECC and R/3 through BAPIs; IAG and separation-of-duties checks, in preview; SAP Identity Management's retirement by 2027 | *Manage access to your SAP applications*; *Identity management and authentication for SAP*; *Azure identity and security services with SAP RISE* |
+| Connecting RISE: the network | Cross-tenant peering, preferred, approved by SAP; the same region, and local peering per geography; security groups on both sides; no private endpoints; Firewall as a Service, its tiers, its subnet peering and LogServ; VPN vnet-to-vnet; Virtual WAN | *Connectivity with SAP RISE* |
+| On-premises, DNS and the internet | Remote gateway transit through the customer's hub; one gateway per network; SAP's own on-premises link reaching SAP's network only; phases without temporary VPNs; 2 DNS VMs, a delegated subdomain, zone transfer, and the DNS that can't take one; internet off by default; Cloud Connector on the customer's VMs; Private Link one way from BTP; remote function calls, HTTPS and JDBC or ODBC | *Connectivity with SAP RISE* |
+| Data, archiving and security | The self-hosted integration runtime against the Azure one; the on-premises data gateway; API Management and principal propagation; licensing questions to SAP; SAP ILM Store on Blob Storage and its settings; Sentinel for SAP on the application layer, by agent or agentless; LogServ for the infrastructure and database layers; playbooks; RISE sign-in and its Windows servers outside the customer's domain | *Integrate Azure services with SAP RISE*; *SAP ILM with Microsoft Azure Blob Storage*; *Azure identity and security services with SAP RISE*; *Microsoft Sentinel with SAP RISE* and *Microsoft Sentinel Solution for SAP integration with SAP LogServ add-on*, two units |
+
+**Forty-seven pages read, twenty-seven cited.** Eighteen documentation pages and twenty-nine units of five training
+modules, found through Learn's catalog, were fetched before the census queries, and all came back with their text. 39
+anchors cite 27 pages, each by its ms.date: *Connectivity with SAP RISE* six times, *Azure identity and security services
+with SAP RISE* four, three pages twice each and twenty-two once, two of those the planning guide and the checklist the
+hundred-and-eighty-seventh wave read; one more anchor records where four Cloud Adoption Framework addresses lead now.
+Read and not cited: the five units of *Explore Azure networking for SAP RISE*, which say what *Connectivity with SAP
+RISE* says, and the documentation page is the newer; seven units of *Explore identity services*, four of them exercises
+that walk the tutorials the cards cite; the units on RBAC, organizing resources and security compliance; Azure Bastion
+and just-in-time VM access; the unit on Azure Monitor with RISE; the Fiori tutorial; the page on preparing a network for
+Azure Center for SAP solutions, which belongs to the compute gap; and the two general design-area pages the Cloud
+Adoption Framework addresses open. The oldest anchor date is the BTP scenario guide's, August 2021, cited twice.
+
+**Where Learn disagrees with itself, and what it renamed.** One disagreement: the 2021 scenario guide says to turn off
+*User assignment required*, which SAML applications have on by default, and keep every authorization decision in IAS
+and BTP, while the 2025 tutorial for Cloud Identity Services says assigning users to the enterprise application is what
+decides whether Entra issues them a token. The topic gives both and calls it a choice: with assignment required, Entra
+also decides who reaches SAP; without it, Entra only authenticates. One name: the RBAC page of Azure Center for SAP
+solutions, updated in November 2026, calls the service *Azure Workload Center for SAP*, while the RISE pages and the
+study guide keep the old name; the topic keeps it too and dates the new one in a span. And pages that moved: the
+Cloud Adoption Framework's SAP landing zone addresses open the general design-area pages, or in one case the SAP
+identity page, so the topic dates that in a second span and takes the SAP-specific design from the checklist's
+foundation services.
+
+**What the two screens found.** The hazard scan found *geography*, which holds *graph*, *belongs*, which holds
+*longs*, and *SNC* in a card title ahead of the sentence that spells it out, before either screen ran. The word screen
+listed six older queries holding every word: four past 60 before the draft, and two it takes from 54 and 56 to 55 and
+57. The first draft screen answered 27 of 28, widened *technology infrastructure resilience* from 1 card to 3 through
+*resilience*, and left *saml certificate rollover* at zero, because the topic said *renewal*; *resilience* went, the
+certificate sentence says *rollover*, and the second draft screen answered all 28 with 104 older queries taking the
+draft as one card more, 3 narrowed, 1 traded and none widened or past 60.
+
+**What the census after the build found.** One query the screen didn't predict: *blast radius incident graph*, from
+11 cards to 56. Its words were in 57 topics for *blast* and, after the build, 228 for *graph*, and the relaxation stage
+drops a word held by at least four times as many topics as the rarest, so one more topic holding *graph* tipped it, as it did
+in the hundred-and-eightieth wave. The topic doesn't hold the word. The acronym dictionary did: to keep *SAP ECC* from
+being expanded as Elliptic Curve Cryptography in `cloud`, the wave had added *ERP Central Component* as a third meaning,
+filed under *Enterprise*, and the acronym domain lists a whole entry, every meaning, under each of its areas, so
+*Cryptography* arrived in *By Area — Enterprise*. The meaning came out; `byDomain` now sets *ECC* to `null` for `cloud`,
+as eight other acronyms are in one domain or more; and the card spells out *ERP Central Component (ECC)*. The census after the
+second build matched the second draft screen query for query: 1,900 of 1,922. The draft screen reads the draft, not
+`acronyms.json`, so a dictionary change in the same wave is a move it can't see, and the census after the build is
+where it shows.
+
+**Links and the path.** Fifteen links both ways: *SAP on Azure Planning*, for RISE as a deployment option and the
+planning that comes first; *Landing Zones &amp; Multi-Account Structure* and *Azure Hierarchy, RBAC Scopes &amp;
+Policy*, for the management groups and policy the SAP subscriptions sit under; *Azure Workload Identity*, for the
+managed identity Azure Center for SAP solutions acts through; *OAuth 2.0, OIDC &amp; SAML* and *Federation Attack
+Surface*, for the protocols and the signing certificate the BTP chain depends on; *Kerberos in Operations*, for the
+SPN and keytab SPNEGO needs; *Conditional Access &amp; Device Compliance*, for the policy that requires MFA for SAP
+GUI; *Entra ID Governance*, for the access packages SAP business roles become; *Azure Networking*, *Azure VPN Gateway*
+and *Azure ExpressRoute*, for the peering, the vnet-to-vnet option and the gateways RISE transits; *Windows DNS
+Administration*, for the zone transfer RISE's names arrive by; *Azure Data Integration &amp; Analytics*, for Data
+Factory's integration runtimes; and *Microsoft Sentinel*, for the solution for SAP and its connectors. The AZ-120 path
+grows from 30 steps to 31, the topic after *Landing Zones*, at the end of the first skill area, and its blurb says the
+first 2 gaps are filled.
+
+**The queue.** AZ-120's third gap: SAP compute — choosing an SAP-certified virtual machine, the Azure VM extension for
+SAP solutions, and deploying through the SAP Deployment Automation Framework and Azure Center for SAP solutions — read
+on Microsoft Learn first. This file is 3,485 lines after this record.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -3350,5 +3435,51 @@ fell from ~128 to ~120.
 3 commits · 1 archive move, 3,221 lines · 1 topic, 9 cards · 32 anchors, 2 spans · AZ-120 path 29 -> 30 steps, 1 of 7 gaps filled
 26 census queries, 0 of 26 -> 26 of 26 · census 1,872 of 1,894, 0 unexplained · dated claims 1,601 -> 1,635 · topics 1,701 -> 1,702
 word screen: 1 query at 60 kept from 61, 3 incidental words out; draft screen: 54 predicted, 53 measured after 2 accuracy fixes
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the hundred-and-eighty-eighth wave, and the word the dictionary carried
+
+§192's queue: AZ-120's second gap. *Content ideas* §193 is the table.
+
+### Read first
+
+Forty-seven pages on Microsoft Learn, fetched before the census queries were written: eighteen documentation pages,
+the six RISE integration and SAP security pages among them, the Entra tutorials for SAP NetWeaver, SAP Cloud Identity
+Services and SAP Fiori, the 2021 BTP scenario guide, the SAP access governance page, the RBAC and network pages of Azure
+Center for SAP solutions, the ILM page and four Cloud Adoption Framework pages; and twenty-nine units of five training
+modules, on identity services for SAP, Azure governance, remote management, SAP security with RISE and networking with
+RISE. Four Cloud Adoption Framework addresses for the SAP scenario turned out to open general pages, and the topic
+says so in a dated span. All forty-seven came back with their text; twenty-five are cited, and two more the
+hundred-and-eighty-seventh wave read, the planning guide and the checklist.
+
+### The order, kept
+
+The twenty-eight queries were written before the draft, from the study guide's words and the pages', and measured a
+site without the topic, 0 of 28: nineteen zeros and nine that found other cards. The draft was scanned for the words
+earlier waves had to take out, screened by the word screen and the draft screen, fixed twice, and screened again before
+the splice.
+
+### What the gates found
+
+The linter passed the splice on its first run, and the annotator added twenty-five expansions, among them *SSO*,
+*RBAC*, *NTLM* and *SKU*; the topic was written without *RFC*, *CIS*, *ECS*, *IR*, *PAM* and *SID*, which the
+dictionary would have expanded as Request for Comments, Center for Internet Security, Elastic Container Service,
+Incident Response, Privileged Access Management and Security Identifier, each the wrong sense here, and it spells out *SNC*,
+*BTP*, *IAS*, *ILM* and *IAG* where they first appear. The one acronym it needed was *ECC*, and the fix the wave first
+reached for, a third meaning in the dictionary, is the finding of the wave: the census after the build put *blast radius
+incident graph* at 56 cards, from 11, through the acronym domain's *By Area — Enterprise* topic, which the new meaning
+had given the word *Cryptography*. The meaning came out, *ECC* is unannotated in `cloud`, the card spells it out, and the
+census after the second build matched the draft screen. `check_volatility.py` counted no new console candidate, and
+the count stays at the three recorded as false positives. The social card
+and the plan's measured-state rows were brought up to date before `make check` ran, and it passed. The topic and its
+links and path step cost the page 65,231 bytes, so the 0.73 MB left holds about 11 topics like it, and the page
+budget's estimate fell from ~120 to ~110.
+
+```
+2 commits · 1 topic, 10 cards · 39 anchors, 2 spans · AZ-120 path 30 -> 31 steps, 2 of 7 gaps filled
+28 census queries, 0 of 28 -> 28 of 28 · census 1,900 of 1,922, 0 unexplained · dated claims 1,635 -> 1,676 · topics 1,702 -> 1,703
+word screen: 6 listed, none moved to the line; draft screen: 1 widened and 1 zero fixed, then 104 predicted, 104 measured
+acronym dictionary: a third ECC meaning widened 1 query 11 -> 56 through the acronym domain, taken out, ECC unannotated in cloud
 48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
