@@ -10172,6 +10172,454 @@ az storage blob generate-sas --account-name stprod01 --container-name backups \
             </div>
           </div>
 
+          <!-- ── TOPIC: SAP ON AZURE IDENTITY & RISE ───────────────────────────── -->
+          <div class="topic" data-reviewed="2026-12">
+            <div class="topic-header">
+              <span class="topic-icon">🔐</span>
+              <span class="topic-name">SAP on Azure Identity &amp; RISE — Entra SSO <span class="acro-exp">(Single Sign-On)</span> for SAP and Its SaaS <span class="acro-exp">(Software as a Service)</span> Apps, RBAC <span class="acro-exp">(Role-Based Access Control)</span>, Azure Policy &amp; Landing Zones, and Connecting a RISE Landscape</span>
+              <span class="topic-badge">Azure • SAP</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+
+              <div class="concept-card">
+                <div class="concept-label">Your subscriptions or SAP's</div>
+                <div class="concept-title">SAP on Azure Runs in Your Own Subscriptions or, With RISE, in SAP's — and That Decides Who Configures Everything Around It</div>
+                <div class="concept-desc">
+                  AZ-120 asks about 2 shapes of SAP landscape on Azure. In the customer-run one, SAP systems sit on Azure VMs <span class="acro-exp">(Virtual Machine)</span>
+                  in the organization's own subscriptions, and everything in this topic is the organization's to design. In
+                  <strong class="c-cyan">RISE with SAP</strong>, which covers SAP Enterprise Cloud Services and SAP S/4HANA
+                  Cloud, private edition, the landscape runs in an Azure subscription SAP owns, inside SAP's own Azure
+                  tenant. That subscription and every resource in it are visible to and managed by SAP only, and SAP
+                  decides, checks and deploys each technical element. The customer's subscriptions hold what talks to SAP:
+                  virtual network, network security groups, firewalls, routing, and services such as Azure Data Factory. An
+                  Azure support case covers only resources in the customer's own subscriptions; for anything in SAP's, the
+                  route is SAP's support organization. Some integrations begin with a request to SAP, but most need only
+                  open network communication to the interfaces SAP exposes, and the rest is the customer's to do. Learn asks
+                  a RISE project to document every interface and transfer point between the customer's Azure, the RISE
+                  landscape and on-premises — address space, firewalls, routing, file shares, Azure services, DNS <span class="acro-exp">(Domain Name System)</span> — with who
+                  runs each, so a support call can start from it. 2 Azure services don't reach RISE at all: Azure Monitor
+                  for SAP solutions and Azure Center for SAP solutions, because SAP's own monitoring and deployment cover
+                  that landscape.
+                  <!-- fact: for RISE with SAP Enterprise Cloud Services and SAP S/4HANA Cloud private edition deployed in Azure, the SAP landscape runs in an Azure subscription owned by SAP, and the subscription and all Azure resources of the SAP environment are visible to and managed by SAP only; the customer's own Azure environment contains the applications that interact with the SAP systems, such as virtual networks, network security groups, firewalls, routing and Azure services like Azure Data Factory; Azure support covers only resources in the customer's own subscriptions, and SAP's support organization covers services in SAP's subscriptions; some scenarios need an initial request to SAP, but most depend on open network communication to available SAP interfaces and activities within the customer's responsibility; the project should document interfaces and transfer points including address space, firewalls, routing, file shares, Azure services and DNS, and the ownership of each | source: Microsoft Learn, "Integrate Azure with SAP RISE managed workloads", updated 2026-02-02, fetched and read | checked: 2026-12 -->
+                  <!-- fact: SAP creates and manages the entire RISE architecture in SAP's subscription and Azure tenant, and decides, validates and deploys all technical elements used for RISE in Azure | source: Microsoft Learn, "Integrate Azure with SAP RISE managed workloads", updated 2026-02-02, fetched and read | checked: 2026-12 -->
+                  <!-- fact: SAP RISE/ECS doesn't support any integration with Azure Monitor for SAP solutions, and SAP's own monitoring and reporting is provided as defined in the service description; SAP RISE/ECS doesn't support any integration with Azure Center for SAP solutions in any capability, since SAP deploys all RISE workloads in SAP's tenant and subscription without customer access to the Azure resources | source: Microsoft Learn, "Azure identity and security services with SAP RISE", updated 2026-03-09, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Question</th><th>SAP on Azure VMs</th><th>RISE with SAP</th></tr></thead>
+                    <tbody>
+                      <tr><td>Whose subscription and tenant</td><td>The organization's own</td><td>SAP's</td></tr>
+                      <tr><td>Who deploys and runs the VMs</td><td>The organization or its partner</td><td>SAP</td></tr>
+                      <tr><td>Azure support case</td><td>For every resource</td><td>Customer side only; SAP support for the rest</td></tr>
+                      <tr><td>Azure Center for SAP solutions, Azure Monitor for SAP solutions</td><td>Available</td><td>Not supported</td></tr>
+                      <tr><td>Network into SAP</td><td>The organization's design</td><td>Peering or VPN <span class="acro-exp">(Virtual Private Network)</span> into SAP's virtual network</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Ask whose subscription the SAP VMs are in before any other design question.</strong> Who sets policy, who opens a port, who files the Azure support case and which Azure SAP services apply all follow from that one answer.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Landing zones for SAP</div>
+                <div class="concept-title">Settle Naming, Subscriptions and Policy Before Deployment Planning, Then Give SAP a Landing Zone With Its Foundation Services</div>
+                <div class="concept-desc">
+                  Microsoft's planning guide puts resource organization ahead of deployment planning: a naming convention for
+                  each Azure resource, a <strong class="c-cyan">subscription and management group design</strong> for the
+                  SAP workload — multiple subscriptions per workload, per deployment tier or per business unit — and
+                  enterprise-wide Azure Policy across those subscriptions and management groups. Only when the rules for
+                  compliance, security and resource organization are agreed should deployment planning advance. The planning
+                  checklist then names the <strong class="c-cyan">foundation services</strong>, many of which the landing
+                  zone accelerator for SAP covers: the network topology in Azure and where each SAP environment sits in it,
+                  the Active Directory and DNS design, an identity management solution for end users and for administration,
+                  the Azure RBAC structure for the teams that manage infrastructure and SAP applications, a resource naming
+                  strategy, and security operations for the Azure resources. The Cloud Adoption Framework splits an Azure
+                  landing zone into a <strong class="c-cyan">platform landing zone</strong>, the shared foundation of
+                  governance, security and connectivity, and <strong class="c-cyan">workload landing zones</strong>, where a
+                  workload team deploys inside the platform's guardrails, and accelerators deploy either one as
+                  infrastructure as code. Its management group design puts the management, connectivity and identity
+                  subscriptions under Platform and the workloads under Landing zones, in Corp, Online or Local. Corp is for
+                  workloads that need the corporate network through the hub in the connectivity subscription, the description
+                  that fits an SAP landscape its users reach from the corporate network. The same guidance warns against
+                  copying the org chart into a deep hierarchy and against granting workload teams RBAC at a management group
+                  rather than at the subscription or resource group they need.
+                  <span class="volatile" data-checked="2026-12">In December 2026, the Cloud Adoption Framework's SAP-specific
+                  landing zone pages on Learn open the general landing zone design areas instead</span>, so the SAP part of
+                  the design is the checklist's list above.
+                  <!-- fact: plan how Azure resources are organized: a naming convention for each Azure resource such as VMs and resource groups, a subscription and management group design for the SAP workload such as whether multiple subscriptions should be created per workload, per deployment tier or for each business unit, and enterprise-wide usage of Azure Policy for subscriptions and management groups; only when agreements and rules are in place for compliance, security and Azure resource organization should deployment planning advance | source: Microsoft Learn, "Plan and implement an SAP deployment on Azure", updated 2023-05-30, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the technical design document includes the design of foundation services, many of them covered by the landing zone accelerator for SAP: network topology within Azure and assignment of the SAP environments, Active Directory and DNS design, an identity management solution for end users and administration, an Azure RBAC structure for teams that manage infrastructure and SAP applications, an Azure resource naming strategy, and security operations for Azure resources and workloads | source: Microsoft Learn, "SAP workload planning and deployment checklist", updated 2026-02-02, fetched and read | checked: 2026-12 -->
+                  <!-- fact: an Azure landing zone consists of a platform landing zone, the centralized foundation that establishes governance, security and shared resources, and workload landing zones where workload teams deploy and operate within the platform's guardrails; each can be implemented with Microsoft accelerators that use infrastructure as code, or as a custom build | source: Microsoft Learn, "What is an Azure landing zone?", updated 2025-07-24, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the Platform management group contains management, connectivity and identity; the Landing zones management group contains Corp, for workloads that require connectivity or hybrid connectivity with the corporate network via the hub in the connectivity subscription, Online, for workloads that might need direct internet connectivity or no virtual network, and Local, for workloads on Azure Local clusters; Sandboxes are isolated with less restrictive policies, and canceled landing zones move to Decommissioned and are deleted after 30 to 60 days; don't duplicate the organizational structure into a deeply nested hierarchy, and don't assign workload teams permissions via RBAC at management group scopes but at the subscription or resource group scopes they need | source: Microsoft Learn, "Management groups", updated 2025-12-19, fetched and read | checked: 2026-12 -->
+                  <!-- fact: fetched on 2026-12-08, the Cloud Adoption Framework SAP scenario URLs eslz-resource-organization, eslz-security-governance-and-compliance and enterprise-scale-landing-zone redirect to the general landing zone design area pages resource-org, management-operational-compliance and ready/landing-zone, and eslz-identity-and-access-management redirects to the SAP workloads page sap-security-identity | source: Microsoft Learn, the four Cloud Adoption Framework SAP scenario URLs and the pages they open, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Management group</th><th>What it holds</th></tr></thead>
+                    <tbody>
+                      <tr><td>Platform</td><td>The management, connectivity and identity subscriptions</td></tr>
+                      <tr><td>Landing zones › Corp</td><td>Workloads that need the corporate network through the connectivity hub</td></tr>
+                      <tr><td>Landing zones › Online</td><td>Workloads that may need direct internet access, or no virtual network</td></tr>
+                      <tr><td>Landing zones › Local</td><td>Workloads on Azure Local clusters</td></tr>
+                      <tr><td>Sandboxes</td><td>Testing and exploration, isolated, with looser policies</td></tr>
+                      <tr><td>Decommissioned</td><td>Canceled landing zones, deleted after 30 to 60 days</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Give the SAP subscriptions their place in the hierarchy before any SAP VM exists.</strong> The landscape inherits its policies, its network path and its administrators' roles from where those subscriptions sit, and moving them later is a project of its own.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Azure Policy and RBAC for SAP</div>
+                <div class="concept-title">Azure Policy Guards From the Management Group Down, and RBAC Gives Each SAP Team Its Duties and No More</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Azure Policy</strong> checks resources against rules, built-in or custom: it
+                  evaluates and enforces as resources are deployed, assesses compliance periodically and on demand, and
+                  remediates existing resources. Assigned at a management group it reaches every subscription below, because
+                  each inherits the group's conditions, so a policy that limits the regions where VMs may be created holds
+                  for every SAP subscription under it. Several policies group into an initiative, and an exclusion scope
+                  leaves out what shouldn't be judged. Access comes through <strong class="c-cyan">Azure RBAC</strong>, where
+                  a role assignment combines a security principal — a user, group, service principal or managed identity —
+                  with a role definition and a scope: a management group, subscription, resource group or single resource.
+                  Owner, Contributor, Reader and User Access Administrator are the fundamental built-in roles, and custom
+                  roles cover what they don't. For deploying and running SAP systems, Azure Center for SAP solutions,
+                  <span class="volatile" data-checked="2026-12">which its RBAC page now calls Azure Workload Center for
+                  SAP</span>, ships 3 built-in roles. The <strong class="c-cyan">administrator</strong> role deploys
+                  infrastructure, installs SAP, registers an existing system as a Virtual Instance for SAP solutions
+                  resource, starts and stops it, and can delete that resource; the <strong class="c-cyan">service
+                  role</strong> is for the user-assigned managed identity the service acts through; and the
+                  <strong class="c-cyan">reader</strong> role views those resources. Assigning an existing user-assigned
+                  managed identity also takes Managed Identity Operator, and creating one adds Managed Identity Contributor.
+                  Learn's training asks for central identity control at every level — RBAC for Azure resources; LDAP <span class="acro-exp">(Lightweight Directory Access Protocol)</span>,
+                  Entra ID or Kerberos for the VMs; SAP's own services, or OAuth <span class="acro-exp">(Open Authorization)</span> 2.0 with Entra ID, inside the applications.
+                  Microsoft's security guide for SAP adds segregation of duties among SAP Basis, backup, server and security
+                  teams, with SAP and server administrators holding only read access to the Azure Backup vault, and
+                  multi-user authorization with a resource guard against a rogue administrator or ransomware.
+                  <!-- fact: Azure Policy: turn on built-in policies or build custom ones; real-time policy evaluation and enforcement; periodic and on-demand compliance evaluation; apply policies to a management group with control across the organization, aggregate multiple policies with a policy initiative, define an exclusion scope; real-time remediation and remediation on existing resources | source: Microsoft Learn training, "Explore Azure Policy", updated 2024-08-02, fetched and read | checked: 2026-12 -->
+                  <!-- fact: all subscriptions within a management group automatically inherit the conditions applied to the management group, for example a policy that limits the regions available for virtual machine creation | source: Microsoft Learn training, "Explore management groups", updated 2024-08-02, fetched and read | checked: 2026-12 -->
+                  <!-- fact: a role assignment consists of a security principal (user, group, service principal or managed identity), a role definition and a scope at management group, subscription, resource group or resource level; Owner, Contributor, Reader and User Access Administrator are four fundamental built-in roles, and custom roles can be created when built-in roles don't meet the organization's needs | source: Microsoft Learn training, "Explore access management", updated 2024-08-01, fetched and read | checked: 2026-12 -->
+                  <!-- fact: built-in roles: the Azure Center for SAP solutions administrator role lets a user deploy infrastructure for a new SAP system, install SAP software, register existing SAP systems as a Virtual Instance for SAP solutions (VIS) resource, view health and status, start and stop the VIS, and perform all actions including deleting the VIS; the Azure Center for SAP solutions service role is for the user-assigned managed identity the service uses to deploy and manage SAP systems; the Azure Center for SAP solutions reader role views all VIS resources; using an existing user-assigned managed identity also needs the Managed Identity Operator role, and creating a new one needs Managed Identity Contributor and Managed Identity Operator; the page names the service Azure Workload Center for SAP | source: Microsoft Learn, "Azure RBAC for Azure Workload Center for SAP", updated 2026-11-06, fetched and read | checked: 2026-12 -->
+                  <!-- fact: control access by using a centralized identity management system at all levels: Azure resources through RBAC, Azure Virtual Machines through LDAP, Microsoft Entra ID, Kerberos or another system, and access within the apps through services SAP provides or that use OAuth 2.0 and Microsoft Entra ID | source: Microsoft Learn training, "Explore Azure Virtual Machine authentication, authorization, and access control", updated 2024-08-01, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the more secure checklist includes a stronger segregation of duties among SAP Basis, backup, the server team and security/key management; SAP administrators and server administrators should have read-only access to the Azure Backup vault, and multi-user authorization and a resource guard help protect against rogue administrators and ransomware | source: Microsoft Learn, "Secure Azure infrastructure for SAP applications", updated 2026-07-22, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Built-in role</th><th>Assigned to</th><th>Lets it</th></tr></thead>
+                    <tbody>
+                      <tr><td>Azure Center for SAP solutions administrator</td><td>A user</td><td>Deploy infrastructure, install SAP, register, start, stop and delete systems</td></tr>
+                      <tr><td>Azure Center for SAP solutions service role</td><td>The user-assigned managed identity</td><td>Deploy and manage on the service's behalf</td></tr>
+                      <tr><td>Azure Center for SAP solutions reader</td><td>A user</td><td>View Virtual Instance for SAP solutions resources</td></tr>
+                      <tr><td>Managed Identity Operator</td><td>A user</td><td>Assign an existing user-assigned identity to the system</td></tr>
+                      <tr><td>Managed Identity Contributor</td><td>A user</td><td>Create that identity while deploying or registering</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Assign policy high and roles low.</strong> A guardrail set at the management group reaches every SAP subscription, while an SAP Basis administrator who can start a system shouldn't be able to delete its backups.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Signing in to SAP</div>
+                <div class="concept-title">SSO or MFA <span class="acro-exp">(Multi-Factor Authentication)</span> for Every SAP Client, With the Protocol Chosen by the Client: SAML <span class="acro-exp">(Security Assertion Markup Language)</span> or OpenID Connect in a Browser, Secure Network Communications for SAP GUI <span class="acro-exp">(Graphical User Interface)</span></div>
+                <div class="concept-desc">
+                  Learn recommends single sign-on and MFA for all SAP applications and advises against the traditional
+                  username and password. The client decides the protocol. A <strong class="c-cyan">browser</strong>, for SAP
+                  Fiori, Web GUI or a portal, uses SAML, the established standard, or OpenID Connect, the newer one.
+                  <strong class="c-cyan">SAP GUI</strong> uses Secure Network Communications (SNC), with X.509 certificates
+                  or Kerberos tickets, through the SAP Secure Login Client. On <strong class="c-cyan">mobile
+                  devices</strong>, SAP discontinued the Fiori mobile app as of 2022 and supports native browsers, so SAML or
+                  OpenID Connect again. For SAP NetWeaver, Entra ID offers SAML, started by the service provider, or OAuth;
+                  the gallery application needs NetWeaver 7.20 or later, and because its identifier is a fixed string only
+                  one instance fits in a tenant. In the ABAP system, transaction <strong class="c-cyan">SAML2</strong> holds
+                  the trust. Its provider name defaults to the system ID followed by the client number, while Entra expects
+                  a protocol and a name, and Microsoft recommends putting https:// in front so that several ABAP systems can
+                  each be configured in one tenant. Entra's federation metadata is uploaded there as a trusted provider, with
+                  a SHA-256 digest and HTTP <span class="acro-exp">(HyperText Transfer Protocol)</span> POST for the sign-on endpoint, and an identity federation entry maps the
+                  assertion to the SAP user, by user ID or by the email address kept for each user in SU01. SAP single
+                  sign-on against Windows Active Directory, <strong class="c-cyan">Kerberos SPNEGO</strong>, takes an Active
+                  Directory service account for the ABAP system, preferably with a password that doesn't expire, its SPN
+                  registered with SETSPN, CommonCryptoLib with a SECUDIR directory and a keytab, and in SU01 each user's SNC
+                  name in the form <code>p:CN=UserPrincipalName@domain</code>, with Secure Login software on the clients.
+                  <!-- fact: recommend SSO and/or MFA for all SAP applications, not the traditional username and password; browser-based clients use SAML or OIDC, SAML well established and OIDC newer; for SAP GUI the SAP Secure Login Client uses SNC X.509 certificates or Kerberos tickets; SAP discontinued the Fiori mobile app as of 2022 and supports native browsers, with SAML or OIDC recommended | source: Microsoft Learn, "Identity management and authentication for SAP", updated 2025-10-07, fetched and read | checked: 2026-12 -->
+                  <!-- fact: SAP NetWeaver supports SAML (SP initiated SSO) and OAuth; prerequisites include SAP NetWeaver V7.20 or later; the identifier of this application is a fixed string so only one instance can be configured in one tenant; in transaction SAML2 the provider name comes as sid plus client by default but Microsoft Entra ID expects a protocol and name, and the recommendation is https:// plus sid and client to allow multiple SAP NetWeaver ABAP engines to be configured; the Entra federation metadata XML is uploaded under Trusted Providers with digest algorithm SHA-256 and HTTP POST single sign-on endpoints; the identity federation settings map the SAP user to the Entra claim, including a scenario that selects the SAP user ID by the email address configured in SU01 | source: Microsoft Learn, "Configure SAP NetWeaver for Single sign-on with Microsoft Entra ID", updated 2025-05-20, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Kerberos-SPNEGO: create an AD user as the service account for the NetWeaver ABAP system, preferably with a nonexpiring password; register its service principal name with SETSPN; install CommonCryptoLib and set the SECUDIR directory; create the Kerberos keytab and PSE; in SU01 type the SNC name in the format p:CN=UserPrincipalName@domain; install secure login software on client computers and configure SAP GUI for SNC | source: Microsoft Learn training, "Integrate Active Directory with SAP single sign-on (Kerberos-SPNEGO)", updated 2024-08-01, fetched and read | checked: 2026-12 -->
+                  <!-- fact: SSO methods for RISE managed workloads: SAML/OAuth with Microsoft Entra ID for SAP Fiori, Web GUI, Portal and HANA, configured by the customer; SNC with Microsoft Entra ID for SAP GUI, configured by the customer; SPNEGO with Active Directory for Web GUI and SAP Enterprise Portal, configured by the customer and SAP | source: Microsoft Learn, "Azure identity and security services with SAP RISE", updated 2026-03-09, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Method</th><th>Identity provider</th><th>Typical client</th><th>With RISE, set up by</th></tr></thead>
+                    <tbody>
+                      <tr><td>SAML or OAuth</td><td>Entra ID</td><td>SAP Fiori, Web GUI, portal, SAP HANA</td><td>The customer</td></tr>
+                      <tr><td>SNC</td><td>Entra ID</td><td>SAP GUI</td><td>The customer</td></tr>
+                      <tr><td>SPNEGO</td><td>Active Directory</td><td>Web GUI, SAP Enterprise Portal</td><td>The customer and SAP</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Choose the protocol by the client, not by the system.</strong> One S/4HANA system can take SAML from a browser and SNC from SAP GUI, and both can trace back to the same Entra account.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">MFA for SAP GUI and directories</div>
+                <div class="concept-title">MFA Reaches SAP GUI Through SNC and Conditional Access, and the VMs Need a Directory of Their Own</div>
+                <div class="concept-desc">
+                  Learn's training gives 2 ways to require MFA for SAP GUI, both using SNC and Entra Conditional Access to
+                  demand the second factor. The recommended one is <strong class="c-cyan">Microsoft Entra Private
+                  Access</strong> with the Global Secure Access client: the client on the user's computer intercepts SNC
+                  traffic and routes it through Entra ID, where Conditional Access requires MFA, passwordless with Microsoft
+                  Authenticator for instance, and only then does Kerberos-based SNC sign the user in. It needs only SAP
+                  Secure Login and the Global Secure Access client, replaces VPN-style access with per-application Zero
+                  Trust Network Access, and extends continuous access evaluation to SAP GUI, so a password reset or a
+                  deleted user ends the session almost at once without SAP GUI being CAE-aware. The alternative is SAP's
+                  <strong class="c-cyan">Secure Login Service</strong> on SAP Business Technology Platform (BTP): once the
+                  user authenticates through SAP Cloud Identity Services, acting as a SAML proxy to Entra ID where
+                  Conditional Access applies MFA, the service issues a short-lived X.509 client certificate that sets up SNC,
+                  at the cost of a BTP subaccount, a Secure Login Service license, a Cloud Identity Services tenant and SAP's
+                  root certificate on every client. The VMs need a directory too. Domain controllers on Azure VMs extend an
+                  existing Active Directory: they need cross-premises connectivity by site-to-site VPN or ExpressRoute, Active
+                  Directory sites that mirror the network so authentication stays local and replication can be scheduled,
+                  read-only domain controllers where writable ones raise security concerns, and the global catalog on every
+                  one so lookups don't cross the link. Microsoft Entra Domain Services offers the same protocols with no
+                  domain controllers to run, but no trusts, no schema extensions and only 2 built-in Group Policy Objects.
+                  Linux VMs authenticate against Active Directory 3 ways: LDAP for both authentication and authorization,
+                  where users can't change their password from the Linux client; Kerberos 5 for authentication with LDAP for
+                  authorization, the popular combination, which allows password changes; or Winbind from the Samba suite,
+                  which adds RPC <span class="acro-exp">(Remote Procedure Call)</span> and NTLM <span class="acro-exp">(NT LAN Manager)</span> and suits a host that also shares files over SMB <span class="acro-exp">(Server Message Block)</span>.
+                  <!-- fact: two approaches integrate MFA for SAP GUI with Microsoft Entra ID, both using SNC and Entra Conditional Access to enforce the second factor; approach 1, recommended, Microsoft Entra Private Access with the Global Secure Access client: the GSA client on the workstation intercepts SNC traffic and routes the request through Entra ID, where a Conditional Access policy enforces MFA such as passwordless authentication with Microsoft Authenticator, after which the Kerberos-based SNC connection is established; only SAP Secure Login and the GSA client are required; Zero Trust Network Access replaces VPN-based access; GSA extends Continuous Access Evaluation to SAP GUI for near real-time session revocation on password resets or user deletion without SAP GUI needing to be CAE-aware; approach 2, SAP Secure Login Service on SAP BTP issues a short-lived X.509 client certificate after the user authenticates through SAP Cloud Identity Services (IAS) acting as a SAML proxy to Entra ID, with Conditional Access enforcing MFA, and needs an SAP BTP subaccount, an SLS license, an IAS tenant as corporate identity provider proxy and the SAP Cloud Root CA certificate on all client workstations | source: Microsoft Learn training, "Azure identity services with SAP RISE", updated 2025-03-24, fetched and read | checked: 2026-12 -->
+                  <!-- fact: when deploying AD DS domain controllers to Azure VMs: cross-premises connectivity through a site-to-site VPN or ExpressRoute; AD DS sites reflecting the network to localize authentication traffic and control replication, with inter-site replication allowing scheduling and throttling; read-only domain controllers to address concerns about writable domain controllers; configure all Azure VM-based domain controllers as global catalog servers so global catalog lookups don't traverse cross-premises links | source: Microsoft Learn training, "Explore primary scenarios using Active Directory Domain Services and Azure Virtual Machines", updated 2024-08-01, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Microsoft Entra Domain Services supports the same set of protocols as on-premises AD DS without deploying and maintaining domain controllers; it doesn't allow trust relationships or schema extension, and Group Policy support is limited to two precreated Group Policy Objects, one with computer settings and one with user settings | source: Microsoft Learn training, "Discover Microsoft Entra Domain Services", updated 2024-08-01, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Linux integration with Active Directory: LDAP authentication and authorization, where users can't change their password from the Linux client; Kerberos 5 authentication with LDAP authorization through the pam_krb5 module, a popular configuration that provides password change capabilities; Winbind authentication and authorization, part of the Samba suite, with support for RPC and NTLM, a logical choice when using SMB | source: Microsoft Learn training, "Integrate Linux with Active Directory Domain Services", updated 2024-08-01, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>MFA for SAP GUI</th><th>Entra Private Access</th><th>SAP Secure Login Service</th></tr></thead>
+                    <tbody>
+                      <tr><td>Where MFA is required</td><td>Entra Conditional Access</td><td>Entra Conditional Access, reached through Cloud Identity Services</td></tr>
+                      <tr><td>What sets up SNC</td><td>Kerberos</td><td>A short-lived X.509 certificate</td></tr>
+                      <tr><td>What it needs</td><td>SAP Secure Login and the Global Secure Access client</td><td>A BTP subaccount, a license, a Cloud Identity Services tenant, SAP's root certificate on clients</td></tr>
+                      <tr><td>Learn's view</td><td>Recommended</td><td>The alternative</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">For SAP GUI, start with Entra Private Access.</strong> It needs the fewest parts and ends a session almost as soon as a password is reset, where the BTP route adds a subaccount, a license and a certificate rollout.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">BTP and SAP's SaaS applications</div>
+                <div class="concept-title">Entra ID Leads and SAP Cloud Identity Services Proxies: How Sign-In Reaches BTP and SAP's SaaS Applications</div>
+                <div class="concept-desc">
+                  SAP's cloud applications sign in through <strong class="c-cyan">SAP Cloud Identity Services</strong>, whose
+                  Identity Authentication Service (IAS) acts as a proxy identity provider for the SAP applications behind it,
+                  with Entra ID as the leading identity provider. The trust is set up on both sides. In Entra ID, Cloud
+                  Identity Services is added from the gallery as one or more enterprise applications; in Cloud Identity
+                  Services, Entra ID becomes a <strong class="c-cyan">corporate identity provider</strong> of the type
+                  Microsoft ADFS/Entra ID (SAML 2.0), built from Entra's federation metadata; then each SAP application is
+                  configured as an application in Cloud Identity Services. SAML sign-in can start at the service provider or
+                  at the identity provider, and OpenID Connect is supported too. Users needn't exist in Cloud Identity
+                  Services: its <strong class="c-cyan">Identity Federation</strong> option, off by default, would admit only
+                  users imported into its own store. Assigning users to the enterprise application in Entra decides whether
+                  Entra issues them a token at all, and which SAP applications and roles they get is decided in Cloud
+                  Identity Services and the applications. Microsoft's 2021 scenario guide for BTP goes further: trust BTP
+                  toward IAS and IAS toward Entra ID; turn on Create Shadow Users During Logon, so a user's BTP account
+                  appears at their initial sign-in; keep authorization out of Entra by turning off User assignment required,
+                  which SAML applications have on by default; and map Entra groups to BTP <strong class="c-cyan">role
+                  collections</strong> by the group's object ID, not its display name. The 2 pages leave a choice: with
+                  assignment required, Entra also decides who reaches the SAP applications; without it, Entra only
+                  authenticates. The guide also limits a BTP subaccount to applications with similar identity needs and
+                  sends all end-user sign-in, even for development and test applications, to the production IAS tenant.
+                  Each link in the chain is signed by a certificate, and Entra's initial SAML signing certificate, one per
+                  enterprise application, is valid for 3 years. IAS and BTP take new metadata only by importing a file,
+                  never from a metadata URL <span class="acro-exp">(Uniform Resource Locator)</span>, so every SAML certificate rollover is a manual update, and the guide wants the expiry notice sent
+                  to a group mailbox, since by default only the user who created the enterprise application receives it.
+                  <!-- fact: SAP Cloud Identity Services acts as a proxy identity provider to other SAP applications and Microsoft Entra ID acts as the leading identity provider; SAP Cloud Identity Services is configured as one or more applications in Microsoft Entra ID, and Microsoft Entra is configured as a Corporate Identity Provider in SAP Cloud Identity Services by choosing Microsoft ADFS/Entra ID (SAML 2.0) and uploading the Entra federation metadata; SAP applications are configured as applications in SAP Cloud Identity Services; SAML SP and IDP initiated SSO is supported, and OpenID Connect is also supported; user assignment to an SAP Cloud Identity Services application role in Entra controls Entra token issuance, while authorization for specific SAP applications and role assignments take place in SAP Cloud Identity Services and the applications; the Identity Federation option is disabled by default, and if enabled only users imported in SAP Cloud Identity Services can access the application | source: Microsoft Learn, "Configure SAP Cloud Identity Services for Single sign-on with Microsoft Entra ID", updated 2025-05-20, fetched and read | checked: 2026-12 -->
+                  <!-- fact: recommendations: set up a trust configuration in BTP towards IAS, with IAS federated with Microsoft Entra ID as a Corporate Identity Provider, and enable Create Shadow Users During Logon; use Microsoft Entra ID for authentication and IAS/BTP for authorization, putting no authorization in Entra and explicitly turning off User assignment required, which is enabled by default for SAML applications; assign Entra groups to Role Collections in BTP using the Group ID (Object ID), not the display name; combine applications in a single BTP subaccount only if they have similar identity requirements; use the production IAS tenant for all end user authentication, even for dev/test versions of applications, and other IAS tenants only for testing identity configuration | source: Microsoft Learn, "Scenario - Using Microsoft Entra ID to secure access to SAP platforms and applications", updated 2021-08-26, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the default validity period of the initial Microsoft Entra certificate used to sign SAML assertions is 3 years, and the certificate is specific to the enterprise application; IAS only allows Corporate Identity Providers to be set up by importing the metadata XML file, not from a metadata endpoint, and BTP likewise doesn't take a trust configuration from the IAS metadata endpoint; when the BTP subaccount certificate changes, update the application's SAML 2.0 configuration in IAS; when the IAS tenant certificate changes, update the Entra enterprise application's SAML configuration and the BTP trust configuration; when the Entra enterprise application certificate changes, update the Corporate Identity Provider's SAML 2.0 configuration in IAS; add a group mailbox as the certificate expiration notification address, since by default only the user who created the enterprise application receives a notification | source: Microsoft Learn, "Scenario - Using Microsoft Entra ID to secure access to SAP platforms and applications", updated 2021-08-26, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>When this certificate is renewed</th><th>Update</th></tr></thead>
+                    <tbody>
+                      <tr><td>The BTP subaccount certificate</td><td>The application's SAML 2.0 configuration in IAS</td></tr>
+                      <tr><td>The IAS tenant certificate</td><td>The Entra enterprise application, and BTP's trust configuration</td></tr>
+                      <tr><td>The Entra enterprise application certificate</td><td>The corporate identity provider in IAS</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Let Entra decide who signs in, let IAS and BTP decide what each user may do, and track 3 certificate expiries.</strong> One renewal missed in that chain stops every federated sign-in at once.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Provisioning and SAP Identity Management</div>
+                <div class="concept-title">Identities Flow From HR Into Entra ID and Out to SAP, and SAP Identity Management's Retirement Points to Entra</div>
+                <div class="concept-desc">
+                  Learn's model starts at HR. SAP <strong class="c-cyan">SuccessFactors</strong> feeds Entra ID, or
+                  on-premises Active Directory, through native connectors: a new hire gets an account, with the email address
+                  written back to SuccessFactors; a change of name, title or manager carries over; a termination disables the
+                  account; a rehire reactivates or reprovisions it. SuccessFactors can also sign in through Entra ID or Cloud
+                  Identity Services, but Learn's preferred strategy for it is this inbound provisioning. An organization
+                  still on SAP Human Capital Management can pass its worker lists to SuccessFactors with SAP Integration
+                  Suite. Going out, the SAP Cloud Identity Services enterprise application in Entra provisions users and
+                  groups into Cloud Identity Services, a capability Learn says can be added free of charge in the Entra admin
+                  center, and its Identity Provisioning service passes them on to the SAP applications. For SAP S/4HANA
+                  on-premises, the users go to the SAP Cloud Identity Directory and reach the system through the SAP Cloud
+                  Connector. SAP ERP <span class="acro-exp">(Enterprise Resource Planning)</span> Central Component (ECC) and SAP R/3 take users from Entra's provisioning agent and web services connector once
+                  the BAPIs for creating, updating and deleting users are exposed. For SAP authorizations, Entra entitlement
+                  management integrates with SAP Cloud Identity Access Governance (IAG), in preview, so SAP business roles
+                  become resources in access packages granted on approval, and separation-of-duties checks can stop a user
+                  requesting access that conflicts with what they hold. Behind all of it is a deadline: SAP has announced the
+                  <strong class="c-cyan">retirement of SAP Identity Management</strong> by 2027, and SAP recommends
+                  migrating to Microsoft Entra.
+                  <!-- fact: native SuccessFactors connectors bring identities into Microsoft Entra ID or on-premises Active Directory: a new hire gets a user account, with write-back of the email address to SuccessFactors; updates to name, title or manager update the account; a termination disables the account; a rehire reactivates or reprovisions it; SAP HCM customers can synchronize worker lists between SAP HCM and SAP SuccessFactors using SAP Integration Suite; the SAP Cloud Identity Services enterprise application in Entra provisions users and groups into SAP Cloud Identity Services, and SAP Cloud Identity Services Identity Provisioning provisions accounts into SAP applications; for SAP S/4HANA On-Premise provision users to SAP Cloud Identity Directory, which provisions them through the SAP cloud connector; SAP R/3 and SAP ECC expose BAPIs for creating, updating and deleting users, and the Microsoft Entra provisioning agent and web services connector provision users into them; Entra entitlement management integrates with SAP Cloud Identity Access Governance (IAG), in preview, adding IAG business roles as resources in access packages with role assignments automated after approvals; separation-of-duties checks prevent requests for access packages incompatible with existing assignments | source: Microsoft Learn, "Manage access to your SAP applications", updated 2024-01-29, fetched and read | checked: 2026-12 -->
+                  <!-- fact: it's technically possible to integrate SAP SuccessFactors with Microsoft Entra ID or SAP Cloud Identity Services, but the preferred strategy is inbound provisioning from SuccessFactors to Microsoft Entra; Microsoft Entra can synchronize users and groups to SAP Cloud Identity Services, functionality that can be added free of charge in the Microsoft Entra admin center | source: Microsoft Learn, "Identity management and authentication for SAP", updated 2025-10-07, fetched and read | checked: 2026-12 -->
+                  <!-- fact: SAP announced retirement of SAP Identity Management (SAP IDM) by 2027, and SAP recommends customers migrate to Microsoft Entra | source: Microsoft Learn, "Azure identity and security services with SAP RISE", updated 2026-03-09, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Flow</th><th>From</th><th>To</th><th>Through</th></tr></thead>
+                    <tbody>
+                      <tr><td>Hire, change, leave</td><td>SuccessFactors</td><td>Entra ID or Active Directory</td><td>Native inbound connectors</td></tr>
+                      <tr><td>SAP cloud applications</td><td>Entra ID</td><td>Cloud Identity Services, then the applications</td><td>The enterprise application, then Identity Provisioning</td></tr>
+                      <tr><td>S/4HANA on-premises</td><td>Entra ID</td><td>Cloud Identity Directory, then the system</td><td>SAP Cloud Connector</td></tr>
+                      <tr><td>SAP ECC, SAP R/3</td><td>Entra ID</td><td>The system</td><td>Provisioning agent, web services connector, BAPIs</td></tr>
+                      <tr><td>SAP business roles</td><td>Entra access packages</td><td>SAP Cloud Identity Access Governance</td><td>Entitlement management, in preview</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Plan SAP identity as a flow: HR into Entra, Entra out to SAP.</strong> Whatever SAP Identity Management still does in a landscape needs a home in Entra before its 2027 retirement.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Connecting RISE: the network</div>
+                <div class="concept-title">Peer the RISE Virtual Network to Your Hub Across Tenants, and Let Network Security Groups Decide Which SAP Ports Pass</div>
+                <div class="concept-desc">
+                  A RISE landscape runs in its own virtual network in SAP's tenant, and <strong class="c-cyan">virtual
+                  network peering</strong> is Learn's preferred way in: traffic stays in private address space and off the
+                  internet, latency is lowest and throughput highest, and the hub the customer has carries the on-premises
+                  path, so RISE needs no separate one. Because the peering crosses tenants, it's set up with the Azure
+                  resource ID of the network SAP provides, SAP approves it, and a user from each tenant is invited as a guest
+                  of the other. Network security groups on both sides admit the SAP and database ports. Peer in the same
+                  region as the customer's workloads, for latency and peering cost; a globally distributed landscape gets a
+                  multi-region network on the customer's side, with RISE peered locally to the hub in each part of
+                  the world. SAP doesn't generally offer private endpoints into a RISE landscape. For tighter control
+                  than network security groups give, SAP offers an optional paid <strong class="c-cyan">Firewall as a
+                  Service</strong>: an SAP-run firewall segments the SAP workloads into tiers, systems in one tier talk
+                  directly while traffic between tiers passes the firewall's rules, and a subnet peering connects the RISE
+                  firewall's subnet to a customer subnet holding a network virtual appliance, with each appliance configured
+                  as the primary route for all RISE traffic, so everything between RISE and the customer passes both. Rule
+                  changes and firewall logs come through RISE LogServ, and the service adds to the customer's own firewalls
+                  rather than replacing them. The alternative to peering is a <strong class="c-cyan">VPN
+                  vnet-to-vnet</strong> connection between gateways in both subscriptions, which may sit in different regions:
+                  a single entry point under a central team, throughput capped by the gateway SKU <span class="acro-exp">(Stock Keeping Unit)</span> on both sides, and
+                  zone-redundant gateways so that losing one availability zone doesn't cut the link. Either option also connects RISE as a spoke of a customer-run
+                  Azure Virtual WAN <span class="acro-exp">(Wide Area Network)</span> hub.
+                  <!-- fact: virtual network peering is the most performant way to connect two virtual networks in private address space without traversing the internet, and it's the preferred way to connect SAP RISE/ECS with the customer's Azure environment, minimizing latency and maximizing throughput, with the existing Azure network hub providing the on-premises path; the region should match the customer's workload for latency and peering cost, global peering is possible, and globally distributed landscapes should use a multi-region network with RISE peering locally in each geography to the network hubs; network security groups on both virtual networks permit communication on SAP and database ports; the cross-tenant peering is set up with the SAP-provided network's Azure resource ID and approved by SAP, adding a user from the opposite Microsoft Entra tenant as a guest user; SAP doesn't offer private connectivity through private endpoints to SAP RISE workloads in general | source: Microsoft Learn, "Connectivity with SAP RISE", updated 2025-05-14, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Firewall as a Service is an optional premium service, a managed firewall provided by SAP RISE/ECS that macro-segments SAP workloads into tiers, with systems in the same tier communicating directly and inter-tier traffic passing the firewall; rule changes, firewall logs and audit trails come through the RISE LogServ service; subnet peering connects a RISE subnet hosting the firewall and a customer subnet hosting an NVA or routing appliance, each NVA configured as the primary route target for all RISE communication, so traffic passes both appliances; the RISE firewall doesn't replace customer-operated firewalls | source: Microsoft Learn, "Connectivity with SAP RISE", updated 2025-05-14, fetched and read | checked: 2026-12 -->
+                  <!-- fact: as an alternative to peering, a VPN vnet-to-vnet connection between VPN gateways in the SAP RISE/ECS subscription and the customer's own, which can be in different regions; the VPN gateway is the only point of entry, managed by a central team; throughput is limited by the gateway SKU on both sides; zone-redundant gateways address resiliency; an Azure Virtual WAN hub managed by the customer can connect RISE as a spoke with either peering or VPN | source: Microsoft Learn, "Connectivity with SAP RISE", updated 2025-05-14, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Option</th><th>How</th><th>When</th></tr></thead>
+                    <tbody>
+                      <tr><td>Virtual network peering</td><td>Cross-tenant, approved by SAP</td><td>Learn's preferred way</td></tr>
+                      <tr><td>Firewall as a Service</td><td>Subnet peering between the 2 firewall subnets</td><td>Segmentation tighter than security groups</td></tr>
+                      <tr><td>VPN vnet-to-vnet</td><td>Gateways in both subscriptions</td><td>A single entry point; throughput capped by the SKU</td></tr>
+                      <tr><td>Azure Virtual WAN</td><td>RISE as a spoke of the customer's hub</td><td>A Virtual WAN design</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Peer RISE into the hub in its own region and filter with network security groups.</strong> Reach for the VPN or the firewall service only when a central team must hold a single door.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">On-premises, DNS and the internet</div>
+                <div class="concept-title">RISE Reaches On-Premises Through Your Gateways, Resolves Names by Zone Transfer, and Sees the Internet Only When SAP Opens It</div>
+                <div class="concept-desc">
+                  For the on-premises path, Learn's preferred design reuses the ExpressRoute or VPN gateways in the
+                  customer's hub, with the RISE virtual network as a spoke peered with <strong class="c-cyan">remote gateway
+                  transit</strong>, so the customer's central network policies cover RISE too. A virtual network can have
+                  only one gateway, local or remote, so with that transit in place no gateway can be added to the RISE
+                  network. If SAP instead builds an on-premises connection inside RISE, it reaches only SAP's network, never
+                  the customer's Azure. A move to RISE runs in phases over months, so each phase needs a plan for how users
+                  reach the systems moved earlier and how the data for the largest systems gets there, without temporary
+                  VPNs that a later phase can't use. For names, 2 VMs in the RISE network run DNS servers. The customer
+                  delegates a subdomain, such as ecs.contoso.com, to SAP, whose servers hold the primary copy, and
+                  <strong class="c-cyan">DNS zone transfer</strong> to the customer's DNS servers is the main way the records
+                  cross. Azure-provided DNS and Azure private DNS zones can't accept a zone transfer, so this needs DNS
+                  servers such as Active Directory or BIND in the hub, and SAP typically doesn't support an external DNS
+                  provider for the delegated zone. The internet is off by default: RISE uses private address ranges only,
+                  and inbound access for Fiori users or outbound calls to external interfaces are planned with SAP, which
+                  protects them with network and application security groups, Application Gateway with a web application
+                  firewall, and proxies inside its own network. The customer's applications use the customer's own internet
+                  breakout, and any SAP Cloud Connector they need for SAP BTP runs on the customer's VMs. SAP's Private Link
+                  Service brings requests that start in BTP into the customer's network privately, one way only; traffic
+                  into BTP still uses its public interface. Through the peering, SAP opens remote function calls for BAPIs
+                  and IDocs, HTTPS <span class="acro-exp">(HyperText Transfer Protocol Secure)</span> for OData, REST <span class="acro-exp">(Representational State Transfer)</span> and SOAP, and JDBC or ODBC straight to SAP HANA.
+                  <!-- fact: the preferred architecture uses existing ExpressRoute or VPN gateways in the customer's subscription, with the SAP RISE virtual network as a spoke connected to the customer's hub through peering with remote gateway transit, so central policies and security rules also apply to RISE; an on-premises connection established within RISE directly is available only for reaching the SAP managed virtual network and can't be used to access the customer's own virtual networks; a virtual network can have only one gateway, local or remote, so with remote gateway transit no gateways can be added in the SAP RISE/ECS virtual network; migration to RISE runs in phases over several months or longer, plan how systems are reachable and data transfer is routed in each phase, and avoid temporary VPN solutions created without considering later phases | source: Microsoft Learn, "Connectivity with SAP RISE", updated 2025-05-14, fetched and read | checked: 2026-12 -->
+                  <!-- fact: two VMs inside the RISE/PCE virtual network host DNS servers; customers must provide and delegate to SAP a subdomain or zone such as ecs.contoso.com, for which SAP DNS servers hold a master role; DNS zone transfer from the SAP DNS servers to the customer's DNS servers is the primary method to replicate the entries; zone transfer applies when customers operate a custom DNS solution such as AD DS or BIND servers in the hub virtual network; Azure provided DNS and Azure private zones don't support DNS zone transfer and can't accept the replication; SAP typically doesn't support external DNS service providers for the delegated zone | source: Microsoft Learn, "Connectivity with SAP RISE", updated 2025-05-14, fetched and read | checked: 2026-12 -->
+                  <!-- fact: network communication to and from the internet isn't enabled by default for SAP RISE/ECS, which uses private IP ranges only, and internet connectivity requires planning with SAP; when enabled it's protected by NSGs, ASGs, Application Gateway with Web Application Firewall, proxy servers and others, entirely managed by SAP within the RISE virtual network; customer applications connect to the internet from their own virtual networks; an SAP Cloud Connector needed for integration runs on the customer's VMs; SAP Private Link Service serves uni-directional requests originating from BTP into the customer's network through a private IP range, and connections into BTP use a public interface; https, RFC and JDBC/ODBC are available through private network ranges, RFC for BAPI and IDoc and https for OData and REST/SOAP, plus https on a public IP exposed by an SAP-managed application gateway | source: Microsoft Learn, "Connectivity with SAP RISE", updated 2025-05-14, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Protocol</th><th>Used for</th><th>Path</th></tr></thead>
+                    <tbody>
+                      <tr><td>Remote function call</td><td>BAPIs and IDocs</td><td>Private, through the peering</td></tr>
+                      <tr><td>HTTPS</td><td>OData, REST and SOAP</td><td>Private, or a public IP <span class="acro-exp">(Internet Protocol)</span> on SAP's Application Gateway</td></tr>
+                      <tr><td>JDBC and ODBC</td><td>Direct connections to SAP HANA</td><td>Private, through the peering</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Choose the hub DNS servers that will take SAP's zone transfer before the peering goes live.</strong> Azure's built-in DNS and private DNS zones can't accept one, and every RISE host name depends on that copy.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Data, archiving and security</div>
+                <div class="concept-title">Data Leaves RISE Through a Runtime and a Gateway You Run, Archives Go to Blob Storage, and Sentinel Watches the Application Layer</div>
+                <div class="concept-desc">
+                  SAP exposes the ports, and the customer runs whatever connects to them. Data Factory and Synapse reach SAP
+                  through an <strong class="c-cyan">integration runtime</strong>. Most SAP connectors exist only on the
+                  self-hosted integration runtime, which the customer deploys and operates in its own virtual network and
+                  which talks to RISE over the peering on private addresses only, inside the network security group rules;
+                  the connector for SAP ECC also runs on the Azure integration runtime, which reaches SAP through a public IP
+                  on SAP's application gateway over HTTPS. Logic Apps, Power Apps and Power BI <span class="acro-exp">(Business Intelligence)</span> use an <strong
+                  class="c-cyan">on-premises data gateway</strong>, a customer-run VM in Azure or on-premises, which uses
+                  the SAP .NET Connector for remote function calls, BAPIs and IDocs. API <span class="acro-exp">(Application Programming Interface)</span> Management in front of SAP adds
+                  throttling, usage quotas and SAP principal propagation, so a caller signed in with Microsoft 365 keeps
+                  their SAP backend authorizations. SAP knows nothing of what connects, and licensing for SAP data reached by
+                  an outside application is a question for SAP. For archiving, SAP Information Lifecycle Management
+                  (<strong class="c-cyan">SAP ILM</strong>) governs data volumes, retention and the decommissioning of legacy
+                  systems, and its ILM Store writes S/4HANA archive files and attachments to Azure Blob Storage: register an
+                  application with a client secret, create the storage account with secure transfer required, public blob
+                  access off, minimum TLS <span class="acro-exp">(Transport Layer Security)</span> 1.2 and storage account key access off, then give that application the Storage
+                  Blob Data Contributor role and no other user any access. For security, the <strong
+                  class="c-cyan">Microsoft Sentinel solution for SAP</strong> is deployed in the customer's subscription and
+                  run entirely by the customer, and with RISE it sees the application layer only, collected by a data
+                  connector agent on a VM or container in the customer's subscription or by the agentless connector, which
+                  reaches SAP through SAP Integration Suite's Cloud Connector as an authorized user for remote function
+                  calls. Operating system, infrastructure and SAP HANA database logs come only from <strong
+                  class="c-cyan">SAP LogServ</strong>, an optional add-on built by SAP that pushes them into Sentinel. A
+                  Sentinel playbook can block a suspicious user in SAP ERP, SAP BTP or Entra ID, with a step in Teams for
+                  someone to intervene. Sign-in to RISE is set up as for any SAP system, except that Kerberos SPNEGO
+                  against Active Directory needs SAP's involvement; RISE's Windows servers aren't members of the
+                  customer's domain and don't need to be, because the Kerberos token is read on the client.
+                  <!-- fact: data integration with Azure Data Factory or Synapse uses a self-hosted integration runtime or the Azure integration runtime; most SAP connectors are only available for the self-hosted IR, while the SAP ECC connector can be used through both; the Azure IR accesses SAP through a public IP address that SAP RISE/ECS provides through an application gateway, over https; self-hosted IR connectors communicate through the vnet peering and private network addresses only, limited by network security group rules; the customer deploys and operates the self-hosted IR; the on-premises data gateway, a VM in Azure or on-premises deployed and operated by the customer, serves Logic Apps, Power Apps and Power BI and uses the SAP .NET connector to run RFC, BAPI or IDoc calls; Azure API Management offers request throttling, usage quotas and SAP Principal Propagation to retain SAP backend authorizations with Microsoft 365 authenticated callers; SAP RISE/ECS has no knowledge of the connected applications, and SAP must be contacted for license implications of accessing SAP data through external applications | source: Microsoft Learn, "Integrate Azure services with SAP RISE", updated 2026-02-02, fetched and read | checked: 2026-12 -->
+                  <!-- fact: SAP ILM manages data volumes, retention management and the decommissioning of legacy systems; SAP ILM Store stores archive files and attachments from the SAP system, such as S/4HANA, in Azure Blob storage; register a new application with a client secret, create a Blob storage account with secure transfer enabled, blob public access false, minimum TLS version 1.2 and storage account key access false, assign the Storage Blob Data Contributor role to the application, and ensure no other user has access to the storage account apart from the registered application | source: Microsoft Learn, "SAP ILM with Microsoft Azure Blob Storage", updated 2026-03-12, fetched and read | checked: 2026-12 -->
+                  <!-- fact: for SAP RISE/ECS the Microsoft Sentinel Solution for SAP must be deployed in the customer's Azure subscription and customers manage all parts of it; the diagram shows an intermediary VM or container in the customer's subscription with the SAP data connector agent; customers can only integrate the SAP application layer, and infrastructure and operating system logs are only available through the optional SAP LogServ solution; prebuilt SOAR playbooks can block a suspicious user on SAP ERP, SAP BTP or Microsoft Entra ID with an intervention option from Microsoft Teams; SSO steps don't differ from a natively run SAP system, with SPNEGO against Active Directory configured by the customer and SAP; Windows systems in RISE aren't integrated with the customer's Active Directory domain, and domain integration isn't necessary for SSO with AD/Kerberos because the domain security token is read on the client device | source: Microsoft Learn, "Azure identity and security services with SAP RISE", updated 2026-03-09, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the agentless SAP data connector is a cloud-native connector that uses SAP Integration Suite, specifically SAP Cloud Connector, as the connectivity layer, with no customer-managed VMs or containers; it needs an authorized RFC user, authenticating with SAP username and password or X509/SNC certificates, and covers SAP application-layer logs | source: Microsoft Learn training, "Microsoft Sentinel with SAP RISE", updated 2025-03-24, fetched and read | checked: 2026-12 -->
+                  <!-- fact: SAP LogServ is an optional add-on, a Sentinel-native push-based integration built by SAP; the application layer of user activities, business transactions, audit logs, sensitive transactions and RFC calls comes from Microsoft Sentinel for SAP through the agentless data connector, the infrastructure layer of operating system logs, syslog and NetWeaver infrastructure traces and the database layer of SAP HANA audit logs, diagnostic traces and security events come from the SAP LogServ add-on | source: Microsoft Learn training, "Microsoft Sentinel Solution for SAP integration with SAP LogServ add-on", updated 2026-03-13, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Layer</th><th>What's covered</th><th>Provided by</th></tr></thead>
+                    <tbody>
+                      <tr><td>Application</td><td>User activity, business transactions, audit logs, sensitive transactions, remote function calls</td><td>Microsoft Sentinel solution for SAP</td></tr>
+                      <tr><td>Infrastructure</td><td>Operating system logs, syslog, NetWeaver infrastructure traces</td><td>SAP LogServ add-on</td></tr>
+                      <tr><td>Database</td><td>SAP HANA audit logs, diagnostic traces, security events</td><td>SAP LogServ add-on</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">With RISE, SAP opens the ports and the customer brings everything that uses them.</strong> Budget for LogServ if the security team needs database and operating system logs, because the Sentinel solution alone stops at the application.</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
           <!-- ── TOPIC: AZURE MONITOR & KQL ───────────────────────────────── -->
           <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
