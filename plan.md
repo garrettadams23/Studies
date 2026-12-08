@@ -73,7 +73,7 @@ the row needs was already running. Three are left, and all three want a stopwatc
 | Gates | **48**, and the same 48 in `make all` and in CI | `check_gates.py` |
 | Gate results | check · smoke **169** · search **59** · resilience **64** · axe 33/33 · mobile 16/16 · visual 2/2 · backup 3/3. The error-code lookup added one check to each of smoke, mobile and axe's two themes, the expand switch one to smoke, and the owner's 0x80070001 one more to smoke, and the codes the topics name one more. Visual is 0/2 in the container that ran the last session, and that is not a regression: its Playwright is 1.63.0, whose Chromium 153 draws the chip labels about 10% wider than the 1.56.0 CI pins (Chromium 141), and CI matched the same baselines 2/2 on 2026-10-11. `visual_test.mjs` names both versions now, and refuses `--update` under any Playwright but the pinned one | `make all` |
 | Cards ending on a table with no verdict | **10**, all deliberate lookup tables in `military` — two of the original twelve turned out to have a judgement their table was carrying silently | `lint_content.py` |
-| Session records | **13** here, **512** in `plan-archive.md` | `check_plan_numbers.py` |
+| Session records | **14** here, **512** in `plan-archive.md` | `check_plan_numbers.py` |
 
 **`make all` is the contract — and it held a claim it could not keep.** *If it passes, CI
 passes* was written when `check_gates.py` was added, because the workflow had been red on
@@ -6738,6 +6738,84 @@ pane, drillthrough, export settings, mobile layouts, personalized visuals, acces
 refresh — read on Microsoft Learn first, with its census queries written before the draft and the draft screened
 before the splice. Before it, the screen's next rule.
 
+## 186. What shipped — the hundred-and-eighty-first wave, the screen that runs the search, and the report a reader moves through
+
+Recorded below as *Session — the hundred-and-eighty-first wave, and the moves found before the splice*. §185's queue,
+in its order. First the screen's next rule, as `query_probe.mjs --draft`; then the first half of PL-300's fourth gap,
+as a new `cloud` topic placed after *Building a Power BI Report* and before *Power BI Development Lifecycle*: *Power BI
+Report Interactivity — Bookmarks, Buttons, Drillthrough, Tooltips, Edit Interactions, the Selection Pane, Sorting &amp;
+Sync Slicers*. Three and a half of the path's seven gaps remain.
+
+**The draft screen.** §185 asked for a screen that counted how many topics hold each of a query's words with and
+without the draft, and ran the relaxation on both counts. It was built as the search itself instead: `node
+tools/query_probe.mjs --draft DOMAIN FILE` loads the built page, searches every census query, puts the draft into its
+domain's source as the build would, with the id `assign_topic_ids()` would stamp, searches every query again and lists
+each one that moved, and how: a recorded verdict made stale, a card lost, a crossing of 60, the wrong card, widened,
+traded, narrowed or answered. A query that found the draft as one card more is counted, not listed. Restating the
+relaxation in Python would have been a copy of the page's rules, looser than the page, which is the mistake the word
+screen's first version made with the matching rules. It was checked against the
+hundred-and-eightieth wave from a worktree at that wave's parent commit. On the draft as it stood before the fix it
+listed *blast radius incident graph* 11 to 56 and *azure firewall premium idps* 1 to 10, and its 79 moved queries were
+the 79 counts that changed between that wave's census before the splice and its census after the first build; on the
+topic as shipped it listed 76, the 76 that changed by the final build. It lists a third widening §185 did not
+mention, *waf anomaly score* from 1 card to 2, which kept its wanted card. A draft file holding two topics is refused
+with exit 2. It runs in about five minutes here, against a second or two for `screen_draft.py`, which is why the loop
+runs the word screen first; the manual's loop section says so and why.
+
+| Card | What it says | Read on |
+|---|---|---|
+| Interactions between visuals | The default cross-filtering and cross-highlighting, what each does to the other visual and the three chart types that can only be cross-filtered; Ctrl+click, the lasso and its 3,500 points, and the keyboard's route to it; Edit interactions' Filter, Highlight and None, pair by pair and saved with the report; slicers filtering other slicers; drilling, which moves nothing else until Apply drill down filters to is set to Entire page; and the matrix that errs | Microsoft Learn's *Change how visuals interact in a Power BI report*, 21 April 2026, *Filters and highlighting in Power BI reports*, 29 August 2025, *Multiselect data elements, data points, and visuals in Power BI*, 1 November 2025, and *Slicers overview in Power BI*, 19 October 2026 |
+| Bookmarks | What a bookmark captures; report bookmarks and personal ones; Data, Display, Current page and All or Selected visuals, and Microsoft's advice to turn Data off on a bookmark that switches views; the slide show, groups and ungrouping; Update after a visibility change; three cautions | *Create report bookmarks in Power BI to share insights and build stories*, 1 December 2025, cited twice here and once in the next card |
+| The Selection pane | Every object on the page, the eye icon and the bookmark that records it, and the slicer that filters while hidden; groups in Desktop, nesting, layer order, hiding a group, selecting inside one, merging two, a group's background, and the modern visual header grouping needs | The bookmarks page, and *Group visuals in Power BI Desktop reports*, 17 February 2026 |
+| Buttons and navigators | Five states and what each card sets per state; the nine actions, from Back to Data function, and the numeric measure an action can't take; Ctrl+click; page and bookmark navigators, what each keeps in step, bookmark groups for two navigators, deselection, layout and the selected state; one active bookmark per report; a destination chosen by a slicer; Microsoft's accessibility advice for a navigator | *Create and configure buttons in Power BI reports*, 1 December 2025, and *Create page and bookmark navigators*, 5 February 2026 |
+| Drillthrough | Drillthrough against drill mode; the drillthrough well, compound filters and the Back button added by itself; the right-click and the button; Microsoft's checks when the page isn't offered or filters wrongly; the disabled button; the menu's order in the service; cross-report drillthrough's five conditions | *Drillthrough in Power BI reports: Navigate to detailed insights*, 2 March 2026 |
+| Tooltips | Three kinds on one visual; the Tooltip well, its aggregations, Tooltip fields only, the sentence template with its field and field-parameter references, and an ISINSCOPE label for a drillable axis; the visuals with the full set and the tables without a well; the report page tooltip, made, assigned and limited; the Help tooltip | *Tooltips overview*, 24 April 2026, *Visual tooltips in Power BI*, 7 June 2026, and *Create report tooltips in Power BI*, 3 March 2026 |
+| Sorting and synced slicers | More options' four sorts and the visuals that can't sort; Shift+select for multiple columns; what the report keeps for a reader and Reset to default; Sort by column as the author's; Sync and Visible, the hidden synced slicer, sync groups and composite models; Apply all and Clear all slicers, Microsoft's 66 queries to 6 and 24 needless, the pending clock and the hidden last button | *Change how a chart is sorted in a Power BI report*, 1 December 2025, *Slicers overview in Power BI*, and *Create Apply all and Clear all slicers buttons in Power BI reports*, 1 December 2025 |
+
+**Fifteen pages read for the topic, fourteen cited.** Seventeen anchors cite the fourteen, each by its ms.date: the
+bookmarks page three times and the slicers overview twice. The fifteenth, *Customize buttons in Power BI reports*, 1
+December 2025, was read for the button card and says nothing the card needs that the buttons page doesn't. One page
+contradicts itself, and the card follows its list: *Create and configure buttons* says buttons have *four possible
+states* and then names five, Loading the fifth, so the card says five. Two pages name one switch differently: *Create
+report tooltips* turns a page into a tooltip with the *Tooltip* slider on the Page information card, and *Visual
+tooltips* troubleshoots it as *Allow use as tooltip*, so the card says only that the Page information card turns the
+page into a tooltip. One span: the Data function action is offered only with the *translytical task flows preview* on,
+and a preview's name is what changes first. Nine more pages, for the gap's second half, were fetched with these and
+wait for the next wave: three on mobile layouts, one each on export and personalized visuals, three on accessibility
+and one on automatic page refresh.
+
+**The split.** The study guide lists thirteen skills under *Enhance reports for usability and storytelling*. The topic
+before this one carries ten of *Create reports*' eleven in 53,730 bytes, and thirteen in one topic would have run far
+past it, so the gap is two topics: this one the eight about moving through a report,
+bookmarks, custom tooltips, interactions, navigation, sorting, sync slicers, the Selection pane and drillthrough, and
+the next the five about who reads it and on what, export settings, mobile layouts, personalized visuals, accessible
+design and automatic page refresh. The PL-300 blurb says the fourth gap is half filled and names both halves.
+
+**What the two screens found.** `tools/screen_draft.py` flagged five older queries whose every word the draft held,
+none through the topic's subject: *the user says the file is gone*, a recorded zero, through *say* and *gone*; *port
+already in use*, at 60, through *already*; *nobody owns this service* through *nobody*; *it works the first time and
+fails after that* through *fails* and *time*; and *date time group*, recorded as wide, through *time*, which *at a
+time* and *eleven times* both hold, because a form longer than `SHORT_TERM`'s four letters matches inside a word. The words came
+out and a second run flagged none. The draft screen then found the two queries §185 found only after the build, by
+the same route and through new words: *blast radius incident graph* from 11 to 56 through *Geography* in the tooltip
+card's DAX, and *azure firewall premium idps* from 1 to 10 through *Premium Per User* in a sentence on who can share
+a report with buttons, and narrowed *waf rate limit rule* from 11 to 9 through *Three limits*. The table became
+*Location*, the sentence came out, the cautions became cautions, and a second run moved only the 18 new queries and
+33 that found the topic as one more card. The census after the build agreed with it query for query.
+
+**Links and the path.** Ten links both ways: *Building a Power BI Report*, *Date Tables &amp; Time Intelligence in
+Power BI*, for Sort by column, *DAX — Row and Filter Context*, for ISINSCOPE and SELECTEDVALUE, *Semantic Model
+Relationships*, for field parameters and the relationships a drillthrough filter crosses, *Optimizing a Semantic
+Model*, for Performance analyzer and the queries a slicer sends, *Semantic Model Storage Modes*, for composite models,
+*Power BI Governance*, for the workspace cross-report drillthrough needs, *Web Accessibility (a11y) — WCAG &amp;
+ARIA*, for alt text, focus order and what a screen reader can't read, *Usability — Affordances, Heuristics &amp; Why
+the User Pushed the Pull Door*, `web`'s, for buttons that look like what they do, and *Descriptive vs Inferential*.
+The PL-300 path grows from 29 steps to 30, the topic after *Building a Power BI Report*.
+
+**The queue.** The second half of PL-300's fourth gap: export settings, mobile layouts, personalized visuals, accessible
+design and automatic page refresh, from the nine pages already fetched, read on Microsoft Learn first, with its census
+queries written before the draft and both screens run before the splice.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -7730,5 +7808,42 @@ suite passed.
 2 commits · 1 topic, 7 cards · 25 anchors, 2 spans · PL-300 path 28 -> 29 steps · topics 1,695 -> 1,696
 16 census queries, 0 of 16 -> 16 of 16 · census 1,748 of 1,770, 0 unexplained · dated claims 1,434 -> 1,461
 2 older queries moved by the relaxation, found by the census and not the screen, and put back
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the hundred-and-eighty-first wave, and the moves found before the splice
+
+§185's queue, in its order: the screen's next rule, then the first half of PL-300's fourth gap. *Content ideas* §186
+is the table.
+
+### Read first
+
+Fifteen pages were read before the census queries were run, from Power BI's documentation on bookmarks, buttons and
+their customization, page and bookmark navigators, report page tooltips, the tooltips overview and visual tooltips,
+visual interactions, filters and highlighting, multiselect, grouping, drillthrough, sorting, the slicers overview and
+the Apply all and Clear all slicers buttons. Fourteen are cited. Nine more were fetched for the gap's second half.
+
+### The order, kept
+
+The screen's next rule came first, as `query_probe.mjs --draft`, and was checked against the hundred-and-eightieth
+wave, from a worktree at its parent commit, before anything relied on it: both of that wave's drafts, and both
+censuses, query for query. The eighteen queries were written before the draft and measured a site without the topic,
+0 of 18. The draft was screened twice before the splice. `screen_draft.py` flagged five, the words came out and a
+second run flagged none; the draft screen found two widenings and a narrowing the word screen cannot see, they came
+out, and a second run moved nothing but the eighteen and the queries that found one card more.
+
+### What the gates found
+
+The linter passed the splice on its first run, and the annotator added two expansions, *BI* in the title and *URL*
+after *Web URL*. `make check` failed first on the social card, which the loop re-renders after the census and which
+was re-rendered then, and second on the plan's measured-state rows, which this record and §186 bring up to date. The
+census after the build answered all 18, put nothing over 60, and agreed with the draft screen's prediction on every
+one of the 18, *bookmark navigator* included, whose single card changed to the right one at the same count. The
+topic and its links and path step cost the page 44,851 bytes, so the 1.0 MB left holds about 23 topics like it.
+
+```
+3 commits · 1 tool, 1 topic, 7 cards · 17 anchors, 1 span · PL-300 path 29 -> 30 steps · topics 1,696 -> 1,697
+18 census queries, 0 of 18 -> 18 of 18 · census 1,766 of 1,788, 0 unexplained · dated claims 1,461 -> 1,479
+draft screen: wave 180's 79 and 76 moves reproduced; 3 found on this draft and fixed before the splice
 48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
