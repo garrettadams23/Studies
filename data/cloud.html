@@ -15905,6 +15905,339 @@ Place Label =
             </div>
           </div>
 
+          <!-- ── TOPIC: PATTERNS AND TRENDS IN POWER BI ─────────────────────── -->
+          <div class="topic" data-reviewed="2026-12">
+            <div class="topic-header">
+              <span class="topic-icon">📈</span>
+              <span class="topic-name">Patterns &amp; Trends in Power BI <span class="acro-exp">(Business Intelligence)</span> — the Analyze Feature, Groups, Bins &amp; Clusters, AI <span class="acro-exp">(Artificial Intelligence)</span> Visuals, the Analytics Pane &amp; Anomalies</span>
+              <span class="topic-badge">Azure • Data</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+
+              <div class="concept-card">
+                <div class="concept-label">The Analyze feature</div>
+                <div class="concept-title">Analyze, on a Data Point's Menu, Explains a Change From the Point Before It or Finds Where a Distribution Differs</div>
+                <div class="concept-desc">
+                  Power BI can say why a value moved without anyone setting a filter by hand. Right-clicking a data point in a
+                  bar or line chart and choosing <strong class="c-cyan">Analyze</strong>, then <strong class="c-cyan">Explain
+                  the increase</strong>, or Explain the decrease when the point before it was higher, runs Power BI's machine
+                  learning algorithms over the model. Every such insight is about the change from the immediately previous data
+                  point, the bar or column before, so the first point in a visual has none. The answer opens in a window holding
+                  a visual and a description of the categories that most influenced the change: a waterfall chart by default,
+                  with icons at its foot that switch it to a scatter chart, a 100% stacked column chart or a ribbon chart. The
+                  algorithm doesn't simply return the values that hold most of the change. It breaks the measure down by each of
+                  the model's other columns for the two periods and returns the columns whose relative contributions moved
+                  most, so a category whose share went from 1% to 6% outranks one that went from 50% to 55%, and a column with
+                  many distinct values counts for less. If sales grew by the same 55% in every category, country and kind of
+                  customer, there is nothing for it to find.
+                  <strong class="c-cyan">Find where this distribution is different</strong>, on the same menu, works from any
+                  data point or from the visual as a whole. It applies each value of the model's other columns to the original
+                  visual as a filter and returns the filters whose result differs most, grouped by column with up to three
+                  values each, as a column chart: the filtered values in the default color, the overall values in gray. Up to
+                  three filters can be shown together, chosen by selecting a data point or Ctrl-clicking more than one. For an
+                  additive measure such as total sales it compares relative values, on two axes, so a product whose sales
+                  split between countries in the same proportions as the total isn't different; for a non-additive measure
+                  such as a margin it compares absolute values, on one axis. It doesn't promise to examine every column in the time it has, and its description says
+                  how much of the data a filter value covers. Both features work in reading and in editing mode, and in editing
+                  mode the + at the top of a result adds its visual to the report as if it had been built by hand. The thumbs up
+                  and down send feedback, which doesn't train the algorithm.
+                  <!-- fact: right-click a data point and select Analyze, then Explain the decrease (or increase, if the previous bar was lower), or Analyze, then Find where this distribution is different; the insights feature is contextual, based on the immediately previous data point such as the previous bar or column, and is enabled by default; Power BI runs its machine learning algorithms over the data and populates a window with a visual and a description of which categories most influenced the increase or decrease, by default a waterfall visual, with small icons at the bottom to display a scatter chart, stacked column chart or ribbon chart | source: Microsoft Learn, "Apply insights in Power BI to explain fluctuations in visuals", updated 2026-02-04, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the algorithm doesn't simply return the values that account for the biggest amount of the change; it takes all the other columns in the model, calculates the breakdown by that column for the before and after periods, and returns the columns with the biggest change to relative contribution; cardinality is factored in, a difference being less significant when a column has a large cardinality, and categories whose original values were high or close to zero are weighted higher, so a change from 1% to 6% is more interesting than one from 50% to 55%; if sales increased by 55% for every category, country or region and type of customer, nothing in the data helps explain the change | source: Microsoft Learn, "Apply insights in Power BI to explain fluctuations in visuals", updated 2026-02-04, fetched and read | checked: 2026-12 -->
+                  <!-- fact: insights can be used in reading or editing mode; the + button at the top of the visual adds the selected visual to the report as if created manually, and only when editing a report; the thumbs up and thumbs down feedback doesn't currently train the algorithm; because insights come from changes between data points, they can't be accessed on the first data point in a visual | source: Microsoft Learn, "Apply insights in Power BI to explain fluctuations in visuals", updated 2026-02-04, fetched and read | checked: 2026-12 -->
+                  <!-- fact: right-click any data point or the visual as a whole and select Analyze, then Find where this distribution is different; insights are provided as a column chart, the values with the selected filter applied in the default color and the overall values in grey; up to three filters might be included, chosen by selecting a data point or ctrl-click; for simple additive measures the comparison is on relative values, using a dual axis, and for non-additive measures such as margin on absolute values, using a single axis; the algorithm applies the values of all the other columns as filters to the original visual and finds which produce the most different result; results are grouped by column, with up to three values shown per column; not all columns are necessarily examined in the time available; the description indicates the share of records that match a filter | source: Microsoft Learn, "Apply insights in Power BI to discover where distributions vary", updated 2026-02-04, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th></th><th>Explain the increase or decrease</th><th>Find where this distribution is different</th></tr></thead>
+                    <tbody>
+                      <tr><td>Compares</td><td>A data point with the one before it</td><td>The visual with itself under each value of the other columns</td></tr>
+                      <tr><td>Starts from</td><td>Any data point but the first</td><td>Any data point, or the whole visual</td></tr>
+                      <tr><td>Shows</td><td>A waterfall chart, or a scatter, 100% stacked column or ribbon chart</td><td>A column chart, up to three filters against the overall</td></tr>
+                      <tr><td>Can't use</td><td>TopN, include and exclude or measure filters, Show value as, RLS or OLS, an app</td><td>TopN or measure filters, Show value as</td></tr>
+                      <tr><td>Can't run on</td><td colspan="2">DirectQuery, a live connection, on-premises Reporting Services or an embedded report</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Read an explanation as where to look, not why.</strong> Both features rank columns by how far a measure's split moved, and a non-numeric or filtered measure stops them; the answer narrows the search, and the reason still has to be found in the data.</div>
+                  <!-- fact: unsupported for explain the increase or decrease: TopN filters, include and exclude filters, measure filters, non-numeric measures, use of Show value as, filtered measures, categorical columns on the X-axis unless they define a sort by column that's scalar, and RLS or OLS enabled data models; the feature doesn't support DirectQuery, live connect, on-premises Reporting Services or embedding, nor reports distributed as an app | source: Microsoft Learn, "Apply insights in Power BI to explain fluctuations in visuals", updated 2026-02-04, fetched and read | checked: 2026-12 -->
+                  <!-- fact: unsupported for find where this distribution is different: TopN filters, measure filters, non-numeric measures, use of Show value as and filtered measures; DirectQuery, live connect, on-premises Reporting Services and embedding aren't supported | source: Microsoft Learn, "Apply insights in Power BI to discover where distributions vary", updated 2026-02-04, fetched and read | checked: 2026-12 -->
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Groups, bins and clusters</div>
+                <div class="concept-title">A Group Is Chosen by Hand, a Bin Is a Fixed Width and a Cluster Is Found by Power BI, and Each Becomes a Field</div>
+                <div class="concept-desc">
+                  A visual aggregates its data into chunks by the values it finds, and three features in Power BI Desktop draw
+                  those chunks differently. A <strong class="c-cyan">group</strong> is chosen by hand: Ctrl-select two or more
+                  data points on a visual, right-click one of them and choose Group, then Group. The group goes into the visual's
+                  Legend well with <em>(groups)</em> after its name, and into the Fields list. Edit groups, from either place,
+                  opens the Groups dialog, where a group is renamed, items are moved from Ungrouped values into a group, two or
+                  more of them make another, and Ungroup takes items out; what is left can go into an Other group or stay
+                  ungrouped. New group, on a field's right-click menu, makes a group with no visual involved.
+                  A <strong class="c-cyan">bin</strong> is a group of equal width, and making them is binning. New group on a
+                  numeric or time field, with a Bin size set, adds a field whose name ends in <em>(bins)</em>, so sales fall into steps of 1,000,000 dollars
+                  instead of the 923,983-dollar chunks the data suggested. A calculated column can be binned, and a measure can't.
+                  A <strong class="c-cyan">cluster</strong> is found by Power BI. On a scatter chart, More options (…), then
+                  Automatically find clusters, opens a Clusters window with a name, a field and a description, and a Number of
+                  clusters box that is blank by default, which lets Power BI decide how many; a number typed there fixes it. The
+                  algorithm adds a categorical field to the model, found in the Data pane, and puts it in the chart's Legend
+                  well, where it cross-highlights like any legend; Edit clusters, on the field's menu, changes it. A scatter chart
+                  clusters on its two measures, so clusters over more of them are found the same way on a table visual that holds
+                  them all. Clustering isn't grouping: it looks for data points that are like each other and unlike the rest,
+                  where a group holds whatever its author put in it.
+                  <!-- fact: grouping applies to Power BI Desktop; select two or more elements on a visual by using Ctrl+Select, right-click one, and choose Group, then Group; Power BI adds the group to the visual's Legend well with (groups) appended, and it appears in the Fields list; right-click the group in the Legend well or the Fields list and choose Edit groups; in the Groups dialog box, rename the group, add members from the Ungrouped values list with Group, create a new group from two or more ungrouped items, remove items with Ungroup, and move ungrouped values into the Other group or leave them ungrouped; a group can be created for any field by right-clicking it and selecting New group | source: Microsoft Learn, "Use grouping and binning in Power BI Desktop", updated 2026-08-24, fetched and read | checked: 2026-12 -->
+                  <!-- fact: binning sets the bin size for numerical and time fields, puts values into equally sized groups, and can be made for calculated columns but not for measures; right-click a field, choose New group, set the Bin size, and a new field appears in the Fields pane with (bins) appended; for example, sales figures in bin sizes of 1,000,000 dollars instead of chunks of 923,983-dollar sizes | source: Microsoft Learn, "Use grouping and binning in Power BI Desktop", updated 2026-08-24, fetched and read | checked: 2026-12 -->
+                  <!-- fact: clustering identifies a segment of data that's similar to each other but dissimilar to the rest, a process different from grouping; on a scatter chart select More options, then Automatically find clusters; the Clusters window lets you edit the name, field and description, and the Number of clusters box is blank by default, meaning Power BI finds the number it determines makes most sense; Power BI creates a new categorical field holding the cluster groups, added to the scatter chart's Legend well, usable for cross-highlighting, and to the data model in the Data pane; right-click it and select Edit clusters; a scatter chart uses two measures, and a table visual finds clusters by using more than two | source: Microsoft Learn training, "Apply clustering techniques", updated 2025-06-16, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th></th><th>Who sets the members</th><th>Made with</th><th>The new field</th></tr></thead>
+                    <tbody>
+                      <tr><td>Group</td><td>The author, value by value</td><td>Ctrl-select, then Group; or New group on a field</td><td>Ends in <em>(groups)</em></td></tr>
+                      <tr><td>Bin</td><td>A width, the Bin size</td><td>New group on a numeric or time field, or a calculated column</td><td>Ends in <em>(bins)</em></td></tr>
+                      <tr><td>Cluster</td><td>Power BI, by similarity, into as many as it picks or is told</td><td>Automatically find clusters, on a scatter chart or a table</td><td>A categorical field in the Data pane</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">A group says what the author knows; a cluster suggests what they don't.</strong> A group or bin holds exactly what was chosen or the width that was set, while a cluster is the algorithm's proposal, worth checking before it becomes a category on a report.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Key influencers</div>
+                <div class="concept-title">Key Influencers Ranks What Drives a Metric, One Factor at a Time, and Finds the Segments Where It Runs High</div>
+                <div class="concept-desc">
+                  The <strong class="c-cyan">key influencers</strong> visual takes the metric to explain in its Analyze well and
+                  the fields that might explain it in Explain by, any number of them, and ranks the factors that matter. Its Key
+                  influencers tab weighs each factor on its own: being a consumer, say, as the factor that most raises the
+                  likelihood of a low rating. Its <strong class="c-cyan">Top segments</strong> tab finds combinations of values
+                  where the metric runs high, ranked by how high: in Microsoft's sample, a segment of established customers with
+                  more than four support tickets gave 74.3% low ratings, against 11.7% overall. Counts, turned on from the
+                  Analysis card of the Format pane, draw a ring around each influencer's bubble for roughly how much of the data
+                  it holds, so a strong factor that covers a handful of customers shows as small.
+                  The analysis runs at the level of the Analyze field's table, and every factor in Explain by has to be defined at
+                  that level. A categorical metric, a rating of high or low, is analyzed with a logistic regression; an
+                  unsummarized numeric field can be analyzed either way, switched between Categorical and Continuous Analysis
+                  Type on the Analysis card; and a measure or summarized column is always continuous, analyzed with a linear
+                  regression at the level of the Explain by fields, unless a field such as an ID in <strong class="c-cyan">Expand
+                  by</strong> sets a finer level without becoming a factor itself. Both regressions run on ML.NET, and a Wald
+                  test at a p-value of 0.05 decides what counts as an influencer, so a factor seen in few rows isn't one however
+                  different it looks. The segments come from a decision tree that tests each split at the same p-value. A
+                  continuous factor that isn't linear enough against the metric, by a Pearson or point biserial correlation test,
+                  is put into bins, five at most. The visual analyzes a sample of 10,000 data points, needs at least 100
+                  observations of the state it explains and 10 of the states it compares with, and warns that a metric with more
+                  than 10 unique values may give a weaker analysis. It doesn't support DirectQuery, a live connection to Azure
+                  Analysis Services or SQL <span class="acro-exp">(Structured Query Language)</span> Server Analysis Services, Publish to web or SharePoint Online embedding, it needs .NET
+                  Framework 4.6 or later, and it can't analyze a categorical metric when the model sets Discourage Implicit
+                  Measures, as a model with calculation groups does.
+                  <!-- fact: the key influencers visual has Key influencers and Top segments tabs; Analyze holds the metric to investigate, Explain by holds as many fields as wanted, and Expand by is used only when analyzing a measure or summarized field; the analysis runs on the table level of the field being analyzed and explanatory factors must be defined at that level; turning on counts through the Analysis card of the Format visual pane shows a ring around each influencer's bubble for the approximate percentage of data that influencer contains; Segment 1 in the sample has 74.3% low ratings against an average of 11.7%, established customers with more than four support tickets | source: Microsoft Learn, "Create key influencers visualizations", updated 2026-08-24, fetched and read | checked: 2026-12 -->
+                  <!-- fact: an unsummarized numerical field in Analyze can be switched between Categorical Analysis Type and Continuous Analysis Type in the Format visual pane; a measure or summarized column defaults to Continuous Analysis Type and can't be changed; measures and summarized columns are analyzed at the level of the Explain by fields used, and adding a field such as an ID to Expand by changes the level of the analysis without adding new influencers; the visual runs Pearson correlation for a continuous target and Point Biserial for a categorical one, and if the relationship isn't sufficiently linear it conducts supervised binning with a maximum of five bins | source: Microsoft Learn, "Create key influencers visualizations", updated 2026-08-24, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the visual uses ML.NET to run a logistic regression for categorical analysis and a linear regression for numeric analysis; a Wald test with a p-value of 0.05 determines whether a factor is an influencer; segments come from an ML.NET decision tree whose splits are tested for significance with a p-value of 0.05; the analysis runs on a sample of 10,000 data points; use at least 100 observations for the selected state and at least 10 for the states used for comparison; a warning appears when the metric has more than 10 unique values | source: Microsoft Learn, "Create key influencers visualizations", updated 2026-08-24, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the key influencers visual doesn't support DirectQuery, Live Connection to Azure Analysis Services and SQL Server Analysis Services, Publish to web, or SharePoint Online embedding; it requires .NET Framework 4.6 or higher; it doesn't support analyzing a categorical metric if Discourage Implicit Measures is set to true for the data model, for example when calculation groups are defined | source: Microsoft Learn, "Create key influencers visualizations", updated 2026-08-24, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>In Analyze</th><th>The analysis</th><th>Behind it</th></tr></thead>
+                    <tbody>
+                      <tr><td>A categorical field, a rating of high or low</td><td>What makes the chosen value likely</td><td>A logistic regression</td></tr>
+                      <tr><td>An unsummarized numeric field</td><td>Categorical or continuous, switched on the Analysis card</td><td>A logistic or a linear regression</td></tr>
+                      <tr><td>A measure or summarized column</td><td>Continuous only, at the level of Explain by, or of Expand by</td><td>A linear regression</td></tr>
+                      <tr><td>Any of them, on Top segments</td><td>Combinations of values where the metric runs high</td><td>A decision tree</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Give the visual rows, not totals.</strong> It needs at least 100 observations of what it explains and tests each factor's data before naming it, so a measure analyzed at too summarized a level finds little; an ID in Expand by gives the regression rows to learn from.</div>
+                  <!-- fact: a highly summarized analysis can make it hard for the regression model to find patterns, so running the analysis at a more detailed level, for example adding the house ID to Expand by, gives better results | source: Microsoft Learn, "Create key influencers visualizations", updated 2026-08-24, fetched and read | checked: 2026-12 -->
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Decomposition tree</div>
+                <div class="concept-title">A Decomposition Tree Splits a Measure by One Dimension After Another, and an AI Split Chooses the Next One</div>
+                <div class="concept-desc">
+                  The <strong class="c-cyan">decomposition tree</strong> takes a measure or an aggregate in Analyze and the
+                  dimensions to drill into in Explain by, and starts as a single node. The + beside a node splits it by any of
+                  those dimensions, in any order, and each split adds a level. Cross-filtering from another visual can reorder
+                  the nodes in a level and drops a path whose value goes blank, while the levels chosen so far stay pinned.
+                  An <strong class="c-cyan">AI split</strong>, listed at the top of the + menu with a light bulb, chooses the
+                  dimension: High value considers every available field and drills into the one that gives the highest value of
+                  the measure, Low value the lowest, and a dotted line points to the recommended node. Switched from the default
+                  Absolute analysis type to Relative, it looks instead for a value that stands out against the rest of its
+                  column: in Microsoft's example a genre selling about four times its even share, chosen over the only platform a
+                  publisher sells on. AI levels can follow one another and mix high with low, and they recalculate when another
+                  node is selected or the tree is cross-filtered, sometimes choosing a different column; a level chosen by hand
+                  can't follow an AI level, and selecting the light bulb makes an AI level an ordinary one. AI splits can be turned
+                  off in the visual's Analysis formatting options.
+                  An author can <strong class="c-cyan">lock</strong> levels: readers then explore paths within a locked level but
+                  can't change or remove it, and can still change and add the levels after it. Any number can be locked, but no
+                  unlocked level can come before a locked one. A tree holds at most 50 levels and shows 5,000 data points at once,
+                  the top 10 values in each level. It isn't supported on on-premises Analysis Services, and its AI splits aren't
+                  on Azure Analysis Services, Power BI Report Server, Publish to web, or with complex measures or measures from
+                  extension schemas in Analyze.
+                  The other AI visuals work in words. The <strong class="c-cyan">Q&amp;A visual</strong> draws a chart from a
+                  typed question, and Microsoft's Q&amp;A pages say every Q&amp;A feature is <span class="volatile" data-checked="2026-12">going away in February 2027</span>, with Copilot the recommended way to ask in its
+                  place. The narrative visual writes a summary of a page or of chosen visuals: in Custom mode, the smart
+                  narrative, up to four summaries per visual and 16 per page, with dynamic values that follow a cross-filter; in
+                  Copilot mode, from what is on the canvas rather than the model, refreshed by the reader after a filter changes.
+                  <!-- fact: the decomposition tree's Analyze field must be a measure or an aggregate, and Explain By takes one or more dimensions; the plus sign next to a node lets you choose which field to drill into, in any order; cross-filtering can change the order of the nodes within levels and filters out a path that goes blank, while existing levels remain pinned | source: Microsoft Learn, "Create and view decomposition tree visuals in Power BI", updated 2025-10-16, fetched and read | checked: 2026-12 -->
+                  <!-- fact: AI splits appear at the top of the list marked with a light bulb; High Value considers all available fields and determines which one to drill into to get the highest value of the measure, Low Value the lowest; a dotted line recommends a node; the Analysis type can be changed from Absolute to Relative, which looks for high values that stand out compared with the rest of the data in the column, as in a genre four times higher than its expected even split; multiple AI levels can be chained and mixed, they recalculate when a different node is selected or the tree is cross-filtered, a non-AI level can't follow an AI level, selecting the light bulb reverts an AI level to default behavior, and AI splits can be turned off under the Analysis formatting options | source: Microsoft Learn, "Create and view decomposition tree visuals in Power BI", updated 2025-10-16, fetched and read | checked: 2026-12 -->
+                  <!-- fact: a content creator can lock levels for report consumers; a locked level can't be removed or changed, consumers can explore different paths within it and can change and add levels after the locked ones; any number of levels can be locked but unlocked levels can't precede locked levels; the maximum number of levels is 50, the maximum number of data points visualized at one time is 5,000, and levels are truncated to the top 10; the tree isn't supported for on-premises Analysis Services, and AI splits aren't supported for Azure Analysis Services, Power BI Report Server, Publish to Web, or complex measures and measures from extensions schemas in Analyze | source: Microsoft Learn, "Create and view decomposition tree visuals in Power BI", updated 2025-10-16, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Q&A experiences are going away in February 2027, and Microsoft recommends Copilot for Power BI as a more advanced way to query data in natural language | source: Microsoft Learn, "Introduction: Use natural language to explore data with Power BI Q&A", updated 2026-05-22, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the Narrative visual has a Copilot mode, which uses AI to generate summaries, and a Custom mode, with text written and formatted by hand using dynamic values tied to fields and measures; a summary updates its generated text and dynamic values when the page is cross-filtered; Custom mode generates up to four summaries per visual and up to 16 per page | source: Microsoft Learn, "Create smart narrative summaries", updated 2026-09-25, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the narrative visual with Copilot pulls information from what is on the report canvas, not the underlying semantic model; it doesn't update automatically, and readers use its refresh button to fetch a summary for the slicers and filters applied | source: Microsoft Learn, "Create a narrative visual with Copilot for Power BI", updated 2026-05-11, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>A level made by</th><th>Chooses</th></tr></thead>
+                    <tbody>
+                      <tr><td>The + and a field</td><td>The field picked, by the author or the reader</td></tr>
+                      <tr><td>An AI split, High value</td><td>The field whose split gives the highest value of the measure</td></tr>
+                      <tr><td>An AI split, Low value</td><td>The field whose split gives the lowest value</td></tr>
+                      <tr><td>An AI split, Relative</td><td>A value that stands out against the rest of its column</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Lock the levels the story depends on and leave the rest open.</strong> Readers can still follow other paths inside a locked level and add levels after it, so the tree stays a tool for exploring without losing the author's first splits.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">The Analytics pane</div>
+                <div class="concept-title">The Analytics Pane Adds Reference Lines, Error Bars, a Forecast and Anomalies, Each to the Charts That Support It</div>
+                <div class="concept-desc">
+                  The <strong class="c-cyan">Analytics pane</strong>, the Analytics icon in the Visualizations area, appears
+                  only while a visual is selected, and offers only what that visual supports; for a map it offers nothing and
+                  says so. Its <strong class="c-cyan">reference lines</strong> are of three kinds. A trend line shows the overall
+                  direction of a series over time. A constant line on the X or the Y axis sits at a value typed in. A min, max,
+                  average, median or percentile line is computed from a measure in the visual, and moves as the data does. A
+                  scatter chart also offers symmetry shading, which marks where the X and Y values are equal. Each line is added
+                  with + Add, named, and given a color, a transparency, a line style, a position in front of or behind the data, a
+                  data label and the measure it's based on; one visual can hold several lines of a kind, the 25th, 50th and 75th
+                  percentiles together, and the pane counts them by kind. A percentile line needs the data loaded into the
+                  model in Power BI Desktop, or a live connection to Analysis Services 2016 or later, to Azure Analysis Services or
+                  to a semantic model in the Power BI service.
+                  <strong class="c-cyan">Error bars</strong> show the uncertainty in a value. They take their bounds either from
+                  fields, absolute when the fields are the bounds themselves and relative when they are distances from the
+                  measure, with the option of making them symmetrical, or as percentages of the value. A line chart can also draw
+                  an error band around the line, as a fill, as its two boundary lines or both, and the tooltip can show the error
+                  as a range, as absolute bounds, as relative numbers or percentages, or not at all.
+                  The <strong class="c-cyan">forecast</strong>, for a line chart with time data, predicts the values that come
+                  next from the history, with inputs such as Forecast length and Confidence interval. Anomalies, also only on a
+                  line chart, are the next card's.
+                  <!-- fact: the Analytics pane lets you add constant and dynamic reference lines, error bars, forecasts and anomaly detection, opened from the Analytics icon in the Visualizations area, and appears only when a visual is selected; trend line on area, clustered column, line, and line and clustered column charts, requiring time data; X-axis constant line on area, clustered bar, clustered column, line, ribbon, scatter, stacked and 100% stacked area, bar and column charts, and Y-axis constant line on the same plus waterfall; min, max, average, median and percentile lines on area, clustered bar, clustered column, line and scatter charts; symmetry shading on scatter, highlighting where X and Y values are equal; error bars on clustered bar, clustered column, line, and line and clustered column charts; forecast and anomalies on line charts; a visual such as a Map that can't have dynamic reference lines shows a message | source: Microsoft Learn, "Use the Analytics pane in Power BI", updated 2025-02-26, fetched and read | checked: 2026-12 -->
+                  <!-- fact: multiple instances of the same line type can be added to one visual, such as 25th, 50th and 75th percentile lines, each with its own name, color and formatting; select + Add to create a line, then set Color, Transparency, Line style, Position compared to the visual's data elements, Data label, and the Measure the line is based on; a number next to each line type counts the lines of that type; the percentile line is only available with imported data in Power BI Desktop, or connected live to a model on a server running Analysis Services 2016 or later, Azure Analysis Services, or a semantic model on the Power BI service | source: Microsoft Learn, "Use the Analytics pane in Power BI", updated 2025-02-26, fetched and read | checked: 2026-12 -->
+                  <!-- fact: error bars display variability or uncertainty; by field, with upper and lower bound fields whose relation to the measure is Absolute (the actual bounds) or Relative (the distance from the measure), optionally symmetrical, or by percentage of the measure value; line charts can show an error band styled as Fill, Line or Both; tooltip options are Range, Absolute, Relative (numeric), Relative (percentage) and Off; the forecast requires time data, is only available for line charts, and takes inputs such as Forecast length and Confidence interval | source: Microsoft Learn, "Use the Analytics pane in Power BI", updated 2025-02-26, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>From the Analytics pane</th><th>On</th></tr></thead>
+                    <tbody>
+                      <tr><td>Trend line</td><td>Area, clustered column, line, and line and clustered column charts, with time data</td></tr>
+                      <tr><td>X- or Y-axis constant line</td><td>Area, bar, column, line, ribbon and scatter charts, stacked and 100% stacked too; the Y-axis line on a waterfall as well</td></tr>
+                      <tr><td>Min, max, average, median, percentile line</td><td>Area, clustered bar, clustered column, line and scatter charts</td></tr>
+                      <tr><td>Symmetry shading</td><td>Scatter chart</td></tr>
+                      <tr><td>Error bars</td><td>Clustered bar, clustered column, line, and line and clustered column charts</td></tr>
+                      <tr><td>Forecast, anomalies</td><td>Line chart</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Use a computed line when the norm moves with the data.</strong> A constant line stays at the value typed in, which suits a fixed target; an average, median or percentile line is computed from the measure, so it follows the filters a reader applies.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Outliers and anomalies</div>
+                <div class="concept-title">An Outlier Follows a Rule the Analyst Writes, and an Anomaly Falls Outside the Range Power BI Expects</div>
+                <div class="concept-desc">
+                  Microsoft's training calls an <strong class="c-cyan">outlier</strong> a kind of anomaly, a data point that
+                  differs significantly from the rest, and says the logic for what counts as one has to be decided first. The
+                  visual it calls the best for identifying them is the scatter chart, with the two values of interest on its X and
+                  Y axes, where they are the points that sit apart. A measure
+                  that applies the rule keeps the answer dynamic, where a calculated column would hold it until the next refresh,
+                  and filters or a legend then set the outliers apart to drill into. The measure below returns sales only
+                  for the products more than two standard deviations from the average of those in view.
+                  <strong class="c-cyan">Anomaly detection</strong> finds them in a time series. On a line chart with a time field
+                  on its axis, Anomalies on the Analytics pane draws an expected range and marks each value outside it, using the
+                  algorithm behind Azure's Anomaly Detector. Sensitivity sets how readily a deviation counts: higher marks more,
+                  lower only the largest. Selecting an anomaly explains it: Power BI analyzes the model's fields, or only those
+                  dragged into Explain by, and lists the factors with a strength, the ratio of one dimension's deviation from its
+                  expected value to the whole series', in Microsoft's sample one seller at 99%. The markers' shape, size, color
+                  and border, and the expected range's style, fill or line, color and transparency, are set on the pane.
+                  Anomaly detection needs at least four data points, and a chart without a legend, secondary values or more than
+                  one value; it doesn't work beside a forecast or a min, max, average, median or percentile line, nor when drilling
+                  down, and isn't supported on DirectQuery over SAP, Power BI Report Server or a live connection to Azure Analysis
+                  Services or SQL Server Analysis Services. Its explanations don't work with Show value as.
+                  The <strong class="c-cyan">Insights</strong> pane (preview) looks for anomalies, trends and KPI <span class="acro-exp">(Key Performance Indicator)</span> analysis across
+                  a report page by itself, each time the report is opened or used. In workspaces on a P SKU <span class="acro-exp">(Stock Keeping Unit)</span> or PPU, it lights the
+                  action bar's bulb and shows a notification when it finds a top insight; Get insights, on a visual's More options,
+                  limits it to that visual. A trend is long, steep, recent or a reversal, found after smoothing, with seasonality
+                  and outliers removed.
+                  <!-- fact: an outlier is a type of anomaly, a data point that significantly differs from other data points; you first need to determine the logic behind what constitutes an outlier; calculated columns could identify outliers but the results would be static until the data is refreshed, while a visualization or measures keep results dynamic; slicers, filters or a legend can highlight outliers for drilling in; the scatter chart, with the fields of interest on the X and Y axes, is the best visual for identifying outliers | source: Microsoft Learn training, "Identify outliers with Power BI visuals", updated 2025-06-16, fetched and read | checked: 2026-12 -->
+                  <!-- fact: enable anomaly detection by selecting a line chart and selecting Anomalies on the Analytics tab of the Visualizations pane; it enriches the chart with anomalies and the expected range, marking a value outside the boundary as an anomaly, using the Anomaly Detector algorithm; increasing the sensitivity marks even a slight deviation, decreasing it makes the algorithm more selective; selecting an anomaly runs an analysis across fields in the data model, and fields dragged into Explain by restrict it; strength is the ratio of the deviation from the expected value when filtered by the dimension to the deviation in total value, with the seller Fabrikam at 99% in the sample | source: Microsoft Learn, "Anomaly detection tutorial for Power BI", updated 2026-01-12, fetched and read | checked: 2026-12 -->
+                  <!-- fact: anomaly detection is only supported for line charts with time series data in the Axis field, isn't supported with legends, multiple values or secondary values, requires at least four data points, doesn't work with Forecast, Min, Max, Average, Median and Percentile lines, isn't supported for Direct Query over an SAP data source, Power BI Report Server, or Live Connection to Azure Analysis Services or SQL Server Analysis Services; explanations don't work with Show Value As, and drilling down isn't supported | source: Microsoft Learn, "Anomaly detection tutorial for Power BI", updated 2026-01-12, fetched and read | checked: 2026-12 -->
+                  <!-- fact: anomaly shape options are shape type, size, rotation and show markers, with fill color and border; the expected range is styled as Fill or Line with a color and transparency | source: Microsoft Learn, "Use the Analytics pane in Power BI", updated 2025-02-26, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the Insights feature (preview) shows Anomalies, Trends and KPI analysis, computed every time a report is opened or interacted with; it's supported in workspaces hosted in Premium and Premium Per User capacities, and with a PPU license in shared capacities without notifications; the light bulb in the action bar turns yellow and notifications show when there are Top insights; More options, then Get insights shows insights for one visual; trends are long, steep, recent or a trend reversal, found after data smoothing, interpolation and time-series sampling, with seasonality and outliers removed | source: Microsoft Learn, "Find Insights in your reports (preview)", updated 2025-11-01, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th></th><th>Found by</th><th>On</th></tr></thead>
+                    <tbody>
+                      <tr><td>Outlier</td><td>A rule the analyst writes, in a measure, or the eye on a scatter chart</td><td>Any visual the measure goes on</td></tr>
+                      <tr><td>Anomaly</td><td>Power BI, outside an expected range, at the sensitivity set</td><td>A line chart with a time axis</td></tr>
+                      <tr><td>Insight</td><td>Power BI, when the report is opened or used, or on request</td><td>The visuals on the current page</td></tr>
+                    </tbody>
+                  </table>
+                  <pre class="code-block">Outlier Sales =
+VAR Shown = ALLSELECTED ( 'Product'[Product Name] )
+VAR Mean = AVERAGEX ( Shown, [Sales] )
+VAR Spread = STDEVX.P ( Shown, [Sales] )
+RETURN
+    IF ( ABS ( [Sales] - Mean ) &gt; 2 * Spread, [Sales] )</pre>
+                  <div class="concept-desc verdict"><strong class="c-amber">Decide what counts as an outlier before looking for one.</strong> A measure states the rule and recalculates with every filter, where a calculated column holds its answer until the next refresh, and an anomaly's expected range is the algorithm's rule rather than the analyst's.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Copilot and the model</div>
+                <div class="concept-title">Copilot Summarizes the Model From Its Schema, Descriptions and Synonyms, and Leaves Out What Is Hidden</div>
+                <div class="concept-desc">
+                  The last skill in this part of the exam is using <strong class="c-cyan">Copilot</strong> to summarize the
+                  underlying semantic model: in the Copilot pane, a prompt such as <em>summarize the model</em> returns a
+                  description of what the model holds, to understand its data before building a report on it. Copilot answers
+                  from grounding data: the model's schema of tables, columns, measures, relationships and calculation groups; its
+                  linguistic schema; properties such as descriptions, data types, format strings and data categories; any report
+                  metadata on the current page; and the conversation so far. It leaves out hidden report pages, hidden fields
+                  and tables marked private. The model's preparation therefore decides the answer, and Microsoft warns that an
+                  unprepared model gets generic or inaccurate results: clear names, descriptions that tell similar fields apart,
+                  helper columns hidden and synonyms set. Copilot can write measure descriptions itself, to be reviewed before
+                  they're kept. Its answers to questions about data are static and disappear when the pane is closed.
+                  Copilot needs a paid capacity, an F2 SKU or larger or a P1 or larger; trial capacities and free SKUs don't
+                  count. The tenant setting that lets users use Copilot and other features powered by Azure OpenAI has to be on,
+                  and sovereign clouds aren't supported. In Power BI Desktop, Copilot works through a workspace on such a
+                  capacity where the user is an admin, member or contributor, chosen the first time and not necessarily the one
+                  the report is published to; a workspace on PPU doesn't qualify, and without the tenant's Copilot setting, or its
+                  delegation to capacity administrators, the button stays in the ribbon but disabled. A prompt can be up to 10,000
+                  characters. The same prompt against a model with the same schema, data and instructions within a rolling 24 hours is answered from a cache,
+                  whether or not the chat was cleared, and a capacity just bought or scaled up can take up to 24 hours to be
+                  recognized.
+                  <!-- fact: summarize a Power BI semantic model by asking Copilot to summarize the model in the Copilot pane; the summary helps in understanding the data in the semantic model, identifying important insights and building more meaningful reports | source: Microsoft Learn, "Use Copilot with Power BI reports and semantic models", updated 2026-05-26, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Copilot retrieves grounding data from the model schema: report metadata on the current report page, the conversation in the current session, the semantic model schema with tables, columns, measures and other objects like relationships and calculation groups, the full model linguistic schema, and properties including descriptions, data types, format strings and data category; it excludes hidden report pages, hidden fields and tables marked as private; answers to data questions in the Copilot chat pane are static and disappear when the pane is closed; without preparation Copilot mainly produces low-quality and inaccurate outputs; Copilot can generate measure descriptions, which should then be reviewed | source: Microsoft Learn, "Use Copilot with semantic models", updated 2026-04-20, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Copilot for Power BI requires paid Fabric capacity (F2 or higher) or Power BI Premium (P1 or higher), trial capacities and free SKUs not supported; the Users can use Copilot and other features powered by Azure OpenAI setting must be on; sovereign clouds aren't supported; prompts can be up to 10,000 characters; the same exact prompt on an unchanged semantic model, with the same schema, data and custom instructions, within a rolling 24-hour window is answered from the cache, which clear chat doesn't affect; new or scaled-up capacity can take up to 24 hours for Copilot to recognize | source: Microsoft Learn, "Copilot for Power BI overview", updated 2026-08-24, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Copilot in Power BI Desktop needs admin, member or contributor access to at least one workspace assigned to a paid F2 or higher or P1 or higher capacity with Copilot enabled, picked the first time Copilot is used and not necessarily the workspace the report is published to; Copilot doesn't support workspaces that use Premium Per User; without the tenant-level Copilot setting or the delegation to capacity administrators, the Copilot button appears in the ribbon but remains disabled | source: Microsoft Learn, "Use Copilot in Power BI Desktop", updated 2026-07-06, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Copilot reads</th><th>Copilot leaves out</th></tr></thead>
+                    <tbody>
+                      <tr><td>Tables, columns, measures, relationships and calculation groups</td><td>Fields that are hidden</td></tr>
+                      <tr><td>The linguistic schema, with its synonyms</td><td>Tables marked private</td></tr>
+                      <tr><td>Descriptions, data types, format strings and data categories</td><td>Report pages that are hidden</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Summarize the model before building on it, and fix what the summary gets wrong.</strong> A summary that misreads a field usually points at a missing description, an unclear name or a helper column left visible, and each of those is the model author's to fix.</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
           <div class="topic" data-reviewed="2026-12">
             <!-- ── TOPIC: POWER BI DEVELOPMENT LIFECYCLE — DESKTOP PROJECTS, TMDL, PBIR, XMLA ENDPOINT, REUSABLE ASSETS, IMPACT ANALYSIS ── -->
             <div class="topic-header">
