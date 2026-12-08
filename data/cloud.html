@@ -15556,6 +15556,355 @@ Place Label =
             </div>
           </div>
 
+          <!-- ── TOPIC: POWER BI REPORTS FOR EVERY READER ─────────────────────── -->
+          <div class="topic" data-reviewed="2026-12">
+            <div class="topic-header">
+              <span class="topic-icon">📱</span>
+              <span class="topic-name">Power BI <span class="acro-exp">(Business Intelligence)</span> Reports for Every Reader — Mobile Layout, Accessibility, Export Data, Personalize Visuals &amp; Automatic Page Refresh</span>
+              <span class="topic-badge">Azure • Data</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+
+              <div class="concept-card">
+                <div class="concept-label">Mobile layout</div>
+                <div class="concept-title">A Mobile Layout Rearranges a Page for a Phone Held Upright, and Only the Power BI Mobile Apps Show It</div>
+                <div class="concept-desc">
+                  Any report page opens in the Power BI mobile apps, but a page laid out for a computer screen is hard to read
+                  and to tap on a phone. A <strong class="c-cyan">mobile layout</strong> is a second arrangement of the page's
+                  own visuals, made for a phone: where a page has one, the Power BI app for iOS or Android shows it while the
+                  phone is held in portrait orientation, and tipping the phone onto its side brings back the page as it looks
+                  on a computer. A web browser always shows the standard layout, on a phone or not, and the app marks a report
+                  that has mobile-optimized pages with an icon of its own. A mobile layout made in Power BI Desktop is
+                  published with the report, and one made in the service is saved with it.
+                  The layout is built in <strong class="c-cyan">mobile layout view</strong>, opened in Desktop from Mobile
+                  layout on the View ribbon or from the layout switcher at the bottom of the page, and in the service from
+                  Edit, then Mobile layout. It holds a phone-shaped canvas with a fine grid that scales across phone sizes,
+                  with controls to hide the grid, turn off snap to grid and lock visuals in place; a Page visuals pane listing
+                  every visual on the original page, to drag onto the canvas; a Visualizations pane whose format settings
+                  change a visual in the mobile layout and leave the web layout as it was; and a Selection pane for the
+                  layering order. The canvas is interactive, so buttons, slicers and visuals can be tried before the report
+                  is published, with three exceptions: tooltips are off on the canvas though they work in the app, metric
+                  visuals don't respond there, and a slicer selection made on the canvas doesn't carry over to the web
+                  layout. The published report takes its slicer selections from the web layout, in both views.
+                  <strong class="c-cyan">Auto-create mobile layout</strong> fills the canvas in one step, replacing any layout on it, from the position, size, type and order of the page's visuals. It reads the page from
+                  left to right, starting at the top, so a page built around something vertical, a navigation bar down the
+                  left side, comes out worse; it can't handle background images and does what it can with heavy overlapping.
+                  It places hidden visuals as well as visible ones, so bookmarks that show and hide visuals keep working, and
+                  a page that uses many hidden images for layout can run out of room, leaving visuals unplaced in the Page
+                  visuals pane.
+                  <!-- fact: when a mobile-optimized view exists for a page it displays automatically when the mobile device is held in portrait orientation, and tipping the phone onto its side shows the regular view; mobile-optimized views display only in the Power BI mobile apps for iOS and Android, and through a web browser reports always display in the standard view; reports with mobile-optimized pages are indicated with a special icon; publishing the main report from Desktop publishes the mobile-optimized version, and in the service saving the report saves it | source: Microsoft Learn, "Create mobile-optimized Power BI reports", updated 2026-04-21, fetched and read | checked: 2026-12 -->
+                  <!-- fact: mobile layout view opens in Desktop from the layout switcher or Mobile layout on the View ribbon, and in the service from Edit, then Mobile layout; it has an interactive canvas with a fine-grained grid that scales across phones of different sizes, with controls to turn off the grid, enable or disable snap to grid and lock visuals; a Page visuals pane listing all visuals on the original page; a Visualizations pane that is empty until a visual on the canvas is selected; and a Selection pane for layering order; tooltips are disabled on the canvas but available in the mobile app, metric visuals aren't interactive on the canvas, and slicer selections made on the canvas don't carry over to web layout, the published report using the selections defined in web layout | source: Microsoft Learn, "Mobile layout view in Power BI", updated 2026-04-21, fetched and read | checked: 2026-12 -->
+                  <!-- fact: auto-create mobile layout removes any existing layout and replaces it, considers the position, size, type and order of the visuals, reads the report horizontally from left to right starting at the top, so a strong vertical component such as a left-hand navigation bar renders less well, can't handle background images, finds too much overlaying a challenge, and places both visible and hidden visuals, so bookmarks that change visibility work, while many hidden images can leave visuals unplaced on the Page visuals pane | source: Microsoft Learn, "Mobile layout view in Power BI", updated 2026-04-21, fetched and read | checked: 2026-12 -->
+                  <!-- fact: changes made to the mobile layout through the mobile visualization pane don't affect the desktop layout | source: Microsoft Learn, "Best practices for creating mobile-optimized reports", updated 2025-11-01, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>The reader opens the page</th><th>They see</th></tr></thead>
+                    <tbody>
+                      <tr><td>In the Power BI app, phone upright, page with a mobile layout</td><td>The mobile layout</td></tr>
+                      <tr><td>In the Power BI app, phone on its side</td><td>The page as laid out for a computer</td></tr>
+                      <tr><td>In the Power BI app, page without a mobile layout</td><td>The page as laid out for a computer</td></tr>
+                      <tr><td>In a web browser, on any device</td><td>The standard layout, always</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Check a mobile layout in the app, not in a browser.</strong> A browser never shows it, and the canvas leaves out tooltips and keeps slicer selections of its own, so only a phone held upright shows what a reader will get.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Designing for a phone</div>
+                <div class="concept-title">A Phone Page Is 323 Points Wide and Read Top to Bottom, So It Keeps Fewer Visuals, Stacked, at Standard Sizes</div>
+                <div class="concept-desc">
+                  Microsoft's best practices begin at the desktop page: build the desktop and mobile layouts of each page
+                  together, and since duplicating a page duplicates both its layouts, a page that carries a header or
+                  a page navigator in both can serve as the template for the rest. Then keep to what matters on a small
+                  screen: only significant, regularly used visuals; titles in smaller fonts, but nothing below nine points;
+                  axis titles, gridlines and legends removed wherever they add little; page navigators and slicers laid
+                  across the screen rather than down it; no spare white space inside a visual. Formatting set in mobile layout view stays in the mobile layout, so the trimming costs the desktop readers nothing.
+                  The canvas is at most <strong class="c-cyan">323 points</strong> wide, and a margin is added automatically
+                  even at full width, so none needs reserving. Visuals go one under another, not side by side, except
+                  single-value visuals such as cards and KPIs <span class="acro-exp">(Key Performance Indicator)</span> and nondata visuals such as buttons, with six to eight points
+                  between elements, one press of an arrow key; turning off Snap to grid allows exact placement. A phone page
+                  reads from top to bottom, so the most important visuals, or the slicers that make the point, go at the
+                  top, related visuals follow one another, and the lesser ones go further down or stay out, since fewer
+                  visuals also load faster and a reader who wants the whole page can turn the phone. Each visual is made
+                  tall enough to show everything in it, so that no scroll bar appears inside a visual on top of the page's
+                  own, bearing in mind that phones differ in height.
+                  Microsoft classes every standard visual by the smallest mobile size it should get:
+                  <strong class="c-cyan">XL</strong>, at least 323 by 270 points, for tables, matrices, maps, multi-row
+                  cards, decomposition trees, key influencers and paginated reports; <strong class="c-cyan">L</strong>, 323
+                  by 180, for most charts, the <span class="volatile" data-checked="2026-12">Card (New)</span> visual, list slicers and custom visuals;
+                  <strong class="c-cyan">M</strong>, 323 by 100, for tile, dropdown, continuous and relative date slicers,
+                  page and bookmark navigators and text boxes; and <strong class="c-cyan">S</strong>, 158 by 100, the only
+                  size narrower than the screen, for cards, KPIs, gauges, buttons and shapes.
+                  <!-- fact: build the desktop and mobile layouts of each report page together; duplicating a page that has both layouts duplicates both, so such a page can serve as a template; add only significant and regularly used visuals; don't use fonts smaller than nine points; remove axis titles, gridlines and legends where possible; place page navigators and slicers horizontally; avoid extra white space in each visual | source: Microsoft Learn, "Best practices for creating mobile-optimized reports", updated 2025-11-01, fetched and read | checked: 2026-12 -->
+                  <!-- fact: 323 points is the maximum screen width and a default margin is included even at full width; don't place visuals side by side except single element visuals such as cards or KPIs and nondata visuals such as buttons; keep at least six to eight points, a single arrow press, between elements; turn off Snap to grid for pixel-perfect design; the flow is top to bottom with the most important visuals at the top; fewer visuals improve loading time; set each visual's height so no vertical scroll bar appears inside it, since devices vary in height | source: Microsoft Learn, "Best practices for creating mobile-optimized reports", updated 2025-11-01, fetched and read | checked: 2026-12 -->
+                  <!-- fact: minimum recommended mobile sizes are XL 323 by 270 pt, L 323 by 180 pt, M 323 by 100 pt and S 158 by 100 pt; tables, matrices, maps, multi-row cards, decomposition trees, key influencers and paginated reports are XL; most charts, Card (New), custom visuals and list slicers are L; continuous, tile, relative date and dropdown slicers, page and bookmark navigator buttons and text boxes are M; buttons, cards, gauges, KPIs and shapes are S | source: Microsoft Learn, "Best practices for creating mobile-optimized reports", updated 2025-11-01, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Size</th><th>At least</th><th>For</th></tr></thead>
+                    <tbody>
+                      <tr><td>XL</td><td>323 × 270 pt</td><td>Table, matrix, maps, multi-row card, decomposition tree, key influencers, paginated report</td></tr>
+                      <tr><td>L</td><td>323 × 180 pt</td><td>Most charts, Card (New), list slicer, custom visuals</td></tr>
+                      <tr><td>M</td><td>323 × 100 pt</td><td>Tile, dropdown, continuous and relative date slicers; page and bookmark navigators; text box</td></tr>
+                      <tr><td>S</td><td>158 × 100 pt</td><td>Card, KPI, gauge, button, shape</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Give the phone the few visuals a reader checks on the move, in the order they check them.</strong> Everything else is a turn of the phone away, and leaving it out makes the page load faster as well as read better.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Accessible design</div>
+                <div class="concept-title">Keyboard, Screen Reader, High Contrast and Show Data Come Built In; Alt Text, Tab Order, Titles, Markers and Contrast Are the Author's</div>
+                <div class="concept-desc">
+                  Power BI is committed to WCAG <span class="acro-exp">(Web Content Accessibility Guidelines)</span> 2.1, the US accessibility conformance requirements and the European standard
+                  EN 301 549, and part of that reaches every report with nothing for the author to set. Every Power BI visual
+                  can be used by keyboard, through its data points, the page tabs, cross-highlighting, filtering and slicing,
+                  and Shift+? lists the common shortcuts. Whatever the keyboard reaches generally works with a screen reader, which reads
+                  a visual's title, its type and its alt text. Power BI Desktop picks up a Windows high contrast theme and
+                  applies it, and those colors follow the report when it's published; the service's own detection depends on
+                  the browser, and in Edit mode View, High contrast colors sets one by hand. Focus mode enlarges a visual,
+                  and <strong class="c-cyan">Show data table</strong>, Alt+Shift+F11, shows a visual's data as a table a
+                  screen reader can read.
+                  The rest is the author's, because Power BI supplies the means and the report uses them or doesn't.
+                  <strong class="c-cyan">Alt text</strong>, under Format, General, up to 250 characters, belongs on every
+                  object that carries meaning, and needs only the description, since the screen reader reads out the title and type anyway; data changes, so a measure chosen with the alt text's fx button makes it dynamic, spoken with the values on
+                  screen. <strong class="c-cyan">Tab order</strong>, in the Selection
+                  pane's Tab order view, should follow the order the eye takes, and selecting an object's number takes it
+                  out, as decorative shapes and images should be. Titles skip jargon and acronyms, and data labels that jumble on a line chart go above or below
+                  their series. Color is never the only signal: on line, area, combo, scatter and bubble
+                  visuals, <strong class="c-cyan">markers</strong> with a different shape for each series carry the
+                  difference, under Shapes, Show markers and Customize series. Text needs a contrast ratio of at least 4.5:1
+                  against its background, WCAG 2.1 success criterion 1.4.3, and some pairs are hard to tell apart: green and
+                  red, green and brown, blue and purple, green and blue, light green and yellow, blue and gray, green and
+                  gray, green and black. A squint test shows a page that's too busy, and turning the screen's brightness down shows roughly
+                  what a reader with low vision gets.
+                  Microsoft's checklist adds: what matters belongs on the page, not only behind an interaction or in a
+                  tooltip, which readers without a mouse struggle to reach and screen readers can't read; each visual's sort
+                  order is set on purpose, because Show data follows it; bookmark navigation is tried with the keyboard
+                  alone; slicers stay in the same place on every page; video and audio never start on their own and come
+                  with captions or a transcript; and a Play Axis visual waits for its play button. Authors who work by
+                  keyboard are covered too: Ctrl+F6 moves between the main areas of Power BI Desktop, Alt shows KeyTips on
+                  the ribbon, and in the Selection pane Ctrl+Shift+S hides or shows an object. A screen reader works best
+                  opened before the file.
+                  <!-- fact: Power BI is committed to the WCAG 2.1, US Accessibility Conformance and EN 301 549 standards | source: Microsoft Learn, "Overview of accessibility in Power BI", updated 2026-02-17, fetched and read | checked: 2026-12 -->
+                  <!-- fact: all Power BI visuals support keyboard navigation through data points, page tabs, cross-highlighting, filtering and slicing; Shift+? shows a keyboard shortcut dialog; objects that support keyboard navigation work with screen readers, which read out a visual's title, type and alt text; Desktop detects a Windows high contrast theme and the colors follow the published report, detection in the service depends on the browser, and View, High contrast colors in Edit mode sets one manually; focus mode expands a visual; Alt+Shift+F11 shows a screen reader friendly data table; Power BI provides the capability and it's up to the report author to incorporate it | source: Microsoft Learn, "Design Power BI reports for accessibility", updated 2026-08-31, fetched and read | checked: 2026-12 -->
+                  <!-- fact: alt text is set under Format, General, has a limit of 250 characters, and needs only a description since the title and type are read out; DAX measures and conditional formatting create dynamic alt text; tab order is set in the Selection pane's Tab order, and clicking an object's number hides it from the tab order, as decorative shapes and images should be; avoid acronyms and jargon in titles; position data labels above or below a series; for line, area, combo, scatter and bubble visuals turn on markers with a different shape for each line, under Shapes, Show markers and Customize series; text contrast of at least 4.5:1 per WCAG 2.1 success criterion 1.4.3; hard pairs are green and red, green and brown, blue and purple, green and blue, light green and yellow, blue and gray, green and gray, green and black; squint test and dimmed brightness | source: Microsoft Learn, "Design Power BI reports for accessibility", updated 2026-08-31, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the checklist asks whether key information is only accessible through an interaction, says not to use tooltips for important information since users who don't use a mouse have difficulty and screen readers can't read report tooltip content, that the accessible Show Data table follows the sort order set on the visual, to test bookmark navigation by keyboard, to keep slicers consistent across pages, to avoid video and audio that start automatically and provide captions or a transcript, and to keep a Play Axis visual from auto playing; with a screen reader, open it before opening files in Desktop | source: Microsoft Learn, "Design Power BI reports for accessibility", updated 2026-08-31, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Ctrl+F6 moves focus between the main areas of Power BI Desktop; Alt shows KeyTips over ribbon commands; in the Selection pane, once activated with F6, Ctrl+Shift+S hides or shows an object | source: Microsoft Learn, "Create accessible reports in Power BI Desktop", updated 2026-01-21, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Feature</th><th>Who sets it</th><th>Where</th></tr></thead>
+                    <tbody>
+                      <tr><td>Keyboard navigation, screen reader support</td><td>Built in</td><td>Every visual</td></tr>
+                      <tr><td>High contrast</td><td>Built in from Windows; by hand in the service</td><td>View, High contrast colors, in Edit mode</td></tr>
+                      <tr><td>Show data table</td><td>Built in</td><td>Alt+Shift+F11</td></tr>
+                      <tr><td>Alt text</td><td>The author</td><td>Format, General; 250 characters; dynamic with a measure</td></tr>
+                      <tr><td>Tab order</td><td>The author</td><td>Selection pane, Tab order</td></tr>
+                      <tr><td>Markers</td><td>The author</td><td>Format, Shapes, Show markers</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Try the report by keyboard alone, and with a screen reader, before a reader has to.</strong> The built-in features reach only what the author labeled and ordered: a visual without alt text is read out as a title and a type, and a decorative shape left in the tab order is one more stop on the way to the data.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Export data</div>
+                <div class="concept-title">Export Data Sends a Visual's Data to Excel as Summarized Data, Data With Current Layout or Underlying Data, Filtered as the Visual Is</div>
+                <div class="concept-desc">
+                  A reader with permission to the data can take what's behind a visual to Excel, from the visual's More
+                  options, Export data, unless the report or the tenant has turned it off. The service offers three shapes.
+                  <strong class="c-cyan">Summarized data</strong> exports the columns and measures the visual uses,
+                  aggregated as the visual aggregates them, as a flat table. <strong class="c-cyan">Data with current
+                  layout</strong> exports the same data at the same granularity in the visual's own shape, a matrix staying
+                  a matrix. <strong class="c-cyan">Underlying data</strong> drops the visual's aggregation and exports rows:
+                  the visual's fields with the nonhidden columns of the tables behind them, and of tables related to those
+                  many-to-one or one-to-one, flattened, and it may need Build permission. Each export is filtered as the visual is, with the filters listed in the sheet's first row, and
+                  summarized and underlying data both take the whole hierarchy, every level, whatever level the visual is
+                  drilled to.
+                  The format sets the ceiling. An <strong class="c-cyan">.xlsx with live connections</strong> takes up to
+                  500,000 rows and carries the semantic model's sensitivity label; a plain <strong class="c-cyan">.xlsx</strong>
+                  takes up to 150,000 rows, or 150,000 data intersections, cells, for a matrix exported with its layout, and
+                  carries the report's label; a <strong class="c-cyan">.csv</strong> takes up to 30,000 rows, carries no
+                  label and has no subtotals or totals. Power BI Desktop exports summarized data only, as a .csv. A matrix export that reaches its limit ends with the footer Exported data exceeded the allowed volume, and
+                  over
+                  DirectQuery an export stops at 16 MB of uncompressed data, which can be fewer than 150,000 rows.
+                  Underlying data doesn't work when the model's tables have no unique key or the visual has Show items with no data
+                  on, and it leaves out datetime columns, numeric columns when there's an aggregation, and visual
+                  calculation results; a visual built only on a measures-only table has no rows to give, so it exports one
+                  value per measure; and a visual over tables with no active relationship between them exports only the
+                  first table.
+                  Some things change on the way out. Field aliases go back to the original column names, because Excel
+                  won't take two columns with one name; dates take the format of the reader's machine; dynamic formatting is lost, and so is formatting set only on the visual, such as a value shown as its share
+                  of the grand total; and in a .csv, a text value that starts
+                  with =, @, + or - gets a leading apostrophe so that Excel won't run it as a formula. The mobile apps export
+                  too, from a visual's More options or focus mode, with the current filters, slicers, drill state and
+                  row-level security applied.
+                  <!-- fact: with permissions to the data a user can export the data Power BI uses to create a visualization; summarized data exports only the columns and measures the visual uses, aggregated as the visual is and filtered as the visual is; underlying data removes the aggregate and exports nonhidden data from the tables involved and from tables related *:1 or 1:1, flattened, and might need build permissions; all the data used by a hierarchy is exported, not only the current drill level; the first row shows the applied filters; Data with current layout has the same granularity as Summarized data and keeps the visual's shape, such as a matrix | source: Microsoft Learn, "Export data from a Power BI visualization", updated 2026-08-18, fetched and read | checked: 2026-12 -->
+                  <!-- fact: an Excel .xlsx file with live connections exports up to 500,000 rows and inherits the semantic model's sensitivity label; an .xlsx file exports up to 150,000 rows and inherits the report's label; a .csv file exports up to 30,000 rows, doesn't support sensitivity labels and contains no subtotal or total rows; matrix export with Data with current layout is limited to 150,000 data intersections, with the footer message Exported data exceeded the allowed volume when the limit is hit; Power BI Desktop exports summarized data only, as .csv; with DirectQuery the maximum is 16 MB of uncompressed data | source: Microsoft Learn, "Export data from a Power BI visualization", updated 2026-08-18, fetched and read | checked: 2026-12 -->
+                  <!-- fact: underlying data export doesn't work if the model's tables don't have a unique key or Show items with no data is enabled, and doesn't include datetime columns, numeric columns if there's an aggregation, or visual calculation results; a visual containing only measures from a measures-only table exports a single value per measure; with no active relationship between the tables a visual uses, only the first table is exported; field aliases revert to their original names because Excel doesn't allow duplicates; datetime takes the local machine's format; dynamic formatting and visual-specific formatting such as percent of grand total aren't preserved; in .csv, text starting with =, @, + or - is escaped with a leading apostrophe; the mobile app exports reflecting current filters, slicers, drill state and row-level security | source: Microsoft Learn, "Export data from a Power BI visualization", updated 2026-08-18, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Export</th><th>What lands in Excel</th><th>Ceiling</th></tr></thead>
+                    <tbody>
+                      <tr><td>Summarized data</td><td>The visual's columns and measures, aggregated, as a flat table</td><td>500,000 rows in a live-connected .xlsx; 150,000 in an .xlsx; 30,000 in a .csv</td></tr>
+                      <tr><td>Data with current layout</td><td>The same data, in the visual's shape</td><td>150,000 data intersections for a matrix</td></tr>
+                      <tr><td>Underlying data</td><td>The model's rows behind the visual, unaggregated</td><td>A unique key in every table; may need Build permission</td></tr>
+                      <tr><td>From Power BI Desktop</td><td>Summarized data only</td><td>A .csv of 30,000 rows</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">An export is the visual's data as filtered, cut at its format's ceiling.</strong> The first row names the filters, a renamed field comes back under its column name, dynamic formatting doesn't survive, and a .csv has no totals at all.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Export settings</div>
+                <div class="concept-title">A Report's Export Data Setting Allows Summarized, Summarized and Underlying, or No Data, and the Tenant and the Reader's Permissions Have the Last Word</div>
+                <div class="concept-desc">
+                  What a reader may export is settled in layers. The report's own setting comes first: in Power BI Desktop
+                  under File, Options and settings, Options, Current file, Report settings, Export data, or in the report's
+                  settings in the service, the designer allows <strong class="c-cyan">summarized data</strong> only,
+                  <strong class="c-cyan">summarized and underlying data</strong>, or <strong class="c-cyan">no data</strong>,
+                  for readers in the service and in Power BI Report Server. Microsoft asks designers to revisit old reports
+                  and set it again by hand. Above the report sits the tenant: Power BI admins can disable export for the
+                  whole organization, and where the admin portal's settings conflict with a report's, the admin's win. Below it sits the reader:
+                  underlying data may need Build permission on the semantic model, row-level security limits an export to the
+                  rows the reader is allowed to see, which can be none, and a visual that doesn't implement export, as some
+                  custom visuals don't, offers nothing. A missing or grayed-out Export data means the designer or an admin turned it off.
+                  The data stays protected after it leaves. A report classified with a Microsoft Purview Information
+                  Protection <strong class="c-cyan">sensitivity label</strong> that carries protection settings passes them
+                  to the Excel, PowerPoint or PDF <span class="acro-exp">(Portable Document Format)</span> file it's exported to, which only people authorized for it can then open, and
+                  Microsoft Defender for Cloud Apps can add label-specific controls, such as a policy that blocks downloads
+                  of sensitive data from Power BI to unmanaged devices. A dashboard tile exports to .csv only, filtered as
+                  the tile is, and a .csv carries no label, so for a tile whose report is labeled the advice is to export
+                  from the report page instead. A long query through a gateway can time out mid-export, with Executing the
+                  query for export data operation resulted in an error.
+                  <!-- fact: report designers choose whether end users can export summarized data, both summarized and underlying data, or no data from the Power BI service or Power BI Report Server, in Desktop under File, Options and settings, Options, Current file, Report settings, Export data, and the setting can also be updated in the service; designers should revisit old reports and manually reset the export option; Power BI admins can disable export, and admin portal settings that conflict with the report setting override it | source: Microsoft Learn, "Export data from a Power BI visualization", updated 2026-08-18, fetched and read | checked: 2026-12 -->
+                  <!-- fact: an export option missing or grayed out means the designer or administrator disabled it; underlying data might need build permissions; with row-level security only authorized data is exported, possibly none; some custom visuals don't support export; sensitivity labels with protection settings apply when exporting to Excel, PowerPoint or PDF, and only authorized users can open protected files; Defender for Cloud Apps can set label-specific controls such as preventing downloads of sensitive data from Power BI to unmanaged devices; a dashboard tile exports to .csv, filtered, and for a report with a sensitivity label the advice is to export from the report page; long running queries through a gateway might time out with Executing the query for export data operation resulted in an error | source: Microsoft Learn, "Export data from a Power BI visualization", updated 2026-08-18, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Layer</th><th>What it decides</th><th>Set in</th></tr></thead>
+                    <tbody>
+                      <tr><td>Tenant</td><td>Whether export is allowed at all; overrides the report</td><td>The Power BI admin portal</td></tr>
+                      <tr><td>Report</td><td>Summarized, summarized and underlying, or none</td><td>Report settings, Export data</td></tr>
+                      <tr><td>Reader</td><td>Build permission for underlying data; row-level security trims the rows</td><td>The semantic model</td></tr>
+                      <tr><td>Label</td><td>Protection that travels inside the exported file</td><td>Microsoft Purview sensitivity labels</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Set every report's export option on purpose, old reports included.</strong> Microsoft's own advice is to revisit old reports and reset the option by hand, and a tenant setting that disagrees overrides it either way.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Personalize visuals</div>
+                <div class="concept-title">Personalize Visuals Lets a Reader Reshape a Visual Without Edit Permission, and Only a Personal Bookmark Keeps the Result</div>
+                <div class="concept-desc">
+                  A report shared widely has readers who each want a slightly different version of a visual.
+                  With <strong class="c-cyan">Personalize visuals</strong> turned on, a reader can change a visual in reading
+                  view, without edit permission and without going back to the author: change the visualization type, swap a
+                  measure or a dimension, add or remove a legend, compare two or more measures, or change the aggregation.
+                  Reset to default removes every personalization in the report, and a single visual can be reset on its own.
+                  Changes don't persist by themselves: a reader keeps them by saving a <strong class="c-cyan">personal
+                  bookmark</strong>, and can share them.
+                  The author turns it on for a report in Power BI Desktop under File, Options and settings, Options, Current
+                  file, Report settings, Personalize visuals, or under the report's Settings in the service, and embedded
+                  reports can have it too. It then covers every visual, and the page's Format settings, or a visual's Format,
+                  General, Header icons, turn it off where it shouldn't apply. In a large model a
+                  <strong class="c-cyan">perspective</strong> narrows the fields a reader can choose from: written as a TMDL
+                  script in TMDL view in Power BI Desktop, it's picked in the page's Format pane as the Report-reader
+                  perspective, which starts at Default fields, with Apply to all pages for the rest. A perspective is for a
+                  better experience, not for security: its security all comes from the model underneath, and it shouldn't be
+                  deleted while a page still uses it.
+                  The limits: no publish to web; export to PowerPoint and PDF don't capture personalized visuals; the Power
+                  BI apps on iOS and Android tablets support personalizing and the phone apps don't, though a personal
+                  bookmark saved in the service is honored in every app. A column a reader adds brings its own filter card,
+                  whose selections are lost once the column is removed, while filters the author put in the Filters pane
+                  persist.
+                  <!-- fact: with Personalize visuals, report readers can change the visualization type, swap out a measure or dimension, add or remove a legend, compare two or more measures and change aggregations, in reading view without edit permission; Reset to default removes all personalizations, and a visual can be reset alone; explorations don't automatically persist, and personal bookmarks save them; enabled in Desktop under File, Options and settings, Options, Current file, Report settings, Personalize visuals, or in the service under the report's Settings, and in embedded reports; on or off per page in the page's Format settings, and per visual under Format, General, Header icons | source: Microsoft Learn, "Let users personalize visuals in a report", updated 2025-12-01, fetched and read | checked: 2026-12 -->
+                  <!-- fact: perspectives choose a subset of a model for Personalize visuals, are created with a TMDL script in TMDL view in Power BI Desktop, and are selected in the page's Format pane as the Report-reader perspective, initially Default fields, with Apply to all pages; perspectives aren't a security mechanism and inherit all security from the underlying model; check a perspective isn't used by Personalize visuals before deleting it | source: Microsoft Learn, "Let users personalize visuals in a report", updated 2025-12-01, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Personalize visuals isn't supported for publish to web; export to PowerPoint and PDF don't capture personalized visuals; selections on the filter card created for a column a user adds aren't persisted once the column is removed, while filters authors add to the filter pane persist; the mobile apps for iOS and Android tablets support the feature and the phone apps don't, but changes saved in a personal bookmark in the service are respected in all mobile apps | source: Microsoft Learn, "Let users personalize visuals in a report", updated 2025-12-01, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Scope</th><th>Where the author sets it</th></tr></thead>
+                    <tbody>
+                      <tr><td>Report</td><td>Desktop: Options, Current file, Report settings, Personalize visuals; the service: the report's Settings</td></tr>
+                      <tr><td>Page</td><td>The page's Format settings, Personalize visual</td></tr>
+                      <tr><td>Visual</td><td>Format, General, Header icons, Personalize visual</td></tr>
+                      <tr><td>Fields offered</td><td>A perspective, chosen as the page's Report-reader perspective</td></tr>
+                    </tbody>
+                  </table>
+                  <pre class="code-block">createOrReplace
+    perspective Sales
+        perspectiveTable 'Product'
+            perspectiveColumn 'Product'
+            perspectiveColumn 'Product Line'
+        perspectiveTable 'Date'
+            perspectiveHierarchy 'Date Hierarchy'
+        perspectiveTable 'All orders'
+            perspectiveMeasure 'Orders'
+            perspectiveMeasure 'Sales amount USD'</pre>
+                  <div class="concept-desc verdict"><strong class="c-amber">Tell readers to save what they build as a personal bookmark.</strong> A personalization left unsaved is lost, and Microsoft's own advice is to encourage readers to keep their views that way.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Automatic page refresh</div>
+                <div class="concept-title">Automatic Page Refresh Requeries a Page on a Fixed Interval or When a Change Detection Measure Moves, Never Faster Than the Capacity Allows</div>
+                <div class="concept-desc">
+                  For monitoring, a machine close to failing, a sudden turn in sentiment, a page can query its source again
+                  while it's open. <strong class="c-cyan">Automatic page refresh</strong> is set per page, under Page refresh
+                  in the page's Format settings, and the card appears only for a DirectQuery source or one of the live
+                  connections that supports it: an Import model can't refresh its pages, although an open report does update
+                  after the model itself is refreshed, for readers with write permission. There are two types.
+                  <strong class="c-cyan">Fixed interval</strong> sends every visual's query on a constant interval, 30
+                  minutes by default and as short as one second in Power BI Desktop. <strong class="c-cyan">Change
+                  detection</strong> evaluates one measure, an existing one or a new count, count distinct, minimum, maximum
+                  or sum, on its own Check for changes interval, and refreshes the visuals only when the value changes; a
+                  model holds one change detection measure at most, it's evaluated with the author's credentials, and
+                  service principals aren't supported.
+                  Once published, the workspace sets the floor. In a shared capacity, a Pro workspace, fixed interval can't go
+                  below 30 minutes and change detection isn't available. On a dedicated capacity, an F or a P SKU <span class="acro-exp">(Stock Keeping Unit)</span>, with PPU workspaces treated the same, the capacity
+                  admin turns each type on or off separately and sets a minimum refresh
+                  interval for fixed interval, five minutes by default, and a minimum execution interval for change
+                  detection, five seconds by default, and a report asking for less is raised to the minimum. The storage mode
+                  narrows it further: DirectQuery and composite models support both types; Direct Lake and live connections
+                  to a Power BI semantic model support fixed interval only; Analysis Services supports fixed interval at no
+                  less than 30 minutes, even on a dedicated capacity; Import and streaming semantic models support neither;
+                  and a composite model follows the most restrictive of its sources.
+                  Every refresh costs queries. Five visuals in front of ten viewers make about fifty queries per interval
+                  with fixed interval, where change detection sends one query until the measure changes and only then
+                  refreshes everything. The next refresh waits for the previous queries to finish, so an interval shorter than
+                  the queries take is quietly lengthened; the queries run at low priority, behind page loads and
+                  cross-filtering, and never come from the cache. Microsoft's advice is to match the interval to how often new
+                  data arrives, after timing the queries with Performance Analyzer.
+                  <!-- fact: automatic page refresh lets the active report page query for new data at a predefined cadence for DirectQuery sources and some LiveConnect scenarios; the Page refresh card appears in the Format pane only with a DirectQuery source, Import mode doesn't support it, and open reports update after a model refresh for users with write permissions; fixed interval updates all visuals on a constant interval, default 30 minutes, minimum one second; change detection uses an existing measure or a new count, count distinct, minimum, maximum or sum with a Check for changes interval and refreshes visuals only when its value changes; one change detection measure per model; it is evaluated with the author's credentials; service principals aren't supported | source: Microsoft Learn, "Automatic page refresh in Power BI", updated 2025-12-01, fetched and read | checked: 2026-12 -->
+                  <!-- fact: in shared capacity the minimum fixed interval is 30 minutes and change detection isn't available; in dedicated capacity (Fabric F, Premium P, PPU) the capacity administrator turns fixed interval and change detection on or off separately and sets a minimum refresh interval, default five minutes, and a minimum execution interval, default five seconds, overriding shorter intervals; DirectQuery and composite models support both types, Direct Lake and live connected Power BI semantic models fixed interval only, Analysis Services fixed interval with a 30-minute minimum in both capacity types, Import and streaming semantic models neither; the most restrictive setting across the underlying sources governs a composite model | source: Microsoft Learn, "Automatic page refresh in Power BI", updated 2025-12-01, fetched and read | checked: 2026-12 -->
+                  <!-- fact: five visuals and ten users make about 50 queries, while change detection sends one query until a change is detected; the next refresh query runs only when the remaining refresh queries complete; refresh queries run at lower priority than interactive queries such as page load and cross-filtering and bypass cached data; match the refresh interval to the expected data arrival rate and estimate query times with Performance Analyzer | source: Microsoft Learn, "Automatic page refresh in Power BI", updated 2025-12-01, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Where the report runs</th><th>Fixed interval</th><th>Change detection</th></tr></thead>
+                    <tbody>
+                      <tr><td>Power BI Desktop</td><td>Down to one second</td><td>Yes, one measure per model</td></tr>
+                      <tr><td>Shared capacity (Pro)</td><td>30 minutes at least</td><td>Not available</td></tr>
+                      <tr><td>Dedicated capacity (an F or P SKU, or PPU)</td><td>Down to the admin's minimum, five minutes by default</td><td>Down to the admin's minimum, five seconds by default</td></tr>
+                      <tr><td>An Import model, anywhere</td><td>Not available; open reports update after a model refresh</td><td>Not available</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Refresh as often as new data arrives, and no faster than the queries finish.</strong> A shorter interval only keeps the source busy, and change detection, one query until something changes, is the cheaper choice wherever the capacity allows it.</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
           <div class="topic" data-reviewed="2026-12">
             <!-- ── TOPIC: POWER BI DEVELOPMENT LIFECYCLE — DESKTOP PROJECTS, TMDL, PBIR, XMLA ENDPOINT, REUSABLE ASSETS, IMPACT ANALYSIS ── -->
             <div class="topic-header">
