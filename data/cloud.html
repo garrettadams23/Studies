@@ -10620,6 +10620,323 @@ az storage blob generate-sas --account-name stprod01 --container-name backups \
             </div>
           </div>
 
+          <!-- ── TOPIC: SAP ON AZURE COMPUTE ───────────────────────────── -->
+          <div class="topic" data-reviewed="2026-12">
+            <div class="topic-header">
+              <span class="topic-icon">🖥️</span>
+              <span class="topic-name">SAP on Azure Compute — Choosing a Certified VM <span class="acro-exp">(Virtual Machine)</span>, the VM Extension for SAP, Images, and Deployment by Framework or Workload Center</span>
+              <span class="topic-badge">Azure • SAP</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+
+              <div class="concept-card">
+                <div class="concept-label">Choosing the VM</div>
+                <div class="concept-title">An SAP-Certified VM Comes From SAP's List for That Product, and Its vCPUs Are Threads, Not Cores</div>
+                <div class="concept-desc">
+                  AZ-120's compute skills open with choosing an SAP-certified Azure VM for a given SAP workload, and the
+                  certification is SAP's. <strong class="c-cyan">SAP Note 1928533</strong> lists the VM types supported for
+                  SAP NetWeaver-based applications and every database except SAP HANA, with each type's vCPUs, memory and
+                  SAPS. SAP HANA, and S/4HANA, BW/4HANA and Suite on HANA with it, runs on Red Hat Enterprise Linux or SUSE
+                  Linux Enterprise on a VM from the <strong class="c-cyan">Certified IaaS <span class="acro-exp">(Infrastructure as a Service)</span> Platforms</strong> directory SAP
+                  keeps for HANA. Sizing in SAPS has its own topic; this one starts once the numbers are known. For large
+                  in-memory databases Learn points to the M-series: the <strong class="c-cyan">Msv3 and Mdsv3</strong>
+                  Medium Memory sizes reach 4 TB of memory and 4,000 MBps to remote storage, and the High Memory sizes run
+                  from 6 TB to 16 TB with up to 8,000 MBps, both with up to 25% better network performance than earlier
+                  generations, and they cost less to run than the Mv2-series they follow. Compare SAPS per vCPU with care,
+                  because Microsoft and SAP count a vCPU as a CPU <span class="acro-exp">(Central Processing Unit)</span> thread. Hyperthreading adds 30 to 40% to a core's
+                  throughput under a typical SAP workload, so a single thread of a hyperthreaded core delivers 65 to 70% of
+                  what an unthreaded core does, and the D(S)v3, E(S)v3, M, Mv2 and Mv3 families run on hosts with
+                  Hyperthreading on. SAP's public benchmark listing shows theoretical capacity and isn't for sizing; the vCPU
+                  and memory of a size come from SAP Note 1928533 or Azure's pricing. Bandwidth grows with size inside a
+                  family: a large size such as M128s or M128ms is the only VM on its host and gets the host's whole network
+                  and storage bandwidth, while smaller sizes share theirs. Learn's training aims for 65% average CPU, calls a
+                  system under 30% oversized, and on Azure a VM is scaled up for a peak and back down after it rather than
+                  sized for the peak.
+                  <!-- fact: AZ-120 skills under deploy and configure compute: choose an SAP-certified Azure virtual machine for a given SAP workload, configure the Azure VM extension for SAP solutions, deploy an operating system by using an Azure Marketplace image, create a custom image and deploy it to an Azure virtual machine, automate a deployment of Azure virtual machines by using IaC including Bicep and ARM templates, automate a deployment by using the SAP Deployment Automation Framework, automate a deployment by using Azure Center for SAP solutions | source: Microsoft Learn, "Study guide for Exam AZ-120: Planning and Administering Azure for SAP Workloads", updated 2026-02-22, fetched and read | checked: 2026-12 -->
+                  <!-- fact: SAP Note 1928533 covers supported products and Azure VM types for all SAP NetWeaver based applications and all databases excluding SAP HANA; Business One on HANA, SAP S/4HANA, Suite on HANA, HANA Enterprise for BW and SAP BW/4HANA run on Red Hat Enterprise Linux or SUSE Linux Enterprise on SAP HANA Certified IaaS Platforms | source: Microsoft Learn, "SAP certifications and configurations on Microsoft Azure", updated 2026-02-02, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the M-family runs in-memory databases like SAP HANA; Msv3 and Mdsv3 Medium Memory sizes deliver memory up to 4 TB and up to 4,000 MBps throughput to remote storage; High Memory sizes deliver 6 TB to 16 TB and up to 8,000 MBps; both offer up to 25% networking performance improvement over previous generations and faster performance and lower total cost of ownership than the Mv2-series | source: Microsoft Learn training, "Explore Azure Virtual Machines", updated 2026-10-23, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Microsoft and SAP reference vCPUs or CPU threads rather than cores; Hyperthreading improves throughput under a typical SAP workload by 30 to 40%, so a single thread of a hyperthreaded core delivers 65 to 70% of a non-hyperthreaded core; D(S)v3, E(S)v3, M, Mv2 and Mv3 run on hosts with Hyperthreading enabled; the SAP benchmark listing shows theoretical capacity and shouldn't be used for sizing, vCPU and memory come from Azure pricing or SAP Note 1928533; M128s or M128ms is the only VM on its host and gets the full network and storage bandwidth; target average CPU utilization 65%, below 30% is oversized; scale up when required rather than size for peak | source: Microsoft Learn training, "Examine Azure Virtual Machine compute considerations", updated 2024-12-23, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Workload</th><th>Where the supported VM comes from</th><th>What to check</th></tr></thead>
+                    <tbody>
+                      <tr><td>SAP NetWeaver-based applications, any database but SAP HANA</td><td>SAP Note 1928533</td><td>The VM type with its vCPUs, memory and SAPS; the OS <span class="acro-exp">(Operating System)</span> and DBMS <span class="acro-exp">(Database Management System)</span> release</td></tr>
+                      <tr><td>SAP HANA, S/4HANA, BW/4HANA, Suite on HANA</td><td>The Certified IaaS Platforms directory for SAP HANA</td><td>A listed VM on Red Hat Enterprise Linux or SUSE Linux Enterprise</td></tr>
+                      <tr><td>Large in-memory HANA</td><td>M-series: Msv3 and Mdsv3</td><td>Medium Memory to 4 TB and 4,000 MBps; High Memory 6 to 16 TB and 8,000 MBps</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Pick the VM from SAP's list for the product, then check its bandwidth as well as its SAPS.</strong> SAPS per vCPU compares threads, and a smaller size shares its host's network and storage bandwidth.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">What the size decides</div>
+                <div class="concept-title">The Size Sets Egress Bandwidth, Flows and Disks, and a Constrained vCPU Size Keeps the Memory While Cutting the License</div>
+                <div class="concept-desc">
+                  A VM's network bandwidth is metered on egress only: every byte leaving it counts toward the limit, to a VM
+                  in the same virtual network or outside Azure, over any protocol, while inbound traffic isn't metered
+                  directly. Adding network interfaces doesn't raise the limit, and accelerated networking helps reach it
+                  without moving it. The Azure network stack also keeps state for each direction of a TCP <span class="acro-exp">(Transmission Control Protocol)</span> or UDP <span class="acro-exp">(User Datagram Protocol)</span> connection as
+                  a <strong class="c-cyan">flow</strong>, so a typical connection uses 2, and the recommended number of
+                  connections rises with the vCPU count; network virtual appliances such as gateways, proxies and
+                  firewalls consume twice the flows when forwarding and get half the recommendation. The OS disk is limited
+                  to 2 TB, a data disk to 32 TB and an Ultra disk to 64 TB, larger volumes are striped with LVM <span class="acro-exp">(Logical Volume Manager)</span> or Storage
+                  Spaces, and an uploaded image must be a fixed-size VHD <span class="acro-exp">(Virtual Hard Disk)</span>, not a VHDX or a differencing disk. For databases
+                  that need memory and I/O <span class="acro-exp">(Input/Output)</span> more than cores, <strong class="c-cyan">constrained vCPU</strong> sizes cut the
+                  active vCPUs to half or a quarter and keep the memory, storage and I/O bandwidth: Standard_GS5 has 32 vCPUs
+                  and 448 GB of RAM <span class="acro-exp">(Random Access Memory)</span>, Standard_GS5-16 and Standard_GS5-8 keep the rest with 16 and 8, and SQL <span class="acro-exp">(Structured Query Language)</span> Server or Oracle
+                  licensing follows the smaller count. Resizing may need the VM deallocated when the new size isn't on its
+                  current hardware cluster, and in an availability set every VM in the set is deallocated for it; data disks
+                  attach online and detach without a stop once nothing uses them. Compute is billed per second, so a VM
+                  that isn't needed goes to Stopped (Deallocated). SAP application servers and central services scale up or
+                  out, an AnyDB database scales up only, with no sharding, and SAP HANA scale-out is certified on M128s for
+                  up to 16 nodes, 1 leading and up to 15 workers, with standby-node failover only when the shared storage is
+                  Azure NetApp Files over NFSv4.1.
+                  <!-- fact: network bandwidth is metered on egress, all traffic leaving the VM counts regardless of destination or protocol, ingress isn't metered or limited directly; the number of network interfaces doesn't change the cumulative limit and accelerated networking helps achieve but doesn't change it | source: Microsoft Learn training, "Explore network bandwidth allocation", updated 2024-12-23, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the Azure networking stack keeps state for each direction of a TCP/UDP connection in flows, a typical connection has an inbound and an outbound flow; recommended connection limits are 100,000 for 2 to 7 vCPUs, 500,000 for 8 to 15, 700,000 for 16 to 31, 800,000 for 32 to 63, and for 64 or more 2,000,000 on Azure Boost VMs with MANA and 1,000,000 on other sizes; network virtual appliances such as gateways, proxies and firewalls use half because they consume twice the flows; compute is paid per second and Stopped (Deallocated) avoids the charges | source: Microsoft Learn training, "Explore data flows", updated 2026-10-23, fetched and read | checked: 2026-12 -->
+                  <!-- fact: OS disk limit 2 TB, other data disks 32 TB, Ultra SSD up to 64 TB, multiple-disk volumes with Storage Spaces or LVM; uploaded VM images must be fixed-size VHD, not VHDX, dynamically expanding or differencing disks | source: Microsoft Learn training, "Explore Azure Virtual Machines", updated 2026-10-23, fetched and read | checked: 2026-12 -->
+                  <!-- fact: constrained vCPU sizes cut the vCPU count to one-half or one-quarter while keeping memory, storage and I/O bandwidth; Standard_GS5 has 32 vCPUs and 448 GB RAM, Standard_GS5-16 and Standard_GS5-8 have 16 and 8 active vCPUs; SQL Server or Oracle licensing is constrained to the new vCPU count | source: Microsoft Learn training, "Examine constrained vCPU capable virtual machine sizes", updated 2024-12-23, fetched and read | checked: 2026-12 -->
+                  <!-- fact: resizing might require deallocating the VM if the new size isn't on the current hardware cluster, and in an availability set all VMs need to be deallocated; attaching disks is online and a data disk can be detached without stopping the VM after making sure it isn't in use | source: Microsoft Learn training, "Scale Azure Virtual Machines", updated 2024-12-23, fetched and read | checked: 2026-12 -->
+                  <!-- fact: SAP application servers and Central Services scale up/down or out; AnyDB scales up/down but not out and doesn't support sharding; M128s is certified for SAP HANA scale-out of up to 16 nodes, one leading node and up to 15 workers; host auto-failover with standby nodes is supported when the shared storage uses Azure NetApp Files with NFSv4.1 for /hana/data and /hana/log, NFSv3 isn't supported for it | source: Microsoft Learn training, "Examine Azure Virtual Machine scaling considerations", updated 2026-10-23, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>VM vCPUs</th><th>Recommended connections</th></tr></thead>
+                    <tbody>
+                      <tr><td>2 to 7</td><td>100,000</td></tr>
+                      <tr><td>8 to 15</td><td>500,000</td></tr>
+                      <tr><td>16 to 31</td><td>700,000</td></tr>
+                      <tr><td>32 to 63</td><td>800,000</td></tr>
+                      <tr><td>64 or more</td><td>2,000,000 on Azure Boost sizes with MANA, the Microsoft Azure Network Adapter; 1,000,000 on others</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Size for egress, flows and disks as well as SAPS.</strong> A license counted per vCPU is the case for a constrained vCPU size, and a resize that needs another hardware cluster stops every VM in its availability set.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">The extension SAP requires</div>
+                <div class="concept-title">The Azure VM Extension for SAP Hands Azure's Data to SAP Host Agent, and It Comes in a Standard and a New Version</div>
+                <div class="concept-desc">
+                  SAP supports its software on an Azure VM only with the <strong class="c-cyan">Azure VM extension for SAP
+                  solutions</strong> configured, and help with the extension itself comes through SAP's support channels. It
+                  hands Azure infrastructure data about the VM, its disks and its network interfaces to SAP Host Agent,
+                  whose required versions are in SAP Notes 1409604 for Windows and 2191498 for Linux. There are 2 versions,
+                  and Learn recommends the standard one unless the <strong class="c-cyan">new version of the VM extension
+                  for SAP</strong> is needed: for a deployment with Terraform, ARM <span class="acro-exp">(Azure Resource Manager)</span> templates or anything but Azure CLI <span class="acro-exp">(Command Line Interface)</span> or
+                  PowerShell; on SUSE Linux Enterprise Server 15, Red Hat Enterprise Linux 8.1 or Oracle Linux 8.1 or
+                  later; with Ultra Disk or Standard Managed Disks; or when Microsoft or SAP support asks. Uninstall one
+                  before installing the other, because both on one VM isn't supported. The new version reads the VM's data
+                  through a managed identity assigned to the VM, with read access, the Reader role by recommendation, on the
+                  resource group or on the VM's network interfaces, OS disk and data disks, and it must reach
+                  management.azure.com, through a proxy if one is set. It needs SAP Host Agent 7.21 PL 47 or later.
+                  <code>Set-AzVMAEMExtension</code> configures it from Azure PowerShell 4.3.0 or later, and the Azure
+                  Enhanced Monitoring (AEM) extension 0.2.2 or later gives the CLI <code>az vm aem set</code>, which
+                  installs the new version with <code>--install-new-extension</code> and the standard one without it. For the
+                  new version these scripted routes need Owner privileges on the resource group or resources, because they grant the
+                  identity its access. Deployed by hand or by template, the extension is publisher
+                  <code>Microsoft.AzureCAT.AzureEnhancedMonitoring</code> with type <code>MonitorX64Windows</code> or
+                  <code>MonitorX64Linux</code>, and a setting can name a user-assigned identity by its resource path; one
+                  that holds the read access in advance means Owner isn't needed. Restart SAP Host Agent afterward, since
+                  it doesn't notice an extension installed after it started. The readiness check opens
+                  <code>http://127.0.0.1:11812/azure4sap/metrics</code> on the VM, which returns XML <span class="acro-exp">(eXtensible Markup Language)</span> whose Provider Health
+                  Description should read OK, and <code>Test-AzVMAEMExtension</code> or <code>az vm aem verify</code> runs
+                  the health checks. The standard version needs 15 to 30 minutes for Azure Diagnostics to collect, and its
+                  configuration is run again after data disks are added or removed, the VM is resized or a network interface
+                  is added.
+                  <!-- fact: support for the Azure Extension for SAP is provided through SAP support channels; SAP Note 1409604 and SAP Note 2191498 hold the required SAP Host Agent versions for Windows and Linux; there are two versions; choose the new version when installing with Terraform, ARM templates or other means than Azure CLI or Azure PowerShell, on SUSE SLES 15 or higher, Red Hat Enterprise Linux 8.1 or higher or Oracle Linux 8.1 or higher, with Azure Ultra Disk or Standard Managed Disks, or when Microsoft or SAP support asks; the standard version is recommended otherwise; uninstall before switching between versions | source: Microsoft Learn, "Implement the Azure VM extension for SAP solutions", updated 2021-06-22, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the new version needs SAP Host Agent 7.21 PL 47 or later and access to management.azure.com, uses a managed identity assigned to the VM, and both versions on one VM isn't supported; the scripted steps need Owner privileges over the resource group or resources; Azure PowerShell at least 4.3.0 with Set-AzVMAEMExtension, or Azure CLI with the Azure Enhanced Monitoring (AEM) extension 0.2.2 or later and az vm aem set with the install-new-extension switch; a proxy can be configured; restart SAP Host Agent because it can't detect an extension installed after it started; manual deployment uses publisher Microsoft.AzureCAT.AzureEnhancedMonitoring, types MonitorX64Windows and MonitorX64Linux and the msi_res_id key, with read access through the built-in Reader role on the resource group or the VM's network interfaces, OS disk and data disks, so a user assigned identity with those permissions removes the need for Owner; the readiness check opens http://127.0.0.1:11812/azure4sap/metrics, an XML file whose Provider Health Description should be OK; Test-AzVMAEMExtension and az vm aem verify run the health check | source: Microsoft Learn, "New version of Azure VM extension for SAP solutions", updated 2026-03-10, fetched and read | checked: 2026-12 -->
+                  <!-- fact: standard version: Set-AzVMAEMExtension or az vm aem set configures it, wait 15-30 minutes for Azure Diagnostics to collect the data; update the configuration when data disks are mounted or removed, the VM size changes or network interfaces are added | source: Microsoft Learn, "Standard version of Azure VM extension for SAP solutions", updated 2026-03-12, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Version</th><th>Pick it when</th><th>Reads its data through</th></tr></thead>
+                    <tbody>
+                      <tr><td>Standard</td><td>None of the new version's cases applies</td><td>The configuration <code>Set-AzVMAEMExtension</code> or <code>az vm aem set</code> writes, then Azure Diagnostics</td></tr>
+                      <tr><td>New</td><td>Terraform or template deployment; SLES 15, RHEL <span class="acro-exp">(Red Hat Enterprise Linux)</span> 8.1, Oracle Linux 8.1 or later; Ultra Disk or Standard Managed Disks; support asks</td><td>A managed identity with Reader on the VM's resources, over management.azure.com</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">No extension, no SAP support — and no restart of SAP Host Agent, no data.</strong> Check the metrics URL <span class="acro-exp">(Uniform Resource Locator)</span> on the VM before opening a case, and rerun the configuration after any disk, size or network interface change on the standard version.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Where the OS comes from</div>
+                <div class="concept-title">Marketplace, a Generalized Custom Image, or the Disk Itself — 3 Ways an SAP VM Gets Its Operating System</div>
+                <div class="concept-desc">
+                  Learn's deployment guide for SAP NetWeaver names 3 scenarios. From <strong class="c-cyan">Azure
+                  Marketplace</strong> come Windows Server, Linux distributions and images that include a DBMS such as SQL
+                  Server, with the Azure VM Agent installed automatically; for SAP HANA, Learn's training asks for SUSE
+                  Linux Enterprise Server for SAP Applications or Red Hat Enterprise Linux for SAP Applications or for SAP
+                  HANA, registered with the vendor, and SUSE's SAP images register themselves. A <strong
+                  class="c-cyan">custom image</strong> serves organizations with their own patch levels or standard
+                  configuration: Windows is generalized with sysprep, which strips settings such as the machine's security identifier and hostname,
+                  and Linux with <code>waagent -deprovision</code>; the result is captured as a managed image and deployed
+                  from Images in the portal or by a template that takes its <code>userImageId</code>. On Linux the VM Agent
+                  must be in the image, or the template deployment fails. A <strong class="c-cyan">non-generalized
+                  VHD</strong> moves a specific system from on-premises as it is, keeping hostname, SAP system identifier and user
+                  accounts: the OS disk with SAP and DBMS binaries is uploaded with the disks holding data and log files, and
+                  the VM Agent is installed by hand. In every scenario the steps after deployment are the same — the proxy
+                  where one is used, domain membership for Windows across premises, the Azure VM extension for SAP — and SAP is then
+                  installed as it would be on-premises. Azure Workload Center for SAP deploys from Marketplace images or
+                  from custom images kept in an Azure Compute Gallery.
+                  <!-- fact: three scenarios: Azure Marketplace with Windows Server, Linux distributions and DBMS-included images such as SQL Server, VM Agent automatically installed; custom or generalized image for organizations with specific patch requirements or standardized configurations, Windows prepared with sysprep to abstract settings such as SID and hostname, Linux with waagent -deprovision, captured as a managed image and deployed from the portal's Images or a template with userImageId, the VM Agent must be preinstalled in a Linux user image or the template deployment fails; non-generalized VHD for lift-and-shift migration preserving hostname, SAP SID and user accounts, uploading the OS, SAP and DBMS binaries and the data and log VHDs, VM Agent installed manually; post-deployment steps are proxy configuration, domain join for Windows, Azure Extension for SAP configuration, then SAP installation following the same guidelines as on-premises | source: Microsoft Learn, "Azure Virtual Machines deployment for SAP NetWeaver", updated 2026-02-04, fetched and read | checked: 2026-12 -->
+                  <!-- fact: use SUSE Linux Enterprise Server for SAP Applications or Red Hat Enterprise Linux for SAP Applications or Red Hat Enterprise Linux for SAP HANA, register the OS deployment with the Linux vendor; SUSE has OS images for SAP applications that are registered automatically | source: Microsoft Learn training, "Prepare Azure Virtual Machines for a manual installation of SAP HANA", updated 2024-12-23, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Azure Workload Center for SAP supports deployment of SAP system VMs with custom OS images along with Azure Marketplace images, selecting the image version from the Azure Compute Gallery | source: Microsoft Learn, "Deploy S/4HANA infrastructure with Azure Workload Center for SAP", updated 2026-11-06, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Source</th><th>Fits</th><th>Azure VM Agent</th></tr></thead>
+                    <tbody>
+                      <tr><td>Azure Marketplace image</td><td>A standard OS, or an OS with a DBMS such as SQL Server</td><td>Installed automatically</td></tr>
+                      <tr><td>Generalized custom image</td><td>An organization's own patch level and configuration, deployed to many VMs</td><td>Built into the image, required on Linux</td></tr>
+                      <tr><td>Non-generalized VHD</td><td>Moving one system as it is, hostname and SAP system identifier included</td><td>Installed by hand</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Generalize an image you deploy again and again; upload a disk as it is only to move one system.</strong> A Linux custom image without the VM Agent fails its template deployment.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Infrastructure as code</div>
+                <div class="concept-title">ARM Templates and Bicep Declare the VMs; Terraform Builds the Infrastructure and Ansible Configures It</div>
+                <div class="concept-desc">
+                  Every request from the portal, PowerShell, the CLI or an SDK <span class="acro-exp">(Software Development Kit)</span> reaches <strong class="c-cyan">Azure
+                  Resource Manager</strong>, which authenticates and authorizes it, so every tool gets the same result.
+                  ARM templates are declarative: they state the resources and their properties, Resource Manager orders the
+                  deployment and creates what it can in parallel, and the same template deployed again gives the same state.
+                  The study guide pairs Bicep with ARM templates for this skill, and Bicep has its own topic. For SAP, the
+                  Azure Quickstart Templates include SAP NetWeaver 2-tier templates from a Marketplace image, a managed disk
+                  image or a specialized OS disk, and 3-tier templates that deploy 1 database or central services server, or
+                  2 for high availability, with VMs for dialog instances, plus a set for several SAP systems sharing their
+                  servers. The Marketplace solution Infrastructure for SAP NetWeaver and SAP HANA can be edited in the
+                  portal and its template and parameter files downloaded for reuse. <strong class="c-cyan">Terraform</strong>
+                  codifies the infrastructure in configuration files and suits multicloud estates; Learn recommends running
+                  it as a service principal with restricted permissions rather than a fully privileged user.
+                  <strong class="c-cyan">Ansible</strong> connects over SSH <span class="acro-exp">(Secure Shell)</span> from a control machine, isn't itself installed on
+                  the managed nodes, and runs playbooks, ordered YAML <span class="acro-exp">(YAML Ain't Markup Language)</span> lists of tasks built from modules it pushes to each node
+                  and removes after. In the SAP Deployment Automation Framework, Terraform deploys the infrastructure and
+                  then calls Ansible to install and configure SAP on it.
+                  <!-- fact: Resource Manager receives, authenticates and authorizes requests from all Azure tools, APIs and SDKs, giving consistent results; ARM templates use declarative syntax, are idempotent, and Resource Manager orchestrates the deployment in the correct order and in parallel where possible | source: Microsoft Learn training, "Explore Azure Resource Manager automation for SAP on Azure", updated 2024-12-23, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Azure Quickstart Templates for SAP NetWeaver include two-tier templates using a Marketplace image, a private Managed Disk image or a specialized (not generalized) OS disk, three-tier templates deploying 1 (non-HA) or 2 (HA) DB/ASCS/SCS servers and multiple VMs for dialog instances, and three-tier multi SID templates | source: Microsoft Learn training, "Deploy via Azure Resource Manager templates", updated 2024-12-23, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the Marketplace item Infrastructure for SAP NetWeaver and SAP HANA lets you edit the underlying template through the portal and download the template and parameter files for future use | source: Microsoft Learn training, "Exercise - Deploy infrastructure Azure Resource Manager template for SAP on Azure", updated 2024-12-23, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Terraform codifies infrastructure in configuration files; automated tools such as Terraform should always have restricted permissions, using a service principal instead of a fully privileged user | source: Microsoft Learn training, "Exercise - Define a Terraform deployment for an Azure Virtual Machine", updated 2024-12-23, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Ansible: a control machine runs the configurations, Ansible isn't installed on managed nodes, playbooks are ordered lists of tasks in YAML, modules are pushed to nodes, executed over SSH by default and removed when finished; Terraform calls Ansible in the SAP on Azure Deployment Automation Framework | source: Microsoft Learn training, "Explore Ansible for SAP on Azure", updated 2024-12-23, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Terraform is a popular choice for multicloud scenarios; the SAP on Azure Deployment Automation Framework has Terraform modules that deploy the infrastructure and then call Ansible playbooks that install and configure SAP HANA and applications | source: Microsoft Learn training, "Explore deployment methodologies", updated 2024-12-23, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Tool</th><th>What it does</th><th>SAP starting point</th></tr></thead>
+                    <tbody>
+                      <tr><td>ARM templates, Bicep</td><td>Declare Azure resources; Resource Manager deploys them in order</td><td>Azure Quickstart Templates for SAP NetWeaver 2-tier and 3-tier</td></tr>
+                      <tr><td>Terraform</td><td>Declares infrastructure on Azure and other clouds</td><td>The SAP Deployment Automation Framework's modules</td></tr>
+                      <tr><td>Ansible</td><td>Configures operating systems and installs software over SSH</td><td>The framework's playbooks for SAP HANA, NetWeaver and high availability</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Declare the infrastructure and script nothing that a template can state.</strong> Run every tool under a service principal or managed identity with only the access it needs.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">SAP Deployment Automation Framework</div>
+                <div class="concept-title">SDAF Splits SAP Deployment Into a Control Plane, Workload Zones and Systems, Each With Its Own Credentials</div>
+                <div class="concept-desc">
+                  The <strong class="c-cyan">SAP Deployment Automation Framework (SDAF)</strong> is an open-source
+                  orchestration tool that deploys, installs and maintains SAP landscapes based on SAP HANA or on NetWeaver
+                  with AnyDB, on any SAP-supported OS version in any Azure region: Terraform creates the infrastructure and
+                  Ansible configures it. It deploys standalone, distributed, or distributed and highly available
+                  architectures, the last with database and central services in Pacemaker clusters of 2 VMs, and deploys
+                  green-field, creating everything, or brown-field, given the resource identifiers of what exists. The
+                  <strong class="c-cyan">control plane</strong> is deployed before anything else and rarely needs a redeploy: deployer VMs that run
+                  Terraform and act as Ansible controllers, which is why they run Linux; the SAP library, storage for the
+                  Terraform state files and the downloaded SAP media; a key vault for deployment credentials; an optional
+                  private DNS <span class="acro-exp">(Domain Name System)</span> zone; and a web application for configuration. It sits in the hub of a hub-and-spoke design,
+                  one per region serving many deployments, and Learn calls it the most critical part, to be protected with
+                  private endpoints on its storage accounts and key vaults. A <strong class="c-cyan">workload zone</strong>,
+                  one per virtual network and typically in a spoke subscription, holds an environment such as development,
+                  quality assurance or production: the virtual network with its subnets and network security groups, a key vault for system
+                  credentials, storage for boot diagnostics and cloud witnesses, and optionally Azure NetApp Files, Azure
+                  Files NFS <span class="acro-exp">(Network File System)</span> shares and Azure Monitor for SAP, with a dedicated deployment credential for each zone.
+                  Each <strong class="c-cyan">SAP system</strong> lands in its own resource group, with database, central
+                  services, application and web dispatcher tiers; the application and central services VMs default to
+                  Standard_D4s_v3 with a 30 GB OS disk and a 512 GB data disk, and the database, central services and web
+                  dispatcher tiers each get a Standard Load Balancer. For the control plane, managed identities are the
+                  recommended deployment credential and service principals the alternative, with Contributor on the subscription and optionally User
+                  Access Administrator. The scripts run in that order: <code>deploy_controlplane.sh</code>,
+                  <code>install_workloadzone.sh</code>, then <code>installer.sh</code> for each system. Before any
+                  installation, an Ansible playbook signs in to SAP with an SAP user account whose name and password sit in
+                  the deployer's key vault, reads an application manifest in YAML, and downloads the media into the SAP
+                  library, where the installation playbooks find them.
+                  <!-- fact: SAP Deployment Automation Framework is an open-source orchestration tool that can deploy, install and maintain SAP environments on any SAP-supported OS version and any Azure region, infrastructure for SAP HANA and NetWeaver with AnyDB by Terraform, configured with Ansible; architectures standalone, distributed, and distributed highly available with Pacemaker clusters of two VMs; the control plane rarely needs to be redeployed and provides deployer VMs for Terraform and Ansible, persistent storage for Terraform state files and downloaded SAP software, Azure Key Vault for deployment credentials, an optional private DNS zone and a web application for configuration management, typically deployed in the hub; the workload zone partitions environments such as development, test and production, typically one per virtual network, deployed in a spoke subscription with a dedicated deployment credential; each SAP system is deployed into a dedicated resource group; the software download playbook uses an SAP application manifest in YAML and stores the software in the SAP library storage accounts | source: Microsoft Learn, "SAP Deployment Automation Framework", updated 2026-02-09, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the deployer VM must run on Linux because Ansible controllers only work on Linux; the framework supports green-field deployments, creating all resources, and brown-field deployments, using existing resources by their Azure resource identifiers | source: Microsoft Learn, "Supportability matrix for SAP Deployment Automation Framework", updated 2026-04-02, fetched and read | checked: 2026-12 -->
+                  <!-- fact: managed identities are recommended, service principals supported, created with the Contributor role on the subscription, optionally the User Access Administrator role; the control plane is the most critical part of SDAF and should be secured with private endpoints for the storage accounts and key vaults; deploy_controlplane.sh deploys the control plane | source: Microsoft Learn, "Deploy the control plane", updated 2026-04-02, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the workload zone provides a virtual network with subnets and network security groups, a key vault for system credentials, a storage account for boot diagnostics, a storage account for cloud witnesses, optional Azure NetApp Files, Azure Files NFS shares and Azure Monitor for SAP; deployed with install_workloadzone.sh | source: Microsoft Learn, "Deploy SAP workload zones with the automation framework", updated 2026-04-13, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the SAP system deploys the database tier with a Standard Azure Load Balancer, the central services tier with a Standard load balancer, the application tier and the web dispatcher tier with a Standard load balancer; application and SCS VMs default to Standard_D4s_v3 with a 30 GB OS disk and a 512 GB data disk; deployed with installer.sh | source: Microsoft Learn, "SAP system deployment for SAP Deployment Automation Framework", updated 2026-04-10, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the download needs an SAP user account (SAP-User or S-User) with software download privileges, stored as secrets in the deployer key vault, and Ansible playbooks download the software | source: Microsoft Learn, "Download SAP software", updated 2026-04-17, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Layer</th><th>Holds</th><th>Where it lives</th></tr></thead>
+                    <tbody>
+                      <tr><td>Control plane</td><td>Deployer VMs, the SAP library with Terraform state and SAP media, a key vault for deployment credentials</td><td>The hub, one per region</td></tr>
+                      <tr><td>Workload zone</td><td>Virtual network, subnets and network security groups, a key vault for system credentials, shared storage</td><td>A spoke, one per virtual network and environment</td></tr>
+                      <tr><td>SAP system</td><td>The VMs, disks and load balancers of one SAP system</td><td>Its own resource group in a workload zone</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Build the control plane once, lock it down, and give each workload zone its own credential.</strong> The deployer holds the keys to every SAP landscape it builds, so private endpoints on its storage and key vaults aren't optional.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Azure Workload Center for SAP</div>
+                <div class="concept-title">The Workload Center Deploys S/4HANA From a Portal Wizard and Represents It as a Virtual Instance for SAP Solutions</div>
+                <div class="concept-desc">
+                  The study guide's Azure Center for SAP solutions <span class="volatile" data-checked="2026-12">is now
+                  <strong class="c-cyan">Azure Workload Center for SAP</strong>, which carries the generally available
+                  service on as the Virtual Instance for SAP solutions, recommended for production, and adds a Workload
+                  Virtual Instance in limited preview for nonproduction systems</span>. Creating an SAP system in it, or
+                  registering one that runs on Azure, creates a <strong class="c-cyan">Virtual Instance for SAP
+                  solutions</strong>, a resource named after the SAP system identifier that holds the central services, database
+                  and application server instances as children and maps them to their VMs; from it come the system's status
+                  and health, quality checks and insights, start and stop of the application tier, infrastructure metrics
+                  and a cost analysis. A deployment needs the Microsoft.Workloads resource provider registered, Contributor on the
+                  subscriptions and resource groups involved, and a user-assigned managed identity with Contributor on the
+                  subscription or on the compute, network and storage resource groups; to install SAP through the service,
+                  that identity also gets Storage Blob Data Reader and Reader and Data Access on the storage account with the
+                  SAP media. It uses at least a 4-core Standard_D4ds_v4 or Standard_E4s_v3 during deployment and
+                  installation, and a low quota ends in a failed deployment, so check quotas before. Supported software is S/4HANA 1909, 2020, 2021 and 2022, each ISS 00, on Red Hat
+                  Enterprise Linux 8.4 or 8.6 for SAP Applications or SLES for SAP Applications 15 SP3 or SP4, with 12 SP5
+                  for 1909 only. The wizard turns SAPS for the application tier and the database's memory, up to 11,400
+                  GiB, into VM sizes and counts. Media go into a container named <code>sapbits</code> in a storage account
+                  in the SAP system's subscription, with an SAP bill of materials, YAML files that list each package with its
+                  checksum and download URL; <strong>Install SAP software</strong> on the instance's overview page takes
+                  the bill of materials' location, and a highly available system also needs a service principal for the Azure fence agent. S/4HANA
+                  installed by another tool on infrastructure from the service can be detected instead.
+                  <!-- fact: Azure Center for SAP solutions is now Azure Workload Center for SAP; the existing experience continues as Virtual Instance for SAP solutions (VIS), generally available and recommended for production; Workload Virtual Instance (WVI) is in limited preview for non-production environments | source: Microsoft Learn, "Azure Workload Center for SAP overview", updated 2026-11-06, fetched and read | checked: 2026-12 -->
+                  <!-- fact: creating or registering an SAP system creates a VIS, a logical representation of an SAP system named after its SID, with ASCS, application server and database instances as child resources mapped to VMs; the VIS shows status and health, quality checks and insights, starts and stops the SAP application tier, monitors Azure infrastructure metrics and analyzes cost; deploys single server, distributed, and distributed with HA | source: Microsoft Learn, "What is Azure Workload Center for SAP?", updated 2026-11-06, fetched and read | checked: 2026-12 -->
+                  <!-- fact: prerequisites: register the Microsoft.Workloads resource provider, Contributor role access to the subscriptions and resource groups, a user-assigned managed identity with Contributor on the subscription or the compute, network and storage resource groups, plus Storage Blob Data Reader and Reader and Data Access on the SAP media storage account to install SAP software; a four-core vCPU SKU minimum of Standard_D4ds_v4 or Standard_E4s_v3 during deployment and installation; supported software S/4HANA 1909 ISS 00, 2020 ISS 00, 2021 ISS 00 and 2022 ISS 00 on RHEL 8.6 or 8.4 for SAP Applications and SLES for SAP Applications 15 SP4 or SP3, SLES 12 SP5 for S/4HANA 1909 ISS 00 only; recommendations generated from SAPS for the application tier and database memory greater than zero and up to 11,400 GiB | source: Microsoft Learn, "Deploy S/4HANA infrastructure with Azure Workload Center for SAP", updated 2026-11-06, fetched and read | checked: 2026-12 -->
+                  <!-- fact: create the storage account in the same subscription as the SAP system infrastructure with a container named sapbits; the SAP Bill of Materials (BOM) YAML files list the SAP packages with name, archive, checksum, filename and URL; a highly available system needs a service principal for the Azure fence agent | source: Microsoft Learn, "Get SAP installation media", updated 2026-11-06, fetched and read | checked: 2026-12 -->
+                  <!-- fact: install through the wizard by selecting Install SAP software on the Virtual Instance for SAP solutions overview page and giving the BOM location, or install outside the service and detect it, which works only for S/4HANA on infrastructure created through the service | source: Microsoft Learn, "Install SAP software", updated 2026-11-06, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Deployment type</th><th>Layout</th><th>Use</th></tr></thead>
+                    <tbody>
+                      <tr><td>Distributed with high availability, 99.99%</td><td>A zone pair: active central services and database in the primary zone, passive in the secondary, application servers spread across both</td><td>Production, where the region has availability zones</td></tr>
+                      <tr><td>Distributed with high availability, 99.95%</td><td>3 availability sets: the central services cluster, the application servers, the database</td><td>Production at lower cost</td></tr>
+                      <tr><td>Distributed</td><td>Separate VMs without clustering</td><td>Production or nonproduction, without high availability</td></tr>
+                      <tr><td>Single server</td><td>Every instance on 1 VM</td><td>Nonproduction only</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">The Workload Center trades SDAF's reach for a guided path.</strong> It deploys and installs only the S/4HANA releases it lists, while SDAF also covers NetWeaver with AnyDB and leaves its configuration files to the team.</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
           <!-- ── TOPIC: AZURE MONITOR & KQL ───────────────────────────────── -->
           <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
