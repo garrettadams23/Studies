@@ -12054,6 +12054,498 @@ az storage blob generate-sas --account-name stprod01 --container-name backups \
             </div>
           </div>
 
+          <!-- ── TOPIC: SAP ON AZURE OPERATIONS ───────────────────────────── -->
+          <div class="topic" data-reviewed="2026-12">
+            <div class="topic-header">
+              <span class="topic-icon">📈</span>
+              <span class="topic-name">SAP on Azure Operations — Azure Monitor for SAP Solutions, Starting and Stopping Through the Workload Center, LaMa, and the Cost Levers</span>
+              <span class="topic-badge">Azure • SAP</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+
+              <div class="concept-card">
+                <div class="concept-label">Azure Monitor for SAP solutions</div>
+                <div class="concept-title">Azure Monitor for SAP Solutions Writes SAP's Own Telemetry Into Log Analytics, From a Subnet Delegated to It</div>
+                <div class="concept-desc">
+                  AZ-120's last skill area, maintaining SAP workloads, has two halves. One optimizes performance and
+                  costs: Azure Advisor's recommendations, network performance, savings plans and reservations for SAP
+                  VMs <span class="acro-exp">(Virtual Machine)</span>, resizing, storage costs, archiving, and the application servers and databases themselves. The
+                  other monitors and maintains: VMs, high availability, storage and the network through Azure Monitor
+                  and Network Watcher, Azure Monitor for SAP solutions, backups through Azure Backup, starting and
+                  stopping SAP systems and managing virtual instances in Azure Center for SAP solutions, and the SAP
+                  Landscape Management (LaMa) connector for Azure.
+                  <br><br>
+                  Azure Monitor for SAP solutions is Azure's native monitoring for SAP landscapes on Azure VMs and on
+                  SAP HANA on Azure Large Instances. Providers connect it to SAP NetWeaver, SAP HANA, Microsoft SQL <span class="acro-exp">(Structured Query Language)</span>
+                  Server, IBM Db2, Pacemaker clusters and the Linux operating system, and what it collects lands as
+                  custom logs in a Log Analytics workspace, where workbooks chart it and KQL <span class="acro-exp">(Kusto Query Language)</span> queries it; it produces no
+                  Azure Monitor metrics and no resource logs. Creating the resource builds a managed resource group
+                  holding Azure Functions, which run the collection code, a key vault for the providers' credentials, a
+                  storage account for the functions, and a Log Analytics workspace, unless an existing workspace in the
+                  same subscription is chosen. That group's name can't change after creation, it's locked by default,
+                  and deleting it stops monitoring until a new resource is deployed. One resource can watch several SAP
+                  systems in a virtual network. The service carries no license fee: Azure bills the components in the
+                  managed group and the data they hold, and as a free online service it's excluded from service level
+                  agreements. Deploying it takes Contributor rights or higher; it doesn't replace SAP Solution Manager,
+                  which keeps business process monitoring, and a RISE with SAP landscape can't use it.
+                  <br><br>
+                  The network is where deployments fail. The resource needs a subnet of its own, a /25 block or larger
+                  because it uses at least 100 IP <span class="acro-exp">(Internet Protocol)</span> addresses, with a subnet delegation to <code>Microsoft.Web/serverFarms</code>, in a
+                  virtual network in the workload region; Azure picks the service region that holds its proxy resource.
+                  If the SAP hosts sit in another virtual network, peer the two. User-defined routes, network security
+                  groups and any firewall in front of the SAP systems have to let the monitoring subnet through, and a
+                  virtual network with custom DNS <span class="acro-exp">(Domain Name System)</span> needs 168.63.129.16 among its servers so the storage account and other
+                  endpoints resolve. Outbound internet access has to be settled before deployment, or the deployment
+                  fails: either through Route All, the setting of the functions' virtual network integration that sends
+                  all their outbound traffic through the virtual network and touches nothing else, chosen at creation
+                  only and disabled when the SAP environment allows no outbound internet, or through outbound network
+                  security group rules on service tags for Azure Monitor, Key Vault, Storage, Azure Resource Manager and
+                  AzureMonitorForSAP, ahead of a rule denying the Internet tag.
+                  <!-- fact: AZ-120 skills under Maintain SAP workloads on Azure: optimize performance and costs by using Azure Advisor recommendations, analyze and optimize network performance, optimize costs by using Azure Savings Plans or Reserved Instances for SAP virtual machines, resize Azure virtual machines, optimize storage costs, optimize data performance by using archiving, optimize SAP application servers and databases; monitor VMs, high availability, storage and networking by using Azure Monitor and Azure Network Watcher, configure Azure Monitor for SAP solutions, manage backups by using Azure Backup, start and stop SAP systems and manage virtual instances by using Azure Center for SAP solutions, implement the SAP LaMa connector for Azure | source: Microsoft Learn, "Study guide for Exam AZ-120: Planning and Administering Azure for SAP Workloads", updated 2026-02-22, fetched and read | checked: 2026-12 -->
+                  <!-- fact: works with SAP on Azure VMs and SAP on Azure Large Instances; providers for NetWeaver, HANA, SQL Server, HA Pacemaker clusters, Linux OS and IBM Db2; doesn't collect Azure Monitor metrics or resource log data, sends custom logs to Azure Monitor Logs; managed resource group holds Azure Functions with the monitoring code, Key Vault with credentials and provider information, a Log Analytics workspace or an existing one in the same subscription, and a storage account for the functions; one resource monitors multiple SIDs within a virtual network; free product with no license fee, the customer pays for the underlying components and data use and retention | source: Microsoft Learn, "What is Azure Monitor for SAP solutions?", updated 2026-02-02, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Contributor or Owner access needed to deploy; the managed resource group is locked by default and deleting it means deploying a new resource and starting over; online services provided free of charge are excluded from SLAs; doesn't replace SAP Solution Manager, which remains for business process monitoring | source: Microsoft Learn, "Azure Monitor for SAP solutions FAQ", updated 2026-03-16, fetched and read | checked: 2026-12 -->
+                  <!-- fact: subnet delegated to Microsoft.Web/serverFarms, IPv4/25 or larger; workload region must match the virtual network; the service region holds the proxy resource and is selected automatically; the managed resource group name can't be changed after creation | source: Microsoft Learn, "Quickstart: Deploy Azure Monitor for SAP solutions using the Azure portal", updated 2026-03-11, fetched and read | checked: 2026-12 -->
+                  <!-- fact: at least 100 IP addresses, a /25 block or larger; peer virtual networks if the subnets differ, allow traffic through user-defined routes and firewalls; with custom DNS add 168.63.129.16; outbound internet access must be configured before deployment or the deployment fails; Route All affects only traffic from Azure Functions, can be set only at creation, disable it if the SAP environment allows no outbound internet; service tag rules allow_monitor, allow_keyVault, allow_storage, allow_azure_controlplane, allow_ams_to_source_system and allow_monitor_for_sap at priorities 450 to 455, then deny_internet at 660 | source: Microsoft Learn, "Set up a network for Azure Monitor for SAP solutions", updated 2026-03-16, fetched and read | checked: 2026-12 -->
+                  <!-- fact: SAP RISE/ECS doesn't support integration with Azure Monitor for SAP solutions | source: Microsoft Learn, "Azure identity and security services with SAP RISE", updated 2026-03-09, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Provider</th><th>Port the monitoring subnet reaches</th><th>Note</th></tr></thead>
+                    <tbody>
+                      <tr><td>OS <span class="acro-exp">(Operating System)</span> (Linux), node exporter</td><td>9100</td><td>A custom port is fine if the provider names it</td></tr>
+                      <tr><td>Pacemaker cluster on RHEL <span class="acro-exp">(Red Hat Enterprise Linux)</span></td><td>44322</td><td>Performance Co-Pilot's pmproxy</td></tr>
+                      <tr><td>Pacemaker cluster on SUSE</td><td>9664</td><td>The network page's table says 9100; the provider page names 9664</td></tr>
+                      <tr><td>SQL Server</td><td>1433</td><td>Or the instance's own port</td></tr>
+                      <tr><td>IBM Db2</td><td>25000</td><td>Or the instance's own port</td></tr>
+                      <tr><td>SAP HANA</td><td><code>3&lt;nn&gt;13</code>, <code>3&lt;nn&gt;15</code></td><td><code>&lt;nn&gt;</code> is the instance number</td></tr>
+                      <tr><td>SAP NetWeaver</td><td><code>5&lt;nn&gt;13</code>, <code>5&lt;nn&gt;14</code></td><td>The SAPControl web service</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Settle outbound access and Route All before creating the resource.</strong> The deployment fails without the one, and the other is fixed from creation on.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Providers</div>
+                <div class="concept-title">Each Provider Opens Its Own Door: Unprotected SAPControl Methods, a HANA Monitoring User, and an Exporter on Every Cluster Node</div>
+                <div class="concept-desc">
+                  A provider is the connection to one component, and the resource collects nothing until at least one
+                  exists; providers can be added or removed afterward. The NetWeaver provider reads the SAPControl web
+                  service, and on ABAP systems adds standard remote function calls. It takes the fully qualified name of
+                  the SAP Web Dispatcher or an application server, the SAP system identifier and the instance number,
+                  plus host file entries, IP address, fully qualified name and hostname for every application server and
+                  central services host, so each instance <code>GetSystemInstanceList</code> returns resolves from the
+                  monitoring subnet. From NetWeaver 7.3 the methods it calls are protected, so in transaction
+                  <code>RZ10</code> the profile parameter <code>service/protectedwebmethods</code> becomes
+                  <code>SDEFAULT -GetQueueStatistic -ABAPGetWPTable -EnqGetStatistic -GetProcessList -GetEnvironment -ABAPGetSystemWPTable</code>,
+                  and the SAP start service is restarted on each instance with
+                  <code>sapcontrol -nr &lt;nn&gt; -function RestartService</code>, which restarts sapstartsrv and not the
+                  SAP system. The ports can then be limited to the monitoring subnet by access control list, per SAP Note
+                  1495075. The ABAP-only metrics from remote function calls need a user holding the role
+                  <code>Z_AMS_NETWEAVER_MONITORING</code>, uploaded through <code>PFCG</code>, and the SOAP services
+                  <code>wsdl</code>, <code>wsdl11</code> and <code>rfc</code> activated in <code>SICF</code>; the <code>/SDF/SMON</code>
+                  metrics also need <code>ST-PI</code> at <code>SAPK-74005INSTPI</code>, and aren't available from S/4HANA 2023 SP1 on.
+                  <br><br>
+                  The HANA provider connects over SQL to the host's IP address or hostname, the SQL port derived from the
+                  instance number, against SYSTEMDB, which Learn recommends because tenant databases lack some monitoring
+                  views. Its account is a dedicated database user holding the MONITORING or BACKUP CATALOG READ role,
+                  with SYSTEM used instead on nonproduction systems, and its password can sit in Azure Key Vault. Learn
+                  disagrees with itself on versions: the provider page supports HANA 2.0 SP6 and later and rules out
+                  HANA 1.0, while the FAQ <span class="acro-exp">(Frequently Asked Questions)</span> still lists HANA 1.0 SPS 12 and HANA 2.0 SPS 03. The SQL Server provider needs
+                  its port open in Windows Firewall and the network security group, SQL Server and Windows
+                  authentication mode, and a sign-in created by Learn's script; the FAQ supports SQL Server 2012 SP4 and
+                  later, and not Azure SQL Database.
+                  <br><br>
+                  The 2 Linux-side providers read Prometheus endpoints. A Pacemaker cluster gets an agent on every node:
+                  on SUSE, <code>ha_cluster_exporter</code> from the <code>prometheus-ha_cluster_exporter</code> package,
+                  enabled with systemctl and serving <code>http://&lt;ip&gt;:9664/metrics</code>; on RHEL, Performance
+                  Co-Pilot with the <code>pcp-pmda-hacluster</code> subpackage, whose pmproxy serves
+                  <code>http://&lt;ip&gt;:44322/metrics?names=ha_cluster</code>. Then every node gets its own pacemaker
+                  cluster provider, with the SAP system identifier, the hostname from <code>hostname -s</code> and a
+                  cluster name for the workbook that needn't match the cluster's own, and a prerequisite check, in
+                  preview, tests the path from the monitoring subnet before the provider is created. The OS provider
+                  reads the node exporter, on port 9100 by default, on each host; started by hand it stops when the VM
+                  restarts, so Learn runs it as a systemd service, with port 9100 opened in firewall-cmd or ufw and in
+                  the network security groups from the VirtualNetwork tag. What the providers collect lands in tables
+                  named for the source, <code>SapHana_SystemReplication_CL</code>, <code>SapHana_BackupCatalog_CL</code>,
+                  <code>Prometheus_HaClusterExporter_CL</code>, <code>Prometheus_OSExporter_CL</code> and the
+                  <code>MSSQL_</code> family, which KQL reads like any custom log.
+                  <!-- fact: configure at least one provider when deploying or no data is collected; providers can be added or removed later; NetWeaver provider uses the SAPControl SOAP web service and standard RFC; HANA provider connects over the SQL port; HA cluster provider reads ha_cluster_exporter on SUSE or Performance Co-Pilot on RHEL; OS provider reads node exporter | source: Microsoft Learn, "What are providers in Azure Monitor for SAP solutions?", updated 2026-03-13, fetched and read | checked: 2026-12 -->
+                  <!-- fact: set service/protectedwebmethods in RZ10 to SDEFAULT with GetQueueStatistic, ABAPGetWPTable, EnqGetStatistic, GetProcessList, GetEnvironment and ABAPGetSystemWPTable unprotected; restart SAPStartSRV on each instance with sapcontrol RestartService, which doesn't restart the entire system; RFC metrics apply only to AS ABAP: upload role Z_AMS_NETWEAVER_MONITORING through PFCG, assign it to the user, activate SICF services wsdl, wsdl11 and RFC; SMON needs ST-PI SAPK-74005INSTPI and isn't available for S/4HANA 2023 SP1 and later; host file entries give IP address, FQDN and hostname for all application servers and ASCS | source: Microsoft Learn, "Configure SAP NetWeaver for Azure Monitor for SAP solutions", updated 2024-08-22, fetched and read | checked: 2026-12 -->
+                  <!-- fact: in release 7.3 and later unprotect the SAPControl methods, SAP Note 1439348; restrict access by ACL on ports 5XX13 and 5XX14, SAP Note 1495075; HANA 1.0 SPS 12 Rev 120 or later and HANA 2.0 SPS03 or later supported; SQL Server 2012 SP4 or later, Azure SQL Database not supported | source: Microsoft Learn, "Azure Monitor for SAP solutions FAQ", updated 2026-03-16, fetched and read | checked: 2026-12 -->
+                  <!-- fact: IP address or hostname of the HANA server; SYSTEMDB recommended because tenant databases don't have all monitoring views; SQL port determined from the instance number; dedicated user with MONITORING or BACKUP CATALOG READ, SYSTEM for nonproduction; password direct or as a Key Vault secret; supports HANA 2.0 SP6 and later, legacy HANA 1.0 not supported | source: Microsoft Learn, "Configure SAP HANA provider for Azure Monitor for SAP solutions", updated 2026-03-13, fetched and read | checked: 2026-12 -->
+                  <!-- fact: open the SQL Server port in Windows Firewall and the NSG, select SQL Server and Windows authentication mode, create a user with the provided script | source: Microsoft Learn, "Configure SQL Server provider for Azure Monitor for SAP solutions", updated 2026-04-09, fetched and read | checked: 2026-12 -->
+                  <!-- fact: SUSE: install prometheus-ha_cluster_exporter, enable with systemctl, endpoint http://ip:9664/metrics; RHEL: pcp and pcp-pmda-hacluster, pmcd and pmproxy, endpoint http://ip:44322/metrics?names=ha_cluster; create a provider for each node with SID, hostname from hostname -s, and a custom cluster name that needn't match the server's; prerequisite check (preview) validates connectivity from the subnet | source: Microsoft Learn, "Create a high-availability cluster provider for Azure Monitor for SAP solutions", updated 2026-03-18, fetched and read | checked: 2026-12 -->
+                  <!-- fact: network page lists Prometheus HA Cluster on SUSE at port 9100 and on RHEL at 44322 | source: Microsoft Learn, "Set up a network for Azure Monitor for SAP solutions", updated 2026-03-16, fetched and read | checked: 2026-12 -->
+                  <!-- fact: node exporter on default port 9100 on each host; it stops when the VM restarts unless set up as a systemd service; open 9100 with firewall-cmd or ufw and allow inbound 9100 from VirtualNetwork in NSGs | source: Microsoft Learn, "Configure Linux provider for Azure Monitor for SAP solutions", updated 2026-03-16, fetched and read | checked: 2026-12 -->
+                  <!-- fact: custom log tables include SapHana_SystemReplication_CL, SapHana_BackupCatalog_CL, Prometheus_OSExporter_CL, Prometheus_HaClusterExporter_CL and MSSQL tables; the service doesn't support metrics | source: Microsoft Learn, "Data reference for Azure Monitor for SAP solutions", updated 2024-08-21, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Provider</th><th>Reads</th><th>Needs</th></tr></thead>
+                    <tbody>
+                      <tr><td>SAP NetWeaver</td><td>SAPControl web service, plus remote function calls on ABAP</td><td>Methods unprotected, sapstartsrv restarted, every host resolvable</td></tr>
+                      <tr><td>SAP HANA</td><td>SQL against SYSTEMDB</td><td>A user with MONITORING or BACKUP CATALOG READ</td></tr>
+                      <tr><td>Pacemaker cluster</td><td><code>ha_cluster_exporter</code> on SUSE, Performance Co-Pilot on RHEL</td><td>An agent and a provider for every node</td></tr>
+                      <tr><td>OS (Linux)</td><td>Node exporter</td><td>Running as a service, port open</td></tr>
+                      <tr><td>SQL Server</td><td>A SQL sign-in</td><td>Mixed authentication mode, port open</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Restart sapstartsrv instance by instance, never the SAP system, and give every cluster node its own provider.</strong> A cluster with one provider shows a single node in the workbook.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Alerts and Azure Monitor</div>
+                <div class="concept-title">Alerts Start From Workbook Templates and Insights Correlate SAP With Azure, While the VMs, Disks and Network Report Through Azure Monitor</div>
+                <div class="concept-desc">
+                  An alert in Azure Monitor for SAP solutions starts in a provider's workbook: pick an alert template,
+                  set the threshold, choose the provider instance, attach an action group, and deploy the rule. A
+                  centralized alerts view, <span class="volatile" data-checked="2026-12">in preview</span>, shows every
+                  rule in a grid for bulk enabling and disabling, manages action groups, exports fired alerts and rules
+                  to CSV <span class="acro-exp">(Comma-Separated Values)</span>, and adds alert processing rules, which suppress SAP alerts during maintenance instead of
+                  switching rules off. Workbooks pinned to a dashboard refresh at most every 30 minutes. Insights, also
+                  in preview and only on the current version of the service, not the classic one, correlate SAP problems
+                  with SAP logs, Azure platform metrics and health events: availability insights for NetWeaver systems,
+                  instances and the HANA database, and performance insights for high <code>ST03</code> response figures and
+                  overrunning batch processes. Enabling them takes <code>GetEnvironment</code> unprotected and the Reader
+                  role for the monitoring resource on the resource groups or subscriptions holding the SAP VMs and their
+                  virtual network, and whoever reads the insights needs Reader on those VMs too.
+                  <br><br>
+                  Underneath, SAP VMs are ordinary Azure VMs. Azure Monitor collects host metrics, CPU <span class="acro-exp">(Central Processing Unit)</span>, network traffic
+                  and disk I/O <span class="acro-exp">(Input/Output)</span>, automatically and free; guest metrics and logs need enhanced monitoring, which installs
+                  the Azure Monitor agent, collects OpenTelemetry metrics for new setups or logs-based metrics in the
+                  classic mode, and creates a baseline of recommended alert rules, while data collection rules decide
+                  which guest logs, Syslog or Windows events, reach a workspace, at an ingestion charge. Storage reads
+                  from disk metrics, most emitted every minute: Data Disk IOPS <span class="acro-exp">(Input/Output Operations Per Second)</span> Consumed Percentage or Bandwidth Consumed
+                  Percentage at 100% means the disk's own limit caps the application, while VM Cached or Uncached IOPS
+                  Consumed Percentage at 100% means the VM size is the cap, which a bigger disk won't lift. The latency
+                  metrics, in preview, exist only for disks on the SCSI <span class="acro-exp">(Small Computer System Interface)</span> controller, not NVMe <span class="acro-exp">(Non-Volatile Memory Express)</span>. Performance Diagnostics
+                  investigates high CPU, memory or disk use on a VM, and SAP itself reads Azure's view of the VM through
+                  the Azure VM extension for SAP solutions, in transactions <code>ST06</code> and <code>OS07</code>.
+                  <br><br>
+                  High availability shows in 3 places: the Pacemaker provider's cluster and resource state, the load
+                  balancer's health probe status by backend IP in the virtual instance's quality workbook, and VM
+                  availability with its health events. For the network, Network Watcher answers whether packets can get
+                  through: connection troubleshoot and connection monitor between the application and database tiers,
+                  IP flow verify, effective security rules and next hop for a rule or route in the way, and flow logs
+                  with traffic analytics for what crossed; Learn's troubleshooting for the monitoring subnet names the
+                  same suspects, DNS, network security group rules and firewall rules. Learn's 2024 training adds SAP's
+                  own HANA checks: the alerts in SAP HANA Studio, Host CPU Usage as alert 5 and Host physical memory
+                  usage as alert 1, the HANA_Configuration_MiniChecks statements from SAP Note 1969700, and Transparent
+                  Huge Pages disabled per SAP Note 2131662.
+                  <!-- fact: create alert rules from alert templates in the provider workbook, setting the threshold and an action group; the centralized alerts experience (preview) offers grid view and bulk enable or disable, action group management, alert processing rules to suppress alerts during maintenance, export of fired alerts and rules to CSV | source: Microsoft Learn, "Configure alerts in Azure Monitor for SAP solutions in the Azure portal", updated 2026-03-17, fetched and read | checked: 2026-12 -->
+                  <!-- fact: workbooks pinned to the Azure dashboard refresh at most every 30 minutes | source: Microsoft Learn, "What is Azure Monitor for SAP solutions?", updated 2026-02-02, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Insights only with the current Azure Monitor for SAP solutions, not classic; correlates SAP component issues with SAP logs, Azure platform metrics and health events; availability insights for NetWeaver system, instance and HANA DB; performance insights for high response time (ST03) and long-running batch jobs; GetEnvironment must be unprotected; the AMS service needs Reader over the resource groups or subscriptions holding the VMs and virtual networks; users need Reader on the VMs | source: Microsoft Learn, "Enable Insights to troubleshoot SAP workload issues (preview)", updated 2026-04-07, fetched and read | checked: 2026-12 -->
+                  <!-- fact: host metrics such as CPU, network traffic and disk I/O collected automatically at no cost; enhanced monitoring installs Azure Monitor agent, with OpenTelemetry metrics recommended for new deployments or logs-based metrics; guest logs configured with data collection rules, with ingestion and storage charges; enabling enhanced monitoring creates recommended alert rules; Performance Diagnostics investigates high CPU, memory or disk usage | source: Microsoft Learn, "Monitor virtual machines in Azure", updated 2026-05-26, fetched and read | checked: 2026-12 -->
+                  <!-- fact: most metrics emitted every minute; latency metrics (preview) only for disks on the SCSI controller, not NVMe; disk IOPS or bandwidth consumed percentage at 100% means I/O capped by the disk's limit; VM cached or uncached consumed percentage at 100% means capped by the VM's limit | source: Microsoft Learn, "Disk performance metrics", updated 2022-10-12, fetched and read | checked: 2026-12 -->
+                  <!-- fact: SAPOSCOL or SAP Host Agent retrieves VM telemetry via the Azure Extension for SAP and displays the counters in ST06 and OS07 | source: Microsoft Learn training, "Explore Azure Virtual Machine monitoring considerations", updated 2024-08-01, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Network Watcher tools include topology, connection monitor, IP flow verify, NSG diagnostics, next hop, effective security rules, connection troubleshoot, packet capture, flow logs and traffic analytics | source: Microsoft Learn, "What is Azure Network Watcher?", updated 2026-02-25, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Quality Insights Load Balancer Monitor shows backend health probe by backend IP | source: Microsoft Learn, "View quality checks and insights for a Virtual Instance for SAP solutions", updated 2026-11-06, fetched and read | checked: 2026-12 -->
+                  <!-- fact: check SAP HANA alerts in SAP HANA Studio; Host CPU Usage is alert 5, host physical memory usage alert 1; Transparent Huge Pages disabled per SAP Note 2131662 | source: Microsoft Learn training, "Explore SAP HANA alerts", updated 2024-08-01, fetched and read | checked: 2026-12 -->
+                  <!-- fact: run HANA_Configuration_MiniChecks from the SQL statements attached to SAP Note 1969700 | source: Microsoft Learn training, "Examine diagnostic tools", updated 2024-08-01, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Signal</th><th>Comes from</th><th>Catch</th></tr></thead>
+                    <tbody>
+                      <tr><td>SAP and database health</td><td>Providers, into custom log tables</td><td>No Azure Monitor metrics</td></tr>
+                      <tr><td>Host metrics</td><td>Azure, automatically</td><td>Free, but blind inside the guest</td></tr>
+                      <tr><td>Guest metrics and logs</td><td>Azure Monitor agent, data collection rules</td><td>Ingestion is charged</td></tr>
+                      <tr><td>Disk and VM I/O limits</td><td>IOPS and Bandwidth Consumed Percentage</td><td>100% on the VM means the size is the cap</td></tr>
+                      <tr><td>Reachability</td><td>Network Watcher</td><td>Proves the path, not the SAP service</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Before tuning HANA, read the Consumed Percentage metrics at the disk and at the VM.</strong> Whichever sits at 100% is the limit to raise, and silence alerts with processing rules during maintenance rather than disabling them.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Start and stop</div>
+                <div class="concept-title">A Virtual Instance Stops SAP in Order Without a Failover, Drains Users on a Soft Stop, and Deallocates VMs Only When Asked</div>
+                <div class="concept-desc">
+                  The Virtual Instance for SAP solutions that Azure Center for SAP solutions, now Azure Workload Center
+                  for SAP, creates or registers is how Azure starts and stops SAP. From the portal, Azure PowerShell,
+                  Azure CLI <span class="acro-exp">(Command Line Interface)</span> or REST <span class="acro-exp">(Representational State Transfer)</span> it starts and stops the whole application tier, ABAP central services and
+                  application servers, a single instance, or the HANA database, on single-server, distributed and highly
+                  available systems running Windows, RHEL or SUSE, with Pacemaker on SUSE and RHEL or Windows Server
+                  Failover Clustering as the only supported cluster software. Only SAP moves: the VMs stay as they are. A
+                  highly available system stops gracefully, in the right order, without failing central services over.
+                  Stopping HANA stops the whole instance, every tenant database included, and a highly available HANA
+                  database starts and stops this way only under a cluster manager. Several application server instances
+                  on one VM stop one after another; of parallel requests, one is accepted and the rest fail. An operation
+                  running past 300 seconds is ended, and the service keeps polling the system's status.
+                  <br><br>
+                  It needs the Azure Center for SAP solutions administrator role or an equivalent, sapstartsrv running
+                  on every VM of the system, the VMs running before a start, and on a highly available system the SAP
+                  HA <span class="acro-exp">(High Availability)</span> interface cluster connector, <code>sap_vendor_cluster_connector</code>, on the central services
+                  instance, which the service configures itself on systems it deploys. Learn also sets a condition on
+                  clustered HANA: a stop is initiated only while cluster maintenance mode is Disabled, a start only while
+                  it's Enabled. A soft stop drains existing user connections and batch processes before stopping, and
+                  comes from PowerShell, CLI or REST, not the portal:
+                  <code>Stop-AzWorkloadsSapVirtualInstance -SoftStopTimeoutSecond 300</code> or
+                  <code>az workloads sap-virtual-instance stop --soft-stop-timeout-seconds 300</code>, with matching
+                  commands for an application server or database instance, and a timeout above 0 and below 82,800
+                  seconds for a system or application server, below 1,800 seconds for HANA.
+                  <br><br>
+                  Stopping the VMs too is a REST call, from API <span class="acro-exp">(Application Programming Interface)</span> version
+                  <span class="volatile" data-checked="2026-12">2023-10-01-preview</span>: start with
+                  <code>startVm</code> set to true, stop with <code>deallocateVm</code> set to true, on the virtual
+                  instance or on its database instance, and the virtual instance's user-assigned managed identity needs
+                  Virtual Machine Contributor. On a single-server system, stop the virtual instance before the HANA
+                  database with <code>deallocateVm</code>, so both are down before the VM goes. Deallocation stops only
+                  the instance named before shutting the VM down, so use it only on a VM whose other instances are
+                  stopped; several SAP system identifiers on one set of VMs, HANA's Multiple Components in One System
+                  layout and several instances on one VM aren't supported. Learn's scheduled start and stop ARM <span class="acro-exp">(Azure Resource Manager)</span> template
+                  runs this across a landscape, the plain cost lever for systems idle outside business hours.
+                  <!-- fact: start and stop the entire application tier, a specific instance or the HANA database through portal, PowerShell, CLI and REST; single-server, HA and distributed non-HA; Windows, RHEL and SUSE; SUSE and RHEL Pacemaker and Windows Server Failover Clustering, other cluster software not supported; only the SAP application is stopped or started, not the VMs; an HA system stops gracefully in the correct order without failover of central services; stopping HANA stops the entire instance with all tenants; HA HANA only with a cluster management solution; multiple app server instances on one VM stop one at a time, parallel requests fail except one; administrator or equivalent role; VMs running for start; sapstartsrv running; sap_vendor_cluster_connector on ASCS for HA, preconfigured when deployed by the service; HANA stop only when cluster maintenance mode is Disabled, start only when Enabled; operations beyond 300 seconds terminate and monitoring continues | source: Microsoft Learn, "Start and stop SAP systems, instances, and HANA database", updated 2026-11-06, fetched and read | checked: 2026-12 -->
+                  <!-- fact: a soft stop drains existing user connections and batch processes before stopping; from PowerShell, CLI and REST API with a soft stop timeout in seconds; Stop-AzWorkloadsSapVirtualInstance with SoftStopTimeoutSecond, az workloads sap-virtual-instance stop with the soft-stop-timeout-seconds parameter; timeout greater than 0 and less than 82,800 seconds for an SAP system or application server, less than 1,800 seconds for HANA | source: Microsoft Learn, "Soft stop SAP instances and HANA database in Azure Center for SAP solutions", updated 2026-04-15, fetched and read | checked: 2026-12 -->
+                  <!-- fact: starting and stopping VMs available from API version 2023-10-01-preview with startVm and deallocateVm set to true; the VIS user-assigned managed identity needs Virtual Machine Contributor; single-server: stop the VIS, then the HANA database with deallocateVm; deallocateVm stops only that VIS or instance, then shuts the VM down, so use it after all instances on the VM are stopped; unsupported: multiple SIDs on the same VMs, HANA MCOS, multiple instances on one VM; scheduled start and stop ARM template; stop systems outside business hours to reduce costs | source: Microsoft Learn, "Start and stop SAP systems, instances, HANA database, and underlying virtual machines", updated 2026-04-09, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Operation</th><th>From</th><th>Limit</th></tr></thead>
+                    <tbody>
+                      <tr><td>Start or stop SAP</td><td>Portal, PowerShell, CLI, REST</td><td>300 seconds; VMs untouched</td></tr>
+                      <tr><td>Soft stop</td><td>PowerShell, CLI, REST</td><td>Below 82,800 seconds; HANA below 1,800</td></tr>
+                      <tr><td>Stop with <code>deallocateVm</code></td><td>REST, 2023-10-01-preview</td><td>Identity needs Virtual Machine Contributor</td></tr>
+                      <tr><td>Stop HANA</td><td>Any of them</td><td>Whole instance, every tenant</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Soft-stop for planned downtime, and deallocate a VM only once every instance on it has stopped.</strong> The virtual instance stops what it was asked to stop and nothing else.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Managing a virtual instance</div>
+                <div class="concept-title">A Virtual Instance Reports Health and Status, Runs More Than 100 Quality Checks an Hour Through Advisor, and Shows Its Own Cost</div>
+                <div class="concept-desc">
+                  Each virtual instance reports health, Healthy, Unhealthy, Degraded or Unknown, and status, Running,
+                  Offline, Partially running or Unavailable, rolled up from its instances and color-coded per instance;
+                  the values appear 2 to 5 minutes after the instance is created and arrive with an average latency of
+                  about 30 seconds. Its Monitoring tab charts CPU on the central services and application server VMs,
+                  CPU on the database VM and the IOPS percentage the database's data disks consume, each opening in
+                  metrics explorer, and each instance's properties sit under central service instances, app server
+                  instances and databases. The data comes from <code>Microsoft.Workloads.MonitoringExtension</code> on
+                  the central services VM, writing to a storage account in the instance's managed resource group, which
+                  also holds a key vault; Learn says not to delete that group. When health can't be fetched, check the
+                  VM, the extension's provisioning state, whether the storage account is reachable, the VM identity's
+                  role on that group, and sapstartsrv; a database shown as unavailable usually means the HANA instance
+                  and its database carry different SAP system identifiers.
+                  <br><br>
+                  The Quality Insights workbook runs more than 100 quality checks on every virtual instance each hour,
+                  across Azure infrastructure, operating system parameters, the high availability load balancer, HANA
+                  file systems, operating system parameters for Azure NetApp Files, Pacemaker settings for HANA and
+                  central services on SUSE and Red Hat, and the application instances' operating system. A failed check
+                  becomes an Azure Advisor recommendation, so Advisor's alerts can fire on it. After acting, wait for the
+                  next hourly refresh; after deleting and re-registering an instance, expect 7 days without its
+                  recommendations, since Advisor filters out a deleted resource's recommendations for 7 days. The same
+                  workbook lists the VMs' sizes, images and extensions, failed extensions included, their OS and data
+                  disks, and configuration checks: Accelerated Networking per NIC <span class="acro-exp">(Network Interface Card)</span>, public IP addresses, VMs without Azure
+                  Backup, and the load balancers' HA ports, floating IP, keep-alive up to 30 minutes and health probes.
+                  <br><br>
+                  Cost analysis on the instance sums what carries the <code>costanalysis-parent</code> tag, which the
+                  service adds to the VMs, disks and load balancers of a system it deploys or registers. The virtual
+                  network, storage accounts, Azure NetApp Files, Key Vault, Azure Monitor for SAP solutions and Azure
+                  Backup stay out, some because systems share them; costs appear 8 to 24 hours after use, nothing from
+                  before registration is counted, and viewing needs Cost Management Reader. Deleting a virtual instance
+                  removes it, its instance resources and its managed resource group, irreversibly, while the VMs, disks
+                  and NICs stay, and the system can be registered again afterward.
+                  <!-- fact: health values Healthy, Unhealthy, Degraded, Unknown; status values Running, Offline, Partially running, Unavailable; color-coded per instance; wait two to five minutes after creating the VIS; average latency about 30 seconds; Monitoring tab charts CPU of application server and ASCS, IOPS percentage of the database server and its CPU, opening in metrics explorer; health failures: VM not running, Microsoft.Workloads.MonitoringExtension not provisioned, storage account in the managed resource group unreachable or deleted, central services VM identity lacking access on the managed resource group, sapstartsrv not running; database unavailable when the HANA instance and database SIDs differ | source: Microsoft Learn, "Monitor an SAP system from the Azure portal", updated 2026-11-06, fetched and read | checked: 2026-12 -->
+                  <!-- fact: each VIS has a managed resource group with a storage account and key vault that shouldn't be deleted; deleting a VIS deletes the managed resource group and the VIS, ASCS, application server and database instances, permanently, while VMs, disks and NICs aren't deleted; the system can be registered again | source: Microsoft Learn, "Manage a Virtual Instance for SAP solutions", updated 2026-11-06, fetched and read | checked: 2026-12 -->
+                  <!-- fact: more than 100 quality checks on all VIS resources across Azure infrastructure, OS parameters, HA load balancer, HANA file system, OS parameters for ANF file system, Pacemaker for HANA and ASCS on SUSE and Red Hat, OS configuration for application instances; recommendations surface in Azure Advisor and can be alerted on; checks and recommendations refresh hourly; Advisor filters recommendations for deleted resources for seven days; Virtual Machine tab with compute list, extensions including failed ones, OS and data disks; configuration checks for accelerated networking per NIC, public IPs, VMs without Azure Backup, load balancer HA ports, floating IP, keep-alive with a 30-minute maximum | source: Microsoft Learn, "View quality checks and insights for a Virtual Instance for SAP solutions", updated 2026-11-06, fetched and read | checked: 2026-12 -->
+                  <!-- fact: costanalysis-parent tag added to VMs, disks and load balancers of a deployed or registered system; excluded: virtual networks, storage accounts, ANF, Key Vault, Azure Monitor for SAP solutions, Azure Backup; registered systems show cost only after registration; data available within 8 to 24 hours; Cost Management Reader role | source: Microsoft Learn, "View cost analysis for SAP systems in Azure Workload Center for SAP", updated 2026-11-06, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>View</th><th>Shows</th><th>Catch</th></tr></thead>
+                    <tbody>
+                      <tr><td>Health and status</td><td>Instances rolled up, color-coded</td><td>2 to 5 minutes after creation</td></tr>
+                      <tr><td>Monitoring tab</td><td>CPU per tier, database disk IOPS</td><td>Charts open in metrics explorer</td></tr>
+                      <tr><td>Quality Insights</td><td>More than 100 checks, hourly</td><td>Findings arrive as Advisor recommendations</td></tr>
+                      <tr><td>Cost Analysis</td><td>Tagged VMs, disks, load balancers</td><td>Shared network and NetApp storage left out</td></tr>
+                      <tr><td>Delete</td><td>Removes the instance and its managed group</td><td>VMs, disks and NICs remain</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Alert on the Advisor recommendations the quality checks raise, and add shared network and NetApp storage yourself when quoting what an SAP system costs.</strong></div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Backups</div>
+                <div class="concept-title">Backup Is Configured From the Virtual Instance or the Vault, and Run From the Vault: On-Demand Backups, Policy Edits, Stopping and Resuming</div>
+                <div class="concept-desc">
+                  Backup from a virtual instance, <span class="volatile" data-checked="2026-12">in preview</span>,
+                  configures Azure Backup for the whole SAP system in one flow. VM backup covers the central services and
+                  application server VMs with a Recovery Services vault and a policy, and optionally the database VMs,
+                  all their disks or the OS disk only; database backup protects HANA with its own vault and policy and
+                  the name of a HANA user store key, which on a HANA System Replication pair has to exist on both primary
+                  and secondary, plus key store, trust store and crypto provider details when the database enforces SSL <span class="acro-exp">(Secure Sockets Layer)</span>.
+                  The service runs the backup preregistration script itself, on both nodes of a replicated pair. It
+                  needs Backup Contributor and Virtual Machine Contributor on the subscription, and whether backup was
+                  set up here or in Backup center, the instance's Backup tab shows protection status and the backup runs
+                  of the last 24 hours.
+                  <br><br>
+                  The rest happens in the Recovery Services vault, under Backup items for SAP HANA in Azure VM. Backup now
+                  runs an on-demand backup: a full kept at least 45 days and at most 99 years, or a differential kept for
+                  the policy's log retention; on-demand incrementals aren't supported. The portal lists manually
+                  triggered operations, discovery, registration, backup and restore, but not scheduled log backups or
+                  backups started from HANA's own clients. Backup alerts fire on every failure, consolidated per database
+                  by error code, and email goes out once, when a database's backups begin failing. Changing an item's
+                  policy, or editing a policy, affects every item using it and triggers configure-protection operations,
+                  and a retention change applies to existing recovery points too; if one of those operations fails, the
+                  item shows an inconsistent policy that a single action repairs.
+                  <br><br>
+                  Stop backup either deletes the recovery points or retains them; retained points are kept indefinitely,
+                  pruning stops, the protected instance and its storage stay billed, and only retained data allows Resume
+                  backup later. For HANA instance snapshots, stop the instance's protection before its databases', or
+                  the stop fails. Deleting a database without stopping its backups makes new backups fail. Re-register
+                  reinstalls the workload backup extension on a VM whose extension is broken; on a healthy one it
+                  restarts the extension and can fail backups in progress, so check the symptoms before using it.
+                  <!-- fact: configure backup from the VIS (preview) for Central Services, application server and database VMs and the HANA database; Recovery Services vault and backup policy for VMs, optionally including database VMs with all disks or the OS disk only; HANA backup with its own vault, policy and an HDB user store key, present on primary and secondary for HSR, plus key store, trust store, SSL hostname and crypto provider when SSL is enforced; the service runs the preregistration script, on both HSR nodes; Backup Contributor and Virtual Machine Contributor on the subscription; monitor protection status and backup jobs of the last 24 hours whether configured from the VIS or Backup center | source: Microsoft Learn, "Configure and monitor Azure Backup status for your SAP system through Virtual Instance for SAP solutions (preview)", updated 2026-11-06, fetched and read | checked: 2026-12 -->
+                  <!-- fact: on-demand full backups retained a minimum of 45 days and a maximum of 99 years; on-demand differentials follow the policy's log retention; on-demand incremental not supported; the jobs view shows manually triggered discovery, registration, backup and restore, not scheduled log backups or backups from HANA native clients; email alerts triggered for all failures, consolidated per database by error code, sent only for a database's first failure; policy changes affect all associated items and trigger configure protection jobs; retention changes apply retroactively; inconsistent policy fixed in one click; stop protection retaining or deleting data, retained points kept forever with pruning stopped and charges continuing; resume only with retained data; for HANA instances stop instance protection before database protection; deleting a data source without stopping backups makes new backups fail; re-register reinstalls the extension and on a healthy one restarts it, failing in-progress jobs | source: Microsoft Learn, "Manage and monitor backed up SAP HANA databases using Azure portal", updated 2026-07-29, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Task</th><th>Where</th><th>Rule</th></tr></thead>
+                    <tbody>
+                      <tr><td>Configure for the whole system</td><td>Virtual instance, Backup (preview)</td><td>Backup Contributor and Virtual Machine Contributor</td></tr>
+                      <tr><td>On-demand backup</td><td>Vault, Backup items</td><td>A full is kept 45 days to 99 years</td></tr>
+                      <tr><td>Policy change</td><td>Vault, Backup policies</td><td>Applies to every item and to existing recovery points</td></tr>
+                      <tr><td>Stop protection</td><td>Backup item</td><td>Retain the data to be able to resume</td></tr>
+                      <tr><td>Re-register</td><td>Vault</td><td>Restarts the extension; backups in progress can fail</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Stop protection with retained data when a system is parked, and note that retained recovery points stay billed until someone deletes them.</strong></div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Cost and performance</div>
+                <div class="concept-title">Right-Size Before Committing: Advisor's Resizes, a VM Restart, Disk Tiers and Types, and a NetApp Volume That Changes Pools in Place</div>
+                <div class="concept-desc">
+                  Azure Advisor recommends shutting down a VM unused for 7 days, judged by CPU and outbound network, and
+                  resizing one whose load fits a cheaper SKU <span class="acro-exp">(Stock Keeping Unit)</span>, judged by CPU, memory and outbound network over a lookback
+                  of 7 to 90 days. Its target can be a smaller size in the same family, a newer version, another family,
+                  D to E for instance, or a burstable B-series size when the load qualifies, so for an SAP VM check the
+                  proposed size against SAP Note 1928533 before acting: SAP supports only the sizes listed there.
+                  Resizing is possible on a running or a deallocated VM, but a running VM restarts, and a size the current
+                  hardware cluster doesn't offer needs deallocation, which also releases dynamic IP addresses. A failed
+                  resize still shows the requested size while the VM runs on the old one. Premium storage needs an s
+                  size, Windows VMs can't move between sizes with and without a local temp disk, and a SCSI-based size
+                  can't move straight to a remote NVMe one. After a resize, or after adding data disks or network
+                  interfaces, the standard Azure VM extension for SAP needs its configuration run again.
+                  <br><br>
+                  Storage has levers of its own. A Premium SSD <span class="acro-exp">(Solid State Drive)</span>'s performance tier can be raised above the baseline its
+                  size sets without resizing the disk, mostly without downtime, and is billed at the higher tier while
+                  set; it can be lowered only once every 12 hours and never below the baseline, and P60 to P80 need a
+                  disk above 4,096 GiB. Premium SSD v2 and Ultra Disk adjust IOPS and throughput directly instead. A
+                  disk's type moves between Premium SSD, Standard SSD and Standard HDD <span class="acro-exp">(Hard Disk Drive)</span> at most twice a day and needs a
+                  VM restart, so it fits a maintenance window, and Premium SSD v2 won't take an OS disk or a disk with
+                  host caching. On Azure NetApp Files, a volume changes service level by moving to another capacity pool
+                  in the same NetApp account, in place, with no data copied and access uninterrupted, but after moving
+                  up it has to wait 24 hours before moving down, Flexible pools don't convert to the other levels, its
+                  metrics and activity logs restart, and diagnostic settings on the old resource path are orphaned. SAP
+                  LaMa's Azure connector can also switch disks to Standard storage while an instance is unprepared or
+                  its VM stopped, and back on prepare or start.
+                  <br><br>
+                  Then commit. Learn's order starts with right-sizing, exchanges or trades in reservations that no
+                  longer fit, buys reservations for stable usage, and adds savings plans last. A reservation, for VMs a Reserved VM Instance, commits to
+                  a product, family and region for 1 or 3 years and saves the most on resources that run continuously
+                  with no change expected; a savings plan commits to an hourly spend across regions and eligible
+                  services, and suits usage that shifts. A VM reservation covers compute only, not Windows or other
+                  software, network charges or storage, applies hour by hour, can use instance size flexibility within its
+                  group, and can be swapped for another reservation, or refunded up to
+                  <span class="volatile" data-checked="2026-12">$50,000 in a rolling 12 months</span>; Advisor
+                  recommends VM reservations. Read onto an SAP landscape, that points reservations at the database and
+                  central services VMs that run around the clock, and away from application servers a virtual instance
+                  stops at night.
+                  <!-- fact: shutdown recommendations for resources unused over the last seven days, using CPU and outbound network utilization; resize recommendations using CPU, memory and outbound network; lookback periods of 7, 14, 21, 30, 60 and 90 days; recommendations can be smaller SKUs in the same family, a newer version or a different family such as D3v2 to E3v2; burstable SKU recommendations | source: Microsoft Learn, "Optimize virtual machine (VM) or virtual machine scale set (VMSS) spend by resizing or shutting down underutilized instances", updated 2026-02-18, fetched and read | checked: 2026-12 -->
+                  <!-- fact: resizing works whether the VM is running or deallocated; a running VM restarts; deallocation may be needed if the size isn't on the current hardware cluster and releases dynamic IP addresses; a failed resize still displays the requested size while the VM runs on the previous one; choose an s size for Premium Storage; Windows VMs can resize only between sizes that both have or both lack a local temp disk; a SCSI-based VM can't resize directly to a remote NVMe size | source: Microsoft Learn, "Change the size of a virtual machine", updated 2025-11-10, fetched and read | checked: 2026-12 -->
+                  <!-- fact: update the configuration of the Azure extension for SAP after mounting or removing data disks, changing the VM size or adding network interfaces | source: Microsoft Learn, "Standard version of Azure VM extension for SAP solutions", updated 2026-03-12, fetched and read | checked: 2026-12 -->
+                  <!-- fact: performance tier change only for Premium SSD, without changing disk size, most changes without downtime, billed at the tier; downgrade only once every 12 hours, not below the baseline; P60, P70 and P80 only for disks larger than 4,096 GiB; Ultra Disk and Premium SSD v2 adjust performance separately | source: Microsoft Learn, "Performance tiers for Azure Premium SSD managed disks", updated 2026-09-11, fetched and read | checked: 2026-12 -->
+                  <!-- fact: switch between Premium SSD, Standard SSD and Standard HDD; conversion requires a VM restart, schedule it in a maintenance window; disk type can change only twice per day; Premium SSD v2 can't be an OS disk and host caching must be set to none before conversion | source: Microsoft Learn, "Convert the disk type of an Azure managed disk", updated 2026-09-18, fetched and read | checked: 2026-12 -->
+                  <!-- fact: change a volume's service level by moving it to another capacity pool in the same NetApp account without migrating data or affecting access; after moving to a higher service level wait at least 24 hours before moving to a lower one; Flexible pools can't convert to or from Standard, Premium or Ultra; volume activity logs and metrics restart; diagnostic settings on the original resource path become orphaned | source: Microsoft Learn, "Dynamically change the service level of an Azure NetApp Files volume", updated 2026-09-15, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the LaMa Azure adapter can change disks to Standard Storage during an instance unprepare or VM stop and back to the original type on prepare or start | source: Microsoft Learn, "Set up the SAP LaMa connector for Azure", updated 2026-03-25, fetched and read | checked: 2026-12 -->
+                  <!-- fact: reservations for workloads that run continuously and are highly stable with no change to instance family or region, with greater savings than savings plans when fully utilized; savings plans for dynamic or evolving workloads across services and regions; sequence: right-size, exchange underutilized reservations, trade in for savings plans, purchase reservations, then savings plans | source: Microsoft Learn, "Decide between a savings plan and a reservation", updated 2026-10-29, fetched and read | checked: 2026-12 -->
+                  <!-- fact: one-year or three-year commitments; reservations applied hourly; recommendations in Azure Advisor for VMs; exchanges, and refunds up to 50,000 USD in a 12-month rolling window; a VM reservation covers only compute, not software, Windows, networking or storage | source: Microsoft Learn, "What are Azure Reservations?", updated 2026-12-07, fetched and read | checked: 2026-12 -->
+                  <!-- fact: a reservation optimized for instance size flexibility applies to VM sizes in the same flexibility group | source: Microsoft Learn, "Virtual machine size flexibility with Reserved VM Instances", updated 2021-04-06, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Lever</th><th>Rule</th><th>Limit</th></tr></thead>
+                    <tbody>
+                      <tr><td>Advisor resize</td><td>A cheaper SKU that fits the load</td><td>Check SAP Note 1928533 before acting</td></tr>
+                      <tr><td>VM resize</td><td>A running VM restarts</td><td>Deallocation releases dynamic IP addresses</td></tr>
+                      <tr><td>Premium SSD tier</td><td>Raise without resizing</td><td>Lower once per 12 hours</td></tr>
+                      <tr><td>Disk type</td><td>Premium SSD, Standard SSD, Standard HDD</td><td>Twice a day, with a VM restart</td></tr>
+                      <tr><td>NetApp service level</td><td>Another pool in the same account</td><td>24 hours before moving down</td></tr>
+                      <tr><td>Reservation</td><td>Steady VMs, 1 or 3 years</td><td>Hours left unused are lost</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Right-size, then commit: reserve what never stops, and let the virtual instance switch the rest off.</strong></div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Archiving and LaMa</div>
+                <div class="concept-title">Warm Data Moves to Native Storage Extension or an Extension Node, Cold Data Leaves HANA, and LaMa Copies, Clones and Relocates Systems Through Azure</div>
+                <div class="concept-desc">
+                  Learn's guidance on HANA's data footprint balances cost against performance by sorting data, once its
+                  use has been characterized, into hot, used often and kept in memory, warm, used less and kept on HANA's
+                  storage tier, and cold, rarely used and moved to low-cost external storage. Native Storage Extension,
+                  from HANA 2.0 SPS 04, is HANA's built-in disk-based extension of the column store: it needs no special
+                  hardware certification, its buffer cache defaults to 10% of HANA memory, it's reversible where
+                  archiving isn't, and it doesn't shrink HANA's disk. A HANA extension node serves BW on HANA, BW/4HANA
+                  and native HANA applications, needs a scale-out system, costs no license beyond HANA's own, and can't
+                  share an operating system, network or disk with the standard nodes; Dynamic Tiering is a further warm
+                  option for native HANA. For S/4HANA and Business Suite, warm data means data aging through Native
+                  Storage Extension only.
+                  <br><br>
+                  Cold data leaves HANA. S/4HANA and Business Suite archive to SAP IQ; BW and BW/4HANA use near-line
+                  storage with SAP IQ or Hadoop, or SAP Data Intelligence pipelines into Azure Data Lake Storage; native
+                  HANA uses SAP's data lifecycle management with Data Intelligence or Hadoop. SAP IQ runs on Azure VMs with
+                  Blob Storage beneath it, and HANA reads the cold tier back through federation, Smart Data Access among
+                  it, so archived data stays queryable.
+                  <br><br>
+                  SAP Landscape Management's Azure connector, part of LaMa Enterprise Edition from 3.0 SP05, deallocates
+                  and starts VMs and copies, relocates and deletes managed disks, which is how LaMa relocates, copies,
+                  clones and refreshes SAP systems on Azure. It authenticates to Azure Resource Manager with a service
+                  principal, an app registration with a client secret, or, when LaMa itself runs on an Azure VM, preferably
+                  that VM's managed identity, and either needs Contributor on every resource group holding a system LaMa
+                  manages. In LaMa, Infrastructure, Cloud Managers, Add creates a Microsoft Azure Cloud Adapter with the
+                  subscription and tenant, <code>https://management.azure.com/</code> as the URL <span class="acro-exp">(Uniform Resource Locator)</span>, a monitoring interval
+                  of at least 300 seconds and an optional proxy, and Test Configuration checks it. The VMs need the SAP
+                  Host Agent and SAP Adaptive Extensions, a separate subnet with static IP addresses, so a new VM can't
+                  take an unprepared system's address, Automatic Mountpoint Creation, <code>CLOUD_NETCONFIG_MANAGE</code>
+                  disabled on SLES, matching user and group identifiers for <code>&lt;sapsid&gt;adm</code>,
+                  <code>&lt;hanasid&gt;adm</code> and <code>sapsys</code> or LDAP <span class="acro-exp">(Lightweight Directory Access Protocol)</span>, virtual hostnames with an IP
+                  configuration per instance, and an NFS <span class="acro-exp">(Network File System)</span> server on the central services VMs, which Azure NetApp Files can
+                  replace; nobody's shell may sit inside a mount point, or the unmount a relocation needs fails. Back up
+                  SYSTEMDB and every tenant before LaMa copies or moves a tenant or creates system replication, and open
+                  SAP incidents on component <code>BC-VCM-LVM-HYPERV</code>, per SAP Notes 2343511 and 2350235.
+                  <!-- fact: hot data in memory, warm data on the HANA storage tier, cold data on low-cost external storage, after data characterization; NSE from HANA 2.0 SPS 04, a built-in disk-based extension to the in-memory column store, no special hardware certification, buffer cache 10% of HANA memory by default, reversible unlike archiving, doesn't reduce HANA disk size; Extension Node for BW on HANA, BW/4HANA and native applications, scale-out required, no license beyond the standard HANA license, can't share OS, network or disk with the standard node; Dynamic Tiering for native HANA; S/4HANA and Business Suite use NSE only for warm data, data aging via NSE; cold: SAP IQ for S/4HANA and Business Suite, NLS with SAP IQ and Hadoop or Data Intelligence with ADLS for BW, DLM with Data Intelligence or Hadoop for native HANA; SAP IQ on Azure VMs with Azure Blob Storage; Smart Data Access enables transparent access across tiers | source: Microsoft Learn, "Managing SAP HANA data footprint for balancing cost and performance", updated 2026-02-04, fetched and read | checked: 2026-12 -->
+                  <!-- fact: from SAP LaMa 3.0 SP05 the connector deallocates and starts VMs, copies, relocates and deletes managed disks, to relocate, copy, clone and refresh SAP systems; available only in SAP LaMa Enterprise Edition; service principal or managed identity, managed identity recommended when LaMa runs on an Azure VM; Contributor at resource group scope for resource groups with managed SAP systems; Microsoft Azure Cloud Adapter under Infrastructure, Cloud Managers; URL https://management.azure.com/; monitoring interval at least 300 seconds; proxy host and port; Test Configuration; Automatic Mountpoint Creation; separate subnet without dynamic IP addresses to prevent IP address stealing; signing in with a directory inside a mount point blocks unmounting; disable CLOUD_NETCONFIG_MANAGE on SLES; SAP Host Agent and SAP Adaptive Extensions; same user ID and group ID for sapsid adm, hanasid adm and sapsys, or LDAP; virtual hostnames with extra IP configurations; NFS server on ASCS VMs, simplified by Azure NetApp Files; back up SYSTEMDB and all tenants before copying or moving a tenant or creating system replication; incidents on BC-VCM-LVM-HYPERV; SAP Notes 2343511 and 2350235 | source: Microsoft Learn, "Set up the SAP LaMa connector for Azure", updated 2026-03-25, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Data or task</th><th>Tool</th><th>Note</th></tr></thead>
+                    <tbody>
+                      <tr><td>Warm, S/4HANA and Business Suite</td><td>Native Storage Extension</td><td>Reversible; HANA's disk stays the same size</td></tr>
+                      <tr><td>Warm, BW and native HANA</td><td>Extension node or Native Storage Extension</td><td>Extension node needs scale-out</td></tr>
+                      <tr><td>Cold, S/4HANA and Business Suite</td><td>SAP IQ</td><td>On Azure VMs over Blob Storage</td></tr>
+                      <tr><td>Cold, BW</td><td>Near-line storage, or Data Intelligence into Data Lake Storage</td><td>Read back through federation</td></tr>
+                      <tr><td>Relocate, copy, clone, refresh</td><td>LaMa with the Azure connector</td><td>Enterprise Edition; Contributor per resource group</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Tier what the business still reads and archive what it can let go of, and give LaMa a managed identity scoped to the SAP resource groups rather than a client secret that expires.</strong></div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
           <!-- ── TOPIC: AZURE MONITOR & KQL ───────────────────────────────── -->
           <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
