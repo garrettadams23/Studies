@@ -3232,6 +3232,109 @@ identifying and responding to the alerts DLP raises, the policy violations Commu
 activities activity explorer reports. The guide's bullets are read again, then Learn, before any census query. This file
 is 4,441 lines after this record.
 
+## 202. What shipped — the hundred-and-ninety-seventh wave, Purview's risk tools
+
+Recorded below as *Session — the hundred-and-ninety-seventh wave, and a tuning rule that emptied a queue*. §201's queue:
+AB-900's third gap, as a new `m365` topic placed after *Sensitive Information Types &amp; Endpoint DLP* and before
+*eDiscovery, Content Search &amp; the Audit Log*: *Purview Risk Tools — Compliance Manager, DLP Alerts, Communication
+Compliance &amp; Activity Explorer*, under the *M365 • Purview* badge, which it is the second topic to carry. Its eight
+cards follow the gap's four bullets: a concept card that sets the four tools side by side, two cards each on Compliance
+Manager, the alerts DLP raises and Communication Compliance, and one on activity explorer. The labels and DLP policies
+themselves stay with *Sensitivity Labels &amp; DLP*, Endpoint DLP's device rules with *Sensitive Information Types &amp;
+Endpoint DLP*, insider risk with *The Insider Threat Program*, and holds, searches and the audit log with *eDiscovery,
+Content Search &amp; the Audit Log*.
+
+| Card | What it says | Read on |
+|---|---|---|
+| Concept | Four tools for four questions: Compliance Manager for whether a regulation's controls are in place, a DLP alert for an action that matched a rule set to alert, Communication Compliance for a message that broke a conduct or regulatory policy, and activity explorer for what was done to labeled and sensitive content; a table of each one's data source, the delay Learn states and how far back it reaches; the tool chosen by the question | *Purview Overview* |
+| Compliance Manager | Improvement actions behind controls that are Microsoft managed, yours or shared; an assessment for one regulation's controls across Microsoft 365, Azure, AWS and Google Cloud, with templates for over 360 regulations; the default Data Protection Baseline, drawn mainly from NIST CSF and ISO; four premium AI templates; points weighted 27, 9, 3 and 1 by mandatory or discretionary and preventative, detective or corrective; points per action per assessment and an overall score that is not their average; Complete and Incomplete; a full score as no compliance certificate | *Secure Score &amp; the Tenant Baseline* |
+| Improvement actions | Automatic testing from Purview solutions, Secure Score, Defender for Cloud and connectors, on by default, about seven days to count and refreshed every 24 hours; your own evidence keeping it off; an assignee's five implementation statuses, Out of scope taking the action out of the score; the assessor's Passed and Failed; evidence deletable until a result; four Compliance Manager roles, one to a user, with the Entra roles Learn lists against each | *Admin Roles &amp; Least Privilege* |
+| DLP alerts | An alert only where a rule says so; single-event alerts and their fixed window, one minute with E5 and fifteen with E3; user and rule based aggregation in preview; threshold alerts by count or volume over 60 to 999 minutes, and the licenses they need; up to 3 hours for a new or modified alert setting; one email per document; existing items scanned in SharePoint and OneDrive, only new mail in Exchange | *Sensitivity Labels &amp; DLP* |
+| Responding to DLP alerts | The dashboard's roles, and Content Explorer Content Viewer for the matched content; Summarize with Copilot, true match or false positive, the User activity summary's 120 days, disposition, assignment and Resolved, and the Alert Triage Agent in preview; alert lifetime stated two ways; Purview's page recommending Defender beside Defender's own tuning rule, in dated spans, which since early October 2026 records DLP signals as behaviors in BehaviorInfo and BehaviorEntities and keeps them out of the incident queue; what Defender does with the rule disabled, and the licenses; administrative units | *Defender XDR Incidents &amp; Advanced Hunting* |
+| Communication Compliance | Email, Teams, Viva Engage, Copilot's prompts and responses and third-party sources; privacy by design, with usernames pseudonymized and Global Administrators shut out by default; the role groups; scope, direction and review percentage; hourly scans, an hour for text and 24 for attachments; the storage limit of 100 GB or 1 million messages, and what deleting a deactivated policy does; the default alert policy; Filter email blasts; Report inappropriate content; seven templates in a table | *The Insider Threat Program* |
+| Remediation | An alert as a bundle of policy matches; the Alerts page's 30 days, translation, the user's history and the Sentiment column; Copilot summaries, in a dated span, temporarily unavailable; cross-policy resolution in preview; copies, never originals, kept for the Policy Match Preservation period; Resolve, Tag as, Notify, Escalate, Escalate for investigation into eDiscovery (Premium) and Remove message in Teams in a table | *eDiscovery, Content Search &amp; the Audit Log* |
+| Activity explorer | Up to 30 days of the unified audit log for labeled content and DLP matches, and Endpoint DLP's device actions; 60 to 90 minutes behind for Exchange, SharePoint, OneDrive and Teams; about 50 filters and the filter sets, with dropdowns drawn from the initial 500 records; the roles; GUIDs for legacy labels, no labeling events from Power BI or Defender for Cloud Apps, and Outlook's inherited labels logged as automatic; four questions and where to look | *Sensitive Information Types &amp; Endpoint DLP* |
+
+**Fourteen pages read, fourteen cited.** AB-900's study guide was read again from the copy the hundred-and-ninety-fourth
+wave fetched, for the gap's four bullets. Nineteen addresses on Microsoft Learn were requested before the census queries
+were written, and fourteen pages came back: five on Compliance Manager, four on DLP and its alerts, Defender's page on
+investigating DLP alerts among them, three on Communication Compliance and two on activity explorer. 20 anchors cite all
+fourteen, each by its ms.date: *Learn about data loss prevention* three times, four pages twice each and the other nine
+once. The oldest anchor date is *Get started with Compliance Manager*, November 2024, and the newest *Get started with
+activity explorer*, July 2026. Five dated spans hold two claims: Defender's DLP alert tuning rule, in the prose, in two
+cells of the table of where DLP alerts appear and in the verdict, and the Copilot summaries of flagged messages that
+Communication Compliance calls temporarily unavailable.
+
+**Where the pages disagree.** Five times, and the topic says which page it follows. Purview's page on DLP alerts,
+updated in June 2026, recommends the Defender portal for investigating them, while Defender's own page says a built-in
+tuning rule took effect in early October 2026 that records DLP signals as behaviors, which raise no alert and stay out
+of the incident queue; the topic gives both, and tells a reader whose security team watches only that queue why it has
+seen no DLP alert since. The DLP overview keeps alerts 30 days in Purview and six months in Defender, while the
+dashboard's page ties their visibility to the audit log policies the organization configures; the topic gives both.
+Communication Compliance's overview, updated in February 2025, says opening a case resolves the alert, and its page on
+investigating alerts, updated in June 2026, says creating a case doesn't resolve or tag the message; the topic follows
+the newer page. That page dates the Policy Match Preservation setting April 1, June 1 and September 1, so the topic
+gives the setting and no date. And Compliance Manager's setup page lists the Compliance Administrator role against three
+Compliance Manager roles, Contribution, Assessor and Administration, which the roles table repeats rather than resolves.
+One claim was left out: the assessments page says a Copilot license provisions a baseline assessment in the Microsoft
+365 admin center, and nothing else read says what that assessment is.
+
+**What a second reading of the sources caught.** After both screens had passed the draft, every sentence was read again
+beside the page it cites, and seven had drifted. The first card said none of the four tools is a live feed, each reading
+records that arrive minutes to hours after the event; for DLP alerts the pages give no such delay, only the three hours
+a new or modified alert setting can take to produce alerts, so the claim went, the table's row now says that, and the
+card's title says only that each tool runs on its own delay. The draft let an assessment read Complete without a passed
+control, and the assessments page needs at least one. Purview's recommendation of the Defender portal is now attributed
+to its page and dated, beside the Defender page's tuning rule. Legacy Azure Information Protection labels *can* appear
+as GUIDs, where the draft said activity explorer shows them that way; the page says *may*. And three more were brought
+to the pages' own words: the threshold example's *more than 25 MB*, the solutions Defender correlates DLP alerts with,
+which the page gives as examples, Defender for Endpoint first, and the licenses for Defender's handling of them. None of
+the seven could have been caught by a census query, which asks whether a card answers and not whether what it says is
+so.
+
+**What the two screens found.** The hazard scan found *time* in *at a time* and *real time*, *long* in *how long*,
+*dates* inside *validates*, and *changed*, and each was reworded. It found two queries' words missing from the draft,
+*storage limit* and *delay*, and both went in where a card already said the thing: the storage limit of a policy, and
+the delay each tool runs on. It still finds *long* missing, the one word of *how long are dlp alerts kept* the draft
+cannot take, and the search's relaxation answers that query without it. The word screen listed *what is our data
+retention policy*, at exactly 60 since the last wave, with all three of its words in the draft, so every visible
+*retention* came out: alert lifetime is stated as the audit log policies the organization configures, and activity
+explorer's gap in Exchange retention activities was dropped. On the final draft it lists six queries, three recorded as
+wide and three answered at 51 to 53. The first draft screen answered all 36, narrowed three older queries, each keeping
+its card, and widened three. *unified labeling client* went from 1 card to 5 through *client*, and the clause on the
+Information Protection client and scanner came out. *onedrive is not syncing* went from 2 to 6 and *paginated report vs
+power bi report* from 6 to 8, each because the draft put a common word, *OneDrive* or *BI*, in enough topics that the
+search's relaxation dropped it and answered with the rarer word alone. Both words stayed, since OneDrive is among the
+locations DLP scans and activity explorer reports and Power BI among the sources whose labeling events activity explorer
+lacks, and both queries stay answered, their cards among the 6 and the 8. The three narrowed were *blast radius incident
+graph*, back from 56 to 11, the count it had before the last wave widened it; *adaptive scope*, from 10 to 2, now that
+the phrase stands in two cards and the search returns its exact matches; and *dynamic per recipient subscription*, from
+3 to 2.
+
+**What the census after the build found.** 2,160 of 2,182, 0 unexplained, the 36 answered. 138 counts moved, exactly as
+the second screen counted: the 36, 97 older queries by exactly one, three narrowed and two widened. *what is our data
+retention policy* stays at exactly 60, the edge the census still counts as answered. A note in the census file, on *how
+do i prove it is not the network*, said the cards that answer it are all in the 83; the query found 103 before this wave
+and 104 after it, and the note now says they are among its matches, with no number to go stale. The topic, its links and
+its path step cost the page 39,330 bytes, against the last wave's 35,417 for the same eight cards, with 20 anchors to
+its 22.
+
+**Links and the path.** Ten links both ways: *Purview Overview*, for each solution mapped to what auditors ask; *Secure
+Score &amp; the Tenant Baseline*, for the recommendations that test improvement actions; *Admin Roles &amp; Least
+Privilege*, for the Entra roles behind Compliance Manager's; *Sensitivity Labels &amp; DLP*, for the rules alerts hang
+from; *Defender XDR Incidents &amp; Advanced Hunting*, for the queue the tuning rule empties; *The Insider Threat
+Program*, for the program around Communication Compliance; *eDiscovery, Content Search &amp; the Audit Log*, for the
+case an escalation opens; *Sensitive Information Types &amp; Endpoint DLP*, for the device events activity explorer
+shows; *Alert Policies in Defender for Office 365*, for the default alerts beside DLP's; and *Data Governance for AI*,
+for the Copilot side of the same risks. The AB-900 path grows from 34 steps to 35, the topic after *eDiscovery, Content
+Search &amp; the Audit Log* as its twenty-seventh step, closing the run of Purview topics before Copilot's. Its blurb
+says the third of six gaps is filled, and drops its count of topics that mention activity explorer only in passing,
+which a topic on it ends.
+
+**The queue.** AB-900's fourth gap: oversharing in SharePoint, the tools that troubleshoot it, a data access governance
+report, and SharePoint Advanced Management's restricted access control. The guide's bullets are read again, then Learn,
+before any census query. This file is 4,591 lines after this record.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -4437,5 +4540,52 @@ like it, and the page budget's estimate fell from ~66 to ~60.
 36 census queries, 0 of 36 -> 36 of 36 · census 2,124 of 2,146, 0 unexplained · dated claims 1,899 -> 1,925 · topics 1,709 -> 1,710
 word screen: 5 listed, 4 recorded wide; draft screen: 36 answered, 5 narrowed, 2 widened, 1 reworded away; census: 89 moved, 47 by one
 the second reading took back four claims both screens passed; blast radius incident graph sits at 56 through Microsoft Graph
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the hundred-and-ninety-seventh wave, and a tuning rule that emptied a queue
+
+§201's queue: AB-900's third gap. *Content ideas* §202 is the table.
+
+### Read first
+
+AB-900's study guide again, from the copy the hundred-and-ninety-fourth wave fetched, for the gap's four bullets; then
+fourteen pages on Microsoft Learn, fetched before the census queries were written: Compliance Manager's overview, its
+scoring, its improvement actions, its assessments and its setup; DLP's overview, its alerts, the alerts dashboard and
+Defender's page on investigating DLP alerts; Communication Compliance's overview, its policies and its page on
+investigating and remediating alerts; and activity explorer, with the list of labeling activities it shows. All fourteen
+are cited.
+
+### The order, kept
+
+The thirty-six queries were written before the draft, from the gap's four bullets and the pages' words, and measured a
+site without the topic, 0 of 36: fourteen zeros and twenty-two that found other cards. The first draft ran to 57 KB,
+anchors included, which ship in the page, and was rewritten at 39 KB with shorter anchors and fewer details. It was
+scanned for the words earlier waves had to take out and for every query's own words, screened by the word screen and the
+draft screen, reworded, screened again, read sentence by sentence beside its sources, and spliced.
+
+### What the gates found
+
+The linter passed the splice, its warnings at their recorded ceilings, and the annotator added eleven expansions: *DLP*,
+*NIST*, *CSF*, *ISO*, *FedRAMP*, *GDPR*, *AWS*, *DoD*, *XDR*, *GUIDs* and *BI*. The finding of the wave is on Defender's
+own page. Purview's page on DLP alerts, updated in June 2026, still recommends the Defender portal for investigating
+them; Defender's page says a built-in tuning rule took effect in early October 2026 and records DLP signals as
+behaviors, which raise no alert and never reach the incident queue. A security team that watches only that queue has
+seen no DLP alert since, and nothing on Purview's side says so. The topic gives both pages, the rule in dated spans, and
+a verdict: decide which team answers DLP alerts, then disable the rule or give the data protection team Purview's
+dashboard. The second reading corrected seven sentences both screens had passed, and §202 gives each. `make check` then
+failed once, on `check_renames.py`: the topic used two old names as though current, Office 365 Advanced Threat
+Protection, which Learn still uses for Defender for Office 365 Plan 2, and Azure Information Protection, whose legacy
+labels activity explorer can show as GUIDs. Each now says the name is old, with *formerly* and *since renamed*, the
+words the check reads for, and a census after the rebuild moved nothing. A census note on *how do i prove it is not the
+network* lost a count that had gone stale, 83 where the query finds 104. The topic, its links and its path step cost the
+page 39,330 bytes, so the 0.37 MiB left holds just under ten topics like it, and the page budget's estimate fell from
+~60 to ~55.
+
+```
+2 commits · 1 topic, 8 cards · 20 anchors, 5 spans · AB-900 path 34 -> 35 steps, 3 of 6 gaps filled
+36 census queries, 0 of 36 -> 36 of 36 · census 2,160 of 2,182, 0 unexplained · dated claims 1,925 -> 1,950 · topics 1,710 -> 1,711
+word screen: 6 listed on the final draft, 3 recorded wide; draft screen: 36 answered, 3 narrowed, 3 widened, 1 reworded away; census: 138 moved, 97 by one
+the second reading corrected seven sentences both screens passed; Defender's DLP tuning rule sits in four of the five dated spans
 48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
