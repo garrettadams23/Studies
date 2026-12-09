@@ -2926,6 +2926,91 @@ SAP solutions, starting and stopping SAP systems and managing virtual instances 
 SAP Landscape Management (LaMa) connector, and tuning SAP application servers, databases and archiving for performance
 and cost — read on Microsoft Learn first. This file is 3,961 lines after this record.
 
+## 198. What shipped — the hundred-and-ninety-third wave, operating SAP on Azure
+
+Recorded below as *Session — the hundred-and-ninety-third wave, and one service that gives two ports*. §197's queue:
+AZ-120's seventh and last gap, as a new `cloud` topic placed after *SAP on Azure Disaster Recovery &amp; Backup* and
+before *Azure Monitor, Log Analytics &amp; KQL*: *SAP on Azure Operations — Azure Monitor for SAP Solutions, Starting
+and Stopping Through the Workload Center, LaMa, and the Cost Levers*, under the *Azure • SAP* badge. Its eight cards
+follow the study guide's last skill area, maintaining SAP workloads, leaving the Azure VM extension for SAP to *SAP on
+Azure Compute*, which holds it, and Azure Monitor, Advisor and commitment discounts in general to the topics that hold
+them: Azure Monitor for SAP solutions, its providers, alerts and Azure Monitor, start and stop, managing a virtual
+instance, backups, cost and performance, and archiving and LaMa.
+
+| Card | What it says | Read on |
+|---|---|---|
+| Azure Monitor for SAP solutions | The study guide's two halves of maintaining SAP workloads; native monitoring for SAP on Azure VMs and HANA Large Instances; providers for NetWeaver, HANA, SQL Server, Db2, Pacemaker clusters and Linux; custom logs in a Log Analytics workspace, read by workbooks and KQL, with no Azure Monitor metrics and no resource logs; the managed resource group of Azure Functions, a key vault, a storage account and a workspace, its name fixed, locked by default, and its deletion stopping monitoring; several SAP systems in one virtual network; no license fee, the components billed, no service level agreement; Contributor to deploy; Solution Manager kept for business process monitoring, and RISE landscapes unable to use it; a /25 subnet of its own delegated to `Microsoft.Web/serverFarms`, peering, and routes, network security groups and firewalls that let it through; 168.63.129.16 among custom DNS servers; outbound access settled before deployment, by Route All, fixed at creation, or by outbound rules on 5 service tags ahead of a deny on Internet; a table of 7 providers' ports, the SUSE cluster exporter's with two values | The study guide; *What is Azure Monitor for SAP solutions?*; the FAQ; the quickstart; *Set up a network for Azure Monitor for SAP solutions*; *Azure identity and security services with SAP RISE* |
+| Providers | A provider per component, and nothing collected without one; NetWeaver through SAPControl, plus remote function calls on ABAP; the Web Dispatcher's or an application server's name, the SAP system identifier, the instance number and host file entries for every host; `service/protectedwebmethods` set in `RZ10` with 6 methods unprotected, and `sapcontrol -function RestartService` restarting sapstartsrv, not SAP; access control lists per SAP Note 1495075; the `Z_AMS_NETWEAVER_MONITORING` role through `PFCG` and SOAP services in `SICF`, and `/SDF/SMON` metrics needing `ST-PI` and gone from S/4HANA 2023 SP1; HANA over SQL against SYSTEMDB with a MONITORING or BACKUP CATALOG READ user, its password in Key Vault, and two statements on versions; SQL Server's port, mixed authentication and a scripted sign-in, 2012 SP4 and later, not Azure SQL Database; `ha_cluster_exporter` on SUSE at 9664 and Performance Co-Pilot's `pcp-pmda-hacluster` on RHEL at 44322, a provider per node and a prerequisite check in preview; the node exporter on 9100 as a systemd service; the custom log tables the providers fill | *What are providers in Azure Monitor for SAP solutions?*; the five provider pages for NetWeaver, HANA, SQL Server, the high-availability cluster and Linux; the FAQ; the network page; *Data reference for Azure Monitor for SAP solutions* |
+| Alerts and Azure Monitor | Alert rules from a workbook's templates, with a threshold, a provider instance and an action group; a centralized alerts view in preview, with bulk enabling, CSV export and alert processing rules for maintenance; dashboard tiles refreshing at most every 30 minutes; insights in preview, on the current version only, correlating SAP with Azure metrics and health events, needing `GetEnvironment` unprotected and Reader roles; host metrics automatic and free; enhanced monitoring's Azure Monitor agent, OpenTelemetry metrics and recommended alert rules, and data collection rules at an ingestion charge; disk against VM Consumed Percentage metrics, naming which limit caps I/O; latency metrics in preview for SCSI disks only; Performance Diagnostics; `ST06` and `OS07` through the VM extension; high availability in 3 places; Network Watcher's connection troubleshoot, connection monitor, IP flow verify, effective security rules, next hop and flow logs; the 2024 training's HANA Studio alerts 1 and 5, SAP Note 1969700's mini checks, and Transparent Huge Pages off per SAP Note 2131662 | *Configure alerts in Azure Monitor for SAP solutions in the Azure portal*; *What is Azure Monitor for SAP solutions?*; *Enable Insights to troubleshoot SAP workload issues (preview)*; *Monitor virtual machines in Azure*; *Disk performance metrics*; *What is Azure Network Watcher?*; the quality checks page; the units *Explore Azure Virtual Machine monitoring considerations*, *Explore SAP HANA alerts* and *Examine diagnostic tools* |
+| Start and stop | The Virtual Instance for SAP solutions as Azure's way to start and stop SAP, from the portal, PowerShell, CLI or REST, for the application tier, one instance or HANA; Windows, RHEL or SUSE, with Pacemaker or Windows Server Failover Clustering; the VMs untouched; a highly available system stopped in order without a central services failover; HANA stopped whole, every tenant with it; instances on one VM stopped one after another, and of parallel requests only one accepted; 300 seconds before an operation is ended; the administrator role, sapstartsrv on every VM, and `sap_vendor_cluster_connector` on a highly available system; cluster maintenance mode Disabled to stop clustered HANA and Enabled to start it; soft stop from PowerShell, CLI or REST, below 82,800 seconds, or 1,800 for HANA; `startVm` and `deallocateVm` from API version 2023-10-01-preview, in a dated span, with Virtual Machine Contributor for the instance's identity; the virtual instance stopped before HANA on a single server; no deallocation with several SAP system identifiers, Multiple Components in One System or several instances on a VM; the scheduled start and stop template | *Start and stop SAP systems, instances, and HANA database*; *Soft stop SAP instances and HANA database in Azure Center for SAP solutions*; *Start and stop SAP systems, instances, HANA database, and underlying virtual machines* |
+| Managing a virtual instance | Health and status rolled up from the instances, 2 to 5 minutes after creation and about 30 seconds behind; the Monitoring tab's CPU and database disk IOPS charts; `Microsoft.Workloads.MonitoringExtension` writing to the managed group's storage account; what to check when health can't be fetched, and different SAP system identifiers behind an unavailable database; the Quality Insights workbook's more than 100 hourly checks, failures raised as Advisor recommendations, and 7 days without them after re-registering; the VM, disk, extension, Accelerated Networking, public IP, backup and load balancer checks; cost analysis over the `costanalysis-parent` tag, without the network, storage accounts, Azure NetApp Files, Key Vault, monitoring and backup, 8 to 24 hours late, nothing before registration, and Cost Management Reader to see it; deleting a virtual instance while the VMs stay | *Monitor an SAP system from the Azure portal*; *Manage a Virtual Instance for SAP solutions*; *View quality checks and insights for a Virtual Instance for SAP solutions*; *View cost analysis for SAP systems in Azure Workload Center for SAP* |
+| Backups | Backup from the virtual instance, in preview and in a dated span: VM backup for central services and application servers, optionally the database VMs, and HANA backup with its own vault, policy and user store key, on both nodes of a replicated pair, plus SSL details; the preregistration script run by the service; Backup Contributor and Virtual Machine Contributor; the Backup tab's status and last 24 hours; on-demand fulls kept 45 days to 99 years, differentials for the log retention, no on-demand incrementals; the jobs the portal lists and the ones it doesn't; an alert per failure and email once; policy changes reaching every item and existing recovery points, and an inconsistent policy repaired in one action; stopping with the data deleted or retained, retained points billed indefinitely and needed to resume; instance snapshot protection stopped before its databases'; re-register's restart failing backups in progress | *Configure and monitor Azure Backup status for your SAP system through Virtual Instance for SAP solutions (preview)*; *Manage and monitor backed up SAP HANA databases using Azure portal* |
+| Cost and performance | Advisor's shutdown after 7 idle days and its resizes over a 7- to 90-day lookback, to another family or a B-series size, checked against SAP Note 1928533; a running VM restarting on resize, deallocation for a size the cluster lacks and the dynamic IP addresses it releases, a failed resize showing the size it didn't reach, and the size moves Azure refuses; the standard VM extension's configuration run again after a resize; Premium SSD performance tiers raised without resizing, lowered once per 12 hours, P60 to P80 above 4,096 GiB; disk types converted twice a day with a VM restart, and Premium SSD v2's limits; an Azure NetApp Files volume moved to another pool in place, 24 hours before moving down, Flexible pools excluded, its metrics restarting and diagnostic settings orphaned; LaMa's switch to Standard storage; Learn's order of right-sizing, exchanges, reservations and savings plans; reservations against savings plans, compute only, hour by hour, size flexibility, exchanges and a refund limit in a dated span; reservations read onto the SAP VMs that never stop | *Optimize virtual machine (VM) or virtual machine scale set (VMSS) spend by resizing or shutting down underutilized instances*; *Change the size of a virtual machine*; *Standard version of Azure VM extension for SAP solutions*; *Performance tiers for Azure Premium SSD managed disks*; *Convert the disk type of an Azure managed disk*; *Dynamically change the service level of an Azure NetApp Files volume*; the LaMa connector page; *Decide between a savings plan and a reservation*; *What are Azure Reservations?*; *Virtual machine size flexibility with Reserved VM Instances* |
+| Archiving and LaMa | Hot, warm and cold data; Native Storage Extension from HANA 2.0 SPS 04, its 10% buffer cache, reversible, HANA's disk unchanged; an extension node for BW and native HANA on scale-out, at no extra license, sharing nothing with the standard nodes; Dynamic Tiering; data aging through Native Storage Extension only for S/4HANA and Business Suite; cold data to SAP IQ, near-line storage with SAP IQ or Hadoop, or Data Intelligence into Data Lake Storage, read back through federation; LaMa Enterprise Edition's Azure connector from 3.0 SP05, deallocating and starting VMs and copying, relocating and deleting disks; a service principal or, on an Azure VM, the VM's managed identity, with Contributor on each resource group; the cloud adapter's URL, 300-second interval and test; SAP Host Agent and Adaptive Extensions, a subnet with static IP addresses, Automatic Mountpoint Creation, `CLOUD_NETCONFIG_MANAGE` off, matching user and group identifiers, virtual hostnames and an NFS server; no shell inside a mount point; backups before tenant copies; component `BC-VCM-LVM-HYPERV` and SAP Notes 2343511 and 2350235 | *Managing SAP HANA data footprint for balancing cost and performance*; *Set up the SAP LaMa connector for Azure* |
+
+**Forty-nine pages fetched, forty-one cited.** Thirty-nine documentation pages and ten units of two training modules
+were fetched, and the study guide and the RISE identity page were read again from the copies earlier waves fetched. 46
+anchors cite 41 pages, each by its ms.date: five pages twice — *What is Azure Monitor for SAP solutions?*, its FAQ, its
+network page, the quality checks page and the LaMa connector page — and the other thirty-six once. Thirty-six of the
+thirty-nine documentation pages fetched are cited: the virtual instance's Advisor page is on ground the quality checks
+page covers, and the VM extension's overview and new-version pages on ground *SAP on Azure Compute* holds, which the
+standard version's page, cited, extends with the rule that a resize needs the extension's configuration run again. Seven
+units were read and not cited: the Azure Enhanced Monitoring Extension module's two, for the same reason, and five of
+the monitoring module's eight — its overview of monitoring requirements, and its units on monitoring, logging and
+alerting services, on troubleshooting the enhanced monitoring extension, on Azure Monitor and Log Analytics, and on
+operating system and workload updates — each on ground a cited page covers or on a tool since retired. The oldest anchor
+date is the page on instance size flexibility for Reserved VM Instances, April 2021.
+
+**Where Learn disagrees with itself, and what moved.** Azure Monitor for SAP solutions' network page, updated March
+2026, lists port 9100 for a Pacemaker cluster on SUSE, the node exporter's port, and the high-availability cluster
+provider page of the same month has `ha_cluster_exporter` serve on 9664; the topic's port table gives both. The HANA
+provider page, March 2026, supports HANA 2.0 SP6 and later and rules out HANA 1.0, while the FAQ of the same month still
+lists HANA 1.0 SPS 12 and HANA 2.0 SPS 03; the providers card gives both. The 2024 monitoring module describes tools
+since retired or replaced — Update Management, the Log Analytics agent, classic metric and activity log alerts, Network
+Performance Monitor, Blue Medora's integration and Azure Security Center — and none is repeated; the topic names the
+Azure Monitor agent, data collection rules, connection monitor and alert processing rules from the 2026 pages instead.
+Azure Center for SAP solutions is Azure Workload Center for SAP in the pages updated in November 2026 and keeps its old
+name in those from April, and the topic gives both names once, as *SAP on Azure Identity &amp; RISE* already does in a
+dated span. 4 claims sit in dated spans: the centralized alerts view and backup from a virtual instance, both in
+preview; the API version `deallocateVm` needs; and a reservation's refund limit.
+
+**What the two screens found.** The hazard scan found *time* twice, in *one at a time* and *response times*; *changed*,
+and again inside *exchanged*; *works* twice; and *networking*, before either screen ran. All came out: *one after
+another*, *response figures*, *is fixed from creation on*, *swapped for another reservation*, *is fine*, *is possible*
+and *network charges*. *Workspace*, which holds *works*, stayed four times as the name of the Log Analytics resource,
+and *Accelerated Networking* as the feature's. The same scan read every census query's words against the draft and found
+two queries it could not have answered: *serverfarms subnet delegation* lacked *delegation*, and *reserved instances
+sap* lacked *reserved*; a sentence was reworded for each. The word screen listed nine older queries holding every word:
+four recorded as wide, and *what is a load balancer*, *i cannot remember any of this*, *what is a service principal*,
+*check disk space* and *what is our data retention policy* at 50 to 58. *Remember* came out; the other four go one card
+higher, the retention query to 59, and none past 60. The draft screen answered all 36, narrowed three and widened three,
+and every one kept its card. The narrowings are *alert processing rule*, *subnet delegation* and *ip flow verify*, which
+the draft holds as phrases, and two exact hits stop the search widening. *Floating static route* and *managed service
+for prometheus* widened because the draft became the second card holding all their words, which sends the search to its
+widened stage, and from there it relaxes to the rarest word: *floating*, 9 cards, and *prometheus*, 7. *Intune suite
+included in e3* widened from 1 card to 2 because the draft's *included* lifted that word to four times the rarest word's
+card count, so the search dropped it as filler and the licensing card that names E3 joined.
+
+**What the census after the build found.** What the screen said: 2,052 of 2,074, 0 unexplained. 182 counts moved, 174 by
+exactly one, and the other 8 were the three narrowings, the two wider widenings, and three of the new queries: *enable
+sap insights* from none to 3, *sap system health degraded* from none to 2, and *sap landscape management* from 4 cards
+without the topic to the 1 that answers it, a lone hit the search leaves alone because the topic's slug carries *sap*.
+Each kept its card. The topic, its links and its path step cost the page 63,987 bytes, more than the last wave's 53,973,
+from eight cards to its seven, with 46 anchors to its 48.
+
+**Links and the path.** Sixteen links both ways: the six SAP topics before it; *Azure Monitor, Log Analytics &amp; KQL*,
+for the workspace and the queries the providers' tables answer; *Monitoring a Database*, for what to watch; *Storage
+Performance*, for which limit a Consumed Percentage metric names; *Azure Troubleshooting Playbook*, for Network
+Watcher's checks; *Azure Backup &amp; Site Recovery*, for the vault; *Well-Architected &amp; the Architecture
+Framework*, for cost optimization as a pillar; and *Cloud Cost Control*, *Commitment Discounts*, *FinOps* and *Tagging
+&amp; Cost Allocation*, for rightsizing, reservations and savings plans, and the tag cost analysis reads. The AZ-120
+path grows from 35 steps to 36, the topic after *Azure Troubleshooting Playbook* as its last step, and its blurb says
+all 7 gaps are filled.
+
+**The queue.** AZ-120's list is closed: all seven gaps the hundred-and-eighty-sixth wave named are filled. The next exam
+paths from the guides fetched in the hundred-and-fifty-third wave that still wait are the three AB exams', each study
+guide read again before any census. This file is 4,095 lines after this record.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -3957,5 +4042,54 @@ holds about 10 topics like it, and the page budget's estimate fell from ~90 to ~
 30 census queries, 0 of 30 -> 30 of 30 · census 2,016 of 2,038, 0 unexplained · dated claims 1,771 -> 1,822 · topics 1,706 -> 1,707
 word screen: 8 listed, 1 reworded, none to the line; draft screen: 30 answered, 2 narrowed, 0 widened; census: 137 moved, 131 by one, 6 explained
 wave 190's Performance Plus sentence corrected against Site Recovery's support matrix, with a second anchor
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the hundred-and-ninety-third wave, and one service that gives two ports
+
+§197's queue: AZ-120's seventh gap. *Content ideas* §198 is the table.
+
+### Read first
+
+Forty-nine pages on Microsoft Learn, fetched and read before the census queries were written: thirty-nine documentation
+pages — thirteen on Azure Monitor for SAP solutions, from its overview, quickstart and network page through its six
+provider pages, alerts, insights, data reference and FAQ; nine on Azure Center for SAP solutions' virtual instances, on
+managing one, starting and stopping, soft stop, stopping the VMs, monitoring, quality checks, Advisor, cost analysis and
+backup; the LaMa connector and HANA data tiering pages; the three pages on the Azure VM extension for SAP; and Azure
+Monitor's VM monitoring, disk metrics, performance tiers, disk type conversion, VM resizing, Azure NetApp Files service
+levels, HANA backup management, Network Watcher, Advisor's cost recommendations, reservations, instance size flexibility
+and the savings plan comparison — and ten units of two training modules, on the monitoring requirements of Azure for SAP
+workloads and on the Azure Enhanced Monitoring Extension for SAP. The study guide and the RISE identity page were read
+again from earlier waves' copies. Forty-one pages are cited; the pages and units read and not cited are named in §198.
+
+### The order, kept
+
+The thirty-six queries were written before the draft, from the study guide's words and the pages', and measured a site
+without the topic, 0 of 36: nineteen zeros and seventeen that found other cards. The draft was scanned for the words
+earlier waves had to take out and for every query's own words, screened by the word screen and the draft screen, fixed,
+and spliced.
+
+### What the gates found
+
+The linter passed the splice, its warnings at their recorded ceilings, and the annotator added twenty-seven expansions,
+among them *KQL*, *RHEL*, *NVMe*, *SCSI*, *LDAP* and *SKU*. The topic was written without *SID*, *RFC*, *NSG*, *VIS*,
+*ACSS*, *AMS*, *NSE*, *MCOS*, *PCP* and *ID* in its visible text: *SAP system identifier* stands for *SID*, which the
+annotator reads as a security identifier, *remote function calls* for *RFC*, which it reads as a request for comments,
+and the services, layouts and tools go by their names; `Z_AMS_NETWEAVER_MONITORING` sits in code with the SAP
+transactions. The finding of the wave is a service whose own pages disagree on its ports and versions. Azure Monitor for
+SAP solutions' network page gives the SUSE cluster exporter port 9100, the port it gives the OS exporter, and the
+cluster provider page has the exporter serve on 9664; the HANA provider page rules out HANA 1.0, and the FAQ still lists
+it. A census can't see that, since each sentence answers its query; only reading both pages for the same card found it,
+so the port table names both ports and the providers card gives both version statements. The 2024 monitoring module's
+retired tools were read and not repeated. `check_volatility.py` counted no new console candidate, and the count stays at
+the three recorded as false positives. The social card and the plan's measured-state rows were brought up to date before
+`make check` ran. The topic, its links and its path step cost the page 63,987 bytes, so the 0.49 MiB left holds about 8
+topics like it, and the page budget's estimate fell from ~82 to ~72.
+
+```
+2 commits · 1 topic, 8 cards · 46 anchors, 4 spans · AZ-120 path 35 -> 36 steps, 7 of 7 gaps filled
+36 census queries, 0 of 36 -> 36 of 36 · census 2,052 of 2,074, 0 unexplained · dated claims 1,822 -> 1,872 · topics 1,707 -> 1,708
+word screen: 9 listed, 1 reworded, none to the line; draft screen: 36 answered, 3 narrowed, 3 widened; census: 182 moved, 174 by one, 8 explained
+two of Learn's pages on Azure Monitor for SAP solutions give the SUSE cluster exporter different ports; the topic names both
 48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
