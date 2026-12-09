@@ -3146,6 +3146,92 @@ filled.
 and how controls in Microsoft 365, Purview and Defender each protect against what it could surface. The guide's bullets
 are read again, then Learn, before any census query. This file is 4,312 lines after this record.
 
+## 201. What shipped — the hundred-and-ninety-sixth wave, what Copilot can read
+
+Recorded below as *Session — the hundred-and-ninety-sixth wave, and four claims a second reading took back*. §200's
+queue: AB-900's second gap, as a new `m365` topic placed after *Entra ID Governance* and before *Microsoft 365 Copilot
+Settings*: *Copilot Grounding — Microsoft Graph, the Semantic Index, Purview &amp; Defender: What Copilot Can Read and
+What Stops It*, under the *M365 • Copilot* badge, which it is the fourth topic to carry. Its eight cards follow the
+guide's two bullets, how Copilot accesses data and how permissions and the controls in Microsoft 365, Purview and
+Defender protect against what it could surface. Licensing and data boundaries stay with *Deploying AI Assistants*,
+oversharing and Restricted Content Discovery with *Data Governance for AI*, web search and where each setting lives with
+*Microsoft 365 Copilot Settings*, and the labels and DLP policies themselves with *Sensitivity Labels &amp; DLP*.
+
+| Card | What it says | Read on |
+|---|---|---|
+| Concept | Five steps from prompt to answer in a table, the two that read the tenant being grounding and post-processing, both through Microsoft Graph and the semantic index as the signed-in user; Microsoft Graph's content and context; HTTPS in transit and encryption at rest; the model call routed to the nearest datacenters and, under load, to other regions, with EU users' traffic kept inside the EU Data Boundary; grounding as lookup and not training, and Copilot's opt-out from the abuse monitoring with human review that Azure OpenAI offers | *Deploying AI Assistants* |
+| Which experience | Copilot Chat (Basic) and Microsoft 365 Copilot (Basic), in a dated span, grounded in the public web; Premium, the add-on, the only one that pulls organizational data in by itself, through Microsoft Graph and Work IQ; a Basic user's three routes to organizational data, an upload, content open in Outlook or Teams, or a pay-as-you-go agent; Enterprise Data Protection for all three with an Entra account; the experience deciding whether the exposure is a usage-policy question or an access-review question | *Microsoft 365 Copilot Settings* |
+| The semantic index | Vectors that match meaning beside keyword search; built for paid Copilot licenses with no admin step, and impossible to disable; the user-level and tenant-level indexes in a table, shared, delegated and archived mailboxes unsupported, PDF, PPTX and DOCX files up to 512 MB; documents users create indexed almost at once, a new shared SharePoint file daily and an edit immediately; the index staying in the tenant; the one way out, a site setting in a dated span that takes the site out of search and the index together | *Data Governance for AI* |
+| The access check | The security context of the user who typed the prompt and at least view permission; access given outside the organization counting the same, as through a Teams shared channel; an organization-wide link not feeding the tenant-level index; guests not licensed; five ways of reaching a file in a table; Copilot as the fastest permissions audit a tenant will have | *The Sharing &amp; Permissions Model* |
+| Labels and encryption | VIEW and EXTRACT for encrypting labels and for Rights Management encryption without one; S/MIME never returned; a password-protected document read only while open; Customer Key and BYOK treated like any item; the tenant setting for labels on Office files in SharePoint; the highest-priority label on Copilot Chat's latest answer and the source's label on new drafts, which a user can replace, and remove unless labeling is mandatory | *Sensitivity Labels &amp; DLP* |
+| What gets recorded | Audit (Standard) with nothing to configure; `CopilotInteraction` with AccessedResources, XPIADetected and JailbreakDetected; `AIAppInteraction` for third-party AI apps only once pay-as-you-go billing for it is on, kept 180 days; the prompt and answer text in a hidden mailbox folder, found by eDiscovery under Copilot activity; the user's own history, deletable from the My Account portal; retention's own location for Copilot, in a dated span, SubstrateHolds and the purge every one to seven days | *eDiscovery, Content Search &amp; the Audit Log* |
+| Built-in defenses | Jailbreak and cross-prompt injection (XPIA) classifiers before the model runs, not in every scenario; content filters, protected material detection and, in some scenarios, workplace-harm filters; the Risky AI usage template, whose insights reach Defender XDR; Microsoft's controls against the admin's in a table, among them the DLP rule in preview that keeps external email out of grounding | *The Insider Threat Program* |
+| Defender and Zero Trust | A stolen session turning Copilot into the attacker's search engine; Zero Trust's seven layers before licenses; E3's Defender for Office 365 Plan 1 and Defender for Endpoint Plan 1 against E5's Defender XDR; the Defender for Cloud Apps catalog's Generative AI category; Intune App Protection against pasting answers into personal apps; Defender with an Agent 365 license, in a dated span, discovering agents and checking their tool calls; the sign-in as the outermost control | *Entra ID Protection* |
+
+**Twelve pages fetched, eleven read, ten cited.** Fourteen addresses on Microsoft Learn were requested and twelve pages
+came back, and AB-900's study guide was read again from the copy the hundred-and-ninety-fourth wave fetched. Copilot's
+overview and its architecture page now lead to one page, *Microsoft Copilot overview*; Defender for Cloud Apps' page on
+discovering generative AI apps answered 404, so the card's sentence on the catalog's Generative AI category cites
+Purview's page on generative AI apps instead; and the training module *Get Ready to Work with Microsoft Copilot* came
+back as its title and nothing else to read. 22 anchors cite ten pages, each by its ms.date: *Data, Privacy, and Security
+for Microsoft Copilot* and *Semantic indexing for Microsoft Copilot* five times each, Purview's page on Microsoft 365
+Copilot three times, the Zero Trust page and Purview's page on generative AI apps twice each, and the other five once.
+The page read and not cited is *Restrict discovery of SharePoint sites and content*, whose Restricted Content Discovery
+the topic hands to *Data Governance for AI*, which covers it. The oldest anchor date is *Learn about retention for
+Copilot &amp; AI apps*, September 2025, and the newest is the privacy page, updated on 9 December 2026, the day it was
+read. 4 claims sit in dated spans: the three experiences' names and what each is grounded in, the site setting that
+takes a site out of the index, retention's location for Copilot, and the Agent 365 license Defender's agent protection
+needs.
+
+**What a second reading of the sources caught.** After both screens had passed the draft, every sentence was read again
+beside the page it cites, and four had drifted from what the pages say. The draft said new mail reaches the user-level
+index almost at once; the semantic index page says that of documents users create. It said a user can override an
+inherited label unless labeling is mandatory; Purview's page says the user can always replace one, and only removing it
+depends on mandatory labeling. It said `AIAppInteraction` records are billed pay-as-you-go; the audit page says those
+logs are on only once pay-as-you-go features are enabled. And it gave the workplace-harm filters without the privacy
+page's condition, *certain Microsoft Copilot scenarios*. Each sentence now says what its page says. None of the four
+could have been caught by a census query, which asks whether a card answers and not whether what it says is so.
+
+**What the two screens found.** The hazard scan found *graph* eleven times and *work* three times, every one of them in
+*Microsoft Graph* or *Work IQ*, the names the topic is about, and all of them stayed; its one acronym outside code was
+*ID*, in the name of *Entra ID Protection*, which the last card links to. The same scan found six query words missing
+from the draft, *accesses*, *exclude*, *stored*, *XPIA*, *training* and *EU*, and each went in where a card already said
+the thing in other words: Copilot *accesses* Microsoft Graph in the steps table, the one way to *exclude* a site, the
+prompts *stored* in a hidden folder, the *XPIA* classifiers, *training* the foundation models, and the *EU* Data
+Boundary. The word screen listed five queries holding every word: four recorded as wide, the last wave's *custom themes*
+and *change organization name* among them, and *what is our data retention policy* at 59. The first draft screen
+answered all 36, narrowed five older queries, each keeping its card, and widened two. *onedrive is not syncing* went
+from 2 cards to 6 because the draft's *OneDrive* put that word in four times as many topics as *syncing*, so the
+search's relaxation dropped it and answered with *syncing* alone; the sentence was reworded to the tenant setting it is
+about, and the second screen found that widening gone. *blast radius incident graph* went from 11 cards to 56 the same
+way, through *graph*, as it did in the hundred-and-eightieth, hundred-and-eighty-first and hundred-and-eighty-eighth
+waves. Each of those took out the word that tipped it; this one cannot, since Microsoft Graph is its subject, and the
+query stays answered, its card among the 56.
+
+**What the census after the build found.** 2,124 of 2,146, 0 unexplained, the 36 answered. 89 counts moved: the 36, 47
+older queries by exactly one, one more than the second screen counted, the screen having run before the second reading's
+edits; five narrowed, *intune suite included in e3* from 2 cards to 1, *restricted content discovery* from 6 to 2,
+*classifier function* from 10 to 4, *custom classifier documents* from 10 to 6 and *no experience but i want the job*
+from 17 to 9, each keeping its card; and *blast radius incident graph* widened to 56. Two older queries now sit at the
+edge: *what is our data retention policy* at exactly 60, which the census still counts as answered, and *blast radius
+incident graph* four cards below it. The topic, its links and its path step cost the page 35,417 bytes, a little less
+than the last wave's 37,921 for the same eight cards, with 22 anchors to its 21.
+
+**Links and the path.** Ten links both ways: *Deploying AI Assistants*, for licensing and data boundaries; *Data
+Governance for AI*, for oversharing and Restricted Content Discovery; *Microsoft 365 Copilot Settings*, for where each
+control lives and web search; *Sensitivity Labels &amp; DLP*, for the labels and policies themselves; *The Sharing &amp;
+Permissions Model*, for the access the check relies on; *eDiscovery, Content Search &amp; the Audit Log*, for holds and
+searches; *The Insider Threat Program*, for the Risky AI usage policy's home; *Entra ID Protection*, for the sign-in;
+*Agents in Microsoft 365*, for the agents Defender watches; and *Zero Trust*, for the model behind the seven layers. The
+AB-900 path grows from 33 steps to 34, the topic after *Deploying AI Assistants* as its twenty-eighth step. Its blurb
+says the second of six gaps is filled, and now counts three topics that mention activity explorer in passing where it
+counted two, since this topic's audit table is the third.
+
+**The queue.** AB-900's third gap: Purview's risk tools, Compliance Manager's compliance risks and recommendations,
+identifying and responding to the alerts DLP raises, the policy violations Communication Compliance flags, and the user
+activities activity explorer reports. The guide's bullets are read again, then Learn, before any census query. This file
+is 4,441 lines after this record.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -4308,5 +4394,48 @@ the 0.44 MiB left holds about 12 topics like it, and the page budget's estimate 
 36 census queries, 0 of 36 -> 34 answered, 2 recorded wide · census 2,088 of 2,110, 0 unexplained · dated claims 1,872 -> 1,899 · topics 1,708 -> 1,709
 word screen: 5 listed, 2 of them the wave's own; draft screen: 34 answered, 1 narrowed, 0 widened; census: 86 moved, 78 by one, 3 from the break-glass fix
 Break-Glass Accounts said many tenants expire passwords by default; Learn says they never expire by default, and the row now says so
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the hundred-and-ninety-sixth wave, and four claims a second reading took back
+
+§200's queue: AB-900's second gap. *Content ideas* §201 is the table.
+
+### Read first
+
+Twelve pages on Microsoft Learn, fetched before the census queries were written: Copilot's overview, its page on data,
+privacy and security, and Microsoft's Zero Trust guidance for it; semantic indexing for Copilot; five on Purview, its
+protections for generative AI apps, its management of Microsoft 365 Copilot, DLP for Copilot, auditing Copilot and
+retention for it; SharePoint's Restricted Content Discovery; Defender's protection for AI assets; and a training module
+that came back as its title alone. AB-900's study guide was read again from the copy the hundred-and-ninety-fourth wave
+fetched, for the two bullets the gap holds. Ten pages are cited, and the one read and not cited is named in §201.
+
+### The order, kept
+
+The thirty-six queries were written before the draft, from the guide's two bullets and the pages' words, and measured a
+site without the topic, 0 of 36: fourteen zeros and twenty-two that found other cards. The draft was scanned for the
+words earlier waves had to take out and for every query's own words, screened by the word screen and the draft screen,
+reworded once, screened again, read sentence by sentence beside its sources, and spliced.
+
+### What the gates found
+
+The linter passed the splice, its warnings at their recorded ceilings, and the annotator added seven expansions:
+*HTTPS*, *PDF*, *DLP*, *AI*, *XDR*, *LLM* and *MFA*. The topic was written without *CA*, which `m365` reads as a
+Certificate Authority, so Conditional Access is spelled out all three times it appears; *XPIA*, *BYOK* and *EU* have no
+entry in the registry, so each stands beside its words, the cross-prompt injection attack, a bring-your-own root key and
+the European Union. The finding of the wave is in its own draft. Both screens passed four sentences that said something
+the pages do not: when new mail is indexed, who may override an inherited label, when `AIAppInteraction` records exist,
+and whether the workplace-harm filters always apply. Only reading each sentence beside its page caught them, after the
+screens and before the splice, because a census query asks whether a card answers and not whether it is right; §201
+gives each. The path's blurb needed a correction of its own: it counted two topics that mention activity explorer in
+passing, and this topic made three. `check_volatility.py` still counts the three console candidates recorded as false
+positives. The topic, its links and its path step cost the page 35,417 bytes, so the 0.41 MiB left holds about 12 topics
+like it, and the page budget's estimate fell from ~66 to ~60.
+
+```
+2 commits · 1 topic, 8 cards · 22 anchors, 4 spans · AB-900 path 33 -> 34 steps, 2 of 6 gaps filled
+36 census queries, 0 of 36 -> 36 of 36 · census 2,124 of 2,146, 0 unexplained · dated claims 1,899 -> 1,925 · topics 1,709 -> 1,710
+word screen: 5 listed, 4 recorded wide; draft screen: 36 answered, 5 narrowed, 2 widened, 1 reworded away; census: 89 moved, 47 by one
+the second reading took back four claims both screens passed; blast radius incident graph sits at 56 through Microsoft Graph
 48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
