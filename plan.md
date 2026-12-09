@@ -2781,6 +2781,73 @@ Azure fence agent or an SBD device, the load balancing in front of such a cluste
 restarting SAP systems, instances and HANA databases — read on Microsoft Learn first. This file is 3,718 lines after
 this record.
 
+## 196. What shipped — the hundred-and-ninety-first wave, SAP high availability
+
+Recorded below as *Session — the hundred-and-ninety-first wave, and the word that crossed the narrow line*. §195's
+queue: AZ-120's fifth gap, as a new `cloud` topic placed after *SAP on Azure Networking &amp; Storage* and before *Azure
+Monitor &amp; KQL*: *SAP on Azure High Availability — Composite SLAs, Zones, Pacemaker Fencing With SBD or the Azure
+Fence Agent, Clustered ASCS and HANA, the Load Balancer in Front and Restarts*, under the *Azure • SAP* badge. Its seven
+cards follow the study guide's high availability skills in order, leaving clustering for SQL Server to the topic that
+already holds it: SLAs and placement, fencing, the cluster settings, central services, HANA, the load balancer in front,
+and storage-level replication with restarts.
+
+| Card | What it says | Read on |
+|---|---|---|
+| SLAs and placement | The study guide's nine skills; a composite SLA as the product of its parts, Learn's 99.95% × 99.9% × 99.9% = 99.75% over 30 days of 43,200 minutes; 99.9% for 1 VM with Premium SSD, 99.95% for an availability set, 99.99% across zones; fault and update domains; the database, central services and the sapmnt shares as the single points of failure, and application servers that multiply instead; zones as Learn's recommended architecture, with the Standard load balancer, managed disks, 1 stretched virtual network and latency measured per subscription; synchronous replication under 1.5 milliseconds; active/active, preferred, with logon and server groups, against active/passive with its failback by hand and dormant VMs; the third zone for the SBD device | The study guide; *Azure VMs High-availability architecture and scenarios for SAP NetWeaver*; *SAP workload configurations with Azure Availability Zones*; the units *Examine high availability capabilities of Azure infrastructure* and *Explore the Active/Passive deployment scenario* |
+| Fencing | WSFC and Pacemaker as the only frameworks, on SLES 12 and RHEL 7 or later, and Red Hat's guide for 8.6, 9 and 10; STONITH and why 2 nodes can't both write; SBD spelled STONITH Block Device by the exam and storage-based death by Red Hat, with the softdog watchdog; an Azure shared disk, LRS or Premium_ZRS, P1 or P2, maxShares and 1 disk per cluster; 3 iSCSI target servers, Standard_E2s or Standard_D2s, with no appliance in the path, because 2 with 1 down blocks fencing; the Azure fence agent with a system-assigned managed identity, the Linux Fence Agent custom role, outbound access to management.azure.com and login.microsoftonline.com, and skipShutdown against a failover of 10 to 15 minutes | *Set up Pacemaker on SUSE Linux Enterprise Server in Azure*; *Set up Pacemaker on Red Hat Enterprise Linux in Azure*; the unit *Examine failover clustering*; *Outbound connectivity for SAP VMs* |
+| Cluster settings | The Corosync token at 30000 milliseconds on both distributions; pacemaker.timer's delayed start, OnBootSec=216 on SUSE and 186 on Red Hat; SBD's 60 and 120 seconds, stonith-timeout 210, pcmk_delay_max 15 and SBD_DELAY_START=no; the fence agent's msi=true, power_timeout=240, pcmk_reboot_timeout=900, hourly monitor and stonith-timeout 900; priority-fencing-delay=30 and which node wins a split; azure-events-az, Scheduled Events and the -1000000 health attribute; Red Hat's optional fence_kdump | The two Pacemaker pages; *High availability for SAP HANA on Azure VMs on SUSE Linux Enterprise Server* |
+| Central services | ASCS for ABAP and SCS for Java, and the lock table ERS copies; ENSA1's location rule and lost lock against ENSA2's surviving one, its priority-fencing-delay and its spare third node; SAPInstance, IPaddr2 and azure-lb resources; simple mount for new SUSE 15 systems, with sapstartsrv-resource-agents 0.9.1, beside the classic layout; NFS from Azure Files or Azure NetApp Files rather than NFS clusters; migration-threshold=1, failure-timeout=60 and resource-stickiness=5000; up to 5 systems per Linux cluster; Windows with a file share on Scale-Out File Server, Azure Files SMB or NetApp Files SMB and kernel 7.22, or a shared disk on an Azure shared disk or SIOS DataKeeper; ERS1 local and ERS2 clustered; the Cloud Witness; Autostart out of the profiles and SAP Note 3115048's systemd services disabled | *High availability for SAP NetWeaver on Azure VMs on SUSE Linux Enterprise Server for SAP applications*; *High-availability SAP NetWeaver with simple mount and NFS on SLES for SAP Virtual Machines*; the unit *Explore high availability of SAP ASCS-SCS instances*; the two Windows cluster pages |
+| HANA | HANA System Replication as the only supported HA function for a scale-up system on Azure VMs; RPO 0 with synchronous replication, and 64 GB for a secondary without preload; standby nodes for scale-out on Azure NetApp Files; SAPHanaSR and SAPHanaSR-angi, HANA 2.0 SPS 05 and SLES 15 SP4, and SLES 16 without the classic package; the susHanaSR and susChkSrv hooks, action_on_lost and stop_timeout; PREFER_SITE_TAKEOVER, DUPLICATE_PRIMARY_TIMEOUT=7200, and AUTOMATED_REGISTER false during tests and true after; hdbnsutil -sr_register by hand otherwise; the probe port 625 and the instance number; a second virtual IP for an active/read-enabled secondary; SAPHanaFilesystem | The HANA page; the unit *Explore SAP HANA availability* |
+| The load balancer in front | A Standard internal load balancer with a frontend per instance; probe ports 620, 621 and 625 with the instance number, answered by azure-lb; a 5-second interval and probeThreshold 2, which the portal can't set and numberOfProbes doesn't honor; HA ports, Floating IP, TCP reset off and a 30-minute idle timeout; net.ipv4.tcp_timestamps=0 and saptune 3.1.1; keepalive per SAP Note 1410736 and ENSA1's enqueue parameter; Windows' KeepAliveTime and KeepAliveInterval of 120000; the virtual host name on the load balancer's IP and static IPs set in Azure; no outbound access behind an internal load balancer, private subnets by default in virtual networks created after March 31, 2026, in a dated span, and the NAT gateway, outbound-only public load balancer, Azure Firewall or highly available proxy | The NetWeaver and simple mount pages; the units *Add registry entries on both cluster nodes of the SAP ASCS-SCS instance* and *Set the required DNS IP addresses*; *Outbound connectivity for SAP VMs* |
+| Storage-level replication and restart | ZRS shared disks replicating synchronously across 3 zones with a transparent storage failover; zone-redundant Azure Files SSD shares under central services clusters; SIOS DataKeeper's mirror, synchronous for ASCS or SCS; the DRBD NFS cluster still documented; zonal Premium SSD v1 replication unsupported for SAP databases; database replication, and Data Guard's case against replicating disks; Azure's VM restart as higher availability with no SLA on the restart; Autostart = 1, SAP Knowledge Base Article 1909114, Software Update Manager and clustered instances; Pacemaker's own restarts | The Windows shared disk page and *Prepare the Azure infrastructure for SAP HA by using a Windows failover cluster and shared disk for SAP ASCS/SCS*; the zones page; the units *Explore the Active/Active deployment scenario* and *Explore Oracle high availability for SAP in Azure*; *High availability for NFS on Azure VMs on SUSE Linux Enterprise Server*; *Utilize Azure infrastructure VM restart to achieve higher availability of an SAP system* |
+
+**Forty-three pages fetched, twenty-three cited.** Fifteen documentation pages and twenty-eight units of two training
+modules were fetched, and the study guide was read again from the copy the path wave fetched. 32 anchors cite 23 pages,
+each by its ms.date: the NetWeaver page on SUSE 3 times, seven others twice each, and the other fifteen once. Two
+documentation pages were read and not cited: the HA guide's start page, an index of the others, and the SQL Server DBMS
+guide, whose clustering the site's SQL Server HA/DR topic already holds. Nineteen units were read and not cited, each on
+ground a cited page covers: the module overviews and deployment scenarios, SLAs, availability zones, principal
+architectures, latency between zones, combined HA and DR, SQL Server's high availability, application servers, DBMS
+instances, single-SID and multi-SID deployments, the Windows cluster and SIOS DataKeeper exercises, highly available NFS
+and the two labs. The oldest anchor date is the VM restart page's, December 2022.
+
+**Where Learn disagrees with itself, and what moved.** The VM restart page, the oldest cited, says Pacemaker is
+supported only on SUSE 12 and later; the architecture page, updated March 2026, adds Red Hat 7 and later, and the topic
+follows it. The study guide spells SBD *STONITH Block Device*, and Red Hat's Azure guide *storage-based death*; the
+topic gives both. The NetWeaver page on SUSE puts ENSA1's enqueue keepalive parameter in the ASCS profile, and the newer
+simple mount page in the ERS profile; the topic names the parameter and not the profile. The training unit on
+active/active says Azure NetApp Files supports no replication across zones, which the networking and storage topic's
+newer pages contradict, so it isn't repeated, and it calls the zone-redundant shares Azure Premium Files, now Azure
+Files SSD. The unit on Azure's infrastructure gives an availability set 20 update domains and then puts the sixth VM
+back in the first's update domain; the topic doesn't count them. 1 claim sits in a dated span: virtual networks created
+after March 31, 2026 start with private subnets.
+
+**What the two screens found.** The hazard scan found *frameworks* and *networks*, which hold *works*, *rejoins*, which
+holds *joins*, *slow* and *work* before either screen ran; all came out. *Premium* stayed as the name of the disks, and
+*timestamps*, which holds *times*, as the setting a census query asks for. The word screen listed five older queries
+holding every word, at 50 to 52, which the draft takes one card higher each and none past 60. The draft screen answered
+all 30 and widened *floating static route*, a CompTIA card's, from 1 card to 8: the draft held *Floating IP*, a *static*
+address and *a route to the Azure API*, so the wide stage found 2 cards and the relaxation fell back to *floating*, 8
+topics. *Route* became *path*, and a check of that query alone put it back at 1. The screen also predicted sixteen
+narrowings, explained below.
+
+**What the census after the build found.** What the screen said: 1,986 of 2,008, 0 unexplained. 113 counts moved, 67 by
+exactly one, and the other 46 were the 30 new queries and the sixteen narrowings, each keeping its card. The topic, its
+links and its path step cost the page 45,663 bytes, a little less than the last wave's 47,047, from seven cards again.
+
+**Links and the path.** Sixteen links both ways: the four SAP topics before it; *High Availability* on Linux, for
+Pacemaker and Corosync; *Failover Clustering*, for quorum; *SQL Server HA/DR on Azure*, for the clustering this topic
+leaves out; *Replication &amp; High Availability*, for database replication; *Cloud Fundamentals*, for zones; *Azure
+Load Balancer* and *Azure Networking*, for the Standard SKU and HA ports; *Load Balancers &amp; High Availability*, for
+health probes; *Failure Detection &amp; FLP*, for why a silent node must be fenced; *Azure Workload Identity*, for the
+fence agent's managed identity; *SMB &amp; NFS at Scale*, for the shares; and *Region Failover*, the disaster recovery
+that comes next. The AZ-120 path grows from 33 steps to 34, the topic after *SQL Server HA/DR on Azure* and before
+*Region Failover*, and its blurb says the first 5 gaps are filled.
+
+**The queue.** AZ-120's sixth gap: SAP disaster recovery — a Site Recovery strategy for an SAP infrastructure, the
+regional and network design of the recovery site, backup and snapshot policies for SAP's databases, and validating,
+restoring and testing them — read on Microsoft Learn first. This file is 3,836 lines after this record.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -3714,5 +3781,56 @@ like it, and the page budget's estimate fell from ~104 to ~96.
 28 census queries, 0 of 28 -> 28 of 28 · census 1,956 of 1,978, 0 unexplained · dated claims 1,710 -> 1,738 · topics 1,704 -> 1,705
 word screen: 4 listed, 3 reworded out, none moved to the line; draft screen: 1 missed, fixed; 1 widened, kept as a trade; census: 87 moved, 56 by one, 31 as screened
 search text: ASCS/SCS folded to the one word ascsscs, so ascs missed it; written as ASCS or SCS
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the hundred-and-ninety-first wave, and the word that crossed the narrow line
+
+§195's queue: AZ-120's fifth gap. *Content ideas* §196 is the table.
+
+### Read first
+
+Forty-three pages on Microsoft Learn, fetched and read before the census queries were written: fifteen documentation
+pages — the HA guide's start page, the architecture and scenarios page, the zones page, the Pacemaker pages for SUSE and
+Red Hat, the NetWeaver pages on SUSE classic and with simple mount, the HANA page, the NFS cluster page, the three
+Windows cluster pages, the outbound connectivity page, the VM restart page and the SQL Server DBMS guide — and
+twenty-eight units of two training modules, on high availability for SAP workloads and on NetWeaver with AnyDB. The
+study guide was read again from the path wave's copy. Twenty-three pages are cited; the pages read and not cited are
+named in §196.
+
+### The order, kept
+
+The thirty queries were written before the draft, from the study guide's words and the pages', and measured a site
+without the topic, 0 of 30: twenty-two zeros and eight that found other cards. The draft was scanned for the words
+earlier waves had to take out, screened by the word screen and the draft screen, fixed, and the one query the fix was
+for checked again before the splice.
+
+### What the gates found
+
+The linter passed the splice on its first run, and the annotator added twenty expansions, among them *SLAs* in the
+topic's own name, *iSCSI*, *UNC*, *RPO*, *RTO* and *NAT*. The topic was written without *SID*, *MSI*, *RFC*, *KB*,
+*NVA*, *NSG* and *ASG* in its visible text: the dictionary reads *SID* as Security Identifier, *MSI* as Microsoft
+Installer and *RFC* as Request for Comments, the wrong senses here, so the topic says *SAP systems*, *managed identity*
+and *server groups for remote function calls*, and *msi=true* stays lowercase, which the case-sensitive annotator leaves
+alone. The finding of the wave is a word's count crossing a line. The relaxation stage lets a two-word query fall back
+to its rarer word only when that word alone returns 10 cards or fewer, `NARROW`. *Sap* was in exactly 10 topics before
+this one: the four SAP topics, a Power BI topic, three pages of the acronym dictionary, and two cards that use it for a
+Special Access Program. So every SAP query whose other words were common fell back to *sap* and listed all 10, the two
+military cards among them. This topic made it 11, the fallback is refused, and sixteen SAP queries keep their second
+word and land on 1 to 7 cards, each still holding its card, with both Special Access Program cards gone from 14 of them.
+The next SAP topics will only take *sap* further past the line. `check_volatility.py` counted no new console candidate,
+and the count stays at the three recorded as false positives. The social card and the plan's measured-state rows were
+brought up to date before `make check` ran, and it passed. The browser suite failed one check on its first run: the
+markdown export escapes a tag-like run only inside table cells, so `/usr/sap/<system>` in a card's prose would have
+reached the exported file as an HTML tag and vanished from it. The three NFS paths went into code, which exports between
+backticks, and the gates and every suite ran again on the rebuilt page. The topic and its links and path step cost the
+page 45,663 bytes, so the 0.60 MiB left holds about 13 topics like it, and the page budget's estimate fell from ~96 to
+~90.
+
+```
+2 commits · 1 topic, 7 cards · 32 anchors, 1 span · AZ-120 path 33 -> 34 steps, 5 of 7 gaps filled
+30 census queries, 0 of 30 -> 30 of 30 · census 1,986 of 2,008, 0 unexplained · dated claims 1,738 -> 1,771 · topics 1,705 -> 1,706
+word screen: 5 listed, none moved to the line; draft screen: 30 answered, 1 widened, fixed; census: 113 moved, 67 by one, 46 as screened
+search relaxation: sap reached 11 topics, past NARROW's 10, so 16 SAP queries no longer fall back to sap alone
 48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
