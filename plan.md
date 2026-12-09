@@ -2848,6 +2848,84 @@ that comes next. The AZ-120 path grows from 33 steps to 34, the topic after *SQL
 regional and network design of the recovery site, backup and snapshot policies for SAP's databases, and validating,
 restoring and testing them — read on Microsoft Learn first. This file is 3,836 lines after this record.
 
+## 197. What shipped — the hundred-and-ninety-second wave, SAP disaster recovery
+
+Recorded below as *Session — the hundred-and-ninety-second wave, and the older card a newer page corrected*. §196's
+queue: AZ-120's sixth gap, as a new `cloud` topic placed after *SAP on Azure High Availability* and before *Azure
+Monitor &amp; KQL*: *SAP on Azure Disaster Recovery &amp; Backup — Site Recovery Replicates the VMs, the Database
+Replicates Itself, Backint and Snapshot Backups, and a Tested Failover*, under the *Azure • SAP* badge. Its seven cards
+follow the study guide's disaster recovery skills in order, leaving the vaults, soft delete and Cross Region Restore in
+general to *Azure Backup &amp; Site Recovery*, which holds them: strategy and regions, the database, Site Recovery, the
+cluster rebuilt in the recovery region, Backint backups, snapshots, and restore and test.
+
+| Card | What it says | Read on |
+|---|---|---|
+| Strategy and regions | The study guide's eight disaster recovery skills; high availability inside a region against disaster recovery after a regional disaster; the RTO and RPO the business sets, an RPO per replication technique, added tier by tier; zones as a metro design that may fall short, a distance business or regulatory rules can set, and the latency a second region adds to an asynchronous RPO; region pairs, Brazil South the exception, not symmetrical, Azure NetApp Files or M-series possibly missing, geo-redundant storage for standard storage only, Azure Backup copying only to the pair; VM families, storage, zones and quota checked in the recovery region; 2 patterns, nonproduction in the recovery region or everything in the primary; Site Recovery for the Web Dispatcher, central services and application servers, or application servers built there and kept shut down; Active Directory and DNS running before SAP | The study guide; *Disaster recovery overview and infrastructure guidelines for SAP workload*; *Disaster recovery guidelines for SAP application*; the unit *Explore disaster recovery of SAP workloads* |
+| The database | Site Recovery not recommended for databases, with no consistency guarantee and a churn limit; HANA System Replication, Data Guard with Far Sync, Db2 HADR, SQL Server Always On or log shipping, ASE HADR and MaxDB's standby database; backup and restore as the cheapest method at a higher RTO; a failover to the recovery region decided by hand; multi-tier and, since HANA 2.0 SPS3, multi-target system replication; one operation mode on every tier, logreplay for an RPO of 0 locally; a test system on the tertiary, no preload, delta_datashipping's smaller memory and logreplay's up to 50% of the primary's; a smaller VM resized at failover; Fast-Start Failover and its observer; the `ASR-SQL-FailoverAG` pre-action script | *Disaster recovery guidelines for SAP application*; the units *Explore disaster recovery of SAP workloads*, *Combine availability within one region and across regions*, *Explore simple availability between two Azure regions* and *Explore site recovery*; *Set up disaster recovery for a multi-tier SAP NetWeaver app deployment* |
+| Site Recovery | NetWeaver protected between regions and from VMware, Hyper-V and physical servers; the vault anywhere but the source, in the target's region by Learn's recommendation; the cache storage account in the source region; crash-consistent points every 5 minutes, fixed; the default policy's 1 day of retention and no app-consistent snapshots, against the training's 4 hours; replication groups of up to 16 VMs on port 20004, opened by hand on Linux, at a CPU cost; the availability type fixed once replication runs; flexible scale sets with 1 fault domain through PowerShell; extensions, load balancers and the cloud witness not replicated; Write Accelerator off while protected and back on M-series with Premium SSD v1 after failover; crash-consistent points only for Storage Spaces Direct, Scale-Out File Server and SIOS DataKeeper's passive node; Ultra Disk and Premium SSD v2 with High Churn onto Premium SSD v1, accelerated networking, proximity placement groups and Performance Plus; 54 MB/s per VM, or 500 MB/s per VM and 250 MB/s per disk with High Churn; capacity reservation against reserved instances' 1 or 3 years; the outbound endpoints and no authenticating proxy; the 3 Site Recovery roles | *Set up disaster recovery for a multi-tier SAP NetWeaver app deployment*; *Azure to Azure disaster recovery architecture*; *Support matrix for Azure VM disaster recovery between Azure regions*; *Tutorial to set up Azure VM disaster recovery*; *Configure replication for Azure VMs*; the DR overview; *SAP HANA Azure virtual machine Premium SSD storage configurations*; the units *Set up disaster recovery for a multi-tier SAP NetWeaver app deployment (in Azure)*, *Explore disaster recovery of SAP workloads* and *Explore site recovery* |
+| Rebuilt on the other side | An ExpressRoute circuit to each region with a site-to-site VPN behind them; a VNet, peering, firewall and Application Gateway of the DR region's own; DNS records, firewall rules, bindings and connections adapted by recovery plan scripts; static IPs in the network settings; an internal load balancer built ahead with an empty backend pool, and `ASR-AddSingleLoadBalancer`; Pacemaker's replicated files that won't run as they are; the same fencing in both regions, rebuilt per kind: iSCSI target servers replicated and the disk discovered again, the fence agent's managed identity and custom role, a new shared disk attached after failover; a cloud witness storage account in the DR region and the quorum given its name and key; `/sapmnt` and the shares by rsync, Robocopy or Azure NetApp Files cross-region replication, asynchronous, between supported pairs, billed per GiB and onto a cheaper level, beside its cross-zone replication; a 3-node geo-cluster or a multi-site failover cluster | The DR overview; *Disaster recovery guidelines for SAP application*; the multi-tier NetWeaver page; *Understand Azure NetApp Files replication*; the unit *Explore disaster recovery of SAP workloads* |
+| Backint backups | SAP's Backint certification; Linux VMs, not Large Instances, up to 40 TB; log backups every 15 minutes as the RPO; the preregistration script, `AZUREWLBACKUPHANAUSER` and its hdbuserstore key, and UserErrorHanaScriptNotRun without them; Backint parameters at the database level, such as `catalog_backup_using_backint`, which host-level ones override; fulls and differentials by the plugin, logs by HANA and only after a full; daily or weekly fulls, differential or incremental at most daily and for 180 days, 7 days' minimum retention, a full kept while its dependents live, 14 more days of soft delete, retroactive policy edits, 1 scheduled full a day and 3 on demand, no daylight saving adjustment; multistreaming from 420 MBps to 1.5 GBps; ASE's own user and 15-minute logs; an HSR pair as one container, with the same user, key and unique name on both nodes, following a takeover; HSR with disaster recovery and asynchronous HSR unsupported, in a dated span, and the tertiary in its own region's vault; private endpoints, service tags, the AzureBackup firewall tag, no TLS inspection, a proxy for Entra traffic only, and Resource Manager for snapshots | *About SAP HANA database backup on Azure VMs*; *Back up SAP HANA databases in Azure VMs*; *Support matrix for backup of SAP HANA databases on Azure VMs*; *Back up SAP HANA System Replication databases on Azure VMs using Azure portal*; *About SAP ASE (Sybase) database backup on Azure VMs*; the unit *Run Azure Backup for SAP HANA on Azure VMs* |
+| Snapshots | Prepare, `xfs_freeze`, snapshot, unfreeze and `BACKUP DATA CLOSE SNAPSHOT`; the freeze in every case, because blob snapshots aren't consistent across disks; an open snapshot blocking backups while copy-on-write grows the data area; instance snapshots from managed disk snapshots, full then incremental on Standard HDD, with HANA's snapshot commands and logs streaming over them; a weekly-full-and-logs Backint policy beforehand; daily at 10:30 PM UTC by default, 1 to 35 days of instant restore, ext3 or xfs; Disk Backup Reader and Disk Snapshot Contributor for the VM's identity, and Disk Snapshot Contributor for the Backup Management Service by hand; the Standard policy against the Enhanced policy in preview, in a dated span, with vault storage, immutability, soft delete and cross-region restore, and the only one for an HSR pair, without /hana/shared; streaming only for scale-out; AzAcSnap from cron on Azure NetApp Files, a 100 TiB database on 16 volumes in under 2 minutes, multiple tenants from 2.0 SPS 04, on both HSR nodes; a Linux VM backup's file consistency and `VMSnapshotScriptPluginConfig.json` | The units *Explore SAP HANA backup*, *Create SAP HANA snapshot-based backups*, *Options for Azure Backup for SAP workloads on Azure VMs* and *Examine application-consistent backup of Azure Linux virtual machines*; *Back up SAP HANA database instance snapshots on Azure VMs*; *About SAP HANA database backup on Azure VMs*; the HSR backup page; the HANA backup support matrix; *What is the Azure Application Consistent Snapshot tool?* |
+| Restore and test | Restores to the second or to a full or differential, in the same region and vault, not between 2 instances on 1 VM; alternate and original location, the second not for HSR; restore as files to NFS, `hdbbackupdiag --generate`, and another subscription or region; the preregistration script again after a system database restore; Cross Region Restore at 12 hours plus the log frequency; a restored VM's new identifier, hardware key and SAP license, avoided by restoring data disks only; a test restore and SAP Note 1977584's table consistency check; drills that keep replication running, the 4 recovery points, an isolated VNet and Cleanup test failover; recovery plans of up to 100 instances, groups in order, scripts and pauses, and a test per app each quarter; a global catalog domain controller holding the operations master roles, failed over ahead of the plan, its safeguards delaying sign-in, and an extra domain controller for real failovers; SQL Server Always On's test failover from a restored VM | *Restore SAP HANA databases on Azure VMs using Azure portal*; the units *Create SAP HANA snapshot-based backups*, *Restore databases for SAP HANA running on Azure VMs*, *Set up disaster recovery for Active Directory and DNS* and *Set up disaster recovery for SQL Server*; *Tutorial: Run a disaster recovery drill for Azure VMs*; *About recovery plans* |
+
+**Forty-two pages fetched, thirty-three cited.** Eighteen documentation pages and twenty-four units of three training
+modules were fetched, and the study guide and the HANA Premium SSD storage page were read again from the copies earlier
+waves fetched. 48 anchors cite 33 pages, each by its ms.date: the DR unit *Explore disaster recovery of SAP workloads* 4
+times, three documentation pages 3 times each, six pages twice, and the other twenty-three once. Every documentation
+page fetched is cited. Eleven units were read and not cited, each on ground a cited page covers or outside SAP: the DR
+module's unit on Site Recovery in general and its unit on proximity placement groups, and the backup module's units on
+Azure VM backup, application and database backup in general, HANA's backup schedule and file-level backups, and SQL
+Server's and Oracle's backups. The oldest anchor date is the Azure Backup training module's, March 2024.
+
+**Where Learn disagrees with itself, and what moved.** Site Recovery's support matrix, updated November 2026, supports
+Ultra Disk and Premium SSD v2 with High Churn and carries accelerated networking, where the DR training module of 2024
+says neither is supported; the topic follows the matrix and says the training lags. The same module's unit on proximity
+placement groups says Site Recovery protects them through PowerShell, and the matrix says only *supported*, so the topic
+says only that. The training gives the replication policy a default app-consistent frequency of 4 hours, and the
+architecture page, updated September 2026, a default of none; the topic gives both. The Azure Backup module of March
+2024 says snapshots never reach the vault, and the instance snapshot page, July 2026, offers the Enhanced policy in
+preview, which stores them there; the topic gives both and dates the preview. The backup module's snapshot unit says a
+HANA system with more than 1 tenant can't use storage snapshots, and AzAcSnap's page supports multiple tenants from HANA
+2.0 SPS 04; the topic gives both. The DR overview, April 2025, says Azure NetApp Files isn't zone aware and replicates
+only across region pairs, and the replication page, December 2025, offers cross-zone replication; the topic gives both.
+The DR training's line that Azure has no native shared disk support is contradicted by the DR overview's Site Recovery
+with Azure shared disks, and isn't repeated, nor is the ASE backup page's mention of hdbuserstore, a HANA tool. And the
+HANA Premium SSD storage page, October 2025, says Site Recovery doesn't carry Performance Plus, which the networking and
+storage topic of the hundred-and-ninetieth wave repeated; the matrix supports it with High Churn and keeps the setting
+through replication and failover. That card now names both, with a second anchor. 2 claims sit in dated spans: HSR with
+disaster recovery and asynchronous HSR unsupported by Azure Backup, and the Enhanced snapshot policy in preview.
+
+**What the two screens found.** The hazard scan found *first*, *time* three times, *long*, *updated*, *join* twice,
+*work* and *geography* twice, which holds *graph*, before either screen ran; all came out. *Recovery time objective*
+became *RTO*, so its expansion carries *time* where search doesn't read it, and *accelerated networking* stayed as the
+feature's name. The same scan read every census query's words against the draft and found four queries it could not have
+answered: three need *DR*, which the draft spelled out as *recovery region*, and one *sapmnt*, which it never named. The
+word screen listed eight older queries holding every word: three recorded as wide, and *job runs failed*, *what is a
+default gateway*, *what is a load balancer*, *check disk space* and *what is our data retention policy* at 50 to 57.
+*Job* was only in *the plan's job*, which became *for the plan to rebuild*; the other four go one card higher, the
+retention query to 58, and none past 60. The draft screen answered all 30, widened nothing and narrowed two, *cross
+region restore* from 20 cards to 2 and *write accelerator* from 8 to 2, each keeping its card.
+
+**What the census after the build found.** What the screen said: 2,016 of 2,038, 0 unexplained. 137 counts moved, 131 by
+exactly one, and the other 6 were the two narrowings, *backup data close snapshot* going from 5 cards to the 1 that
+answers it, *sap license key restore* from none to 4, and *azure site recovery failover* and *azure sql failover group*
+up by two, the second card being the networking and storage topic, whose corrected sentence now holds *failover*. Each
+kept its card. The topic, its links, its path step and the corrected sentence cost the page 53,973 bytes, more than the
+last wave's 45,624 from the same seven cards; it carries 48 anchors to that wave's 32.
+
+**Links and the path.** Sixteen links both ways: the four SAP topics before it; *Region Failover &amp; Cloud DR* and
+*Azure Backup &amp; Site Recovery*, for the general case; *Restore Testing &amp; DR Design* and *BCP / DR*, for drills,
+RTO and RPO; *Backup Strategy*, *Backups &amp; Point-in-Time Recovery* and *Snapshots Are Not Backups*, for what backups
+and snapshots are; *SQL Server HA/DR on Azure*, for Always On across regions; *Azure ExpressRoute*, for the second
+circuit; *Domain Controller Recovery* and *FSMO Roles*, for the domain controller a drill fails over; and *Failover
+Clustering*, for the witness. The AZ-120 path grows from 34 steps to 35, the topic after *Restore Testing &amp; DR
+Design* and before *Well-Architected*, and its blurb says the first 6 gaps are filled.
+
+**The queue.** AZ-120's seventh and last gap: operating SAP on Azure — Azure Monitor's VM insights and Azure Monitor for
+SAP solutions, starting and stopping SAP systems and managing virtual instances in Azure Center for SAP solutions, the
+SAP Landscape Management (LaMa) connector, and tuning SAP application servers, databases and archiving for performance
+and cost — read on Microsoft Learn first. This file is 3,961 lines after this record.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -3832,5 +3910,52 @@ page 45,663 bytes, so the 0.60 MiB left holds about 13 topics like it, and the p
 30 census queries, 0 of 30 -> 30 of 30 · census 1,986 of 2,008, 0 unexplained · dated claims 1,738 -> 1,771 · topics 1,705 -> 1,706
 word screen: 5 listed, none moved to the line; draft screen: 30 answered, 1 widened, fixed; census: 113 moved, 67 by one, 46 as screened
 search relaxation: sap reached 11 topics, past NARROW's 10, so 16 SAP queries no longer fall back to sap alone
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the hundred-and-ninety-second wave, and the older card a newer page corrected
+
+§196's queue: AZ-120's sixth gap. *Content ideas* §197 is the table.
+
+### Read first
+
+Forty-two pages on Microsoft Learn, fetched and read before the census queries were written: eighteen documentation
+pages — the SAP disaster recovery overview and its application guide, the multi-tier NetWeaver page, Site Recovery's
+support matrix, architecture page, tutorial, replication settings, drill tutorial and recovery plans page, the six Azure
+Backup pages on HANA and ASE, AzAcSnap's page and Azure NetApp Files' replication page — and twenty-four units of three
+training modules, on disaster recovery for SAP workloads, on backups and restores, and on Azure Backup for SAP
+workloads. The study guide and the HANA Premium SSD storage page were read again from earlier waves' copies.
+Thirty-three pages are cited; the units read and not cited are named in §197.
+
+### The order, kept
+
+The thirty queries were written before the draft, from the study guide's words and the pages', and measured a site
+without the topic, 0 of 30: sixteen zeros and fourteen that found other cards. The draft was scanned for the words
+earlier waves had to take out and for every query's own words, screened by the word screen and the draft screen, fixed,
+and spliced.
+
+### What the gates found
+
+The linter passed the splice on its first run, and the annotator added twenty-one expansions, among them *VMs* in the
+topic's own name, *RTO*, *RPO*, *iSCSI*, *CIFS* and *rsync*. The topic was written without *ID*, *ASR*, *FSMO* and *USN*
+in its visible text: *Microsoft Entra* stands without *ID*, *ASR* appears only inside the code name of a sample script,
+*operations master roles* stand for *FSMO*, and the safeguards a replicated domain controller trips are named without
+the rollback they guard against. *DR* is in the dictionary marked never to annotate, so the three queries that need it
+read it bare. The finding of the wave is a correction of an older card. The hundred-and-ninetieth wave's networking and
+storage topic said Site Recovery doesn't carry Performance Plus to a replica's disks, citing the HANA Premium SSD page
+of October 2025, faithfully; Site Recovery's own support matrix, updated November 2026, supports it with High Churn and
+keeps the setting through replication, test failover and failover. A census can't see that: both sentences answer their
+queries. Only reading the newer page for the next topic found it, so the card now names both pages, with an anchor for
+each, and the 2024 training modules' four other claims the 2026 pages overturn are recorded in §197 rather than
+repeated. `check_volatility.py` counted no new console candidate, and the count stays at the three recorded as false
+positives. The social card and the plan's measured-state rows were brought up to date before `make check` ran, and it
+passed. The topic, its links, its path step and the corrected sentence cost the page 53,973 bytes, so the 0.55 MiB left
+holds about 10 topics like it, and the page budget's estimate fell from ~90 to ~82.
+
+```
+2 commits · 1 topic, 7 cards · 48 anchors, 2 spans · AZ-120 path 34 -> 35 steps, 6 of 7 gaps filled
+30 census queries, 0 of 30 -> 30 of 30 · census 2,016 of 2,038, 0 unexplained · dated claims 1,771 -> 1,822 · topics 1,706 -> 1,707
+word screen: 8 listed, 1 reworded, none to the line; draft screen: 30 answered, 2 narrowed, 0 widened; census: 137 moved, 131 by one, 6 explained
+wave 190's Performance Plus sentence corrected against Site Recovery's support matrix, with a second anchor
 48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
