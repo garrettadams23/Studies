@@ -10937,6 +10937,350 @@ az storage blob generate-sas --account-name stprod01 --container-name backups \
             </div>
           </div>
 
+          <!-- ── TOPIC: SAP ON AZURE NETWORKING & STORAGE ───────────────────────────── -->
+          <div class="topic" data-reviewed="2026-12">
+            <div class="topic-header">
+              <span class="topic-icon">💽</span>
+              <span class="topic-name">SAP on Azure Networking &amp; Storage — No Appliance Between the Tiers, Accelerated Networking, Proximity Placement Groups, Disk Caching, Write Accelerator and NFS <span class="acro-exp">(Network File System)</span> Volumes</span>
+              <span class="topic-badge">Azure • SAP</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+
+              <div class="concept-card">
+                <div class="concept-label">The path between the tiers</div>
+                <div class="concept-title">SAP's Application Servers Reach the Database Directly: No Appliance in the Path, One Virtual Network, Separate Subnets</div>
+                <div class="concept-desc">
+                  AZ-120's network skills for SAP on Azure VMs <span class="acro-exp">(Virtual Machine)</span> run from the virtual network and its subnets through Accelerated
+                  Networking, proximity placement groups and the latency an SAP workload needs, to flow control, network
+                  security, endpoints for Azure Storage, DNS <span class="acro-exp">(Domain Name System)</span> and ExpressRoute. The site's Azure network topics hold the
+                  general parts; this card holds what SAP adds, and the rule that shapes the rest is that the path between
+                  the SAP application layer and the DBMS <span class="acro-exp">(Database Management System)</span> layer of a NetWeaver, Hybris or S/4HANA system must be direct. A
+                  <strong class="c-cyan">network virtual appliance</strong>, a firewall or anything else that forwards that
+                  traffic, isn't supported in it, for function and above all for performance: it can easily double the
+                  latency between the 2 partners, it can throttle throughput, and in some cases it has made Pacemaker
+                  clusters fail. The same ban covers the path from Pacemaker cluster nodes to their SBD devices and from VMs
+                  to a Windows Server Scale-Out File Server. Network security groups and application security groups are
+                  allowed on the path provided their rules let it stay direct, and that is where routing restrictions go,
+                  not into a firewall inside the guest OS <span class="acro-exp">(Operating System)</span>. The application and database VMs run in one virtual network, in
+                  separate subnets. Giving each tier its own virtual network without peering isn't supported; the planning
+                  guide calls any split across a virtual network boundary unsupported, and if it is done the 2 must be
+                  peered and the terabytes a day that pass between the tiers pay the peering transfer charge. An SAP system
+                  can't be split between on-premises and Azure either: its DBMS and all its application instances sit in the
+                  same place, and a production system in Azure is reached over a site-to-site VPN <span class="acro-exp">(Virtual Private Network)</span> or ExpressRoute. Private
+                  IP <span class="acro-exp">(Internet Protocol)</span> addresses are static and set on the NIC <span class="acro-exp">(Network Interface Card)</span> in Azure, never inside the guest OS, where the primary NIC
+                  stays on DHCP <span class="acro-exp">(Dynamic Host Configuration Protocol)</span> because Azure Backup relies on it; HANA needs static addresses because its configuration
+                  refers to them. A secondary IP on a NIC carries an SAP virtual host name. More NICs separate traffic into
+                  subnets with their own routes and rules but add no bandwidth, because every NIC shares the VM's limit, so
+                  Learn wants as few as possible, ideally 1, except for HANA scale-out, which needs a second vNIC for its
+                  internode network. Virtual IP addresses for clustered tiers come from the Standard load balancer; the
+                  Basic one shouldn't be used with any SAP architecture.
+                  <!-- fact: AZ-120 networking skills for SAP VMs: virtual networks and subnets, Accelerated Networking, proximity placement groups, latency requirements, flow control, network security, service and private endpoints for Azure Storage, Azure DNS, ExpressRoute; storage skills: choose a storage type, disk striping and simple volumes, security, data protection, caching for disks, Write Accelerator, encryption, volumes on Azure NetApp Files and on Azure Files | source: Microsoft Learn, "Study guide for Exam AZ-120: Planning and Administering Azure for SAP Workloads", updated 2026-02-22, fetched and read | checked: 2026-12 -->
+                  <!-- fact: network virtual appliances aren't supported between the SAP application layer and the DBMS layer of NetWeaver, Hybris or S/4HANA, for functionality and performance, the path must be direct, ASG and NSG rules allowed when they keep it direct; also not supported between Pacemaker nodes and SBD devices or VMs and Windows Server SOFS; they can double latency, restrict throughput and make Pacemaker clusters fail; tiers in virtual networks that aren't peered not supported, peered networks charged for transfer; routing restrictions by NSGs, not firewalls on the DBMS VMs; static IPs assigned on the virtual NICs, not in the guest OS, as Azure Backup relies on DHCP for the primary NIC | source: Microsoft Learn, "Considerations for Azure virtual machines DBMS deployment for SAP workload", updated 2026-02-17, fetched and read | checked: 2026-12 -->
+                  <!-- fact: segregating the SAP application layer and the DBMS layer into different Azure virtual networks isn't supported, if done they must be peered; a secondary IP on a NIC can carry an SAP virtual host name; adding vNICs doesn't increase bandwidth, all network interfaces share it, use as few as possible, optimally one, except HANA scale-out, which requires a secondary vNIC for the HANA internal network; the basic load balancer should not be used with any SAP architecture in Azure | source: Microsoft Learn, "Plan and implement an SAP deployment on Azure", updated 2023-05-30, fetched and read | checked: 2026-12 -->
+                  <!-- fact: per SAP Note 2015553 production SAP systems in Azure operate in virtual networks connected by site-to-site or ExpressRoute; running the SAP application server layer and the DBMS layer split between on-premises and Azure isn't supported, the DBMS and all SAP application instances of a system must be in the same location | source: Microsoft Learn training, "Examine networking support of Azure for SAP workloads", updated 2024-12-23, fetched and read | checked: 2026-12 -->
+                  <!-- fact: VMs running SAP HANA should use static IP addresses because some HANA configuration attributes reference IP addresses | source: Microsoft Learn, "SAP HANA infrastructure configurations and operations on Azure", updated 2024-09-16, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Design</th><th>Supported?</th></tr></thead>
+                    <tbody>
+                      <tr><td>A firewall or other network virtual appliance between the application servers and the database</td><td>No</td></tr>
+                      <tr><td>Network security group and application security group rules on that path</td><td>Yes, when the rules let the path stay direct</td></tr>
+                      <tr><td>Each tier in its own virtual network, without peering</td><td>No</td></tr>
+                      <tr><td>Each tier in its own virtual network, peered</td><td>Against the guidance; every byte between the tiers is charged</td></tr>
+                      <tr><td>Application servers on-premises and the database in Azure, or the reverse</td><td>No</td></tr>
+                      <tr><td>A static IP address typed into the guest OS</td><td>No: set it on the NIC in Azure</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Keep the path from application server to database direct, inside 1 virtual network, and filter it with network security groups.</strong> An appliance in that path costs latency on every one of thousands of queries a second.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Latency</div>
+                <div class="concept-title">Thousands of Small Queries a Second Make the Round Trip the Cost, and Accelerated Networking Takes the Host's Switch Out of It</div>
+                <div class="concept-desc">
+                  An SAP system runs its business logic in the application layer, which sends the database thousands or
+                  tens of thousands of queries a second. Most of those queries are simple and the database often answers 1 in
+                  500 microseconds or less, so the round trip across the network sets the pace of every business
+                  process. <strong class="c-cyan">SAP Note 1100926</strong>, SAP's FAQ <span class="acro-exp">(Frequently Asked Questions)</span> on network performance, classifies the
+                  latency, and Learn's training measures it from the application server with the ABAP report
+                  <code>/SSA/CAT</code>, <strong class="c-cyan">ABAPMeter</strong>. <strong class="c-cyan">Accelerated
+                  Networking</strong> enables single root I/O <span class="acro-exp">(Input/Output)</span> virtualization (SR-IOV): a packet that reaches the VM's NIC
+                  goes straight to the VM, and the policies the host's virtual switch would apply, network security groups
+                  among them, are applied in hardware, so latency, jitter and CPU <span class="acro-exp">(Central Processing Unit)</span> use all fall. The planning guide wants it
+                  on every NIC of every SAP VM that supports it, the application and database layers above all; new VMs get
+                  it by default, and the deployment checklist still says to confirm it. It can be enabled only on a VM that
+                  is stopped and deallocated, and it helps only the VMs that have it, so both ends of a conversation need it
+                  and it does little once traffic leaves the virtual network. It doesn't raise the VM's bandwidth
+                  limit, which counts all outbound traffic whatever the number of NICs. Most general-purpose and
+                  compute-optimized sizes with 2 or more vCPUs support it, or 4 or more on sizes with hyperthreading. Learn's
+                  training saw chatty ABAP code and large Payroll or IS-Utilities billing jobs run markedly faster once it was
+                  on, and a load-balanced cluster needs the Standard load balancer to benefit. The platform doesn't update
+                  the NIC drivers in the guest, Mellanox or the Microsoft Azure Network Adapter (MANA), so the kernel or
+                  driver is kept current by whoever runs the VM.
+                  <!-- fact: SAP applications are sensitive to network latency between the application tier and the database tier because the application layer issues queries at thousands or tens of thousands per second, often run on the database tier in 500 microseconds or less, so network time affects business process run time; SAP Note 1100926 FAQ network performance classifies the latency | source: Microsoft Learn, "Configuration options to minimize network latency with SAP applications", updated 2026-02-12, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Accelerated Networking enables SR-IOV, network traffic goes directly to the VM bypassing the host and virtual switch while policies such as NSGs are applied in hardware, reducing latency, jitter and CPU utilization; benefits apply only to the VM that enables it, best with at least 2 VMs in the same virtual network, minimal effect across virtual networks or on-premises; can be enabled only when the VM is stopped and deallocated; the platform doesn't update Mellanox or MANA drivers in the VM; most general-purpose and compute-optimized sizes with 2 or more vCPUs, 4 or more on sizes with hyperthreading | source: Microsoft Learn, "Azure Accelerated Networking overview", updated 2026-08-11, fetched and read | checked: 2026-12 -->
+                  <!-- fact: confirm accelerated networking is enabled on every VM that runs an SAP workload; it is enabled by default for new VMs, verify per the deployment checklist; use it on all supported VMs, especially the SAP application and DBMS layers; enabled on all network cards of all SAP VMs where technically possible | source: Microsoft Learn, "Plan and implement an SAP deployment on Azure", updated 2023-05-30, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the bandwidth limit is cumulative of all outbound traffic, unaffected by the number of network interfaces, and accelerated networking helps reach but doesn't change it; application server to database latency can be tested with ABAP report /SSA/CAT ABAPMeter; chatty ABAP code, large Payroll or IS-Utilities Billing jobs improved significantly after enabling accelerated networking; load balancing needs the Standard load balancer to take advantage of it | source: Microsoft Learn training, "Examine Azure Virtual Machine networking considerations", updated 2024-12-23, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Question</th><th>Answer</th></tr></thead>
+                    <tbody>
+                      <tr><td>Where does it apply?</td><td>Every NIC of every SAP VM that supports it, at both ends of the conversation</td></tr>
+                      <tr><td>When can it be switched on?</td><td>Only while the VM is stopped and deallocated; new VMs get it by default</td></tr>
+                      <tr><td>What does it change?</td><td>Packets skip the host's virtual switch; latency, jitter and CPU use fall</td></tr>
+                      <tr><td>What doesn't it change?</td><td>The VM's bandwidth limit, or latency once traffic leaves the virtual network</td></tr>
+                      <tr><td>How is latency measured?</td><td>ABAPMeter, report <code>/SSA/CAT</code>, from the application server; SAP Note 1100926 classifies it</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Turn Accelerated Networking on for every SAP VM that supports it and measure the round trip before reaching for placement.</strong> It removes the host from the path; it doesn't buy more bandwidth.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Proximity placement groups</div>
+                <div class="concept-title">A Proximity Placement Group Pins VMs Under 1 Network Spine, and Learn Now Uses It Sparingly</div>
+                <div class="concept-desc">
+                  A <strong class="c-cyan">proximity placement group</strong> is a logical construct bound to an Azure region
+                  and a resource group. The VM that is deployed into it before any other binds it to a
+                  <strong class="c-cyan">network spine</strong>, often a single datacenter, and every later VM that
+                  references it lands under the same spine. That is the lowest latency Azure offers and also the trap: not
+                  every VM type exists under every spine, so adding an M-series VM or resizing 1 can fail with an
+                  allocation error, and retiring hardware can push VMs elsewhere. The <strong class="c-cyan">intent
+                  option</strong> lists the VM sizes the group will hold, so Azure scopes it to a datacenter that hosts all
+                  of them or refuses to create it, though it doesn't check capacity. A resource group can hold several
+                  groups; a group is assigned to only 1 resource group. Learn's rules: use one only when a scenario needs it
+                  or the latency between application and DBMS layers is measurably too high, for a single SAP system rather
+                  than a landscape, with as few VM types and VMs in it as possible. In November 2021 the zonal guidance
+                  moved. Each zone gets its own group, scoped by deploying the VM for ASCS or SCS with a zone and the group, and
+                  the database VMs stay out of it, so they can be resized or moved to new families freely. Because a single
+                  VM can't name both a zone and an availability set, the group is also the glue for the application tier:
+                  create the group, deploy the <strong class="c-cyan">anchor VM</strong> for ASCS or SCS into a zone with it,
+                  create an availability set that references the group by its resource path, then deploy the application
+                  servers into that set and group, spread over fault domains under the anchor's spine. Their disks can still
+                  land in another zone. With availability sets alone, 1 group spans the availability sets for the database, for
+                  ASCS or SCS and for the application servers of 1 SAP system, scoped by the database VM. Learn's recommended route avoids the groups: a
+                  <strong class="c-cyan">flexible virtual machine scale set</strong> with a fault domain count of 1 (FD=1) in
+                  each zone, which spreads VMs over fault domains inside the zone without tying them to a spine; a
+                  nonproduction system can put every component in 1 zone that way. Moving an existing system from an
+                  availability set or a zone to such a scale set means re-creating its VMs and disks. A group is still
+                  needed for Azure NetApp Files application volume groups for SAP HANA, which the last card covers.
+                  <!-- fact: a proximity placement group binds to a region and resource group, the first VM scopes it to a network spine and later VMs follow; VM types aren't available under every spine, resizing can fail, decommissioning can move VMs; use only when necessary or when application to DBMS latency is too high, for one SAP system, with few VM types; the intent option lists VM sizes and creation fails if no datacenter hosts them, without capacity checks; one resource group can hold several groups, a group only one resource group; since November 2021 zonal guidance scopes a group per zone with the ASCS/SCS VM and leaves database VMs out; a VM can't reference both a zone and an availability set, so: create the group, deploy the anchor ASCS/SCS VM in a zone, create an availability set referencing the group, deploy application VMs into both; their disks may land in another zone; with availability sets alone one group per SAP system scoped by the database VM; flexible scale set with FD=1 per zone is the recommendation, non-production can run in one zone; groups may be needed for Azure NetApp Files application volume groups | source: Microsoft Learn, "Configuration options to minimize network latency with SAP applications", updated 2026-02-12, fetched and read | checked: 2026-12 -->
+                  <!-- fact: there is no direct way to migrate SAP workload deployed in availability sets or availability zones to flexible scale set with FD=1, the VM and disks must be re-created with zone constraints; deployment without proximity placement groups should be the default, which should be limited to systems and regions that need them for performance | source: Microsoft Learn, "Plan and implement an SAP deployment on Azure", updated 2023-05-30, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Deployment</th><th>Placement</th><th>What it costs</th></tr></thead>
+                    <tbody>
+                      <tr><td>Across 2 zones with a flexible scale set, FD=1, in each</td><td>No proximity placement group</td><td>Nothing pinned: Learn's recommended route</td></tr>
+                      <tr><td>Across 2 zones with availability sets for the application tier</td><td>1 group per zone, scoped by the ASCS or SCS anchor VM; database VMs outside</td><td>Application VMs tied to the anchor's spine; their disks may land in another zone</td></tr>
+                      <tr><td>Availability sets only, no zones</td><td>1 group per SAP system, scoped by the database VM</td><td>Every VM of the system under 1 spine; resizing can fail</td></tr>
+                      <tr><td>HANA on Azure NetApp Files with application volume groups</td><td>A group holding only the HANA VMs, with a pinned availability set</td><td>The system is tied to 1 datacenter</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Use a proximity placement group only when measured latency demands it, for 1 SAP system each.</strong> A flexible scale set with FD=1 per zone keeps the VMs close without pinning them.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Which storage for which volume</div>
+                <div class="concept-title">HANA's Data and Log Need 1 of 4 Certified Storage Types, the Shares Belong on Azure Files SSD <span class="acro-exp">(Solid State Drive)</span>, and Nothing Standard Runs Production</div>
+                <div class="concept-desc">
+                  Azure block storage keeps every disk in 3 copies on 3 storage nodes, called locally redundant storage
+                  (LRS), and LRS is the only resiliency supported for database data and redo log files. So no redundancy
+                  is built across disks inside the VM, and a copy in another zone or region is the database's job: SQL <span class="acro-exp">(Structured Query Language)</span>
+                  Server Always On, HANA System Replication, Db2 HADR or Oracle Data Guard, with the same storage type on
+                  every node of the pair for each volume. Managed disks are mandatory. SAP HANA is certified on 4 storage
+                  types, <strong class="c-cyan">Premium SSD, Premium SSD v2, Ultra Disk and Azure NetApp Files</strong>,
+                  and its /hana/data and /hana/log volumes must use them; the 2 may mix, block storage for one and NFS on
+                  Azure NetApp Files for the other. SAP's minimums for production are reads and writes of 250 MB/s with
+                  1 MB I/Os on /hana/log, and on /hana/data reads of 400 MB/s and writes of 250 MB/s with 16 MB and 64 MB
+                  I/Os. The file system on any of them must be 1 that SAP Note 2972496 lists. Standard HDD <span class="acro-exp">(Hard Disk Drive)</span> is for backups
+                  and little else, Standard SSD is restricted to nonproduction disks and is no longer supported for the
+                  global transport directory, and neither has an IOPS <span class="acro-exp">(Input/Output Operations Per Second)</span> SLA <span class="acro-exp">(Service Level Agreement)</span>. Premium SSD v2 and Ultra Disk can't be the OS
+                  disk and can't serve VMs deployed through availability sets. On the Esv3 and Edsv4 families, Premium SSD
+                  isn't supported under /hana/log at all; on the M-series it is, with Write Accelerator. Azure Files SSD
+                  holds no DBMS data or log. Storage in a colocated third-party datacenter, or from a software appliance on
+                  Azure VMs, isn't supported for database files, and the single-VM SLA is highest when every disk is
+                  Premium SSD v1 or v2 or Ultra Disk. Traffic to Azure NetApp Files or Azure Files counts against the VM's
+                  network bandwidth, not its storage bandwidth, while every disk counts against the VM's storage IOPS and
+                  throughput limits, which a stripe of Premium SSDs or Ultra Disks can easily exceed.
+                  <!-- fact: block storage keeps three copies, LRS, no redundancy layer across disks needed; LRS the only supported resiliency for database data and redo log; with DBMS replication active and replica use the same storage types; managed disks required; matrix: OS disk Premium recommended, Standard SSD non-prod, Premium SSD v2, Ultra Disk, Azure NetApp Files and Azure Files not possible; HANA log on Esv3/Edsv4 not supported on Premium Storage, recommended on Premium SSD v2, Ultra Disk, Azure NetApp Files; HANA log on M/Mv2 Premium with Write Accelerator; Azure Files SSD highly recommended for transport directory and sapmnt, not supported for DBMS; Standard SSD no longer supported for the transport directory; Standard HDD only for backups; Premium SSD v2 and Ultra Disk not with availability sets; Azure NetApp Files and Azure Files traffic uses network, not storage, bandwidth; VM IOPS and throughput limits easily exceeded | source: Microsoft Learn, "Azure Storage types for SAP workload", updated 2026-07-09, fetched and read | checked: 2026-12 -->
+                  <!-- fact: SAP HANA certified Azure storage types are Premium SSD, Premium SSD v2, Ultra Disk and Azure NetApp Files, mandatory for /hana/data and /hana/log; combining certified block storage and Azure NetApp Files NFS between the 2 volumes is supported; file systems must be supported per SAP Note 2972496; SAP minimums: /hana/log read/write 250 MB/sec with 1 MB I/O, /hana/data read 400 MB/sec and write 250 MB/sec with 16 MB and 64 MB I/O; with HANA System Replication each replica uses the same storage type for data and for log | source: Microsoft Learn, "SAP HANA Azure virtual machine storage configurations", updated 2026-02-02, fetched and read | checked: 2026-12 -->
+                  <!-- fact: third-party colocated storage and storage from software appliances on Azure VMs aren't supported for SAP DBMS data and log files, only native Azure storage; to maximize the single VM SLA all disks must be Premium Storage v1 or v2 or Ultra Disk; Azure Files isn't supported for DBMS data or redo log files | source: Microsoft Learn, "Considerations for Azure virtual machines DBMS deployment for SAP workload", updated 2026-02-17, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Volume</th><th>Recommended</th><th>Not supported</th></tr></thead>
+                    <tbody>
+                      <tr><td>OS disk</td><td>Premium SSD; Standard SSD only for nonproduction</td><td>Premium SSD v2, Ultra Disk, Azure NetApp Files, Azure Files</td></tr>
+                      <tr><td>/hana/data</td><td>Premium SSD, Premium SSD v2, Ultra Disk, Azure NetApp Files</td><td>Standard HDD and SSD, Azure Files</td></tr>
+                      <tr><td>/hana/log on the M-series</td><td>Premium SSD with Write Accelerator, Premium SSD v2, Ultra Disk, Azure NetApp Files</td><td>Standard HDD and SSD, Azure Files</td></tr>
+                      <tr><td>/hana/log on Esv3 and Edsv4</td><td>Premium SSD v2, Ultra Disk, Azure NetApp Files</td><td>Premium SSD, Standard HDD and SSD, Azure Files</td></tr>
+                      <tr><td>/hana/shared</td><td>Any of the 4 certified types, or Azure Files</td><td>Standard HDD and SSD</td></tr>
+                      <tr><td>sapmnt and the global transport directory</td><td>Azure Files SSD above all; Premium SSD, v2, Ultra Disk, Azure NetApp Files</td><td>Standard HDD; Standard SSD for the transport directory</td></tr>
+                      <tr><td>Data and log of other databases</td><td>Premium SSD, v2, Ultra Disk; Azure NetApp Files for some Oracle, Db2, SAP ASE and SQL Server 2022 SMB <span class="acro-exp">(Server Message Block)</span> setups</td><td>Standard HDD, Azure Files</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Choose storage per volume, not per VM.</strong> A certified type under HANA's data and log, Azure Files SSD for the shares, and LRS everywhere with the database replicating itself.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Caching and Write Accelerator</div>
+                <div class="concept-title">Read Caching for Data, None for the Log, and Write Accelerator Only Where an M-Series Log Sits on Premium SSD</div>
+                <div class="concept-desc">
+                  Host caching is a setting of Premium SSD v1 disks: None, Read, Read/Write, and on M-series VMs
+                  <strong class="c-cyan">None + Write Accelerator</strong> or Read + Write Accelerator. Premium SSD v2, Ultra
+                  Disk and Azure NetApp Files offer no caching at all. The DBMS guide's reasoning is the I/O pattern: data
+                  files are mostly read, log files are almost only written, in I/Os from 4 kilobytes to 1 MB or more, and
+                  every write must persist. So data disks get Read caching, log disks get None, and Read/Write caching is
+                  never used for database files. HANA keeps its data in memory and reads its data files mostly at restart,
+                  load or backup, so /hana/data gets None or Read, /hana/log None, with Write Accelerator on the M-series,
+                  /hana/shared Read, and the OS disk keeps the default Azure set; on some newer M(b)v3 sizes read caching on
+                  Premium SSD v1 can lower IOPS and throughput. <strong class="c-cyan">Write Accelerator</strong> is a disk
+                  capability of M-series VMs on Premium SSD managed disks that cuts write latency, and it goes on
+                  transaction or redo log volumes, not data volumes. For HANA on the M-series with Premium SSD it is
+                  mandatory on /hana/log, because SAP certified those VMs only with it. The disk's caching must be None or
+                  ReadOnly, and only writes of 64 KiB or less take the accelerated path, so bulk loads and full log buffers
+                  may not. Each size has a cap on Write Accelerator disks and on their IOPS, shared across the VM: 16 disks
+                  and 20,000 IOPS on M416ms_v2, 8 and 10,000 on M208s_v2, 4 and 5,000 on M32ts, 1 and 1,250 on M8ms.
+                  Switching it on for a single existing disk means stopping the database using it; for a volume striped
+                  over several disks, the VM is shut down and every disk of the stripe is switched in its own step; on the
+                  OS disk it restarts the VM and SAP doesn't need it there. PowerShell takes a <code>-WriteAccelerator</code>
+                  switch on <code>Add-AzVMDataDisk</code> and <code>Set-AzVMDataDisk</code>, and Azure CLI <span class="acro-exp">(Command Line Interface)</span> takes
+                  <code>az vm update --write-accelerator 1=true</code> for the disk at LUN <span class="acro-exp">(Logical Unit Number)</span> 1. Premium SSDs of 512 GiB or
+                  less can also burst for up to 30 minutes on accrued credits, and Performance Plus, chosen when a P30 or
+                  larger disk is created, raises its provisioned IOPS and throughput, though Site Recovery doesn't carry it
+                  to the replica's disks.
+                  <!-- fact: for Premium Storage v1 the caching options are None, Read, Read/write, None + Write Accelerator and Read + Write Accelerator, the last 2 only for M-Series; read caching for data files and no caching for log files; Write Accelerator only for log disks on M-Series; no caching options for Premium Storage v2, Ultra Disk and Azure NetApp Files; data files mostly read, log files mostly written with I/Os from 4 KB to 1 MB or more, all writes persisted | source: Microsoft Learn, "Considerations for Azure virtual machines DBMS deployment for SAP workload", updated 2026-02-17, fetched and read | checked: 2026-12 -->
+                  <!-- fact: HANA caching on Premium SSD: /hana/data none or read caching, /hana/log none with Write Accelerator for M-Series, Mv2 and Mv3 shown in the portal as None + Write Accelerator, /hana/shared read caching, OS disk default; on some M(b)v3 types read cached Premium SSD v1 can give lower IOPS and throughput; Write Accelerator for /hana/log is mandatory with premium storage on M-series because SAP HANA certification of M-Series is exclusively with it; Write Accelerator works only with managed disks; bursting for disks up to 512 GiB limited to 30 minutes; Performance Plus at creation of P30 and larger increases provisioned IOPS and throughput and isn't replicated by Azure Site Recovery | source: Microsoft Learn, "SAP HANA Azure virtual machine Premium SSD storage configurations", updated 2025-10-31, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Write Accelerator is a disk capability for M-series VMs on Premium SSD managed disks, for transaction log or redo log volumes and not data volumes; enabling on the OS disk reboots the VM and shouldn't be necessary for SAP; enabling on an existing single disk requires shutting down the workload using it, on a striped volume the VM is shut down and all disks enabled in separate steps; caching must be None or ReadOnly; only I/O of 64 KiB or less takes the accelerated path; limits per VM shared by all Write Accelerator disks: M416ms_v2 16 disks 20000 IOPS, M208s_v2 8 disks 10000, M32ts 4 disks 5000, M8ms 1 disk 1250; PowerShell -WriteAccelerator switch on Add-AzVMDataDisk and Set-AzVMDataDisk; az vm update with write-accelerator LUN=true | source: Microsoft Learn, "Enable Write Accelerator", updated 2026-09-21, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Disk on Premium SSD v1</th><th>Host caching</th></tr></thead>
+                    <tbody>
+                      <tr><td>Data files of SQL Server, Oracle, Db2 or SAP ASE</td><td>Read</td></tr>
+                      <tr><td>/hana/data</td><td>None or Read</td></tr>
+                      <tr><td>Transaction or redo log, /hana/log</td><td>None; None + Write Accelerator on the M-series, where HANA requires it</td></tr>
+                      <tr><td>/hana/shared</td><td>Read</td></tr>
+                      <tr><td>OS disk</td><td>The default Azure sets</td></tr>
+                      <tr><td>Any database file</td><td>Never Read/Write</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Cache reads of data, never cache the log, and on an M-series VM with Premium SSD put Write Accelerator on the log disks only.</strong> Premium SSD v2 and Ultra Disk meet HANA's log latency with no cache at all.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Striping or a simple volume</div>
+                <div class="concept-title">Striping Adds Up the IOPS of Small Premium SSDs; Disks Priced by Performance Rarely Need It</div>
+                <div class="concept-desc">
+                  Premium SSD v1 sells performance in size brackets, and not linearly: a disk of 513 to 1,024 GiB has 1
+                  price and 1 set of limits, and IOPS and throughput per GiB fall as disks grow. So a stripe of small disks
+                  buys more for less. Learn's examples: 2 P15 disks striped give 250 MiB/s with 512 GiB, where a single disk
+                  with that throughput is a 2 TiB P40, and 4 striped P10 disks give 400 MiB/s with 512 GiB, where a single
+                  disk of at least 500 MiB/s is an 8 TiB P60. The rules: no redundancy inside the VM, so RAID-0 only, since
+                  Azure holds 3 copies of every disk itself; disks of 1 size in a stripe, and on Premium SSD v2 or Ultra Disk the same
+                  capacity, IOPS and throughput too; Windows Storage Spaces on Windows, and on Linux only LVM <span class="acro-exp">(Logical Volume Manager)</span> and MDADM are
+                  supported. HANA's stripe sizes are 256 kilobytes for /hana/data and 64 kilobytes for /hana/log, in separate
+                  volume groups for data, log and shared rather than the root volume group. NFS and SMB shares can't be
+                  striped. <strong class="c-cyan">Ultra Disk</strong> sets capacity from 4 GiB to 65,536 GiB, IOPS from 100 to
+                  160,000 and throughput from 300 to 2,000 MB/s on each disk, with at least 2 IOPS per GiB, and changes
+                  them without stopping the VM, so it doesn't need a stripe. <strong class="c-cyan">Premium SSD v2</strong>
+                  bills the exact capacity, includes 3,000 IOPS and 125 MB/s with every disk, charges for more separately,
+                  allows 4 such adjustments in 24 hours, and has no caching and no bursting; a single disk tops out at
+                  1,200 MB/s and 80,000 IOPS. Learn leaves the choice to the customer: a simple volume with paid-up performance, or
+                  several smaller disks striped to collect the included baseline, which a large VM may need anyway past
+                  1,200 MB/s. Starting sizes for both are /hana/data at 1.2 × the VM's memory, /hana/log at 0.5 × memory,
+                  or 500 GiB above 1 TiB of memory, and /hana/shared at 1 × memory, or 1 TiB above that. Since HANA 2.0
+                  SPS03, <strong class="c-cyan">HANA data volume partitioning</strong> lets the indexserver stripe its own
+                  I/O across data files on several disks or NFS volumes, with no volume manager to extend; SAP Notes 2400005
+                  and 2700123 cover it. Keep the /hana/data volume's throughput under the VM's limit, or savepoint writes can
+                  starve the log writes behind them.
+                  <!-- fact: Premium storage capabilities come in size ranges, a disk of 513 GiB to 1,024 GiB shares capabilities and cost, IOPS and throughput per GiB aren't linear; striping 2 P15 disks gives 250 MiB/sec and 512 GiB where a single disk needs a P40 with 2 TiB; striping 4 P10 disks gives 400 MiB/sec with 512 GiB where a single disk of at least 500 MiB/sec needs a P60 with 8 TiB; no in-VM redundancy; disks of a stripe set the same size, on Premium SSD v2 and Ultra Disk the same capacity, IOPS and throughput; Ultra Disk doesn't require striping; NFS or SMB shared volumes can't be striped | source: Microsoft Learn, "Azure Storage types for SAP workload", updated 2026-07-09, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Windows Storage Spaces for stripe sets; on Linux only MDADM and LVM are supported for software RAID; Azure keeps three images so no redundancy when striping | source: Microsoft Learn, "Considerations for Azure virtual machines DBMS deployment for SAP workload", updated 2026-02-17, fetched and read | checked: 2026-12 -->
+                  <!-- fact: stripe sizes 256 KB for /hana/data and 64 KB for /hana/log; /data, /log and /shared not in a default or root volume group, individual volume groups recommended; HANA data volume partitioning since SAP HANA 2.0 SPS03 stripes I/O across multiple data files on different disks or NFS shares, SAP Notes 2400005 and 2700123; stay below the VM throughput with /hana/data so savepoint writes don't interfere with redo log writes | source: Microsoft Learn, "SAP HANA Azure virtual machine storage configurations", updated 2026-02-02, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Premium SSD v2 bills the exact capacity, every disk includes 3,000 IOPS and 125 MB/sec, extra IOPS and throughput are charged separately and can be changed four times in a 24 hour window, no caching options and no bursting; single disk ceiling 1,200 MB/sec and 80,000 IOPS; single disk or striped multiple disks left to the customer; /hana/data 1.2 x VM memory, /hana/log 0.5 x VM memory or 500 GiB if the VM has more than 1 TiB, /hana/shared 1 x VM memory or 1 TiB | source: Microsoft Learn, "SAP HANA Azure virtual machine Premium SSD v2 storage configurations", updated 2025-11-04, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Ultra Disk size 4 GiB to 65,536 GiB, IOPS 100 to 160,000, throughput 300 MB/sec to 2,000 MB/sec, minimum of 2 IOPS per GB capacity, IOPS and throughput adapt without shutting down the VM; no need for LVM or MDADM to reach IOPS and throughput | source: Microsoft Learn, "SAP HANA Azure virtual machine Ultra Disk storage configurations", updated 2025-11-04, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Storage</th><th>How performance is bought</th><th>Stripe it?</th></tr></thead>
+                    <tbody>
+                      <tr><td>Premium SSD v1</td><td>By disk size, in brackets</td><td>Yes: smaller disks striped cost less for the same IOPS and throughput</td></tr>
+                      <tr><td>Premium SSD v2</td><td>3,000 IOPS and 125 MB/s with every disk, more paid per disk</td><td>Optional: to collect the included baseline, or past 1,200 MB/s</td></tr>
+                      <tr><td>Ultra Disk</td><td>Capacity, IOPS and throughput set per disk</td><td>No: a simple volume per HANA volume</td></tr>
+                      <tr><td>Azure NetApp Files, Azure Files</td><td>By volume size and service level, or set per volume</td><td>Can't be striped; HANA data volume partitioning spreads I/O across volumes</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Stripe Premium SSD v1 to buy performance with small disks; give Ultra Disk a simple volume.</strong> RAID-0 is the only level, because Azure keeps 3 copies of every disk.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">NFS and SMB volumes</div>
+                <div class="concept-title">Azure NetApp Files Holds HANA's Data and Log over NFS 4.1; Azure Files SSD Holds sapmnt, Transports and Interfaces</div>
+                <div class="concept-desc">
+                  <strong class="c-cyan">Azure NetApp Files</strong> is an Azure-native file service certified for SAP HANA,
+                  built from a NetApp account, capacity pools and volumes. A pool starts at 1 TiB, grows in 1 TiB steps and
+                  has 1 of 3 service levels. With automatic QoS <span class="acro-exp">(Quality of Service)</span> a volume's throughput follows its size and level, 64 MiB/s
+                  per TiB at Premium and 128 at Ultra; a <strong class="c-cyan">manual QoS capacity pool</strong> sets each
+                  volume's throughput apart from its size. Learn's example: a 39 TiB data volume needing 500 MiB/s and a 1
+                  TiB log volume needing 2,000 MiB/s fit a 40 TiB Premium pool with manual QoS, 2,560 MiB/s in all, where
+                  sizing for throughput alone would take a 16 TiB Ultra pool and waste 15 TiB. NFS 4.1 is mandatory for
+                  /hana/data and /hana/log; NFSv3 is allowed only for /hana/shared. The VMs reach the volumes inside 1 virtual
+                  network, or across a peering in the same region, with a subnet delegated to Azure NetApp Files, a /25 for
+                  SAP, and the latency from database server to volume is measured and kept under 1 millisecond.
+                  <span class="volatile" data-checked="2026-12">Zonal volume placement, in public preview, puts the volumes in
+                  the VMs' availability zone</span>, which is enough for that in most regions; an
+                  <strong class="c-cyan">application volume group for SAP HANA</strong> goes further, placing data and log
+                  volumes on separate controllers close to the VMs, through a proximity placement group holding only the
+                  HANA VMs and an availability set pinned to hardware at Microsoft's hand, so it is for the systems that
+                  need the lowest latency; <span class="volatile" data-checked="2026-12">its Extension 1, in preview, adds
+                  zone placement without the pinning</span>. A single Linux session reaches 1.2 to 1.4 GB/s on a volume
+                  whatever its size; the <strong class="c-cyan">nconnect</strong> mount option starts several sessions, and
+                  HANA data volume partitioning spreads the load across volumes. The UID <span class="acro-exp">(User Identifier)</span> of the sidadm user and the GID <span class="acro-exp">(Group Identifier)</span> of
+                  sapsys on the VM must match the volume's configuration, or mounted files show the wrong permissions.
+                  Volumes resize online without unmounting or stopping HANA, the SLA is 99.99%, AzAcSnap takes
+                  application-consistent snapshots of /hana/data, and HANA scale-out with a standby node is possible only
+                  on Azure NetApp Files. <strong class="c-cyan">Azure Files SSD</strong> serves SMB 3.0 and NFS 4.1 shares
+                  for sapmnt, the global transport directory, /hana/shared and file interfaces, never DBMS files. A share
+                  starts at 100 GiB and its IOPS and throughput grow strictly with capacity. Learn wants a private endpoint,
+                  so NFS clients move to a healthy zone after a zone failure without a remount; zone-redundant storage when
+                  VMs span zones, as it keeps a copy in each zone; a separate sapmnt share per SAP system; no interfaces on
+                  the sapmnt or transport shares; and no more than 5 SAP systems per storage account, production apart
+                  from the rest. It has no cross-region replication, and its metadata latency is higher than Azure NetApp
+                  Files', so test an interface share that sees millions of files. SMB needs SWPM 1.0 SP32 or SWPM 2.0 SP09
+                  or later, with the SAP users given Storage File Data SMB Share Elevated Contributor on sapmnt.
+                  <!-- fact: Azure NetApp Files is a first-party file storage service certified for SAP HANA with NetApp accounts, capacity pools and volumes; capacity pools start at 1 TiB and grow in 1 TiB increments; three service levels; manual QoS allocates throughput independently of volume size; example of a 39 TiB data volume at 500 MiB/s and a 1 TiB log volume at 2000 MiB/s in a 40 TiB Premium manual QoS pool at 64 MiB/s per TiB, 2560 MiB/s, against a 16 TiB Ultra pool at 128 MiB/s per TiB wasting 15 TiB; resiliency LRS and GRS with cross-region and cross-zone replication; application consistent snapshots with AzAcSnap; traffic to NFS volumes uses the VM network bandwidth | source: Microsoft Learn, "Azure Storage types for SAP workload", updated 2026-07-09, fetched and read | checked: 2026-12 -->
+                  <!-- fact: NFS v4.1 mandatory for /hana/data and /hana/log on Azure NetApp Files, NFS v3 not supported for them, allowed for /hana/shared; VMs in the same or a peered virtual network in the same region; delegated subnet, /25 recommended; latency to the volume measured below 1 millisecond; zonal volume placement sufficient in most cases, in public preview; application volume groups place data and log on different controllers with a proximity placement group of the HANA VMs and an availability set pinned on request to Microsoft, tying the deployment to one datacenter; single session throughput plateaus at 1.2 to 1.4 GB/s; nconnect opens several sessions; sidadm User ID and sapsys Group ID must match or permissions display wrong; volumes resize without unmounting or stopping HANA; SLA 99.99%; scale-out with standby node only on Azure NetApp Files | source: Microsoft Learn, "NFS v4.1 volumes on Azure NetApp Files for SAP HANA", updated 2026-01-13, fetched and read | checked: 2026-12 -->
+                  <!-- fact: application volume group for SAP HANA Extension 1 is in preview and offers availability zone volume placement without availability set pinning, and Standard network features | source: Microsoft Learn training, "Deploy the first application volume group for SAP HANA", updated 2026-07-18, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Azure Files supported for SAP sapmnt, the transport directory, /hana/shared for scale-out and file interfaces, not for DBMS; minimum share 100 GiB; separate sapmnt share per SAP system; don't use sapmnt or saptrans for interfaces; no more than five SAP systems per storage account; don't mix production and nonproduction shares in one account; use a private endpoint so NFS sessions redirect to a healthy zone after a zonal failure without remounting; ZRS when VMs span availability zones; no automatic cross-region replication; SWPM 1.0 SP32 or SWPM 2.0 SP09 or higher for SMB; SAP users need Storage File Data SMB Share Elevated Contributor | source: Microsoft Learn, "Using Azure Files SSD NFS and SMB for SAP workload", updated 2026-03-12, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th></th><th>Azure NetApp Files</th><th>Azure Files SSD</th></tr></thead>
+                    <tbody>
+                      <tr><td>HANA data and log</td><td>Yes, over NFS 4.1</td><td>No</td></tr>
+                      <tr><td>Protocols</td><td>NFSv3, NFS 4.1, SMB</td><td>SMB 3.0, NFS 4.1</td></tr>
+                      <tr><td>Performance</td><td>Pool service level and volume size, or manual QoS</td><td>Strictly with share capacity, from 100 GiB</td></tr>
+                      <tr><td>Resiliency</td><td>LRS; cross-zone and cross-region replication</td><td>LRS or ZRS <span class="acro-exp">(Zone-Redundant Storage)</span>; no cross-region replication</td></tr>
+                      <tr><td>Placement</td><td>Delegated /25 subnet; zonal placement or an application volume group</td><td>Private endpoint into the virtual network</td></tr>
+                      <tr><td>For</td><td>/hana/data, /hana/log, /hana/shared, sapmnt, transports</td><td>sapmnt, transports, /hana/shared, interfaces</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Put HANA's data and log on Azure NetApp Files with NFS 4.1 in the VMs' zone, and the SAP shares on Azure Files SSD behind a private endpoint.</strong> Both spend the VM's network bandwidth, not its storage bandwidth.</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
           <!-- ── TOPIC: AZURE MONITOR & KQL ───────────────────────────────── -->
           <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
