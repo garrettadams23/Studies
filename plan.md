@@ -3066,6 +3066,86 @@ AB-900 bullet names; and *External Collaboration*, since no bullet names guests.
 beside its domain names, and Entra's Enterprise applications as the list of a tenant's service principals, read on
 Microsoft Learn first. This file is 4,184 lines after this record.
 
+## 200. What shipped — the hundred-and-ninety-fifth wave, the tenant's own switches
+
+Recorded below as *Session — the hundred-and-ninety-fifth wave, and a default the site had backwards*. §199's queue:
+AB-900's first gap, as a new `m365` topic placed after *M365 Tenant Anatomy* and before *Licensing Without Tears*: *Org
+Settings &amp; Enterprise Applications — Tenant-Wide Switches in the Microsoft 365 and Entra Admin Centers*, under the
+*M365 • Foundations* badge. Its eight cards follow the gap's two pages, the Microsoft 365 admin center's Org settings
+tab by tab and Entra's Enterprise applications, leaving the two objects behind an app and consent to *App Registrations,
+Service Principals &amp; Consent*, which holds them, the release model to *Running Copilot*, and the reset itself to
+*Self-Service Password Reset &amp; Password Protection*.
+
+| Card | What it says | Read on |
+|---|---|---|
+| Three tabs | Settings ▸ Org settings, through Show all, in a dated span; the Services, Security &amp; privacy and Organization profile tabs; the option hidden from an admin without a suitable role; entries that are doorways to another console, self-service password reset among them; and the entries that reach every user with no scope, idle session timeout, the reports' privacy setting and the Copilot Chat footer | *Set the password expiration policy for your organization* |
+| Services | Groups guest access on by default, its two switches, and SharePoint's and Teams' own guest settings; external calendar sharing before anonymous sharing through an email invitation, at three levels of detail, each user still choosing; new Cloud PCs on Windows 11 and Standard User, existing ones untouched; every usage report concealing user, group and site names until a Global Administrator clears it, Power BI and the Teams admin center following, and the change audited | *Manage guest access in Microsoft 365 groups*; *Share Microsoft 365 calendars with people outside your organization*; the organization information page; *Microsoft 365 admin center usage reports overview* |
+| Security &amp; privacy | Passwords that never expire by default, the recommended choice, and Microsoft's guidance against expiry for cloud-only accounts; a User Administrator's 14 to 730 days; cloud-only accounts only, per managed domain, a domain added later keeping the default until the policy is re-enabled; no expiry notifications, and Outlook-only users caught days late; the last password refused by Entra, unmodifiably; idle session timeout for web apps only, organization-wide, per browser and across every tab, three roles to see it and a Global Administrator to activate it, Outlook on the web's and SharePoint's own settings overridden, the users it never signs out, Entra ID P1 or P2 and app enforced restrictions to spare managed devices, and third-party cookies; self-service password reset as a doorway to Entra's Password reset page, All or Selected, not on trials, and P1 or P2 for on-premises Active Directory | *Set the password expiration policy for your organization*; *Password policy recommendations for Microsoft 365 passwords*; *Idle session timeout for Microsoft 365*; *Let users reset their own passwords* |
+| Customer Lockbox | The Customer Lockbox access approver role and Require approval for all data access requests, at a path in a dated span; a support engineer's request, a Microsoft support manager's approval, and the organization's approver at Support ▸ Customer Lockbox Requests or with Set-AccessToCustomerDataRequest; 12 hours before an unanswered request expires; access revoked when the requested duration ends; engineer actions in the audit log; emails that never carry sign-in links | *Microsoft Purview Customer Lockbox* |
+| Baseline Security Mode | Settings once PowerShell-only, on every plan; 46 settings in four groups, Authentication 21, Applications 12, Files 6 and Room devices 7, in a dated span; workload administrators managing only their own; an impact report per setting, zero impact before switching on, and critical dependencies planned first; examples from each group, Exchange Web Services' build and hybrid prerequisites among them, and Publisher, which Learn says leaves Microsoft 365 from October 2026 | *Baseline security mode settings* |
+| Organization profile | A default theme and four group themes, five Microsoft 365 groups each and no security or distribution groups, the default for a user in two; Global Administrators to edit and Global Readers to read; the General, Logos, Copilot Chat and Colors pages, logos over HTTPS with anonymous access or an upload under 10 kilobytes for the default theme, and a 4.5:1 contrast warning that doesn't block a save; the Copilot Chat footer, off by default, one logo for all users; custom tiles with a 60×60 image and 24 hours to appear; release preferences, commercial clouds unable to enroll anyone new in Targeted release since November 2026 and Targeted release retiring in January 2027, in a dated span; the organization's name, sold-to address and country/region under Billing ▸ Billing accounts, a form and support for the name, and no way to move the country/region | *Customize the Microsoft 365 theme for your organization*; *Add custom tiles to the app launcher*; *Set up the Standard or Targeted release options for Microsoft 365*; the organization information page |
+| Enterprise applications | App registrations' application objects against Enterprise applications' service principals, with permissions, consent and sign-ins; Entra ID ▸ Enterprise apps ▸ All applications, in a dated span, for at least a Cloud Application Administrator or the principal's owner; the Application Type filter's five values, Agent ID (Preview) among them; the application, managed identity and legacy service principal; Object ID against Application ID; a deleted application object taking its home-tenant principal with it, and a restore that doesn't bring the principal back | *Application and service principal objects in Microsoft Entra ID*; *Quickstart: View enterprise applications*; *Properties of an enterprise application* |
+| Three switches and Activation status | Enabled for users to sign in?, whose No stops tokens and application permissions alike; Assignment required?, the protocols it governs, every user and invited external users when it is No, and Global Administrators signing in regardless; Visible to users?, My Apps and the app launcher only; access without assignment by default, and two owners per app; Activation status reading Deactivated for three causes it doesn't tell apart, Microsoft's beyond the tenant's reach; user consent's default, and Microsoft's advice to narrow it to verified publishers | *Properties of an enterprise application*; *What is application management in Microsoft Entra ID?*; *Configure how users consent to applications* |
+
+**Nineteen pages fetched, eighteen cited.** Nineteen documentation pages were fetched in this wave, and AB-900's study
+guide was read again from the copy the last wave fetched. 21 anchors in the topic cite 18 pages, each by its ms.date:
+three pages twice, the password expiration page, the organization information page and *Properties of an enterprise
+application*, and the other fifteen once; a twenty-second anchor, in *Break-Glass Accounts*, cites the password
+expiration page again. The page read and not cited is *Overview of the Microsoft 365 admin center*, whose one step on
+this ground, Targeted release at Organization profile ▸ Release preferences, the release options page dates more
+recently. The password recommendations page was cited after the draft screen, when the record's reading of it found it
+held the reason for the card's verdict, and the census was run again: nothing moved. The oldest anchor date is
+*Application and service principal objects in Microsoft Entra ID*, October 2024.
+
+**What the site had wrong, and where Learn disagrees with itself.** *Break-Glass Accounts*' test table said many tenants
+expire passwords by default. Learn's password expiration page, March 2026, says passwords never expire for an
+organization by default and calls never the recommended setting; the row now says that, says a tenant that set an
+expiration policy expires the account too, and carries an anchor. The admin center's overview page, February 2026, still
+sends an admin to Organization profile ▸ Release preferences to turn on Targeted release; the release options page,
+November 2026, says commercial clouds can no longer enroll anyone new in Targeted release from November 2026, that the
+page is how government clouds manage it, and that Targeted release retires in January 2027, and the topic follows the
+newer page in a dated span. Baseline Security Mode's page, updated in November 2026, still says Publisher won't be
+included in Microsoft 365 starting in October 2026, so the topic gives that date as Learn's rather than in its own
+tense. 5 claims sit in dated spans: the paths to Org settings, Customer Lockbox and Enterprise applications, Baseline
+Security Mode's settings counts, and the Targeted release change.
+
+**What the two screens found.** The hazard scan found *updates* twice, which holds *dates*; *unchanged*, which holds
+*changed*; *owner* seven times; and *work* once, in the name of the Break-Glass topic the card links to. Both *updates*
+became *which release track it follows*, *unchanged* became *stays as it was*, and *a second owner somewhere else*
+became *finished in a second console*; the other owners stayed, as the Billing account owner role, group owners and a
+service principal's owners, and so did the linked topic's name. The topic was written without *time*, *first*, *long*
+and *works*: the calendar's detail levels are *free/busy only* and *free/busy with subject and location*, and a Global
+Administrator activates idle session timeout *initially*. The scan found every query's words in the draft. The word
+screen listed five queries holding every word: *what is a hash* and *nobody owns this service*, recorded as wide; *what
+is a service principal* at 51, which the topic takes to 52; and two of this wave's own, *custom themes* at 181 and
+*change organization name* at 97. The draft screen answered 34 of the 36, narrowed *create server audit to url* from 8
+cards to 6, keeping its card, and widened nothing. The two it could not answer are a property of the search rather than
+the card: each phrase sits in this topic alone, and a lone exact hit escalates unless the card's slug names the query,
+so the all-words stage answers with 182 and 98 cards. Both are recorded in `query_probe.mjs` as wide and inherent, the
+wanted card in each set, because the only fix is a second card saying the phrase, and writing one for that reason is the
+keyword stuffing the census's kind 3 forbids.
+
+**What the census after the build found.** 2,088 of 2,110, 0 unexplained, the 36 answered or recorded. 86 counts moved,
+78 by exactly one. Three differed from the draft screen, all through the break-glass correction, which the screen never
+saw: *passwords never expire by default* answered at 2 cards rather than 27, since the corrected row says the phrase and
+two exact hits stop the widening, and *password expiration policy* and *group expiration auto renew* each rose by two,
+the second card in each the Break-Glass topic, whose row now names an expiration policy. Each kept its card. The topic,
+its links and its path step cost the page 37,921 bytes, a little under three fifths of the last content wave's 63,987,
+for the same eight cards, with 21 anchors to its 46.
+
+**Links and the path.** Nine links both ways: *M365 Tenant Anatomy*, for the consoles the tabs hand off to; *App
+Registrations, Service Principals &amp; Consent*, for the two objects and consent; *Self-Service Password Reset &amp;
+Password Protection*, for the reset itself; *External Collaboration*, for guests past the groups switch; *Reporting
+&amp; Usage Analytics*, for the names the reports conceal; *Running Copilot*, for the release model; *Agents in
+Microsoft 365*, for agent identities; *Entra ID — Sign-In &amp; Conditional Access Troubleshooting*, for the app that
+refuses one person; and *Break-Glass Accounts*, for the password policy that expires one. The AB-900 path grows from 32
+steps to 33, the topic after *M365 Tenant Anatomy* as its third step, and its blurb says the first of six gaps is
+filled.
+
+**The queue.** AB-900's second gap: how Copilot reaches data, grounding through Microsoft Graph and the semantic index,
+and how controls in Microsoft 365, Purview and Defender each protect against what it could surface. The guide's bullets
+are read again, then Learn, before any census query. This file is 4,312 lines after this record.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -4180,5 +4260,53 @@ by one topic, to ~71, from the path alone.
 ```
 2 commits · 1 path, 32 steps · 6 gaps named · paths 137 -> 138, steps 2,955 -> 2,987 · topics 1,708
 census 2,052 of 2,074, 0 unexplained
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the hundred-and-ninety-fifth wave, and a default the site had backwards
+
+§199's queue: AB-900's first gap. *Content ideas* §200 is the table.
+
+### Read first
+
+Nineteen pages on Microsoft Learn, fetched and read before the census queries were written: twelve on the Microsoft 365
+admin center, its overview, the password expiration policy and Microsoft's password recommendations, idle session
+timeout, self-service password reset, guest access in groups, external calendar sharing, usage reports, custom themes,
+custom tiles, release options, and the organization information page that also holds the Cloud PC defaults; Baseline
+Security Mode's settings; Purview's Customer Lockbox; and five on Entra, application and service principal objects,
+application management, viewing enterprise applications, an enterprise application's properties, and user consent.
+AB-900's study guide was read again from the last wave's copy. Eighteen pages are cited, and the one read and not cited
+is named in §200.
+
+### The order, kept
+
+The thirty-six queries were written before the draft, from the study guide's words and the pages', and measured a site
+without the topic, 0 of 36: nine zeros and twenty-seven that found other cards. The draft was scanned for the words
+earlier waves had to take out and for every query's own words, screened by the word screen and the draft screen, fixed,
+and spliced. One anchor came after the screens, and the census ran again on the page that held it.
+
+### What the gates found
+
+The linter passed the splice, its warnings at their recorded ceilings, and the annotator added nine expansions, among
+them *SSO*, *SAML*, *OAuth* and *REST*. The topic was written without *CA*, which `m365` reads as a Certificate
+Authority, so Conditional Access is spelled out; without *KB*, the default theme's upload limit being *10 kilobytes*;
+and without *OS*, *EWS* and *RPS*: the operating system and Exchange Web Services go by their names, and Baseline
+Security Mode's setting on the legacy Relying Party Suite protocol isn't named. The finding of the wave is in another
+topic. *Break-Glass Accounts* told its reader that many tenants expire passwords by default, and Learn's page says the
+default is the opposite; only reading that page for this topic's card found it, because no census query asks what a
+default is. The row was corrected with an anchor. Its anchor as first written said *admin center*, which
+`check_volatility.py` counted as a fourth console candidate in a topic with no dated span, and the reworded anchor took
+the count back to the three recorded as false positives. `check_renames.py` then stopped `make check` on *Office 365* in
+the Calendar row, which paraphrased the setting's own label, and the row now says Microsoft 365, as the renames registry
+asks. Two of the 36 queries are recorded as wide rather than answered: a lone exact phrase in one card escalates to all
+the words, and only another card saying the phrase would stop it. The social card and the plan's measured-state rows
+were brought up to date before `make check` ran. The topic, its links and its path step cost the page 37,921 bytes, so
+the 0.44 MiB left holds about 12 topics like it, and the page budget's estimate fell from ~71 to ~66.
+
+```
+2 commits · 1 topic, 8 cards · 21 anchors, 5 spans, 1 anchor in sec · AB-900 path 32 -> 33 steps, 1 of 6 gaps filled
+36 census queries, 0 of 36 -> 34 answered, 2 recorded wide · census 2,088 of 2,110, 0 unexplained · dated claims 1,872 -> 1,899 · topics 1,708 -> 1,709
+word screen: 5 listed, 2 of them the wave's own; draft screen: 34 answered, 1 narrowed, 0 widened; census: 86 moved, 78 by one, 3 from the break-glass fix
+Break-Glass Accounts said many tenants expire passwords by default; Learn says they never expire by default, and the row now says so
 48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
