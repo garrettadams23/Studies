@@ -11154,10 +11154,12 @@ az storage blob generate-sas --account-name stprod01 --container-name backups \
                   switch on <code>Add-AzVMDataDisk</code> and <code>Set-AzVMDataDisk</code>, and Azure CLI <span class="acro-exp">(Command Line Interface)</span> takes
                   <code>az vm update --write-accelerator 1=true</code> for the disk at LUN <span class="acro-exp">(Logical Unit Number)</span> 1. Premium SSDs of 512 GiB or
                   less can also burst for up to 30 minutes on accrued credits, and Performance Plus, chosen when a P30 or
-                  larger disk is created, raises its provisioned IOPS and throughput, though Site Recovery doesn't carry it
-                  to the replica's disks.
+                  larger disk is created, raises its provisioned IOPS and throughput. Learn's HANA storage page says Site
+                  Recovery doesn't carry it to the replica's disks, but Site Recovery's support matrix, revised later,
+                  supports it with High Churn and keeps the setting through replication and failover.
                   <!-- fact: for Premium Storage v1 the caching options are None, Read, Read/write, None + Write Accelerator and Read + Write Accelerator, the last 2 only for M-Series; read caching for data files and no caching for log files; Write Accelerator only for log disks on M-Series; no caching options for Premium Storage v2, Ultra Disk and Azure NetApp Files; data files mostly read, log files mostly written with I/Os from 4 KB to 1 MB or more, all writes persisted | source: Microsoft Learn, "Considerations for Azure virtual machines DBMS deployment for SAP workload", updated 2026-02-17, fetched and read | checked: 2026-12 -->
                   <!-- fact: HANA caching on Premium SSD: /hana/data none or read caching, /hana/log none with Write Accelerator for M-Series, Mv2 and Mv3 shown in the portal as None + Write Accelerator, /hana/shared read caching, OS disk default; on some M(b)v3 types read cached Premium SSD v1 can give lower IOPS and throughput; Write Accelerator for /hana/log is mandatory with premium storage on M-series because SAP HANA certification of M-Series is exclusively with it; Write Accelerator works only with managed disks; bursting for disks up to 512 GiB limited to 30 minutes; Performance Plus at creation of P30 and larger increases provisioned IOPS and throughput and isn't replicated by Azure Site Recovery | source: Microsoft Learn, "SAP HANA Azure virtual machine Premium SSD storage configurations", updated 2025-10-31, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Performance Plus supported for Azure VM disaster recovery, requires High Churn, setting preserved for replication, test failover and failover | source: Microsoft Learn, "Support matrix for Azure VM disaster recovery between Azure regions", updated 2026-11-23, fetched and read | checked: 2026-12 -->
                   <!-- fact: Write Accelerator is a disk capability for M-series VMs on Premium SSD managed disks, for transaction log or redo log volumes and not data volumes; enabling on the OS disk reboots the VM and shouldn't be necessary for SAP; enabling on an existing single disk requires shutting down the workload using it, on a striped volume the VM is shut down and all disks enabled in separate steps; caching must be None or ReadOnly; only I/O of 64 KiB or less takes the accelerated path; limits per VM shared by all Write Accelerator disks: M416ms_v2 16 disks 20000 IOPS, M208s_v2 8 disks 10000, M32ts 4 disks 5000, M8ms 1 disk 1250; PowerShell -WriteAccelerator switch on Add-AzVMDataDisk and Set-AzVMDataDisk; az vm update with write-accelerator LUN=true | source: Microsoft Learn, "Enable Write Accelerator", updated 2026-09-21, fetched and read | checked: 2026-12 -->
                 </div>
                 <div class="dw">
@@ -11638,6 +11640,414 @@ az storage blob generate-sas --account-name stprod01 --container-name backups \
                     </tbody>
                   </table>
                   <div class="concept-desc verdict"><strong class="c-amber">Let the database replicate itself, put shared files on zone-redundant Azure storage, and keep Autostart for application servers outside any cluster.</strong> A VM restart is a convenience, not an availability design.</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- ── TOPIC: SAP ON AZURE DISASTER RECOVERY & BACKUP ───────────────────────────── -->
+          <div class="topic" data-reviewed="2026-12">
+            <div class="topic-header">
+              <span class="topic-icon">🌍</span>
+              <span class="topic-name">SAP on Azure Disaster Recovery &amp; Backup — Site Recovery Replicates the VMs <span class="acro-exp">(Virtual Machine)</span>, the Database Replicates Itself, Backint and Snapshot Backups, and a Tested Failover</span>
+              <span class="topic-badge">Azure • SAP</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+
+              <div class="concept-card">
+                <div class="concept-label">Strategy and regions</div>
+                <div class="concept-title">Disaster Recovery Is Decided Tier by Tier, and the Recovery Region Has to Offer Every Service and VM Size the Primary Uses</div>
+                <div class="concept-desc">
+                  AZ-120's disaster recovery skills cover an Azure Site Recovery strategy for an SAP infrastructure, a
+                  design with regional considerations, the network configuration for disaster recovery, a backup
+                  strategy that meets the SLA <span class="acro-exp">(Service Level Agreement)</span>, policies for backups and snapshots, configuring and validating them,
+                  backup and restore, and testing disaster recovery. High availability keeps a system running through a
+                  failure inside a region, with availability sets, zones or flexible scale sets; disaster recovery is the
+                  documented process that brings it back after a region-wide disaster. Its targets come from the
+                  business: the RTO <span class="acro-exp">(Recovery Time Objective)</span>, the outage the application can afford, and the RPO <span class="acro-exp">(Recovery Point Objective)</span>, the committed data it can
+                  afford to lose. Every replication technique has its own RPO, so the
+                  design adds them up tier by tier.
+                  <br><br>
+                  Zones can mimic an on-premises metro design, but zone-to-zone recovery may fall short when a disaster
+                  covers a wider area, and business or regulatory rules can set a distance between the 2 sites that
+                  zones don't give. A second region solves that and costs latency, which raises the RPO of anything replicated
+                  asynchronously. Azure pairs most regions with a partner in the same country or group of countries, Brazil South
+                  being the exception, and a pair brings caveats for SAP: not every service replicates across it, the pair isn't
+                  symmetrical, so Azure NetApp Files or the M-series VMs of the primary may be missing in the partner,
+                  geo-redundant storage replicates only standard storage, which isn't fit for SAP databases or data
+                  disks, and Azure Backup copies its backups only to the paired region. Whatever region is chosen, check
+                  that it offers the VM families, storage services and zones the primary uses, and that the subscription
+                  meant for recovery holds enough quota for each VM family. Learn sketches 2 patterns: production in the
+                  primary region and nonproduction in the recovery region, ready to give way, or everything in the
+                  primary with the recovery region used only after a failover.
+                  <br><br>
+                  Each tier gets its own method. The SAP Web Dispatcher, central services and application servers hold
+                  no business data, so Site Recovery replicates their VMs; Learn's training also describes the simpler
+                  route for application servers, VMs built in the recovery region and kept shut down, with every kernel
+                  patch and profile edit repeated on them. The database is replicated by the database. Shared files are
+                  replicated by whatever suits their storage type. And SAP rarely runs alone: Active Directory, DNS <span class="acro-exp">(Domain Name System)</span>
+                  and the interfaces to other systems belong in the plan, with Active Directory and DNS running before
+                  the SAP systems start in the recovery region.
+                  <!-- fact: AZ-120 skills: design and implement an Azure Site Recovery strategy for an SAP infrastructure, design a disaster recovery solution with regional considerations, specify network configurations for disaster recovery, design a backup strategy to meet SLA requirements, implement policies for backups and snapshots, configure and validate snapshots and backups for SAP workloads, perform backup and restore, test disaster recovery | source: Microsoft Learn, "Study guide for Exam AZ-120: Planning and Administering Azure for SAP Workloads", updated 2026-02-22, fetched and read | checked: 2026-12 -->
+                  <!-- fact: HA within a region via availability set, availability zones or flexible scale set; DR policies, tools and procedures after a geographically widespread disaster; RTO the time an application can be down, RPO the transactional data acceptable to lose; each replication technique provides a different RPO; zone-to-zone DR might fall short of resilience requirements for widespread disaster; distance between regions raises latency and RPO; each region paired within the same geography except Brazil South; not all services offer cross-regional replication, paired regions might not be symmetrical, Azure NetApp Files and M-Series might not be available; GRS only for standard storage, not suitable for SAP DBMS or virtual data disks; Azure Backup replicates backups only between paired regions; check VM SKU availability in the DR region; DR subscription needs enough quota per VM family; business or regulatory compliance requirements could specify a distance requirement between a primary and DR site; production in primary with nonproduction in DR region, or all in primary with DR used only on failover | source: Microsoft Learn, "Disaster recovery overview and infrastructure guidelines for SAP workload", updated 2025-04-29, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Web Dispatcher, central services and application servers replicated with Azure Site Recovery, the database with the replication offered by the database, shared storage per storage type; AD and DNS must function before recovering SAP and non-SAP systems | source: Microsoft Learn, "Disaster recovery guidelines for SAP application", updated 2026-01-05, fetched and read | checked: 2026-12 -->
+                  <!-- fact: application servers don't contain business data; a simple strategy creates application servers in the secondary region and shuts them down, applying configuration changes and kernel updates there too; Azure Site Recovery recommended for automatic replication of application servers | source: Microsoft Learn training, "Explore disaster recovery of SAP workloads", updated 2024-12-23, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Tier</th><th>Recovery method</th><th>Watch for</th></tr></thead>
+                    <tbody>
+                      <tr><td>Web Dispatcher, application servers</td><td>Site Recovery replicates the VMs</td><td>Load balancers aren't replicated</td></tr>
+                      <tr><td>Central services</td><td>Site Recovery, plus the shares replicated their own way</td><td>The cluster needs rebuilding after failover</td></tr>
+                      <tr><td>Database</td><td>The DBMS <span class="acro-exp">(Database Management System)</span>'s own replication, asynchronous across regions</td><td>Site Recovery doesn't guarantee a consistent database</td></tr>
+                      <tr><td>Active Directory and DNS</td><td>Directory replication to domain controllers in the recovery region</td><td>They have to be running before SAP starts</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Write the RPO and RTO down before choosing a method, and check the recovery region for the VM sizes, storage services and quota the primary depends on.</strong> A pair of regions is a convenience, not a guarantee that both offer the same things.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">The database</div>
+                <div class="concept-title">The Database Crosses Regions on Its Own Replication, Asynchronously, Because Site Recovery Can't Promise a Consistent Database</div>
+                <div class="concept-desc">
+                  Learn doesn't recommend Site Recovery for SAP databases: it doesn't guarantee database consistency and
+                  it has a limit on data churn. Each DBMS has its own answer instead: HANA System Replication for HANA,
+                  Oracle Data Guard with Far Sync, high availability disaster recovery (HADR) for Db2, Always On for
+                  SQL <span class="acro-exp">(Structured Query Language)</span> Server, ASE's HADR with Always On, and a standby database for MaxDB. Where the RTO and RPO allow
+                  it, backup and restore is the cheapest method, at the cost of a far higher RTO. The failover to the
+                  recovery region is normally a decision someone makes by hand, because an asynchronous copy implies
+                  some data loss.
+                  <br><br>
+                  HANA chains its replicas. In what SAP calls a multi-tier system replication configuration, the primary
+                  replicates synchronously to a secondary in the same region, for an RPO of 0 there, and the secondary
+                  replicates asynchronously to a tertiary in the recovery region. Since HANA 2.0 SPS3, multi-target
+                  system replication lets the primary feed both, so the recovery site keeps receiving while the
+                  in-region secondary is down for maintenance. The operation mode, delta_datashipping or logreplay, must be
+                  the same on every tier, so a chain with an RPO of 0 in its local tier runs logreplay throughout. A
+                  common saving runs a test system on the recovery VM as well. Then the data can't be preloaded, the replica's memory is shared, and delta_datashipping without preload
+                  needs far less memory than logreplay, whose need without preload isn't predictable and reaches 50% of
+                  the primary's memory in extreme cases. A smaller VM in the recovery region, resized after a failover,
+                  is acceptable when the failover is a manual, multi-step move anyway.
+                  <br><br>
+                  Oracle Data Guard fails over automatically only with Fast-Start Failover, in which an observer process
+                  triggers the failover; without it the failover is manual. SQL Server can stretch an Always On
+                  availability group across regions, or use log shipping. And when a Site Recovery plan fails the
+                  application over, a pre-action script can fail the availability group over before the application
+                  VMs start: the published sample is <code>ASR-SQL-FailoverAG</code>.
+                  <!-- fact: use of Azure Site Recovery for databases isn't recommended as it doesn't guarantee DB consistency and has data churn limitation; SAP HANA with HSR, Oracle Data Guard (FarSync), IBM DB2 HADR, Microsoft SQL Always On, SAP ASE HADR Always On, SAP MaxDB standby database; backup and restore for cost optimized DR with higher RTO | source: Microsoft Learn, "Disaster recovery guidelines for SAP application", updated 2026-01-05, fetched and read | checked: 2026-12 -->
+                  <!-- fact: DBMS mechanisms such as SQL Server Always On availability group or HANA System Replication support multi-tier asynchronous replication to a node in a separate Azure region in addition to a local 2-node synchronous HA setup; failover to the DR node is typically manual since it implies possible data loss | source: Microsoft Learn training, "Explore disaster recovery of SAP workloads", updated 2024-12-23, fetched and read | checked: 2026-12 -->
+                  <!-- fact: SAP HANA multi-tier system replication; multi-target system replication with HANA 2.0 SPS3, the DR site isn't impacted when the secondary HA site is down for maintenance; operation modes between tiers must be homogeneous, logreplay the only reasonable mode for a multi-tier configuration with RPO 0; data can't be preloaded when the secondary VM runs a test system | source: Microsoft Learn training, "Combine availability within one region and across regions", updated 2024-12-23, fetched and read | checked: 2026-12 -->
+                  <!-- fact: sharing the DR target with a QA system; delta_datashipping and logreplay operation modes; delta_datashipping might require drastically less memory without preload than logreplay; logreplay memory without preload isn't deterministic, in extreme cases 50% of the primary instance memory; asynchronous mode can't provide RPO 0; size the secondary VM smaller and resize at failover since failover is manual | source: Microsoft Learn training, "Explore simple availability between two Azure regions", updated 2024-12-23, fetched and read | checked: 2026-12 -->
+                  <!-- fact: SQL Server Always On availability group across Azure regions or log shipping for DR; Oracle Data Guard automatic failover requires Fast-Start Failover with the observer, otherwise manual failover only | source: Microsoft Learn training, "Explore site recovery", updated 2024-12-23, fetched and read | checked: 2026-12 -->
+                  <!-- fact: pre-action script on Group 1 fails over the SQL Server availability group, ASR-SQL-FailoverAG from the published sample scripts | source: Microsoft Learn, "Set up disaster recovery for a multi-tier SAP NetWeaver app deployment", updated 2025-08-19, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>DBMS</th><th>Replication to the recovery region</th></tr></thead>
+                    <tbody>
+                      <tr><td>SAP HANA</td><td>HANA System Replication, asynchronous to a tertiary, one operation mode on every tier</td></tr>
+                      <tr><td>Oracle</td><td>Data Guard with Far Sync; Fast-Start Failover and its observer for an automatic failover</td></tr>
+                      <tr><td>IBM Db2</td><td>HADR</td></tr>
+                      <tr><td>SQL Server</td><td>An Always On availability group across regions, or log shipping</td></tr>
+                      <tr><td>SAP ASE</td><td>ASE HADR with Always On</td></tr>
+                      <tr><td>SAP MaxDB</td><td>A standby database</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Replicate the database with its own tools, asynchronously to the recovery region, and leave the decision to fail over to a person.</strong> A tertiary that runs a test system saves a VM and gives up preloaded data.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Site Recovery</div>
+                <div class="concept-title">Site Recovery Replicates Through a Cache Account in the Source Region, Makes a Crash-Consistent Point Every 5 Minutes, and Leaves Some Settings Behind</div>
+                <div class="concept-desc">
+                  Site Recovery protects SAP NetWeaver tiers between Azure regions, and from VMware, Hyper-V and physical
+                  servers into Azure. Its Recovery Services vault goes in any region except the source, and Learn
+                  recommends the target region. Disk writes go to a cache storage account in the source region, are sent
+                  to replica managed disks in the target, and become recovery points: crash-consistent every 5 minutes, a
+                  frequency that can't be altered, and app-consistent only at the frequency the replication policy sets,
+                  which should stay below the retention. Learn's current architecture page gives the default policy a
+                  retention of 1 day and app-consistent snapshots disabled; the 2024 training module still quotes 4
+                  hours as the default app-consistent snapshot frequency. Machines that must recover to the same point,
+                  such as the tiers of one SAP system, share a replication group for multi-VM consistency: at most 16
+                  VMs, talking to each other over port 20004, which Linux VMs must open by hand, and the consistency
+                  costs CPU <span class="acro-exp">(Central Processing Unit)</span>.
+                  The availability type chosen for a target, single instance, set or zone, can't be altered once
+                  replication runs, and VMs in a flexible scale set with a fault domain count of 1 are protected through
+                  PowerShell only.
+                  <br><br>
+                  Some settings don't travel. Extensions aren't replicated, so any VM extension the system relies on is
+                  installed again after failover. Load balancers and a cluster's cloud witness aren't replicated either.
+                  Write Accelerator must be disabled before replication is enabled, and re-enabled by hand after
+                  failover, only on a supported M-series VM with Premium SSD <span class="acro-exp">(Solid State Drive)</span> v1. Storage Spaces Direct, Scale-Out File
+                  Server and SIOS DataKeeper's passive node get crash-consistent points only. Other limits have moved,
+                  and older pages haven't followed. Site Recovery's support matrix now takes Ultra Disk and Premium SSD
+                  v2 sources with High Churn, onto Premium SSD v1 replicas, carries accelerated networking where the
+                  source has it, places VMs in proximity placement groups, and keeps the Performance
+                  Plus setting through replication and failover. The 2024 training still says Ultra Disk and that
+                  network setting aren't supported, and the HANA storage page says Performance Plus isn't
+                  replicated. Normal
+                  churn allows 54 MB/s per VM; eligible High Churn configurations reach 500 MB/s per VM and 250 MB/s per
+                  disk.
+                  <br><br>
+                  Replication doesn't reserve hardware. Capacity reservation, which Site Recovery integrates with,
+                  holds VM capacity in the recovery region or zone without a term commitment, where reserved instances
+                  ask for 1 or 3 years. The VMs need outbound access to the cache account's storage, to the Microsoft Entra
+                  sign-in endpoint, to <code>*.hypervrecoverymanager.windowsazure.com</code> and to Service Bus, and
+                  an authenticating proxy isn't supported. 3 built-in roles divide the duties: Site Recovery Contributor
+                  manages replication, Site Recovery Operator runs failover and failback, and Site Recovery Reader
+                  watches.
+                  <!-- fact: Site Recovery protects SAP NetWeaver applications Azure to Azure, VMware or physical to Azure and Hyper-V to Azure; Site Recovery doesn't replicate the cloud witness, deploy it in the DR region; Site Recovery supports only crash-consistent replication of VMs using Storage Spaces Direct and the passive node of SIOS DataKeeper | source: Microsoft Learn, "Set up disaster recovery for a multi-tier SAP NetWeaver app deployment", updated 2025-08-19, fetched and read | checked: 2026-12 -->
+                  <!-- fact: cache storage account in the source region; crash-consistent recovery points every five minutes, can't be modified; default replication policy recovery point retention one day and app-consistent snapshot frequency zero hours (disabled); app-consistent frequency should be less than the retention; replication group for multi-VM consistency, which impacts performance; port 20004 between VMs in a replication group, opened manually on Linux; availability type can't be updated after replication starts | source: Microsoft Learn, "Azure to Azure disaster recovery architecture", updated 2026-09-11, fetched and read | checked: 2026-12 -->
+                  <!-- fact: default app-consistent snapshot frequency 4 hours; maximum 16 VMs in a replication group, multi-VM consistency CPU intensive; outbound URLs blob storage, login.microsoftonline.com, *.hypervrecoverymanager.windowsazure.com, *.servicebus.windows.net; authentication proxy not supported; Site Recovery Contributor, Operator and Reader roles | source: Microsoft Learn training, "Set up disaster recovery for a multi-tier SAP NetWeaver app deployment (in Azure)", updated 2024-12-23, fetched and read | checked: 2026-12 -->
+                  <!-- fact: extensions aren't replicated to the failover VM; proximity placement groups supported; Storage Spaces Direct and Scale-Out File Server crash-consistent only; Write Accelerator-enabled disks not supported during protection, disable before enabling replication, re-enable manually after failover only on a supported M-series VM with Premium SSD v1; Ultra Disks and Premium SSD v2 supported, require High Churn, replica Premium SSD v1; Performance Plus supported, requires High Churn, setting preserved for replication, test failover and failover; accelerated networking supported on the recovery VM only if enabled on the source; Normal Churn up to 54 MB/s per VM, eligible High Churn up to 500 MB/s per VM and 250 MB/s per disk; authenticated proxy not supported | source: Microsoft Learn, "Support matrix for Azure VM disaster recovery between Azure regions", updated 2026-11-23, fetched and read | checked: 2026-12 -->
+                  <!-- fact: create a Recovery Services vault in any region except the source region | source: Microsoft Learn, "Tutorial to set up Azure VM disaster recovery", updated 2026-09-17, fetched and read | checked: 2026-12 -->
+                  <!-- fact: for cross-regional disaster recovery the source location should differ from the vault's location; keep the target location the same as the Recovery Services vault | source: Microsoft Learn, "Configure replication for Azure VMs", updated 2026-09-11, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Performance Plus at creation of P30 and larger increases provisioned IOPS and throughput and isn't replicated by Azure Site Recovery | source: Microsoft Learn, "SAP HANA Azure virtual machine Premium SSD storage configurations", updated 2025-10-31, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Performance Plus supported for Azure VM disaster recovery, requires High Churn, setting preserved for replication, test failover and failover | source: Microsoft Learn, "Support matrix for Azure VM disaster recovery between Azure regions", updated 2026-11-23, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Azure Site Recovery doesn't support ultra disks | source: Microsoft Learn training, "Explore disaster recovery of SAP workloads", updated 2024-12-23, fetched and read | checked: 2026-12 -->
+                  <!-- fact: ASR doesn't yet support the replication of the Accelerated Network configuration setting | source: Microsoft Learn training, "Explore site recovery", updated 2024-12-23, fetched and read | checked: 2026-12 -->
+                  <!-- fact: flexible scale set with FD=1 needs PowerShell to set up Azure Site Recovery; Site Recovery doesn't guarantee VM SKU capacity, on-demand capacity reservation integrates with it and reserves capacity in a region or zone for any duration without commitment; reserved instances need a 1-year or 3-year term | source: Microsoft Learn, "Disaster recovery overview and infrastructure guidelines for SAP workload", updated 2025-04-29, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Setting</th><th>Value</th><th>Note</th></tr></thead>
+                    <tbody>
+                      <tr><td>Crash-consistent recovery points</td><td>Every 5 minutes</td><td>Fixed</td></tr>
+                      <tr><td>Default recovery point retention</td><td>1 day</td><td>Longer retention costs storage</td></tr>
+                      <tr><td>Default app-consistent snapshot frequency</td><td>Disabled</td><td>Set it below the retention</td></tr>
+                      <tr><td>Replication group</td><td>Up to 16 VMs, port 20004</td><td>Shared recovery points, CPU cost</td></tr>
+                      <tr><td>Write Accelerator</td><td>Off while protected</td><td>Re-enable after failover on M-series</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Replicate the application tier with Site Recovery, put each SAP system's VMs in one replication group, and list what has to be rebuilt after failover: extensions, load balancers, the witness, Write Accelerator.</strong> Reserve capacity where a refused VM size would stop the recovery.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Rebuilt on the other side</div>
+                <div class="concept-title">A Cluster Fails Over as VMs, Not as a Cluster: the Network, Load Balancer, Fencing, Witness and Shares Wait Ready in the Recovery Region</div>
+                <div class="concept-desc">
+                  The recovery region, the DR region in Learn's disaster recovery guides, gets its own network before any
+                  outage. Learn advises at least 1 ExpressRoute circuit from on-premises to the primary region and
+                  another to the DR region, with a site-to-site VPN <span class="acro-exp">(Virtual Private Network)</span> as a backup path. A virtual network spans the zones of one region but not 2 regions,
+                  so the recovery region has its own VNet and subnets, peered with the primary's for traffic between
+                  them, its own firewall and its own Application Gateway for incoming web traffic. The SAP systems are adapted
+                  to it after failover: DNS records, firewall rules, bindings and connections, which recovery plan
+                  scripts can automate. A static IP <span class="acro-exp">(Internet Protocol)</span> address is set in the VM's Site Recovery network settings.
+                  <br><br>
+                  A cluster arrives as a set of VMs. Site Recovery doesn't replicate Azure's internal load balancer, so a
+                  separate one is created in the recovery region, before the failover with an empty backend pool, and
+                  the VMs are added afterward; a sample post-action script, <code>ASR-AddSingleLoadBalancer</code>,
+                  attaches one. Pacemaker's configuration lives in local files that replicate with the VMs, yet won't
+                  run as it is after failover. Learn recommends the same fencing mechanism in both regions, and each
+                  is rebuilt its own way: an SBD device on iSCSI <span class="acro-exp">(Internet Small Computer Systems Interface)</span> target servers means replicating the target servers with Site Recovery and discovering
+                  the iSCSI disk again; the Azure fence agent means enabling a managed identity on the DR VMs,
+                  assigning the custom role and updating the fence agent resource; an SBD device on an Azure shared
+                  disk means a new shared disk in the recovery region, attached after failover. On Windows, a failover
+                  cluster isn't usable as it is either, and a cloud witness needs its own storage account in the DR
+                  region, after which the quorum settings take that account's name and access key.
+                  <br><br>
+                  The shares, <code>/sapmnt</code> above all, travel separately, because Site Recovery copies managed disks,
+                  not NFS <span class="acro-exp">(Network File System)</span> or SMB <span class="acro-exp">(Server Message Block)</span> shares. NFS on
+                  Azure Files is copied with a custom script such as rsync <span class="acro-exp">(Remote Sync)</span>, SMB on Azure Files with Robocopy, and NFS or
+                  SMB on Azure NetApp Files with its cross-region replication, which is asynchronous, runs only between
+                  supported region pairs, bills per GiB replicated and can land on a cheaper service level. Azure NetApp
+                  Files also offers cross-zone replication in every zone-enabled region where it runs, and the 2 kinds
+                  can protect the same source volume. Learn's disaster recovery overview, last revised in April 2025, still calls Azure
+                  NetApp Files not zone aware; its replication page offers cross-zone replication. Learn's training
+                  adds 2 other designs: a 3-node geo-cluster with the Linux High Availability Extension, or a
+                  multi-site failover cluster on Windows.
+                  <!-- fact: at least 1 ExpressRoute circuit from on-premises to the primary region and another to the DR region; site-to-site VPN as a backup of ExpressRoute; virtual networks and subnets span zones in a region, separate VNets in the DR region; virtual network peering between the regions; a separate Application Gateway accepts incoming HTTPS traffic in the DR region after failover; networking components like the virtual network and firewall created separately in the DR region, adapt to networking changes like DNS update and firewall; NFS on Azure Files custom script such as rsync, NFS and SMB on Azure NetApp Files cross-region replication, SMB on Azure Files Robocopy; Azure NetApp Files isn't zone aware yet, cross-region replication only in fixed region pairs, not across zones | source: Microsoft Learn, "Disaster recovery overview and infrastructure guidelines for SAP workload", updated 2025-04-29, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Azure Site Recovery doesn't replicate the load balancer, create a separate internal load balancer on the DR site beforehand with an empty backend pool and add VMs after failover; Pacemaker configuration in local files replicated but won't work out of the box; SBD on iSCSI target server: replicate the target server with Site Recovery and discover the iSCSI disk again; Azure fence agent: enable managed identities on DR VMs, assign custom roles, update the fence agent resource; SBD on Azure shared disk: configure a new shared disk in the DR region and attach after failover; same fencing mechanism in both regions recommended; cloud witness needs a separate storage account in the DR region, quorum updated with the new account name and access keys; WSFC doesn't work out of the box | source: Microsoft Learn, "Disaster recovery guidelines for SAP application", updated 2026-01-05, fetched and read | checked: 2026-12 -->
+                  <!-- fact: static IP address set in network settings; post-action script ASR-AddSingleLoadBalancer attaches a load balancer; scripts update the DNS entry and change bindings and connections | source: Microsoft Learn, "Set up disaster recovery for a multi-tier SAP NetWeaver app deployment", updated 2025-08-19, fetched and read | checked: 2026-12 -->
+                  <!-- fact: cross-zone replication available in all availability zone-enabled regions that support Azure NetApp Files; cross-region replication asynchronous, must use supported regional pairs, paid per amount of data replicated with no setup charge, destination volume can use a less expensive tier; cross-zone-region replication on the same source volume | source: Microsoft Learn, "Understand Azure NetApp Files replication", updated 2025-12-09, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the only content to sync from central services is /sapmnt; alternative three-node geo-cluster with a High Availability Extension for Linux VMs or a multi-site failover cluster for Windows VMs | source: Microsoft Learn training, "Explore disaster recovery of SAP workloads", updated 2024-12-23, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Piece</th><th>In the recovery region</th></tr></thead>
+                    <tbody>
+                      <tr><td>Internal load balancer</td><td>Created ahead with an empty backend pool; VMs added after failover</td></tr>
+                      <tr><td>SBD on iSCSI target servers</td><td>Target servers replicated by Site Recovery; disk discovered again</td></tr>
+                      <tr><td>Azure fence agent</td><td>Managed identity enabled, custom role assigned, fence resource edited</td></tr>
+                      <tr><td>SBD on an Azure shared disk</td><td>A new shared disk, attached after failover</td></tr>
+                      <tr><td>Cloud witness</td><td>Its own storage account; quorum given the new name and key</td></tr>
+                      <tr><td>Shares</td><td>rsync, Robocopy, or Azure NetApp Files cross-region replication</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Build the recovery region's network, load balancer, witness account and fencing before the disaster, with the same fencing mechanism as the primary.</strong> Site Recovery brings back VMs; everything around them is for the plan to rebuild.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Backint backups</div>
+                <div class="concept-title">Azure Backup Streams HANA Through Backint to a Vault in the Same Region, Logs Every 15 Minutes, and Treats an HSR Pair as One Container</div>
+                <div class="concept-desc">
+                  Azure Backup is certified by SAP for Backint, HANA's interface for backup tools, so HANA streams its
+                  backups straight to a Recovery Services vault without backup infrastructure to run. It supports HANA
+                  in Azure Linux VMs, not HANA Large Instances, for databases up to 40 TB, and log backups as often as
+                  every 15 minutes, which is the RPO it offers. A preregistration script, run as root on the HANA VM,
+                  creates the database user <code>AZUREWLBACKUPHANAUSER</code>, or takes a custom backup user, and a key
+                  of the same name in hdbuserstore; without it, configuration fails with UserErrorHanaScriptNotRun.
+                  Backup then sets Backint parameters at the database level, such as
+                  <code>catalog_backup_using_backint</code>, and the same parameters set at the host level would
+                  override them. The plugin triggers the full and differential backups; HANA's own backup engine
+                  triggers the log backups, which is why they can't be switched off, and they flow only after a
+                  successful full backup.
+                  <br><br>
+                  The policy takes a daily or weekly full backup, and with a weekly full either differential or
+                  incremental backups, not both, at most 1 a day and kept at most 180 days; nothing is kept less than 7
+                  days. A full backup stays until the last log or incremental that depends on it expires, which Learn's
+                  example turns from 30 days into 30 + 7, and soft-deleted backups wait 14 more days. Policy edits apply
+                  retroactively: switching from daily to weekly fulls marks the old dailies for deletion. 1 scheduled
+                  full backup a day is allowed, with up to 3 on demand recommended, and the schedule doesn't adjust for
+                  daylight saving. Multistreaming raises the throughput from 420 MBps to 1.5 GBps for data backups larger
+                  than 128 GB, on a VM of at least 16 vCPUs and 128 GB of RAM <span class="acro-exp">(Random Access Memory)</span>. SAP ASE gets the same model, with its own
+                  user and 15-minute log backups.
+                  <br><br>
+                  An HSR pair is protected as one container: the same custom backup user and hdbuserstore key on both
+                  nodes, because HANA System Replication copies users but not hdbuserstore, and a unique HSR name passed
+                  to the script on both. Backups then follow a takeover without any reconfiguration. The vault, though,
+                  must sit in the same region as the VMs, so the asynchronous tertiary in a DR region can't be part of
+                  that container: <span class="volatile" data-checked="2026-12">Learn lists HSR with disaster recovery,
+                  and asynchronous HSR, as unsupported</span>, and the third node is backed up as a standalone node in a
+                  vault of its own region. The VMs reach Azure Backup, Microsoft Entra and Storage through private
+                  endpoints or service tags, or through Azure Firewall with the AzureBackup tag; TLS <span class="acro-exp">(Transport Layer Security)</span> inspection isn't
+                  supported, an HTTP <span class="acro-exp">(HyperText Transfer Protocol)</span> proxy is allowed for the Entra traffic only, and snapshot backups also need Azure
+                  Resource Manager.
+                  <!-- fact: Azure Backup is Backint certified by SAP; 15-minute RPO; preregistration script run as root creates the AZUREWLBACKUPHANAUSER database user or uses a custom backup user and a key with the same name in hdbuserstore, UserErrorHanaScriptNotRun without it; Backint parameters set at database level such as catalog_backup_using_backint, not to be present at host level since host-level parameters override; full and differential backups initiated by the plugin, log backups triggered by the HANA backup engine; HSR pair treated as a single container | source: Microsoft Learn, "About SAP HANA database backup on Azure VMs", updated 2026-07-16, fetched and read | checked: 2026-12 -->
+                  <!-- fact: daily or weekly full; no differential with daily fulls; minimum retention 7 days for any backup type; at most one differential or incremental a day, retained at most 180 days, differential or incremental but not both; log backups can't be disabled since SAP HANA manages all log backups, they begin only after a successful full backup; a full retained until the last dependent backup expires, example 30 plus 7 days; soft-deleted backups retained 14 more days; no automatic daylight saving time adjustment; private endpoints, NSG service tags AzureBackup, AzureActiveDirectory and Storage, Azure Firewall FQDN tag AzureBackup, TLS inspection not supported, HTTP proxy only for Microsoft Entra traffic; snapshot backups fail if management.azure.com is blocked, AzureResourceManager service tag; vault in the same region as the data source | source: Microsoft Learn, "Back up SAP HANA databases in Azure VMs", updated 2026-02-16, fetched and read | checked: 2026-12 -->
+                  <!-- fact: log backup frequency minimum 15 minutes; Azure Linux VMs only, not HANA Large Instances; database size up to 40 TB; one scheduled full backup a day, three on-demand recommended; HSR plus DR scenario not supported, HSR async not supported; multistreaming from 420 MBps to 1.5 GBps for data backups larger than 128 GB, VM of at least 16 vCPUs and 128 GB RAM | source: Microsoft Learn, "Support matrix for backup of SAP HANA databases on Azure VMs", updated 2026-10-09, fetched and read | checked: 2026-12 -->
+                  <!-- fact: HSR plus DR not available since VM and vault must be in the same region, a third node in a different region is backed up in a different vault as a standalone node; hdbuserstore isn't replicated in a failover, create the same key on all nodes; same custom backup user and password on both nodes; preregistration script run on both nodes with the same unique HSR name; backups continue on the new primary after takeover | source: Microsoft Learn, "Back up SAP HANA System Replication databases on Azure VMs using Azure portal", updated 2026-07-16, fetched and read | checked: 2026-12 -->
+                  <!-- fact: all changes to a backup policy are applied retroactively, changing daily fulls to weekly fulls marks earlier dailies for deletion after dependent logs expire | source: Microsoft Learn training, "Run Azure Backup for SAP HANA on Azure VMs", updated 2024-03-27, fetched and read | checked: 2026-12 -->
+                  <!-- fact: SAP ASE backup with 15-minute log backups, AZUREWLBACKUPASEUSER created by the preregistration script | source: Microsoft Learn, "About SAP ASE (Sybase) database backup on Azure VMs", updated 2026-02-16, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Policy rule</th><th>Value</th></tr></thead>
+                    <tbody>
+                      <tr><td>Full backups</td><td>Daily or weekly; 1 scheduled a day, up to 3 on demand recommended</td></tr>
+                      <tr><td>Differential or incremental</td><td>1 kind, at most 1 a day, kept at most 180 days</td></tr>
+                      <tr><td>Log backups</td><td>Every 15 minutes or less often; can't be disabled</td></tr>
+                      <tr><td>Shortest retention</td><td>7 days, for every backup type</td></tr>
+                      <tr><td>Database size</td><td>Up to 40 TB</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Choose weekly fulls with daily differentials or incrementals and 15-minute logs unless restore speed demands daily fulls, and run the preregistration script with the same user and key on both HSR nodes.</strong> The tertiary in the recovery region needs a vault of its own.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Snapshots</div>
+                <div class="concept-title">A HANA Snapshot Is Prepared, Frozen, Taken, Thawed and Confirmed, Whether Azure Backup, AzAcSnap or a Script Takes It</div>
+                <div class="concept-desc">
+                  A storage snapshot of a running HANA database is consistent only if HANA and the file system are
+                  told. The sequence Learn gives is to prepare a HANA snapshot, freeze the file system with
+                  <code>xfs_freeze</code>, take every disk snapshot, unfreeze, and confirm the HANA snapshot, the
+                  confirmation being <code>BACKUP DATA CLOSE SNAPSHOT</code>. Learn recommends the freeze in every
+                  case, because blob snapshots don't keep a file system consistent across disks. An unconfirmed
+                  snapshot blocks every new backup, and while it is open, copy-on-write lets the data area grow.
+                  <br><br>
+                  Azure Backup's instance snapshot combines managed disk snapshots, a full one and incremental ones after
+                  it, kept as Standard HDD <span class="acro-exp">(Hard Disk Drive)</span> snapshots in a resource group the policy names, with HANA's snapshot
+                  commands, for instant backup and instant restore. Logs aren't in the snapshot: they
+                  keep streaming through Backint, and a restore replays them over the snapshot. So the databases are
+                  protected beforehand by a Backint policy of weekly fulls and logs, with no differentials or
+                  incrementals, and without it the snapshot configuration fails. Snapshots run daily, at 10:30 PM UTC <span class="acro-exp">(Coordinated Universal Time)</span>
+                  unless altered, are kept from 1 to 35 days for instant restore, 2 by default, and need ext3 or xfs.
+                  The VM's managed identity gets Disk Backup Reader on the disks' resource group and Disk Snapshot
+                  Contributor on the snapshot resource group, and the Backup Management Service needs Disk Snapshot
+                  Contributor there too, assigned by hand. The Standard policy keeps snapshots
+                  in that resource group; <span class="volatile" data-checked="2026-12">the Enhanced policy, in preview,
+                  also stores them in the vault, with immutability, soft delete and cross-region restore, and is the
+                  only one that protects an HSR pair</span>, without /hana/shared. Learn's 2024 training module still
+                  says snapshots never reach the vault. Scale-out systems get streaming backups only.
+                  <br><br>
+                  On Azure NetApp Files the tool is AzAcSnap, a single command-line binary, usually run from cron, that
+                  brings the database to a consistent state, snapshots its volumes and keeps HANA's backup catalog
+                  current; Learn quotes a database of over 100 TiB on 16 volumes snapshotted in under 2 minutes. It supports
+                  multiple-tenant HANA from 2.0 SPS 04, where the 2024 training says snapshots don't serve a system with
+                  more than 1 tenant, and with HSR it is installed, configured and scheduled on both nodes. For a plain VM backup, Linux gets file-consistent snapshots;
+                  app-consistent ones come from the pre-script and post-script framework, configured in
+                  <code>VMSnapshotScriptPluginConfig.json</code>.
+                  <!-- fact: prepare the HANA snapshot, freeze the file system with xfs_freeze, create the blob snapshots, unfreeze, confirm the HANA snapshot; recommended in all cases; Azure blob snapshot doesn't guarantee file system consistency across disks; until confirmed no new backups can start; copy-on-write | source: Microsoft Learn training, "Explore SAP HANA backup", updated 2024-12-23, fetched and read | checked: 2026-12 -->
+                  <!-- fact: confirm with BACKUP DATA CLOSE SNAPSHOT; SAP HANA MCS with more than one tenant doesn't support this kind of snapshot; the longer snapshot data stays frozen the more the data volume can grow | source: Microsoft Learn training, "Create SAP HANA snapshot-based backups", updated 2024-12-23, fetched and read | checked: 2026-12 -->
+                  <!-- fact: managed disk snapshots use Standard HDD storage, the first full then incremental, stored in a resource group you specify; instant backup and instant restore; scale-out backups use streaming only, instance snapshots not supported | source: Microsoft Learn, "About SAP HANA database backup on Azure VMs", updated 2026-07-16, fetched and read | checked: 2026-12 -->
+                  <!-- fact: HANA native snapshot APIs, logs continue through streaming and are replayed over the snapshot; weekly fulls plus logs only Backint policy required before snapshot configuration, otherwise configuration fails; daily snapshots only, default 10:30 PM UTC; instant restore retention 1 to 35 days, default 2; Disk Backup Reader on the source disk resource group and Disk Snapshot Contributor on the snapshot resource group for the VM managed identity, Disk Snapshot Contributor for the Backup Management Service assigned manually; Standard policy generally available, Enhanced policy in preview stores snapshots in the vault with immutability, soft delete and cross-region restore, HSR snapshot only with Enhanced | source: Microsoft Learn, "Back up SAP HANA database instance snapshots on Azure VMs", updated 2026-07-16, fetched and read | checked: 2026-12 -->
+                  <!-- fact: HSR snapshot backups cover data and log volumes, shared volumes such as /hana/shared aren't included | source: Microsoft Learn, "Back up SAP HANA System Replication databases on Azure VMs using Azure portal", updated 2026-07-16, fetched and read | checked: 2026-12 -->
+                  <!-- fact: file systems ext3 and xfs supported for instance snapshots | source: Microsoft Learn, "Support matrix for backup of SAP HANA databases on Azure VMs", updated 2026-10-09, fetched and read | checked: 2026-12 -->
+                  <!-- fact: snapshots are stored in your storage account or operational tier and not in the Recovery Services vault, so cross-region restore isn't supported for them | source: Microsoft Learn training, "Options for Azure Backup for SAP workloads on Azure VMs", updated 2024-03-27, fetched and read | checked: 2026-12 -->
+                  <!-- fact: AzAcSnap a single binary run from cron; snapshot of a database of 100+ TiB across 16 volumes in under two minutes; backup catalog kept current; MDC multiple tenants supported from HANA 2.0 SPS 04; for HSR install, configure and schedule the tools on both nodes | source: Microsoft Learn, "What is the Azure Application Consistent Snapshot tool?", updated 2025-02-20, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Linux VMs get file-consistent backups, app-consistent snapshots need the pre-script and post-script framework configured in VMSnapshotScriptPluginConfig.json | source: Microsoft Learn training, "Examine application-consistent backup of Azure Linux virtual machines", updated 2024-12-23, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Snapshot source</th><th>Storage</th><th>Note</th></tr></thead>
+                    <tbody>
+                      <tr><td>Azure Backup instance snapshot</td><td>Managed disks</td><td>Daily, 1 to 35 days instant restore; needs weekly fulls and logs by Backint</td></tr>
+                      <tr><td>AzAcSnap</td><td>Azure NetApp Files</td><td>Run from cron; install it on both HSR nodes</td></tr>
+                      <tr><td>Scripted blob snapshots</td><td>Managed disks</td><td>Prepare, freeze, snapshot, thaw, confirm</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Pair snapshots with Backint log backups: the snapshot restores fast and the logs carry it to the chosen second.</strong> Confirm every HANA snapshot at once, because an open one blocks the next backup.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Restore and test</div>
+                <div class="concept-title">A Restore Is Proven by a Consistency Check, and a Failover by a Drill in an Isolated Network With Its Own Domain Controller</div>
+                <div class="concept-desc">
+                  Azure Backup restores HANA to the second through the log chain, or to a chosen full or differential
+                  backup, onto a HANA instance in the same region registered with the same vault, though not from one
+                  instance to another on 1 VM. Alternate location keeps the source; original location overwrites it and isn't offered for HSR; restore as files writes the backups to an NFS
+                  path, not CIFS <span class="acro-exp">(Common Internet File System)</span>, and the files can be moved to a HANA server in another subscription or region and
+                  restored there, once <code>hdbbackupdiag --generate</code> has built a catalog. After the system
+                  database of a multiple-container system is restored, the preregistration script runs again before
+                  the tenants. Cross Region Restore brings a HANA database back in the paired region, through a vault
+                  there with the server registered to it, at an RPO of 12 hours plus the log backup frequency.
+                  <br><br>
+                  A restored VM is a new VM, so its unique identifier changes, and the SAP hardware key that SAP's
+                  license is bound to changes with it: a new SAP license has to be installed. Restoring only the data
+                  disks onto the existing VM avoids that. And a restore isn't proven by HANA starting: Learn calls a
+                  test restore onto another system an absolute necessity and asks for a table consistency check after
+                  it, per SAP Note 1977584.
+                  <br><br>
+                  A Site Recovery drill is a test failover that leaves replication running. It recovers from a chosen
+                  point: Latest processed, for the lowest RTO; Latest, which processes all pending data for the lowest
+                  RPO; Latest app-consistent; or Custom, for 1 VM outside a recovery plan. It lands in an isolated,
+                  nonproduction VNet with the production address range and no site-to-site link, never the VNet
+                  created at replication, and Cleanup test failover, with Testing is complete, deletes its VMs. Recovery
+                  plans order the recovery: up to 100 protected instances, groups that start in sequence while the
+                  machines of one group start together, scripts and manual pauses between them, and a test failover of
+                  each app every quarter. Directory services go ahead of SAP: a domain controller replicated by Site
+                  Recovery, a global catalog holding the operations master roles the test needs, is failed over into
+                  the isolated VNet before the recovery plan, and its virtualization safeguards can delay signing
+                  in. A real failover uses an extra domain controller kept in the recovery region. SQL Server
+                  Always On has no test failover of its own, so the drill restores the replica's VM from backup into
+                  the test VNet, forces quorum and moves the listener's IP.
+                  <!-- fact: restore to a point in time to the second using log backups or to a full or differential recovery point; restore only to an SAP HANA instance in the same region registered with the same vault; no restore between 2 instances on the same VM; alternate location keeps the source, original location overwrites; OLR not supported for HSR; restore as files works on NFS not CIFS, files can be moved across subscriptions and regions, hdbbackupdiag generate builds the catalog; rerun the preregistration script after restoring the system database in MDC restores; Cross Region Restore restores HANA in the paired secondary region with a vault there and the server registered, RPO of 12 hours plus log frequency | source: Microsoft Learn, "Restore SAP HANA databases on Azure VMs using Azure portal", updated 2026-03-05, fetched and read | checked: 2026-12 -->
+                  <!-- fact: restore via Azure Backup creates a new VM, the unique VM ID changes, the SAP hardware key used for licensing uses it, a new SAP license has to be installed; restoring only data disks avoids a new unique VM ID | source: Microsoft Learn training, "Create SAP HANA snapshot-based backups", updated 2024-12-23, fetched and read | checked: 2026-12 -->
+                  <!-- fact: a test restore against a different system is an absolute necessity; checking HANA is up isn't sufficient, run a table consistency check, SAP Note 1977584 | source: Microsoft Learn training, "Restore databases for SAP HANA running on Azure VMs", updated 2024-03-27, fetched and read | checked: 2026-12 -->
+                  <!-- fact: recovery point options Latest processed (low RTO), Latest (lowest RPO), Latest app-consistent, Custom only for a single VM without a recovery plan; choose a non-production network, not the network created when replication was enabled; Cleanup test failover and Testing is complete deletes the test VMs | source: Microsoft Learn, "Tutorial: Run a disaster recovery drill for Azure VMs", updated 2025-09-08, fetched and read | checked: 2026-12 -->
+                  <!-- fact: up to 100 protected instances in a recovery plan; machines in one group fail over in parallel, groups in order; Azure Automation runbooks or scripts and manual pauses; run a test failover for each app every quarter | source: Microsoft Learn, "About recovery plans", updated 2025-01-22, fetched and read | checked: 2026-12 -->
+                  <!-- fact: replicated domain controller used for test failover must be a global catalog server and hold the FSMO roles needed; isolated network with the same IP address range as production and no site-to-site connectivity; test failover the domain controller before the recovery plan; VM-GenerationID safeguards against USN rollback may delay sign-in; extra domain controller in the target site for failover | source: Microsoft Learn training, "Set up disaster recovery for Active Directory and DNS", updated 2024-12-23, fetched and read | checked: 2026-12 -->
+                  <!-- fact: SQL Always On doesn't natively support test failover: restore the replica VM from Azure VM backup into the test network, force quorum, update the listener IP, bring the listener online, create a load balancer, then test failover the recovery plan | source: Microsoft Learn training, "Set up disaster recovery for SQL Server", updated 2024-12-23, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Recovery point</th><th>Gives</th></tr></thead>
+                    <tbody>
+                      <tr><td>Latest processed</td><td>The lowest RTO: no data processed at failover</td></tr>
+                      <tr><td>Latest</td><td>The lowest RPO: all pending data processed at failover</td></tr>
+                      <tr><td>Latest app-consistent</td><td>The newest application-consistent point</td></tr>
+                      <tr><td>Custom</td><td>A chosen point, for 1 VM outside a recovery plan</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Drill the whole recovery plan every quarter in an isolated VNet, domain controller ahead of the app, and finish every test restore with a table consistency check.</strong> A failover nobody has run is a plan on paper.</div>
                 </div>
               </div>
 
