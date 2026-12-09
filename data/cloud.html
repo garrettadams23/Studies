@@ -11281,6 +11281,369 @@ az storage blob generate-sas --account-name stprod01 --container-name backups \
             </div>
           </div>
 
+          <!-- ── TOPIC: SAP ON AZURE HIGH AVAILABILITY ───────────────────────────── -->
+          <div class="topic" data-reviewed="2026-12">
+            <div class="topic-header">
+              <span class="topic-icon">🔁</span>
+              <span class="topic-name">SAP on Azure High Availability — Composite SLAs <span class="acro-exp">(Service Level Agreement)</span>, Zones, Pacemaker Fencing With SBD or the Azure Fence Agent, Clustered ASCS and HANA, the Load Balancer in Front and Restarts</span>
+              <span class="topic-badge">Azure • SAP</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+
+              <div class="concept-card">
+                <div class="concept-label">SLAs and placement</div>
+                <div class="concept-title">A Composite SLA Multiplies, So Every Single Point of Failure Gets a Partner, and Availability Zones Are the Recommended Home</div>
+                <div class="concept-desc">
+                  AZ-120's high availability skills run from designing for SLAs and placing SAP VMs <span class="acro-exp">(Virtual Machine)</span> in availability sets
+                  or availability zones, through load balancing and clustering for HANA, SAP Central Services and SQL <span class="acro-exp">(Structured Query Language)</span>
+                  Server, Pacemaker and STONITH with an Azure fence agent or an SBD device, to storage-level replication
+                  and the restart of SAP systems, instances and HANA databases. SQL Server's clustering has its own topic;
+                  this one holds the rest. The arithmetic sets the agenda: the SLA of a chain of services is the product of
+                  their SLAs. Learn's example multiplies 99.95%, 99.9% and 99.9% into 0.9975, an overall 99.75%, and
+                  counts a month as 30 days of 43,200 minutes, in which 0.05% of downtime is 21.6 minutes. A single VM
+                  carries an SLA of 99.9% when its disks are Premium SSD <span class="acro-exp">(Solid State Drive)</span> or better; 2 or more VMs in 1 availability set
+                  promise connectivity to at least 1 of them for 99.95% of the month; 2 or more spread over availability
+                  zones in a region promise 99.99%. An availability set places its VMs across 2 or 3 fault domains, which
+                  share no power source or network switch, and across update domains, so planned maintenance never
+                  reboots 2 of them together. Every component that runs once is a single point of failure: the
+                  database, the central services instance (ASCS for ABAP, SCS for Java) and the shares behind sapmnt.
+                  Application servers are redundant by design, at least 2 per system, and need no cluster.
+                  <br><br>
+                  Deploying the SAP layers across availability zones is Learn's recommended architecture. Zones bring
+                  conditions: the load balancers in front of the clusters must be Standard, because the Basic one doesn't
+                  serve zones; every disk must be a managed disk; 1 virtual network and its subnets stretch across the
+                  zones; and Azure promises no particular distance between zones, so measure the latency between each pair
+                  and pick the 2 closest for the cluster pairs. The measurement holds only for the subscription it was
+                  taken in, because zone numbers map to physical zones per subscription. Synchronous database replication
+                  across zones is not the obstacle it sounds: Learn reports the largest NetWeaver and S/4HANA systems
+                  running across zones whose latency stays under 1.5 milliseconds. 2 layouts follow from that. In
+                  active/active, the preferred one, application servers run in both zones beside the ASCS and database
+                  pairs, and where cross-zone latency stretches a business process, SAP logon groups, batch server groups
+                  and server groups for remote function calls steer users and jobs to instances in the active database's zone.
+                  In active/passive, the whole application layer sits in 1 zone with the active database and central
+                  services, which keeps latency even but leaves that layer in 1 update and fault domain, needs a failback
+                  by hand after a zone failover, and wants dormant VMs ready in the passive zone. With SBD fencing, the
+                  third zone holds the SBD device.
+                  <!-- fact: AZ-120 HADR skills for SAP on Azure VMs: design for SLA considerations, deploy SAP workloads into availability sets and availability zones, design and implement load balancing for high availability, configure clustering for HANA and SAP Central Services (SCS), configure clustering for SQL, configure Pacemaker and STONITH, configure an Azure fence agent or STONITH Block Device (SBD), design and configure storage-level replication for SAP workloads, configure restart of SAP systems, instances and HANA databases | source: Microsoft Learn, "Study guide for Exam AZ-120: Planning and Administering Azure for SAP Workloads", updated 2026-02-22, fetched and read | checked: 2026-12 -->
+                  <!-- fact: single-VM SLA of 99.9% with premium storage; availability is the product of the services' SLAs, basis 30 days or 43,200 minutes a month, 0.05% downtime is 21.6 minutes, example (99.95/100) x (99.9/100) x (99.9/100) = 0.9975 or 99.75%; 2 or more VMs in the same availability set have connectivity to at least 1 instance at least 99.95% of the time; Pacemaker on Linux supported for SLES 12 and later and RHEL 7 and later; application server instances are redundant components; Linux multi-SID clustering for ASCS/ERS limited to 5 SAP SIDs per cluster | source: Microsoft Learn, "Azure VMs High-availability architecture and scenarios for SAP NetWeaver", updated 2026-03-09, fetched and read | checked: 2026-12 -->
+                  <!-- fact: single VMs 99.9% uptime SLA, 2 or more VMs in the same availability set 99.95%, 2 or more VMs in different availability zones in the same region 99.99%; update domains keep VMs from being rebooted together during planned maintenance; fault domains are hardware sharing no common power source and network switch; an availability set has 2 or 3 fault domains | source: Microsoft Learn training, "Examine high availability capabilities of Azure infrastructure", updated 2024-12-27, fetched and read | checked: 2026-12 -->
+                  <!-- fact: deployment of the SAP layers across availability zones is the recommended architecture; synchronous replication between zones works for the largest NetWeaver and S/4HANA systems at latencies under 1.5 milliseconds; active/active with application instances in both zones is the preferred architecture, SAP logon groups, RFC server groups and batch server groups route work to the zone of the active database; measurements are valid only for the subscription they were taken in | source: Microsoft Learn, "SAP workload configurations with Azure Availability Zones", updated 2026-02-10, fetched and read | checked: 2026-12 -->
+                  <!-- fact: active/active: Standard load balancer required since Basic doesn't work across zones, the virtual network and subnets stretch across zones, managed disks required, the third zone hosts the SBD device for a SUSE Pacemaker cluster using SBD; active/passive: the application layer in 1 zone has 1 update and fault domain, fail back manually into the zone with the application layer, deploy dormant VMs in the passive zone | source: Microsoft Learn training, "Explore the Active/Passive deployment scenario", updated 2024-12-27, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Placement</th><th>SLA</th><th>Fits</th></tr></thead>
+                    <tbody>
+                      <tr><td>1 VM with Premium SSD or better</td><td>99.9%</td><td>Nonproduction, or a VM restart as the only protection</td></tr>
+                      <tr><td>2 or more VMs in an availability set</td><td>99.95%</td><td>Regions without zones; fault and update domains in 1 datacenter</td></tr>
+                      <tr><td>2 or more VMs across availability zones</td><td>99.99%</td><td>Production where the region has zones: Learn's recommendation</td></tr>
+                      <tr><td>A chain at 99.95% x 99.9% x 99.9%</td><td>99.75%</td><td>About 108 minutes a month of allowed downtime</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Give every single point of failure a partner in the other zone: central services, the database and the shares.</strong> Application servers multiply instead of clustering, and the SLA of the whole is the product of its parts.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Fencing</div>
+                <div class="concept-title">Pacemaker Must Be Able to Switch the Other Node Off, and Azure Offers 3 Ways: an SBD Shared Disk, SBD Over iSCSI <span class="acro-exp">(Internet Small Computer Systems Interface)</span>, or the Azure Fence Agent</div>
+                <div class="concept-desc">
+                  2 kinds of cluster are supported for SAP on Azure: Windows Server Failover Clustering and Pacemaker,
+                  on SUSE Linux Enterprise Server 12 and later and Red Hat Enterprise Linux 7 and later; Red Hat's current
+                  Azure guide covers 8.6 and later, 9 and 10. A Pacemaker cluster on Azure needs fencing, STONITH, short
+                  for shoot the other node in the head: a node that stops answering is switched off before its resources
+                  start elsewhere, or 2 nodes can each believe they survived and both write. AZ-120 names the 2 families:
+                  SBD, which the exam spells STONITH Block Device and Red Hat's Azure guide calls storage-based death, and
+                  the Azure fence agent. SBD runs with a watchdog, on Azure the software watchdog softdog.
+                  <br><br>
+                  SBD on an Azure shared disk needs no extra VMs: a Premium SSD shared disk attached to every node, locally
+                  redundant for an availability set and zone-redundant, Premium_ZRS, recommended across zones. It needn't be
+                  large: P1 or P2 serves a 2-node ASCS and ERS or HANA scale-up cluster, maxShares decides how many nodes
+                  attach, and 1 disk never serves 2 clusters. SBD over iSCSI puts the devices on iSCSI target servers,
+                  small VMs such as Standard_E2s or Standard_D2s in the same region, which can serve other clusters'
+                  targets too and suit teams that run SBD on-premises. Use 3 target servers for the highest resiliency: 1
+                  is a single point of failure, and with 2, Pacemaker refuses to fence while 1 is down, so 3 let a target
+                  server be patched while fencing still holds. No network virtual appliance may sit between the nodes and
+                  their targets.
+                  <br><br>
+                  The Azure fence agent, fence_azure_arm, calls the Azure API <span class="acro-exp">(Application Programming Interface)</span> to power off and start the failed node, so it
+                  needs no extra resources. Learn wants it to authenticate with a system-assigned managed identity on each
+                  VM: user-assigned identities aren't supported, and a service principal's static secret adds credential
+                  management and risk. The identity holds a custom role, Linux Fence Agent, allowed to read compute
+                  resources, power off and start VMs, and nothing else. The agent needs outbound access to
+                  management.azure.com and login.microsoftonline.com. Without the skipShutdown flag, the power-off waits out
+                  a graceful shutdown and a failover can take 10 to 15 minutes; SBD's advantage is the quicker failover.
+                  <!-- fact: fencing methods on Azure: SBD with an Azure shared disk, SBD with iSCSI targets, the Azure fence agent; Azure shared disk with the Premium SSD SKU as SBD device, LRS and ZRS, Premium_ZRS recommended for availability zones, P1 or P2 sizes for a 2-node ASCS/ERS or HANA scale-up cluster, maxShares determines how many nodes can use the disk, don't attach a shared disk SBD device across different clusters; iSCSI: three iSCSI host servers for the highest resiliency, 1 server is a single point of failure, Pacemaker doesn't allow fencing with 2 targets and 1 down, same region, no non-redundant network devices like a Network Virtual Appliance in the path, Standard_E2s or Standard_D2s sufficient, targets can serve other clusters in the region; fence agent calls Azure APIs to restart failed nodes, no extra resources, use managed identities, system-assigned for each VM, user-assigned not supported, service principal relies on a static secret; custom role Linux Fence Agent with Microsoft.Compute read, powerOff and start actions; outbound connectivity to public Azure endpoints required; softdog software watchdog | source: Microsoft Learn, "Set up Pacemaker on SUSE Linux Enterprise Server in Azure", updated 2026-08-01, fetched and read | checked: 2026-12 -->
+                  <!-- fact: instructions cover RHEL 8.6 and later, RHEL 9.x and RHEL 10.x; methods Storage Based Death (SBD) with Azure shared disk, SBD with iSCSI targets, Azure Fencing Agent; RHEL clusters with fence_sbd use a software-emulated watchdog | source: Microsoft Learn, "Set up Pacemaker on Red Hat Enterprise Linux in Azure", updated 2026-08-01, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Pacemaker relies on STONITH; SBD needs iSCSI target server VMs which can be shared with other Pacemaker clusters; SBD gives a faster failover; up to three SBDs per cluster let an SBD become unavailable during OS patching of the iSCSI target server; with the Azure fence agent set the skipShutdown flag, without it a failover can take 10 to 15 minutes | source: Microsoft Learn training, "Examine failover clustering", updated 2024-12-27, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the Azure fence agent requires access to management.azure.com and login.microsoftonline.com for fencing a failed node in Pacemaker clusters | source: Microsoft Learn, "Outbound connectivity for SAP VMs", updated 2026-04-06, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Fencing</th><th>Needs</th><th>Watch for</th></tr></thead>
+                    <tbody>
+                      <tr><td>SBD on an Azure shared disk</td><td>1 Premium SSD shared disk per cluster: LRS <span class="acro-exp">(Locally Redundant Storage)</span> in an availability set, ZRS <span class="acro-exp">(Zone-Redundant Storage)</span> across zones</td><td>1 disk per cluster; maxShares covers the node count</td></tr>
+                      <tr><td>SBD over iSCSI</td><td>3 small target VMs in the region</td><td>2 targets with 1 down blocks fencing; no appliance in the path</td></tr>
+                      <tr><td>Azure fence agent</td><td>A system-assigned managed identity with the Linux Fence Agent role</td><td>Outbound access to the Azure API; skipShutdown, or a failover of 10 to 15 minutes</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Choose 1 fencing method and test it before the cluster goes live.</strong> A shared disk needs no extra VMs, iSCSI needs 3 targets, and the fence agent needs a managed identity and an outbound path to the Azure API.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Cluster settings</div>
+                <div class="concept-title">Azure's Pacemaker Settings: a 30-Second Token, a Delayed Start After Reboot, Generous Fencing Timeouts, and Scheduled Events That Drain a Node</div>
+                <div class="concept-desc">
+                  Learn's Pacemaker guides change a handful of defaults for Azure, the same on both distributions. The
+                  Corosync token is 30000 milliseconds: crm corosync set totem.token 30000 on SUSE, and totem token=30000
+                  when Red Hat's pcs sets up the cluster. A systemd unit, pacemaker.timer, gives Pacemaker a delayed start
+                  after a reboot, OnBootSec=216 seconds in the SUSE guide and 186 in Red Hat's, because a fenced node that
+                  comes straight back into the cluster can stop the failover or delay the recovery. With SBD, the device is created with a
+                  watchdog timeout of 60 seconds and a msgwait of 120 (sbd -1 60 -4 120), stonith-timeout is 210 seconds,
+                  pcmk_delay_max adds a random delay of up to 15 seconds before fencing, and SBD_DELAY_START is no. With
+                  the fence agent, fence_azure_arm runs with msi=true, power_timeout=240 and pcmk_reboot_timeout=900, its
+                  monitor every 3600 seconds, and stonith-timeout rises to 900 seconds to cover the power cycle.
+                  <br><br>
+                  priority-fencing-delay=30 protects the node that matters more. In a 2-node cluster split in half, fencing
+                  aimed at the node running the higher-priority resource, the HANA primary or the ASCS instance under
+                  ENSA2, waits 30 seconds, so that node wins the race and the other is switched off. The azure-events-az
+                  resource agent watches Azure Scheduled Events, the metadata service that announces maintenance such as
+                  a reboot: when an event is coming and another node is available, it sets the node's #health-azure
+                  attribute to -1000000, the cluster moves resources away, and the event proceeds once the node is empty.
+                  Its initial query can take up to 2 minutes. On Red Hat, an optional fence_kdump device lets a node that
+                  crashed into kdump finish writing its dump before the other fencing acts; it never replaces real
+                  fencing.
+                  <!-- fact: SLES: crm corosync set totem.token 30000; pacemaker.timer with OnBootSec=216 delays Pacemaker start after boot since starting immediately can let a node rejoin before failover completes; sbd create with -1 60 -4 120; stonith-timeout=210 and pcmk_delay_max 15 for SBD; SBD_DELAY_START=no; fence_azure_arm with msi=true, power_timeout=240, pcmk_reboot_timeout=900, monitor interval 3600 | source: Microsoft Learn, "Set up Pacemaker on SUSE Linux Enterprise Server in Azure", updated 2026-08-01, fetched and read | checked: 2026-12 -->
+                  <!-- fact: RHEL: pcs cluster setup with totem token=30000; pacemaker.timer OnBootSec=186; azure-events-az agent monitors Scheduled Events, sets the node health attribute #health-azure to -1000000 when another node is available, resources migrate away, first-time query execution can take up to two minutes; optional fence_kdump lets kdump crash recovery complete before other fencing methods and isn't a replacement for traditional fencing | source: Microsoft Learn, "Set up Pacemaker on Red Hat Enterprise Linux in Azure", updated 2026-08-01, fetched and read | checked: 2026-12 -->
+                  <!-- fact: HANA cluster properties priority-fencing-delay=30, resource-stickiness=1000, migration-threshold=5000 | source: Microsoft Learn, "High availability for SAP HANA on Azure VMs on SUSE Linux Enterprise Server", updated 2026-07-22, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Setting</th><th>Learn's value</th><th>Why</th></tr></thead>
+                    <tbody>
+                      <tr><td>Corosync token</td><td>30000 milliseconds</td><td>The same on SUSE and Red Hat</td></tr>
+                      <tr><td>pacemaker.timer OnBootSec</td><td>216 seconds on SUSE, 186 on Red Hat</td><td>A fenced node mustn't come back before the failover ends</td></tr>
+                      <tr><td>stonith-timeout</td><td>210 seconds with SBD, 900 with the fence agent</td><td>The fence agent waits for a power cycle</td></tr>
+                      <tr><td>pcmk_delay_max</td><td>15 seconds</td><td>A random delay before fencing</td></tr>
+                      <tr><td>priority-fencing-delay</td><td>30 seconds</td><td>The node with the HANA primary or the ENSA2 ASCS wins a split</td></tr>
+                      <tr><td>azure-events-az</td><td>Node health -1000000 before maintenance</td><td>Drains the node before Azure reboots it</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Take Learn's timeouts, not the distribution's defaults, and add the delayed start so a fenced node can't come back mid-failover.</strong> Then fence each node on purpose and watch the other take over.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Central services</div>
+                <div class="concept-title">ASCS and ERS Fail Over as a Clustered Pair, and Enqueue Replication 2 Keeps the Lock Table Through the Failover</div>
+                <div class="concept-desc">
+                  The central services instance, ASCS for ABAP or SCS for Java, holds the message server and the enqueue
+                  server's lock table, so a system stops when it stops. The Enqueue Replication Server (ERS) keeps a copy of
+                  the lock table on the other node. Under the older enqueue replication, ENSA1, the ASCS instance must fail
+                  over to the node where ERS runs, which a location rule enforces, and the restart test is expected to see
+                  the lock lost; under ENSA2, ASCS can start on either node and the lock table survives. A 2-node cluster
+                  with ENSA2 sets priority-fencing-delay=30, and only ENSA2 may grow to 3 nodes with a spare.
+                  <br><br>
+                  On Linux, Pacemaker carries each instance as a SAPInstance resource beside a virtual IP <span class="acro-exp">(Internet Protocol)</span> (IPaddr2) and an
+                  azure-lb resource that answers the load balancer's probe, on highly available NFS <span class="acro-exp">(Network File System)</span> for <code>/sapmnt</code>,
+                  <code>/usr/sap/&lt;system&gt;</code> and <code>/usr/sap/trans</code>. For new SUSE 15 deployments Learn recommends simple mount,
+                  where the cluster doesn't manage the file systems at all and needs sapstartsrv-resource-agents 0.9.1 or
+                  later; the classic layout with cluster-controlled file systems is still supported. The NFS should come
+                  from Azure's own services, NFS on Azure Files or Azure NetApp Files volumes: Learn is de-emphasizing
+                  reference architectures built on NFS clusters. The ASCS resource gets migration-threshold=1,
+                  failure-timeout=60 and resource-stickiness=5000, so 1 failure moves it. Up to 5 SAP systems' ASCS and
+                  ERS pairs can share 1 Linux cluster.
+                  <br><br>
+                  On Windows, Windows Server Failover Clustering holds ASCS or SCS on 1 of 2 storage designs. A file share
+                  puts /sapmnt behind a UNC <span class="acro-exp">(Universal Naming Convention)</span> path, on a Scale-Out File Server with Storage Spaces Direct, Azure Files SMB <span class="acro-exp">(Server Message Block)</span> or
+                  Azure NetApp Files SMB, and needs SAP kernel 7.22 or later; Scale-Out File Server isn't supported across
+                  zones. A shared disk is an Azure shared disk, Premium SSD only, or SIOS DataKeeper. With ENSA1, ERS isn't
+                  clustered and runs locally on each node; ERS2 is clustered, with its own virtual name and IP. Learn
+                  recommends a Cloud Witness for quorum, and several systems can share 1 Windows cluster with either
+                  design.
+                  <br><br>
+                  The cluster alone starts what it manages: Autostart comes out of the clustered instances' profiles, and
+                  where systemd runs SAP's startup framework under SAP Note 3115048, the systemd services of ASCS and ERS
+                  are disabled so maintenance can't undermine the cluster.
+                  <!-- fact: ENSA1 enqueue lock expected to be lost in the ASCS restart test, enqueue server 2 retains it; ASCS/ERS cluster can extend to 3 nodes with a spare only for ENSA2; for new SLES for SAP Applications 15 deployments simple mount is recommended, the classic cluster-controlled file systems configuration still supported; de-emphasizing reference architectures with NFS clusters, recommending NFS on Azure Files or Azure NetApp Files; ASCS resource migration-threshold=1, failure-timeout=60, resource-stickiness=5000; SAPInstance, IPaddr2 and azure-lb resources; remove Autostart from the ERS profile; if systemd manages the SAP startup framework per SAP Note 3115048 disable the systemd services of ASCS and ERS | source: Microsoft Learn, "High availability for SAP NetWeaver on Azure VMs on SUSE Linux Enterprise Server for SAP applications", updated 2024-11-19, fetched and read | checked: 2026-12 -->
+                  <!-- fact: with simple mount the cluster doesn't manage the file systems; sapstartsrv-resource-agents 0.9.1 or later needed; remove Autostart from instances in the cluster; ENSA2 sets priority-fencing-delay=30, ENSA1 deletes it and adds the location rule loc_sap_NW1_failover_to_ers | source: Microsoft Learn, "High-availability SAP NetWeaver with simple mount and NFS on SLES for SAP Virtual Machines", updated 2026-03-04, fetched and read | checked: 2026-12 -->
+                  <!-- fact: WSFC protects ASCS/SCS with clustered shared disks, for example SIOS DataKeeper, or with a file share, the /sapmnt global directories via a UNC path on Scale-Out File Server with Storage Spaces Direct; Linux needs Pacemaker with STONITH and a highly available NFS share; multi-SID on Windows supported with file share and shared disk | source: Microsoft Learn training, "Explore high availability of SAP ASCS-SCS instances", updated 2024-12-27, fetched and read | checked: 2026-12 -->
+                  <!-- fact: shared disk options for ASCS/SCS on WSFC: Azure shared disk with Premium SSD only, LRS for availability sets and ZRS for zones, or SIOS DataKeeper; with ERS1 the ERS isn't clustered and runs locally, ERS2 is clustered with its own virtual host name and IP; Cloud Witness recommended | source: Microsoft Learn, "Cluster an SAP ASCS/SCS instance on a Windows failover cluster by using a shared disk in Azure", updated 2026-03-07, fetched and read | checked: 2026-12 -->
+                  <!-- fact: file share approach needs SAP kernel 7.22 or later and SMB 3.0, SOFS with S2D, Azure Files SMB or Azure NetApp Files SMB; SOFS can't stretch across zones | source: Microsoft Learn, "Cluster an SAP ASCS/SCS instance on a Windows failover cluster by using a file share in Azure", updated 2026-03-03, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th></th><th>Linux, Pacemaker</th><th>Windows Server Failover Clustering</th></tr></thead>
+                    <tbody>
+                      <tr><td>Shared files</td><td>NFS on Azure Files or Azure NetApp Files; simple mount or cluster-managed file systems</td><td>A file share (Scale-Out File Server, Azure Files SMB, NetApp Files SMB) or a shared disk (Azure shared disk, SIOS DataKeeper)</td></tr>
+                      <tr><td>ERS</td><td>A clustered resource beside ASCS</td><td>ERS1 local on each node; ERS2 clustered</td></tr>
+                      <tr><td>Split protection</td><td>STONITH fencing</td><td>Cloud Witness</td></tr>
+                      <tr><td>Several SAP systems in 1 cluster</td><td>Up to 5</td><td>Yes, with either storage design</td></tr>
+                      <tr><td>3 nodes</td><td>ENSA2 only, the third a spare</td><td>Not covered here</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Run ENSA2 so a failover keeps the locks, and take the shares from Azure Files or Azure NetApp Files rather than building an NFS cluster.</strong> Then let the cluster, not Autostart or systemd, start what it owns.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">HANA</div>
+                <div class="concept-title">HANA System Replication Is the Only HA <span class="acro-exp">(High Availability)</span> Function for HANA on Azure VMs, and Pacemaker Decides the Takeover Through SAPHanaSR or SAPHanaSR-angi</div>
+                <div class="concept-desc">
+                  On-premises, HANA can be made highly available with system replication or shared storage; on Azure VMs,
+                  HANA System Replication (HSR) is the only supported high availability function for a scale-up system. A
+                  primary replicates to at least 1 secondary, synchronously for an RPO <span class="acro-exp">(Recovery Point Objective)</span> of 0 and a low RTO <span class="acro-exp">(Recovery Time Objective)</span>, and the
+                  secondary needs at least 64 GB of memory even without data preload, plus room for the row store.
+                  Scale-out systems can add standby nodes for host auto-failover instead, on NFS from Azure NetApp Files,
+                  because a standby must reach every database volume.
+                  <br><br>
+                  Pacemaker drives the takeover through SUSE's resource agents: the classic SAPHanaSR, or SAPHanaSR-angi,
+                  which needs HANA 2.0 SPS 05 and SLES for SAP Applications 15 SP4 or later and is the only one on SLES 16.
+                  HANA hooks tell the cluster what HANA knows: susHanaSR (SAPHanaSR in the classic package) reports the
+                  replication status, and susChkSrv acts when the index server is lost, with action_on_lost set to ignore,
+                  stop, kill or fence; Learn's example fences, with stop_timeout=20. The resource takes
+                  PREFER_SITE_TAKEOVER=true, DUPLICATE_PRIMARY_TIMEOUT=7200 and AUTOMATED_REGISTER, which Learn sets to
+                  false only while the failover tests run and then to true, so after a takeover the former primary
+                  registers itself as the new secondary. Left false, the cluster neither restarts the failed database nor
+                  registers it, and an administrator runs hdbnsutil -sr_register as the HANA administrator and cleans up
+                  the resource. The cluster defaults are priority-fencing-delay=30, resource-stickiness=1000 and
+                  migration-threshold=5000.
+                  <br><br>
+                  The virtual IP that clients use rides the load balancer, with a probe port of 625 followed by the
+                  instance number. HANA 2.0 SPS 01 and later allow an active/read-enabled secondary, which takes a second
+                  virtual IP so read-only clients follow it. With /hana/shared on NFS, SAPHanaSR-angi adds the
+                  SAPHanaFilesystem resource agent, which watches read and write access to /hana/shared without mounting
+                  it.
+                  <!-- fact: on Azure VMs SAP HANA system replication is the only supported high availability function; SAPHanaSR-angi requires SAP HANA 2.0 SPS 05 and SLES for SAP Applications 15 SP4 or higher; the classic SAPHanaSR package isn't available on SLES 16; PREFER_SITE_TAKEOVER=true, DUPLICATE_PRIMARY_TIMEOUT=7200, AUTOMATED_REGISTER false only while completing failover tests, then true; with AUTOMATED_REGISTER false the cluster doesn't restart the failed database or register it, register it as secondary manually; susChkSrv action_on_lost, example fence with stop_timeout 20; probe port 62503 for instance 03; active/read-enabled from HANA 2.0 SPS 01 needs a second virtual IP; SAPHanaFilesystem monitors read/write access to /hana/shared and doesn't mount it | source: Microsoft Learn, "High availability for SAP HANA on Azure VMs on SUSE Linux Enterprise Server", updated 2026-07-22, fetched and read | checked: 2026-12 -->
+                  <!-- fact: synchronous HANA system replication gives RPO 0 and low RTO; without data preload the replication target still needs at least 64 GB of memory plus memory for rowstore data; host auto failover with standby nodes uses NFS on Azure NetApp Files, the standby node needs access to all database volumes | source: Microsoft Learn training, "Explore SAP HANA availability", updated 2024-12-27, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Parameter</th><th>Learn's value</th><th>Effect</th></tr></thead>
+                    <tbody>
+                      <tr><td>PREFER_SITE_TAKEOVER</td><td>true</td><td>Takes over to the secondary site</td></tr>
+                      <tr><td>DUPLICATE_PRIMARY_TIMEOUT</td><td>7200</td><td>Guards against 2 primaries after a split</td></tr>
+                      <tr><td>AUTOMATED_REGISTER</td><td>false during failover tests, then true</td><td>Whether the former primary returns as secondary by itself</td></tr>
+                      <tr><td>susChkSrv action_on_lost</td><td>fence in Learn's example</td><td>What happens when the index server is lost</td></tr>
+                      <tr><td>Probe port</td><td>625 and the instance number</td><td>Marks the node with the primary for the load balancer</td></tr>
+                      <tr><td>Second virtual IP</td><td>Only for an active/read-enabled secondary</td><td>Read-only clients follow the secondary</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Replicate HANA synchronously across the zone pair, cluster it with SAPHanaSR-angi where the release allows, and test with AUTOMATED_REGISTER=false before setting it true.</strong> Every takeover test should end with the old primary back as secondary.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">The load balancer in front</div>
+                <div class="concept-title">A Standard Internal Load Balancer Carries Each Cluster's Virtual IP: HA Ports, Floating IP, a Probe Port per Instance, and TCP <span class="acro-exp">(Transmission Control Protocol)</span> Timestamps Off</div>
+                <div class="concept-desc">
+                  A clustered instance's virtual IP is the frontend IP of a Standard internal load balancer, and the
+                  health probe finds the node where the instance runs. The SUSE guides give ASCS and ERS 1 frontend IP
+                  each, and HANA 1 more, over a backend pool of the cluster nodes, with TCP health probes on port 620 and
+                  the instance number for ASCS, 621 and the instance number for ERS, and 625 for HANA, answered only by the
+                  azure-lb resource on the node running that instance. A probe goes out every 5 seconds with probeThreshold
+                  set to 2, a property the portal can't set and the older unhealthy threshold, numberOfProbes, doesn't
+                  honor, so it comes from the Azure CLI <span class="acro-exp">(Command Line Interface)</span> or PowerShell. The load-balancing rules use HA ports, Floating IP
+                  enabled, TCP reset off and an idle timeout of 30 minutes. TCP timestamps must be off on every VM behind
+                  the load balancer, net.ipv4.tcp_timestamps=0, because they make the health probes fail; saptune 3.1.1 or
+                  later stops setting the value back to 1.
+                  <br><br>
+                  The load balancer drops connections that sit idle past its timeout, so SAP's keepalive settings matter.
+                  On Linux, net.ipv4.tcp_keepalive_time=300 on every SAP server follows SAP Note 1410736, and ENSA1 adds the
+                  profile parameter enque/encni/set_so_keepalive = TRUE. On Windows, KeepAliveTime and KeepAliveInterval of
+                  120000 under the Tcpip Parameters registry key on both cluster nodes, then a restart, keep the connections
+                  that dialog instances hold open to the enqueue server from being cut, which otherwise floods developer
+                  traces. The
+                  virtual host name of ASCS or SCS resolves to the internal load balancer's frontend IP, and every VM's IP
+                  is static, set in Azure, not in the guest.
+                  <br><br>
+                  A VM without a public IP behind an internal Standard load balancer has no outbound internet access, and
+                  <span class="volatile" data-checked="2026-12">in a virtual network created after March 31, 2026, every
+                  VM starts that way, because its new subnets default to private</span>. The fence agent needs
+                  management.azure.com and login.microsoftonline.com, and Azure Backup, Site Recovery and OS <span class="acro-exp">(Operating System)</span> patching need
+                  their own endpoints, so the cluster gets an explicit outbound path: a NAT <span class="acro-exp">(Network Address Translation)</span> gateway, a second, public
+                  Standard load balancer used only for outbound traffic, Azure Firewall, or a proxy, which must itself be
+                  highly available to keep the cluster stable.
+                  <!-- fact: Standard load balancer with frontend IPs for ASCS and ERS, probe ports 62000 for ASCS and 62101 for ERS, health probe port 620 plus instance number for ASCS and 621 plus instance number for ERS, interval 5, probe threshold 2, idle timeout 30 minutes, enable Floating IP, HA ports; numberOfProbes, the Unhealthy threshold in the portal, isn't respected, set probeThreshold 2; keepalive net.ipv4.tcp_keepalive_time=300 per SAP Note 1410736 for ENSA1 and ENSA2, ENSA1 adds enque/encni/set_so_keepalive = TRUE | source: Microsoft Learn, "High availability for SAP NetWeaver on Azure VMs on SUSE Linux Enterprise Server for SAP applications", updated 2024-11-19, fetched and read | checked: 2026-12 -->
+                  <!-- fact: load-balancing rules with High Availability Ports, session persistence none, idle timeout 30 minutes, TCP reset disabled, Floating IP enabled; ProbeThreshold can't be specified in the portal, set it to 2 by Azure CLI or PowerShell; don't enable TCP timestamps on Azure VMs behind Azure Load Balancer, they cause health probes to fail, set net.ipv4.tcp_timestamps to 0, update saptune to 3.1.1 or later to keep it | source: Microsoft Learn, "High-availability SAP NetWeaver with simple mount and NFS on SLES for SAP Virtual Machines", updated 2026-03-04, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the internal load balancer closes idle connections; set KeepAliveTime and KeepAliveInterval 120000 REG_DWORD under HKLM SYSTEM CurrentControlSet Services Tcpip Parameters on both cluster nodes and restart them, else reconnections fill developer traces | source: Microsoft Learn training, "Add registry entries on both cluster nodes of the SAP ASCS-SCS instance", updated 2024-12-23, fetched and read | checked: 2026-12 -->
+                  <!-- fact: the IP address of the ASCS/SCS virtual host name is the IP of the ASCS/SCS internal load balancer; configure static IP addresses in the Azure VM network configuration, not in the guest OS | source: Microsoft Learn training, "Set the required DNS IP addresses", updated 2024-12-23, fetched and read | checked: 2026-12 -->
+                  <!-- fact: for new virtual networks created after March 31, 2026 subnets default to private and default outbound access is disabled, existing virtual networks unchanged; VMs without public IPs in the backend pool of an internal Standard load balancer have no outbound internet connectivity; options NAT Gateway, Azure Standard Load Balancer, Azure Firewall, proxy server; an extra public load balancer can serve multiple VMs in the subnet; the proxy must be highly available to avoid instability in the Pacemaker cluster; Azure Backup and Site Recovery and OS patching need outbound connectivity | source: Microsoft Learn, "Outbound connectivity for SAP VMs", updated 2026-04-06, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>Setting</th><th>Value</th></tr></thead>
+                    <tbody>
+                      <tr><td>SKU <span class="acro-exp">(Stock Keeping Unit)</span></td><td>Standard, internal; Basic doesn't serve zones</td></tr>
+                      <tr><td>Frontend IPs</td><td>1 per clustered instance: ASCS, ERS, HANA</td></tr>
+                      <tr><td>Health probe ports</td><td>620 + instance for ASCS, 621 + instance for ERS, 625 + instance for HANA</td></tr>
+                      <tr><td>Probe interval and threshold</td><td>5 seconds; probeThreshold 2, set by the Azure CLI or PowerShell</td></tr>
+                      <tr><td>Rules</td><td>HA ports, Floating IP on, TCP reset off, idle timeout 30 minutes</td></tr>
+                      <tr><td>Guest settings</td><td>net.ipv4.tcp_timestamps=0; keepalive per SAP Note 1410736, or 120000 in the Windows registry</td></tr>
+                      <tr><td>Outbound path</td><td>NAT gateway, an outbound-only public load balancer, Azure Firewall, or a highly available proxy</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Give each cluster a Standard internal load balancer with a frontend and a probe per instance, turn TCP timestamps off, and plan an explicit outbound path for the fence agent.</strong> A probe that never answers looks exactly like a failed node.</div>
+                </div>
+              </div>
+
+              <div class="concept-card">
+                <div class="concept-label">Storage-level replication and restart</div>
+                <div class="concept-title">Shares Replicate in Storage, Databases Replicate Themselves, and Autostart Is Only for Instances No Cluster Manages</div>
+                <div class="concept-desc">
+                  Storage-level replication protects what no database replicates: the shared files of central services.
+                  Azure shared disks with ZRS replicate synchronously across 3 zones, so an ASCS or SCS instance on such a
+                  disk keeps running when a storage cluster fails, because the storage failover is transparent to it;
+                  measure the ZRS disk latency in the region before relying on it. Azure Files SSD offers zone-redundant
+                  SMB and NFS shares with synchronous replication, fully supported beneath the clusters of NetWeaver or
+                  S/4HANA central services. On Windows, SIOS DataKeeper Cluster Edition, a third-party product, mirrors
+                  local disks between the cluster nodes and presents the mirror to the cluster as a shared disk; for ASCS
+                  or SCS the replication must be synchronous. On SUSE, an NFS cluster that replicates its volumes between 2
+                  VMs with DRBD is still documented, but Learn points new systems at Azure Files and Azure NetApp Files
+                  instead. Premium SSD v1's zonal synchronous replication hasn't been tested with SAP database workloads
+                  and counts as unsupported for them. Databases replicate themselves: HANA System Replication, SQL Server
+                  Always On, Oracle Data Guard, Db2 HADR, SAP ASE's HADR. Learn's Oracle unit states why that beats
+                  replicating the disks: replication that knows the database sends only the relevant traffic, not
+                  writes to temporary tablespaces a standby never needs.
+                  <br><br>
+                  Without a cluster, Azure restarts a VM on another host after a host failure. Learn calls that higher
+                  availability, not high availability: it protects the VM rather than the application, and there is no
+                  SLA on how quickly the VM restarts, so it doesn't suit ASCS, SCS or a database. For SAP instances to come
+                  back with the VM, the start profile takes Autostart = 1, from SAP Knowledge Base Article 1909114, which
+                  SAP no longer recommends because it can't order the restarts when several instances or VMs are
+                  affected. Disable it before Software Update Manager or other lifecycle tools run, since they don't
+                  expect an instance to restart by itself, and never set it on clustered instances. Inside a cluster,
+                  Pacemaker does the restarting: the ASCS resource restarts on a failed monitor (on-fail=restart), a
+                  killed sapstartsrv comes back through the resource agent, and the HANA resource brings the former
+                  primary back as secondary when AUTOMATED_REGISTER allows it.
+                  <!-- fact: ZRS for Premium SSD shared disks synchronously replicates data across three availability zones, if one storage cluster has a problem the ASCS/SCS instance continues to run because storage failover is transparent; benchmark ZRS disk latency in the region | source: Microsoft Learn, "Cluster an SAP ASCS/SCS instance on a Windows failover cluster by using a shared disk in Azure", updated 2026-03-07, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Premium SSD v1 zonal synchronous replication hasn't been tested with SAP database workload and isn't supported for SAP database workloads; SMB and NFS shares on Azure Files SSD offer zone redundancy with synchronous replication | source: Microsoft Learn, "SAP workload configurations with Azure Availability Zones", updated 2026-02-10, fetched and read | checked: 2026-12 -->
+                  <!-- fact: zone-replicated NFS and SMB shares on Azure Premium Files are fully supported with SAP application layer deployments and high availability failover clusters for NetWeaver or S/4HANA central services | source: Microsoft Learn training, "Explore the Active/Active deployment scenario", updated 2024-12-27, fetched and read | checked: 2026-12 -->
+                  <!-- fact: SIOS DataKeeper replication job for ASCS/SCS must use synchronous replication, the replicated volume is presented to the Windows Server failover cluster as a shared disk | source: Microsoft Learn, "Prepare the Azure infrastructure for SAP HA by using a Windows failover cluster and shared disk for SAP ASCS/SCS", updated 2024-06-19, fetched and read | checked: 2026-12 -->
+                  <!-- fact: highly available NFS server on SLES with DRBD and Pacemaker | source: Microsoft Learn, "High availability for NFS on Azure VMs on SUSE Linux Enterprise Server", updated 2026-02-02, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Data Guard offers advantages over storage-level replication: database-aware replication sends only relevant traffic, temporary tablespace input/output isn't required on the standby | source: Microsoft Learn training, "Explore Oracle high availability for SAP in Azure", updated 2024-12-27, fetched and read | checked: 2026-12 -->
+                  <!-- fact: Azure VM restart protects VMs, not applications, gives higher availability, no SLA for the time to restart a VM, unsuitable for ASCS/SCS or DBMS; Autostart = 1 in the start profile per SAP Knowledge Base Article 1909114, which SAP no longer recommends since it doesn't control the order of restarts across VMs or instances; disable before Software Update Manager and other lifecycle tasks; don't use on clustered instances | source: Microsoft Learn, "Utilize Azure infrastructure VM restart to achieve higher availability of an SAP system", updated 2022-12-16, fetched and read | checked: 2026-12 -->
+                  <!-- fact: ASCS SAPInstance monitor on-fail=restart; a killed sapstartsrv process should always be restarted by the Pacemaker resource agent | source: Microsoft Learn, "High availability for SAP NetWeaver on Azure VMs on SUSE Linux Enterprise Server for SAP applications", updated 2024-11-19, fetched and read | checked: 2026-12 -->
+                </div>
+                <div class="dw">
+                  <table class="ref-table">
+                    <thead><tr><th>What</th><th>Protected by</th><th>Note</th></tr></thead>
+                    <tbody>
+                      <tr><td>ASCS or SCS files on Windows</td><td>A ZRS Azure shared disk, or a synchronous SIOS DataKeeper mirror</td><td>Scale-Out File Server can't span zones</td></tr>
+                      <tr><td>sapmnt and transports on Linux</td><td>NFS on Azure Files ZRS or Azure NetApp Files</td><td>DRBD NFS clusters are de-emphasized</td></tr>
+                      <tr><td>The database</td><td>Its own replication: HSR, Always On, Data Guard, Db2 HADR</td><td>Zonal Premium SSD v1 replication isn't supported for SAP databases</td></tr>
+                      <tr><td>A VM without a cluster</td><td>Azure's VM restart, with Autostart = 1</td><td>No SLA on restart; never Autostart a clustered instance</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict"><strong class="c-amber">Let the database replicate itself, put shared files on zone-redundant Azure storage, and keep Autostart for application servers outside any cluster.</strong> A VM restart is a convenience, not an availability design.</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
           <!-- ── TOPIC: AZURE MONITOR & KQL ───────────────────────────────── -->
           <div class="topic" data-reviewed="2026-11">
             <div class="topic-header">
