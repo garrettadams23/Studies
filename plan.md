@@ -2710,6 +2710,77 @@ and the latency an SAP workload needs, the storage types for SAP, disk striping 
 and Write Accelerator, and volumes on Azure NetApp Files and Azure Files — read on Microsoft Learn first. This file is
 3,604 lines after this record.
 
+## 195. What shipped — the hundred-and-ninetieth wave, SAP networking and storage
+
+Recorded below as *Session — the hundred-and-ninetieth wave, and the slash the search folds away*. §194's queue:
+AZ-120's fourth gap, as a new `cloud` topic placed after *SAP on Azure Compute* and before *Azure Monitor &amp; KQL*:
+*SAP on Azure Networking &amp; Storage — No Appliance Between the Tiers, Accelerated Networking, Proximity Placement
+Groups, Disk Caching, Write Accelerator and NFS Volumes*, under the *Azure • SAP* badge. Its seven cards follow the
+study guide's network and storage skills in order: the path between the tiers, the latency on it, proximity placement
+groups, which storage for which volume, caching and Write Accelerator, striping, and the NFS and SMB volumes.
+
+| Card | What it says | Read on |
+|---|---|---|
+| The path between the tiers | No network virtual appliance between the SAP application layer and the DBMS layer, nor between Pacemaker nodes and their SBD devices or VMs and a Scale-Out File Server; security group rules that keep the path direct; 1 virtual network with a subnet per tier; a tier in its own virtual network, unsupported unpeered and charged peered; no split between on-premises and Azure; static IP addresses set on the NIC, DHCP inside the guest OS for Azure Backup, and HANA's static addresses; secondary IP addresses for virtual host names; NICs that share the VM's bandwidth, and HANA scale-out's second vNIC; the Standard load balancer, never Basic | The study guide; *Considerations for Azure virtual machines DBMS deployment for SAP workload*; *Plan and implement an SAP deployment on Azure*; *SAP HANA infrastructure configurations and operations on Azure*; the unit *Examine networking support of Azure for SAP workloads* |
+| Latency | Thousands to tens of thousands of queries a second, often answered in 500 microseconds; SAP Note 1100926 and ABAPMeter, the report /SSA/CAT; Accelerated Networking's SR-IOV, switched on only on a stopped and deallocated VM, at both ends, without raising the bandwidth limit; 2 or more vCPUs, or 4 with hyperthreading; Payroll and IS-Utilities billing jobs; the Mellanox and MANA drivers the platform doesn't update | *Configuration options to minimize network latency with SAP applications*; *Azure Accelerated Networking overview*; the planning guide; the unit *Examine Azure Virtual Machine networking considerations* |
+| Proximity placement groups | The network spine a group binds to and the allocation errors it can cause; the intent option; resource groups; when to use one at all; November 2021's zonal guidance, a group per zone scoped by the VM for ASCS or SCS with the database VMs outside it; the anchor VM and the availability set that references the group; availability sets alone, scoped by the database VM; the flexible scale set with FD=1 that avoids groups, and re-creating VMs to move to it; the group Azure NetApp Files application volume groups still need | *Configuration options to minimize network latency with SAP applications*; the planning guide |
+| Which storage for which volume | 3 copies on 3 storage nodes, and LRS as the only resiliency for database files; database replication on the same storage on every node; managed disks; the 4 storage types certified for HANA; SAP's minimum throughputs for /hana/log and /hana/data, and SAP Note 2972496's file systems; Standard HDD and Standard SSD; Premium SSD v2 and Ultra Disk off the OS disk and out of availability sets; no Premium SSD under /hana/log on Esv3 and Edsv4; no DBMS files on Azure Files; colocated and appliance storage; the single-VM SLA; NFS traffic counted against the VM's network bandwidth | *Azure Storage types for SAP workload*; *SAP HANA Azure virtual machine storage configurations*; the DBMS guide |
+| Caching and Write Accelerator | Read caching for data, None for the log, never Read/Write; HANA's settings and the M(b)v3 caveat; Write Accelerator on M-series VMs with Premium SSD managed disks, mandatory on /hana/log there; None or ReadOnly caching and the 64 KiB accelerated path; the per-size caps, M416ms_v2 to M8ms; stopping the database or the VM to switch it on; `-WriteAccelerator` and `az vm update --write-accelerator`; bursting on disks of 512 GiB or less, and Performance Plus, which Site Recovery doesn't carry to the replica | The DBMS guide; *SAP HANA Azure virtual machine Premium SSD storage configurations*; *Enable Write Accelerator* |
+| Striping or a simple volume | Learn's 2×P15 and 4×P10 examples against a P40 and a P60; RAID-0 only, with disks of 1 size; Storage Spaces on Windows, only LVM and MDADM on Linux; 256-kilobyte and 64-kilobyte stripes for /hana/data and /hana/log in separate volume groups; shares that can't be striped; Ultra Disk's ranges and Premium SSD v2's included baseline, 4 adjustments a day and ceiling; the starting sizes by memory; HANA data volume partitioning since HANA 2.0 SPS03, with SAP Notes 2400005 and 2700123; data throughput kept under the VM's limit | *Azure Storage types for SAP workload*; the DBMS guide; *SAP HANA Azure virtual machine storage configurations*; the Premium SSD v2 and Ultra Disk pages |
+| NFS and SMB volumes | Azure NetApp Files' accounts, capacity pools in 1 TiB steps and 3 service levels; automatic QoS against a manual QoS capacity pool, with Learn's 40 TiB example; NFS 4.1 for /hana/data and /hana/log, NFSv3 only for /hana/shared; the delegated /25 and the latency under 1 millisecond; zonal volume placement and Extension 1, each in a dated span; application volume groups with a proximity placement group; a session's 1.2 to 1.4 GB/s and nconnect; the sidadm user's UID and the sapsys group's GID; online resizing, the 99.99% SLA, AzAcSnap and the standby node; Azure Files SSD over SMB 3.0 and NFS 4.1 for sapmnt, the transport directory, /hana/shared and interfaces, with its private endpoint, ZRS, a sapmnt share per system, 5 systems per storage account, no cross-region replication, metadata latency, SWPM's releases and the elevated contributor role | *Azure Storage types for SAP workload*; *NFS v4.1 volumes on Azure NetApp Files for SAP HANA*; the unit *Deploy the first application volume group for SAP HANA*; *Using Azure Files SSD NFS and SMB for SAP workload* |
+
+**Twenty-three pages fetched, seventeen cited.** Thirteen documentation pages and ten training units were fetched, and
+the study guide was read again from the copy the path wave fetched. 26 anchors cite 17 pages, each by its ms.date: the
+DBMS guide 4 times, the planning guide and *Azure Storage types for SAP workload* 3 times each, the latency page and the
+HANA storage page twice each, and the other twelve once. Seven units were read and not cited, each on ground a cited
+documentation page covers: Accelerated Networking, caching for data disks, Write Accelerator, disk best practices, NFS
+and SMB storage for VMs, and NFS v4.1 volumes on Azure NetApp Files. The oldest anchor date is the planning guide's, May
+2023.
+
+**Where Learn disagrees with itself, and what moved.** The training unit *Explore Write Accelerator*, dated December
+2024, says I/Os of 512 KiB or less take the accelerated path; the Write Accelerator page, updated September 2026, says
+64 KiB or less, and the topic follows the page. The planning guide, the oldest page cited, calls any split of an SAP
+system's tiers across virtual networks unsupported, where the DBMS guide and the training rule out only virtual networks
+that aren't peered and warn that peered ones charge for every byte between the tiers; the topic gives both, the stricter
+as the planning guide's. And the latency page records that its zonal guidance changed in November 2021, from groups that
+held the database to a group per zone scoped by the VM for ASCS or SCS, with the database VMs left out so they can be
+resized freely. 2 claims sit in dated spans: zonal volume placement on Azure NetApp Files, in public preview, and
+Extension 1 of application volume groups, in preview.
+
+**What the two screens found.** The hazard scan found *networking*, which holds *working*, *networks*, which holds
+*works*, *times*, *time*, *long*, *belongs*, which holds *longs*, *already*, *changed* and *first* before either screen
+ran; all came out but the feature name *Accelerated Networking*. *Premium*, which earlier waves wrote around, stayed:
+here it is the name of the disk types the topic is about. The word screen listed four older queries holding every word,
+one past 60 before the draft and three at 50, 51 and 52, which the draft would each have taken one card higher;
+*reboots*, *many*, *open*, *opens* and *improve* were reworded, and only *what is a load balancer* was left. The first
+draft screen answered 27 of 28. *anchor vm ascs proximity placement group* found nothing, because the draft wrote
+*ASCS/SCS* and the search folds a separator between 2 letters away, so the page held the one word *ascsscs*, which
+*ascs*, 4 letters and matched as a whole word, can't find; the draft says *ASCS or SCS* now. Both screens widened *azure
+firewall premium idps*, the hundred-and-seventeenth wave's, from 1 card to 10: *premium* is now in 40 topics, exactly
+four times *idps*'s 10, so the relaxation stage drops it, and the query finds its card among the 10 that hold *idps*.
+That is kept as a trade, and the query stays at 10 until another topic names IDPS. The second draft screen answered all
+28, with the same 2 narrowings and the same widening.
+
+**What the census after the build found.** What the screens said: 1,956 of 1,978, 0 unexplained. 87 counts moved, 56 by
+exactly one, and the other 31 were the 28 new queries, the 2 narrowings the screens predicted, *expressroute route
+filter* 10 to 6 and *expressroute global reach* 10 to 7, each keeping its card, and the widening. The topic, its links
+and its path step cost the page 47,047 bytes, a little more than the last wave's 44,332, from seven cards again.
+
+**Links and the path.** Sixteen links both ways: *SAP on Azure Planning*, *SAP on Azure Identity &amp; RISE* and *SAP on
+Azure Compute*, the gaps before it; *Azure Networking*, for virtual networks, subnets and security groups; *Azure Load
+Balancer*, for the Standard SKU the clustered tiers need; *Azure Firewall*, for the appliance kept off the path between
+the tiers; *Azure Private Link &amp; Service Endpoints*, for the private endpoint Azure Files wants; *Azure
+ExpressRoute*, for the on-premises connection; *Azure Compute &amp; Storage*, for the disk types; *Storage Performance*,
+for IOPS, throughput and latency; *Storage Management*, *LVM &amp; Storage* and *RAID Levels Reference*, for the
+stripes; *SMB &amp; NFS at Scale* and *NFS &amp; Samba*, for the shares, sessions and UID and GID mapping; and *Cloud
+Fundamentals*, for availability zones. The AZ-120 path grows from 32 steps to 33, the topic after *File Services* at the
+end of the second skill area, and its blurb says the first 4 gaps are filled.
+
+**The queue.** AZ-120's fifth gap: SAP high availability — clustering HANA and SAP Central Services, Pacemaker with an
+Azure fence agent or an SBD device, the load balancing in front of such a cluster, storage-level replication, and
+restarting SAP systems, instances and HANA databases — read on Microsoft Learn first. This file is 3,718 lines after
+this record.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -3600,5 +3671,48 @@ rows were brought up to date before `make check` ran, and it passed. The topic a
 28 census queries, 0 of 28 -> 28 of 28 · census 1,928 of 1,950, 0 unexplained · dated claims 1,676 -> 1,710 · topics 1,703 -> 1,704
 word screen: 6 listed, none moved to the line; draft screen: 1 lost, 1 unmoved, 1 widened, fixed; census: 98 moved, 90 by one, 8 as screened
 search text: msi_res_id read as the word id, tipping entra verified id 8 -> 13; taken out of the visible text
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the hundred-and-ninetieth wave, and the slash the search folds away
+
+§194's queue: AZ-120's fourth gap. *Content ideas* §195 is the table.
+
+### Read first
+
+Twenty-three pages on Microsoft Learn, fetched and read before the census queries were written: thirteen documentation
+pages — the planning guide and its pages on storage types and on Azure Files, the DBMS guide, the page on latency and
+proximity placement groups, the SAP HANA operations guide and its storage, Premium SSD, Premium SSD v2, Ultra Disk and
+NFS v4.1 pages, the Accelerated Networking overview and the Write Accelerator page — and ten units of three training
+modules, on Azure networking and Azure storage for SAP and on application volume groups. The study guide was read again
+from the path wave's copy. Seventeen pages are cited; the seven units read and not cited are named in §195.
+
+### The order, kept
+
+The twenty-eight queries were written before the draft, from the study guide's words and the pages', and measured a site
+without the topic, 0 of 28: sixteen zeros and twelve that found other cards. The draft was scanned for the words earlier
+waves had to take out, screened by the word screen and the draft screen, fixed, screened again by both, and only then
+spliced.
+
+### What the gates found
+
+The linter passed the splice on its first run, and the annotator added twenty-five expansions, among them *NFS* in the
+topic's own name, *LUN*, *QoS*, *UID*, *GID* and *ZRS*. The topic was written without *NSG*, *ASG*, *NVA* and *KB* in
+its visible text: the dictionary reads *KB* as Knowledge Base, the wrong sense here, and holds 2 meanings for *ASG*, and
+the rest are spelled out, as the last waves did. The finding of the wave is a slash. *ASCS/SCS* is one word to the
+search, *ascsscs*, because a hyphen, dot, apostrophe, ampersand or slash between 2 letters or digits is folded away so
+that *Wi-Fi* and *wifi* match; a query for *ascs*, short enough to be matched only as a whole word, can't find it. The
+hundred-and-eighty-ninth wave's `msi_res_id` was the other half: an underscore isn't folded, so it stays a word break
+and *id* stood alone. A separator inside a name decides whether the name's parts are words, and the draft screen is what
+shows which. `check_volatility.py` counted no new console candidate, and the count stays at the three recorded as false
+positives. The social card and the plan's measured-state rows were brought up to date before `make check` ran, and it
+passed. The topic and its links and path step cost the page 47,047 bytes, so the 0.64 MiB left holds about 14 topics
+like it, and the page budget's estimate fell from ~104 to ~96.
+
+```
+2 commits · 1 topic, 7 cards · 26 anchors, 2 spans · AZ-120 path 32 -> 33 steps, 4 of 7 gaps filled
+28 census queries, 0 of 28 -> 28 of 28 · census 1,956 of 1,978, 0 unexplained · dated claims 1,710 -> 1,738 · topics 1,704 -> 1,705
+word screen: 4 listed, 3 reworded out, none moved to the line; draft screen: 1 missed, fixed; 1 widened, kept as a trade; census: 87 moved, 56 by one, 31 as screened
+search text: ASCS/SCS folded to the one word ascsscs, so ascs missed it; written as ASCS or SCS
 48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
