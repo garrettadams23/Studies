@@ -6700,6 +6700,315 @@ Get-MgContext | Select-Object Account, Scopes</pre>
               </div>
             </div>
           </div>
+<!-- ── TOPIC: COPILOT GROUNDING & DATA CONTROLS ─────────────────────── -->
+<div class="topic" data-reviewed="2026-12">
+  <div class="topic-header">
+    <span class="topic-icon">🔎</span>
+    <span class="topic-name">Copilot Grounding — Microsoft Graph, the Semantic Index, Purview &amp; Defender: What Copilot Can Read and What Stops It</span>
+    <span class="topic-badge">M365 • Copilot</span>
+    <span class="topic-chev">▶</span>
+  </div>
+  <div class="topic-body">
+    <div class="concept-card">
+      <div class="concept-label">Concept</div>
+      <div class="concept-title">Five Steps From Prompt to Answer, and Copilot Reads the Tenant in Two of Them</div>
+      <div class="concept-desc">
+        Microsoft Copilot is an orchestration engine in front of a large language model, and the model never held
+        the tenant's data. A prompt from Word, Teams or the Copilot app goes to the Copilot service, which grounds it:
+        it looks up what Microsoft Graph and the semantic index can find for that user and adds it to the prompt
+        before the model sees anything. The model's answer then passes through Microsoft Graph and the semantic index
+        again for post-processing, and reaches the app with citations to what it used. Microsoft Graph supplies both
+        content, the user's documents, email, calendar, chats, meetings and contacts, and context: the meeting the user
+        is in now, the email exchanges on a subject, last week's chats. Requests travel over HTTPS <span class="acro-exp">(HyperText Transfer Protocol Secure)</span> and the data stays
+        encrypted at rest. The model call goes to the nearest datacenters in the region and, under heavy load, to
+        other regions with capacity; for users in the European Union, traffic stays inside the EU Data Boundary.
+        <!-- fact: User prompts from Microsoft 365 apps are sent to Copilot; Copilot accesses Microsoft Graph and the semantic index for processing, sends the modified prompt to the LLM, receives the LLM response, accesses Microsoft Graph and the semantic index for post-processing, then sends the response and app command back to the apps; all requests are encrypted by HTTPS and customer data remains encrypted at rest | source: Microsoft Learn, "Semantic indexing for Microsoft Copilot", updated 2026-04-23, fetched and read | checked: 2026-12 -->
+        <!-- fact: Microsoft Copilot calls to the LLM are routed to the closest data centers in the region but can call into other regions where capacity is available during high utilization; for EU users, EU traffic stays within the EU Data Boundary | source: Microsoft Learn, "Data, Privacy, and Security for Microsoft Copilot", updated 2026-12-09, fetched and read | checked: 2026-12 -->
+        <!-- fact: Microsoft Copilot accesses content and context through Microsoft Graph, such as user documents, emails, calendar, chats, meetings and contacts, combined with the user's working context such as the meeting a user is in now; prompts, responses and data accessed through Microsoft Graph aren't used to train foundation LLMs; Microsoft Copilot services have opted out of the abuse monitoring, which includes human review of content, available in Azure OpenAI | source: Microsoft Learn, "Data, Privacy, and Security for Microsoft Copilot", updated 2026-12-09, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Step</th><th>What happens</th><th>Reads tenant data?</th></tr></thead>
+          <tbody>
+            <tr><td>1. The prompt leaves the app</td><td>Word, Teams or the Copilot app sends it to the Copilot service</td><td>No</td></tr>
+            <tr><td>2. Grounding</td><td>Copilot accesses Microsoft Graph and the semantic index as the signed-in user and adds what it finds</td><td>Yes, only what that user can open</td></tr>
+            <tr><td>3. The model call</td><td>The grounded prompt goes to the large language model</td><td>No; the model sees only what step 2 added</td></tr>
+            <tr><td>4. The draft answer</td><td>The model's response returns to Copilot</td><td>No</td></tr>
+            <tr><td>5. Post-processing</td><td>Copilot goes back to Microsoft Graph and the semantic index to finish the answer, then returns it with citations and any app command</td><td>Yes</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong>Grounding is lookup, not learning.</strong> Prompts, answers and anything read through Microsoft
+          Graph are not used for training the foundation models, and Copilot has opted out of the abuse monitoring with
+          human review that Azure OpenAI offers. Each answer is assembled on request from what one user can open, so
+          the control that matters is that user's access and not a model setting, the risk model behind
+          <span class="xref">Deploying AI Assistants — Copilot, Licensing &amp; Data Boundaries</span>.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Which experience</div>
+      <div class="concept-title">Only the Premium License Grounds in Microsoft Graph by Itself; Copilot Chat Sees What the User Brings</div>
+      <div class="concept-desc">
+        Microsoft names three licensed experiences, and they reach organizational data differently.
+        <span class="volatile" data-checked="2026-12">Copilot Chat (Basic), included with eligible Microsoft 365
+        licenses, and Microsoft 365 Copilot (Basic), the in-app features in Word, Excel, PowerPoint and OneNote without
+        the add-on, are grounded in the public web; Microsoft 365 Copilot (Premium) is the add-on license</span>, and
+        only it pulls organizational data in on its own, through Microsoft Graph and Work IQ, the layer that lets
+        Copilot and agents reason over an organization's content. A Basic user reaches organizational data only by
+        bringing it: uploading a file, using Copilot Chat in Outlook or Teams beside content they have open, or
+        calling a pay-as-you-go agent that has access to it. All three experiences carry Enterprise Data Protection
+        when the user signs in with a Microsoft Entra account, so prompts and answers fall under the same terms as
+        that user's mail in Exchange and files in SharePoint.
+        <!-- fact: Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) responses are grounded in web data and can't use organizational data via Microsoft Graph; users can upload files, use Copilot Chat with open content in Outlook and Teams, or use a pay-as-you-go agent with access to organizational content; Microsoft 365 Copilot (Premium), the add-on license, grounds automatically via Microsoft Graph and Work IQ; when Work IQ is off, responses aren't grounded in Microsoft Graph and Work IQ; all three are protected by Enterprise Data Protection when users sign in with Microsoft Entra accounts | source: Microsoft Learn, "Microsoft Copilot overview", updated 2026-11-30, fetched and read | checked: 2026-12 -->
+        <!-- fact: Interactions with data in Microsoft Graph are based on keyword matching, personalization and social matching, and access to tenant data in Microsoft Graph is gated by role-based access control | source: Microsoft Learn, "Semantic indexing for Microsoft Copilot", updated 2026-04-23, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Experience</th><th>Grounded in</th><th>Organizational data reaches it by</th></tr></thead>
+          <tbody>
+            <tr><td>Copilot Chat (Basic)</td><td>The public web</td><td>An upload, content open in Outlook or Teams, or a pay-as-you-go agent</td></tr>
+            <tr><td>Microsoft 365 Copilot (Basic)</td><td>The public web, with Copilot inside Word, Excel, PowerPoint and OneNote</td><td>The same three routes</td></tr>
+            <tr><td>Microsoft 365 Copilot (Premium)</td><td>The web, Microsoft Graph and Work IQ</td><td>Automatically, ranked by keyword, personalization and social matching; with Work IQ off, not at all</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong>Ask which experience a user is in before asking what Copilot can see.</strong> For a Basic user the
+          exposure is what people paste, upload or open, a usage-policy question; for a Premium user it is everything
+          their permissions reach, an access-review question, and assigning the add-on is the moment the second one
+          becomes urgent. Grounding in the web is governed apart from both, by one policy and the few words Copilot
+          sends Bing, in <span class="xref">Microsoft 365 Copilot Settings — Where Each Control Lives, Web Search &amp; the AI Providers That See Your Data</span>.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">The semantic index</div>
+      <div class="concept-title">The Semantic Index Matches Meaning, Cannot Be Turned Off, and Drops Whatever Search Drops</div>
+      <div class="concept-desc">
+        Beside keyword search, Copilot ranks content through the semantic index, which stores text from Microsoft
+        Graph as vectors, numbers placed so that similar meanings sit close together: a request for an email praising
+        a vendor's design also finds the words elated, excited and amazed. Microsoft builds it for users with a paid
+        Copilot license, with no admin step, and it cannot be disabled. The tenant-level index holds text-based files
+        from SharePoint Online; the user-level index is personal, kept with the user's mailbox and covering the
+        content in the table below. Documents users create reach it almost at once, a new file on a SharePoint site
+        that two or more users reach through site inheritance is indexed daily, and edits to indexed items are
+        picked up immediately. The
+        index stays in the tenant: user-level data where the mailbox is, tenant-level data in the SharePoint site's
+        region.
+        <!-- fact: The semantic index is generated from content in Microsoft Graph as vectors, is generated for users with a paid Microsoft Copilot license, is automatically enabled by Microsoft, and as an improvement to Microsoft 365 Search can't be disabled; the tenant-level index is generated from text-based SharePoint Online files and only surfaces results to users who already have access, from sites that remain searchable; documents created by users are indexed in near real time in the user's mailbox, new documents on SharePoint sites accessible via site inheritance by two or more users are indexed daily, and updated indexed documents are indexed immediately; user-level index information is stored where the user's mailbox is located and tenant-level index information in the region where the SharePoint site is located | source: Microsoft Learn, "Semantic indexing for Microsoft Copilot", updated 2026-04-23, fetched and read | checked: 2026-12 -->
+        <!-- fact: The user mailbox is supported at user level only; delegated, shared and archived mailboxes and archived SharePoint data aren't supported; Word, PowerPoint, PDF, aspx web page and OneNote files are supported at both levels and Copilot connector data at tenant level; files up to 512 MB are supported for PDF, PPTX and DOCX; selecting No for Allow this site to appear in search results under Search and offline availability excludes a SharePoint site from both Microsoft Search and the semantic index, with no option to exclude from only one of them | source: Microsoft Learn, "Semantic indexing for Microsoft Copilot", updated 2026-04-23, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Content</th><th>User-level index</th><th>Tenant-level index</th></tr></thead>
+          <tbody>
+            <tr><td>The user's own mailbox</td><td>Yes</td><td>Not applicable</td></tr>
+            <tr><td>Shared, delegated or archived mailboxes</td><td>No</td><td>Not applicable</td></tr>
+            <tr><td>Word, PowerPoint, PDF <span class="acro-exp">(Portable Document Format)</span>, web pages (aspx) and OneNote</td><td>Yes</td><td>Yes; PDF, PPTX and DOCX files up to 512 MB</td></tr>
+            <tr><td>Archived SharePoint data</td><td>No</td><td>No</td></tr>
+            <tr><td>Copilot connector data</td><td>Not applicable</td><td>Yes</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong>Taking a site out of the index takes it out of search.</strong> The one way to exclude a site from
+          the index is the site setting <span class="volatile" data-checked="2026-12">Site settings ▸ Search and offline
+          availability ▸ Allow this site to appear in search results: No</span>, which removes the site from Microsoft
+          Search and the semantic index together; Microsoft suggests it for payroll, HR or finance sites in tenants
+          without Purview DLP <span class="acro-exp">(Data Loss Prevention)</span>. Neither it nor Restricted Content Discovery, in
+          <span class="xref">Data Governance for AI — Oversharing at the Speed of Search</span>, changes who can
+          open the files.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">The access check</div>
+      <div class="concept-title">Copilot Respects Permissions, Including the Ones Nobody Meant to Grant</div>
+      <div class="concept-desc">
+        Every prompt runs in the security context of the user who typed it. Copilot surfaces only organizational data
+        that user has at least view permission to, through the same access controls as the rest of Microsoft 365, and
+        the semantic index keeps the same identity-based boundary, so grounding never reads what the user could not
+        open themselves. Access given to people outside the organization counts the same way, as through a Teams
+        shared channel. Two details change the usual picture. A sharing link for everyone in the organization does not put a
+        file in the tenant-level index; only a user who opens the link gets the file in their own index. And guest
+        accounts are not licensed for Copilot, so a guest never has Copilot in the tenant they visit.
+        <!-- fact: Microsoft Copilot only surfaces organizational data to which individual users have at least view permissions, including permissions given to users outside the organization through inter-tenant collaboration such as shared channels in Microsoft Teams; Semantic Index honors the user identity-based access boundary so the grounding process only accesses content the current user is authorized to access | source: Microsoft Learn, "Data, Privacy, and Security for Microsoft Copilot", updated 2026-12-09, fetched and read | checked: 2026-12 -->
+        <!-- fact: Sharing content with a link that works with everyone in the organization doesn't make the information part of the tenant level index; only users that select a link they have access to have the information added to their user index; indexing data doesn't change access permissions | source: Microsoft Learn, "Semantic indexing for Microsoft Copilot", updated 2026-04-23, fetched and read | checked: 2026-12 -->
+        <!-- fact: All Microsoft 365 Copilot prompts run in the security context of the user who initiates the prompt | source: Microsoft Learn, "Learn about using Microsoft Purview Data Loss Prevention to protect interactions with Microsoft 365 Copilot, Copilot Chat, and Cowork", updated 2026-11-09, fetched and read | checked: 2026-12 -->
+        <!-- fact: Guest accounts aren't licensed to use Copilot | source: Microsoft Learn, "Apply principles of Zero Trust to Microsoft Copilot", updated 2026-05-21, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>How the user reaches a file</th><th>Can Copilot use it for them?</th></tr></thead>
+          <tbody>
+            <tr><td>Membership of the site, team or group that holds it</td><td>Yes</td></tr>
+            <tr><td>A sharing link the user has opened</td><td>Yes</td></tr>
+            <tr><td>An organization-wide link the user never opened</td><td>Not through the index, which such links do not feed</td></tr>
+            <tr><td>A Teams shared channel with another organization</td><td>Yes, as far as the channel's permissions go</td></tr>
+            <tr><td>A guest account</td><td>No Copilot in the host tenant; guests are not licensed for it</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong>Copilot is the fastest permissions audit a tenant will ever have, so run the real one before it.</strong>
+          Whatever a user can open, Copilot can quote, which means the oversharing a pilot exposes was there before
+          the pilot. Fix it at the source, in groups, site membership and links, with
+          <span class="xref">The Sharing &amp; Permissions Model — Why It Sprawls, and How to Contain It</span>.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Labels and encryption</div>
+      <div class="concept-title">Encryption Is the One Check Beyond Access: Copilot Needs EXTRACT as Well as VIEW</div>
+      <div class="concept-desc">
+        Sensitivity labels add a layer the access check alone does not. When a label applies encryption, the user
+        needs both the VIEW and the EXTRACT usage rights for Copilot to return the content, and Copilot checks the
+        same two rights on encryption from the Azure Rights Management service without a label, such as Purview
+        Message Encryption or Information Rights Management. Other encryption is handled bluntly: Copilot never returns
+        S/MIME-protected email and is unavailable in Outlook while one is open, and it reads a password-protected
+        document only while the user has it open in the same app. Items encrypted with Purview Customer Key or a
+        bring-your-own root key (BYOK) are returned like any others. Until the tenant setting that enables
+        sensitivity labels for Office files in SharePoint is on, the encrypted files Copilot can reach are only those
+        open in Office apps on Windows.
+        Labels travel with answers too: Copilot Chat marks its latest answer with the highest-priority label among its
+        sources, and a draft Copilot in Word, PowerPoint or Outlook makes from a labeled file inherits that label.
+        <!-- fact: When a sensitivity label applies encryption, users must have the EXTRACT usage right as well as VIEW for AI apps to return the data; encryption from the Azure Rights Management service without labels is checked for VIEW and EXTRACT the same way; S/MIME protected emails won't be returned by Copilot and Copilot isn't available in Outlook when one is open; password-protected documents can't be accessed by AI apps unless the user has them open in the same app; items encrypted with Customer Key or BYOK are supported; when sensitivity labels aren't enabled for SharePoint and OneDrive, the encrypted files Copilot can access are limited to data in use from Office apps on Windows | source: Microsoft Learn, "Use Microsoft Purview to manage data security & compliance for Microsoft 365 Copilot & Microsoft 365 Copilot Chat", updated 2026-05-01, fetched and read | checked: 2026-12 -->
+        <!-- fact: Microsoft 365 Copilot Chat displays the sensitivity label for items in the response and citations, and its latest response shows the highest priority label from the data used; Copilot in Word, PowerPoint and Outlook automatically apply the source item's label to new content, the highest priority label when multiple files are used, and the user can override an inherited label | source: Microsoft Learn, "Use Microsoft Purview to manage data security & compliance for Microsoft 365 Copilot & Microsoft 365 Copilot Chat", updated 2026-05-01, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Protection on the item</th><th>What Copilot does</th></tr></thead>
+          <tbody>
+            <tr><td>Encrypting label, user holds VIEW and EXTRACT</td><td>Returns it, cites it and summarizes it</td></tr>
+            <tr><td>Encrypting label, user holds VIEW only</td><td>Leaves it out, although the user can open it</td></tr>
+            <tr><td>Label without encryption</td><td>Uses it, shows the label in citations, and passes it to new drafts</td></tr>
+            <tr><td>S/MIME email</td><td>Never returns it; Copilot is off in Outlook while one is open</td></tr>
+            <tr><td>Password-protected document</td><td>Reads it only while the user has it open in the same app</td></tr>
+            <tr><td>Customer Key or BYOK</td><td>Treats it like any other item</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong>A label that grants VIEW without EXTRACT keeps a file out of Copilot's answers.</strong> People can
+          still read it; Copilot will not summarize it, a choice to make deliberately, label by label, before the
+          rollout. A user can replace an inherited label, and remove it unless labeling is mandatory. Purview DLP is the
+          other route, keeping chosen labels out of Copilot without touching encryption, in
+          <span class="xref">Sensitivity Labels &amp; DLP — Classification That Survives Contact With Users</span>.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">What gets recorded</div>
+      <div class="concept-title">Each Prompt Leaves Three Records: an Audit Event, a Hidden Mailbox Copy and the User's Own History</div>
+      <div class="concept-desc">
+        Copilot activity is logged by Audit (Standard), with nothing to configure beyond auditing itself. A user's
+        interaction with Microsoft 365 Copilot or Cowork is an audit record of type <code>CopilotInteraction</code>:
+        who asked, when and in which app, and under <code>AccessedResources</code> every file, email or site Copilot
+        read, with its sensitivity label, any policy that blocked it and an <code>XPIADetected</code> flag, while each
+        prompt in <code>Messages</code> carries <code>JailbreakDetected</code>. Use of third-party AI <span class="acro-exp">(Artificial Intelligence)</span> apps the
+        organization never deployed is recorded as <code>AIAppInteraction</code> only once pay-as-you-go billing for
+        it is on, and kept for 180 days. The words of prompts and answers are stored elsewhere, in a hidden folder of the user's mailbox, where
+        eDiscovery finds them under the condition Type ▸ Copilot activity and retention policies keep or delete them.
+        Users can delete their own Copilot activity history from the My Account portal.
+        <!-- fact: Copilot and AI app activities are logged automatically as part of Audit (Standard); user interactions with Microsoft Copilot applications such as Microsoft 365 Copilot and Cowork are recorded with the CopilotInteraction record type, whose AccessedResources lists the resources Copilot accessed with SensitivityLabelId, PolicyDetails and XPIADetected, and whose Messages carry a JailbreakDetected flag; AIAppInteraction records for third-party AI apps not deployed in the organization use pay-as-you-go billing and are retained for 180 days | source: Microsoft Learn, "Audit logs for Copilot and AI applications", updated 2026-08-26, fetched and read | checked: 2026-12 -->
+        <!-- fact: Data from generative AI messages is stored in a hidden folder in the mailbox of the user who runs the AI app and is searchable by eDiscovery; retention policies for Microsoft 365 Copilot and Copilot Chat are now separate from Teams chats, with locations such as Microsoft Copilot experiences; expired items move to the SubstrateHolds folder for at least 1 day, the timer job typically takes 1 to 7 days to run, permanent deletion is suspended by holds, and messages visible in AI apps are not an accurate reflection of whether they are retained or deleted | source: Microsoft Learn, "Learn about retention for Copilot & AI apps", updated 2025-09-23, fetched and read | checked: 2026-12 -->
+        <!-- fact: User prompts and responses for AI apps are stored in a user's mailbox, retrieved in eDiscovery with the query condition Type, Contains any of, Copilot activity | source: Microsoft Learn, "Microsoft Purview data security and compliance protections for generative AI apps", updated 2026-05-27, fetched and read | checked: 2026-12 -->
+        <!-- fact: Users can delete their Copilot activity history, which includes their prompts and the responses Copilot returns, by going to the My Account portal | source: Microsoft Learn, "Data, Privacy, and Security for Microsoft Copilot", updated 2026-12-09, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Record</th><th>Where it is kept</th><th>Read with</th></tr></thead>
+          <tbody>
+            <tr><td>The audit event: who, when, which app, which files</td><td>The unified audit log</td><td>Purview Audit, or the AI activities in activity explorer</td></tr>
+            <tr><td>The prompt and answer text</td><td>A hidden folder in the user's mailbox</td><td>eDiscovery, under Copilot activity</td></tr>
+            <tr><td>The user's history</td><td>Copilot itself</td><td>The user, who can delete it from the My Account portal</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong>Check retention with eDiscovery, never with what Copilot shows.</strong> A retention policy for
+          Copilot now has its own location, <span class="volatile" data-checked="2026-12">Microsoft Copilot
+          experiences</span>, apart from Teams chats. An expired message waits in the mailbox's SubstrateHolds folder
+          for at least a day and is purged on a cycle of one to seven days, and a hold suspends the purge, so a message
+          can linger in the app after its retention ends, or vanish from the app while a hold still keeps it. Holds
+          and the search are in
+          <span class="xref">eDiscovery, Content Search &amp; the Audit Log — Answering Legal Without Guessing</span>.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Built-in defenses</div>
+      <div class="concept-title">Jailbreak and Cross-Prompt Injection Classifiers Screen Inputs Before the Model Runs</div>
+      <div class="concept-desc">
+        Some protection needs no admin at all. Copilot runs two kinds of classifier on its inputs, jailbreak
+        classifiers for prompts written to get around its safeguards and cross-prompt injection attack (XPIA)
+        classifiers for instructions hidden in content it reads, an email or a document, and blocks high-risk prompts before the
+        model runs, though not in every scenario. Content filters look for hate and fairness, sexual, violence and
+        self-harm harms in prompts and answers; protected material detection catches copyrighted text and code under
+        license restrictions; and in some scenarios further filters stop Copilot from making inferences about an employee's
+        performance, attitude or emotional state from their workplace communication. A classifier that fires leaves
+        its mark in the audit record, and Purview's Insider Risk Management has a Risky AI usage policy template that
+        looks for prompt injection attempts and access to protected materials, with its insights flowing into
+        Defender XDR <span class="acro-exp">(Extended Detection and Response)</span>.
+        <!-- fact: Microsoft Copilot mitigates jailbreak attacks using jailbreak and cross-prompt injection attack (XPIA) classifiers that analyze inputs and help block high-risk prompts prior to model execution, which may not be available in all scenarios; content harm filters cover Hate and Fairness, Sexual, Violence and Self-harm; protected material detection covers text subject to copyright and code subject to licensing restrictions; workplace harms filters restrict inferences, judgments or evaluations about an employee's performance, attitude, internal or emotional state | source: Microsoft Learn, "Data, Privacy, and Security for Microsoft Copilot", updated 2026-12-09, fetched and read | checked: 2026-12 -->
+        <!-- fact: The Insider Risk Management Risky AI usage policy template detects risky usage that includes prompt injection attacks and accessing protected materials, and its insights are integrated into Microsoft Defender XDR; Communication Compliance covers user prompts and responses for AI apps | source: Microsoft Learn, "Use Microsoft Purview to manage data security & compliance for Microsoft 365 Copilot & Microsoft 365 Copilot Chat", updated 2026-05-01, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Threat</th><th>Microsoft's built-in control</th><th>What the admin adds</th></tr></thead>
+          <tbody>
+            <tr><td>A prompt written to slip past the safeguards</td><td>Jailbreak classifier, before the model runs</td><td>The Risky AI usage policy, to see who tries</td></tr>
+            <tr><td>Instructions hidden in an email or file</td><td>Cross-prompt injection classifier</td><td>The DLP rule, in preview, that keeps external email out of grounding</td></tr>
+            <tr><td>Harmful or protected content</td><td>Content filters and protected material detection</td><td>Communication Compliance policies over prompts and answers</td></tr>
+            <tr><td>Judgments about an employee</td><td>Workplace harms filters</td><td>Nothing; the restriction is Microsoft's</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong>Prompt injection arrives in what Copilot reads, so narrow what it reads.</strong> The classifiers are
+          Microsoft's; the admin's levers are the inputs, through the DLP rule that keeps external email out of
+          grounding, and the watch, through the Risky AI usage template, whose signals reach Defender XDR beside the
+          rest of <span class="xref">The Insider Threat Program — Malicious, Negligent &amp; Compromised</span>.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Defender and Zero Trust</div>
+      <div class="concept-title">Defender Keeps an Attacker From Turning Copilot Into Their Own Search Engine</div>
+      <div class="concept-desc">
+        Copilot shortens the path from a stolen account to sensitive data: whoever holds the session can ask in one
+        sentence for what an intruder once had to hunt for. That is why Microsoft's Zero Trust guidance for Copilot
+        lists seven layers to deploy or validate before assigning licenses, data protection, identity and access, app
+        protection, device management, threat protection, secure collaboration in Teams and user permissions to data,
+        and why Defender sits among them. Microsoft 365 E3 brings Defender for Office 365 Plan 1 and Defender for
+        Endpoint Plan 1; E5 adds Defender XDR, with Defender for Identity, Defender for Office 365 Plan 2, Defender for
+        Endpoint Plan 2 and Defender for Cloud Apps, whose catalog's Generative AI category is how Purview recognizes
+        AI apps people reach in a browser. Intune App Protection policies keep Copilot's output from being pasted into
+        apps outside the permitted list. For agents, Defender with an
+        <span class="volatile" data-checked="2026-12">Agent 365 license</span> discovers them, finds risky settings
+        through advanced hunting, checks their tool calls as they run, auditing by default and blocking by custom
+        rule, and detects indirect prompt injection, secret leakage and LLM <span class="acro-exp">(Large Language Model)</span> reconnaissance.
+        <!-- fact: To apply Zero Trust to Microsoft Copilot, apply seven layers of protection: data protection, identity and access, app protection, device management and protection, threat protection, secure collaboration with Teams, and user permissions to data, piloted and deployed before assigning Copilot licenses; Microsoft 365 E3 includes Defender for Office 365 Plan 1 and Defender for Endpoint P1, and E5 adds Defender XDR with Defender for Identity, Defender for Office 365 P2, Defender for Endpoint P2 and Defender for Cloud Apps; Intune App Protection policies can prevent copying Copilot-generated content to apps that aren't in the permitted list | source: Microsoft Learn, "Apply principles of Zero Trust to Microsoft Copilot", updated 2026-05-21, fetched and read | checked: 2026-12 -->
+        <!-- fact: Other AI apps are detected through browser activity and categorized as Generative AI in the Defender for Cloud Apps catalog | source: Microsoft Learn, "Microsoft Purview data security and compliance protections for generative AI apps", updated 2026-05-27, fetched and read | checked: 2026-12 -->
+        <!-- fact: With an Agent 365 license, Microsoft Defender discovers agents, assesses their posture with Advanced Hunting, evaluates tool invocations in real time with a default rule that audits and custom rules that can block, and detects threats such as indirect prompt injection, secret leakage and LLM reconnaissance | source: Microsoft Learn, "Protect AI assets from emerging threats and vulnerabilities using Microsoft Defender", updated 2026-11-17, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Layer</th><th>Product</th><th>Stops</th></tr></thead>
+          <tbody>
+            <tr><td>Identity and access</td><td>Entra MFA <span class="acro-exp">(Multi-Factor Authentication)</span> and Conditional Access</td><td>A stolen password becoming a Copilot session</td></tr>
+            <tr><td>Threat protection</td><td>Defender XDR</td><td>The phishing and malware that come before the search</td></tr>
+            <tr><td>App protection</td><td>Intune App Protection policies</td><td>Copilot's answers pasted into personal apps</td></tr>
+            <tr><td>AI agents</td><td>Defender with Agent 365</td><td>Unsafe tool calls and prompt injection while agents run</td></tr>
+            <tr><td>Other AI apps</td><td>Defender for Cloud Apps</td><td>Data sent to generative AI apps no Copilot control reaches</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong>Copilot's outermost control is the sign-in.</strong> Every permission, label and DLP rule above
+          assumes the person asking is the account's real user; a session stolen with a phished password or a replayed
+          token inherits all of it. Put MFA, Conditional Access and Defender XDR's detection in place before the
+          rollout, as in
+          <span class="xref">Entra ID Protection — Conditional Access That Reacts to Risk, Not Just Rules</span>.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 <div class="topic" data-reviewed="2026-11">
   <!-- ── TOPIC: MICROSOFT 365 COPILOT SETTINGS ───────────────────────────── -->
   <div class="topic-header">
