@@ -2059,6 +2059,348 @@ Get-Mailbox <span class="var">-Identity</span> <span class="str">"support@contos
   </div>
 </div>
 
+<!-- ── TOPIC: PURVIEW RISK TOOLS ─────────────────────────────────── -->
+<div class="topic" data-reviewed="2026-12">
+  <div class="topic-header">
+    <span class="topic-icon">🚩</span>
+    <span class="topic-name">Purview Risk Tools — Compliance Manager, DLP <span class="acro-exp">(Data Loss Prevention)</span> Alerts, Communication Compliance &amp; Activity Explorer</span>
+    <span class="topic-badge">M365 • Purview</span>
+    <span class="topic-chev">▶</span>
+  </div>
+  <div class="topic-body">
+    <div class="concept-card">
+      <div class="concept-label">Concept</div>
+      <div class="concept-title">Four Purview Tools Answer Four Different Questions, Each on Its Own Delay</div>
+      <div class="concept-desc">
+        When something is wrong with how a tenant handles data, Purview says so in four places, and each answers its
+        own question. Compliance Manager asks whether the controls a regulation or standard calls for are in place,
+        and turns the answer into a risk-weighted compliance score. A DLP alert says that an action on sensitive
+        content matched a rule in a data loss prevention policy that was set to raise one. Communication Compliance
+        flags messages in email, Teams, Viva Engage and Copilot that break a conduct or regulatory policy, for named
+        reviewers to read. Activity explorer shows what was done to labeled and sensitive content over the last 30
+        days. Each runs on a delay that Learn states, and the table sets them side by side.
+        <!-- fact: Compliance Manager assesses compliance across a multicloud environment with pre-built and custom assessments, improvement actions and a risk-based compliance score | source: Microsoft Learn, "Microsoft Purview Compliance Manager", updated 2025-12-03, fetched and read | checked: 2026-12 -->
+        <!-- fact: Communication Compliance detects regulatory and business conduct violations, such as sensitive information, harassing or threatening language and adult content, in email, Teams, Microsoft 365 Copilot and Copilot Chat, Viva Engage and third-party communications | source: Microsoft Learn, "Learn about Communication Compliance", updated 2025-02-27, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Tool</th><th>The question it answers</th><th>Where its data comes from</th><th>Delay Learn states</th><th>How far back</th></tr></thead>
+          <tbody>
+            <tr><td>Compliance Manager</td><td>Are the controls a regulation asks for in place?</td><td>Signals from Purview solutions, Secure Score and Defender for Cloud, plus what your people record</td><td>Status within 24 hours of a change; about seven days to collect data at the start</td><td>A running score, not a log</td></tr>
+            <tr><td>DLP alerts</td><td>Did an action on sensitive content match a rule set to alert?</td><td>DLP policy rule matches</td><td>Up to 3 hours before a new or modified alert setting produces alerts</td><td>30 days in Purview, six months in the Defender portal</td></tr>
+            <tr><td>Communication Compliance</td><td>Did a message break a conduct or regulatory policy?</td><td>Copies of matching messages from the channels in scope</td><td>Within an hour for message text, up to 24 hours for attachments and text in images</td><td>Alerts page: 30 days; matches kept 1 month to 7 years</td></tr>
+            <tr><td>Activity explorer</td><td>What was done to labeled or sensitive content, and by whom?</td><td>The unified audit log</td><td>60 to 90 minutes for Exchange, SharePoint, OneDrive and Teams</td><td>30 days</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong>Choose the tool by the question.</strong> An auditor's question goes to Compliance Manager, a leak in
+          progress to DLP alerts, a conversation to Communication Compliance, and "who did this to the file" to
+          activity explorer. How each Purview solution maps to what an auditor asks is in
+          <span class="xref">Purview Overview — The Compliance Surface, Mapped to What Auditors Ask</span>.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Compliance Manager</div>
+      <div class="concept-title">The Compliance Score Adds Points per Improvement Action, Weighted From 27 Down to 1 by the Risk It Removes</div>
+      <div class="concept-desc">
+        Compliance Manager scores progress on improvement actions, the recommended steps behind each control that a
+        regulation, standard or policy requires. Controls are Microsoft managed, for its cloud services; yours; or
+        shared, implemented by both. An assessment groups the controls of one regulation, and a single assessment can
+        cover Microsoft 365, Azure, Amazon Web Services and Google Cloud together; templates exist for over 360
+        regulations, and you can build custom ones. Before you configure any other assessment, the score comes from
+        the default Data Protection Baseline assessment, included at every subscription level and drawn mainly from
+        NIST <span class="acro-exp">(National Institute of Standards and Technology)</span> CSF <span class="acro-exp">(Cybersecurity Framework)</span> and ISO <span class="acro-exp">(International Organization for Standardization)</span>, with elements of FedRAMP <span class="acro-exp">(Federal Risk and Authorization Management Program)</span> and GDPR <span class="acro-exp">(General Data Protection Regulation)</span>. Other regulations depend on licensing. Four premium AI
+        templates, the EU Artificial Intelligence Act (the EU AI Act), ISO/IEC 23894:2023, ISO/IEC 42001:2023 and the
+        NIST AI Risk Management Framework 1.0, cover Copilot and the other generative AI apps Purview supports, and
+        each one used counts toward the purchased premium licenses.
+        <!-- fact: One assessment can cover Microsoft 365, Azure, AWS and GCP; templates for over 360 regulations; the default Data Protection Baseline assessment is included at all subscription levels and sets the initial score; four premium AI templates (EU Artificial Intelligence Act, ISO/IEC 23894:2023, ISO/IEC 42001:2023, NIST AI RMF 1.0) count toward purchased premium licenses | source: Microsoft Learn, "Build and manage assessments in Compliance Manager", updated 2026-07-01, fetched and read | checked: 2026-12 -->
+        Each action's points depend on two properties. Mandatory actions can't be bypassed, like a centrally managed
+        password policy; discretionary ones rely on users, like a rule to lock an unattended computer. Preventative
+        actions address a specific risk, detective ones monitor for irregular conditions, corrective ones limit the
+        damage after an incident. Points are awarded per action per assessment, so a 10-point action in two
+        assessments is worth 20, except technical actions scoped to the tenant, which count once. The overall score is
+        calculated by counting each Microsoft action and each of your technical actions once and each nontechnical
+        action once per group, so it can differ from the average of your assessment scores. An assessment reads
+        Complete when every control has passed, or at least one has and the rest are out of scope, and Incomplete
+        when at least one has failed.
+        <!-- fact: Scores are preventative mandatory 27, preventative discretionary 9, detective mandatory 3, detective discretionary 1, corrective mandatory 3, corrective discretionary 1; points are per action per assessment except tenant-scoped technical actions; the overall score counts nontechnical actions once per group and can differ from the average of assessments; the baseline draws from NIST CSF, ISO, FedRAMP and GDPR; recommendations are not a guarantee of compliance | source: Microsoft Learn, "Compliance Manager scoring", updated 2025-02-24, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Action type</th><th>Mandatory</th><th>Discretionary</th></tr></thead>
+          <tbody>
+            <tr><td>Preventative</td><td>27 points</td><td>9 points</td></tr>
+            <tr><td>Detective</td><td>3 points</td><td>1 point</td></tr>
+            <tr><td>Corrective</td><td>3 points</td><td>1 point</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong>A full score is not a compliance certificate.</strong> Microsoft's scoring page says Compliance
+          Manager's recommendations should not be read as a guarantee of compliance; whether a control is effective in
+          your regulatory environment is yours to judge. Secure Score's matching recommendations test some improvement
+          actions automatically, and what those recommendations are worth on their own is in
+          <span class="xref">Secure Score &amp; the Tenant Baseline — Which Recommendations Are Worth Doing</span>.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Improvement actions</div>
+      <div class="concept-title">An Improvement Action Goes From Assignee to Assessor, and Your Own Evidence Keeps Its Automatic Test Off</div>
+      <div class="concept-desc">
+        The Improvement actions page lists what your organization must do; under the shared responsibility model,
+        Microsoft completes its own actions. Many are tested for you, from signals in Purview solutions such as DLP,
+        Communication Compliance and Insider Risk Management, from Secure Score, from Defender for Cloud for Azure, AWS <span class="acro-exp">(Amazon Web Services)</span>
+        and Google Cloud, and through connectors for Salesforce and Zoom. Automatic testing is on by default for every
+        eligible action, takes about seven days to collect its data and count it in the score, and statuses refresh
+        every 24 hours. An action you have put your own testing data or evidence into keeps automatic testing off,
+        even when automation becomes available for it, so that Compliance Manager does not overwrite your data.
+        <!-- fact: Compliance Manager detects signals from Purview solutions, Secure Score and Defender for Cloud for Azure, AWS and GCP, with connectors for Salesforce and Zoom; automatic testing is on by default for eligible actions and statuses refresh every 24 hours | source: Microsoft Learn, "Working with improvement actions in Compliance Manager", updated 2025-02-24, fetched and read | checked: 2026-12 -->
+        <!-- fact: Automatic testing takes approximately seven days to fully collect data; adding your own testing data or evidence to an action turns automatic testing off for it so Compliance Manager doesn't overwrite your data; a user holds one role at a time; Reader maps to Global reader and Security reader, Contribution and Assessor to Compliance Administrator, Administration to Compliance Administrator, Compliance Data Administrator and Security Administrator; GCC High and DoD set roles only in Microsoft Entra | source: Microsoft Learn, "Get started with Compliance Manager", updated 2024-11-27, fetched and read | checked: 2026-12 -->
+        Assign the action to a person, who gets an email with a direct link, except in GCC High and DoD <span class="acro-exp">(Department of Defense)</span>. They set an
+        implementation status: Not implemented, Implemented, Alternative implementation for non-Microsoft tools,
+        Planned, or Out of scope, which takes the action out of the score. They upload evidence, documents, images,
+        video, archives or links, and an assessor examines it: Passed earns the action's full points, and Failed lets
+        the assessor assign it back. Evidence can be deleted only until the action is Passed, Failed or Out of scope,
+        and common actions synchronize across the assessments in a group, so one implementation can meet several
+        regulations. Only users with a Compliance Manager role can open it, and a user holds a single role, which a new one replaces.
+        <!-- fact: The assigned user receives an email, except in GCC High and DoD; implementation statuses are Not implemented, Implemented, Alternative implementation, Planned and Out of scope; evidence can't be deleted once Passed, Failed or Out of scope; Pass gives the total points and Fail lets the assessor assign it back; common actions synchronize across groups | source: Microsoft Learn, "Working with improvement actions in Compliance Manager", updated 2025-02-24, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Compliance Manager role</th><th>What it allows</th><th>Microsoft Entra roles listed against it</th></tr></thead>
+          <tbody>
+            <tr><td>Reader</td><td>Read data, not edit it</td><td>Global Reader, Security Reader</td></tr>
+            <tr><td>Contribution</td><td>Edit data, upload evidence, and create assessments</td><td>Compliance Administrator</td></tr>
+            <tr><td>Assessor</td><td>Edit data, but not create assessments</td><td>Compliance Administrator</td></tr>
+            <tr><td>Administration</td><td>Manage assessments, templates and tenant data; assign improvement actions</td><td>Compliance Administrator, Compliance Data Administrator, Security Administrator</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong>Give the person who examines evidence the Assessor role.</strong> It lets them set the test result
+          without the full rights to create assessments, which Contribution adds. Which Entra roles to hand out at all,
+          and how to keep them temporary, is in
+          <span class="xref">Admin Roles &amp; Least Privilege — The Roles Worth Knowing, and PIM for the Rest</span>.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">DLP alerts</div>
+      <div class="concept-title">A DLP Alert Is a Setting in a Policy Rule: One Alert per Match, or One When a Threshold Is Crossed</div>
+      <div class="concept-desc">
+        DLP raises an alert only where a policy rule is set to. A single-event alert fires on each match and suits
+        rare, serious events, such as one email with ten or more credit card numbers leaving the organization; even
+        so, matches of one rule within a minute of each other become one alert with an E5 license, or within 15
+        minutes with E3, windows the admin cannot change. A tenant setting in preview, user and rule based alert
+        aggregation, groups matches by rule and user instead, over 15 to 60 minutes, so expect more alerts. An
+        aggregate alert waits for a threshold, a number of matches or a volume of data, such as more than 100
+        sensitive files accessed or more than 25 MB leaving within 60 minutes; its window is 60 to 999 minutes, and it is
+        available only with the All users option. Every DLP subscription can raise single-event alerts; threshold
+        alerts need A5, E5 or G5, or a lower plan with Defender for Office 365 Plan 2 (formerly Office 365 Advanced
+        Threat Protection Plan 2, the name Learn still uses), the Microsoft Purview Suite or the eDiscovery and Audit add-on.
+        <!-- fact: Events from one rule within one minute are aggregated for E5 and 15 minutes for E3, not configurable; user and rule based aggregation (preview) uses a 15 to 60 minute tenant window; aggregate alerts use a count or volume threshold over 60 to 999 minutes, only for All users; single-event alerts for every DLP subscription, aggregate alerts for A5, E5, G5, or E1, F1, G1, E3, G3 with Office 365 Advanced Threat Protection Plan 2, Microsoft Purview Suite or the eDiscovery and Audit add-on; alerts take up to 3 hours after configuring; alert email, incident report and user notification are sent once per document | source: Microsoft Learn, "Get started with the data loss prevention alerts", updated 2026-06-26, fetched and read | checked: 2026-12 -->
+        A new or modified alert setting can take up to 3 hours to produce alerts. The alert email, the incident report
+        email and the user notification go out once per document, so a file shared twice still sends one. What gets
+        scanned differs by location: in SharePoint and OneDrive, DLP scans existing items as well as new ones, while
+        in Exchange it scans only new messages, never mail stored in a mailbox or archive.
+        <!-- fact: In SharePoint and OneDrive DLP scans existing items as well as new ones; in Exchange only new email messages are scanned, not existing email stored in a mailbox or archive | source: Microsoft Learn, "Learn about data loss prevention", updated 2026-06-26, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Alert setting</th><th>What becomes one alert</th><th>Window</th></tr></thead>
+          <tbody>
+            <tr><td>Single-event, the default</td><td>Matches of one rule from any users</td><td>1 minute with E5, 15 minutes with E3; fixed</td></tr>
+            <tr><td>User and rule based (preview)</td><td>Matches of one rule by one user</td><td>15, 30, 45 or 60 minutes, set for the tenant</td></tr>
+            <tr><td>Threshold by count or volume</td><td>Matches of one rule across all users, once the count or data volume is reached</td><td>60 to 999 minutes, set in the rule</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong>Alert on the rare event, set a threshold for the common one.</strong> Microsoft's own examples put
+          single-event alerts on low-volume, highly sensitive rules and aggregate alerts on rules that match often.
+          Designing the rules those alerts hang from is in
+          <span class="xref">Sensitivity Labels &amp; DLP — Classification That Survives Contact With Users</span>.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Responding to DLP alerts</div>
+      <div class="concept-title">Respond in Purview's Dashboard, and Check Whether Defender's Queue Still Sees DLP Alerts</div>
+      <div class="concept-desc">
+        Purview's DLP Alerts dashboard, under Data loss prevention, Alerts, needs the Manage alerts role plus DLP
+        Compliance Management or its view-only version; seeing the matched content itself needs the Content Explorer
+        Content Viewer role group, so a custom role without it lets an analyst triage without reading the data. To
+        respond to an alert, open it: Summarize with Copilot has Security Copilot write a summary, and on the Events
+        tab each event's Actions menu marks it a true match or a false positive. The User activity summary tab adds
+        the user's exfiltration activities over up to 120 days, if sharing is on in Insider Risk Management settings
+        and the user is in scope of an insider risk policy. Set the disposition, assign the alert, and set its status
+        to Resolved once the action is taken; an Alert Triage Agent, in preview, sorts alerts into Needs attention,
+        Less urgent and Not categorized.
+        <!-- fact: The DLP Alerts dashboard needs the Manage alerts role and DLP Compliance Management or View-Only DLP Compliance Management; content preview needs the Content Explorer Content Viewer role group; Summarize with Copilot; the Events tab marks a true match or a false positive; the User activity summary needs sharing on in insider risk management settings, covers up to 120 days and needs the user in scope of an insider risk policy; set Status to Resolved; the Alert Triage Agent (preview) uses Needs attention, Less urgent and Not categorized; audit log retention controls how long an alert remains visible in the console | source: Microsoft Learn, "Get started with the Data Loss Prevention Alerts dashboard", updated 2026-06-26, fetched and read | checked: 2026-12 -->
+        Alert lifetime is stated two ways: the DLP overview gives 30 days in the Purview dashboard and six months in
+        the Defender portal, while the dashboard's own page ties an alert's visibility to the audit log policies the
+        organization configures. Purview's alerts page, dated June 2026, recommends the Defender portal for
+        investigating DLP alerts, but Defender's own page now says
+        <span class="volatile" data-checked="2026-12">a built-in alert tuning rule for DLP signals took effect in early
+        October 2026 and records them as behaviors instead of alerts, so they raise no alert and do not appear in the
+        incident queue; they stay available to advanced hunting in the BehaviorInfo and BehaviorEntities tables, and
+        the rule is disabled under Settings ▸ Microsoft Defender XDR <span class="acro-exp">(Extended Detection and Response)</span> ▸ Alert tuning</span>. With the rule disabled,
+        Defender groups DLP alerts into incidents, correlates them with alerts from other solutions such as Defender
+        for Endpoint, filters them by DLP policy name and user, and remediates users, files and devices in place; that
+        takes Office 365 or Microsoft 365 E5 or A5, or the E5 or A5 Compliance or Information Protection and
+        Governance license. An admin restricted to an administrative unit sees only that unit's DLP alerts.
+        <!-- fact: DLP alerts are available in the Defender portal for six months and in the Purview DLP alerts dashboard for 30 days; an administrative unit restricted admin sees only that unit's DLP alerts | source: Microsoft Learn, "Learn about data loss prevention", updated 2026-06-26, fetched and read | checked: 2026-12 -->
+        <!-- fact: The Defender XDR dashboard is the recommended location for investigating and managing DLP alerts | source: Microsoft Learn, "Get started with the data loss prevention alerts", updated 2026-06-26, fetched and read | checked: 2026-12 -->
+        <!-- fact: A built-in alert tuning rule for DLP signals took effect in early October 2026, setting them as behaviors instead of alerts so they don't generate alerts or appear in the incident queue; they remain in the BehaviorInfo and BehaviorEntities tables for advanced hunting; disable the rule in Settings, Microsoft Defender XDR, Alert tuning; with it disabled, DLP alerts are grouped in incidents, correlated, filterable by policy name and user, with in-place remediation, for Office 365 or Microsoft 365 E5/A5, E5/A5 Compliance or E5/A5 Information Protection and Governance | source: Microsoft Learn, "Investigate data loss prevention alerts with Microsoft Defender XDR", updated 2026-07-02, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Where</th><th>When DLP alerts appear there</th><th>Kept, as Learn states it</th></tr></thead>
+          <tbody>
+            <tr><td>Purview's DLP Alerts dashboard</td><td>Whenever a rule set to alert matches</td><td>30 days by the DLP overview; the audit log policies by the dashboard page</td></tr>
+            <tr><td>Defender XDR incident queue</td><td><span class="volatile" data-checked="2026-12">Only with the DLP alert tuning rule disabled</span></td><td>Six months by the DLP overview</td></tr>
+            <tr><td>Defender advanced hunting</td><td><span class="volatile" data-checked="2026-12">As behaviors in BehaviorInfo and BehaviorEntities while the rule is on</span></td><td>Not stated for behaviors</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong>If DLP alerts stopped showing in Defender in October 2026, the tuning rule is why.</strong> A
+          security team that watches only Defender's incident queue
+          <span class="volatile" data-checked="2026-12">has seen no DLP alerts since then unless someone disabled the
+          rule</span>. Decide which team answers DLP alerts, then either disable the rule and handle them beside
+          everything else in
+          <span class="xref">Defender XDR Incidents &amp; Advanced Hunting — One Queue for Mail, Devices, Identities &amp; Apps</span>,
+          or give the data protection team the Purview dashboard.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Communication Compliance</div>
+      <div class="concept-title">Communication Compliance Reads People's Messages, So It Starts Pseudonymized and Closed to Global Administrators</div>
+      <div class="concept-desc">
+        Communication Compliance is an insider risk solution that detects messages breaking regulatory or conduct
+        rules: sensitive information, harassing or threatening language, adult content, or the communications a firm
+        must check under procedures such as those FINRA Rule 3110 requires. It covers Exchange Online email, Teams,
+        Viva Engage in native mode, Microsoft 365 Copilot and Copilot Chat prompts and responses, and third-party
+        sources such as Instant Bloomberg. It is built with privacy by design: usernames are pseudonymized by default,
+        access is role-based, investigators are opted in by an admin, and audit logs record what reviewers do. Global
+        Administrators cannot see or use Communication Compliance by default. Communication Compliance Admins set up
+        policies, while acting on an alert takes the Analysts or Investigators role group plus being a reviewer in the
+        policy behind it.
+        <!-- fact: Usernames are pseudonymized by default, role-based access controls are built in, investigators are opted in by an admin and audit logs are in place; FINRA Rule 3110 is an example requirement to check user communications; channels include Teams, Exchange Online, Microsoft 365 Copilot and Copilot Chat, Viva Engage in native mode and third-party sources such as Instant Bloomberg; by default Global Administrators don't have access to Communication Compliance features | source: Microsoft Learn, "Learn about Communication Compliance", updated 2025-02-27, fetched and read | checked: 2026-12 -->
+        A policy starts from a template below or as a custom policy, scoped to all users, chosen users and groups or
+        an adaptive scope, in the Inbound, Outbound or Internal direction; a review percentage under 100% gives
+        reviewers a random sample. Policies scan every hour: message text is detected within an hour, attachments and
+        text read from images within 24 hours. Each policy's storage limit is 100 GB or 1 million messages, whichever
+        comes sooner; notices go out at 80, 90 and 95 percent, the policy deactivates at the limit, and deleting a
+        deactivated policy deletes all its messages, so copy it instead. Policies cannot be renamed or managed with
+        PowerShell. Each gets an alert policy that can take up to 24 hours to start: by default four matching
+        activities within 60 minutes raise a medium-severity alert, and recipients get one notification email per 24
+        hours. Filter email blasts, on by default for new policies, keeps bulk mail, spam and phishing out of alerting. Users report
+        internal Teams chats with Report inappropriate content, on by default, into a User-reported messages policy.
+        <!-- fact: Policies can't be renamed and PowerShell isn't supported; templates as listed, with review percentages of 100% or 10%; scans every hour; detection in 1 hour for email and Teams body and Copilot prompts, 24 hours for attachments and OCR; storage limit 100 GB or 1 million messages, notices at 80, 90 and 95 percent, deactivation at the limit, deleting it deletes its messages; the alert policy can take up to 24 hours, default threshold 4 activities in 60 minutes, medium severity, one email every 24 hours; Filter email blasts is on by default for new policies; Report inappropriate content is enabled by default for the User-reported messages policy | source: Microsoft Learn, "Create and manage Communication Compliance policies", updated 2026-06-22, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Template</th><th>Channels and direction</th><th>Reviewed</th><th>Detects with</th></tr></thead>
+          <tbody>
+            <tr><td>Detect conflict of interest</td><td>Exchange, Teams, Viva Engage; internal only</td><td>100%</td><td>No conditions</td></tr>
+            <tr><td>Detect Microsoft 365 Copilot and Copilot Chat interactions</td><td>Copilot; all directions</td><td>100%</td><td>Prompt Shields and Protected material classifiers</td></tr>
+            <tr><td>Detect inappropriate content</td><td>Teams, Viva Engage; all directions</td><td>100%</td><td>Hate, Violence, Sexual and Self-harm classifiers</td></tr>
+            <tr><td>Detect inappropriate images</td><td>Exchange, Teams; all directions</td><td>100%</td><td>Adult and Racy image classifiers</td></tr>
+            <tr><td>Detect inappropriate text</td><td>Exchange, Teams, Viva Engage; all directions</td><td>100%</td><td>Threat, Discrimination and Targeted harassment classifiers</td></tr>
+            <tr><td>Detect financial regulatory compliance</td><td>Exchange, Teams, Viva Engage; inbound and outbound</td><td>10%</td><td>Six classifiers, such as Money laundering and Stock manipulation</td></tr>
+            <tr><td>Detect sensitive info types</td><td>Exchange, Teams, Viva Engage; all directions</td><td>10%</td><td>Sensitive information types, a custom dictionary, attachments over 1 MB</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong>The reviewer list is the control.</strong> Reviewers read what colleagues wrote, so keep usernames
+          pseudonymized, choose reviewers who are not the people being watched, and settle the legal basis before any
+          policy goes live, as the program in
+          <span class="xref">The Insider Threat Program — Malicious, Negligent &amp; Compromised</span> explains.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Remediation</div>
+      <div class="concept-title">An Alert Bundles Several Policy Matches, and Each Match Is Resolved, Tagged, Escalated or Removed From Teams</div>
+      <div class="concept-desc">
+        Communication Compliance reports policy violations as alerts, and an alert isn't a policy match: it generally
+        groups several matches and is created, with email to its recipients, once the required number is reached. The
+        Alerts page shows the last 30 days of alerts ordered by severity, and reviewers read each match as plain text, in
+        conversation, translated, and beside the user's history of past notices; a Sentiment column marks the negative
+        ones to read sooner. <span class="volatile" data-checked="2026-12">Copilot summaries of flagged messages are
+        temporarily unavailable</span>. Resolving a match also resolves it in every other policy that caught it, a
+        preview setting on by default, and Unresolve moves items back to Pending. Communication Compliance stores a
+        copy of each matching message, never the original, and keeps copies for the Policy Match Preservation period,
+        1 month, 6 months, 1 year or 7 years, 1 year by default, which a policy can override; older copies are deleted
+        permanently and the originals are untouched. Download takes up to 3 MB, Export files up to 3 GB.
+        <!-- fact: The Alerts page shows the last 30 days of alerts by severity; an alert generally consists of multiple policy matches; the Copilot summarization capability is temporarily unavailable; Cross-policy resolution (preview) is on by default; Unresolve moves messages back to Pending; Communication Compliance stores a copy of the message, not the original; Policy Match Preservation offers 1 month, 6 months, 1 year or 7 years, default 1 year, and a policy's period takes precedence; Download is limited to 3 MB and Export files to 3 GB; Escalate for investigation creates an eDiscovery (Premium) case with up to 100 messages, needs no additional permissions and doesn't resolve or tag the message; Remove message in Teams replaces the message with a policy tip; Item was misclassified appears only for trainable classifiers | source: Microsoft Learn, "Investigate and remediate Communication Compliance alerts", updated 2026-06-22, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Action</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td>Resolve</td><td>Moves the match to Resolved; Item was misclassified notes a false detection, offered only for trainable classifiers</td></tr>
+            <tr><td>Tag as</td><td>Marks it Compliant, Non-compliant or Questionable, or with up to 10 custom tags per policy</td></tr>
+            <tr><td>Notify</td><td>Emails the user a warning from a notice template</td></tr>
+            <tr><td>Escalate</td><td>Emails other reviewers named in the policy</td></tr>
+            <tr><td>Escalate for investigation</td><td>Opens an eDiscovery (Premium) case with up to 100 messages and no extra permissions; it does not resolve or tag the match</td></tr>
+            <tr><td>Remove message in Teams</td><td>Hides the message behind a policy tip naming the policy; the sender can still review it</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong>Escalate for investigation is the handoff to legal.</strong> It moves the case into eDiscovery
+          (Premium), which preserves, collects, reviews and exports the content, the tooling in
+          <span class="xref">eDiscovery, Content Search &amp; the Audit Log — Answering Legal Without Guessing</span>.
+          Communication Compliance's own copies expire with the preservation period, so a matter that may reach court
+          should not rest on them.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Activity explorer</div>
+      <div class="concept-title">Activity Explorer Replays 30 Days of the Audit Log for Labeled and Sensitive Content, an Hour or More Behind</div>
+      <div class="concept-desc">
+        Activity explorer reports what was done to labeled content and to content DLP matched, from the unified audit
+        log, over up to 30 days: labels applied, upgraded, downgraded or removed, auto-labeling simulations, files
+        read, DLP rule matches in
+        Exchange, SharePoint, OneDrive, Teams and on-premises repositories, and, with Endpoint DLP, actions on Windows
+        10 and 11 and the three most recent major macOS versions, such as printing, copying to the clipboard or a network share, and access
+        by an unallowed app. It is not live: the delay is 60 to 90 minutes for Exchange, SharePoint, OneDrive and
+        Teams and more for other services, and an offline device backfills when it reconnects. An empty view right
+        after a new policy usually means the pipeline hasn't caught up; a single activity can be confirmed in Audit.
+        <!-- fact: Activity explorer data comes from the unified audit logs, up to 30 days; 60 to 90 minutes for core services, other services can take longer; offline devices backfill; confirm an activity in Audit; activities include label applied, label changed, auto-labeling simulation, file read, protection applied and removed, DLP matches from Exchange, SharePoint, OneDrive, Teams and on-premises locations, and Endpoint DLP device events from Windows 10, Windows 11 and the three most recent major macOS versions such as print, copy to clipboard, copy to network share and access by an unallowed app | source: Microsoft Learn, "Get started with activity explorer", updated 2026-07-22, fetched and read | checked: 2026-12 -->
+        About 50 filters, among them activity type, sensitivity label, user and device name, and filter sets such as
+        Endpoint DLP activities, Egress activities and DLP policies that detected activities, narrow the view, though
+        dropdowns list only values found in the initial 500 records. It needs an Information Protection role or the
+        Compliance Administrator, Security Administrator or Security Reader role group. The gaps are documented: legacy
+        labels from Azure Information Protection, since renamed, can appear as GUIDs <span class="acro-exp">(Globally Unique Identifier)</span>, and there are no labeling events from Power BI <span class="acro-exp">(Business Intelligence)</span>, which the audit log holds, or Defender for Cloud Apps. In Outlook a label on one email in
+        a thread is applied to later replies and logged as automatic labeling even where none is configured, and only
+        the last label before sending is recorded.
+        <!-- fact: About 50 filters; filter options are generated from the first 500 records; filter sets include Endpoint DLP activities, Sensitivity labels applied, changed, or removed, Egress activities and DLP policies that detected activities; roles are Information Protection Admin, Analyst, Investigator and Reader, or the Compliance Administrator, Security Administrator and Security Reader role groups; no Exchange retention activities; legacy AIP labels may appear as GUIDs; many highly confidential items downgraded to general is the page's example of something to act on | source: Microsoft Learn, "Get started with activity explorer", updated 2026-07-22, fetched and read | checked: 2026-12 -->
+        <!-- fact: Outlook thread labels appear as automatic labeling events; Outlook records the last labeling event before send; Power BI labeling is not reported but is in the audit logs, and Defender for Cloud Apps is not reported; upgrade and downgrade actions can be filtered by Label event type, and remove label actions map to the label removed activity | source: Microsoft Learn, "Labeling activities available in Activity explorer", updated 2024-12-16, fetched and read | checked: 2026-12 -->
+        <!-- fact: User overrides appear as the DLP rule undo activity and items matching a DLP rule as DLP rule matched | source: Microsoft Learn, "Learn about data loss prevention", updated 2026-06-26, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Question</th><th>Where to look in activity explorer</th></tr></thead>
+          <tbody>
+            <tr><td>Who removed or downgraded a sensitivity label?</td><td>The label removed activity, or the Label event type filter for upgrades and downgrades</td></tr>
+            <tr><td>Which DLP policies caught something?</td><td>The filter set DLP policies that detected activities, or the activity DLP rule matched</td></tr>
+            <tr><td>Who overrode a DLP policy tip?</td><td>The activity DLP rule undo</td></tr>
+            <tr><td>What did devices do with sensitive files?</td><td>The filter set Endpoint DLP activities</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong>Use it to test whether the controls hold.</strong> Microsoft's own example is a large number of items
+          labeled highly confidential being downgraded to general, a reason to tighten the policies rather than a
+          report to file. The device side of those events, and the rules that block them, is in
+          <span class="xref">Sensitive Information Types &amp; Endpoint DLP — The Pattern That Finds It, and the Device That Stops It</span>.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ── TOPIC: EDISCOVERY & AUDIT ─────────────────────────────── -->
 <div class="topic" data-reviewed="2026-11">
   <div class="topic-header">
