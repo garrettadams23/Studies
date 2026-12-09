@@ -3011,6 +3011,61 @@ all 7 gaps are filled.
 paths from the guides fetched in the hundred-and-fifty-third wave that still wait are the three AB exams', each study
 guide read again before any census. This file is 4,095 lines after this record.
 
+## 199. What shipped — the hundred-and-ninety-fourth wave, an AB-900 path and the Copilot tasks it found missing
+
+Recorded below as *Session — the hundred-and-ninety-fourth wave, Copilot's administrator in pieces*. §198's queue.
+
+| Skill area | Weight | Where the path reads it |
+|---|---|---|
+| Identify the core features and objects of Microsoft 365 services | 30 to 35% | *Licensing Without Tears*, *M365 Tenant Anatomy*, *Mailbox Types &amp; Delegation*, *Microsoft 365 Groups*, *SharePoint Online Architecture*, *The Sharing &amp; Permissions Model*, *Teams Architecture*, *Teams Policies*, *Zero Trust*, *Multi-Factor Authentication*, *Defender Threat Intelligence*, *Defender XDR Incidents &amp; Advanced Hunting*, *Azure — Getting Started &amp; Entra ID*, *OAuth 2.0, OIDC &amp; SAML*, *Entra ID — Sign-In &amp; Conditional Access Troubleshooting*, *Entra ID Protection*, *Secure Score &amp; the Tenant Baseline*, *Admin Roles &amp; Least Privilege*, *App Registrations, Service Principals &amp; Consent* |
+| Understand data protection and governance tasks for Microsoft 365 and Copilot | 35 to 40% | *Purview Overview*, *Sensitivity Labels &amp; DLP*, *Sensitive Information Types &amp; Endpoint DLP*, *Retention Policies vs Retention Labels*, *The Insider Threat Program*, *eDiscovery, Content Search &amp; the Audit Log*, *Deploying AI Assistants*, *AI Ethics &amp; Responsible AI*, *Data Governance for AI* |
+| Perform basic administrative tasks for Copilot and agents | 25 to 30% | *Microsoft 365 Copilot Settings*, *Running Copilot*, *Reporting &amp; Usage Analytics*, *Agents in Microsoft 365* |
+
+**Which three.** The record of the guides fetched while the hundred-and-fifty-second wave's gates ran lists AI-103's,
+AI-102's, DP-600's, DP-700's, AZ-120's and PL-300's, and *three AB exams'* without naming them. Learn's study guides
+list seven AB exams today: AB-100, *Agentic AI Business Solutions Architect*; AB-410, *Building Intelligent
+Applications*; AB-620, *Designing and Building Integrated AI Solutions in Copilot Studio*; AB-650, which has its path;
+AB-730, *AI Business Professional*; AB-731, *AI Transformation Leader*; and AB-900, *Microsoft 365 Copilot and Agent
+Administration Fundamentals*. The six without a path were fetched in this wave. Three of them give skills measured from
+a date still to come: AB-410's and AB-620's from 18 December 2026, and AB-731's from 11 January 2027. AB-900 goes first:
+its skill areas are an administrator's, and 23 of the 32 topics its path reads are already on AB-650's.
+
+**Copilot's administrator, found in pieces.** AZ-120 found the Azure under SAP and none of SAP. AB-900 finds most of
+what it asks: Microsoft 365's services and objects, their identity and threat protection, and Purview's labels, DLP,
+retention, insider risk and audit, and beside them Copilot's settings, its credits and its agents' registry.
+Seventy-three terms were taken from the guide's bullets, in the guide's words where it names a feature and as the
+feature that does the job where it names only the job, and searched for in the site's visible text. Nine appear nowhere:
+one of thirty-two in the first skill area, the Microsoft 365 admin center's org settings; five of twenty-four in the
+second, the semantic index, Compliance Manager, responding to DLP alerts, the data access governance report and
+restricted access control; and three of seventeen in the third, Analyst, saved and scheduled prompts, and user access to
+agents. Several of the 64 that appear are thin. Communication Compliance is a row in *Purview Overview*'s table and a
+policy an adaptive scope can target; activity explorer appears in two topics in passing; Researcher once, in the table
+of what Copilot's web search setting allows; the Power Platform admin center twice, neither time for agents; and agent
+approval once, as the line-of-business agents an admin approves and publishes. Entra's Enterprise applications page is
+named in four topics, always in passing, and *App Registrations* never says it is where the service principals it
+describes are listed. The path reads what is there, and six gaps follow, which the blurb names.
+
+**Read from the study guide**, skills measured as of 14 October 2026 and last updated 14 September 2026, fetched in this
+wave. Its change log lists the audience profile and the first skill area as unchanged, and marks a minor change in one
+group of that area, *Identify the core security features of Microsoft 365 services*.
+
+**Each claim in the blurb was checked against its step**, 77 on 32 steps, by a script that looked for each claim's words
+in the step's visible text. *M365 Tenant Anatomy* has the same Entra ID directory underneath every admin center and
+three kinds of domain name; *Microsoft 365 Groups* sets the security group and the distribution list beside the
+Microsoft 365 group; *Defender Threat Intelligence* has the standalone portal retired in August 2026; *Sensitivity
+Labels &amp; DLP* calls Data Security Posture Management the newer form of DSPM for AI; *eDiscovery, Content Search
+&amp; the Audit Log* keeps Audit (Standard) for 180 days and Audit (Premium) a year by default; and *Running Copilot*
+has the cost dashboard four hours behind and the usage report two days. The first run stopped before any claim was
+checked: a slug prefix matched both *Zero Trust* and its explained-simply companion, and the script now takes an exact
+slug first. The path's *for* line first called AB-900 the fundamentals beneath AB-650, which the guide does not say, and
+now says only that it is a fundamentals exam. Three candidates from AB-650's path were left off: *Alert Policies in
+Defender for Office 365*, whose alerts are not DLP's; *Self-Service Password Reset &amp; Password Protection*, a task no
+AB-900 bullet names; and *External Collaboration*, since no bullet names guests.
+
+**The queue.** AB-900's first gap: the Microsoft 365 admin center's org settings, the organization's configuration
+beside its domain names, and Entra's Enterprise applications as the list of a tenant's service principals, read on
+Microsoft Learn first. This file is 4,184 lines after this record.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -4091,5 +4146,39 @@ topics like it, and the page budget's estimate fell from ~82 to ~72.
 36 census queries, 0 of 36 -> 36 of 36 · census 2,052 of 2,074, 0 unexplained · dated claims 1,822 -> 1,872 · topics 1,707 -> 1,708
 word screen: 9 listed, 1 reworded, none to the line; draft screen: 36 answered, 3 narrowed, 3 widened; census: 182 moved, 174 by one, 8 explained
 two of Learn's pages on Azure Monitor for SAP solutions give the SUSE cluster exporter different ports; the topic names both
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the hundred-and-ninety-fourth wave, Copilot's administrator in pieces
+
+§198's queue. *Content ideas* §199 is the table.
+
+### Read first
+
+AB-900's study guide, fetched in this wave with the five other AB guides that have no path: skills measured as of 14
+October 2026, last updated 14 September 2026. The path maps its three skill areas onto 32 existing topics, twenty-two of
+them in `m365`, four in `sec`, and three each in `cloud` and `ai`, and names six gaps.
+
+### What the gates found
+
+A path wave adds no census queries, and the census stayed at 2,052 of 2,074, no count moving. The paths gate counted 138
+paths and 2,987 steps, and every hand-written topic is still on one. Before the blurb named a gap, the site's visible
+text was searched for 73 of the guide's terms, and each pattern's hits were read before the count stood. Seven patterns
+changed, four narrowed and three widened. *Compliance Manager*'s one hit without regard to case is a careers table where
+it is a job title, so it is matched as the product is written and finds nothing; *Analyst* found SOC analysts and now
+looks for the agent; *custom agents* found a passing mention of MCP and now looks for declarative and line-of-business
+agents and those built in Copilot Studio; and the pattern for DLP alerts found one, the high-severity DLP alert an
+Insider Risk Management data leaks policy can start from, and now needs an alert queue or an alert being triaged or
+resolved. *Exchange admin center* missed the console's address in *M365 Tenant Anatomy*; agent approval missed *approved
+and published by an admin*; and *Data Lifecycle Management*, written as the guide writes it, found nothing, while
+*Purview Overview* and *Sensitivity Labels &amp; DLP* write it in lower case, as the SAP operations topic does for SAP's
+own. *Data explorer* still counts two topics, one of them for Azure Data Explorer, and the one that is Purview's is
+*Sensitive Information Types &amp; Endpoint DLP*. Each claim the blurb makes about a step was checked against that step,
+77 on 32 steps. The social card did not change, since it counts topics and domains, and the page budget's estimate fell
+by one topic, to ~71, from the path alone.
+
+```
+2 commits · 1 path, 32 steps · 6 gaps named · paths 137 -> 138, steps 2,955 -> 2,987 · topics 1,708
+census 2,052 of 2,074, 0 unexplained
 48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
