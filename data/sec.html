@@ -9498,7 +9498,7 @@ POST /token   grant_type=authorization_code
                   <table class="ref-table">
                     <tr><th>Test step</th><th>What it typically uncovers</th></tr>
                     <tr><td>Retrieve the credential</td><td>The safe key holder has left, or the envelope is empty</td></tr>
-                    <tr><td>Authenticate</td><td>The password expired. <strong>Many tenants expire passwords by default</strong>, and the account has not been touched in a year</td></tr>
+                    <tr><td>Authenticate</td><td>The password expired. Microsoft 365 passwords never expire by default, but <strong>a tenant that set an expiration policy expires this account too</strong>, and nobody has signed in to it for a year<!-- fact: By default passwords never expire for a Microsoft 365 organization; a User Administrator can set cloud-only passwords to expire after 14 to 730 days, and password expiration notifications are no longer supported | source: Microsoft Learn, "Set the password expiration policy for your organization", updated 2026-03-13, fetched and read | checked: 2026-12 --></td></tr>
                     <tr><td>Confirm the exclusion still applies</td><td>A new conditional-access policy was created without the exclusion</td></tr>
                     <tr><td>Confirm the alert fires</td><td>The alert rule was tuned away, or points at a mailbox nobody reads</td></tr>
                     <tr><td>Re-seal and record</td><td>The step people skip &mdash; and then the account sits with a known credential</td></tr>

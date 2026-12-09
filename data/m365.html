@@ -111,6 +111,292 @@
   </div>
 </div>
 
+<!-- ── TOPIC: ORG SETTINGS & ENTERPRISE APPLICATIONS ──────────────── -->
+<div class="topic" data-reviewed="2026-12">
+  <div class="topic-header">
+    <span class="topic-icon">🎛️</span>
+    <span class="topic-name">Org Settings &amp; Enterprise Applications — Tenant-Wide Switches in the Microsoft 365 and Entra Admin Centers</span>
+    <span class="topic-badge">M365 • Foundations</span>
+    <span class="topic-chev">▶</span>
+  </div>
+  <div class="topic-body">
+    <div class="concept-card">
+      <div class="concept-label">Concept</div>
+      <div class="concept-title">Settings ▸ Org Settings: Three Tabs of Defaults for the Whole Tenant</div>
+      <div class="concept-desc">
+        Most of a tenant's organization-wide defaults sit on one page of the Microsoft 365 admin center:
+        <span class="volatile" data-checked="2026-12">Settings ▸ Org settings</span>, reached through Show all when
+        Settings is hidden. The page has three tabs — Services, Security &amp; privacy (Learn also calls it the
+        Security and Privacy tab) and the Organization profile tab. An admin without a suitable role doesn't see the
+        Org settings option at all, and several entries are doorways rather than settings: Self-service password reset
+        opens the Password reset page in the Microsoft Entra admin center.
+        <!-- fact: Org Settings is under Settings in the Microsoft 365 admin center, reached through Show all; an admin without an appropriate role doesn't see the Org Settings option; the Security and Privacy tab holds the Password expiration policy | source: Microsoft Learn, "Set the password expiration policy for your organization", updated 2026-03-13, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Tab</th><th>What it holds</th><th>Entries read in this topic</th></tr></thead>
+          <tbody>
+            <tr><td>Services</td><td>Defaults for workloads and add-ons</td><td>Microsoft 365 Groups, Calendar, Windows 365, Reports</td></tr>
+            <tr><td>Security &amp; privacy</td><td>Sign-in and data-access policy for every user</td><td>Password expiration policy, Idle session timeout, Self-service password reset, Customer Lockbox, Baseline Security Mode</td></tr>
+            <tr><td>Organization profile</td><td>How the tenant looks and which release track it follows</td><td>Custom themes, Custom tiles for Apps, Release preferences</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong>Read Org settings as a list of outer limits, each finished in a second console.</strong>
+          Several entries reach every user and offer no scope at all — idle session timeout, the Reports privacy
+          setting, the Copilot Chat footer — while others only open the door that Entra, Teams or SharePoint then
+          decides. Before changing one, find the console that holds the rest of the policy; the split between them is
+          in <span class="xref">M365 Tenant Anatomy — The Tenant, Its Domains &amp; the Admin Centers</span>.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Reference</div>
+      <div class="concept-title">The Services Tab: Guests in Groups, Calendars, Cloud PCs and Reports</div>
+      <div class="concept-desc">
+        Each Services entry sets a default that users and group owners then operate inside. Guest access for
+        Microsoft 365 groups is on unless someone turns it off. External calendar sharing comes in two steps, and the
+        anonymous one appears only once the other is on. Usage reports hide names until a Global Administrator says
+        otherwise.
+        <!-- fact: Guest access for Microsoft 365 groups is turned on by default; at Org settings, Services, Microsoft 365 Groups an admin chooses whether people outside the organization can access group resources and whether group owners can add people outside the organization to groups; SharePoint and Teams have their own guest sharing settings | source: Microsoft Learn, "Manage guest access in Microsoft 365 groups", updated 2026-04-22, fetched and read | checked: 2026-12 -->
+        <!-- fact: At Org settings, Services, Calendar, the option Let your users share their calendars with people outside of your organization who have Office 365 or Exchange must be selected before Allow anyone to access calendars with an email invitation becomes available; anonymous access offers free/busy with time only, free/busy with time, subject and location, or all calendar appointment information; users then choose whether and how much to share | source: Microsoft Learn, "Share Microsoft 365 calendars with people outside your organization", updated 2026-03-16, fetched and read | checked: 2026-12 -->
+        <!-- fact: New Cloud PCs are created with the Windows 11 operating system and the Standard User account type by default; the defaults are set at Org settings, Services, Windows 365 and apply only to newly created Cloud PCs, not existing ones | source: Microsoft Learn, "Change your organization's address, contact preferences, and technical contact in the Microsoft 365 admin center", updated 2026-04-29, fetched and read | checked: 2026-12 -->
+        <!-- fact: By default all usage reports hide usernames, display names, groups and sites; a Global Administrator shows them by clearing Conceal user, group, and site names in all reports at Org settings, Services, Reports; the setting also applies to the Microsoft 365 usage reports in Microsoft Graph and Power BI and to usage reports in the Teams admin center, and showing identifiable information is a logged event in the audit log | source: Microsoft Learn, "Microsoft 365 admin center usage reports overview", updated 2026-08-28, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Entry</th><th>What it controls</th><th>Worth knowing</th></tr></thead>
+          <tbody>
+            <tr><td>Microsoft 365 Groups</td><td>Whether people outside the organization can reach group resources, and whether group owners can add them</td><td>Groups guest access is on by default. SharePoint and Teams keep their own guest sharing settings</td></tr>
+            <tr><td>Calendar</td><td>External calendar sharing with people outside the organization on Microsoft 365 or Exchange; then anonymous calendar sharing through an email invitation, at one of three levels: free/busy only, free/busy with subject and location, or all appointment details</td><td>The anonymous option appears only once external sharing is on, and each user still chooses whether to share and how much</td></tr>
+            <tr><td>Windows 365</td><td>The operating system and the Cloud PC default account type for new Cloud PCs</td><td>Windows 11 and Standard User unless set otherwise. Existing Cloud PCs keep theirs</td></tr>
+            <tr><td>Reports</td><td>Conceal user, group, and site names in all reports</td><td>On by default. A Global Administrator clears it; Power BI <span class="acro-exp">(Business Intelligence)</span> and Teams admin center usage reports follow, and the change is audited</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong>A Services entry is the ceiling, not the whole policy.</strong> Groups guest access here is one of
+          three settings a guest passes through — SharePoint and Teams each have their own, covered in
+          <span class="xref">External Collaboration — Guests, B2B &amp; the Lifecycle Nobody Owns</span> — and
+          anonymous calendar sharing still leaves each user deciding what to share. Check the Reports entry before an
+          adoption review: with names concealed the reports count people but can't name them, which is the point of
+          <span class="xref">Reporting &amp; Usage Analytics — Adoption Data That Answers a Real Question</span>.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Reference</div>
+      <div class="concept-title">Security &amp; Privacy: Password Expiration, Idle Session Timeout and Self-Service Reset</div>
+      <div class="concept-desc">
+        Passwords never expire by default, and the admin center labels that choice as the recommended one. A User
+        Administrator who needs expiry clears <strong>Set passwords to never expire (recommended)</strong> and enters
+        14 to 730 in <strong>Days before passwords expire</strong>. The password expiration policy covers cloud-only
+        accounts — not users on password hash sync, pass-through authentication or federation — and is held per
+        managed domain, so a domain added later, or converted from federated to managed, keeps the default until the
+        policy is re-enabled. The admin center and the apps no longer send expiry notifications, and someone who uses
+        only the Outlook app isn't made to change the password until the cached one expires, which can be days late.
+        <!-- fact: By default passwords never expire for the organization; a User Administrator clears Set passwords to never expire (recommended) and enters 14 to 730 in Days before passwords expire; the Microsoft 365 admin center and apps no longer support password expiration notifications; Outlook-only users aren't forced to reset until the cached password expires, which can take days; the policy is set per managed domain and a new or converted domain keeps the default until the policy is re-enabled; it applies to cloud-only users, not password hash sync, pass-through authentication or federation; Entra users can't reuse their last password and that can't be modified | source: Microsoft Learn, "Set the password expiration policy for your organization", updated 2026-03-13, fetched and read | checked: 2026-12 -->
+        <!-- fact: Idle session timeout signs users out of Microsoft 365 web apps, not desktop or mobile apps; Security, Application or Cloud Application administrators see the setting, and a Global Administrator is required for initial activation; it applies to the entire organization and can't be scoped; it overrides Outlook web app and SharePoint idle policies; it is per browser session and the user must be inactive on all Microsoft 365 web app tabs; users aren't signed out with SSO from the device joined account, after choosing Stay signed in, or on a managed compliant or domain-joined device with a supported browser; triggering only on unmanaged devices needs Entra ID P1 or P2 and a Conditional Access policy with Use app enforced restrictions; it isn't supported when third-party cookies are disabled | source: Microsoft Learn, "Idle session timeout for Microsoft 365", updated 2026-04-29, fetched and read | checked: 2026-12 -->
+        <!-- fact: Microsoft cloud-only accounts have a predefined password policy whose only changeable items are whether passwords expire and after how many days; Microsoft's latest guidance discourages password expiration policies for cloud-only accounts and recommends that passwords never expire; Microsoft 365 requires at least eight characters and Microsoft recommends a 14-character minimum | source: Microsoft Learn, "Password policy recommendations for Microsoft 365 passwords", updated 2026-04-08, fetched and read | checked: 2026-12 -->
+        <!-- fact: Org settings, Security and privacy, Self-service password reset opens the Password reset page in the Microsoft Entra admin center, where reset is enabled for All or Selected groups; it is included with paid business, education and nonprofit plans but doesn't work with a trial; with on-premises Active Directory it requires Entra ID P1 or P2 | source: Microsoft Learn, "Let users reset their own passwords", updated 2026-01-05, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Entry</th><th>What it does</th><th>What it doesn't do</th></tr></thead>
+          <tbody>
+            <tr><td>Password expiration policy</td><td>Expires cloud-only passwords after 14 to 730 days. Entra separately refuses a user's last password, and that rule can't be modified</td><td>Notify users before expiry, or reach hybrid identities on password hash sync, pass-through authentication or federation</td></tr>
+            <tr><td>Idle session timeout</td><td>Signs users out of Microsoft 365 web apps after the idle period chosen, once a "Your session is about to expire" prompt goes unanswered. It overrides Outlook on the web's and SharePoint's own idle settings</td><td>Touch desktop or mobile apps; target a group; sign out a user who got SSO <span class="acro-exp">(Single Sign-On)</span> from a joined device, chose Stay signed in, or is on a managed device; run at all where third-party cookies are blocked</td></tr>
+            <tr><td>Self-service password reset</td><td>Opens Entra's Password reset page, where reset is enabled for All or Selected groups</td><td>Apply to Microsoft 365 trials, or reach on-premises Active Directory without Entra ID P1 or P2</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong>Leave password expiry off unless a rule outside the tenant demands it.</strong> Microsoft's
+          own guidance discourages expiry for cloud-only accounts, whose fixed policy leaves only whether and when
+          passwords expire to choose, and an expiry policy produces exactly the account a break-glass test finds locked — see
+          <span class="xref">Break-Glass Accounts — The Ones That Must Work When Everything Else Does Not</span>.
+          Idle session timeout is the opposite case: worth turning on for shared and unmanaged machines, but it is
+          organization-wide, Security, Application and Cloud Application Administrators can see and change it, and
+          only a Global Administrator can activate it initially. To spare managed devices, pair it with
+          a Conditional Access policy using app enforced restrictions. The reset itself is covered in
+          <span class="xref">Self-Service Password Reset &amp; Password Protection — Who Can Reset, and Which Passwords Get Refused</span>.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Reference</div>
+      <div class="concept-title">Customer Lockbox: Microsoft's Engineers Ask Before They Look</div>
+      <div class="concept-desc">
+        Customer Lockbox puts the organization's own approver between a Microsoft support engineer and the tenant's
+        content. Someone holding the <strong>Customer Lockbox access approver</strong> role turns it on at
+        <span class="volatile" data-checked="2026-12">Org settings ▸ Security &amp; privacy ▸ Customer Lockbox</span>
+        by ticking Require approval for all data access requests. From then on, an engineer's request for data
+        access passes two approvals before anyone sees anything.
+        <!-- fact: A Customer Lockbox access approver turns the feature on at Settings, Org Settings, Security and Privacy, Customer Lockbox, Require approval for all data access requests; after a Microsoft Support manager approves an engineer's request, the organization's approver gets an email and approves or rejects it at Support, Customer Lockbox Requests or with Set-AccessToCustomerDataRequest; a request not approved within 12 hours expires; access is revoked automatically after the requested duration; Microsoft includes no links in Customer Lockbox emails that require signing in; approvals and engineer actions are recorded in the audit log | source: Microsoft Learn, "Microsoft Purview Customer Lockbox", updated 2025-02-03, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Step</th><th>Who acts</th><th>What happens</th></tr></thead>
+          <tbody>
+            <tr><td>1. Request</td><td>A Microsoft support engineer</td><td>Asks for access to the tenant's data to fix a support case</td></tr>
+            <tr><td>2. Microsoft's approval</td><td>A Microsoft support manager</td><td>Approves internally, which emails the organization's approver</td></tr>
+            <tr><td>3. The organization's decision</td><td>A Customer Lockbox access approver</td><td>Approves or denies at Support ▸ Customer Lockbox Requests, or with Set-AccessToCustomerDataRequest</td></tr>
+            <tr><td>4. No answer</td><td>Nobody</td><td>After 12 hours the request expires and no access is granted</td></tr>
+            <tr><td>5. Access ends</td><td>Automatic</td><td>Revoked when the requested duration runs out; every engineer action is in the audit log</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong>Answer a Customer Lockbox email in the admin center, never from the email.</strong> Microsoft puts
+          no sign-in links in these notifications, so one that asks you to sign in didn't come from Microsoft. The
+          role matters more than the switch: a request nobody answers expires in 12 hours and the support case
+          waits with it, so give the approver role to people who read mail during the support window.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Reference</div>
+      <div class="concept-title">Baseline Security Mode: Settings That Used to Need PowerShell</div>
+      <div class="concept-desc">
+        Baseline Security Mode, on the Security and Privacy tab, gathers security settings that were once
+        PowerShell-only into the admin center, on every Microsoft 365 plan. It holds
+        <span class="volatile" data-checked="2026-12">46 settings in four groups — Authentication 21, Applications 12,
+        Files 6, Room devices 7</span> — each managed on its own, and workload administrators see and change only
+        their own: the Exchange, SharePoint, Teams and Office Apps administrators, and the Security Administrator for
+        Entra settings. Microsoft's method runs per setting: run its impact report, turn the setting on if the report
+        shows zero impact, and plan around any critical dependency before switching it on.
+        <!-- fact: Baseline security mode, at Org Settings, Security and Privacy tab, Baseline Security Mode, offers settings previously available only in PowerShell and can be configured on all Microsoft 365 subscriptions and plans; workload-specific administrators manage only their own settings, for example the Security administrator for Microsoft Entra ID settings, and the Office Apps, SharePoint, Exchange and Teams administrator roles can also see them; Microsoft recommends running impact reports for each setting, turning on a setting that shows zero impacts, and not turning on one with critical dependencies until they are addressed; the settings are grouped as Authentication (21), Applications (12), Files (6) and Room devices (7); Block Microsoft Publisher stops Publisher launching, and Publisher won't be included in Microsoft 365 starting in October 2026 | source: Microsoft Learn, "Baseline security mode settings", updated 2026-11-17, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Group</th><th>Settings</th><th>Examples</th></tr></thead>
+          <tbody>
+            <tr><td>Authentication</td><td>21</td><td>Phishing-resistant MFA <span class="acro-exp">(Multi-Factor Authentication)</span> for admin portals; block legacy authentication flows; block new password credentials on apps; restrict user consent to Microsoft 365 certified and single-tenant apps with low-risk permissions; disable Exchange Web Services organization-wide; block chats started by Teams free accounts; keep external users in the meeting lobby</td></tr>
+            <tr><td>Applications</td><td>12</td><td>Harden macro security in Office; disable Excel 4.0 macros; block COM add-ins not on the admin allow list; block new guests from being assigned eDiscovery roles</td></tr>
+            <tr><td>Files</td><td>6</td><td>Open ancient legacy formats in Protected View; block ActiveX controls; block Microsoft Publisher, which Learn says leaves Microsoft 365 from October 2026</td></tr>
+            <tr><td>Room devices</td><td>7</td><td>Only managed, compliant devices sign in; keep Teams Rooms resource accounts away from Microsoft 365 files</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong>Run the impact report before every switch, and treat a non-zero result as a project, not a
+          verdict.</strong> Each setting blocks something on purpose, and some block things still in use — Exchange Web
+          Services, for one, goes off only after Outlook meets Microsoft's minimum builds and, in a hybrid deployment,
+          the on-premises Exchange supports REST <span class="acro-exp">(Representational State Transfer)</span> — so the report is the inventory of what to fix rather than a reason
+          to leave the setting off. Settings that touch apps and consent
+          overlap the Enterprise applications cards below.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Reference</div>
+      <div class="concept-title">Organization Profile: Themes, Tiles and Release Preferences — and What Lives Under Billing</div>
+      <div class="concept-desc">
+        The Organization profile tab decides how the tenant looks and which release track it follows. Custom themes allow a
+        default theme plus up to four group themes, each mapped to up to five Microsoft 365 groups — not security or
+        distribution groups — and a user in more than one group theme sees the default. Only Global Administrators
+        edit themes; Global Readers see them read-only. A theme has General, Logos, Copilot Chat and Colors pages;
+        logos come from an HTTPS <span class="acro-exp">(HyperText Transfer Protocol Secure)</span> address that allows anonymous access, and the default theme can also upload one
+        smaller than 10 kilobytes. The 4.5:1 contrast warning is a recommendation, and a theme saves without
+        meeting it. The organization's name and address aren't here at all.
+        <!-- fact: Custom themes allow a default theme and up to four group themes, each assigned to up to 5 Microsoft 365 groups and not security or distribution groups; a user assigned to multiple group themes is shown the default theme; only global admins can customize themes and global readers have read-only access; the tabs are General, Logos, Copilot Chat and Colors; logos use an HTTPS URL allowing anonymous access, and the default theme can also upload a logo under 10 KB; a 4.5:1 contrast ratio is recommended but not required; the Copilot Chat branded footer is off by default, uses the default theme's logo with No label, Approved by, Provided by or Managed by, and applies to all users | source: Microsoft Learn, "Customize the Microsoft 365 theme for your organization", updated 2026-10-20, fetched and read | checked: 2026-12 -->
+        <!-- fact: Custom tiles for Apps is on the Organization profile tab; a tile needs an HTTPS website URL and a 60x60 pixel image available without authentication, and appears for users within 24 hours | source: Microsoft Learn, "Add custom tiles to the app launcher", updated 2026-04-30, fetched and read | checked: 2026-12 -->
+        <!-- fact: Release preferences on the Organization profile tab offer Standard release, Targeted release for everyone, or Targeted release for selected users, and changes take up to 24 hours; the Office Apps Admin, Security Admin or AI Admin role is needed; government cloud customers manage Targeted release there; in November 2026 commercial clouds can no longer enroll users or tenants in Targeted release and configure Frontier, Standard and Deferred release in the unified release experience; Targeted release retires in January 2027 | source: Microsoft Learn, "Set up the Standard or Targeted release options for Microsoft 365", updated 2026-11-16, fetched and read | checked: 2026-12 -->
+        <!-- fact: The billing account name, sold-to address and registration number are edited at Billing, Billing accounts by a Billing account owner or Billing account contributor; the country/region in the sold-to address can't be changed; the organization's name can't be changed without assistance, through a form and support; the country/region determines available services, taxes, billing currency and data center location, and changing it needs a new account and subscription | source: Microsoft Learn, "Change your organization's address, contact preferences, and technical contact in the Microsoft 365 admin center", updated 2026-04-29, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Entry or task</th><th>What it sets</th><th>Limits</th></tr></thead>
+          <tbody>
+            <tr><td>Custom themes</td><td>The navigation bar's logo and colors, per group theme</td><td>One default plus four group themes; Microsoft 365 groups only</td></tr>
+            <tr><td>Copilot Chat branded footer</td><td>The default theme's logo, with No label, Approved by, Provided by or Managed by, at the foot of Copilot Chat</td><td>Off by default; applies to all users, with no per-group logo</td></tr>
+            <tr><td>Custom tiles for Apps</td><td>A tile in the app launcher for a site or legacy app</td><td>HTTPS address and a 60×60 image that needs no sign-in; appears within 24 hours</td></tr>
+            <tr><td>Release preferences</td><td>Standard release, Targeted release for everyone, or Targeted release for selected users</td><td><span class="volatile" data-checked="2026-12">Since November 2026 commercial clouds can't enroll anyone new in Targeted release and use the unified release experience instead; Targeted release retires in January 2027</span></td></tr>
+            <tr><td>Sold-to address</td><td>Billing ▸ Billing accounts ▸ Update sold to, by a Billing account owner or contributor</td><td>The country/region field is locked</td></tr>
+            <tr><td>Change organization name</td><td>A form, then Microsoft support</td><td>Not possible in the admin center alone</td></tr>
+            <tr><td>Change country/region</td><td>Not possible</td><td>It decides services, taxes, billing currency and data center location; moving means a new account and subscription</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong>Get the country/region right at sign-up, because nothing in the admin center can move it
+          later.</strong> Everything else on this tab is reversible in minutes. Release preferences are mid-change:
+          the Frontier, Standard and Deferred model that replaces Targeted release, and where Copilot's own release
+          preference sits, are in <span class="xref">Running Copilot — Copilot Credits, Spending Policies, the Usage Report &amp; When Features Arrive</span>.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Concept</div>
+      <div class="concept-title">Enterprise Applications Is the Tenant's List of Service Principals</div>
+      <div class="concept-desc">
+        In the Microsoft Entra admin center, App registrations lists application objects — the apps this tenant
+        defined. Enterprise applications, at <span class="volatile" data-checked="2026-12">Entra ID ▸ Enterprise apps ▸
+        All applications</span>, lists service principals: every app with a presence in this tenant, wherever it was
+        written, with its permissions, the permissions users consented to, who consented, and sign-in information.
+        That is the whole of enterprise applications vs app registrations. Viewing the list needs at least Cloud
+        Application Administrator, or ownership of the service principal. The Application Type filter decides what
+        the list shows, so set it before concluding an app isn't there.
+        <!-- fact: App registrations in the Microsoft Entra admin center lists and manages application objects in the home tenant; Enterprise applications lists and manages the service principals in a tenant, showing permissions, user consented permissions, which users consented, and sign-in information; there are three types of service principal, application, managed identity and legacy, and a legacy service principal has no associated app registration and can only be used in the tenant where it was created; deleting an application object deletes its home tenant service principal, and restoring the application object through the app registrations UI doesn't restore the service principal | source: Microsoft Learn, "Application and service principal objects in Microsoft Entra ID", updated 2024-10-01, fetched and read | checked: 2026-12 -->
+        <!-- fact: Enterprise applications are viewed at Entra ID, Enterprise apps, All applications by at least a Cloud Application Administrator or the owner of the service principal; the Application Type filter offers Enterprise Applications (non-Microsoft applications), Microsoft Applications, Managed Identities, Agent ID (Preview) for AI agent identities, and All applications; the default filters are Application Type and Application ID starts with | source: Microsoft Learn, "Quickstart: View enterprise applications", updated 2025-03-31, fetched and read | checked: 2026-12 -->
+        <!-- fact: An enterprise application's Object ID is the unique identifier of its service principal object and is different from the application object's identifier; the Application ID is the unique identifier for the application | source: Microsoft Learn, "Properties of an enterprise application", updated 2026-10-20, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>To see or know</th><th>Where, or what</th></tr></thead>
+          <tbody>
+            <tr><td>Non-Microsoft apps</td><td>Application Type: Enterprise Applications</td></tr>
+            <tr><td>Microsoft's own apps</td><td>Application Type: Microsoft Applications</td></tr>
+            <tr><td>Identities Azure resources sign in with</td><td>Application Type: Managed Identities</td></tr>
+            <tr><td>AI <span class="acro-exp">(Artificial Intelligence)</span> agent identities</td><td>The Agent ID filter: Application Type: Agent ID (Preview)</td></tr>
+            <tr><td>Everything</td><td>Application Type: All Applications</td></tr>
+            <tr><td>The three kinds of service principal</td><td>Application (an app's instance in this tenant), managed identity, and the legacy service principal — an app from before app registrations, or from legacy experiences, with credentials and reply addresses but no app registration, usable only in the tenant that created it</td></tr>
+            <tr><td>Object ID vs Application ID</td><td>The Object ID on an enterprise application is this tenant's service principal and differs from the application object's; the Application ID identifies the app itself</td></tr>
+            <tr><td>Deleting the app object</td><td>Deletes its service principal in the home tenant, and restoring the app object doesn't bring that principal back</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong>Look in Enterprise applications for what the tenant has let in, and in App registrations for what
+          it has built.</strong> Support and scripts ask for one of the two IDs, and pasting the other is the usual
+          reason a lookup finds nothing. Why the two objects exist, and what consent records on each, is in
+          <span class="xref">App Registrations, Service Principals &amp; Consent — What Your Tenant Has Agreed To</span>;
+          agent identities are in <span class="xref">Agents in Microsoft 365 — The Agent Registry, Entra Agent ID &amp; Who Answers for an Agent</span>.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Reference</div>
+      <div class="concept-title">Three Switches Decide Who Gets a Token — and Activation Status Says Whether Anyone Can</div>
+      <div class="concept-desc">
+        Each enterprise application's Properties page has three switches. By default every user can reach an
+        enterprise application without being assigned to it, and Microsoft's advice is to keep at least two owners on
+        each app so none is left ownerless. Activation status, on the same page, says whether the app can be used at
+        all: it reads Deactivated if sign-in is off in this tenant, if the app registration is deactivated in its home tenant
+        (isDisabled), or if Microsoft disabled the app (disabledByMicrosoftStatus). The label doesn't say which, more
+        than one can apply, and turning sign-in back on doesn't undo the other two. Tenant administrators can't reverse
+        Microsoft's.
+        <!-- fact: Activation status shows Deactivated if sign-in is disabled for the service principal (accountEnabled=false), the app registration is deactivated (isDisabled=true), or Microsoft disabled the application (disabledByMicrosoftStatus=DisabledDueToViolationOfServicesAgreement); the label doesn't identify which condition applies and more than one can; enabling tenant-local sign-in doesn't override app registration deactivation or Microsoft disablement, and tenant administrators can't reverse Microsoft disablement; Enabled for users to sign-in set to No issues no tokens and also stops service principals using application permissions; Assignment required set to Yes requires users and applications to be assigned first, set to No lets all users sign in, other applications get tokens and invited external users sign in, it applies to SAML, OpenID Connect, OAuth 2.0, WS-Federation, Application Proxy with preauthentication and apps requesting tokens, and Global Administrators sign in regardless; Visible to users controls My Apps and the Microsoft 365 launcher, where only assigned users see the app | source: Microsoft Learn, "Properties of an enterprise application", updated 2026-10-20, fetched and read | checked: 2026-12 -->
+        <!-- fact: By default all users can access enterprise applications without being assigned to them; owners can manage the application's organization-specific configuration, and applications should have at least two owners to avoid ownerless applications | source: Microsoft Learn, "What is application management in Microsoft Entra ID?", updated 2024-11-29, fetched and read | checked: 2026-12 -->
+        <!-- fact: By default all users can consent to applications for permissions that don't require administrator consent; Microsoft recommends allowing user consent only for apps from verified publishers; the setting is at Enterprise apps, Consent and permissions, User consent settings and applies to all users | source: Microsoft Learn, "Configure how users consent to applications", updated 2025-06-15, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Property</th><th>Yes</th><th>No</th></tr></thead>
+          <tbody>
+            <tr><td>Enabled for users to sign in?</td><td>Assigned users sign in from My Apps, the user access URL <span class="acro-exp">(Uniform Resource Locator)</span> or the app's own address</td><td>Nobody signs in and no tokens are issued, which also stops services calling it with application permissions; Activation status shows Deactivated</td></tr>
+            <tr><td>Assignment required?</td><td>Only assigned users and apps get tokens — for SAML <span class="acro-exp">(Security Assertion Markup Language)</span>, OpenID Connect, OAuth <span class="acro-exp">(Open Authorization)</span> 2.0, WS-Federation, Application Proxy with preauthentication, and apps requesting tokens. Global Administrators sign in regardless</td><td>Every user signs in, other apps get tokens, and so does any external user invited into the tenant</td></tr>
+            <tr><td>Visible to users?</td><td>Assigned users see the app in My Apps and the Microsoft 365 app launcher</td><td>Nobody sees it there, and access stays as it was</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong>When an app refuses everyone, read Activation status before touching assignment.</strong>
+          Deactivated means no switch on this page will help until the cause is found, and disabledByMicrosoftStatus
+          means a support case, not a setting. When it refuses one person, check assignment and then the sign-in
+          logs, as in <span class="xref">Entra ID — Sign-In &amp; Conditional Access Troubleshooting</span>. User
+          consent is a separate tenant-wide setting, at Enterprise apps ▸ Consent and permissions ▸ User consent
+          settings: by default any user can consent to permissions that don't need an administrator, and Microsoft
+          recommends narrowing that to apps from verified publishers.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ── TOPIC: LICENSING ──────────────────────────────────────── -->
 <div class="topic" data-reviewed="2026-11">
   <div class="topic-header">
