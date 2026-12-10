@@ -7927,7 +7927,7 @@ Get-MgContext | Select-Object Account, Scopes</pre>
     </div>
     <div class="concept-card">
       <div class="concept-label">Concept</div>
-      <div class="concept-title">Researcher Trades Minutes for a Cited Report, and Learn Can't Agree Whether an Admin Can Block It</div>
+      <div class="concept-title">Researcher Trades Minutes for a Cited Report, and Only a Block on the Whole Tenant Stops It</div>
       <div class="concept-desc">
         The Researcher agent handles complex, multi-step research. It reads across the web and the user's own
         files, mail, meetings and chats, may ask clarifying questions to steer the job, and returns a structured
@@ -7962,17 +7962,24 @@ Get-MgContext | Select-Object Account, Scopes</pre>
           <!-- fact: a maximum of 25 queries per user per month; it can't process images as input; it can't be customized or extended, including through Copilot Studio; there is no granular setting to block or allow specific websites, only the global web search toggle; by default session content isn't accessible to admins or compliance tools except through submitted feedback; users can't disable, remove or unpin it | source: Microsoft Learn, "Microsoft Copilot Researcher agent frequently asked questions", updated 2025-10-31, fetched and read | checked: 2026-12 -->
         </div>
         <div class="concept-desc verdict">
-          <strong>Two Learn pages disagree on whether Researcher and Analyst can be blocked.</strong> Both say the pair
-          are Microsoft-built, run inside the Microsoft 365 commercial data processing boundary and sit in Copilot Chat
-          under Tools, and the FAQ says they stay there even when agents are turned off for some or all users. Then they
-          part: the FAQ says admins can block Researcher and Analyst; the page on managing agents in the admin center says they are part of the core Copilot
-          chat experience and fall under no agent-related setting; and the agent settings page both of them link to
-          names neither. Usage is as unsettled: the same FAQ says there is no reporting tool for Researcher and Analyst,
-          and in another answer that admins can see usage metrics. Check the tenant's own admin center before promising
-          either answer.
+          <strong>An admin can block Researcher and Analyst, but only for the whole tenant.</strong> Learn's pages read
+          as if they disagreed because they describe two different controls. Researcher's FAQ and the page on managing
+          agents in the admin center both say the pair are Microsoft-built, run inside the Microsoft 365 commercial data
+          processing boundary and sit in Copilot Chat under Tools. The agent settings don't reach them: the FAQ says they
+          stay there even when agents are turned off for some or all users, the page on managing agents says they are
+          part of the core Copilot chat experience and fall under no agent-related setting, and the agent settings page
+          names neither. The Block action on the agent itself does reach them, as the FAQ says admins can: the page on
+          lifecycle actions says their Edit users panel is
+          disabled and their availability is managed by blocking them for the entire tenant, and the page on agent
+          installation names them as the only agents Microsoft installs that way, with assignment to particular users
+          and groups grayed out. Usage is still unsettled: the same FAQ says there is no reporting tool for Researcher
+          and Analyst, and in another answer that admins can see usage metrics. Every other action an admin takes on an
+          agent is in <span class="xref">Administering Agents — User Access, Sharing, Approval Requests, Activity Reports &amp; Block, Delete or Reassign</span>.
           <!-- fact: Researcher remains accessible in Copilot Chat under Tools even when Copilot agents are disabled for some or all users, and admins can block Researcher and Analyst agents; there is no existing reporting tool for Copilot agents like Researcher and Analyst; admins can see usage metrics but not conversation content | source: Microsoft Learn, "Microsoft Copilot Researcher agent frequently asked questions", updated 2025-10-31, fetched and read | checked: 2026-12 -->
           <!-- fact: Researcher and Analyst are available in Copilot Chat under Tools, are part of the core Copilot chat experience and will not fall under any agent-related settings | source: Microsoft Learn, "Manage agents in the Microsoft 365 admin center", updated 2026-07-09, fetched and read | checked: 2026-12 -->
           <!-- fact: the agent settings page covers agent management rules, agent and plugin access, security templates, sharing, user access, agent feedback sharing and tags, and names neither Researcher nor Analyst | source: Microsoft Learn, "Agent settings in Microsoft 365 admin center", updated 2026-09-03, fetched and read | checked: 2026-12 -->
+          <!-- fact: for the Researcher and Analyst agents, the Edit users panel is disabled; to manage their availability, block the agent for the entire tenant by using the Block action | source: Microsoft Learn, "Governance and lifecycle actions for agents available in Microsoft 365 admin center", updated 2026-09-23, fetched and read | checked: 2026-12 -->
+          <!-- fact: only Researcher and Analyst are preinstalled or pre-pinned by Microsoft for all licensed users; administrators can block these agents in their tenant, making them inaccessible to all users, so granular controls assigning them to specific users and groups are grayed out | source: Microsoft Learn, "Agent installation in Microsoft Copilot", updated 2026-05-18, fetched and read | checked: 2026-12 -->
         </div>
       </div>
     </div>
@@ -8316,6 +8323,400 @@ Get-MgContext | Select-Object Account, Scopes</pre>
           agent authenticates before writing its policy, because an agent that acts for users is governed by the users'
           policies, and one that acts as itself by policies that name agent identities. The rest of the engine is
           unchanged: <span class="xref">Entra ID Protection — Conditional Access That Reacts to Risk, Not Just Rules</span>.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ── TOPIC: ADMINISTERING AGENTS ─────────────────────────────── -->
+<div class="topic" data-reviewed="2026-12">
+  <div class="topic-header">
+    <span class="topic-icon">🛂</span>
+    <span class="topic-name">Administering Agents — User Access, Sharing, Approval Requests, Activity Reports &amp; Block, Delete or Reassign</span>
+    <span class="topic-badge">M365 • Copilot</span>
+    <span class="topic-chev">▶</span>
+  </div>
+  <div class="topic-body">
+    <div class="concept-card">
+      <div class="concept-label">Concept</div>
+      <div class="concept-title">Two Admin Centers Govern Agents: Microsoft 365 Sees Every Agent, Power Platform Only the Ones Built on It</div>
+      <div class="concept-desc">
+        Agents are administered from two places. The Microsoft 365 admin center holds the registry of every agent in
+        the tenant, Microsoft's, partners' and the organization's own, drafts included, and every control in this topic
+        unless a card names the other center. The Power Platform admin center sees only agents built on Power Platform,
+        in Copilot Studio or Agent Builder, and arranges them by environment. In the Microsoft 365 admin center, Entra
+        roles decide who does what: several roles can look, and only two can install, approve, configure and manage
+        agents. A product's own admin role stops at that product's edge, so a Power Platform Administrator governs
+        agents only inside Power Platform.
+        <!-- fact: access to agent management in the Microsoft 365 admin center is controlled by Microsoft Entra admin roles; Global Administrator and AI Administrator can view insights and organization data, view agent registry information, and install, modify, approve and manage agent configurations; Global Reader and AI Reader view both, with tools and settings read-only; Security Administrator, Security Reader, Reports Reader and User Experience Success Manager view insights and registry information only; User Account Administrator views insights only; product-specific roles such as Power Platform Administrator govern only within their products; Global Administrator is highly privileged and its use should be limited to emergency scenarios | source: Microsoft Learn, "Agent management roles and permissions in Microsoft 365 admin center", updated 2026-05-08, fetched and read | checked: 2026-12 -->
+        <!-- fact: the Agent 365 registry in the Microsoft 365 admin center is tenant-wide and includes Microsoft, ISV and org-created agents, draft and unpublished agents among them; Power Platform inventory shows only agents built on Power Platform, published and draft, created in Copilot Studio or Agent Builder, scoped to environments | source: Microsoft Learn, "Understand agent counts across admin surfaces", updated 2026-10-30, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Role</th><th>Sees insights and the registry</th><th>Installs, approves and configures agents</th></tr></thead>
+          <tbody>
+            <tr><td>Global Administrator, AI <span class="acro-exp">(Artificial Intelligence)</span> Administrator</td><td>Yes</td><td>Yes, across the tenant</td></tr>
+            <tr><td>Global Reader, AI Reader</td><td>Yes</td><td>No; tools and settings are read-only</td></tr>
+            <tr><td>Security Administrator, Security Reader, Reports Reader, User Experience Success Manager</td><td>Yes</td><td>No</td></tr>
+            <tr><td>User Account Administrator</td><td>Insights only, not the registry</td><td>No</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc">
+          The Power Platform admin center draws the lines again for its inventory: Global Administrator, Power Platform
+          Administrator, Dynamics 365 Administrator and Global Reader see every resource, while AI Administrator and AI
+          Reader see only agents, agent flows, agentic apps, environments and environment groups, not canvas apps,
+          cloud flows or Power Pages sites.
+          <!-- fact: in Power Platform inventory, Global administrator, Power Platform administrator, Dynamics 365 administrator and Global reader see all inventory resources; AI administrator and AI reader see agents, agentic apps, agent flows, environments and environment groups only; canvas apps, model-driven apps, cloud flows and Power Pages sites are out of scope for them | source: Microsoft Learn, "Power Platform inventory", updated 2026-11-06, fetched and read | checked: 2026-12 -->
+        </div>
+        <div class="concept-desc verdict">
+          <strong>Make agent admins AI Administrators, not Global Administrators.</strong> The AI Administrator holds
+          the same agent rights across the tenant, and Microsoft asks that Global Administrator be kept for emergencies.
+          The role has limits in policy templates, and Learn's pages don't agree where they fall: both say Conditional
+          Access and custom security attribute policies need more privilege, but the page on policy templates says an AI
+          Administrator can create and apply access packages, and the page on lifecycle actions says an AI
+          Administrator can't configure access package policies. Learn names AI Administrator as the role for pinning
+          agents for users. The wider role model is in
+          <span class="xref">Admin Roles &amp; Least Privilege — The Roles Worth Knowing, and PIM for the Rest</span>.
+          <!-- fact: the AI admin can create and apply access packages, but doesn't have enough privileges for conditional access and custom security attributes; both the global admin and AI admin need the Attribute Assignment Administrator role for custom security attribute policies | source: Microsoft Learn, "Policy templates", updated 2026-07-08, fetched and read | checked: 2026-12 -->
+          <!-- fact: AI Administrators aren't authorized to configure Conditional Access policies or Microsoft Entra access package policies; these actions require a highly privileged administrator role | source: Microsoft Learn, "Governance and lifecycle actions for agents available in Microsoft 365 admin center", updated 2026-09-23, fetched and read | checked: 2026-12 -->
+          <!-- fact: to pin agents, the administrator must have the AI Administrator role and access to the Microsoft 365 admin center | source: Microsoft Learn, "Manage agent registry in Microsoft 365 admin center", updated 2026-12-09, fetched and read | checked: 2026-12 -->
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Concept</div>
+      <div class="concept-title">User Access Decides Who May Use Agents at All; Each Agent's Users Tab Decides Who Gets That One</div>
+      <div class="concept-desc">
+        Who can use agents is set in layers, so to configure user access to agents, start with the broadest setting and
+        narrow from there. Agents ▸ Settings ▸ User access decides who in the
+        organization may access and install agents and plugins, and plugins here means tools, MCP <span class="acro-exp">(Model Context Protocol)</span> servers, connectors
+        and skills: All users, the default; No users, so that no users can access agents or plugins; or Specific users or
+        groups. It outranks the registry, so someone
+        allowed to install an agent from the list still can't use it if this setting leaves them out. Agent and plugin
+        access, on the same page, allows or hides whole categories by who built them: Microsoft, the organization, or
+        external publishers. A category turned off disappears from the Agent Store, except that Microsoft's stay
+        visible and can't be installed. Then each agent's Users tab sets two things of its own: Available to, who can
+        install and use it, and Installed for, who has it preinstalled. An admin can install an agent for all users or for
+        chosen users and groups from the registry's Available list: Install, a review of its permissions with admin
+        consent, then Finish deployment; users may still need to sign in or set up connections.
+        <!-- fact: User access, under Agents, Settings, User access, controls how members of the organization access and install agents and plugins, which include tools, MCP servers, connectors and skills; the options are All users, the default, No users, and Specific users or groups; while some users might have permission to install and use agents and plugins from the Agent Registry list, only the users or groups selected in this setting can use them | source: Microsoft Learn, "Agent settings in Microsoft 365 admin center", updated 2026-09-03, fetched and read | checked: 2026-12 -->
+        <!-- fact: Agent and plugin access allows agents and plugins built by Microsoft, by your organization, and by external publishers; a disabled type doesn't appear for users in the Agent store, except that users still see agents and plugins built by Microsoft but can't install them | source: Microsoft Learn, "Agent settings in Microsoft 365 admin center", updated 2026-09-03, fetched and read | checked: 2026-12 -->
+        <!-- fact: each agent has Installed for, which controls which users have the agent preinstalled, and Available to, which controls which users can install and use it, set on the Users tab of the agent details pane; Installed for offers Just me, Entire organization, or Specific users or groups; Available to offers no users, all users, or specific users or groups | source: Microsoft Learn, "Understand agent details in Microsoft 365 admin center", updated 2026-10-20, fetched and read | checked: 2026-12 -->
+        <!-- fact: to install an agent, select Agents, All agents, Registry, filter Status to Available, select Install, deploy to all users or to specific users or groups, review the permissions and grant admin consent, then select Finish deployment; users might still need to sign in or configure connections | source: Microsoft Learn, "Governance and lifecycle actions for agents available in Microsoft 365 admin center", updated 2026-09-23, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Setting</th><th>Where</th><th>Choices</th><th>Decides</th></tr></thead>
+          <tbody>
+            <tr><td>User access</td><td>Agents ▸ Settings ▸ User access</td><td>All users (default), No users, Specific users or groups</td><td>Who may use any agent or plugin</td></tr>
+            <tr><td>Agent and plugin access</td><td>Agents ▸ Settings</td><td>Built by Microsoft, by your organization, by external publishers</td><td>Whose agents appear in the Agent Store</td></tr>
+            <tr><td>Available to</td><td>The agent's Users tab</td><td>No users, All users, Specific users or groups</td><td>Who can install and use this agent</td></tr>
+            <tr><td>Installed for</td><td>The agent's Users tab</td><td>Just me, Entire organization, Specific users or groups</td><td>Who has it preinstalled</td></tr>
+            <tr><td>Pinned agents</td><td>Manage pinned agents, on the registry</td><td>All users, groups or individuals; three slots for each user</td><td>Which agents are fixed in Copilot's Agents list</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc">
+          The two Users-tab settings are independent by design: installing an agent for the entire organization installs
+          it for everyone, whatever Available to says. A pin can take <span class="volatile" data-checked="2026-12">up to
+          six hours</span> to reach users, and users can't unpin what Microsoft pinned and usually can't unpin what an
+          admin pinned. Researcher and Analyst sit outside all of it: their Edit users panel is disabled, and the only
+          control over them is a block for the whole tenant.
+          <!-- fact: if you install an agent to your entire organization, it installs regardless of its availability scope, by design | source: Microsoft Learn, "Understand agent details in Microsoft 365 admin center", updated 2026-10-20, fetched and read | checked: 2026-12 -->
+          <!-- fact: administrators can pin up to three agents for end users and reserve three slots for each user; it might take up to six hours for end users to see a pinned agent; end users can't unpin Microsoft-pinned agents and usually can't unpin administrator-pinned agents | source: Microsoft Learn, "Manage agent registry in Microsoft 365 admin center", updated 2026-12-09, fetched and read | checked: 2026-12 -->
+          <!-- fact: for the Researcher and Analyst agents, the Edit users panel is disabled; to manage their availability, block the agent for the entire tenant by using the Block action | source: Microsoft Learn, "Governance and lifecycle actions for agents available in Microsoft 365 admin center", updated 2026-09-23, fetched and read | checked: 2026-12 -->
+        </div>
+        <div class="concept-desc verdict">
+          <strong>A license and an environment role decide who builds agents, not who uses a published one.</strong>
+          Learn's training unit on user access, revised in October 2025, gives two steps: assign a Copilot license in
+          the Microsoft 365 admin center, then an environment role such as Environment Maker in the Power Platform admin
+          center. The same unit says both that people who use a published agent need neither a Copilot Studio license
+          nor an environment role, and that a licensed user can't use an agent without the correct environment role.
+          The product pages put use under User access and the Users tab, and environment roles govern building, which
+          <span class="xref">Power Platform Governance — Environments, DLP Policies &amp; the Citizen Developer Problem</span>
+          covers. A license still shapes what a shared agent can do: someone whose Copilot license doesn't cover the
+          capabilities configured in an agent can't add it.
+          <!-- fact: configuring user access takes two steps, assigning a Copilot license in the Microsoft 365 admin center and assigning an environment role in the Power Platform admin center; users of published agents don't need a Copilot Studio license or environment role; even if a user has a Copilot license, they can't use the agent unless they're assigned the correct environment role | source: Microsoft Learn training, "Manage user access and permissions for agents", updated 2025-10-09, fetched and read | checked: 2026-12 -->
+          <!-- fact: users can only add agents shared with them when they have the type of Microsoft 365 Copilot license required for the capabilities configured in that agent | source: Microsoft Learn, "Share and manage agents built in Agent Builder", updated 2026-11-12, fetched and read | checked: 2026-12 -->
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Concept</div>
+      <div class="concept-title">Sharing an Agent: Can Edit Makes an Owner, Can Chat Makes a User, and a Group Can Only Chat</div>
+      <div class="concept-desc">
+        A new Agent Builder agent is private to its creator until it's shared. The share dialog has two roles: Can
+        edit, an owner with full rights to edit, share and manage it, all owners equal; and Can chat, someone who can
+        only use it. A group can be added only to chat, so ownership goes to individuals. A toggle, Org-wide sharing
+        for chat access, opens the agent to the whole tenant, and Agents ▸ Settings ▸ Sharing decides who can share agents
+        that way: All users, the default, Specific users or groups, or No users, which still allows sharing directly with
+        named people. The setting covers only Agent Builder agents and reaches only new sharing: agents shared before
+        it stay shared until someone changes them. Copilot Studio shares on its own terms. For chat, an agent can go to
+        individual users, security groups or everyone in the organization, never to a Microsoft 365 group that isn't
+        security-enabled, and since Copilot Studio sends everyone in it no invitation, the maker copies the link. For
+        co-authoring, it goes to individuals only, who need the Environment Maker security role in the agent's
+        environment, and someone new to that environment can wait <span class="volatile" data-checked="2026-12">up to
+        10 minutes</span> to see it.
+        <!-- fact: an agent built in Agent Builder is private and only available to its creator until shared; the share dialog has Can edit, an owner with full rights to edit, share and manage the agent, and Can chat, a chat user who can only interact with it; all owners have equal rights; a group can only be a chat user; the Org-wide sharing for chat access toggle makes the agent available to everyone in the tenant | source: Microsoft Learn, "Share and manage agents built in Agent Builder", updated 2026-11-12, fetched and read | checked: 2026-12 -->
+        <!-- fact: Sharing sets who can share agents within the organization: All users, No users, which disables sharing at the org level while users can still share directly with specific individuals, or Specific users; the sharing control only applies to agents built with Agent Builder | source: Microsoft Learn, "Agent settings in Microsoft 365 admin center", updated 2026-09-03, fetched and read | checked: 2026-12 -->
+        <!-- fact: changes to the sharing setting apply only to new sharing actions; existing shared agents remain accessible unless their sharing settings are manually updated | source: Microsoft Learn, "Share and manage agents built in Agent Builder", updated 2026-11-12, fetched and read | checked: 2026-12 -->
+        <!-- fact: to chat, an agent can be shared with individual users, a security group or everyone in the organization, not with Microsoft 365 groups that have SecurityEnabled set to false; Copilot Studio doesn't send email invitations to everyone in an organization; collaborative authoring gives permission to view, edit, configure, share and publish the agent but not delete it, only with individual users, who must have the Environment Maker security role; it can take up to 10 minutes for a user not already a member of the environment | source: Microsoft Learn, "Share agents with other users", updated 2026-07-30, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Shared through</th><th>With</th><th>They can</th></tr></thead>
+          <tbody>
+            <tr><td>Agent Builder, Can edit</td><td>Individuals only</td><td>Edit, share and manage it, as equal owners</td></tr>
+            <tr><td>Agent Builder, Can chat</td><td>People or groups</td><td>Use it</td></tr>
+            <tr><td>Agent Builder, org-wide sharing</td><td>Everyone in the tenant</td><td>Use it</td></tr>
+            <tr><td>Copilot Studio, for chat</td><td>Individuals, security groups, or everyone in the organization</td><td>Use it</td></tr>
+            <tr><td>Copilot Studio, for co-authoring</td><td>Individuals with the Environment Maker role</td><td>View, edit, configure, share and publish it, but not delete it</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc">
+          Access to the agent and access to what it knows are separate. SharePoint and OneDrive sources keep their
+          permissions and sensitivity labels, so sharing the agent shares none of the files, though an owner allowed to
+          share them can pass selected files and folders along with it, and someone without access to a source gets no
+          answers from it. Files uploaded from a device are different: they become embedded knowledge, and anyone who
+          can use the agent gets answers grounded in them, subject to the files' sensitivity labels.
+          <!-- fact: for SharePoint and OneDrive sources, existing file permissions and sensitivity labels apply and sharing the agent alone doesn't grant access to the source content; owners can separately share selected SharePoint files and folders if they have permission; files uploaded from a device become embedded knowledge, and anyone who can access the agent can receive responses grounded in that content, subject to the embedded content's sensitivity-label permissions | source: Microsoft Learn, "Share and manage agents built in Agent Builder", updated 2026-11-12, fetched and read | checked: 2026-12 -->
+        </div>
+        <div class="concept-desc verdict">
+          <strong>Read an agent's uploaded files before widening who can use it.</strong> An uploaded file travels with
+          the agent to everyone it's shared with, which permission-trimmed SharePoint content never does, and switching
+          org-wide sharing off later takes nothing back. How SharePoint content ends up overshared is in
+          <span class="xref">Oversharing in SharePoint — Data Access Governance Reports, Site Access Reviews &amp; Restricted Access Control</span>.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Reference</div>
+      <div class="concept-title">Creating an Agent: Agent Builder in Copilot, the Agent Tool in a SharePoint Site, and What Agent Builder Can Read</div>
+      <div class="concept-desc">
+        Agent Builder opens from New agent in Microsoft 365 Copilot and offers three starts: describe the agent in
+        natural language, which Learn recommends; select Skip to configure and fill in the Configure tab by hand; or
+        pick a template. The Try it tab tests it, and Create makes it, private to its creator until shared. The name
+        takes <span class="volatile" data-checked="2026-12">30 characters, the description 1,000 and the instructions
+        8,000</span>. Edits made afterward save automatically, but users see them only after an owner selects Update. A
+        SharePoint agent is made in the site: anyone with Edit permission or higher on a site or library can start one
+        from the site's home page, under +New ▸ Agent, from a library's command bar, from the context menu of selected
+        files, or from the agent chat pane. Its form has Overview, Sources and Behavior tabs, and its default source is
+        the entire site. An agent that must act in other systems is copied to Copilot Studio.
+        <!-- fact: in Microsoft 365 Copilot, New agent lets a user describe the agent in natural language, which is recommended, configure it manually on the Configure tab after selecting Skip to configure, or start with a template; the Try it tab tests it; the name has a 30-character limit, the description 1,000 characters and the instructions 8,000 characters | source: Microsoft Learn, "Build agents in Agent Builder", updated 2026-11-16, fetched and read | checked: 2026-12 -->
+        <!-- fact: Agent Builder doesn't support authoring actions that integrate external services; to add low-code actions, connectors or workflows, copy the agent to Microsoft Copilot Studio | source: Microsoft Learn, "Build agents in Agent Builder", updated 2026-11-16, fetched and read | checked: 2026-12 -->
+        <!-- fact: changes to an agent are saved automatically but aren't visible to users until an owner chooses Update; new agents are private to their creator until shared or published | source: Microsoft Learn, "Share and manage agents built in Agent Builder", updated 2026-11-12, fetched and read | checked: 2026-12 -->
+        <!-- fact: creating a SharePoint agent requires Edit permissions or higher for the site or document library; it can be started from the site's homepage with New, Agent, from a document library's command bar, from the context menu of selected files, or from the agent chat pane; the form has Overview, Sources and Behavior tabs; the default source is the entire SharePoint site | source: Microsoft Learn training, "Create an agent in SharePoint", updated 2026-09-28, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Knowledge in Agent Builder</th><th>Limit for each agent</th></tr></thead>
+          <tbody>
+            <tr><td>Public websites</td><td>Four URLs <span class="acro-exp">(Uniform Resource Locator)</span>, at most two levels deep, without query parameters</td></tr>
+            <tr><td>SharePoint files, folders or sites</td><td>100 files</td></tr>
+            <tr><td>SharePoint lists</td><td>One list; past 20,000 items or 50 MB of text, the agent truncates it</td></tr>
+            <tr><td>OneDrive files</td><td>50 files</td></tr>
+            <tr><td>Teams chats and meetings</td><td>Five chats and five meetings</td></tr>
+            <tr><td>Files uploaded from a device</td><td>20 files</td></tr>
+            <tr><td>Copilot connectors</td><td>No set number; an admin must enable them</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc">
+          With Restricted SharePoint Search on, SharePoint can't be a knowledge source at all, and adding a site doesn't
+          add its lists: the one list allowed has to be selected itself.
+          <!-- fact: limits for each agent are four public website URLs, 100 SharePoint files, one SharePoint list, 50 OneDrive files, five Teams chats and five meetings, and 20 embedded files; Copilot connectors have no documented numerical limit and must be enabled by an administrator; URLs can be at most two levels and can't contain query parameters; a list over 20,000 items or 50 MB of raw text is truncated; selecting a site doesn't include its lists; if Restricted SharePoint Search is enabled, SharePoint can't be a knowledge source | source: Microsoft Learn, "Add knowledge sources to an agent in Agent Builder", updated 2026-11-20, fetched and read | checked: 2026-12 -->
+        </div>
+        <div class="concept-desc verdict">
+          <strong>Learn's admin training still calls Agent Builder a part of Copilot Studio.</strong> Its unit on
+          creating a Copilot Chat agent, revised in October 2025, has users build in a "lite" experience of Copilot
+          Studio and allows up to 20 knowledge sources per agent, and its unit on SharePoint agents finishes with Create.
+          The same SharePoint unit, revised in September 2026 for another module, says Agent Builder and Save and close,
+          and the Agent Builder pages set the separate limits in the table instead of one cap. Know both sets of names,
+          and configure a tenant by the product pages.
+          <!-- fact: selecting Create agent in Copilot Chat opens Copilot Studio, which has a lite experience for business users and a full experience for developers | source: Microsoft Learn training, "Create a Microsoft 365 Copilot Chat agent - Part 1", updated 2025-10-09, fetched and read | checked: 2026-12 -->
+          <!-- fact: you can add up to 20 knowledge sources per agent, which can be sites, document libraries, folders or files | source: Microsoft Learn training, "Create a Microsoft 365 Copilot Chat agent - Part 2", updated 2025-10-09, fetched and read | checked: 2026-12 -->
+          <!-- fact: while you use Copilot Studio to create agents in Copilot Chat, you use the Copilot agent tool in SharePoint to create SharePoint agents; selecting the Create button changes the draft agent to a live version | source: Microsoft Learn training, "Create a SharePoint agent", updated 2025-10-09, fetched and read | checked: 2026-12 -->
+          <!-- fact: while you use Agent Builder to create agents in Copilot Chat, you use the Copilot agent tool in SharePoint to create SharePoint agents; selecting Save and close changes the draft agent to a live version | source: Microsoft Learn training, "Create an agent in SharePoint", updated 2026-09-28, fetched and read | checked: 2026-12 -->
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Concept</div>
+      <div class="concept-title">The Approval Process: a Request, a Review of What the Agent Can Reach, Then Publish to Store or Reject</div>
+      <div class="concept-desc">
+        Publishing an agent to the organization needs an admin, and the agent approval process starts with a request.
+        Agents built in Copilot Studio, Microsoft Foundry or
+        the Microsoft 365 Agents Toolkit, and Agent Builder agents submitted to the org catalog, arrive under Agents ▸
+        All agents ▸ Requests with their full definition: what the agent can do, its data sources, the permissions it
+        asks for and the actions it can invoke. Publish to store opens a wizard: the users or groups who can install
+        it; optionally, those who get it preinstalled; a policy template, an existing one, Microsoft's default or a
+        custom one; and the permissions the agent requests, where the admin grants consent before selecting Publish.
+        Microsoft's default template carries security and compliance controls from Entra, Purview and SharePoint and
+        assigns licenses by itself. Reject submission is the other answer, and an agent management rule can reject
+        every publish request older than a set number of days at once.
+        <!-- fact: agents that members of the organization create with Copilot Studio, Microsoft Foundry or Microsoft 365 Agents Toolkit can be submitted for admin approval; under Agents, All agents, Requests, the admin confirms capabilities, data sources, security and permissions, and custom actions; Publish to store opens a wizard to select the users or groups who can install the agent, optionally those who have it preinstalled, a policy template, existing, default or custom, and to review permissions and grant admin consent, then Publish; Reject submission declines it | source: Microsoft Learn, "Manage agent requests in Microsoft 365 admin center", updated 2026-09-02, fetched and read | checked: 2026-12 -->
+        <!-- fact: an admin reviews an agent published to the org catalog from Agent Builder in the Microsoft 365 admin center and, if approved, deploys it to the Built by your org section of the Agent Store | source: Microsoft Learn, "Share and manage agents built in Agent Builder", updated 2026-11-12, fetched and read | checked: 2026-12 -->
+        <!-- fact: the default template has essential security and compliance controls from Microsoft Entra, Microsoft Purview and SharePoint and automatically assigns the license | source: Microsoft Learn, "Governance and lifecycle actions for agents available in Microsoft 365 admin center", updated 2026-09-23, fetched and read | checked: 2026-12 -->
+        <!-- fact: an agent management rule can reject multiple agent publish requests older than a specified number of days | source: Microsoft Learn, "Agent settings in Microsoft 365 admin center", updated 2026-09-03, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Request state</th><th>Means</th><th>The admin's move</th></tr></thead>
+          <tbody>
+            <tr><td>Pending review</td><td>A new agent submitted for the organization</td><td>Publish to store, or Reject submission</td></tr>
+            <tr><td>Pending update</td><td>A new version of a published agent; users keep the previous one meanwhile</td><td>Update in store</td></tr>
+            <tr><td>Pending activate</td><td>Someone wants to create instances of an agent</td><td>Activate it for chosen users or groups, or reject</td></tr>
+            <tr><td>Allow user to install</td><td>A user requested a Microsoft-built agent that an admin policy blocks</td><td>Unblock the agent, then Approve the request</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc">
+          Only Microsoft-built agents can be requested that way: users can't request third-party agents in the admin
+          center, and no admin there, Global Administrators included, can approve them. Even an approved request doesn't
+          help someone the organization's settings keep from access. Two naming slips to expect: the requests page lists
+          the state as Pending update and describes it as Update pending, in a Pending approval list; and Learn's training
+          on approval, revised in October 2025, sends admins to Copilot ▸ Agents and its Requested agents and Agent
+          inventory tabs, where the admin center now has Agents ▸ All agents, with Requests and Registry.
+          <!-- fact: request states are Pending review, Pending update and Pending activate; an update appears in the Pending approval list with the status Update pending and users can access the previous version until the admin selects Update in store; a request to activate an agent so that users can create instances needs approval; users can request a blocked Microsoft-built agent, shown as Allow user to install, and the admin unblocks it and approves; users can't request third-party agents and administrators, including Global Administrators, can't approve access to them in the Microsoft 365 admin center; a member blocked by the organization's settings can't install even after approval | source: Microsoft Learn, "Manage agent requests in Microsoft 365 admin center", updated 2026-09-02, fetched and read | checked: 2026-12 -->
+          <!-- fact: to view pending agent requests, select Copilot, Agents, then the Requested agents tab; agent details are on the Agent inventory tab | source: Microsoft Learn training, "Examine agent approval and governance", updated 2025-10-09, fetched and read | checked: 2026-12 -->
+        </div>
+        <div class="concept-desc verdict">
+          <strong>The permissions step is the decision; the rest is distribution.</strong> Granting admin consent in
+          the wizard lets the agent reach data and act for users across everyone it's published to, so read what it asks
+          for before selecting Publish. What consent means anywhere in the tenant is in
+          <span class="xref">App Registrations, Service Principals &amp; Consent — What Your Tenant Has Agreed To</span>.
+          <!-- fact: permissions allow the agent to access relevant data or perform actions on behalf of users, and the admin grants admin consent if appropriate | source: Microsoft Learn, "Manage agent requests in Microsoft 365 admin center", updated 2026-09-02, fetched and read | checked: 2026-12 -->
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Concept</div>
+      <div class="concept-title">Usage: the Activity Tab and the Agents Usage Report Measure Different Surfaces, and Their Numbers Won't Match</div>
+      <div class="concept-desc">
+        Two places in the Microsoft 365 admin center count agent use. An agent's Activity tab, in its details on the
+        registry, covers <span class="volatile" data-checked="2026-12">the last 30 days</span> by default and every
+        Microsoft surface the agent is deployed to: Copilot, Teams, Outlook, SharePoint and the Microsoft 365 apps. It
+        shows active users, anyone who interacted once; sessions, a new one after 30 minutes idle; exceptions, the
+        sessions that hit an error; and agent run-time, the hours the agent spent on users' requests. The active-users
+        table exports to CSV <span class="acro-exp">(Comma-Separated Values)</span>. It covers Agent Builder, SharePoint and Agents Toolkit agents, and a third-party agent's
+        figures need <span class="volatile" data-checked="2026-12">a Microsoft E7 or Agent 365 license</span>. The
+        Agents usage report, under Reports ▸ Usage ▸ Microsoft Copilot ▸ Agents, counts only Copilot Chat and Copilot in
+        Word, Excel and PowerPoint, licensed and unlicensed users alike, <span class="volatile" data-checked="2026-12">within
+        an hour</span> of use, over 7 or 30 days, and groups agents by who built them.
+        <!-- fact: the Activity tab shows how a single agent is used across the tenant, for the last 30 days by default; Active users counts unique users who interacted at least once; a new session starts after 30 minutes of inactivity; Exceptions counts sessions with an error; Agent run-time is the total hours worked by the agent; the Active users table exports to CSV; activity metrics support Agent Builder, SharePoint and Microsoft 365 Agents Toolkit agents; third-party agents need a Microsoft E7 or Agent 365 license; the Activity tab shows usage across Microsoft Copilot, Teams, Outlook, SharePoint and Microsoft 365 apps | source: Microsoft Learn, "Understand agent details in Microsoft 365 admin center", updated 2026-10-20, fetched and read | checked: 2026-12 -->
+        <!-- fact: the report tracks agents in Microsoft Copilot Chat and in Word, Excel and PowerPoint, for licensed and unlicensed users; usage is visible within an hour; it is under Reports, Usage, Microsoft Copilot, Agents; periods are the last 7 or 30 days; creator types are Your Users, Your org, Microsoft, Third-party and Any | source: Microsoft Learn, "Microsoft Copilot Agents usage report", updated 2026-07-28, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Creator type in the report</th><th>Means</th></tr></thead>
+          <tbody>
+            <tr><td>Your Users</td><td>Built by individuals with tools like Agent Builder; not in the org catalog, shared by link</td></tr>
+            <tr><td>Your org</td><td>Built with the Agents Toolkit or Copilot Studio and approved by an admin for the organization</td></tr>
+            <tr><td>Microsoft</td><td>Built by Microsoft</td></tr>
+            <tr><td>Third-party</td><td>Built by trusted developers outside Microsoft and approved by an admin</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc">
+          User names, display names and groups stay hidden in the report until an admin chooses to show them. Two kinds
+          of use are left out: SharePoint agents used in Teams, and Cowork, which has a report of its own.
+          <!-- fact: user-specific information is hidden by default in usage reports; SharePoint agents used in Teams aren't included; Cowork usage isn't included and is tracked in the Cowork usage report | source: Microsoft Learn, "Microsoft Copilot Agents usage report", updated 2026-07-28, fetched and read | checked: 2026-12 -->
+        </div>
+        <div class="concept-desc verdict">
+          <strong>Don't reconcile the two numbers.</strong> Learn says the Activity tab and the usage report measure
+          different surfaces and shouldn't be compared or expected to match. Even the report's name moves: its own page
+          puts it under Microsoft Copilot, while the agent details page and the October 2025 training put it under
+          Microsoft 365 Copilot. Copilot's license-level adoption report is in
+          <span class="xref">Running Copilot — Copilot Credits, Spending Policies, the Usage Report &amp; When Features Arrive</span>.
+          <!-- fact: agent activity metrics might not match the Microsoft 365 Copilot Agents usage report, under Reports, Usage, Microsoft 365 Copilot, Agents, which shows usage only in Copilot Chat, Word, Excel and PowerPoint; don't compare the metrics directly or expect them to match | source: Microsoft Learn, "Understand agent details in Microsoft 365 admin center", updated 2026-10-20, fetched and read | checked: 2026-12 -->
+          <!-- fact: to monitor usage, select Reports, Usage, then Microsoft 365 Copilot, and the Agents tab | source: Microsoft Learn training, "Monitor and manage the agent lifecycle", updated 2025-10-09, fetched and read | checked: 2026-12 -->
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Concept</div>
+      <div class="concept-title">Operational Insights Come From the Power Platform Admin Center, Aggregated Daily, for the Agents Built There</div>
+      <div class="concept-desc">
+        For agents built on Power Platform, the Power Platform admin center adds two views of its own. Monitor ▸
+        Products ▸ Copilot Studio reports each agent's session success rate, how often an autonomous agent completes its
+        task or a conversational session is resolved, and its recent sessions, counted per day. Monitor aggregates daily
+        event logs rather than reporting live; it keeps event logs for <span class="volatile" data-checked="2026-12">seven
+        days and metrics for 28</span>, and it needs tenant-level analytics turned on, the environment's system
+        administrator role to show resource names, and a managed environment for its recommendations. Makers get a
+        similar picture from the agent's Analytics tab in Copilot Studio. Manage ▸ Inventory lists every Copilot Studio and
+        Agent Builder agent, published or draft, and shows a change <span class="volatile" data-checked="2026-12">within
+        15 minutes</span>. From there an admin can delete one, or block a published one, which its makers can still test
+        in Copilot Studio but nobody can use in any other channel.
+        <!-- fact: under Monitor, Products, Copilot Studio, the metrics are Agent session success rate, how often an autonomous agent executes its task or a conversational session is resolved, and Recent agent sessions, distinct sessions in one day | source: Microsoft Learn, "Metrics and recommendations for Copilot Studio", updated 2026-11-05, fetched and read | checked: 2026-12 -->
+        <!-- fact: metrics are calculated by aggregating daily event logs; tenant-level analytics must be on; the environment's system administrator role is needed to view resource names; a managed environment is needed for recommendations; event logs are available for up to seven days and metrics for up to 28 days; Copilot Studio makers use the Analytics tab for a similar experience | source: Microsoft Learn, "Monitor the health of your resources", updated 2026-11-05, fetched and read | checked: 2026-12 -->
+        <!-- fact: inventory includes agents created in Copilot Studio on the Standard or Microsoft Copilot harness and agents created in Agent Builder; created, updated or deleted resources appear within 15 minutes; Manage, Inventory is the main page; an admin can delete a resource or block a published agent, which is reversible, and makers can still see and test a blocked agent in Copilot Studio but it can't be used in any other channel | source: Microsoft Learn, "Power Platform inventory", updated 2026-11-06, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Counting agents</th><th>Power Platform inventory</th><th>The Microsoft 365 registry</th></tr></thead>
+          <tbody>
+            <tr><td>Shows</td><td>Agents built on Power Platform, in Copilot Studio or Agent Builder</td><td>Every agent in the tenant, Microsoft's and partners' included</td></tr>
+            <tr><td>Drafts</td><td>Yes</td><td>Yes; a Copilot Studio agent registers when it's created</td></tr>
+            <tr><td>Scoped to</td><td>Environments, rolled up to the tenant</td><td>The tenant</td></tr>
+            <tr><td>Read by</td><td>Power Platform admins</td><td>Microsoft 365 admins</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong>Ask which count is wanted before reporting how many agents there are.</strong> Agent counts differ
+          between the two admin centers by design, and Learn's advice is to clarify whether the question is about agents in the tenant-wide registry or
+          agents the organization built on Power Platform: each number is correct in its own context, and a registry
+          entry doesn't mean anyone can use the agent. The registry's own layout and its ownerless count are in
+          <span class="xref">Agents in Microsoft 365 — The Agent Registry, Entra Agent ID &amp; Who Answers for an Agent</span>,
+          and environments and DLP <span class="acro-exp">(Data Loss Prevention)</span> policies in
+          <span class="xref">Power Platform Governance — Environments, DLP Policies &amp; the Citizen Developer Problem</span>.
+          <!-- fact: Copilot Studio agents register automatically when created, and presence in the registry doesn't mean an agent is available for end users; when asked for an agent count, clarify whether it means agents in the tenant-wide registry or org-created agents on Power Platform; each number is correct within its own context | source: Microsoft Learn, "Understand agent counts across admin surfaces", updated 2026-10-30, fetched and read | checked: 2026-12 -->
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">The Decision</div>
+      <div class="concept-title">The Lifecycle: Block to Pause, Delete With 30 Days to Undo, and a Second Owner Before the Maker Leaves</div>
+      <div class="concept-desc">
+        Once an agent is in use, the rest of the agent lifecycle is managed from its details in the admin center. To
+        block an agent, select Block right under its name; it applies to the whole organization,
+        and Unblock reverses it. Blocking
+        an Agent Builder or Copilot Studio agent takes it out of Copilot and the other hosts, such as Outlook and Teams;
+        blocking a SharePoint or Foundry agent affects only Copilot Chat. Delete is soft: the agent vanishes for its
+        maker and users, but its ID, metadata, channels, ownership and connections are kept for
+        <span class="volatile" data-checked="2026-12">30 days</span>, during which it can be restored from the Deleted
+        view or permanently deleted, and every step lands in the audit log. A maker's delete is not soft: deleting an
+        agent in Agent Builder is permanent and can't be reversed. Ownership has two moves. Assign new owner, for Agent
+        Builder and Copilot Studio agents, hands the agent over: the new owner gets full edit and delete rights and any
+        files the previous owner uploaded, and the previous owner loses all access, even to read it. Add owner, for
+        Agent Builder agents, adds an individual with equal rights and keeps everyone, though the last owner can't be
+        removed.
+        <!-- fact: block or unblock agents for the entire organization from the agent details pane; blocking an agent created with Agent Builder or Copilot Studio affects its availability in Copilot and in other host products such as Outlook and Teams, while blocking a SharePoint or Foundry agent affects only Copilot Chat | source: Microsoft Learn, "Governance and lifecycle actions for agents available in Microsoft 365 admin center", updated 2026-09-23, fetched and read | checked: 2026-12 -->
+        <!-- fact: deleting an agent in the Microsoft 365 admin center soft deletes it; it is unavailable to its maker and end users, but its agent ID, metadata, channels, ownership and connections are retained for 30 days, during which it can be restored from the Deleted view or permanently deleted; soft-delete, restore and permanent-delete events are recorded in the audit log | source: Microsoft Learn, "Governance and lifecycle actions for agents available in Microsoft 365 admin center", updated 2026-09-23, fetched and read | checked: 2026-12 -->
+        <!-- fact: any owner can delete an agent in Agent Builder; deleting an agent is permanent and can't be reversed, and it isn't available to other owners or the users it was shared with | source: Microsoft Learn, "Share and manage agents built in Agent Builder", updated 2026-11-12, fetched and read | checked: 2026-12 -->
+        <!-- fact: ownership can be reassigned only for shared Agent Builder and Copilot Studio agents; the new owner gets full edit and delete permissions plus access to files the previous owner uploaded, and the previous owner loses all access, including read rights; Agent Builder agents support adding individual owners, all with the same rights, and the last remaining owner can't be removed | source: Microsoft Learn, "Governance and lifecycle actions for agents available in Microsoft 365 admin center", updated 2026-09-23, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Action</th><th>What it does</th><th>Undo</th></tr></thead>
+          <tbody>
+            <tr><td>Block</td><td>Stops everyone using it; for SharePoint and Foundry agents, only in Copilot Chat</td><td>Unblock</td></tr>
+            <tr><td>Uninstall</td><td>Removes an installed Microsoft or external agent for everyone or for chosen users</td><td>Install it again</td></tr>
+            <tr><td>Delete, by an admin</td><td>Hides it from maker and users, keeps it 30 days, audited</td><td>Restore, within the 30 days</td></tr>
+            <tr><td>Permanently delete</td><td>Removes a deleted agent and its resources</td><td>None</td></tr>
+            <tr><td>Delete, by an owner in Agent Builder</td><td>Removes it for every owner and user</td><td>None</td></tr>
+            <tr><td>Assign new owner</td><td>Hands it to someone else; the previous owner loses all access</td><td>Assign it again</td></tr>
+            <tr><td>Add owner</td><td>Adds an individual with equal rights</td><td>Remove owner, except the last one</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc">
+          Agent management rules, under Agents ▸ Settings, do the same at scale and show the agents they'd touch before
+          they run: reassign ownerless Agent Builder agents to the previous owner's manager in Entra, block agents left
+          ownerless that nobody uses, install Microsoft's agents for everyone, apply a policy template once, and reject old
+          publish requests.
+          <!-- fact: agent management rules support installing Microsoft agents, reassigning ownerless agents created with Agent Builder to the manager of the previous owner based on the Microsoft Entra ID hierarchy, blocking ownerless agents without usage, applying a template as a one-time bulk operation, and rejecting publish requests older than a specified number of days; impacted agents can be reviewed before the rule runs; agents become ownerless when their original creator leaves the organization | source: Microsoft Learn, "Agent settings in Microsoft 365 admin center", updated 2026-09-03, fetched and read | checked: 2026-12 -->
+        </div>
+        <div class="concept-desc verdict">
+          <strong>Add a second owner while the maker is still around.</strong> An agent goes ownerless when its creator
+          leaves, and the rule that rescues it covers only Agent Builder agents and hands them to whoever Entra lists as
+          the manager. A second owner costs nothing while the creator can still be asked, so make it a step in the leaver
+          checklist of
+          <span class="xref">Joiner, Mover, Leaver in M365 Terms — The Process That Prevents Most Cleanup</span>.
         </div>
       </div>
     </div>
