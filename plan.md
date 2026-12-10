@@ -3477,6 +3477,130 @@ access review and restricted access control among the topics it reads.
 Researcher, Analyst and custom agents, and managing prompts by saving, sharing, scheduling and deleting them. The
 guide's bullets are read again, then Learn, before any census query. This file is 4,788 lines after this record.
 
+## 204. What shipped — the hundred-and-ninety-ninth wave, Copilot or an agent
+
+Recorded below as *Session — the hundred-and-ninety-ninth wave, and a link that came ahead of its target*. §203's queue:
+AB-900's fifth gap, as a new `m365` topic placed after *Microsoft 365 Copilot Settings — Where Each Control Lives, Web
+Search &amp; the AI Providers That See Your Data* and before *Agents in Microsoft 365 — The Agent Registry, Entra Agent
+ID &amp; Who Answers for an Agent*: *Copilot or an Agent — Researcher, Analyst, Custom Agents &amp; the Prompts People
+Save, Share, Schedule and Delete*, under the *M365 • Copilot* badge, which it is the fifth topic to carry. Its eight
+cards follow the gap's three bullets, Copilot's built-in capabilities beside agents', the use cases for Researcher,
+Analyst and custom agents, and prompts saved, shared, scheduled and deleted: a concept card that sets Copilot beside an
+agent on Learn's five questions; a reference card on declarative and custom engine agents; one each on Researcher and
+Analyst; a decision card that matches eleven requests to the tool each needs; one on Agent Builder beside Copilot
+Studio; one on saved, team and organizational prompts; and one on scheduled tasks and the scheduled prompts they
+replace. What Copilot can read stays with *Copilot Grounding*, the registry and who answers for an agent with *Agents in
+Microsoft 365*, the switch for Anthropic's models with *Microsoft 365 Copilot Settings*, Copilot Credits with *Running
+Copilot*, and how to write a prompt worth keeping with *Using AI Well*.
+
+| Card | What it says | Read on |
+|---|---|---|
+| Concept | Copilot as the assistant a person asks, in the apps and in Copilot Chat, working from what that person can open; an agent as Copilot narrowed by instructions, knowledge and actions; built-in agents such as Researcher and Analyst, prebuilt ones such as Writing Coach and Prompt Coach, and the custom ones an organization makes; Learn's five questions in a table, how each starts, whose data it uses, what it does, how it is customized and how it is watched; Copilot for the one-off request, an agent for a process that repeats, takes several steps or connects with systems outside Microsoft 365 | *Copilot Grounding*, *Agents in Microsoft 365* |
+| Reference | Declarative agents on Copilot's orchestrator and models, inheriting Microsoft 365's security and compliance, and custom engine agents on their own, hosted and secured by whoever builds them; seven rows in a table, from the tools each is built with to whether it acts unasked; start declarative, and Learn's list of what calls for a custom engine; Researcher and Analyst as neither | — |
+| Researcher | Multi-step research across the web and the user's files, mail, meetings and chats, returned as a cited report; three use cases; under five minutes for a simple query and 10 to 45 for a complex one, in a dated span; four requests in a table, each sent to standard chat or to Researcher; the FAQ's 25 queries a month, in a dated span, no images, no customizing, the web search toggle as the only say over what it reads, no eDiscovery by default and no turning it off; two pages that disagree on whether an admin can block it, and an FAQ that disagrees with itself on usage | — |
+| Analyst | Reasoning and Python over tables and spreadsheets, the virtual data scientist of Learn's training; data analysis and narrative insight; best before the workbook, across files not yet in Excel; for licensed users, in a dated span; a table setting it beside Copilot in Excel, Python in Excel and Researcher; the Excel unit's progression from Analyst to Excel to Python | — |
+| The decision | One question, whether a request is a one-off, a run of standard requests, one department's need or a process across systems; eleven requests in a table, each with the tool Learn points at, from Copilot Chat to a scheduled task; the Word, Excel and PowerPoint Agents, on Anthropic's models only and for paid Microsoft 365 Copilot users only | *Microsoft 365 Copilot Settings* |
+| Agent Builder | Agent Builder in Copilot Chat and Teams, not on mobile: describe, configure or start from a template, add knowledge, test, share; Copilot Studio for the actions it can't author, and for custom engine agents; no Dataverse storage, no group chats, no customer-managed keys; five use cases by who builds them and with what; who pays by what the agent reads, in a dated span; no switch that turns Agent Builder off alone, and review only for the organization's catalog | *Running Copilot* |
+| Prompts | Prompt Gallery's Suggested, Your prompts and team prompts; saving, and sharing to a team; saved, team and organizational prompts in a table, by who makes, sees and removes each; the CopilotLabDSR export cmdlets and their Global Administrator sign-in; organizational prompts' 1,000 and about 3 hours, in a dated span, four pinned, a CSV of up to 100 prompts and 5 MB, the field limits and the analytics; export before deleting; the prompt lab and Prompt Gallery as two names to look for | — |
+| Scheduled tasks | Scheduled prompts renamed scheduled tasks and managed in Task Hub, in a dated span; Run now, Pause, Edit Schedule and Delete; 10 active and 50 in all, in a dated span; a table setting them beside the legacy prompts that run in a Power Platform environment and stop after December 31, 2026, in a dated span; that environment's fixed DLP policy and the scripts that list and delete; the inventory's end on January 1, 2027, in a dated span; where scheduling is offered, unsettled; recreate before the retirement; deleting, kind by kind | *Using AI Well* |
+
+**Twenty-seven pages read, twenty-two cited.** AB-900's study guide was read again from the copy the
+hundred-and-ninety-fourth wave fetched, for the gap's three bullets. Twenty-six addresses on Microsoft Learn and three
+Microsoft Support articles were then fetched, before the census queries were written. Two of the Learn addresses, the
+agent administration learning path and the index of the module *Uncover new data insights with AI*, gave no text, so
+their units were fetched one by one, six from the path's modules and two from that module; the other sixteen addresses
+were product pages on Copilot, agents, prompts and scheduled prompts. All sixteen product pages are cited, with four of
+the training units and two of the support articles; three units of the path, the data insights module's first unit and a
+support article on writing prompts were read and left uncited. 41 anchors cite the twenty-two, each by its ms.date:
+*Explore real-world use cases for Copilot and agents* five times; Researcher's FAQ and *Compare declarative and custom
+engine agents* four times each; *Agent Builder overview* and *Compare Microsoft 365 Copilot and agents* three times
+each; *Understand Agents in Microsoft Copilot*, *Purchase and manage agents in Copilot Chat*, *Manage scheduled prompts
+for Microsoft Copilot*, *What are agents?* and *Advanced analysis, visualization, and the Analyst agent* twice each; and
+the other twelve once. The oldest anchor date is three training units', October 7, 2025, and the newest *Microsoft
+Copilot overview*'s, December 10, 2026, the day it was read. Nine dated spans: two on Researcher, its run times and its
+25 queries a month; one on Analyst's license; one on who pays for agents; one on organizational prompts' limit and
+delay; and four on scheduled tasks, the rename, the 10 and 50, the legacy prompts that stop and the inventory's end.
+
+**Where the pages disagree.** Five times, and the topic says so each time; and twelve pages carry two dates.
+Researcher's FAQ says admins can block Researcher and Analyst; *Manage agents in the Microsoft 365 admin center* says
+the pair are part of the core Copilot chat experience and fall under no agent-related setting; and *Agent settings in
+Microsoft 365 admin center*, which both link to, names neither. The Researcher card gives all three and sends the reader
+to the tenant's own admin center. The same FAQ says there is no reporting tool for Researcher and Analyst, and in
+another answer that admins can see usage metrics. *Manage scheduled prompts for Microsoft Copilot* says scheduled
+prompts run across Teams, Office.com chat and Outlook, and the support article *Updates to Scheduled Prompts in Copilot
+Chat* says scheduling needs Copilot Chat or Microsoft Copilot on the web or desktop, with Teams, Outlook and mobile not
+in the initial release. The inventory page's heading names `Remove-CopilotActions.ps1`, while its
+`Clear-CopilotActions.ps1` pipes to `Remove-CopilotAction.ps1`, so the card says to save that script under the name its
+caller expects. And the organizational-prompts page calls the place users browse its prompts the prompt lab, where
+*Understand Prompt Gallery in Copilot* never mentions organizational prompts. A sixth difference is only where to look:
+the user's page on Researcher lists it under Agents in Chat, and the admin pages under Tools; the card gives both. Three
+sentences in the training units were left out because no product page bears them out: that agents reach what they need
+through service accounts or managed identities instead of a user's permissions, where *Agent Builder overview* has an
+agent return SharePoint content only to people allowed to read it; that agents are created in Copilot Studio, where
+Agent Builder makes them in the chat; and that the Analyst agent can query Power BI datasets, which no page on Analyst
+says. Twelve of the cited pages show a *Last updated* date later than their ms.date, by one day to more than a year, and
+the anchors keep ms.date, as every anchor on the site does.
+
+**What a second reading of the sources caught.** After both screens had passed the draft, every sentence was read again
+beside the page it cites, and seven changed. The rule of thumb for an agent now ends, as the use-cases unit does, on
+processes that connect with systems outside Microsoft 365. The reference card's reasons for a custom engine agent are
+the page's own list. The sentence that keeps Researcher and Analyst in Copilot Chat when agents are turned off is the
+FAQ's alone, where the draft gave it to both pages. The table of custom-agent use cases names Agent Builder or Copilot
+Studio for the rows an everyday business user builds, SharePoint for the SharePoint agent, and Copilot Studio with Power
+Automate connectors and custom APIs for the workflow across systems, as the training does. An organizational prompt's
+required fields include the apps it appears in. The legacy environment's fixed DLP policy is the only one that applies
+there, the tenant's own policies not reaching it. And the table's row on listing and deleting scheduled tasks says Learn
+gives an admin no tool, each user's Task Hub being the only place. Writing this record, one more: the sentence that the
+agent settings page names neither agent had no anchor of its own, and now has one, read against that page. None of the
+eight could have been caught by a census query, which asks whether a card answers and not whether what it says is so.
+
+**What the two screens found.** The hazard scan found *first* twice, *time* in *takes its time*, *long* in *long-form*
+and *already*, and each was reworded; *belong* became *are part of* before it could matter. It still finds *graph* in
+the cross-reference to *Copilot Grounding*, whose title names Microsoft Graph, which moved no census query past 60. It
+found five queries' words missing from the draft, *capabilities*, *multiple*, *limit*, *pin* and *retirement*, and each
+went in where a card already said the thing; *vs* is a word the search drops. The first draft screen answered 36 and
+widened two older queries, *revoke encrypted email* and *dag reports sharepoint*. The first went from 3 cards to 8: one
+more topic holding *email* tipped the search's relaxation ratio and the word was dropped, so the topic now says *sending
+a message*, *files, mail, meetings* and *protected by encryption*. The query left unanswered, *how long does researcher
+take*, found nothing until *How long it takes is by design* went in, after which the word screen listed *how long to
+keep logs* at exactly 60, until the card that named the audit log named Purview's audit records instead. On the final
+draft the word screen lists five queries, three recorded as wide and two answered at 53 and 51. The draft screen
+answered all 37, found the topic as one card more for 79 older queries, traded one card and still widened *dag reports
+sharepoint*, from 5 cards to 10: the topic's *SharePoint* brought that word to exactly four times *dag*'s count of
+topics, the ratio at which the search drops the commoner word, so the query now relaxes to *dag* alone and lists Airflow
+and Spark beside the oversharing topic it wants. Any new topic naming SharePoint would have done the same.
+
+**What the census after the build found.** It agreed with the screen, 2,233 of 2,255 and 0 unexplained, but only eight
+of the 37 had the topic as their first card. Three asked for its subjects by Learn's own names, *researcher agent*,
+*analyst agent* and *built-in capabilities of copilot and agents*, and the topic now says *the Researcher agent*, *the
+Analyst agent* and *the built-in capabilities of Copilot and agents*, phrases the search finds whole before it splits a
+query into words; the three went from 3, 11 and 2 cards to the topic alone, and eleven of the 37 now lead with it. Read
+for first cards, the census then showed one older query led by the new topic where it wants another: *entra agent id
+sponsor* had found *Agents in Microsoft 365* alone, and now found this topic first, through the sentence that sends the
+reader to that topic and named the sponsor who answers for each agent. The word came out, the sentence still says who
+answers for each agent, and the query went back to its one card. A census after each rebuild matched the last but for
+the lines each change meant to move. In all 116 counts moved: the 37, 78 older queries by exactly one and the one
+widened; and *dlp for copilot prompts* kept its 5 cards while its wanted card, *Sensitivity Labels &amp; DLP*, came
+first in place of the oversharing topic. The topic, its links and its path step cost the page 45,810 bytes, against the
+last wave's 37,147 for the same eight cards, with 41 anchors to its 18, so the 0.29 MiB left holds about six and a half
+topics like it, and the page budget's estimate fell from ~49 to ~42.
+
+**Links and the path.** Ten links both ways: *Agents in Microsoft 365*, for the registry and who answers for an agent;
+*Copilot Grounding*, for what Copilot can read; *Microsoft 365 Copilot Settings*, for the controls and the AI providers
+the Word, Excel and PowerPoint Agents need; *Running Copilot*, for the Copilot Credits that metered agents spend; *Using
+AI Well*, for prompts worth saving; *Deploying AI Assistants*, for the licenses; *Power Platform Governance*, for the
+environment and DLP policy behind the legacy scheduled prompts; *Power Automate &amp; Logic Apps*, for the connectors a
+Copilot Studio agent acts through; *Agent Safety &amp; Sandboxing*, for what an agent that acts should be allowed to do;
+and *Reporting &amp; Usage Analytics*, for the usage report that watches Copilot. The AB-900 path grows from 36 steps to
+37, the topic after *Microsoft 365 Copilot Settings* as its thirty-fourth step. Its blurb says the fifth of six gaps is
+filled, and its skill-area sentence now names Copilot set beside an agent, Researcher's cited reports, Analyst's Python,
+Agent Builder beside Copilot Studio, the three kinds of prompt and scheduled tasks among the topics it reads.
+
+**The queue.** AB-900's sixth and last gap: administering agents, from configuring user access to them, creating one and
+the approval process an agent passes, to monitoring their usage, operational insights and lifecycle in the Microsoft 365
+admin center and the Power Platform admin center. The guide's bullets are read again, then Learn, before any census
+query. This file is 4,964 lines after this record.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -4784,5 +4908,57 @@ SharePoint meanings for SAM and DAG: in, sharepoint advanced management 7 -> 19;
 an ambiguous acronym's expansion maps back only where its domain map names it: security account manager 16 -> 9, policy enforcement point 7 -> 5
 dictionary 1,202 -> 1,204 meanings · acronym payload 59,172 -> 61,432 characters
 the second reading corrected six sentences both screens passed, and a last reading two more
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the hundred-and-ninety-ninth wave, and a link that came ahead of its target
+
+§203's queue: AB-900's fifth gap. *Content ideas* §204 is the table.
+
+### Read first
+
+AB-900's study guide again, from the copy the hundred-and-ninety-fourth wave fetched, for the gap's three bullets; then
+twenty-six addresses on Microsoft Learn and three Microsoft Support articles, fetched before the census queries were
+written: eight units of the agent administration learning path's modules and of a module on data insights with AI, and
+sixteen product pages, on Researcher and its FAQ, the Word, Excel and PowerPoint Agents, the agent store, Agent Builder,
+declarative and custom engine agents, managing agents and their settings in the admin center, Prompt Gallery and its
+export, organizational prompts, and scheduled prompts with their environment and inventory. Two index pages gave no
+text. Twenty-two pages are cited.
+
+### The order, kept
+
+The thirty-seven queries were written before the draft, from the gap's three bullets and the pages' words, and measured
+a site without the topic, 0 of 37: six zeros and thirty-one that found other cards. The draft was scanned for the words
+earlier waves had to take out and for every query's own words, screened by the word screen and the draft screen,
+reworded, read sentence by sentence beside its sources, and spliced.
+
+### What the gates found
+
+The linter passed the splice, its warnings at their recorded ceilings, and `check_renames.py` found *Office 365
+Outlook*, the connector's own name, which the environment page gives beside *Outlook*; the registry now allows that
+phrase, as it allows *Defender for Office 365*. The finding of the wave is that a cross-reference is search too. The
+concept card hands the reader to *Agents in Microsoft 365* with a sentence that said the registry, Entra Agent ID and
+the sponsor who answers for each agent are there, and that sentence held every word of *entra agent id sponsor*, a query
+that had found the Agents topic alone: it now found the new topic first, ahead of the topic the sentence points to. No
+screen flags it, since the query stays answered with its card among the hits, and the draft screen counted it as one
+card more; it showed only when the census was read for first cards. *sponsor* came out of the sentence, which still says
+who answers for each agent, and the query came back to its one card. A note for later waves: a cross-reference that
+restates its target's words can lead the target's own queries, so read the census for first cards as well as counts. The
+same reading had found only eight of the thirty-seven led by the topic, three of the rest asking by Learn's own names,
+*the Researcher agent*, *the Analyst agent* and *the built-in capabilities of Copilot and agents*; with those phrases in
+the topic, eleven lead with it. And *dag reports sharepoint* widened from 5 cards to 10 because the topic says
+SharePoint: that word's count of topics had stood one short of four times *dag*'s, so any topic naming SharePoint would
+have tipped it, and the census row records it. Writing this record, one claim was given its own anchor, read against the
+agent settings page, as §204 says. A census after each rebuild matched the last but for the lines each change meant to
+move. The topic, its links and its path step cost the page 45,810 bytes, so the 0.29 MiB left holds about six and a half
+topics like it, and the page budget's estimate fell from ~49 to ~42.
+
+```
+2 commits · 1 topic, 8 cards · 41 anchors, 9 spans · AB-900 path 36 -> 37 steps, 5 of 6 gaps filled
+37 census queries, 0 of 37 -> 37 of 37 · census 2,233 of 2,255, 0 unexplained · dated claims 1,974 -> 2,024 · topics 1,712 -> 1,713
+word screen: 5 listed on the final draft, 3 recorded wide; draft screen: 37 answered, 1 widened, 1 traded, 0 narrowed; census: 116 moved, 78 by one
+a cross-reference that named the sponsor led entra agent id sponsor with the new topic, 1 -> 2; reworded, 2 -> 1
+three of Learn's own phrases took researcher agent, analyst agent and built-in capabilities from 3, 11 and 2 cards to 1
+the second reading corrected seven sentences both screens passed, and a last reading anchored one more
 48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
