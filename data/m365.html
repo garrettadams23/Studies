@@ -7835,6 +7835,370 @@ Get-MgContext | Select-Object Account, Scopes</pre>
     </div>
   </div>
 </div>
+<!-- ── TOPIC: COPILOT OR AN AGENT ─────────────────────────────── -->
+<div class="topic" data-reviewed="2026-12">
+  <div class="topic-header">
+    <span class="topic-icon">🧩</span>
+    <span class="topic-name">Copilot or an Agent — Researcher, Analyst, Custom Agents &amp; the Prompts People Save, Share, Schedule and Delete</span>
+    <span class="topic-badge">M365 • Copilot</span>
+    <span class="topic-chev">▶</span>
+  </div>
+  <div class="topic-body">
+    <div class="concept-card">
+      <div class="concept-label">Concept</div>
+      <div class="concept-title">Copilot Answers Whoever Is Asking; an Agent Is Copilot Narrowed to One Job</div>
+      <div class="concept-desc">
+        Microsoft's overview calls agents scoped or focused versions of Microsoft Copilot that act as AI <span class="acro-exp">(Artificial Intelligence)</span> assistants
+        and can automate business processes. Copilot is the general assistant: it sits inside Word, Excel,
+        PowerPoint, Outlook and Teams and in Copilot Chat, a person asks, and it drafts, summarizes or analyzes what
+        that person has open or can reach. An agent adds three things to the same base: instructions that narrow what
+        it is for, knowledge that names where it looks, and actions that let it do something, such as sending a
+        message or updating a record. Some agents are built in to Copilot, Researcher and Analyst among them; others
+        are prebuilt by Microsoft and added from the store, such as Writing Coach and Prompt Coach; the rest are
+        custom agents an organization makes. Learn's training compares the built-in capabilities of Copilot and agents
+        on five questions, and the table follows them.
+        <!-- fact: Microsoft Agents are scoped or focused versions of Microsoft Copilot that act as AI assistants and can automate business processes | source: Microsoft Learn, "Microsoft Copilot overview", updated 2026-12-10, fetched and read | checked: 2026-12 -->
+        <!-- fact: agents extend Copilot as specialized AI assistants that can retrieve information, summarize data or take actions like sending emails or updating records; a declarative agent is configured with custom instructions, custom knowledge and custom actions | source: Microsoft Learn, "Compare declarative and custom engine agents", updated 2026-11-16, fetched and read | checked: 2026-12 -->
+        <!-- fact: some agents, such as Researcher and Analyst, are built in to Copilot, and others can be added | source: Microsoft Learn, "Understand Agents in Microsoft Copilot", updated 2026-12-01, fetched and read | checked: 2026-12 -->
+        <!-- fact: the criteria are how users interact, what data and permissions the tool requires, how it takes actions, how it is customized, and how it is monitored and controlled in production | source: Microsoft Learn training, "Compare Microsoft 365 Copilot and agents", updated 2025-10-07, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>The question</th><th>Copilot</th><th>An agent</th></tr></thead>
+          <tbody>
+            <tr><td>How does it start?</td><td>A person asks, in the app or in Copilot Chat, and refines the answer</td><td>A person picks it or @mentions it; an agent built to act by itself can start from a schedule or an event, which a declarative agent can't</td></tr>
+            <tr><td>Whose data does it use?</td><td>Only what the signed-in user is allowed to open</td><td>Its knowledge sources, such as SharePoint, connectors and public websites; an Agent Builder agent returns SharePoint content only to people permitted to read it</td></tr>
+            <tr><td>What does it do?</td><td>Drafts, summarizes and suggests; the person decides what to keep</td><td>Retrieves and summarizes, and can take actions in other systems, one step or many</td></tr>
+            <tr><td>How is it customized?</td><td>Admins choose which features and settings apply; users bring their own prompts</td><td>Instructions, knowledge and actions; a custom engine agent also brings its own model and orchestrator</td></tr>
+            <tr><td>How is it watched?</td><td>The Copilot usage report and Purview's audit records</td><td>The agent registry and Agent 365, in the Microsoft 365 admin center</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc">
+          <!-- fact: agents run on a schedule or when something specific happens; Copilot is for direct, real-time interaction inside the apps; Copilot only uses data the individual user has permission to access | source: Microsoft Learn training, "Compare Microsoft 365 Copilot and agents", updated 2025-10-07, fetched and read | checked: 2026-12 -->
+          <!-- fact: declarative agents rely on user-initiated interactions and do not support proactive interactions; custom engine agents can trigger actions automatically, bring custom orchestration and models, and support group collaboration | source: Microsoft Learn, "Compare declarative and custom engine agents", updated 2026-11-16, fetched and read | checked: 2026-12 -->
+          <!-- fact: auto sharing SharePoint files and folders works only with specific security groups, and file and folder permissions must be granted to the intended users for the agent to return information from those knowledge sources | source: Microsoft Learn, "Agent Builder overview", updated 2026-11-12, fetched and read | checked: 2026-12 -->
+        </div>
+        <div class="concept-desc verdict">
+          <strong>Copilot for the one-off request, an agent for the repeatable process.</strong> Learn's rule of thumb is
+          that Copilot suits unplanned, user-driven tasks inside Microsoft 365 apps, such as summarizing a report or
+          pulling a project update together, and agents suit processes that repeat, take several steps, or connect with
+          systems outside Microsoft 365. What each license tier lets Copilot read is in <span class="xref">Copilot Grounding — Microsoft Graph, the Semantic Index, Purview &amp; Defender: What Copilot Can Read and What Stops It</span>,
+          and the registry, Entra Agent ID and who answers for each agent are in
+          <span class="xref">Agents in Microsoft 365 — The Agent Registry, Entra Agent ID &amp; Who Answers for an Agent</span>.
+          <!-- fact: Copilot works best for unplanned, user-driven tasks inside Microsoft 365 apps; agents shine when processes are repeatable, involve multiple steps, or need to connect with systems outside Microsoft 365 | source: Microsoft Learn training, "Explore real-world use cases for Copilot and agents", updated 2025-10-07, fetched and read | checked: 2026-12 -->
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Reference</div>
+      <div class="concept-title">Declarative or Custom Engine: Whose Orchestrator and Model the Agent Runs On</div>
+      <div class="concept-desc">
+        Every custom agent is built one of two ways. A declarative agent is Copilot configured for a scenario: custom
+        instructions, custom knowledge from Microsoft 365 data or Copilot connectors, and custom actions that call APIs <span class="acro-exp">(Application Programming Interface)</span>,
+        all running on Copilot's own orchestrator and models, so it adheres to Microsoft 365's security, compliance and
+        Responsible AI requirements and needs no hosting of its own. A custom engine agent brings its own orchestrator
+        and models, can start workflows by itself, and can hand tasks to other agents, at the cost of hosting it,
+        typically on Azure, and of ensuring its compliance, security and Responsible AI practices yourself.
+        <!-- fact: declarative agents use Copilot's AI infrastructure, model and orchestrator, adhere to Microsoft 365 security, compliance and RAI requirements, and need no additional hosting; custom engine agents need custom orchestration and models, support autonomy and agent-to-agent communication, require hosting outside Microsoft 365 typically on Azure at additional cost, and must ensure their own compliance, RAI and security | source: Microsoft Learn, "Compare declarative and custom engine agents", updated 2026-11-16, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Feature</th><th>Declarative agent</th><th>Custom engine agent</th></tr></thead>
+          <tbody>
+            <tr><td>Built with</td><td>Agent Builder or Copilot Studio, low-code; Microsoft's recommended pro-code tools for the rest</td><td>Copilot Studio, or pro-code in Visual Studio or Visual Studio Code with the Agents Toolkit, in .NET, Python or JavaScript</td></tr>
+            <tr><td>Orchestrator and model</td><td>Copilot's</td><td>Its own choice, including fine-tuned or industry-specific models</td></tr>
+            <tr><td>Hosted</td><td>In Microsoft 365</td><td>In Microsoft 365 through Copilot Studio, or outside it, such as on Azure</td></tr>
+            <tr><td>Acts without being asked?</td><td>No; it answers when a user starts it</td><td>Yes</td></tr>
+            <tr><td>Sharing and access</td><td>Designed for individuals</td><td>Individual use and group collaboration</td></tr>
+            <tr><td>Channels</td><td>Microsoft 365 apps</td><td>Microsoft 365 and external apps</td></tr>
+            <tr><td>Compliance and security</td><td>Inherited from Microsoft 365</td><td>The builder's to ensure</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong>Start declarative; build a custom engine only for what Copilot's orchestrator can't do.</strong> Learn
+          points to a declarative agent when users stay inside Microsoft 365 apps, such as an IT helpdesk agent that
+          answers @mentions in Teams, and when consistency with Copilot's security and compliance matters; it points to a
+          custom engine agent for complex workflows, its own or domain-specific models, one agent shared by a group in a
+          Teams channel or meeting, or messages it sends without anyone asking.
+          Researcher and Analyst are neither: they are Microsoft's own, built in to Copilot.
+          <!-- fact: build a declarative agent for Copilot's orchestration and models, faster low-code implementation, and workflows inside Microsoft 365 apps such as an IT helpdesk agent that responds to @mentions in Teams; build a custom engine agent for complex workflows, your own or domain-specific models, group productivity in a Teams channel or meeting, or proactive messaging | source: Microsoft Learn, "Compare declarative and custom engine agents", updated 2026-11-16, fetched and read | checked: 2026-12 -->
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Concept</div>
+      <div class="concept-title">Researcher Trades Minutes for a Cited Report, and Learn Can't Agree Whether an Admin Can Block It</div>
+      <div class="concept-desc">
+        The Researcher agent handles complex, multi-step research. It reads across the web and the user's own
+        files, mail, meetings and chats, may ask clarifying questions to steer the job, and returns a structured
+        report with headings, visuals and cited sources. Its use cases are unstructured information: knowledge
+        discovery, such as gathering every past network outage into a briefing grouped by similarity; summarizing
+        lengthy content, such as hundreds of pages of contracts, with links back to the sources; and one view of a
+        project assembled from documents, plans and chats. How long it takes is by design:
+        <span class="volatile" data-checked="2026-12">under five minutes for a simple query, 10 to 45 minutes for a
+        complex one</span>. Users find it in the Microsoft Copilot app under Agents in Chat; the admin pages place it
+        under Tools.
+        <!-- fact: Researcher handles complex, multi-step research and delivers source-cited reports from the web and work content including files, emails, meetings and chats; responses have visuals, organized sections and citations; it is found under Agents in Chat; it may ask clarifying questions | source: Microsoft Learn, "Get started with Researcher agent in Microsoft Copilot", updated 2026-02-19, fetched and read | checked: 2026-12 -->
+        <!-- fact: Researcher use cases are knowledge discovery, summarization of long-form content and contextual insights across apps, over unstructured information | source: Microsoft Learn training, "Explore real-world use cases for Copilot and agents", updated 2025-10-07, fetched and read | checked: 2026-12 -->
+        <!-- fact: responses take under five minutes for simple queries and 10 to 45 minutes for highly complex ones | source: Microsoft Learn, "Microsoft Copilot Researcher agent frequently asked questions", updated 2025-10-31, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Use this when you…</th><th>Choose</th></tr></thead>
+          <tbody>
+            <tr><td>Need a quick summary, a short reply or lightweight brainstorming</td><td>Standard Copilot chat</td></tr>
+            <tr><td>Need deeper reasoning across several sources, the web and your own content, and a report to share</td><td>Researcher</td></tr>
+            <tr><td>Want citations and a clean structure to present from or decide on</td><td>Researcher</td></tr>
+            <tr><td>Have a back-and-forth task without heavy analysis</td><td>Standard Copilot chat</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc">
+          What admins get asked about it, from Learn's FAQ <span class="acro-exp">(Frequently Asked Questions)</span>: <span class="volatile" data-checked="2026-12">a maximum of
+          25 queries per user per month</span>; no images as input; no customizing or extending it, not even through
+          Copilot Studio; and no control over which websites it reads, only the tenant's web search toggle, so with web
+          search off it uses no web data at all. Its sessions aren't open to eDiscovery by default: admins and
+          compliance tools can't read their content unless a user sends it in as feedback. Users can't turn it off or
+          unpin it.
+          <!-- fact: a maximum of 25 queries per user per month; it can't process images as input; it can't be customized or extended, including through Copilot Studio; there is no granular setting to block or allow specific websites, only the global web search toggle; by default session content isn't accessible to admins or compliance tools except through submitted feedback; users can't disable, remove or unpin it | source: Microsoft Learn, "Microsoft Copilot Researcher agent frequently asked questions", updated 2025-10-31, fetched and read | checked: 2026-12 -->
+        </div>
+        <div class="concept-desc verdict">
+          <strong>Two Learn pages disagree on whether Researcher and Analyst can be blocked.</strong> Both say the pair
+          are Microsoft-built, run inside the Microsoft 365 commercial data processing boundary and sit in Copilot Chat
+          under Tools, and the FAQ says they stay there even when agents are turned off for some or all users. Then they
+          part: the FAQ says admins can block Researcher and Analyst; the page on managing agents in the admin center says they are part of the core Copilot
+          chat experience and fall under no agent-related setting; and the agent settings page both of them link to
+          names neither. Usage is as unsettled: the same FAQ says there is no reporting tool for Researcher and Analyst,
+          and in another answer that admins can see usage metrics. Check the tenant's own admin center before promising
+          either answer.
+          <!-- fact: Researcher remains accessible in Copilot Chat under Tools even when Copilot agents are disabled for some or all users, and admins can block Researcher and Analyst agents; there is no existing reporting tool for Copilot agents like Researcher and Analyst; admins can see usage metrics but not conversation content | source: Microsoft Learn, "Microsoft Copilot Researcher agent frequently asked questions", updated 2025-10-31, fetched and read | checked: 2026-12 -->
+          <!-- fact: Researcher and Analyst are available in Copilot Chat under Tools, are part of the core Copilot chat experience and will not fall under any agent-related settings | source: Microsoft Learn, "Manage agents in the Microsoft 365 admin center", updated 2026-07-09, fetched and read | checked: 2026-12 -->
+          <!-- fact: the agent settings page covers agent management rules, agent and plugin access, security templates, sharing, user access, agent feedback sharing and tags, and names neither Researcher nor Analyst | source: Microsoft Learn, "Agent settings in Microsoft 365 admin center", updated 2026-09-03, fetched and read | checked: 2026-12 -->
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Concept</div>
+      <div class="concept-title">Analyst Is the Data Scientist: Reasoning and Python Over Files Not Yet in a Workbook</div>
+      <div class="concept-desc">
+        Where Researcher handles unstructured content, the Analyst agent handles structured data: tables and
+        spreadsheets.
+        Learn's training calls it a virtual data scientist that uses advanced reasoning and Python to turn raw data
+        into insights and visualizations, and its use cases are data analysis, such as cleaning years of budget
+        spreadsheets, finding anomalies and forecasting from a plain-language question, and narrative insight, a
+        written explanation of why a number moved. A unit on Copilot in Excel places it before the workbook: Analyst
+        is best when the data spans multiple files not yet brought into Excel, to compare reports or datasets, find
+        trends or outliers across them, and decide which data to combine or prioritize. Users open it in the
+        Microsoft Copilot app, attach the files and ask. <span class="volatile" data-checked="2026-12">It is available
+        to Microsoft 365 Copilot licensed users</span>, and Researcher's FAQ sends spreadsheet requests its way. Learn
+        has no admin page of its own for Analyst.
+        <!-- fact: Analyst serves as a virtual data scientist, using advanced reasoning and Python capabilities to transform raw data into actionable insights and visualizations | source: Microsoft Learn training, "What are agents?", updated 2025-10-07, fetched and read | checked: 2026-12 -->
+        <!-- fact: Analyst focuses on structured information; use cases include data analysis in Excel that cleans data, identifies anomalies and generates forecasts, and automated insight generation with narrative explanations | source: Microsoft Learn training, "Explore real-world use cases for Copilot and agents", updated 2025-10-07, fetched and read | checked: 2026-12 -->
+        <!-- fact: the Analyst agent is best when data spans multiple files that aren't yet brought into Excel, to compare reports or datasets, identify trends or outliers across files and determine which data to combine or prioritize; open the Microsoft Copilot app, locate the Analyst agent and attach the files; it is available to Microsoft 365 Copilot licensed users | source: Microsoft Learn training, "Advanced analysis, visualization, and the Analyst agent", updated 2026-08-19, fetched and read | checked: 2026-12 -->
+        <!-- fact: Analyst agent is better suited for Microsoft Excel related tasks | source: Microsoft Learn, "Microsoft Copilot Researcher agent frequently asked questions", updated 2025-10-31, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>The data</th><th>Reach for</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>Several reports or exports, not yet in one workbook</td><td>Analyst</td><td>Compares and prioritizes across files before any workbook exists</td></tr>
+            <tr><td>Data inside a workbook: insights, charts, formulas, PivotTables</td><td>Copilot in Excel</td><td>Acts on the open workbook; the Chat only, Plan and Allow editing modes decide how much it changes</td></tr>
+            <tr><td>A forecast, a regression or other statistical modeling</td><td>Copilot in Excel with Python</td><td>The advanced step, for when a chart, formula or PivotTable can't answer</td></tr>
+            <tr><td>Mail, documents and meetings rather than numbers</td><td>Researcher</td><td>Unstructured content is its side of the split</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc">
+          The Excel unit lays the three out as a progression: explore and compare across files in Analyst, bring the
+          data into Excel and shape it with Copilot, then move to Python for modeling. It adds that a chart, formula or
+          PivotTable is usually faster and easier to interpret, so Python is for questions those can't answer.
+          <!-- fact: Copilot in Excel offers Chat only, Plan and Allow editing modes and is best for data already in the workbook; Copilot in Excel with Python is best for forecasting, regression and statistical modeling; the progression is Analyst, then Copilot in Excel, then Python; standard charts, formulas or PivotTables are usually faster and easier to interpret | source: Microsoft Learn training, "Advanced analysis, visualization, and the Analyst agent", updated 2026-08-19, fetched and read | checked: 2026-12 -->
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">The Decision</div>
+      <div class="concept-title">Which One a Task Needs: Chat, a Built-In Agent, a Prebuilt One or a Custom One</div>
+      <div class="concept-desc">
+        The use cases in Learn's training sort into one question: is the request a one-off, a predictable volume of
+        standard requests, one department's lightweight need, or a process that spans systems? The table maps common
+        requests to the tool Learn points at.
+        <!-- fact: use Copilot for one-off requests; a prebuilt agent when the volume of requests is predictable and the workflow is standardized; an agent built by an everyday business user for lightweight, department-specific needs; a SharePoint agent for content discovery and governance in sites; a custom, advanced agent when a workflow is complex, spans multiple systems, involves automating tasks or requires organization-specific logic | source: Microsoft Learn training, "Explore real-world use cases for Copilot and agents", updated 2025-10-07, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>The request</th><th>Reach for</th></tr></thead>
+          <tbody>
+            <tr><td>A quick answer, a short reply, a brainstorm</td><td>Copilot Chat</td></tr>
+            <tr><td>A draft or rewrite inside the open document, mail or deck</td><td>Copilot in that app</td></tr>
+            <tr><td>A cited report from many sources</td><td>Researcher</td></tr>
+            <tr><td>Trends and outliers across several data files</td><td>Analyst</td></tr>
+            <tr><td>Clearer writing: tone, grammar, hard sentences</td><td>Writing Coach, a prebuilt agent</td></tr>
+            <tr><td>A better prompt, or feedback on one</td><td>Prompt Coach, a prebuilt agent</td></tr>
+            <tr><td>A new Word document, Excel workbook or PowerPoint deck made from a prompt</td><td>The Word, Excel and PowerPoint Agents, for paid Microsoft 365 Copilot users only</td></tr>
+            <tr><td>The same questions about one team's guidelines, again and again</td><td>A custom agent the team builds in Agent Builder</td></tr>
+            <tr><td>Policies or templates somewhere in a site, without knowing its folders</td><td>A SharePoint agent</td></tr>
+            <tr><td>Expense approvals routed and recorded in a finance system</td><td>A custom agent in Copilot Studio or pro-code</td></tr>
+            <tr><td>The same prompt every Friday afternoon</td><td>A scheduled task, further down this topic</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc">
+          The Word, Excel and PowerPoint Agents use Anthropic's models only, so turning that provider off removes them
+          even from licensed users, though they may still be listed in the agent store; they reach the files, mail,
+          meetings and sites the user may open and save what they make to OneDrive. The provider switch itself is in
+          <span class="xref">Microsoft 365 Copilot Settings — Where Each Control Lives, Web Search &amp; the AI Providers That See Your Data</span>.
+          <!-- fact: Word, Excel and PowerPoint Agents are premium capabilities for users with a paid Microsoft 365 Copilot license; they exclusively use Anthropic's AI models; if administrators disable Anthropic models the agents are unavailable even to licensed users and may still appear in the agent store; they retrieve information the licensed user has permission to access; generated content is stored in OneDrive | source: Microsoft Learn, "Get started with Word, Excel, and PowerPoint Agents in Microsoft Copilot", updated 2026-12-09, fetched and read | checked: 2026-12 -->
+          <!-- fact: Writing Coach helps improve written communication including tone, grammar and clarity; Prompt Coach helps users craft well-structured prompts and analyzes existing ones | source: Microsoft Learn training, "What are agents?", updated 2025-10-07, fetched and read | checked: 2026-12 -->
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Concept</div>
+      <div class="concept-title">Agent Builder Makes a Declarative Agent in the Chat; Copilot Studio Takes Over When It Must Act Elsewhere</div>
+      <div class="concept-desc">
+        Agent Builder is the quick route, inside Copilot itself: at microsoft365.com/chat, office.com/chat and in the
+        Teams desktop and web clients, not on mobile. A user describes the agent in plain language, configures it
+        directly or starts from a template, gives it knowledge such as SharePoint content and Copilot connectors, tests
+        it, and then uses, shares or publishes it; Learn's examples are a writing or presentation coach tailored to
+        organizational standards and a team onboarding agent. What it can't author is an action that calls an external
+        service: for connectors, workflows and low-code actions, the agent is copied to Copilot Studio, the full tool,
+        which also builds custom engine agents. Agents made in Agent Builder don't consume the tenant's Dataverse
+        storage, can't be used in Teams group or one-to-one chats, and don't support customer-managed keys.
+        <!-- fact: Agent Builder builds declarative agents, at microsoft365.com/chat, office.com/chat and the Teams desktop and web client, not on mobile; examples are a writing or presentation coaching agent and a team onboarding agent; knowledge from SharePoint and Copilot connectors; it doesn't support authoring actions that integrate external services, so copy the agent to Copilot Studio; agents don't consume Dataverse storage; no Customer Managed Keys; not usable in Teams group or 1:1 chats | source: Microsoft Learn, "Agent Builder overview", updated 2026-11-12, fetched and read | checked: 2026-12 -->
+        <!-- fact: Copilot Chat users build agents in Agent Builder from the chat, and switch to the full experience of Copilot Studio for more advanced scenarios | source: Microsoft Learn, "Purchase and manage agents in Copilot Chat", updated 2026-11-09, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Use case in Learn's training</th><th>Who builds it</th><th>Built with</th></tr></thead>
+          <tbody>
+            <tr><td>A department's questions answered, such as where the latest logo is</td><td>An everyday business user</td><td>Agent Builder or Copilot Studio, no code</td></tr>
+            <tr><td>A process walked through step by step, such as submitting travel expenses</td><td>An everyday business user</td><td>The same</td></tr>
+            <tr><td>Lookups in an Excel file or SharePoint list, such as which training is mandatory</td><td>An everyday business user</td><td>The same</td></tr>
+            <tr><td>Finding, filing and labeling content in one site</td><td>An everyday business user, in SharePoint</td><td>A SharePoint agent</td></tr>
+            <tr><td>A workflow across systems, such as checking tax forms and updating an ERP <span class="acro-exp">(Enterprise Resource Planning)</span></td><td>IT and developers</td><td>Copilot Studio with Power Automate connectors and custom APIs, or pro-code</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc">
+          Who pays depends on what the agent reads. <span class="volatile" data-checked="2026-12">Declarative agents
+          grounded in instructions and public websites are included with Copilot Chat (Basic) and with Microsoft 365
+          Copilot (Basic) and (Premium). For the two Basic licenses, agents that read shared tenant data, such as
+          SharePoint or connector content, are pay-as-you-go, metered through a Copilot Studio subscription and off by
+          default; Premium includes agents with nothing to turn on.</span> How that metering is billed and who may
+          spend it is in <span class="xref">Running Copilot — Copilot Credits, Spending Policies, the Usage Report &amp; When Features Arrive</span>.
+          <!-- fact: everyday business users with no programming experience build agents with Copilot Studio and related no-code or low-code tools, for department-specific Q&amp;A, guided process support such as submitting travel expenses, and lookups in Excel or SharePoint lists; SharePoint agents serve content discovery, document lifecycle assistance such as labels, and workflow enablement; custom advanced agents designed by IT teams and developers automate workflows across systems, such as vendor onboarding that checks tax forms and updates ERP records, usually with Power Automate connectors and custom APIs | source: Microsoft Learn training, "Explore real-world use cases for Copilot and agents", updated 2025-10-07, fetched and read | checked: 2026-12 -->
+          <!-- fact: agents can be built by everyday business users with no programming experience using simplified tools in SharePoint or Copilot Chat | source: Microsoft Learn training, "Compare Microsoft 365 Copilot and agents", updated 2025-10-07, fetched and read | checked: 2026-12 -->
+          <!-- fact: declarative agents grounded in instructions and public websites are included with Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) and (Premium); for the Basic licenses, agents that access shared tenant data such as SharePoint or connector content are billed by metered consumption and need a Copilot Studio subscription; pay-as-you-go agents are off by default for Basic users; no action is needed for Premium | source: Microsoft Learn, "Purchase and manage agents in Copilot Chat", updated 2026-11-09, fetched and read | checked: 2026-12 -->
+        </div>
+        <div class="concept-desc verdict">
+          <strong>An admin can't switch off Agent Builder on its own.</strong> Creating agents in it is a core Copilot
+          capability whenever agents are enabled; what an admin controls is who has access to agents, sharing across the
+          organization, and approval before an agent is published to the organization's catalog. Sharing an agent
+          directly with chosen people needs no admin review; submitting it to the catalog does.
+          <!-- fact: administrators can't disable agent creation in Agent Builder separately while keeping agents enabled; they can control agent access, org-wide sharing and approval for catalog publishing | source: Microsoft Learn, "Agent Builder overview", updated 2026-11-12, fetched and read | checked: 2026-12 -->
+          <!-- fact: sharing an agent directly doesn't require admin review, while submitting it to the organization's catalog requires approval | source: Microsoft Learn, "Understand Agents in Microsoft Copilot", updated 2026-12-01, fetched and read | checked: 2026-12 -->
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Concept</div>
+      <div class="concept-title">A Saved Prompt Is One Person's, a Team Prompt Is a Team's, an Organizational Prompt Is Everyone's</div>
+      <div class="concept-desc">
+        Prompt Gallery is the catalog behind saved and team prompts: Microsoft-curated prompts under Suggested, a user's own
+        under Your prompts, and those shared with a team. A user saves a prompt by hovering over it and selecting the
+        Save prompt icon. To share one, they open Copilot Prompt Gallery in Copilot Chat, Teams or Outlook, go to Your
+        prompts, select Share prompt on its card, then Share to team and the team. Members find it in the Prompts app
+        under Team prompts, which is also where a shared prompt is removed. User and team prompts sit in collections in
+        the Microsoft 365 Substrate, protected by encryption inside the tenant boundary; people who aren't signed in see only
+        Microsoft's prompts.
+        <!-- fact: Prompt Gallery contains Microsoft-curated prompts under Suggested, prompts saved by users under Your Prompts, and team prompts; prompts are stored in user and group collections in the Substrate Data Store within the tenant boundary, encrypted; unauthenticated users see only Microsoft-authored prompts | source: Microsoft Learn, "Understand Prompt Gallery in Copilot", updated 2026-02-06, fetched and read | checked: 2026-12 -->
+        <!-- fact: save via the Save prompt icon on hover; go to Copilot Prompt Gallery in Microsoft Copilot Chat, Teams or Outlook, select Your prompts, select Share prompt on the card, then Share to team; team prompts are in the Prompts app under Team prompts, where a prompt is also removed | source: Microsoft Support, "Sharing prompts with a Team", updated 2026-09-16, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Kind</th><th>Made by</th><th>Seen by</th><th>How an admin reads or removes it</th></tr></thead>
+          <tbody>
+            <tr><td>Saved</td><td>A user, with Save prompt</td><td>That user, under Your prompts</td><td><code>Export-PromptsUserContent -PromptType saved</code>; <code>liked</code> and <code>shared</code> are the other types, shared meaning a shareable link was made</td></tr>
+            <tr><td>Team</td><td>A user, with Share to team</td><td>The team, under Team prompts in the Prompts app</td><td><code>Export-PromptsGroupContent</code> with the team's ID from Teams &gt; Manage teams in the Teams admin center</td></tr>
+            <tr><td>Organizational</td><td>An AI Administrator or Search Editor, in the Microsoft 365 admin center under Copilot &gt; Prompts</td><td>Everyone, in Copilot Chat, Edge and Teams</td><td>Edited or deleted there; deletion is permanent</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc">
+          The two export cmdlets come from the CopilotLabDSR module, need the MSAL.PS module, and sign in with a Global
+          Administrator account, a role Learn says to keep for emergencies. Organizational prompts are the managed kind.
+          <span class="volatile" data-checked="2026-12">The limit is 1,000 published per tenant, and a new or edited
+          prompt takes about 3 hours to appear.</span> An admin can pin up to four, which puts them behind the Suggested button on Copilot
+          Chat's home page; all of them are in the prompt lab, searchable and filtered by task type and department, and
+          they surface as suggestions while users type. Bulk import takes a CSV <span class="acro-exp">(Comma-Separated Values)</span> UTF-8 file of up to 100 prompts and 5
+          MB, built on <code>prompt-import-template.csv</code>, and Export all prompts writes the set to CSV. Each
+          prompt needs a title of up to 35 characters, a display prompt of up to 132, the prompt itself of up to 8,000,
+          a language, a task type and the apps it appears in; nothing is translated, so each language needs its own copy. Analytics per prompt
+          count active users and submissions over 7, 14 or 28 days.
+          <!-- fact: export needs an account in the Global Administrator role, the CopilotLabDSR.psm1 module and the MSAL.PS module; Export-PromptsUserContent takes -PromptType saved, shared (a shareable link was generated) or liked; Export-PromptsGroupContent takes -M365TeamsGroupId, found under Teams, then Manage teams, in the Teams admin center | source: Microsoft Learn, "Export prompts that users saved, liked, or shared in Copilot Prompt Gallery", updated 2025-10-31, fetched and read | checked: 2026-12 -->
+          <!-- fact: AI Administrator or Search Editor manage organizational prompts under Copilot, then Prompts, in the Microsoft 365 admin center; up to 1,000 published; about 3 hours to display; pin up to four, shown as suggested prompts; import up to 100 prompts and 5 MB per file in CSV UTF-8 from prompt-import-template.csv; Export all prompts; deletion is permanent; shown in Copilot Chat, Edge and Teams through Suggested, the prompt lab and autosuggest; Title 35, Display prompt 132, Prompt 8000 characters; Language, Task type and Supported apps required, no automatic translation; analytics for 7, 14 or 28 days count Active users and Submissions | source: Microsoft Learn, "Organizational prompts overview", updated 2026-09-21, fetched and read | checked: 2026-12 -->
+        </div>
+        <div class="concept-desc verdict">
+          <strong>Export before deleting an organizational prompt.</strong> Deletion is permanent, and Learn's own advice
+          is to save a copy of the prompt's fields or export all prompts beforehand. A user's saved prompts never reach the
+          admin center: the export cmdlets are the only admin view of them. The organizational-prompts page calls the
+          place users browse its prompts the prompt lab, and the Prompt Gallery page never mentions organizational
+          prompts, so look for both names when following either page.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Concept</div>
+      <div class="concept-title">Scheduled Prompts Are Now Scheduled Tasks, and the Power Platform Ones Stop Running After December 31, 2026</div>
+      <div class="concept-desc">
+        A prompt a user wants run without asking, a Friday list of what they owe and what others owe them, say, can be
+        scheduled. <span class="volatile" data-checked="2026-12">Scheduled prompts are now called scheduled tasks and
+        are managed in Task Hub.</span> A user hovers over a prompt and selects Schedule this, picks when and how often
+        it runs, and saves, or creates the task in the chat or from Task Hub. Each run's response arrives in Chats as a
+        bolded chat with an icon. The Task icon's Scheduled tab manages them: Run now and Pause apply only to active
+        tasks, a paused task moves to Inactive, Edit Schedule changes the task or its timing, and Delete removes it so
+        that it no longer runs and doesn't appear under Inactive. <span class="volatile" data-checked="2026-12">Each
+        user can keep up to 10 active and 50 in all.</span> Scheduled tasks need a Microsoft Copilot license, use no
+        Power Platform environment, keep their data inside the Microsoft 365 compliance boundary, and have no policy
+        of their own: they aren't a connected experience.
+        <!-- fact: scheduled prompts are now called scheduled tasks, managed in Task Hub; create by hovering over a prompt and selecting Schedule this, in Copilot Chat, or from Task Hub; responses appear bolded with an icon in Chats; the Task icon then the Scheduled tab offers Run now (Active only), Edit Schedule, Pause (Active only, moves to Inactive) and Delete (not shown in Inactive); scheduling needs Copilot Chat or Microsoft Copilot on web or Desktop, with Teams, Outlook and mobile not in the initial release, and a Microsoft Copilot license | source: Microsoft Support, "Updates to Scheduled Prompts in Copilot Chat", updated 2026-11-04, fetched and read | checked: 2026-12 -->
+        <!-- fact: scheduled tasks support up to 10 active and 50 total schedules per user, use no Power Platform environment, process and store data within the Microsoft 365 compliance boundary, are not a connected experience, have no separate policy setting, and are available to all users with a Microsoft Copilot license | source: Microsoft Learn, "Manage scheduled prompts for Microsoft Copilot", updated 2026-11-03, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th></th><th>Scheduled tasks</th><th>Legacy scheduled prompts</th></tr></thead>
+          <tbody>
+            <tr><td>Runs in</td><td>Microsoft 365, inside its compliance boundary</td><td>A Power Platform environment named Microsoft 365, one per tenant</td></tr>
+            <tr><td>Turned off by</td><td>No separate setting; any user with a Microsoft Copilot license has them</td><td>Cloud Policy's <em>Allow the use of connected experiences in Office</em> set to Disabled, which hides them from everyone and turns off other features too</td></tr>
+            <tr><td>Listed and deleted by an admin with</td><td>No admin tool in Learn; each user's Task Hub</td><td>PowerShell 7 or later as a Power Platform Administrator: <code>Get-CopilotActions.ps1</code> lists, <code>Remove-CopilotActions.ps1</code> deletes one by its Dataverse ID, <code>Clear-CopilotActions.ps1</code> deletes all of one user's</td></tr>
+            <tr><td>After December 31, 2026</td><td>Keep running</td><td><span class="volatile" data-checked="2026-12">Stop running; earlier responses stay in chat history</span></td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc">
+          Until then the legacy prompts live in the Microsoft 365 environment, which Power Platform creates in the
+          region nearest the tenant's default when a user schedules one, with a security role named Microsoft Copilot
+          Actions Access and a fixed DLP <span class="acro-exp">(Data Loss Prevention)</span> policy that blocks every connector except the few scheduled prompts use, Teams
+          and Office 365 Outlook among them, and the tenant's own DLP policies don't apply to it. It counts toward no capacity, nobody can build apps, flows or bots in it,
+          and deleting it lasts only until someone schedules a legacy prompt again. Prompts scheduled during the public
+          preview run in Power Automate until they expire and are managed there. <span class="volatile" data-checked="2026-12">From
+          January 1, 2027, scheduled tasks won't appear in the inventory.</span> Where scheduling is offered is
+          unsettled: Learn's page says scheduled prompts run across Teams, Office.com chat and Outlook, while the support
+          article says scheduling needs Copilot Chat or Microsoft Copilot on the web or desktop, with Teams, Outlook and
+          mobile not in the initial release. And the inventory page disagrees with itself: its heading names
+          <code>Remove-CopilotActions.ps1</code>, while <code>Clear-CopilotActions.ps1</code> pipes to
+          <code>Remove-CopilotAction.ps1</code>, so save that script under the name its caller expects.
+          <!-- fact: Power Platform scheduled prompts retire on December 31, 2026 and no longer run after that date; users recreate them as scheduled tasks; responses from earlier runs remain in chat history; legacy prompts are governed by the Allow the use of connected experiences in Office policy, and disabling connected experiences hides scheduled prompts from everyone and turns off other features; inventory needs the Power Platform Administrator role; scheduled prompts run across Microsoft Teams, Office.com chat and Microsoft Outlook; public preview prompts continue in Power Automate until they expire | source: Microsoft Learn, "Manage scheduled prompts for Microsoft Copilot", updated 2026-11-03, fetched and read | checked: 2026-12 -->
+          <!-- fact: Power Platform creates the Microsoft 365 environment automatically, one per tenant, in the region closest to the tenant's default region, with the Microsoft Copilot Actions Access security role; a DLP policy blocks all connectors except those scheduled prompts use, including Teams and Office 365 Outlook, and tenant-level and environment-level DLP policies don't apply; it is excluded from capacity; users can't create apps, flows or bots; if deleted it is recreated when a user uses scheduled prompts again | source: Microsoft Learn, "Microsoft 365 environment for scheduled prompts", updated 2026-11-03, fetched and read | checked: 2026-12 -->
+          <!-- fact: prerequisites are the Power Platform Administrator role, PowerShell v7.0 or later, and the Az.Accounts and Microsoft.PowerApps.Administration.PowerShell modules; Get-CopilotActions.ps1, Remove-CopilotActions.ps1 by DataverseId and Clear-CopilotActions.ps1, which pipes to Remove-CopilotAction.ps1; starting January 1, 2027 scheduled tasks will not appear in this inventory | source: Microsoft Learn, "Inventory for scheduled prompts", updated 2026-11-03, fetched and read | checked: 2026-12 -->
+        </div>
+        <div class="concept-desc verdict">
+          <strong>Tell users to recreate their schedules before the retirement; nothing moves them across.</strong> A legacy scheduled prompt
+          doesn't become a scheduled task by itself, and Learn asks no admin action, only that whoever wants a schedule
+          to keep running creates it again before December 31, 2026. Deleting, kind by kind: a scheduled task from Task
+          Hub, a team prompt from the Prompts app, an organizational prompt from the admin center for good, and a legacy
+          scheduled prompt with the inventory scripts. Writing prompts worth keeping is in
+          <span class="xref">Using AI Well — Prompting &amp; Responsibility</span>.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 <div class="topic" data-reviewed="2026-11">
   <!-- ── TOPIC: AGENTS IN MICROSOFT 365 ───────────────────────────────────── -->
   <div class="topic-header">
