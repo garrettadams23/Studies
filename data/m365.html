@@ -1431,6 +1431,328 @@ Get-Mailbox <span class="var">-Identity</span> <span class="str">"support@contos
   </div>
 </div>
 
+<!-- ── TOPIC: OVERSHARING IN SHAREPOINT ─────────────────────────────── -->
+<div class="topic" data-reviewed="2026-12">
+  <div class="topic-header">
+    <span class="topic-icon">🔓</span>
+    <span class="topic-name">Oversharing in SharePoint — Data Access Governance Reports, Site Access Reviews &amp; Restricted Access Control</span>
+    <span class="topic-badge">SharePoint • Security</span>
+    <span class="topic-chev">▶</span>
+  </div>
+  <div class="topic-body">
+    <div class="concept-card">
+      <div class="concept-label">Concept</div>
+      <div class="concept-title">Reports Find Oversharing and Controls Fix It, and Each Tool Answers One Question</div>
+      <div class="concept-desc">
+        Oversharing is access wider than the content needs: a site granted to Everyone except external users, a
+        folder carrying dozens of Anyone links, inheritance broken so deep that no permissions page shows it. Copilot
+        and agents respect existing permissions, sharing settings and policies, which means surfacing whatever a user
+        is able to open, and getting ready for them means shrinking that. The tools to troubleshoot it sit in the
+        SharePoint admin center, most of them part of SharePoint Advanced Management (SAM); Purview adds a view of which
+        overshared content is sensitive. The table pairs the questions an admin asks with the tool that answers each.
+        <!-- fact: Copilot and agents retrieve data and respect existing permissions, sharing settings and policies; the readiness steps are the Content Management Assessment, site lifecycle management and archiving, preventing oversharing, the SharePoint Admin Agent and backup | source: Microsoft Learn, "Get ready for Microsoft Copilot and agents with SharePoint Advanced Management", updated 2026-07-16, fetched and read | checked: 2026-12 -->
+        <!-- fact: data access governance reports let admins discover sites that contain potentially overshared or sensitive content, from Reports, then Data access governance, in the SharePoint admin center | source: Microsoft Learn, "Data access governance reports for SharePoint and OneDrive sites", updated 2026-07-09, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>The question</th><th>The tool that answers it</th><th>Where it is</th></tr></thead>
+          <tbody>
+            <tr><td>Which sites can the most people reach: thousands of users, guests, Everyone except external users?</td><td>Site permissions across your organization, a snapshot report</td><td>SharePoint admin center &gt; Reports &gt; Data access governance</td></tr>
+            <tr><td>Where are people sharing broadly right now?</td><td>The sharing links and Everyone except external users activity reports, last 28 days</td><td>The same page</td></tr>
+            <tr><td>What can this one person or group reach?</td><td>Site permissions for users or groups</td><td>The same page</td></tr>
+            <tr><td>Who altered a site's settings or the tenant's sharing policy, and when?</td><td>A change history report, last 180 days</td><td>Reports &gt; Change history</td></tr>
+            <tr><td>Where do we start, and are we getting better?</td><td>The Content Management Assessment, rerun every 30 days</td><td>Advanced Management &gt; Start assessment</td></tr>
+            <tr><td>Which overshared items hold sensitive data?</td><td>A data risk assessment in Data Security Posture Management (DSPM)</td><td>Purview portal &gt; DSPM &gt; Discover &gt; Data risk assessments</td></tr>
+            <tr><td>A question in plain language, such as how content is spread across the tenant</td><td>The SharePoint Admin Agent</td><td>The Copilot app's agents, Teams apps, or the Copilot pane in the SharePoint admin center</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong>Find with the reports, then choose one of three fixes.</strong> A site access review asks a site's
+          owners to remove access; restricted access control closes a site to named groups at once; restricted content
+          discovery hides a site from Copilot and organization-wide search while it is reviewed. Why permissions sprawl
+          at all is in <span class="xref">The Sharing &amp; Permissions Model — Why It Sprawls, and How to Contain It</span>.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Reference</div>
+      <div class="concept-title">One Assigned Copilot License Brings SharePoint Advanced Management, and E5 Alone Gets Only the Activity Reports</div>
+      <div class="concept-desc">
+        SharePoint Advanced Management is SharePoint's governance add-on, run from the SharePoint admin center, and
+        Learn sorts its features under three aims: managing content sprawl, managing the content lifecycle, and
+        preventing oversharing. The oversharing side holds the data access governance reports and the site access
+        reviews built on them, restricted access control, restricted content discovery, the Content Management
+        Assessment, block download policies, Conditional Access authentication contexts on a site, and insights into
+        apps, agents and AI <span class="acro-exp">(Artificial Intelligence)</span>. <span class="volatile" data-checked="2026-12">Its licensing starts from a base of Office 365 E3, E5 or A5,
+        Microsoft 365 E1, E3, E5 or A5, or Microsoft 365 GCC, GCC High or DoD <span class="acro-exp">(Department of Defense)</span>, and then any one of the routes in the
+        table</span>; external users need no license. Two roles run it: SharePoint Administrator, and SharePoint
+        Advanced Management Administrator, which adds viewing names, paths and URLs <span class="acro-exp">(Uniform Resource Locator)</span> across content, removing
+        permissions at scale, and managing the add-on's features. The PowerShell in this topic is the SharePoint
+        Online Management Shell, and Learn says to download its latest version before running any command.
+        <!-- fact: SharePoint Advanced Management provides governance controls for SharePoint and OneDrive to manage content sprawl, manage the content lifecycle and prevent oversharing, managed mainly through the SharePoint admin center, with the SharePoint Admin Agent alongside | source: Microsoft Learn, "What is SharePoint Advanced Management?", updated 2026-10-28, fetched and read | checked: 2026-12 -->
+        <!-- fact: base licenses Office 365 E3, E5 or A5, Microsoft 365 E1, E3, E5 or A5, or Microsoft 365 GCC, GCC-High or DoD; SAM applies when one user holds a Microsoft Copilot license, or SharePoint K, P1 or P2 with the SAM Plan 1 add-on, or Microsoft 365 E7; restricted site creation needs Plan 1; external users need no license; the SharePoint Advanced Management Administrator role adds viewing metadata, removing permissions at scale and managing SAM features | source: Microsoft Learn, "Prerequisites for SharePoint Advanced Management", updated 2026-06-30, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>What the tenant has</th><th>What it gets</th></tr></thead>
+          <tbody>
+            <tr><td>At least one user assigned a Microsoft Copilot license, who need not be an admin</td><td><span class="volatile" data-checked="2026-12">The add-on's features for the Copilot deployment, given to the SharePoint admins automatically</span>; the Copilot deployment blueprint says it is included with the Copilot license</td></tr>
+            <tr><td>SharePoint K, P1 or P2 plus the Plan 1 add-on, sometimes called SharePoint Advanced Management standalone</td><td>The add-on, and the features that require Plan 1, restricted site creation among them</td></tr>
+            <tr><td>Microsoft 365 E7, also called The Frontier Suite</td><td><span class="volatile" data-checked="2026-12">The add-on, with E5, Microsoft Copilot, Microsoft Entra Suite and Microsoft Agent 365 in the bundle</span></td></tr>
+            <tr><td>Microsoft 365 E5 and none of the above</td><td><span class="volatile" data-checked="2026-12">The data access governance activity reports only, capped at 10,000 sites: no snapshot reports, no remedial actions, no other feature of the add-on</span></td></tr>
+            <tr><td>Microsoft 365 operated by 21Vianet</td><td>No data access governance reports and no site access reviews, whatever the license</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong>Look for one assigned Copilot license before buying anything.</strong> Once any user holds one, the
+          tenant's SharePoint admins have the add-on. A tenant on E5 without it can still run the activity reports, which show
+          where sharing is happening but not who can reach what. Which admin roles to hand out, and how to make them
+          eligible rather than standing, is in <span class="xref">Admin Roles &amp; Least Privilege — The Roles Worth Knowing, and PIM for the Rest</span>.
+          <!-- fact: the three pillars are remediate oversharing, set up guardrails and meet AI regulations; SharePoint Advanced Management (SAM) is included with the Microsoft Copilot license | source: Microsoft Learn, "Secure and govern Microsoft Copilot: Foundational deployment guidance", updated 2026-11-11, fetched and read | checked: 2026-12 -->
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Data Access Governance</div>
+      <div class="concept-title">Snapshot Reports Show Who Can Reach What Today, and Activity Reports Show the Last 28 Days of Sharing</div>
+      <div class="concept-desc">
+        Data access governance (DAG) reports run from SharePoint admin center &gt; Reports &gt; Data access governance.
+        A snapshot report shows permissions as they stood when it was generated. An activity report covers the last
+        28 days and the recently active sites, where people created sharing links or shared with large groups, and
+        every activity it tracks has a baseline in a snapshot report. Learn's suggested rhythm is snapshot reports
+        quarterly and activity reports monthly. The users-or-groups report takes users or groups, never both, and
+        accepts only Microsoft 365 groups and Microsoft Entra security groups, not SharePoint groups; for a user it
+        counts items reached directly and through groups, and for a group only items shared with it directly.
+        <!-- fact: snapshot reports are site permissions across your organization (recommended), site permissions for users or groups, and sensitivity label applied to files, with a sites and files shared via special SharePoint groups report; activity reports cover the last 28 days, sharing links and shared with Everyone except external users; run snapshot reports quarterly and activity reports monthly; users-or-groups reports take Microsoft 365 groups and Entra security groups, not SharePoint groups, and group reports have no indirect counts | source: Microsoft Learn, "Data access governance reports for SharePoint and OneDrive sites", updated 2026-07-09, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Report</th><th>Kind</th><th>What it finds</th></tr></thead>
+          <tbody>
+            <tr><td>Site permissions across your organization (recommended)</td><td>Snapshot</td><td>The permission structure of every SharePoint and OneDrive site, and the sites with the broadest access: thousands of users, guests, Everyone except external users</td></tr>
+            <tr><td>Site permissions for users or groups</td><td>Snapshot</td><td>Every site a chosen user or group can reach, and how much of it</td></tr>
+            <tr><td>Sites and files shared via special SharePoint groups</td><td>Snapshot</td><td>Each site, folder and file made effectively public by Everyone except external users (EEEU) or Everyone, and how access was granted, so the cleanup can be scripted</td></tr>
+            <tr><td>Sensitivity label applied to files</td><td>Snapshot</td><td>Sites holding files with the sensitivity labels chosen</td></tr>
+            <tr><td>Sharing links</td><td>Activity, 28 days</td><td>Sites where users created the most new Anyone, People in the organization and Specific people links</td></tr>
+            <tr><td>Shared with 'Everyone except external users'</td><td>Activity, 28 days</td><td>Sites where content was shared with every internal user</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc">
+          <span class="volatile" data-checked="2026-12">Without SharePoint Advanced Management, the activity reports need
+          data collection turned on: it gathers audit data from that point, keeps 28 days of it, makes reports available 24 hours later, and
+          pauses if no report is generated for 3 months, after which it must be enabled again.</span> Learn's one listed
+          known issue ties reports that fail to the Reports setting in the Microsoft 365 admin center for concealed
+          user, group and site names, which only a Global Administrator can change.
+        </div>
+        <div class="concept-desc verdict">
+          <strong>Run the snapshot quarterly and the activity reports monthly.</strong> The snapshot is the baseline of
+          who can reach what; the activity reports catch new exposure as it is created between snapshots. A report's
+          web view is also where a site access review starts, and on the sharing links and sensitivity label reports Get
+          AI insights condenses the list into patterns and suggested actions.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Site Access Review</div>
+      <div class="concept-title">A Site Access Review Hands the Cleanup to Site Owners, Because the Admin Can't See the Items</div>
+      <div class="concept-desc">
+        Compliance reasons stop IT admins from seeing file-level and item-level details, and site owners know their own
+        sites best, so a site access review sends the fix to them. From a data access governance report's web view an
+        admin selects up to 100 sites, customizes the email if wanted, and sends; bigger batches go through PowerShell.
+        Reviews exist for three reports: sharing links (Anyone, people in the organization, and specific people
+        shared externally), content shared with Everyone except external users, and site permissions across your
+        organization, which Learn's page on reviews calls the oversharing baseline report using permissions and
+        which allows up to 1,000 reviews per calendar month. They cover SharePoint sites only, not OneDrive. Each owner gets an email about that report's issue and acts on it from
+        its link, or from the gear icon's Site settings &gt; Site reviews; Manage Access removes users, edits group
+        membership, deletes links and adjusts permissions, and Complete review sends the owner's comments back. The
+        admin tracks every request on the My review requests tab, where it stays pending until done and fails if, for
+        example, the owner's email is invalid.
+        <!-- fact: compliance reasons prevent IT admins from accessing item-level details; up to 100 sites from the web view, PowerShell for more; up to 1,000 reviews a calendar month from the site permissions across your organization report; supported reports are sharing links, Everyone except external users and the oversharing baseline report using permissions; SharePoint sites only, not OneDrive; pending, completed and failed statuses on My review requests; the permissioned users count is not deduplicated, 40 plus 10 plus 20 giving 80 | source: Microsoft Learn, "Initiate site access reviews for data access governance reports", updated 2026-07-09, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Column the owner sees</th><th>What it counts</th><th>How to read it</th></tr></thead>
+          <tbody>
+            <tr><td>Number of permissioned users</td><td>Users with permission on a site, list, folder or file; the highest come at the top</td><td>Not deduplicated: a folder with 40 users through Group A, 10 direct and 20 through links shows 80, and someone in Group A who also holds a link counts twice</td></tr>
+            <tr><td>Number of groups</td><td>Groups with permission on the item</td><td>Select the number for each group's member count; groups with many members often carry a large part of the exposure</td></tr>
+            <tr><td>Links and EEEU/Everyone</td><td>Sharing links on the item, and whether Everyone or EEEU can reach it</td><td>A high link count or a Yes marks broad exposure to fix ahead of the rest</td></tr>
+            <tr><td>Manage Access</td><td>The action button</td><td>On the site, the SharePoint group management page; on an item, the Manage Access pane</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong>Read the user count as a ranking, not a headcount.</strong> Because nothing is deduplicated, the number
+          sorts items by exposure and can exceed the number of users the admin's report shows. A review for a site whose owner's email is
+          invalid simply fails, which is why the ownership policy in the lifecycle card comes before the reviews.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Restricted Access Control</div>
+      <div class="concept-title">Restricted Access Control Closes a Site to Named Groups, Even for People Who Hold a Link</div>
+      <div class="concept-desc">
+        Restricted access control, which Learn also calls restricted site access control and site access restriction,
+        limits a site to the members of up to 10 Microsoft 365 groups or Microsoft Entra security groups. Anyone
+        outside them can't open the site or its content, even with a permission granted earlier or a sharing link. It
+        applies to group-connected, Teams-connected and non-group sites, and to OneDrive. It is checked when someone
+        opens a site or a file, and organization-wide search and Copilot honor it as well, though how soon depends on
+        how many items the site holds. Dynamic security groups are allowed, and on a group-connected site the site's
+        own Microsoft 365 group is the default group. Shared and private channel sites are separate site collections,
+        so a policy on the team's site doesn't reach them; in a shared channel, external participants from another
+        tenant aren't evaluated against the policy at all.
+        <!-- fact: restricted site access control, also called restricted access control or site access restriction, keeps users outside the control group from the site and its content even with prior permissions or a shared link; applies to group-connected, Teams-connected and nongroup sites and OneDrive; search and Copilot honor it with latency that depends on the number of items; up to 10 groups per site; users need both a permission and membership; dynamic security groups supported; shared and private channel sites configured separately | source: Microsoft Learn, "Restrict SharePoint site access with Microsoft 365 groups and Microsoft Entra security groups", updated 2026-07-30, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Step</th><th>SharePoint admin center</th><th>PowerShell</th></tr></thead>
+          <tbody>
+            <tr><td>Allow it in the tenant</td><td>Policies &gt; Access control &gt; Site-level access restriction &gt; Allow access restriction</td><td><code>Set-SPOTenant -EnableRestrictedAccessControl $true</code>, up to an hour to apply</td></tr>
+            <tr><td>Restrict one site</td><td>Sites &gt; Active sites &gt; the site &gt; Settings &gt; Restricted site access &gt; Edit</td><td><code>Set-SPOSite -Identity &lt;siteurl&gt; -RestrictedAccessControl $true</code></td></tr>
+            <tr><td>Add, replace or remove groups</td><td>The same panel</td><td><code>-AddRestrictedAccessControlGroups</code>, <code>-RestrictedAccessControlGroups</code>, <code>-RemoveRestrictedAccessControlGroups</code>, each with group GUIDs <span class="acro-exp">(Globally Unique Identifier)</span></td></tr>
+            <tr><td>Clear the policy</td><td>—</td><td><code>Set-SPOSite -Identity &lt;siteurl&gt; -ClearRestrictedAccessControl</code></td></tr>
+            <tr><td>Let site admins manage it</td><td>Delegate site access restriction control to site administrators</td><td><code>Set-SPOTenant -DelegateRestrictedAccessControlManagement $true</code>; off by default, and a site admin must give a justification</td></tr>
+            <tr><td>Limit sharing to the groups</td><td>—</td><td><code>Set-SPOTenant -AllowSharingOutsideRestrictedAccessControlGroups $false</code></td></tr>
+            <tr><td>Show denied users a help page</td><td>—</td><td><code>Set-SPOTenant -RestrictedAccessControlForSitesErrorHelpLink</code></td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc">
+          By default the policy leaves sharing alone, so people can share the site's content with users outside the
+          groups, who then can't open it. With sharing outside the groups switched off, people can share only with a listed group,
+          a security group nested in one, or a user in one, and never with Everyone except external users or a
+          SharePoint group. Purview's audit log records the policy being applied, removed and its groups edited, and a site
+          admin's justification. Two PowerShell insight reports start from
+          <code>Start-SPORestrictedAccessForSitesInsights</code>: <code>-RACProtectedSites</code> lists the 100
+          protected sites with the most page views, and <code>-ActionsBlockedByPolicy</code> the 100 most recent
+          denials of the past 28 days, with top users and top sites; downloading shows up to 10,000 denials. OneDrive
+          has its own setting beside it, OneDrive access restriction, which restricts access to OneDrive content by
+          security group, and SharePoint Advanced Management can also restrict access to one user's OneDrive with a
+          security group.
+          <!-- fact: sharing does not follow the policy by default; AllowSharingOutsideRestrictedAccessControlGroups set to false allows sharing only with listed groups and nested security groups, never Everyone except external users or SharePoint groups; audit events for applying, removing and editing groups and the justification; insights report the top 100 protected sites by page views and the most recent 100 denials in 28 days, up to 10,000 by download | source: Microsoft Learn, "Restrict SharePoint site access with Microsoft 365 groups and Microsoft Entra security groups", updated 2026-07-30, fetched and read | checked: 2026-12 -->
+          <!-- fact: SAM restricts access to OneDrive sites with security groups, and to a specific user's OneDrive with a security group | source: Microsoft Learn, "What is SharePoint Advanced Management?", updated 2026-10-28, fetched and read | checked: 2026-12 -->
+        </div>
+        <div class="concept-desc verdict">
+          <strong>Membership is the second key, not a grant.</strong> A user needs both a permission on the content and
+          membership in a listed group, so adding someone to the group gives them nothing they lacked, and removing them
+          shuts them out whatever links they hold. Groups, and how Teams builds on them, are in
+          <span class="xref">Microsoft 365 Groups — The Object Underneath Teams, SharePoint &amp; Planner</span>.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">The Decision</div>
+      <div class="concept-title">Close, Hide or Fix: Choose the Control by Who Should Still Open the File</div>
+      <div class="concept-desc">
+        Four controls narrow what Copilot and organization-wide search can reach, and they differ in who can still open
+        the content afterward. Restricted content discovery is easy to confuse with restricted access
+        control: it hides chosen SharePoint sites from organization-wide search and Copilot, removes the Copilot button
+        and AI actions from them, and changes no permission, so anyone with access still opens a file directly. Learn
+        calls it a temporary control, says to use it selectively because overuse thins what search and Copilot can
+        answer from, and notes that it takes effect over a period that grows with the site's size.
+        <!-- fact: Restricted Content Discovery is a temporary governance control; it doesn't change existing permissions; it applies to SharePoint sites only, not OneDrive; it doesn't affect searches from site context or Microsoft 365 Feed and Recommendations; it removes the Copilot button and AI actions; it doesn't remove content from the index; propagation depends on site size; it needs a Microsoft Copilot license; use it selectively | source: Microsoft Learn, "Restrict discovery of SharePoint sites and content", updated 2026-10-11, fetched and read | checked: 2026-12 -->
+        <!-- fact: a DLP policy can stop Microsoft 365 Copilot and agents from summarizing data that has the sensitivity labels selected | source: Microsoft Learn, "Prevent oversharing with data risk assessments from Data Security Posture Management", updated 2026-05-01, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Control</th><th>Who can still open the file</th><th>Copilot and org-wide search</th><th>Use it for</th></tr></thead>
+          <tbody>
+            <tr><td>Restricted access control</td><td>Only members of the listed groups who also hold a permission</td><td>Excluded for everyone outside the groups, once the index catches up</td><td>A site whose audience is known and must close now; SharePoint and OneDrive</td></tr>
+            <tr><td>Restricted content discovery</td><td>Everyone who holds a permission, by opening it directly</td><td>Hidden from both; not from site-context search, Feed or Recommendations</td><td>A high-risk site while its review runs; SharePoint sites only</td></tr>
+            <tr><td>DLP <span class="acro-exp">(Data Loss Prevention)</span> policy for Copilot by sensitivity label</td><td>Everyone who holds a permission</td><td>Copilot and agents don't summarize content with the chosen labels</td><td>Sensitive content wherever it sits, matched by label</td></tr>
+            <tr><td>Site access review</td><td>Whoever the owner leaves after removing access</td><td>Follows the permissions that remain</td><td>The lasting fix; hiding a site only makes room for it</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong>Hiding a site is not fixing it.</strong> Restricted content discovery keeps a site out of Copilot's
+          answers while anyone with access can still open it; restricted access control shuts out everyone outside the
+          groups; only a review removes the access itself. Learn's examples of high-risk sites, where several risk
+          signals overlap, are sensitive data with Anyone links, public sites with no owner, and large audiences with
+          broken inheritance. The same problem from the AI side, with the search allow list being retired, is in
+          <span class="xref">Data Governance for AI — Oversharing at the Speed of Search</span>.
+          <!-- fact: risk signals include broad sharing through Anyone, Everyone and organization-wide links, large audiences, broken inheritance, sensitive content with weak protection, unlabeled or public sites and ownerless, inactive or unreviewed sites; sites where several overlap are high risk, for example sensitive data with Anyone links, public sites with no owner and large audiences with broken inheritance | source: Microsoft Learn, "Get ready for Microsoft Copilot and agents with SharePoint Advanced Management", updated 2026-07-16, fetched and read | checked: 2026-12 -->
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Technique</div>
+      <div class="concept-title">Lifecycle Policies Find the Ownerless and Inactive Sites, and the Change History Shows Who Loosened What</div>
+      <div class="concept-desc">
+        Oversharing collects in sites nobody is watching. SharePoint admin center &gt; Site lifecycle management holds
+        three policy kinds, each able to email owners or admins and take an enforcement action. Microsoft 365 Archive
+        then takes a dead site out of reach: it moves to an archive tier, stops counting against active storage, keeps
+        its content, permissions and metadata, and can't be opened until it is reactivated. A change history report,
+        from Reports &gt; Change history, lists site actions or organization setting changes over the last 180 days,
+        and the organization settings report covers the sharing policy and both SharePoint and OneDrive access
+        restriction, so it answers who loosened a setting and when. It needs audit logging on in Purview, takes a few
+        hours to generate, downloads as CSV <span class="acro-exp">(Comma-Separated Values)</span>, and the page shows up to 10 reports; a Global Reader can download one but
+        not create it.
+        <!-- fact: site lifecycle management holds inactive site, site ownership and site attestation policies with enforcement actions and notifications; Microsoft 365 Archive moves a site to an archive tier, frees active quota, preserves content, permissions and metadata, and blocks access until reactivation; the Content Management Assessment starts from Advanced Management, then Start assessment, rerun every 30 days; AI insights cover sharing links activity, the sensitivity label snapshot, the inactive site policy and change history reports | source: Microsoft Learn, "Get ready for Microsoft Copilot and agents with SharePoint Advanced Management", updated 2026-07-16, fetched and read | checked: 2026-12 -->
+        <!-- fact: change history reports cover site actions or organization settings in the last 180 days, up to 10 reports shown, a few hours to generate, CSV download, audit logging required, Global Reader may download but not create; organization settings tracked include SharePoint access restriction, OneDrive access restriction and external sharing | source: Microsoft Learn, "Track site actions or organization setting changes made within the last 180 days with change history reports", updated 2026-05-14, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Policy or tool</th><th>What it finds</th><th>What it asks of people</th></tr></thead>
+          <tbody>
+            <tr><td>Inactive site policy</td><td>Sites with no recent activity; after a run, a CSV report</td><td>An email to owners, and an enforcement action if one is configured</td></tr>
+            <tr><td>Site ownership policy</td><td>Sites below a minimum number of owners or admins</td><td>Notifications when a site falls short</td></tr>
+            <tr><td>Site attestation policy</td><td>Sites due for a regular check</td><td>Owners or admins confirm the site's necessity, owners, members, permissions and sharing settings</td></tr>
+            <tr><td>Content Management Assessment</td><td>Overshared content, inactive and ownerless sites, Copilot readiness</td><td>Admins rerun it every 30 days to track progress</td></tr>
+            <tr><td>Change history report</td><td>Who altered a site or a tenant setting, and when, within 180 days</td><td>Nothing; it is the audit trail</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong>Fix ownership before sending reviews.</strong> A site access review goes to the site's owners, so an
+          ownerless site has nobody to answer it; the ownership policy restores someone to send it to, and the inactive
+          policy plus archive removes the sites that need no review at all. Learn also lists catalog management,
+          site policy comparison against up to 10,000 target sites, and limits on which apps may create sites.
+          <!-- fact: content lifecycle features include catalog management, change history reports over 180 days, recent site property changes and restricting site creation by apps; site policy comparison compares baseline sites with up to 10,000 target sites using AI | source: Microsoft Learn, "What is SharePoint Advanced Management?", updated 2026-10-28, fetched and read | checked: 2026-12 -->
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Purview</div>
+      <div class="concept-title">DSPM's Data Risk Assessments Find Which Overshared Sites Hold Sensitive Data, and Can Remove a Link Item by Item</div>
+      <div class="concept-desc">
+        SharePoint's reports see permissions; Purview's data risk assessments also see what is in the files. They sit
+        in the Purview portal under DSPM &gt; Discover &gt; Data risk assessments, behind the objective Prevent
+        oversharing of sensitive data. <span class="volatile" data-checked="2026-12">A default assessment runs weekly
+        on the 100 SharePoint sites with the most usage, and shows nothing for 4 days after it is created. A custom
+        assessment chooses users and sites, shows results after at least 48 hours that then stay fixed, and expires
+        after 30 days; duplicating it reruns it.</span> Each site opens on Overview, Identify, Protect and Monitor
+        tabs. Identify shows how much was
+        scanned for sensitive information types; Protect offers a DLP policy that stops Copilot and agents
+        summarizing chosen labels, restricted content discovery for the whole site, an auto-labeling policy, and a
+        Data Lifecycle Management policy that deletes content nobody has opened in at least 3 years; Monitor counts items shared with anyone,
+        the whole organization, specific people and externally, and starts a site access review.
+        <!-- fact: data risk assessments sit under DSPM, then Discover; the default runs weekly for the top 100 SharePoint sites by usage with a 4-day delay at creation; custom results after at least 48 hours, 30-day expiration, duplicate to rerun; Protect offers restrict access by label through DLP, restrict all items through Restricted Content Discovery, auto-labeling and retention deleting content not accessed for 3 years; Monitor starts a site access review | source: Microsoft Learn, "Prevent oversharing with data risk assessments from Data Security Posture Management", updated 2026-05-01, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Item-level action</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td>Resolve</td><td>Marks an item as not at risk</td></tr>
+            <tr><td>Apply sensitivity label</td><td>Labels an unlabeled or mislabeled item</td></tr>
+            <tr><td>Notify site owner</td><td>Sends an email that can't be customized</td></tr>
+            <tr><td>Remove sharing link</td><td>Kills the link; Learn says to use it sparingly, since it can cut off legitimate access</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc">
+          Item-level scanning is an option on a custom assessment and needs a registered Entra application. It covers
+          SharePoint sites only, up to 10 of them, not OneDrive, and flags items carrying a sharing link for external
+          or anonymous users. Each location is capped at 200,000 items, and file counts may be inaccurate past 100,000;
+          results export to Excel, CSV, JSON <span class="acro-exp">(JavaScript Object Notation)</span> or TSV <span class="acro-exp">(Tab-Separated Values)</span>.
+          <!-- fact: item-level scanning needs a registered Entra application, covers SharePoint sites only, up to 10, not OneDrive, flags items with external or anonymous sharing links, and offers Resolve, Apply sensitivity label, Notify site owner and Remove sharing link; 200,000 items per location; export to Excel, CSV, JSON or TSV | source: Microsoft Learn, "Prevent oversharing with data risk assessments from Data Security Posture Management", updated 2026-05-01, fetched and read | checked: 2026-12 -->
+        </div>
+        <div class="concept-desc verdict">
+          <strong>Use SharePoint's reports to find broad access and DSPM to find which of it matters.</strong> A site open
+          to the whole organization that holds nothing sensitive can wait for its attestation; one that holds labeled
+          or sensitive files is the place for restricted access control today. The labels and policies DSPM leans on are
+          in <span class="xref">Sensitivity Labels &amp; DLP — Classification That Survives Contact With Users</span>, and
+          Purview's other risk views in <span class="xref">Purview Risk Tools — Compliance Manager, DLP Alerts, Communication Compliance &amp; Activity Explorer</span>.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ── TOPIC: ONEDRIVE ───────────────────────────────────────── -->
 <div class="topic" data-reviewed="2026-08">
   <div class="topic-header">
