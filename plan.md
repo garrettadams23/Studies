@@ -3601,6 +3601,153 @@ the approval process an agent passes, to monitoring their usage, operational ins
 admin center and the Power Platform admin center. The guide's bullets are read again, then Learn, before any census
 query. This file is 4,964 lines after this record.
 
+## 205. What shipped — the two-hundredth wave, administering agents
+
+Recorded below as *Session — the two-hundredth wave, and a disagreement that was two controls*. §204's queue: AB-900's
+sixth and last gap, as a new `m365` topic placed after *Agents in Microsoft 365 — The Agent Registry, Entra Agent ID
+&amp; Who Answers for an Agent* and before *Running Copilot — Copilot Credits, Spending Policies, the Usage Report &amp;
+When Features Arrive*: *Administering Agents — User Access, Sharing, Approval Requests, Activity Reports &amp; Block,
+Delete or Reassign*, under the *M365 • Copilot* badge, which it is the sixth topic to carry. Its eight cards follow the
+gap's four bullets, configuring user access to agents, creating an agent, the approval process, and monitoring usage,
+operational insights and the agent lifecycle in the Microsoft 365 admin center and the Power Platform admin center: a
+concept card on the two admin centers and the roles that act in each; one on user access and each agent's Users tab; one
+on sharing in Agent Builder and in Copilot Studio; a reference card on creating an agent in Agent Builder or in a
+SharePoint site, with Agent Builder's knowledge limits; one on the approval process; one on the Activity tab beside the
+Agents usage report; one on the Power Platform admin center's monitoring and inventory; and a decision card on the
+lifecycle, a block, a delete and a change of owner. The registry's layout and its ownerless count stay with *Agents in
+Microsoft 365*, Copilot's license-level usage report with *Running Copilot*, environments and DLP policies with *Power
+Platform Governance*, and what consent means anywhere in the tenant with *App Registrations, Service Principals &amp;
+Consent*.
+
+| Card | What it says | Read on |
+|---|---|---|
+| Concept | The Microsoft 365 admin center's registry of every agent in the tenant, drafts included, beside the Power Platform admin center, which sees only agents built in Copilot Studio or Agent Builder and arranges them by environment; the Entra roles that see insights and the registry, and the two, Global Administrator and AI Administrator, that install, approve and configure; a product's admin role stopping at its product's edge; Power Platform's inventory roles, AI Administrator and AI Reader seeing agents and their environments but not canvas apps or cloud flows; the AI Administrator for agent admins, Global Administrator kept for emergencies, and two pages that disagree on whether the AI Administrator can apply access packages | *Admin Roles &amp; Least Privilege* |
+| User access | User access under Agents ▸ Settings, All users by default, outranking the registry; Agent and plugin access by who built an agent; each agent's Available to and Installed for, independent by design; installing for all users or for chosen users and groups, with admin consent; five settings in a table; a pin reaching users in up to six hours, in a dated span; Researcher and Analyst outside all of it; a license and an environment role decide who builds an agent, not who uses one, and a training unit that says both | *Power Platform Governance* |
+| Sharing | Agent Builder's Can edit, which makes an equal owner, and Can chat, the only role a group can get; org-wide sharing and the Sharing setting that decides who may use it, for Agent Builder agents and new sharing only; Copilot Studio's chat sharing, never to a Microsoft 365 group that isn't security-enabled, and co-authoring for individuals with the Environment Maker role, up to 10 minutes late for someone new, in a dated span; access to the agent kept apart from access to its sources, except uploaded files, which become embedded knowledge; read the uploaded files before widening who can use it | *Oversharing in SharePoint* |
+| Reference | Agent Builder's three starts, its Try it tab and Create, and its 30, 1,000 and 8,000 characters, in a dated span; edits seen only after Update; a SharePoint agent started in the site by anyone with Edit permission, with the whole site as its default source; Agent Builder's knowledge limits in a table, four URLs, 100 SharePoint files, one list, 50 OneDrive files, five chats and five meetings, 20 uploaded files; Restricted SharePoint Search shutting SharePoint out; the October 2025 training's "lite" Copilot Studio and 20 sources against the product pages | — |
+| Approval | Requests under Agents ▸ All agents ▸ Requests, each with its full definition; Publish to store's wizard, from who can install to a policy template and admin consent; Reject submission, and a management rule that rejects old requests in bulk; four request states in a table, Pending review, Pending update, Pending activate and Allow user to install; no third-party agent requested or approved there; two naming slips; the permissions step as the decision | *App Registrations, Service Principals &amp; Consent* |
+| Usage | The Activity tab's last 30 days, in a dated span, across every surface an agent is deployed to, with active users, sessions, exceptions and agent run-time; a third-party agent's figures needing a Microsoft E7 or Agent 365 license, in a dated span; the Agents usage report, Copilot Chat and Word, Excel and PowerPoint only, within an hour of use, in a dated span, over 7 or 30 days, grouped by four creator types in a table; names hidden until an admin shows them; SharePoint agents in Teams and Cowork left out; the two numbers not to be reconciled, and a report with two names | *Running Copilot* |
+| Operational insights | Monitor's session success rate and recent sessions for Copilot Studio agents, aggregated daily, event logs kept seven days and metrics 28, in a dated span, with three prerequisites; the Analytics tab for makers; the inventory of every Copilot Studio and Agent Builder agent, a change shown within 15 minutes, in a dated span, with delete and block; the inventory and the registry compared in a table; ask which count is wanted | *Agents in Microsoft 365*, *Power Platform Governance* |
+| The decision | Block, for the whole organization, and what it reaches by the kind of agent; delete kept 30 days, in a dated span, restorable or permanently deleted and audited, where an owner's delete in Agent Builder is final; Assign new owner, which takes everything from the previous owner, beside Add owner; seven actions in a table with their undo; agent management rules, previewed before they run; a second owner while the maker is still around, as a step in the leaver checklist | *Joiner, Mover, Leaver in M365 Terms* |
+
+**Thirty pages read, twenty-four cited.** AB-900's study guide was read again from the copy the
+hundred-and-ninety-fourth wave fetched, for the gap's four bullets. Learn's search and the tables of contents of the
+Agent 365, Microsoft 365 admin and Power Platform admin documentation found the pages, and twenty-nine were fetched
+before the census queries were written: the eight units of the training module on administrative tasks for Copilot
+agents, a unit on creating an agent in SharePoint and the index of the module it belongs to, and nineteen product pages.
+*Agent settings in Microsoft 365 admin center* was read again from the copy the last wave fetched. Twenty-three pages
+are cited by the new topic, sixteen product pages and seven training units, and one more, *Agent installation in
+Microsoft Copilot*, by the correction below; six were read and left uncited, *Microsoft Copilot reports for IT admins*,
+*Agent overview in Microsoft 365 admin center*, *View agent activity in Microsoft Copilot*, the module's introduction
+and its unit on testing and editing agents, and the other module's index. 50 anchors cite the twenty-three, each by its
+ms.date: *Governance and lifecycle actions for agents available in Microsoft 365 admin center* and *Share and manage
+agents built in Agent Builder* seven times each; *Agent settings in Microsoft 365 admin center* five times; *Understand
+agent details in Microsoft 365 admin center* four times; *Manage agent requests in Microsoft 365 admin center* three
+times; *Microsoft Copilot Agents usage report*, *Understand agent counts across admin surfaces*, *Power Platform
+inventory*, *Build agents in Agent Builder*, *Manage agent registry in Microsoft 365 admin center* and the training unit
+*Create an agent in SharePoint* twice each; and the other twelve once. The oldest anchor date is six training units',
+October 9, 2025, and the newest the registry page's, December 9, 2026, the day before it was read. Nine dated spans: a
+pin's six hours; a co-author's 10 minutes; Agent Builder's 30, 1,000 and 8,000 characters; the Activity tab's 30 days;
+the license a third-party agent's figures need; the usage report's hour; Monitor's seven days and 28; the inventory's 15
+minutes; and a deleted agent's 30 days.
+
+**Where the pages disagree.** Six times, and the topic says so each time. *Policy templates* says an AI Administrator
+can create and apply access packages, and *Governance and lifecycle actions* says an AI Administrator can't configure
+access package policies; both say Conditional Access and custom security attribute policies need more privilege, and the
+first card gives both and still makes the AI Administrator the role for agent admins. The training unit on user access,
+revised in October 2025, gives two steps, a Copilot license and then an environment role such as Environment Maker, and
+says both that people who use a published agent need neither a Copilot Studio license nor an environment role and that a
+licensed user can't use an agent without the correct environment role; the product pages put use under User access and
+the Users tab, and environment roles under building, and the card follows them. The same module's unit on creating a
+Copilot Chat agent has users build in a "lite" experience of Copilot Studio with up to 20 knowledge sources, and its
+unit on SharePoint agents finishes with Create, where the unit revised in September 2026 for another module says Agent
+Builder and Save and close, and the Agent Builder pages set a separate limit for each kind of source. *Manage agent
+requests* lists a state as Pending update and describes it as Update pending, in a Pending approval list. The approval
+unit sends admins to Copilot ▸ Agents and its Requested agents and Agent inventory tabs, where the admin center now has
+Agents ▸ All agents, with Requests and Registry. And the usage report's own page puts it under Microsoft Copilot, where
+*Understand agent details* and the October 2025 training put it under Microsoft 365 Copilot. Two differences are by
+design, and the topic says so: an admin's delete keeps an agent for 30 days, where an owner's delete in Agent Builder is
+permanent; and the Power Platform inventory and the registry count agents differently, and *Understand agent counts
+across admin surfaces* calls each number correct in its own context. One passage was left out: the Copilot Studio
+monitoring page ties session outcomes assigned by AI, and metrics up to 48 hours late, to "agents that use GitHub
+Copilot", which no page read explains, so the card gives the success rate's definition and leaves the mapping out.
+
+**A correction to the last wave.** §204 recorded that Researcher's FAQ says admins can block Researcher and Analyst,
+that *Manage agents in the Microsoft 365 admin center* says the pair fall under no agent-related setting, and that the
+two disagree. Two pages read for this gap show two controls instead. *Governance and lifecycle actions* says the pair's
+Edit users panel is disabled and their availability is managed by blocking them for the entire tenant with the Block
+action, and *Agent installation in Microsoft Copilot* says they are the only agents Microsoft preinstalls or pre-pins
+for all licensed users, which an admin can block in the tenant, so the controls that assign them to specific users and
+groups are grayed out. The agent settings don't reach the pair and the block does. The fifth gap's Researcher card is
+now titled *Researcher Trades Minutes for a Cited Report, and Only a Block on the Whole Tenant Stops It*; its verdict
+says an admin can block the pair, but only for the whole tenant, cites the two pages in two new anchors, keeps the FAQ's
+unsettled answer on usage, and sends the reader to the new topic. The AB-900 path's blurb says the same of the fifth
+gap. Four of §204's five disagreements stand.
+
+**What a second reading of the sources caught.** After both screens had passed the draft, every sentence was read again
+beside the page it cites, and two changed: the Analytics tab gives Copilot Studio's makers a similar picture to
+Monitor's, as *Monitor the health of your resources* says a similar experience, where the draft said the same picture;
+and the table's Uninstall row names the two kinds of agent *Governance and lifecycle actions* says can be uninstalled,
+Microsoft's and external ones, where the draft said only an installed agent. Neither could have been caught by a census
+query, which asks whether a card answers and not whether what it says is so.
+
+**What the two screens found.** The hazard scan found *belongs*, which became *make it a step in*. It still finds *time*
+in *agent run-time*, the Activity tab's name for the metric, and the owner words a card on changing an agent's owner
+can't do without, and none moved a census query past 60. It found one query's word missing from the draft, *between*,
+which went into the verdict on agent counts; *vs* is a word the search drops. The first draft screen answered all 38 and
+moved four older queries the wrong way. *ownerless agents* went from 6 cards to the new topic alone, without the card it
+wants, because the draft held the query whole, in *block ownerless agents nobody uses*, and the search returns only the
+topics that hold a query's whole phrase when any does; the rule now blocks *agents left ownerless that nobody uses*.
+*custom security attributes* fell from 25 cards to 2 the same way, and the topic now says *custom security attribute
+policies*. *revoke encrypted email* went from 3 cards to 8 because *emails* tipped the search's relaxation ratio for
+*email*, as in the last wave, and the sentence on Copilot Studio's invitations lost the word. And *copilot training on
+prompts* narrowed through a cross-reference to *Copilot or an Agent*, whose title says *Prompts*; it came out of the
+sentence that says an agent which must act in other systems is copied to Copilot Studio. The word screen then listed
+nine queries with every word in the draft: three recorded as wide, three of the new queries at 60, 61 and 54 cards, and
+three older ones at 52, 54 and 52, which the census after put at 53, 55 and 53. The three new ones went into the topic
+whole, as *so that no users can access agents*, *decides who can share agents* and *To block an agent*, and each went to
+the topic alone. On the final draft the draft screen answered all 38, found the topic as one card more for 87 older
+queries and narrowed two, each keeping its card; it widened, traded and lost none.
+
+**What the census after the build found.** It agreed with the screen, 2,271 of 2,293 and 0 unexplained, and moved 124
+counts: the 38, 79 older queries by exactly one, five by two and two narrowed. The five by two, *account keeps locking
+out*, *ai lifecycle*, *delete copilot activity history*, *label activity report* and *sharing links activity report*,
+gained the fifth gap's topic as well as this one, because its corrected card says *blocking*, which holds *locking*,
+names *the page on lifecycle actions*, and points to the new topic by a title that says *Activity Reports*; each kept
+its first card, and none came near 60. *copilot training on prompts* went from 17 cards to 5 and kept its card: with the
+new topic counted, its words no longer meet the ratio at which the search drops one, so it finds the five topics that
+hold all three. *dag reports sharepoint*, which the last wave widened from 5 cards to 10, came back to 6, with its
+wanted card first and the new topic second. The search adds an acronym's expansion to a query, so the new topic answers
+for *dag* through *Data Access Governance*, in the title of its cross-reference to the oversharing topic, and one more
+topic for *dag* put *sharepoint*'s count back under four times *dag*'s. Read for first cards, the census found the topic
+leading 7 of the 38 and answering the rest among other cards, four of them at 17 to 30 cards. Those four asked in the
+study guide's own words, and the topic now says them where it already said the thing: the user-access card begins *so to
+configure user access to agents*, its install steps begin *An admin can install an agent for all users*, the approval
+card says *the agent approval process starts with a request*, and the lifecycle card opens on *the rest of the agent
+lifecycle*. No other topic holds any of the four phrases. A second census took those four queries from 22, 17, 30 and 21
+cards to the topic alone and moved no other line, and eleven of the 38 now lead with the topic. The topic, its links,
+its path step and the correction cost the page 51,355 bytes, so the 0.24 MiB left holds about five topics like it, and
+the page budget's estimate fell from ~42 to ~35.
+
+**Links and the path.** Ten links both ways: *Agents in Microsoft 365*, for the registry and its ownerless count;
+*Copilot or an Agent*, for what an agent is and Agent Builder beside Copilot Studio; *Running Copilot*, for Copilot's
+license-level usage report; *Microsoft 365 Copilot Settings*, for the controls beside the agent settings; *Power
+Platform Governance*, for environments, environment roles and DLP; *Admin Roles &amp; Least Privilege*, for the role
+model behind the AI Administrator; *Oversharing in SharePoint*, for what an agent's knowledge can overshare; *App
+Registrations, Service Principals &amp; Consent*, for what admin consent grants; *Joiner, Mover, Leaver in M365 Terms*,
+for the leaver checklist a second owner goes in; and *Reporting &amp; Usage Analytics*, for the usage reports the agent
+report sits among. The AB-900 path grows from 37 steps to 38, the topic after *Agents in Microsoft 365* as its last
+step. Its blurb says the sixth and last gap is filled and names the topic's subjects, and its fifth-gap clause now names
+a block on the whole tenant as the one control that stops Researcher and Analyst.
+
+**The queue.** AB-900 is complete: six gaps, six topics and a path of 38 steps. The next wave builds another exam path
+the way the hundred-and-ninety-fourth wave built this one, from AB-730's study guide, *AI Business Professional*, skills
+measured as of October 20, 2026. Its four skill areas are a Copilot user's, generative AI fundamentals, prompts and
+chats, business content and meetings, and prebuilt agents with Copilot Cowork, and the AB-900 waves' Copilot topics are
+where it starts. The guide is read again, the site's topics are mapped onto its bullets, and the gaps are named before
+any census query. AB-410's and AB-620's guides change on 18 December 2026 and AB-731's on 11 January 2027, so those
+wait. This file is 5,157 lines after this record.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -4960,5 +5107,51 @@ word screen: 5 listed on the final draft, 3 recorded wide; draft screen: 37 answ
 a cross-reference that named the sponsor led entra agent id sponsor with the new topic, 1 -> 2; reworded, 2 -> 1
 three of Learn's own phrases took researcher agent, analyst agent and built-in capabilities from 3, 11 and 2 cards to 1
 the second reading corrected seven sentences both screens passed, and a last reading anchored one more
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the two-hundredth wave, and a disagreement that was two controls
+
+§204's queue: AB-900's sixth gap. *Content ideas* §205 is the table.
+
+### Read first
+
+AB-900's study guide again, from the copy the hundred-and-ninety-fourth wave fetched, for the gap's four bullets; then
+Learn's search and the tables of contents of the Agent 365, Microsoft 365 admin and Power Platform admin documentation,
+to find the pages, and twenty-nine pages fetched before the census queries were written: the eight units of the training
+module on administrative tasks for Copilot agents, a unit on creating an agent in SharePoint with its module's index,
+and nineteen product pages, on the roles that act on agents, their settings, details, registry, requests, lifecycle
+actions, policy templates and installation, Agent Builder's building, knowledge and sharing, Copilot Studio's sharing,
+the agents usage report and agent activity, Copilot's admin reports, and Power Platform's inventory, agent counts and
+monitoring. The agent settings page was read again from the copy the last wave fetched. Twenty-four pages are cited.
+
+### The order, kept
+
+The thirty-eight queries were written before the draft, from the gap's four bullets and the pages' words, and measured a
+site without the topic, 0 of 38: three zeros and thirty-five that found other cards. The draft was scanned for the words
+earlier waves had to take out and for every query's own words, screened by the word screen and the draft screen,
+reworded, read sentence by sentence beside its sources, and spliced.
+
+### What the gates found
+
+The linter passed the splice, its warnings at their recorded ceilings, and `check_renames.py` found no unexplained use
+of a renamed product. The finding of the wave is a correction. What the last wave recorded as two Learn pages
+disagreeing on whether an admin can block Researcher and Analyst was two controls: the agent settings, which don't reach
+the pair, and the Block action, which does, for the whole tenant, as two pages read for this gap say plainly. The fifth
+gap's Researcher card says so now, with two anchors more, and §205 records it. Reading the census for first cards, as
+the last wave taught, found its lesson again in another form: the search adds an acronym's expansion to a query, so a
+cross-reference whose title says *Data Access Governance* answers for *dag*, and *dag reports sharepoint*, which the
+last wave had widened, came back from 10 cards to 6 with its card first and the new topic second. The same reading found
+the topic leading only 7 of its 38 queries. Four more asked in the study guide's own words, and with those phrases in
+the cards a second census took them to the topic alone and moved nothing else. A census after each rebuild matched the
+last but for the lines each change meant to move. The topic, its links, its path step and the correction cost the page
+51,355 bytes, so the 0.24 MiB left holds about five topics like it, and the page budget's estimate fell from ~42 to ~35.
+
+```
+2 commits · 1 topic, 8 cards · 50 anchors, 9 spans · AB-900 path 37 -> 38 steps, 6 of 6 gaps filled
+38 census queries, 0 of 38 -> 38 of 38 · census 2,271 of 2,293, 0 unexplained · dated claims 2,024 -> 2,085 · topics 1,713 -> 1,714
+word screen: 9 listed on the final draft, 3 recorded wide; draft screen: 38 answered, 87 by one, 2 narrowed, 0 lost; census: 124 moved, 79 by one
+the fifth gap's Researcher card corrected: two controls, not two pages that disagree, and two anchors added
+four of the study guide's phrases took four queries from 22, 17, 30 and 21 cards to 1
 48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
