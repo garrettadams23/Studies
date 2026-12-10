@@ -3748,6 +3748,63 @@ where it starts. The guide is read again, the site's topics are mapped onto its 
 any census query. AB-410's and AB-620's guides change on 18 December 2026 and AB-731's on 11 January 2027, so those
 wait. This file is 5,157 lines after this record.
 
+## 206. What shipped — the two-hundred-and-first wave, an AB-730 path and the user's Copilot it found missing
+
+Recorded below as *Session — the two-hundred-and-first wave, a user's Copilot in an admin's topics*. §205's queue.
+
+| Skill area | Weight | Where the path reads it |
+|---|---|---|
+| Understand generative AI fundamentals | 25 to 30% | *LLMs &amp; Generative AI*, *Copilot Grounding*, *Deploying AI Assistants*, *Hallucination*, *Prompt Injection*, *AI Ethics — The Human Side of Machine Intelligence*, *AI Ethics &amp; Responsible AI*, *AI Acceptable Use*, *Data Governance for AI*, *Sensitivity Labels &amp; DLP* |
+| Manage prompts and chats by using Microsoft 365 Copilot | 20 to 25% | *Prompt Engineering*, *Using AI Well* |
+| Manage business content and collaboration by using Microsoft 365 Copilot | 20 to 25% | *Microsoft 365 Copilot Settings*, *Teams Policies* |
+| Drive business outcomes by using agents | 20 to 25% | *Copilot or an Agent*, *Agentic AI &amp; Orchestration*, *Agent Safety &amp; Sandboxing* |
+
+**Why AB-730 next.** Of the six AB exams the hundred-and-ninety-fourth wave found without a path, AB-900 has one now,
+and three still measure skills from a date to come: AB-410's and AB-620's from December 18, 2026, and AB-731's from
+January 11, 2027. That leaves AB-730 and AB-100, *Agentic AI Business Solutions Architect*, whose skills are measured as
+of November 16, 2026. AB-730 goes first because it is the user's side of what AB-900 administers, and the Copilot topics
+AB-900's gaps added are where it starts: two of them, *Copilot Grounding* and *Copilot or an Agent*, are steps here, and
+eight of the seventeen steps are on AB-900's path.
+
+**A user's Copilot, found in an admin's topics.** The site's Copilot topics were written for the administrator AB-900
+tests. AB-730's candidate uses Copilot, its agents and Cowork without building AI apps or writing code, in the guide's
+words. Forty-nine terms were taken from the guide's forty-one bullets, in the guide's words where it names a feature and
+as the feature that does the job where it names only the job, and searched for in the site's visible text. Eighteen
+appear nowhere once each pattern's hits were read: none of fifteen in the first skill area; six of twelve in the second,
+model selection, how Copilot uses memory and instructions, finding, deleting and renaming a chat, and Notebooks; five of
+ten in the third, preparing for a meeting, the Facilitator agent, real-time catchup, Intelligent recap and Copilot
+Pages; and seven of twelve in the fourth, filtering chats by agent and six of the eight terms on Cowork, how it carries
+out multi-step tasks, its skills, the choice between prebuilt and custom skills, delegating work to it, reviewing its
+plan, progress and results, and its known limitations. Several of the 31 that appear are thin. Work IQ appears once, in
+*Copilot Grounding*, as the layer that lets Copilot and agents reason over an organization's content. Cowork appears in
+five topics, and all but one sentence of it is an admin's: the spending policy that grants access, the plugins an admin
+allows, a DLP location, an audit record, a usage report that leaves it out and the Copilot Credits it bills. The one
+sentence a user could act on is that typing /cost shows a task's approximate credits so far, and the only sentence on
+what Cowork does calls it Copilot's agentic system for carrying out work. Image generation is one row in *Microsoft 365
+Copilot Settings*, a Copilot action an admin turns on or off. Word, Excel and PowerPoint appear as places to send a
+task, in *Copilot or an Agent*'s table, which sends a draft inside an open document to Copilot in that app and a new
+file to the Word, Excel and PowerPoint Agents. Copilot in meetings is *Teams Policies*' card on the organizer's three
+settings, and a row in the settings topic that sends an admin to the Teams admin center. And *Copilot Grounding* says a
+user can delete their own Copilot activity history from the My Account portal, which is all of it and not one chat. The
+path reads what is there, and four gaps follow, which the blurb names.
+
+**Read from the study guide**, skills measured as of October 20, 2026, last updated November 16, 2026, fetched in the
+hundred-and-ninety-fourth wave and again in this one, word for word the same. Its change log marks the audience profile
+as a major change, lowers the share of the first three skill areas, marks major changes to all four groups of the second
+and third, removes the group on creating and managing Copilot agents, and adds the fourth area, prebuilt agents and
+Copilot Cowork, as new.
+
+**Each claim in the blurb was checked against its step**, 46 on 17 steps, three of them the fourth gap's claims about
+where the site has Cowork: the spending policy in *Microsoft 365 Copilot Settings*, the DLP location in *Sensitivity
+Labels &amp; DLP* and the audit record in *Copilot Grounding*. None failed. Twelve of the steps are in `ai` and five in
+`m365`. Four candidates were left off: *Agents in Microsoft 365* and *Administering Agents*, the registry and an admin's
+controls, which no AB-730 bullet names; *Running Copilot*, whose one sentence for a Cowork user is the cost command; and
+*Multimodal Models*, which reads images rather than making them.
+
+**The queue.** AB-730's first gap: Copilot's chats and what it remembers, that is, choosing a model, how Copilot uses
+memory and instructions, finding, renaming and deleting a chat, filtering chats by agent, and organizing and sharing
+information in Notebooks, read on Microsoft Learn first. This file is 5,255 lines after this record.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -5153,5 +5210,46 @@ last but for the lines each change meant to move. The topic, its links, its path
 word screen: 9 listed on the final draft, 3 recorded wide; draft screen: 38 answered, 87 by one, 2 narrowed, 0 lost; census: 124 moved, 79 by one
 the fifth gap's Researcher card corrected: two controls, not two pages that disagree, and two anchors added
 four of the study guide's phrases took four queries from 22, 17, 30 and 21 cards to 1
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the two-hundred-and-first wave, a user's Copilot in an admin's topics
+
+§205's queue. *Content ideas* §206 is the table.
+
+### Read first
+
+AB-730's study guide, fetched again in this wave and compared with the copy the hundred-and-ninety-fourth wave fetched:
+not a word changed, skills measured as of October 20, 2026, last updated November 16, 2026. The path maps its four skill
+areas onto 17 existing topics, twelve of them in `ai` and five in `m365`, and names four gaps.
+
+### What the gates found
+
+A path wave adds no census queries, and the census stayed at 2,271 of 2,293, every line the same as the last wave's. The
+paths gate counted 139 paths and 3,010 steps, and every hand-written topic is still on one. Before the blurb named a
+gap, the site's visible text was searched for the guide's terms, and each pattern's hits were read before the count
+stood. The first count took 47 terms and found 9 absent; reading the hits changed twenty patterns, fourteen narrowed,
+three widened and three both, and split one term and added another, and the second count found 18 of 49 absent.
+*Delegate* matched 67 topics, from a DNS zone delegated to a subcontractor's work, and once it needed Copilot or Cowork
+beside it, it found only delegated mailboxes and a Power BI setting delegated to capacity administrators; it now looks
+for work delegated and finds nothing. *Facilitator* found a retrospective's facilitator and a purple team's; *catch up*
+found a workshop, a virtual WAN router, an eventstream's backfill and Intune's dynamic groups; *model choice* found a
+pricing model, a hardware refresh and Python's concurrency; *custom skills* found Azure AI Search's; and *scheduled
+tasks* found Windows' in seven topics, from Configuration Manager's client health check to an attacker's persistence.
+Each now needs Copilot, Cowork, Teams or a meeting beside it, as the guide's feature would have, and the first five
+found nothing. *Custom instructions* found only a declarative agent's own, not a user's, and *chat history* a clause
+saying a stopped scheduled prompt's earlier responses stay in it, which says nothing of finding a chat. The widened ones
+found the site's own words: *Copilot Grounding*'s card on the premium license beside Copilot Chat, *Deploying AI
+Assistants*' enterprise grounding beside the consumer chatbot, *Using AI Well*'s *iterate: refine and ask again* and
+*Verify, Don't Outsource Judgment*, where the first pattern for validation had found only Configuration Manager
+validating content on a distribution point, and Copilot's prompts and answers *not used for training the foundation
+models*. Each claim the blurb makes about a step was checked against that step, 46 on 17 steps. The social card did not
+change, since it counts topics and domains, and the page budget's estimate fell by one topic, to ~34, from the path
+alone, which cost the page 5,276 bytes.
+
+```
+2 commits · 1 path, 17 steps · 4 gaps named · paths 138 -> 139, steps 2,993 -> 3,010 · topics 1,714
+terms: 49 from 41 bullets, 18 absent once 20 patterns were corrected after their hits were read
+census 2,271 of 2,293, 0 unexplained
 48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
