@@ -3805,6 +3805,130 @@ controls, which no AB-730 bullet names; *Running Copilot*, whose one sentence fo
 memory and instructions, finding, renaming and deleting a chat, filtering chats by agent, and organizing and sharing
 information in Notebooks, read on Microsoft Learn first. This file is 5,255 lines after this record.
 
+## 207. What shipped — the two-hundred-and-second wave, Copilot's chats and what it remembers
+
+Recorded below as *Session — the two-hundred-and-second wave, and a second reading that came late*. §206's queue:
+AB-730's first gap, as a new `m365` topic placed after *Copilot or an Agent — Researcher, Analyst, Custom Agents &amp;
+the Prompts People Save, Share, Schedule and Delete* and before *Agents in Microsoft 365 — The Agent Registry, Entra
+Agent ID &amp; Who Answers for an Agent*: *Copilot Memory &amp; Chat History — Response Modes, Custom Instructions,
+Saved Memories, Notebooks &amp; Workspaces*, under the *M365 • Copilot* badge, which it is the seventh topic to carry.
+Its eight cards follow the gap's seven bullets in the guide, an effective prompt's model selection, how Copilot uses
+memory and instructions, finding, deleting and renaming a chat, organizing and sharing information by using Notebooks,
+and filtering chats by agents: a concept card on the four things Copilot Chat brings to a reply besides the prompt; one
+on custom instructions; one on saved memories, forgetting and the temporary chat; one on the admin's side of memory; one
+on response modes beside Researcher's own model menu; a reference card on the conversation list and on clearing all of
+Copilot's activity; one on notebooks; and a decision card on sharing a notebook and its rename to Copilot Workspaces.
+Writing the prompt itself stays with *Prompt Engineering*, where prompts and responses are stored and kept with *Copilot
+Grounding*, whether Anthropic's models are reachable at all with *Microsoft 365 Copilot Settings*, Researcher itself
+with *Copilot or an Agent*, and what a share can open to the wrong people with *Oversharing in SharePoint*.
+
+| Card | What it says | Read on |
+|---|---|---|
+| Concept | Custom instructions, saved memories, chat history and work insights in a table, with where each comes from, its switch under Personalization, whose path is in a dated span, and how to remove it; saving memories on by default, and the Saved memories switch taking chat history and work insights with it; memory in Copilot in Word, Excel, PowerPoint, Outlook and Teams, in Edge, in Copilot Workspaces and in the Learning Agent, but not in Cowork, Code or Autopilot; asking *What do you know about me*; work insights making drafted mail sound like its sender | *Using AI Well* |
+| Custom instructions | An effective prompt's goal, context, source and expectations, and the part of them that never changes moved into a standing brief; Edit instructions and Save instructions on the Custom instructions tile; the switch, and an admin's control, stopping Copilot applying them without deleting them; what goes in the instructions and what stays in the prompt, in a table; a notebook's own instructions, in the Copilot app and in OneNote, seen by everyone it is shared with | *Prompt Engineering* |
+| Saved memories | *Remember that* in the chat and the Memory updated notice; Manage saved memories, Delete and Delete all memories; memories kept until deleted, through a deleted chat and a switch turned off; chat history's inferences deleted 30 days after its switch goes off and restored if it comes back on within them, and a detail's traces gone within seven days of the last chat that held it; six actions and what each does, in a table; the temporary chat, which reads and saves nothing personal and stays out of history but not out of the organization's retention or Purview; the two steps that make Copilot forget | *Retention, Litigation Hold &amp; Archiving* |
+| The admin's side | Memory in preview, in a dated span, with or without a Microsoft Copilot license; the Enhanced personalization control, on by default and turned off for the tenant or a group of users through Microsoft Graph, leaving users' switches off and locked; memory, custom instructions included, in a hidden folder of the user's mailbox under the mailbox's protections; six questions in a table, eDiscovery finding saved memories and inferences as IPM.Contact items in the CopilotMemory folder but not yet custom instructions, Purview retention and labels not reaching memory, an admin deleting through Graph Explorer with Purview, no audit log entries, no control over what goes in, and temporary chats discoverable; a data subject request answered by eDiscovery, beside a three-month retention rule that leaves memories in place | *eDiscovery, Content Search &amp; the Audit Log* |
+| Response modes | Auto's real-time router, Quick response's high-throughput model and Think deeper's reasoning model that plans and checks its work, in a table; none of them leaving Chat or replacing a check of the answer; the Work IQ switch beside them, and what still reaches Chat with it off; Researcher's own menu, Auto with Critique once Anthropic's models are allowed, Model Council's two reports and their summary, GPT alone and Claude alone, with the license, the admin's allowance and the Frontier program each needs, the last in a dated span | *Microsoft 365 Copilot Settings* |
+| Chat history | The conversation list in the left pane, search, filters, a filter by agent, and clearing the filters when a chat doesn't show; ... More's Rename, Move to notebook and Delete; a combined history with Cowork tasks rolling out, in a dated span; five tasks in a table, one of them in the guide's words, *Filter chats by agent*; clearing all Copilot activity from My Account, its path in a dated span, a deletion request that takes time, clears eleven apps at once and leaves saved files alone; naming a chat once it matters and starting a new one for a new subject | *Copilot or an Agent* |
+| Notebooks | A notebook's references, files, pages, meeting notes, chats and links, as the only ground for its answers; creating one in the Copilot app, opening it in OneNote, and the license and service plan it needs; up to 300 files, in a dated span, and up to 300 of a SharePoint folder's that best fit the prompt; the formats it takes, an audio overview in eight languages, no charts or images, and a delete that is final for now, in a dated span; five tasks in a table; finding notebooks in the app and in OneNote | *Copilot Grounding* |
+| Sharing and Workspaces | Share and Invite, and the count beside the people icon; recipients invited to every linked file as far as the sharer may share it, a OneNote section needing its whole notebook shared, and a recipient's plan deciding which sources reach their Copilot; the rename to Copilot Workspaces, in phases from late October 2026, in a dated span, with content, sharing and links kept; a workspace for a team beside a project for one person; checking a notebook's references before sharing it | *Oversharing in SharePoint* |
+
+**Twenty-nine pages read, nineteen cited.** AB-730's study guide was read again from the copy the last wave fetched, for
+the gap's seven bullets. Learn's search, four queries, found admin and Copilot Studio pages rather than a user's; web
+searches found Microsoft Support's articles, and AB-730's course page, *Transform business workflows with generative
+AI*, with Learn's catalog, found three of the course's modules, on Copilot Chat and on prompting it. Twenty-nine pages
+were fetched before the census queries were written: thirteen Support articles, on memory, custom instructions, chat
+history, deleting activity history, Researcher's model choice, agents in the Copilot app and Notebooks; three Learn
+product pages, on managing personalization and memory, the enhanced personalization control and what Microsoft Copilot
+is; eleven units of the three modules; the course page; and the prompting module's index. Nineteen are cited by the new
+topic, twelve Support articles, three product pages and four training units; ten were read and left uncited, *Get
+started with agents in the Microsoft Copilot app*, the units *Understand Microsoft Copilot Chat*, *Access Microsoft
+Copilot Chat*, *Keep your data safe while using Copilot Chat*, *Use Copilot Chat for Common Tasks*, *Create and
+Collaborate with Copilot Pages*, *Review prompting best practices* and *Discover, share, and save prompts with Prompt
+Lab*, the course page and the module's index. 34 anchors cite the nineteen, each by its ms.date: *Manage Copilot
+personalization and memory* five times; *Personalize what Microsoft Copilot remembers* four times; *How Microsoft
+Copilot Chat history works* and the training unit *Personalize Copilot with memory and custom instructions* three times
+each; *Manage memory in Microsoft Copilot*, *Customize how Microsoft Copilot responds to you*, *Get started with
+Microsoft Copilot Notebooks* and the unit *Navigate Microsoft Copilot Chat* twice each; and the other eleven once. The
+oldest anchor date is the Graph page's on the enhanced personalization control, April 3, 2025, and the newest that of
+*What is Microsoft Copilot?*, December 10, 2026, the day it was read. Eight dated spans: the path to Personalization;
+memory in preview; the Frontier program Researcher's new features need; the combined history rolling out; the path to
+Copilot activity history in My Account; a notebook's permanent delete; its 300 files; and the rename's phases from late
+October 2026.
+
+**Where the pages differ.** Four times, and never on what a control does. On saving memories, *Personalize what
+Microsoft Copilot remembers*, updated November 18, says Copilot saves key information automatically while saved memories
+are on, *Manage memory in Microsoft Copilot*, updated September 11, says it asks whether to save what seems important,
+and the training unit says it may prompt; the concept card says Copilot keeps details it judges worth remembering,
+sometimes asking first. On chat history's 30 days, *How Microsoft Copilot Chat history works* says the inferences are
+deleted 30 days after the switch goes off and, in the same steps, that turning it back on within 30 days after the
+deletion brings them back, and *Manage Copilot personalization and memory* gives the first; the card reads the two as
+one window, deleted after 30 days and restored if the switch comes back on within them. On the license, *Manage Copilot
+personalization and memory* and the Researcher page say a Microsoft Copilot license, where the training units, revised
+October 13 and December 3, say a Microsoft 365 Copilot license; the topic uses the product pages' name. And on the
+rename, *Copilot Notebooks Is Now Copilot Workspaces*, updated October 30, says notebooks become workspaces in phases
+from late October, and the training units revised November 12 already list Workspaces in the navigation pane, but
+*Provide custom instructions for your Microsoft Copilot Notebook* and *Find all your Microsoft Copilot Notebooks*,
+updated November 3 and 5, say Notebooks throughout and never Workspaces, and *How Microsoft Copilot Chat history works*,
+from before the rename, still sends a chat to Copilot Notebooks. The topic gives a notebook's steps under the names
+those pages use and says the rename is rolling out, in a dated span.
+
+**What a second reading of the sources caught.** It came after the splice, not before it. While this record was written,
+nothing in the wave's notes showed the draft read sentence by sentence beside its sources once the screens had passed
+it, so the spliced topic was read that way instead, every sentence beside the page it cites, and two things changed. Six
+anchors dated two Learn pages by the *Last updated on* line at their foot, November 3 and September 15, 2026, where the
+anchors of earlier waves give a page's ms.date; they now give September 2, 2026 and April 3, 2025. And the notebook card
+said that from a SharePoint folder or site Copilot takes *the* 300 files the user can open that best fit the prompt,
+where *How Microsoft Copilot Notebooks works* says it selects up to 300; it now says up to 300 of them. A census after
+the rebuild matched the one before it line for line. Two readings were kept as they were: that a notebook's instructions
+shape that notebook's answers only, which the page implies by setting them inside the notebook without saying it, and
+that Chat reads the whole conversation as context for the next prompt, where the training unit says the preceding
+conversation.
+
+**What the screens found.** The census row tells it query by query. The hazard scan's list on the final draft is the
+words a topic on Copilot's chats can't do without, *work* and *works* in work insights, Work IQ and Workspaces,
+*updated* in the Memory updated notice, and *Graph*, and none moved a census query past 60; the draft gained *renamed*,
+so that *copilot notebooks renamed workspaces* has every word, and the scan now finds only *vs* missing, a word the
+search drops. The word screen first listed eight older queries with every word in the draft, and three were reworded
+around: two at exactly 60 cards, one through *long* and then its plural inside *belongs* and *alongside*, the other
+through *policy*, and a recorded zero through *says* and *gone*. On the final draft it listed five, three recorded as
+wide and two at 56 and 58 cards, which the census after put at 57 and 59. The first draft screen cost *delete copilot
+activity history* its card, through the dialog's name, and widened *revoke encrypted email* from 3 cards to 8 through
+*email*, which this topic now spells *mail*. On the final draft it answered all 40, found the topic as one card more for
+76 older queries and narrowed two, each keeping its card; it lost, widened, crossed and traded none.
+
+**What the census after the build found.** It agreed with the screen, 2,311 of 2,333 and 0 unexplained, and moved 118
+counts: the 40, 76 older queries by exactly one and the two the screen narrowed, *work iq* to the grounding topic and
+this one, and *can windows home join a domain* to its one card, because with *Home* counted once more the search no
+longer drops *windows*. Read for first cards, the census found the topic leading 8 of the 40, 7 of them alone, and
+answering the rest among other cards, at most 19, for *filter chats by agent*, with a card on botnets first. That query
+is the guide's own bullet, *Filter chats by agents*, and the chat-history table already said the thing, as *Filter the
+conversation history by agent*. The cell now says *Filter chats by agent*, and a census after the rebuild took the query
+from 19 cards to the topic alone and moved no other line, so 9 of the 40 now lead with the topic. The topic, its links
+and its path step cost the page 41,729 bytes, so the 0.19 MiB left holds about five topics like it, and the page
+budget's estimate fell from ~34 to ~28.
+
+**Two registries.** `data/acronyms.json` gives GPT its meaning on the `m365` page, *Generative Pre-trained Transformer*:
+no `m365` topic had used it, the linter fails on an ambiguous acronym with no decision for a page it renders in, and the
+first build expanded it on the page as the *GUID Partition Table*. And `data/renames.json` records *Copilot Notebooks*
+renamed *Copilot Workspaces* since October 2026, so `check_renames.py` asks any later mention of the old name to say it
+is the old one; the topic's own does. One sentence elsewhere is left for a later wave: *Microsoft 365 Copilot Settings*
+says Pages and Notebooks are Cloud Policy settings, which may want the new name once the policy's own page uses it.
+
+**Links and the path.** Eight links both ways: *Copilot or an Agent*, for Researcher, Analyst and the agents a chat can
+be filtered by; *Microsoft 365 Copilot Settings*, for the controls beside personalization and the AI providers setting;
+*Copilot Grounding*, for where prompts and responses are stored and what Copilot can read; *Prompt Engineering*, for
+writing the prompt the instructions leave to it; *Using AI Well*, for checking what comes back; *Oversharing in
+SharePoint*, for what a shared notebook can open; *eDiscovery, Content Search &amp; the Audit Log*, for the search that
+finds memory; and *Retention, Litigation Hold &amp; Archiving*, for the retention that keeps temporary chats and doesn't
+reach memory. The AB-730 path grows from 17 steps to 18, the topic after *Using AI Well*. Its blurb says the first gap
+is filled, as a topic, and names its subjects; the other three gaps stand as named.
+
+**The queue.** AB-730's second gap: drafting and analyzing business content, that is, generating images, visuals and
+charts, generating or analyzing content across Word, Excel and PowerPoint, and deriving insights from the business
+context that Work IQ and connectors supply, read on Microsoft Learn and Microsoft Support first. The second reading goes
+back where the procedure puts it, after the screens and before the splice. This file is 5,424 lines after this record.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -5251,5 +5375,50 @@ alone, which cost the page 5,276 bytes.
 2 commits · 1 path, 17 steps · 4 gaps named · paths 138 -> 139, steps 2,993 -> 3,010 · topics 1,714
 terms: 49 from 41 bullets, 18 absent once 20 patterns were corrected after their hits were read
 census 2,271 of 2,293, 0 unexplained
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the two-hundred-and-second wave, and a second reading that came late
+
+§206's queue: AB-730's first gap. *Content ideas* §207 is the table.
+
+### Read first
+
+AB-730's study guide again, from the copy the last wave fetched, for the gap's seven bullets; then Learn's search, web
+searches, and AB-730's course page with Learn's catalog, to find the pages, and twenty-nine pages fetched before the
+census queries were written: thirteen Microsoft Support articles, on memory, custom instructions, chat history, deleting
+Copilot's activity, Researcher's model choice, agents and Notebooks; three Learn product pages, on personalization and
+memory, the enhanced personalization control and what Microsoft Copilot is; eleven units of three of the course's
+modules; the course page; and a module's index. Nineteen pages are cited.
+
+### The order, kept and not
+
+The forty queries were written before the draft, from the gap's seven bullets and the pages' words, and measured a site
+without the topic, 0 of 40: eight zeros and thirty-two that found other cards. The draft was scanned for the words
+earlier waves had to take out and for every query's own words, screened by the word screen and the draft screen,
+reworded, and spliced. The step between the screens and the splice, reading every sentence beside its source, has no
+trace in this wave's notes, so it was done when the record was written, on the spliced topic. It found six anchors dated
+by the wrong line of their pages and a sentence that said *the 300 files* where its page says up to 300; no census query
+could have found either, and both are fixed. The order is the lesson: read after the splice, the same check costs a
+rebuild and a census that it doesn't cost before it.
+
+### What the gates found
+
+The linter failed the splice on GPT, which no `m365` topic had used and which `data/acronyms.json` gave no meaning
+there; given *Generative Pre-trained Transformer*, it passed, its warnings at their recorded ceilings.
+`check_volatility.py` listed the topic among those that name a console with no dated span, because a fact comment says
+*admin center*, and the topic now has eight. `check_renames.py` found no unexplained use of a renamed product, with
+Copilot Notebooks and Copilot Workspaces now in its registry. Reading the census for first cards found the guide's own
+bullet on filtering chats at 19 cards with a botnet card first, and the topic now says it in the guide's words. A census
+after each rebuild matched the last but for the line each change meant to move. The topic, its links and its path step
+cost the page 41,729 bytes, so the 0.19 MiB left holds about five topics like it, and the page budget's estimate fell
+from ~34 to ~28.
+
+```
+2 commits · 1 topic, 8 cards · 34 anchors, 8 spans · AB-730 path 17 -> 18 steps, 1 of 4 gaps filled
+40 census queries, 0 of 40 -> 40 of 40 · census 2,311 of 2,333, 0 unexplained · dated claims 2,085 -> 2,127 · topics 1,714 -> 1,715
+word screen: 8 listed, 3 reworded around, 5 on the final draft, 3 recorded wide; draft screen: 40 answered, 76 by one, 2 narrowed, 0 lost; census: 118 moved, 76 by one
+second reading after the splice: 6 anchors re-dated to their pages' ms.date, 1 sentence to "up to 300"
+the guide's "filter chats by agents" in the chat-history table took its query from 19 cards to 1
 48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
