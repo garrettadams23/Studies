@@ -3335,6 +3335,148 @@ which a topic on it ends.
 report, and SharePoint Advanced Management's restricted access control. The guide's bullets are read again, then Learn,
 before any census query. This file is 4,591 lines after this record.
 
+## 203. What shipped — the hundred-and-ninety-eighth wave, oversharing in SharePoint
+
+Recorded below as *Session — the hundred-and-ninety-eighth wave, and an acronym that answered for every Sam*. §202's
+queue: AB-900's fourth gap, as a new `m365` topic placed after *The Sharing &amp; Permissions Model* and before
+*OneDrive — Known Folder Move, Files On-Demand &amp; Sync Triage*: *Oversharing in SharePoint — Data Access Governance
+Reports, Site Access Reviews &amp; Restricted Access Control*, under the *SharePoint • Security* badge, which it is the
+second topic to carry. Its eight cards follow the gap's three bullets, the tools that troubleshoot oversharing, running
+a data access governance report, and SharePoint Advanced Management with restricted access control: a concept card that
+pairs the questions an admin asks with the tool that answers each; a card on the add-on's licensing and roles; one each
+on the data access governance reports, the site access reviews they start and restricted access control; a decision card
+that sets restricted access control beside restricted content discovery, a DLP policy for Copilot and the review; one on
+the lifecycle policies and the change history report; and one on Purview's data risk assessments. Why permissions sprawl
+stays with *The Sharing &amp; Permissions Model*, restricted content discovery's place in a Copilot rollout with *Data
+Governance for AI*, and the labels and DLP policies themselves with *Sensitivity Labels &amp; DLP*.
+
+| Card | What it says | Read on |
+|---|---|---|
+| Concept | Oversharing as access wider than the content needs: an Everyone except external users grant, a folder of Anyone links, inheritance broken out of sight; Copilot and agents respecting existing permissions, and so surfacing whatever a user can open; seven questions an admin asks in a table, each with the report or tool that answers it and where it sits, from the organization-wide permissions snapshot to DSPM and the SharePoint Admin Agent; find with the reports, then fix with a review, restricted access control or restricted content discovery | *The Sharing &amp; Permissions Model* |
+| Licensing | The add-on's three aims and the features on its oversharing side; the base subscriptions and the routes to it, in dated spans: one assigned Copilot license, SharePoint K, P1 or P2 with the Plan 1 add-on, or Microsoft 365 E7, while E5 alone gets the activity reports, capped at 10,000 sites, and nothing else; none of the reports or reviews under 21Vianet; the SharePoint Advanced Management Administrator role beside SharePoint Administrator; the latest SharePoint Online Management Shell | *Admin Roles &amp; Least Privilege* |
+| Data access governance | Snapshot reports for who can reach what now and activity reports for the last 28 days, run quarterly and monthly; the users-or-groups report's rules; six reports in a table; data collection without the add-on, in a dated span, and its pause after 3 months without a report; the known issue's setting for concealed names; Get AI insights on two of the reports | — |
+| Site access review | The cleanup sent to site owners because compliance keeps admins from item-level detail; up to 100 sites from a report's web view, PowerShell beyond; the three reports reviews exist for, the organization-wide one under both its names and with its 1,000 reviews a month, SharePoint only; the owner's Manage Access and Complete review, the admin's My review requests; the owner's columns, with the 40, 10 and 20 that count as 80, read as a ranking | — |
+| Restricted access control | Up to 10 Microsoft 365 or Entra security groups as a second key on group-connected, Teams-connected and non-group sites and OneDrive, holding even against a sharing link; search and Copilot catching up at a pace set by the site's size; channel sites as separate site collections, and a shared channel's external participants not evaluated; seven steps in the admin center and PowerShell; sharing outside the groups, the audit events, the two insight reports, and OneDrive's own restriction | *Microsoft 365 Groups* |
+| The decision | Close, hide or fix, by who can still open the file: restricted access control, restricted content discovery as the temporary control Learn calls it, a DLP policy for Copilot by sensitivity label, and the site access review that is the lasting fix; Learn's three examples of high-risk sites | *Data Governance for AI* |
+| Lifecycle | Inactive site, site ownership and site attestation policies, Microsoft 365 Archive, and the Content Management Assessment rerun every 30 days; the change history report's 180 days, covering the sharing policy and both access restrictions, with its audit logging prerequisite and Global Reader's download; ownership fixed before reviews are sent | — |
+| Purview | DSPM's data risk assessments under *Prevent oversharing of sensitive data*: the weekly default on the 100 most-used SharePoint sites and the custom assessment's 48 hours and 30 days, in a dated span; the Identify, Protect and Monitor tabs; four item-level actions, link removal to be used sparingly; item-level scanning's registered application, 10 sites and 200,000 items; SharePoint's reports for broad access and DSPM for which of it matters | *Sensitivity Labels &amp; DLP*, *Purview Risk Tools* |
+
+**Ten pages read, ten cited.** AB-900's study guide was read again from the copy the hundred-and-ninety-fourth wave
+fetched, for the gap's three bullets. Thirteen addresses on Microsoft Learn were requested before the census queries
+were written, and nine pages came back: four addresses guessed from page names were not found, and the address of the
+Copilot oversharing blueprint now leads to *Secure and govern Microsoft Copilot: Foundational deployment guidance*, a
+short page that still calls itself a deployment blueprint. The tenth, *Restrict discovery of SharePoint sites and
+content*, was read from the copy an earlier wave fetched. 18 anchors cite all ten, each by its ms.date: *What is
+SharePoint Advanced Management?*, *Get ready for Microsoft Copilot and agents with SharePoint Advanced Management* and
+DSPM's *Prevent oversharing with data risk assessments* three times each, the pages on data access governance reports
+and on restricting site access with groups twice each, and the other five once. The oldest anchor date is the DSPM
+page's, May 2026, and the newest the deployment guidance's, November 2026. Six dated spans: four on licensing, the base
+subscriptions, the Copilot license's route, E7's bundle and what E5 alone gets; one on data collection without the
+add-on; and one on the DSPM assessments' timings.
+
+**Where the pages disagree.** Three times, and the topic says which page it follows; and four pages carry two dates. The
+deployment guidance says SharePoint Advanced Management is included with a Microsoft Copilot license, and the
+prerequisites page says a Copilot license brings the capabilities that support a Copilot deployment while some features,
+restricted site creation among them, need the Plan 1 add-on; the licensing table gives both, the first attributed to the
+blueprint. The data access governance page lists one known issue in two sentences that point opposite ways: reports
+might not work if the organization selects nonpseudonymized report data, and the fix it gives is to clear *Display
+concealed user, group, and site names in all reports*, which selects it; the topic ties failing reports to that setting,
+and to the Global Administrator who alone can change it, without saying which way to set it. And the organization-wide
+snapshot goes by three names: *Site permissions across your organization* on the reports page, *the site permissions
+baseline report* on the get-ready page, and *Oversharing baseline report using permissions* on the site access review
+page, which also starts up to 1,000 reviews a month from *Site permissions across your organization*; the topic uses the
+reports page's name, and gives the review page's beside it. The data access governance page, the get-ready page, the
+deployment guidance and the prerequisites page each show a *Last updated* date later than their ms.date, by two days to
+more than four months, and the anchors keep ms.date, as every anchor on the site does. One line was left out: the
+get-ready page says Copilot isn't trained on archived content, a sentence that reads as though it were trained on the
+rest, where *Copilot Grounding* says nothing read through Microsoft Graph trains the foundation models; the lifecycle
+card says only that an archived site can't be opened until it is reactivated.
+
+**What a second reading of the sources caught.** After both screens had passed the draft, every sentence was read again
+beside the page it cites, and six had drifted. The sharing links report's middle link type is *People in the
+organization*, as the reports page names it, where the draft had *your organization*. The draft said large groups carry
+most of the exposure, and the review page says only that a large part of it often comes from groups, especially those
+with many members. The owner's count of permissioned users can exceed the number the admin's report shows, where the
+draft compared it with the people in the site. The switch in the sentence on sharing was named for what it does, sharing
+outside the groups. Restricted content discovery became *easy to confuse* with restricted access control, where the
+draft called it the control most often confused with it, which no page says. And the search allow list is being retired,
+as *Data Governance for AI* says, where the draft had it retired. Writing this record, the restricted access control and
+site access review cards were read against their pages once more, and two more sentences changed. With sharing outside
+the groups switched off, people can share with a listed group, a security group nested in one, or a user in one, where
+the topic still allowed groups only, though the page blocks sharing only with users outside the groups. And the review
+card had given *the site permissions report* and *the oversharing baseline report using permissions* as though they were
+two reports, where the review page's own limit, 1,000 reviews a month from *Site permissions across your organization*,
+makes them one; the card now names the report once and gives both names. The first rewrite used only words its card
+already held, the second only words the topic already held, and a census after each rebuild matched the last one line
+for line. None of the eight could have been caught by a census query, which asks whether a card answers and not whether
+what it says is so.
+
+**What the two screens found.** The hazard scan found *long*, *works* and *time-bound*, and each was reworded, and a
+cross-reference to *Copilot Grounding*, whose title names Microsoft Graph, gave way to one to *Data Governance for AI*.
+It still finds *owner*, which a topic that hands the cleanup to site owners cannot do without, and *times* inside
+*sometimes*, the prerequisites page's own word for the add-on's other name, which moved none of the three census queries
+that hold it. It found three queries' words missing from the draft, *troubleshoot*, *surfacing* and *licensing*, and
+each went in where a card already said the thing; *vs* is a word the search drops and *role* is found through *roles*.
+The word screen listed *what is our data retention policy*, at exactly 60 since the last wave, with all three of its
+words in the draft, so every visible *retention* came out: the DSPM card names a Data Lifecycle Management policy where
+the draft named a retention policy. On the final draft it lists four queries, two recorded as wide and two answered at
+50 and 52. The draft screen answered all 36, narrowed two older queries, each keeping its card, traded one card for
+another in a third at the same count of 4, and widened none. *sharepoint advanced management* went from 7 cards to 2,
+now that the phrase stands in the topic and the search returns its exact matches, and *copilot microsoft graph* from 22
+to 5.
+
+**What the census after the build found.** First, 19 cards for *sharepoint advanced management*, where the screen had
+said 2. While the census before the draft ran, the registry had been given SharePoint meanings for *SAM* and *DAG*, so
+that the annotator would stop expanding the topic's *SAM* as Security Account Manager and its *DAG* as Database
+Availability Group, the meanings they carry elsewhere on the site. The search mapped a query that is exactly an
+acronym's expansion to the acronym, and searched for it in every domain: fourteen of the 19 had nothing to do with
+SharePoint, five on Windows' Security Account Manager in `sec`, `pentest` and `redteam`, seven beginner scripting topics
+and an API security topic whose sample code names someone Sam, and a productivity topic's *Email Sam*; *data access
+governance* alone found the Exchange topic on database availability groups. The draft screen could not have seen it,
+because it injects a draft into the page as last built, and the page had not been built since the registry changed. The
+two meanings came back out, the topic spelled each name out and gave its acronym once, in parentheses after it, where
+the annotator leaves it alone, and the census after that rebuild agreed with the screen exactly, 88 counts moved. Then
+`make check` failed. Its contradiction gate reads a hand-written *SharePoint Advanced Management (SAM)* against the
+dictionary, and the dictionary's only SAM was Security Account Manager again. Taking the parentheses out would have
+passed the gate by hiding what it found, so the meanings went back in, *SAM*'s with a domain map for `m365`, `sec`,
+`pentest` and `redteam`, and the search changed instead. An acronym with one meaning still maps back from its expansion
+everywhere; one with more maps back only in the domains whose map names that meaning, which `build.py` now sends as a
+fifth field of the acronym payload; and the acronym itself still finds all its meanings everywhere. Taking the mapping
+back away from every ambiguous acronym would have been simpler, and would have lost true matches, since the search index
+leaves out the annotator's expansions and a topic that writes only the acronym is found by its expansion through the map
+alone. The change reaches the 56 acronyms with more than one meaning that are not also ordinary words, and closed a leak
+older than this wave: *security account manager* had been finding the seven scripting topics and the productivity topic
+where Sam is a name, 16 cards, and finds 9, one of them still a Sam, in the API security topic's JSON, because `sec` is
+a domain where SAM is Security Account Manager and the search folds case; *policy enforcement point* lost the two Python
+topics where PEP is a Python Enhancement Proposal, 7 to 5, and *python enhancement proposal* lost the zero trust topic,
+6 to 5. What it costs: in `m365`, where the domain map makes *DAG* a database availability group, *database availability
+group* now also finds the oversharing topic's one *(DAG)*. The annotator's expansions in the topic are *AI*, *DoD*,
+*URLs*, *GUIDs*, *DLP*, *CSV*, *JSON* and *TSV*, each right, the same with the meanings in and out. The final census:
+2,196 of 2,218, 0 unexplained, the 36 answered. 90 counts moved over the wave: the 36; 50 older queries by exactly one;
+*ai lifecycle* by two, 9 to 11, the topic and the dictionary's page for S, which the SharePoint meaning's note gave the
+word *lifecycle*; and three narrowed, each keeping its card: *sharepoint advanced management* from 7 to 5, the topic,
+*Data Governance for AI* and three pages of the dictionary, *copilot microsoft graph* from 22 to 5, and *policy
+enforcement point*. The traded query kept its count. *too many open files* went from 52 to 53 and *the policy says one
+thing* from 50 to 51. The topic, its links and its path step cost the page 37,147 bytes, against the last wave's 39,330
+for the same eight cards, with 18 anchors to its 20; the two meanings and the payload's new field cost 4,466 more,
+41,613 in all. The 0.33 MiB left holds about nine topics like this one, and the page budget's estimate fell from ~55 to
+~49.
+
+**Links and the path.** Ten links both ways: *The Sharing &amp; Permissions Model*, for why access sprawls in the first
+place; *Data Governance for AI*, for the same problem from the AI side; *Copilot Grounding*, for the permissions Copilot
+reads through; *Purview Risk Tools*, for Purview's other risk views; *Sensitivity Labels &amp; DLP*, for the labels DSPM
+and the DLP policy for Copilot match on; *Microsoft 365 Groups*, for the groups restricted access control lists; *Admin
+Roles &amp; Least Privilege*, for the SharePoint Advanced Management Administrator role; *SharePoint Online
+Architecture*, for the sites and libraries the reports walk; *Teams Governance &amp; Sprawl*, for the team sites and
+channel sites a policy reaches or misses; and *Entra ID Governance*, for the access reviews of groups beside a site's.
+The AB-900 path grows from 35 steps to 36, the topic after *Data Governance for AI* as its thirty-second step. Its blurb
+says the fourth of six gaps is filled, and its second skill area now names the data access governance reports, the site
+access review and restricted access control among the topics it reads.
+
+**The queue.** AB-900's fifth gap: Copilot itself, comparing its built-in capabilities with agents', the use cases for
+Researcher, Analyst and custom agents, and managing prompts by saving, sharing, scheduling and deleting them. The
+guide's bullets are read again, then Learn, before any census query. This file is 4,788 lines after this record.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -4587,5 +4729,60 @@ page 39,330 bytes, so the 0.37 MiB left holds just under ten topics like it, and
 36 census queries, 0 of 36 -> 36 of 36 · census 2,160 of 2,182, 0 unexplained · dated claims 1,925 -> 1,950 · topics 1,710 -> 1,711
 word screen: 6 listed on the final draft, 3 recorded wide; draft screen: 36 answered, 3 narrowed, 3 widened, 1 reworded away; census: 138 moved, 97 by one
 the second reading corrected seven sentences both screens passed; Defender's DLP tuning rule sits in four of the five dated spans
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the hundred-and-ninety-eighth wave, and an acronym that answered for every Sam
+
+§202's queue: AB-900's fourth gap. *Content ideas* §203 is the table.
+
+### Read first
+
+AB-900's study guide again, from the copy the hundred-and-ninety-fourth wave fetched, for the gap's three bullets; then
+thirteen addresses on Microsoft Learn, requested before the census queries were written, of which nine pages came back:
+SharePoint Advanced Management's overview, its prerequisites and its page on getting ready for Copilot; the data access
+governance reports and the site access reviews they start; restricting site access with groups; the change history
+report; DSPM's data risk assessments; and the deployment guidance that the Copilot oversharing blueprint's address now
+leads to. Four guessed addresses were not found. The page on restricted content discovery was read from the copy an
+earlier wave fetched. All ten are cited.
+
+### The order, kept
+
+The thirty-six queries were written before the draft, from the gap's three bullets and the pages' words, and measured a
+site without the topic, 0 of 36: seven zeros and twenty-nine that found other cards. The draft was scanned for the words
+earlier waves had to take out and for every query's own words, screened by the word screen and the draft screen,
+reworded, read sentence by sentence beside its sources, and spliced.
+
+### What the gates found
+
+The linter passed the splice, its warnings at their recorded ceilings. The finding of the wave is that an entry in the
+acronym registry is search as well as annotation. To stop the annotator expanding the topic's *SAM* and *DAG* with the
+meanings they carry elsewhere, Security Account Manager and Database Availability Group, the registry was given their
+SharePoint meanings, and the first census after the splice found *sharepoint advanced management* at 19 cards where the
+draft screen had said 2: the search mapped a query that is exactly an expansion to its acronym in every domain, and
+fourteen of the 19 were about Windows accounts, sample code that names someone Sam, or an email to Sam. The draft screen
+could not have seen it, since the page it injects into had not been built since the registry changed. The meanings came
+back out, the topic gave each acronym once, in parentheses after the name, where the annotator leaves it alone, and the
+query came back to 2. Writing this record, two cards were read against their pages once more, and two sentences were
+corrected, on the sharing restriction and on the report with three names; §203 gives both, and a census after each
+rebuild matched the last one line for line. Then `make check` failed: its contradiction gate read the topic's
+*SharePoint Advanced Management (SAM)* against a dictionary that knew SAM only as Security Account Manager. The gate was
+right, so the meanings went back in, *SAM*'s with a domain map, and the search was fixed where the fault was: an
+expansion maps back to an acronym with more than one meaning only in the domains whose map names that meaning, a fifth
+field `build.py` sends and `script.js` reads. That closed a leak older than the wave, *security account manager* from 16
+cards to 9 and *policy enforcement point* from 7 to 5, and *sharepoint advanced management* ends at 5. A note for later
+waves: a new registry meaning is screened by a rebuild, a census and `make check`'s contradiction gate, never by the
+draft screen alone. The topic, its links and its path step cost the page 37,147 bytes, and the meanings and the
+payload's field 4,466 more, so the 0.33 MiB left holds about nine topics like it, and the page budget's estimate fell
+from ~55 to ~49.
+
+```
+2 commits · 1 topic, 8 cards · 18 anchors, 6 spans · AB-900 path 35 -> 36 steps, 4 of 6 gaps filled
+36 census queries, 0 of 36 -> 36 of 36 · census 2,196 of 2,218, 0 unexplained · dated claims 1,950 -> 1,974 · topics 1,711 -> 1,712
+word screen: 4 listed on the final draft, 2 recorded wide; draft screen: 36 answered, 2 narrowed, 1 traded, 0 widened; census: 90 moved, 50 by one, 3 narrowed
+SharePoint meanings for SAM and DAG: in, sharepoint advanced management 7 -> 19; out, 7 -> 2, and make check failed; back in with a domain map, 7 -> 5
+an ambiguous acronym's expansion maps back only where its domain map names it: security account manager 16 -> 9, policy enforcement point 7 -> 5
+dictionary 1,202 -> 1,204 meanings · acronym payload 59,172 -> 61,432 characters
+the second reading corrected six sentences both screens passed, and a last reading two more
 48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
