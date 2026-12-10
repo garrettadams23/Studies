@@ -73,7 +73,7 @@ the row needs was already running. Three are left, and all three want a stopwatc
 | Gates | **48**, and the same 48 in `make all` and in CI | `check_gates.py` |
 | Gate results | check · smoke **169** · search **59** · resilience **64** · axe 33/33 · mobile 16/16 · visual 2/2 · backup 3/3. The error-code lookup added one check to each of smoke, mobile and axe's two themes, the expand switch one to smoke, and the owner's 0x80070001 one more to smoke, and the codes the topics name one more. Visual is 0/2 in the container that ran the last session, and that is not a regression: its Playwright is 1.63.0, whose Chromium 153 draws the chip labels about 10% wider than the 1.56.0 CI pins (Chromium 141), and CI matched the same baselines 2/2 on 2026-10-11. `visual_test.mjs` names both versions now, and refuses `--update` under any Playwright but the pinned one | `make all` |
 | Cards ending on a table with no verdict | **10**, all deliberate lookup tables in `military` — two of the original twelve turned out to have a judgement their table was carrying silently | `lint_content.py` |
-| Session records | **23** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
+| Session records | **24** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
 
 **`make all` is the contract — and it held a claim it could not keep.** *If it passes, CI
 passes* was written when `check_gates.py` was added, because the workflow had been red on
@@ -3929,6 +3929,131 @@ charts, generating or analyzing content across Word, Excel and PowerPoint, and d
 context that Work IQ and connectors supply, read on Microsoft Learn and Microsoft Support first. The second reading goes
 back where the procedure puts it, after the screens and before the splice. This file is 5,424 lines after this record.
 
+## 208. What shipped — the two-hundred-and-third wave, drafting and analyzing business content
+
+Recorded below as *Session — the two-hundred-and-third wave, and a second reading in its place*. §207's queue: AB-730's
+second gap, as a new `m365` topic placed after *Copilot Memory &amp; Chat History — Response Modes, Custom Instructions,
+Saved Memories, Notebooks &amp; Workspaces* and before *Agents in Microsoft 365 — The Agent Registry, Entra Agent ID
+&amp; Who Answers for an Agent*: *Drafting &amp; Analyzing Business Content With Copilot — Work IQ, Connectors, Word,
+Excel, PowerPoint, Outlook, Images, Charts &amp; Checking the Result*, under the *M365 • Copilot* badge, which it is the
+eighth topic to carry. Its eight cards follow the gap's six bullets in the guide, connecting to sources beyond Microsoft
+365 Copilot by using connectors, generating or analyzing content from business context, Work IQ and connectors included,
+generating images, visuals and charts, working across Word, Excel and PowerPoint, deriving insights across Work IQ, and
+interpreting and validating that AI-generated content meets business goals: a concept card on Work IQ; a reference card
+on the / menu; one on federated connectors and the approval a write needs; one on starting in Chat or in the app; one on
+how much each app may change; one on images; one on charts; and a checklist card on checking the result before it is
+shared. Writing the prompt itself stays with *Prompt Engineering*, what Copilot can read with *Copilot Grounding*, the
+admin's controls and synced connectors with *Microsoft 365 Copilot Settings*, Researcher and Analyst with *Copilot or an
+Agent*, and why a model states things that aren't so with *Hallucination*.
+
+| Card | What it says | Read on |
+|---|---|---|
+| Concept | Work IQ as the layer that turns a user's Microsoft 365 and business-app information into context, and Learn's wider reading of it, Dynamics 365, Power Platform and connectors included, always within the user's permissions; the Work IQ button that replaced the Work and Web tabs, on by default for the add-on license, in a dated span; what Copilot answers from with it on and off, and what / offers, in a table; insights drawn across mail, files, chats, meetings and connected apps, for *What should I do next?*, and the training's warning that two things appearing together don't show that one caused the other | *Copilot Grounding* |
+| References | A prompt that names no source leaving Copilot to choose; the / menu's tabs, how people, meetings, emails and files are ranked or matched, a SharePoint site's ten files or pages and a list's 20,000 items, in a dated span, and connectors under All and Other; five ways to bring a source in, in a table; Change data sources, which switches sources off; the file types with the license, and a local path that isn't supported; with Work IQ off, Support's *files only* against the newer training's *web sources only*, in an amber verdict | *Prompt Engineering* |
+| Connectors | A Copilot connector making approved information from a business system available; a federated connector's last step, Settings ▸ Sources ▸ Connect and the user's own sign-in, with each answer fetched live through the Model Context Protocol; the experiences that can use one, Researcher read-only, in a dated span; the four answers to a write, Allow once, Allow for conversation, Always allow and Cancel, in a table, applied per tool, and the Needs approval default a changed tool returns to; a connection that grants nothing, the Word page that says Copilot in Word connects to no external tools beside the connector page that lists it, and synced connectors that index into Microsoft Graph instead | *Microsoft 365 Copilot Settings* |
+| Where to start | Chat in the Copilot app for an idea still taking shape, with Office in Copilot opening the file beside the chat and storing it in OneDrive; the app itself for a file already open; the training's prompt that asks for a file and gives its audience, sources, structure and limits; Support's older page on the Word, Excel and PowerPoint agents, for licensed users only, in a dated span, and Anthropic's models; the three labels under a user's name, in a table; Outlook for every subscriber; Chat for steering each step beside Cowork for a whole job | *Copilot Memory &amp; Chat History* |
+| Modes | Copilot in Word opening with editing on, Chat only for understanding a document, and a preview to approve in a shared one; Excel's Allow editing, Plan and Chat only, edit mode by default; PowerPoint's Allow editing and Chat only and an outline before the slides; the four apps in a table, Outlook's Draft with Copilot and Coaching by Copilot among them; the modes on a phone or tablet, in a dated span; the Idea Coach agent; Create presentation from file's 24 MB and five referenced files, in a dated span; Keep it, a draft's sensitivity, HTML before plain text, and coaching that doesn't verify facts | *Microsoft Office (Excel/Word)* |
+| Images | Stock, brand or generated, decided by the request's wording; the licensed stock library, an Organization Asset Library, Templafy or a Brand Kit with the license, and Image Creator and DALL-E 3 or *advanced AI models*; a descriptive prompt, and an uploaded reference image analyzed in full with the rights and consent it needs; three requests in a table; stock images kept inside Microsoft 365 files, content credentials on the C2PA standard, the Copilot app's Create section and its sizes, in a dated span, and Visualize this slide; the image FAQ's *Copilot Pro only* against three later pages, in an amber verdict, and a figure that belongs in a chart, not an image | *Using AI Well* |
+| Charts | Charts, PivotTables, summaries, trends and outliers from named columns; a chart from a description; formula columns, XLOOKUP and an inherited formula explained; themes and sentiment in a new column, and the superscript that shows the source data; Change data sources, Web cited and Work approved once per chat; five questions and what to ask Excel for, in a table; the training's checks on values, labels, scale, color, formulas, a change from zero and sentiment labels; Copilot in Excel for changing a workbook beside Analyst for investigating a question, and where they overlap | *Copilot or an Agent* |
+| The Check | Citations as places to verify; the hover's options, the Sources button and its pane's Open in; PowerPoint's Summarize this presentation, Explain, Review this presentation and Prepare for Questions; a stale source and the prompt that asks for the publish date; the training's checks for a report or presentation, an analysis and a research finding, in a table; reading the passage around a claim, figures checked again after every rewrite and recalculated in Excel; an observation that isn't an explanation, and the file shared with its reviewers' access rather than a copy of the reply | *Hallucination* |
+
+**Forty-one pages read, twenty-seven cited.** AB-730's study guide was read again from the copy fetched on December 9,
+for the gap's six bullets. Learn's catalog and search found three training modules for the gap, *Draft and refine
+business content using Microsoft Copilot*, *Analyze and visualize data using Microsoft Copilot* and *Build effective
+presentations with AI*, and the links inside the pages already read found the rest. Forty-one pages were fetched before
+the census queries were written: twenty-three Microsoft Support articles, on what Copilot uses to answer, references,
+file formats, sources, Copilot in Word, Excel and PowerPoint, Outlook's drafting and coaching, images, licenses,
+Researcher and Analyst; four Learn pages, on federated connectors, Work IQ, its API and Microsoft IQ; and fourteen pages
+of the three modules, their units, introductions, exercises, summaries and one index. Twenty-seven are cited by the new
+topic, nineteen Support articles, two Learn pages and six training units; fourteen were read and left uncited, the
+Support pages on Researcher, on Analyst, on chatting about a Word document and on editing with Copilot in Office, which
+is a consumer page, the Learn pages on Microsoft IQ and the Work IQ API, and eight training pages, the introductions,
+exercises and summaries, the unit on speaker notes and the PowerPoint module's index. 54 anchors cite the twenty-seven,
+each by its ms.date: the training unit *Draft your content using Microsoft Copilot* eight times; *What information does
+Copilot use to answer my prompt?*, *Refer to specific files and more in Microsoft Copilot*, *Federated connectors
+overview*, *Edit with Copilot in PowerPoint* and the units *Analyze data workflows in Excel with Copilot*, *Generate
+insights using the Analyst Agent* and *Turn ideas into presentations with Copilot in PowerPoint* three times each; six
+pages twice; and thirteen once. The oldest anchor date is that of *Get started with Word, Excel, and PowerPoint Agents
+in Microsoft Copilot*, November 17, 2025, and the newest that of the data module's two units, December 4, 2026. Seven
+dated spans: the Work IQ button's license and default; a SharePoint site's ten files and a list's 20,000 items; the
+experiences a federated connector reaches; the Word, Excel and PowerPoint agents for licensed users only; Excel's modes
+on a phone or tablet; Create presentation from file's 24 MB and five referenced files; and the Copilot app's image
+sizes.
+
+**Where the pages differ.** Seven times, and three of them on what a user can do. With Work IQ off, *Refer to specific
+files and more in Microsoft Copilot*, updated July 8, says only files can be referenced, and the training unit *Draft
+your content using Microsoft Copilot*, revised December 3, says the references menu is limited to web sources; the
+references card gives both and the training's order, Work IQ on before typing /, under which the question doesn't arise.
+*Welcome to Copilot in Word*, updated July 6, says Copilot in Word doesn't connect to external tools, and *Federated
+connectors overview*, December 3, lists Copilot in Word among the experiences a federated connector supports; the
+connectors card gives both with their dates. And *Copilot in PowerPoint image suggestions FAQ*, reviewed June 23, says
+generated images are for Copilot Pro users only, not yet commercial users, while *How Copilot Chat works in Microsoft
+365 apps* from April lists a prompt to generate an image for work accounts, *Edit with Copilot in PowerPoint* from
+October describes image generation, and the December training tells a work user to ask for one; the images card sets
+them side by side in an amber verdict and decides nothing. Four more are on names and places. The two July Support pages
+put the Work IQ button at the top left and the top right of the chat page, so the topic gives no position. Support's
+page from November 2025 makes files from Chat with the Word, Excel and PowerPoint agents, and the December training
+calls the same thing Office in Copilot; the topic uses the training's name and gives the older one as the older page's.
+The May and June image pages name DALL-E 3 and the October page *advanced AI models*; the topic gives both. And the
+site's existing Analyst card, from another module, says Analyst does best when data spans several files, where this
+module's unit says it works on one file or several; the two don't conflict, and the charts card uses the second.
+
+**What a second reading of the sources caught.** It came where the procedure puts it this time, after the screens and
+before the splice, every sentence beside the page its anchor cites, card by card. Every card changed. Most changes took
+a sentence back to its page's own words where the draft had said a little more or less: Work IQ over *Microsoft 365 and
+business apps*, reasoning across data *rather than over isolated pieces of content*, emails matched on *subject, sender,
+keywords, attachments or recipients*, a connector that *makes approved information available*, write tools at *Needs
+approval* by default, a face's features that *may* be analyzed, stock images sold inside a file *for commercial
+customers*, a brand kit applied *where one is set up*. One claim came out, that PowerPoint's pane opens with editing on,
+which its page doesn't plainly say. Anchors went in where a sentence had none, for the table of who can reference what,
+for synced connectors and for Excel's Apply, and the charts card gained its verdict, a workbook changed by Copilot in
+Excel beside a question investigated by Analyst, with the overlap the training allows. No census query could have found
+any of it, and none of it cost a rebuild.
+
+**What the screens found.** The census row tells it query by query. The hazard scan's list on the final draft is the
+words a topic on Copilot's business content can't do without: *work* and *works* in Work IQ and work content, *first*,
+*time*, *Graph*, and *updated*; none moved a census query past 60, and the scan finds no query word missing. The word
+screen listed *port already in use* at exactly 60, through *ports* inside *supports* and *Support's*, and *do while
+loop* at 59, and *already* and *while* came out; on the final draft it listed five, three recorded as wide. The draft
+screen answered all 42 and widened two older queries: *fabric mirroring*, through *Fabricate* in a cross-reference's
+title, now a See also link the search doesn't read, and *revoke encrypted email*, through *email*, which stays, because
+the topic's own *reference an email in copilot* needs it. Three earlier waves wrote around that word. With this topic
+counted, *email* is at least four times as common as the query's rarest word, so the search drops it, and the query
+keeps its card among 8.
+
+**What the census after the build found.** It agreed with the screen but for *fabric mirroring*, which the See also
+link kept at 5 cards: 2,353 of 2,375 and 0 unexplained, and 155 counts moved, the 42, 109 older queries by exactly
+one, three narrowed with their cards kept, and *revoke encrypted email* widened. Read for first cards, it found the topic leading 5 of the 42, each alone, and answering the rest among other
+cards, at most 57, for *allow once or always allow*. Two asked in Support's words: *work iq button* and *turn off work
+iq* found the topic among six cards with a Foundry card first, and the topic now says *the Work IQ button* and *turn off
+Work IQ*, as the Support pages do. A census after the rebuild took both to the topic alone and moved no other line, so 7
+of the 42 lead with it. The connectors card now holds *Allow once or Always allow* as a phrase too, the source's two
+ends of the choice, but that query stays at 57: a lone phrase hit whose slug carries none of the query's words widens by
+design. The topic, its links and its path step cost the page 57,145 bytes, so the 0.14 MiB left holds about two and a
+half topics like it, and the page budget's estimate fell from ~28 to ~20.
+
+**Two near misses at the linter.** A cross-reference to *Microsoft 365 Copilot Settings* had been copied from the built
+page with an acronym's expansion inside the title, *the AI (Artificial Intelligence) Providers*, and the linter failed
+it as naming no topic; it now quotes the title. And the acronym pass expanded *TXT* in a list of file types as *Text
+Record*, the DNS sense, the only one `data/acronyms.json` gives it; the list now says *text files*, the Support page's
+own words, and no registry changed. `check_renames.py` found no unexplained use of a renamed product.
+
+**Links and the path.** Eight links both ways: *Copilot Memory &amp; Chat History*, for the chat these drafts happen in;
+*Copilot Grounding*, for what Copilot can read; *Microsoft 365 Copilot Settings*, for the admin's side of sources and
+connectors; *Copilot or an Agent*, for Researcher and Analyst; *Hallucination*, which the check card's verdict named
+inline until the draft screen; *Using AI Well* and *Prompt Engineering*, for the prompt and the review; and *Microsoft
+Office (Excel/Word)*, for the apps themselves. The AB-730 path grows from 18 steps to 19, the topic after *Microsoft 365
+Copilot Settings*. Its blurb says the second gap is filled, as a topic, and names its subjects; the other two gaps stand
+as named.
+
+**The queue.** AB-730's third gap: Copilot in meetings, that is, preparing for a meeting, the Facilitator agent,
+real-time catchup, Intelligent recap and collaborating in Copilot Pages, read in the module *Manage meetings and
+collaboration using Microsoft Copilot* and on Microsoft Learn and Microsoft Support first, with the second reading
+before the splice again. One constraint comes with it: at this wave's size the page budget holds the two remaining gaps
+and little more. `tools/page_budget.py` already prices the next stop, 16.0 MB, and says raising it is a decision rather
+than a re-derivation; the move to 12.0 MB was the owner's, and this one is too. This file is 5,593 lines after this
+record.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -5420,5 +5545,49 @@ from ~34 to ~28.
 word screen: 8 listed, 3 reworded around, 5 on the final draft, 3 recorded wide; draft screen: 40 answered, 76 by one, 2 narrowed, 0 lost; census: 118 moved, 76 by one
 second reading after the splice: 6 anchors re-dated to their pages' ms.date, 1 sentence to "up to 300"
 the guide's "filter chats by agents" in the chat-history table took its query from 19 cards to 1
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the two-hundred-and-third wave, and a second reading in its place
+
+§207's queue: AB-730's second gap. *Content ideas* §208 is the table.
+
+### Read first
+
+AB-730's study guide again, from the copy fetched on December 9, for the gap's six bullets; then Learn's catalog and
+search for the course's modules, and forty-one pages fetched before the census queries were written: twenty-three
+Microsoft Support articles, on what Copilot answers from, references, file formats, sources, Copilot in Word, Excel and
+PowerPoint, Outlook's drafting and coaching, images, licenses, Researcher and Analyst; four Learn pages, on federated
+connectors, Work IQ, its API and Microsoft IQ; and fourteen pages of three training modules. Twenty-seven pages are
+cited.
+
+### The order, kept
+
+The forty-two queries were written before the draft, from the gap's six bullets and the pages' words, and measured a
+site without the topic, 0 of 42: seven zeros and thirty-five that found other cards. The draft was scanned for the words
+earlier waves had to take out and for every query's own words, screened by the word screen and the draft screen, and
+then read sentence by sentence beside its sources, the step the last wave took after the splice. Done in its place, it
+changed every card and cost no rebuild. The draft screen moved one thing more before the splice: a cross-reference whose
+title widened an older query became a See also link. After the splice, two small things: a title copied with an
+acronym's expansion inside it, and a list of file types the acronym pass read in the DNS sense.
+
+### What the gates found
+
+The linter failed the splice on the cross-reference to *Microsoft 365 Copilot Settings*, whose title had been copied
+from the built page with *(Artificial Intelligence)* inside it; quoting the title passed it, its warnings at their
+recorded ceilings. The acronym pass expanded *TXT* as *Text Record*, the one meaning `data/acronyms.json` gives it, in a
+list of file types, which now says *text files*. `check_renames.py` found no unexplained use of a renamed product.
+Reading the census for first cards found *work iq button* and *turn off work iq* at six cards with a Foundry card first,
+and the topic now says both in Support's words. A census after each rebuild matched the last but for the lines each
+change meant to move. The topic, its links and its path step cost the page 57,145 bytes, so the 0.14 MiB left holds
+about two and a half topics like it, and the page budget's estimate fell from ~28 to ~20: the two remaining AB-730 gaps
+fit, and raising the ceiling again is the owner's call.
+
+```
+2 commits · 1 topic, 8 cards · 54 anchors, 7 spans · AB-730 path 18 -> 19 steps, 2 of 4 gaps filled
+42 census queries, 0 of 42 -> 42 of 42 · census 2,353 of 2,375, 0 unexplained · dated claims 2,127 -> 2,188 · topics 1,715 -> 1,716
+word screen: 2 reworded around, 5 on the final draft, 3 recorded wide; draft screen: 42 answered, 109 by one, 3 narrowed, 2 widened, 0 lost; census: 155 moved, 109 by one
+second reading before the splice: every card changed, 1 claim out, a verdict and 4 anchors in
+"the Work IQ button" and "turn off Work IQ" took two queries from 6 cards to 1
 48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
