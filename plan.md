@@ -73,7 +73,7 @@ the row needs was already running. Three are left, and all three want a stopwatc
 | Gates | **48**, and the same 48 in `make all` and in CI | `check_gates.py` |
 | Gate results | check · smoke **169** · search **59** · resilience **64** · axe 33/33 · mobile 16/16 · visual 2/2 · backup 3/3. The error-code lookup added one check to each of smoke, mobile and axe's two themes, the expand switch one to smoke, and the owner's 0x80070001 one more to smoke, and the codes the topics name one more. Visual is 0/2 in the container that ran the last session, and that is not a regression: its Playwright is 1.63.0, whose Chromium 153 draws the chip labels about 10% wider than the 1.56.0 CI pins (Chromium 141), and CI matched the same baselines 2/2 on 2026-10-11. `visual_test.mjs` names both versions now, and refuses `--update` under any Playwright but the pinned one | `make all` |
 | Cards ending on a table with no verdict | **10**, all deliberate lookup tables in `military` — two of the original twelve turned out to have a judgement their table was carrying silently | `lint_content.py` |
-| Session records | **24** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
+| Session records | **25** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
 
 **`make all` is the contract — and it held a claim it could not keep.** *If it passes, CI
 passes* was written when `check_gates.py` was added, because the workflow had been red on
@@ -4054,6 +4054,116 @@ and little more. `tools/page_budget.py` already prices the next stop, 16.0 MB, a
 than a re-derivation; the move to 12.0 MB was the owner's, and this one is too. This file is 5,593 lines after this
 record.
 
+## 209. What shipped — the two-hundred-and-fourth wave, Copilot in meetings
+
+Recorded below as *Session — the two-hundred-and-fourth wave, and a source that sat in another topic*. §208's queue:
+AB-730's third gap, as a new `m365` topic placed after *Drafting &amp; Analyzing Business Content With Copilot — Work
+IQ, Connectors, Word, Excel, PowerPoint, Outlook, Images, Charts &amp; Checking the Result* and before *Agents in
+Microsoft 365 — The Agent Registry, Entra Agent ID &amp; Who Answers for an Agent*: *Copilot in Meetings — Preparing,
+the Facilitator Agent, Catching Up, Intelligent Recap &amp; Copilot Pages*, under the *M365 • Copilot* badge, which it
+is the ninth topic to carry. Its nine cards follow the gap's five bullets in the guide, preparing for a meeting, using
+the Facilitator agent, using real-time catchup, using Intelligent recap, and collaborating on business content by using
+Copilot Pages: a concept card on who sees Copilot in a meeting and who sees Facilitator; one on preparing; two on
+Facilitator, its agenda and what it leaves; one on catching up; three on the recap, intelligent recap itself, the
+follow-up email drafted from it and a recap without a transcript; and one on Copilot Pages. The meeting policies stay
+with *Teams Policies*, Teams Premium and the meetings and events themselves with *Teams Meetings &amp; Events*,
+workspaces with *Copilot Memory &amp; Chat History*, how long what a meeting leaves is kept with *Retention, Litigation
+Hold &amp; Archiving*, and the labels that stop an export with *Sensitivity Labels &amp; DLP*.
+
+| Card | What it says | Read on |
+|---|---|---|
+| Concept | Copilot in a meeting as a private chat that summarizes the discussion, answers about it and suggests action items for one person, and Facilitator as the agent that takes notes everyone can edit, keeps the agenda and the clock, and answers @mentions where the whole meeting sees them; who sees each, who starts it, where it works and what it leaves, in a table; the one meeting option, Allow Copilot and Facilitator, and its three values; neither working in a meeting another organization hosts; and the verdict, ask Copilot what you wouldn't ask aloud and tell Facilitator what the room should know | *Teams Policies* |
+| Preparing | *Prepare for this meeting* in the Outlook event, a summary built from what each attendee can open and so different for each, resting on a Meeting Insights setting an administrator configures; four places to prepare, in a table; the training's Outlook chat that summarizes one thread, drafts a 15-minute agenda and schedules the meeting; what Copilot Chat in Outlook does without the add-on license; an agenda added in Teams as meeting notes in the organizer's OneDrive; and a drafted agenda that is not an invitation | *Copilot Grounding* |
+| Facilitator | Adding it while scheduling and turning it on in the meeting; notes from what the transcript has captured; the agenda read from the description or the meeting notes, or given in the chat, and run on a timer with checkmarks; four reasons it shows no agenda, in a table, the organizer's own copy and an encrypting label among them; its own timers, overruns and absent people; Take notes with Facilitator on a phone for a meeting in a room; warnings of verbal phishing, in a dated span | *Microsoft 365 Copilot Settings* |
+| Facilitator's output | Notes in a Loop page any participant can edit, under Notes and then Recap ▸ Notes; follow-up tasks synced to Planner, or sent there straight from the chat; a requested Word document in the requester's OneDrive; the Loop files it stopped generating, in a dated span; where each output ends up, in a table; asking it after the meeting, which needs a transcript; and notes as a draft the meeting corrects while the people who own the actions are still there | *Retention, Litigation Hold &amp; Archiving* |
+| Catching up | The offer to catch up made to anyone more than five minutes late, *What did I miss?*, Open in Word past 1,300 characters and Open in Excel for a table, and the label or setting that stops both; the training's prompts that keep decisions apart from proposals and missing owners visible; what Copilot reads before, during, after and between meetings, in a table; a recurring meeting's history; a chat, a channel thread and a shared file summarized; and Off, which stops Copilot in the meeting but not in its chat | *Sensitivity Labels &amp; DLP* |
+| Intelligent recap | Recap, and the AI on top of it with Teams Premium or the Copilot license, for invited people inside the organization; six features and what each needs, in a table, name mentions seen only by their owner and audio recap kept 60 days; the Meet app, since renamed Events; Delete recap content, which takes everything at once; meeting memory, in a dated span; and a transcript deleted alone, which doesn't make a meeting unanswerable | *Teams Meetings &amp; Events* |
+| Follow-up | The training's order, the AI summary to orient and the transcript as the evidence; three prompts, decisions, then actions with their recorded owners, then the email; picking the meeting with / in the Copilot app; three checks before sending, in a table; Share to email and when it isn't offered; and a draft read once more after the sources were checked | *Drafting &amp; Analyzing Business Content* |
+| Without a transcript | The conditions on Learn's admin page; the organizer's toggle ahead of the meeting and Meeting AI in it; a recap with and without a transcript, in a table; a read-only Word file in the organizer's OneDrive under Purview eDiscovery and legal hold; a participant who starts a transcript anyway, and the meeting policy that forbids it; and, in an amber verdict, temporary data deleted after the meeting or within 24 hours, and a summary that still names who said what | *Retention, Litigation Hold &amp; Archiving* |
+| Copilot Pages | Edit in Pages, the pencil, Draft page or code and *Create a page*; Copilot working on the page beside the user, and Support's warning that an update can remove earlier content; three ways to share and what each gives, in a table; no Copilot license needed, a .page file in the user's own SharePoint Embedded container, and a Copilot page vs a Loop page; the training's last checks before Copy link; and the page shared for the result, the workspace only with people who need the sources | *Copilot Memory &amp; Chat History* |
+
+**Twenty-four pages read, eighteen cited.** AB-730's study guide was read again from the copy fetched on December 9, for
+the gap's five bullets. Learn's catalog gave the gap's module, *Manage meetings and collaboration using Microsoft
+Copilot*, and a second module, *Make your meetings more productive with AI*, gave two more units. Twenty-two pages were
+fetched before the census queries were written: thirteen Microsoft Support articles, on Facilitator, catching up, recap,
+intelligent recap without transcription, Copilot without transcribing or recording, meeting notes, live transcripts,
+Copilot in Outlook, and five on Copilot Pages; two Learn admin pages, on AI in Teams and on intelligent recap without
+saved transcripts; and seven training units, five of the first module and two of the second. Two more Learn pages were
+fetched after the splice, for one sentence: *Meetings and events feature and capacity comparison*, which doesn't say it,
+and *Plan for Teams events*, which does. Eighteen are cited by the new topic, twelve Support articles, two Learn pages
+and four training units; six were read and left uncited, Support's page on live transcripts, Learn's overview of AI in
+Teams and its comparison of meetings and events, and the first module's introduction, exercise and summary. 36 anchors
+cite the eighteen, each by its ms.date: the unit *Streamline meeting preparation and follow-ups with Copilot* seven
+times; *Facilitator in Microsoft Teams meetings* six; *Catch up on meetings with Microsoft Copilot in Teams*, *Recap in
+Microsoft Teams* and the unit *Prepare and Collaborate with Copilot in Teams* three times each; *Use Copilot without
+transcribing or recording a Teams meeting or call* twice; and twelve once. The oldest anchor date is that of *Catch up
+on meetings with Microsoft Copilot in Teams*, December 23, 2025, and the newest that of the Facilitator page and of
+Learn's page on recaps without saved transcripts, December 2, 2026. Three dated spans: warnings of verbal phishing, in
+public preview; the Loop files Facilitator stopped generating on July 31, 2026; and meeting memory, in preview and only
+for organizations in the Teams TAP program.
+
+**Where the pages differ.** Three times, and twice on what a meeting leaves behind. On a recap without a transcript,
+Support's *Intelligent Recap in Teams without Transcription*, updated October 22, says the live data is deleted
+automatically after the meeting ends, and Learn's *Intelligent recap in Teams meetings without saving transcripts*,
+December 2, says the temporary transcript is purged within 24 hours; the card gives both in an amber verdict and plans
+on the longer. The training unit *Run Structured Meetings and Drive Outcomes with Copilot*, August 20, says that with
+Only during the meeting the session data is discarded once the meeting ends; that holds for the transcript, while the
+same Learn page keeps an AI summary as a read-only Word file under Purview eDiscovery and legal hold when intelligent
+recap is on, so the card's table says what each kind of recap keeps rather than repeating *discarded*. And the same unit
+sends a user to the Audio recaps tab of the Meet app, which Learn's *Plan for Teams events*, July 10, calls the Events
+app, formerly the Meet app; the card names both.
+
+**What a second reading of the sources caught.** It came where the procedure puts it, after the screens and before the
+splice, every sentence beside the page its anchor cites, and six of the nine cards changed. Each change took a sentence
+back to its page's own words where the draft had said a little more or less: a Meeting Insights setting *an
+administrator must configure*; a timer that keeps time for each topic *when the agenda gives minutes*; an encrypting
+label that stops Facilitator reading the agenda *there*; the Loop files Facilitator *stopped generating*, in a dated
+span; a conversation that goes *once the transcript is no longer available*; *Delete recap content*, which removes *the
+recording, the transcript, any memory and the rest of the recap*; and a shared component *whose edits reach the page as
+they're made*. An anchor gained the FAQ's *pages stay available until you choose to delete them*. One sentence it
+passed: the Meet app *since renamed Events* was true, and anchored, but in *Teams Meetings &amp; Events*, and this
+topic's anchor for it cited a training unit that says only *Meet*. Writing this section found it. *Plan for Teams
+events* was fetched again and read, and its anchor went in beside the sentence, for a rebuild and 311 bytes. An anchor
+is a comment, so the census can't see it, and the plan check after the rebuild found the same six numbers.
+
+**What the screens found.** The census row tells it query by query. The hazard scan's list on the final draft is the
+words a topic on meetings can't do without: *first*, *time*, *belongs*, *updates*, *dates*, *works* and *work*, *join*
+and *owner*; none moved a census query past 60, and the scan finds no query word missing, *prep*, *showing* and *vs*
+having gone in where a card already said the thing. The word screen listed thirteen older queries on the first draft,
+the recorded zero *the user says the file is gone* among them, and eight on the final, three recorded as wide. The draft
+screen answered all 45 and moved three older queries the wrong way, *port already in use* and *what is our data
+retention policy* from 60 cards to 61 and *direct guest join* from 1 to 9; three *already*, *a retention choice* and *a
+licensed guest* came out, and the census after the build found all three where they were.
+
+**What the census after the build found.** 2,398 of 2,420 and 0 unexplained, and 165 counts moved: the 45, 119 older
+queries by exactly one, and *what does copilot remember about me* narrowed to the one card it wants. Read for first
+cards, it found the topic leading 16 of the 45, 15 of them alone. Results come in page order, and `m365` comes after
+every domain but `math`, `quotes` and `acronym`, so a query the topic shares leads with the other card: six recap
+queries at two cards after a `career` card on how adults learn, the only other topic that says *recap*, in *Stop, recap,
+do one exercise*; five Facilitator queries at five cards after an `ops` card on GameDays, and two at two after a
+`career` card on facilitating retrospectives, the cards whose facilitators are people; and *edit in pages*, the widest,
+at 39. *do while loop* stands at exactly 60, through six *while* and the Loop page, a product's name, and the next topic
+that says both takes it past. The topic, its links and its path step cost the page 55,046 bytes, so the 92,203 bytes
+left, 0.088 MiB, hold one topic like it and not two, and the page budget's estimate fell from ~20 to ~13.
+
+**Links and the path.** Eight links both ways: *Teams Policies*, for the meeting policy behind every option the topic
+names; *Teams Meetings &amp; Events*, for the meetings, events and Teams Premium themselves; *Drafting &amp; Analyzing
+Business Content*, for Copilot in Outlook and checking a draft; *Copilot Memory &amp; Chat History*, for workspaces and
+the chat a page comes from; *Copilot Grounding*, for what Copilot can read; *Microsoft 365 Copilot Settings*, for the
+admin's side; *Retention, Litigation Hold &amp; Archiving*, for how long what a meeting leaves is kept; and *Sensitivity
+Labels &amp; DLP*, for the labels that stop an export or Share to email. The AB-730 path grows from 19 steps to 20, the
+topic after *Drafting &amp; Analyzing Business Content*. Its blurb says the third gap is filled, as a topic, and names
+its subjects; the fourth stands as named.
+
+**The queue.** AB-730's fourth and last gap: Copilot Cowork as its user sees it, how it carries out multi-step tasks,
+its skills, the choice between prebuilt and custom skills, delegating work to it, reviewing its plan, progress and
+results, and its known limitations, read in the module *Get more done with Copilot Cowork* and on Microsoft Learn and
+Microsoft Support first, with the second reading before the splice again and every sentence's anchor in its own topic.
+The page budget comes with it: the 92,203 bytes left hold one topic like this one and not two, so the fourth gap is
+written to fit what is left. `tools/page_budget.py` prices the next stop, 16.0 MB, and says raising it is a decision
+rather than a re-derivation; the move to 12.0 MB was the owner's, and this one is too. This file is 5,746 lines after
+this record.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -5589,5 +5699,48 @@ fit, and raising the ceiling again is the owner's call.
 word screen: 2 reworded around, 5 on the final draft, 3 recorded wide; draft screen: 42 answered, 109 by one, 3 narrowed, 2 widened, 0 lost; census: 155 moved, 109 by one
 second reading before the splice: every card changed, 1 claim out, a verdict and 4 anchors in
 "the Work IQ button" and "turn off Work IQ" took two queries from 6 cards to 1
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the two-hundred-and-fourth wave, and a source that sat in another topic
+
+§208's queue: AB-730's third gap. *Content ideas* §209 is the table.
+
+### Read first
+
+AB-730's study guide again, from the copy fetched on December 9, for the gap's five bullets; then the gap's module in
+Learn's catalog, *Manage meetings and collaboration using Microsoft Copilot*, two units of a second, *Make your meetings
+more productive with AI*, and twenty-two pages fetched before the census queries were written: thirteen Microsoft
+Support articles, on Facilitator, catching up, recaps with and without transcription, Copilot without transcribing,
+meeting notes, live transcripts, Copilot in Outlook and Copilot Pages; two Learn admin pages, on AI in Teams and on
+intelligent recap without saved transcripts; and seven training units. Two more Learn pages came after the splice, for
+one sentence. Eighteen pages are cited.
+
+### The order, kept
+
+The forty-five queries were written before the draft, from the gap's five bullets and the pages' words, and measured a
+site without the topic, 0 of 45: twenty-three zeros and twenty-two that found other cards. The draft was scanned for the
+words earlier waves had to take out and for every query's own words, screened by the word screen and the draft screen,
+and read sentence by sentence beside its sources before the splice, where the last wave put that step too. The draft
+screen moved three older queries the wrong way, and the words behind them came out before the splice; the census after
+the build found all three where they were.
+
+### What the gates found
+
+The linter passed the splice, and the acronym pass expanded *AI* and *PDF* where each first appears, both reading as
+meant. `check_renames.py` found no unexplained use of a renamed product. Writing the record found one sentence whose
+source sat in another topic: the Meet app *since renamed Events*, anchored in *Teams Meetings &amp; Events* to *Plan for
+Teams events* and here only to a training unit that says *Meet*. The page was fetched again and read, and an anchor went
+in beside the sentence; the rebuild cost 311 bytes, and the plan check after it found the census's six numbers
+unchanged. The topic, its links and its path step cost the page 55,046 bytes, so the 0.088 MiB left holds one topic like
+it and not two, and the page budget's estimate fell from ~20 to ~13: AB-730's last gap fits, and raising the ceiling
+again is the owner's call.
+
+```
+2 commits · 1 topic, 9 cards · 36 anchors, 3 spans · AB-730 path 19 -> 20 steps, 3 of 4 gaps filled
+45 census queries, 0 of 45 -> 45 of 45 · census 2,398 of 2,420, 0 unexplained · dated claims 2,188 -> 2,227 · topics 1,716 -> 1,717
+word screen: 13 on the first draft, 8 on the final, 3 recorded wide; draft screen: 45 answered, 122 by one, 1 narrowed, 1 widened, 2 crossed 60, 0 lost; census: 165 moved, 119 by one
+second reading before the splice: 6 of 9 cards changed; after it, one anchor for a rename it had passed
+"do while loop" at exactly 60, through "while" and the Loop page's name
 48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
