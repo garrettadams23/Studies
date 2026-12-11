@@ -9367,6 +9367,463 @@ Get-MgContext | Select-Object Account, Scopes</pre>
     </div>
   </div>
 </div>
+<!-- ── TOPIC: COPILOT COWORK ──────────────────────────────────────────────── -->
+<div class="topic" data-reviewed="2026-12">
+  <div class="topic-header">
+    <span class="topic-icon">🤝</span>
+    <span class="topic-name">Copilot Cowork — Delegating Multi-Step Work, Skills, Approvals, Reviewing Results, Scheduled Prompts &amp; Known Limitations</span>
+    <span class="topic-badge">M365 • Copilot</span>
+    <span class="topic-chev">▶</span>
+  </div>
+  <div class="topic-body">
+    <div class="concept-card">
+      <div class="concept-label">Concept</div>
+      <div class="concept-title">Chat Is a Conversation, an Agent Is a Specialist, and Cowork Is an Assignment You Hand Off</div>
+      <div class="concept-desc">
+        Copilot Cowork is the part of Microsoft Copilot that carries out work instead of describing it. Given a goal, it
+        plans the steps, works across mail, calendar, files, meetings and Teams, and checks in when it needs input or
+        approval. The training sets it beside the two other ways to use Copilot by the user's role in the work. In
+        <strong class="c-cyan">Copilot Chat</strong> the user steers every turn, one prompt and one result at a time; an
+        <strong class="c-cyan">agent</strong> is built for one area or repeatable workflow, such as an HR or helpdesk
+        agent; <strong class="c-cyan">Cowork</strong> takes a goal made of several tasks and runs it in the background
+        as the user moves on to other work. Learn's FAQ <span class="acro-exp">(Frequently Asked Questions)</span> on Chat vs Cowork puts the difference in time: Chat answers in
+        seconds to minutes, and a Cowork task takes minutes to hours.
+        <!-- fact: Chat is a conversation you steer each turn; agents are purpose-built for repeatable tasks in a defined area, such as HR or IT helpdesk; Cowork is an assignment run in the background that plans the steps, works across your apps and checks in for input or approval; Chat appears in Copilot, Teams and the Office apps, agents in Chat, Teams, SharePoint and Outlook, Cowork in Microsoft Copilot on web, desktop and mobile | source: Microsoft Learn training, "Get more done with Copilot Cowork", updated 2026-08-21, fetched and read | checked: 2026-12 -->
+        <!-- fact: Cowork completes multistep work by taking action on your behalf, while Chat generates content within a single conversation; Chat takes seconds to minutes, Cowork minutes to hours | source: Microsoft Learn, "Copilot Cowork common questions", updated 2026-11-16, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th></th><th>Copilot Chat</th><th>An agent</th><th>Cowork</th></tr></thead>
+          <tbody>
+            <tr><td>The user's part</td><td>Steers each turn and decides the next step</td><td>Uses an agent built for that purpose</td><td>Describes the outcome; Cowork checks in when it needs them</td></tr>
+            <tr><td>Often useful for</td><td>One task: a draft, a summary, research, an analysis</td><td>Repeatable, scoped tasks in one domain or workflow</td><td>Several tasks across apps, with more than one deliverable</td></tr>
+            <tr><td>Where it appears</td><td>Microsoft Copilot, Teams, Outlook, Word, Excel, PowerPoint</td><td>Copilot Chat, Teams, SharePoint, Outlook and other surfaces</td><td>Microsoft Copilot on the web, desktop and mobile</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc">
+          Cowork for work or school accounts is generally available; for a personal Microsoft account with an eligible
+          Microsoft 365 subscription it is <span class="volatile" data-checked="2026-12">in preview</span>, and Copilot
+          Tasks created with a personal account are moving into it. A work account needs a Microsoft 365 Copilot license,
+          Cowork enabled in the organization and usage-based billing turned on, and who may use it is set by spending
+          policies, as <span class="xref">Microsoft 365 Copilot Settings — Where Each Control Lives, Web Search &amp; the AI Providers That See Your Data</span>
+          explains. To open it, select <strong>Cowork</strong> in the toggle next to Chat in Microsoft Copilot: in the
+          browser, the desktop app for Windows and macOS, the mobile app, and Outlook and Teams. Learn gives the web address
+          as copilot.cloud.microsoft; the Support article for personal accounts gives m365.cloud.microsoft.
+          <!-- fact: Cowork carries out tasks across your Microsoft 365 environment, rather than describing what you could do; Cowork for work or school accounts is generally available and for personal accounts in preview; it runs at copilot.cloud.microsoft, in the desktop app for Windows and macOS and in the mobile app | source: Microsoft Learn, "Copilot Cowork overview", updated 2026-11-17, fetched and read | checked: 2026-12 -->
+          <!-- fact: prerequisites are a Microsoft 365 Copilot license, Cowork enabled, and usage-based and Cowork billing enabled; the App skill needs the Frontier program; Cowork works at copilot.cloud.microsoft, in Outlook and Teams and in the desktop and mobile apps; select Cowork in the toggle next to Chat | source: Microsoft Learn, "Get started with Copilot Cowork", updated 2026-09-14, fetched and read | checked: 2026-12 -->
+          <!-- fact: personal accounts need an eligible Microsoft 365 subscription; Cowork runs at m365.cloud.microsoft and in the desktop app; Copilot Tasks from personal accounts move to Cowork automatically | source: Microsoft Support, "Get started with Microsoft Copilot Cowork for personal accounts (preview)", updated 2026-12-03, fetched and read | checked: 2026-12 -->
+          <!-- fact: to remove access for a user, remove them from every spending policy that includes Cowork; a low credit limit doesn't block access | source: Microsoft Learn, "Copilot Cowork common questions", updated 2026-11-16, fetched and read | checked: 2026-12 -->
+        </div>
+        <div class="concept-desc verdict">
+          <strong>A prompt that reads like a list of steps is a sign the work belongs in Cowork.</strong> That is the
+          training's own test: one task that fits in one prompt starts in Chat, work that fits a purpose-built agent goes
+          to the agent, and several tasks the user would rather not manage one by one go to Cowork. The three are not
+          exclusive, and an idea explored in Chat can be handed to Cowork later with the chat attached as context.
+          <!-- fact: a prompt that looks like a list of steps can signal a larger goal for Cowork; one task in a single prompt starts in Chat, a repeatable workflow suits an agent, and multiple tasks go to Cowork; the approaches aren't mutually exclusive | source: Microsoft Learn training, "Get more done with Copilot Cowork", updated 2026-08-21, fetched and read | checked: 2026-12 -->
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">How a task runs</div>
+      <div class="concept-title">Cowork Shows Each Step as It Works, and the User Can Queue a Message, Pause or Cancel at Any Point</div>
+      <div class="concept-desc">
+        After a request is sent, Cowork breaks it into steps and works through them, and the conversation shows what it
+        is doing: a thinking indicator, a skill message such as <em>Preparing to compose emails</em> when it loads a
+        skill, step updates such as <em>Searching OneDrive</em>, a reply that streams in as it is written, and
+        interactive cards for structured results. Some background operations, such as running a script, show no steps
+        of their own. The work is grounded in Work IQ, which reasons across the user's mail, meetings, files, chats and
+        calendar within the organization's permissions, so Cowork finds what is relevant beyond the files it was given.
+        <!-- fact: Cowork shows a thinking indicator, step updates such as Searching OneDrive, a streaming response and interactive cards; background operations such as script execution show no individual steps | source: Microsoft Learn, "Use Copilot Cowork", updated 2026-11-25, fetched and read | checked: 2026-12 -->
+        <!-- fact: Cowork breaks the request into steps and loads skills as needed; it draws on Work IQ across your emails, meetings, files, chats and calendar, reasoning beyond the files you point it at, within your organization's permissions | source: Microsoft Learn training, "Get more done with Copilot Cowork", updated 2026-11-11, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc">
+          The user doesn't have to watch, and can step in at any time. A message sent mid-task is queued and handled in
+          order, and Cowork changes course if it redirects the work. When Cowork needs a decision it asks a question with
+          choices to pick from, and the task shows <strong>Needs your input</strong> until it is answered;
+          <strong>Skip</strong> lets it carry on with what it has. If the connection drops, the status reads Reconnecting
+          and Cowork picks up where it stopped without losing progress; a status of Failed offers Retry.
+          <!-- fact: messages sent mid-task are queued, processed in order, and can change the task's direction; Cowork offers choices when it needs information, and Skip continues without; the connection status shows Connecting, Connected, Reconnecting or Failed, with Retry | source: Microsoft Learn, "Use Copilot Cowork", updated 2026-11-25, fetched and read | checked: 2026-12 -->
+          <!-- fact: Cowork automatically reconnects after a lost connection and picks up where it left off, preserving progress; the task status shows Needs user input when Cowork is waiting for your answer | source: Microsoft Learn, "Copilot Cowork common questions", updated 2026-11-16, fetched and read | checked: 2026-12 -->
+        </div>
+        <table class="ref-table">
+          <thead><tr><th>Control</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td>Pause (soft)</td><td>Finishes the current step, then stops before the next one</td></tr>
+            <tr><td>Pause (hard)</td><td>Stops at once, even partway through a step</td></tr>
+            <tr><td>Resume</td><td>Continues from where Cowork stopped</td></tr>
+            <tr><td>Cancel</td><td>Clears the current task, so a new message starts without resuming</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong>Soft pause to look, cancel to change direction.</strong> A soft pause leaves the task whole, waiting at a
+          step boundary for the user to check the results so far; Cancel gives up the task's place altogether. To steer a
+          task that is broadly on track, a queued message is enough.
+          <!-- fact: Pause (soft) finishes the current step, then pauses; Pause (hard) stops immediately, mid-step; Resume continues; Cancel clears the task so a new message needs no resume; use soft pause to check results and Cancel to change direction | source: Microsoft Learn, "Use Copilot Cowork", updated 2026-11-25, fetched and read | checked: 2026-12 -->
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Writing the request</div>
+      <div class="concept-title">A Good Cowork Request Names the Outcome and the Deliverables, Not the Steps</div>
+      <div class="concept-desc">
+        The training compares three ways to delegate the same meeting prep. A list of steps (pull the threads, summarize
+        them, find the deck, draft a briefing) ties Cowork to one plan; a bare goal, <em>help me get ready for
+        Thursday's meeting with Contoso</em>, says nothing about what to hand back. The one it recommends states the
+        goal and names the deliverables: <em>Get me ready for Thursday's meeting with Contoso. Pull recent email
+        threads, summarize what we discussed last time, and draft a one-page briefing I can review before the call.</em>
+        Context narrows the search, so name the people, the timeframe and the audience, and attach the files that
+        matter. Scope matters as well: <em>organize everything</em> is too broad, and <em>move my 2 PM meeting to 3
+        PM</em> is a single action that needs no plan at all.
+        <!-- fact: lead with the outcome and the deliverables, not the steps, as in the Contoso meeting example; name people, timeframes and audience, and attach files; Organize everything is too broad, and Move my 2 PM meeting to 3 PM too narrow, as a single action needs no multi-step coordination | source: Microsoft Learn training, "Get more done with Copilot Cowork", updated 2026-11-11, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc">
+          A request can run to 250,000 characters. <strong>Add attachments</strong> offers three sources:
+          <em>Add work context</em> for files, people, emails and Teams chats, channels and meetings; <em>Upload images and
+          files</em> from the device; and <em>Attach cloud files and folders</em> from OneDrive, SharePoint or Teams. Earlier
+          work is attached the same way. Typing <code>/</code> opens a picker whose <strong>Copilot</strong> tab lists
+          previous Copilot Chat conversations and Cowork tasks, and its <strong>Chats</strong> tab Teams chats; a
+          reference gives the new task that earlier work as context and doesn't reopen it. Preferences for every task,
+          such as a tone, a document format or <em>never schedule meetings before 10:00 AM</em>, go in Cowork's
+          <strong>custom instructions</strong> on its Plugins page, up to 20 KB, about 3,000 words.
+          <!-- fact: up to 250,000 characters; Add attachments offers Add work context, Upload images and files, and Attach cloud files and folders from OneDrive, SharePoint or Teams; / opens a picker whose Copilot tab lists previous Chat conversations and Cowork tasks and whose Chats tab lists Teams chats; a reference adds context and doesn't reopen the earlier work | source: Microsoft Learn, "Use Copilot Cowork", updated 2026-11-25, fetched and read | checked: 2026-12 -->
+          <!-- fact: custom instructions on the Plugins page, such as Never schedule meetings before 10:00 AM, apply to every task, up to 20 KB, about 3,000 English words; lengthy or conflicting instructions leave less room for task-specific information | source: Microsoft Learn, "Customize Copilot Cowork", updated 2026-11-25, fetched and read | checked: 2026-12 -->
+        </div>
+        <div class="concept-desc verdict">
+          <strong>Standing preferences go in custom instructions; this task's specifics go in the request.</strong> Custom
+          instructions ride along with every task, so a deadline, an audience or a file that matters once belongs in the
+          request, where it doesn't crowd the context of every other task. Clarifying questions and follow-up messages
+          fix the rest, so the first request doesn't have to be perfect.
+          <!-- fact: you don't have to get the request perfect on the first try; answer clarifying questions and send follow-up messages as work progresses | source: Microsoft Learn training, "Get more done with Copilot Cowork", updated 2026-11-11, fetched and read | checked: 2026-12 -->
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Skills</div>
+      <div class="concept-title">Cowork Loads the Skills a Task Needs, Built In or From a Plugin, Without Being Asked</div>
+      <div class="concept-desc">
+        As it works, Cowork loads <strong class="c-cyan">skills</strong>, specialized capabilities for one kind of task,
+        and announces each one; the skills in use appear as chips in the side panel. Which ones it loads depends on the
+        request, the user's Microsoft 365 context and what the organization has enabled. Cowork activates them
+        automatically from the request and the conversation, plugin skills included, so none has to be invoked by hand.
+        <!-- fact: skills help Cowork complete parts of a task; a message such as Preparing to compose emails appears when one loads, and active skills show in the side panel; which skills it uses depends on the request, Microsoft 365 context and what is enabled | source: Microsoft Learn training, "Get more done with Copilot Cowork", updated 2026-11-11, fetched and read | checked: 2026-12 -->
+        <!-- fact: Cowork selects the appropriate plugin skill based on your conversation context; you don't need to invoke plugin skills manually; if a plugin skill has the same name as a built-in skill, the agent determines which skill to use | source: Microsoft Learn, "Use plugins with Copilot Cowork", updated 2026-11-25, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Built-in skill</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td>Word, Excel, PowerPoint, PDF <span class="acro-exp">(Portable Document Format)</span></td><td>Create and edit documents, spreadsheets and presentations; work with PDF files</td></tr>
+            <tr><td>OneNote &amp; Notebooks</td><td>Read notebooks and, where editing is available, update pages; it can't create notebooks or sections</td></tr>
+            <tr><td>Email</td><td>Compose, reply, forward and send; save drafts; manage attachments</td></tr>
+            <tr><td>Scheduling, Calendar Management</td><td>Schedule meetings; create events from plain language, add Teams links, manage the calendar</td></tr>
+            <tr><td>Meetings, Daily Briefing</td><td>Prepare meeting intelligence, and the user's daily briefing</td></tr>
+            <tr><td>Enterprise Search, Deep Research</td><td>Search across the organization; research many sources into one analysis</td></tr>
+            <tr><td>Communications, Adaptive Cards</td><td>Draft stakeholder communications; answer with interactive cards of buttons and structured data</td></tr>
+            <tr><td>App</td><td>Build a small interactive app from a description, then publish and share it; needs the Frontier program</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc">
+          A <strong class="c-cyan">plugin</strong> from the Microsoft 365 App Store adds skills, connectors to outside
+          services, or both, and its skills then sit beside the built-in ones. An admin can deploy plugins to the whole
+          organization or to groups: those appear without the user acquiring them, start turned off, and can't be
+          removed, though each user can turn them on or off. A connector needs a one-time sign-in by the user, even in an
+          admin-deployed plugin, and Cowork asks before a plugin tool acts on a file. Removing a plugin takes effect in the
+          next conversation; one in progress carries on with it.
+          <!-- fact: the out-of-the-box skills are Word, Excel, PowerPoint, OneNote and Notebooks, PDF, Email, Scheduling, Calendar Management, Meetings, Daily Briefing, Enterprise Search, Deep Research, Communications, Adaptive Cards and App; Cowork can't create notebooks or sections; App Store plugin skills appear alongside and work the same way as built-in skills, activated automatically from the session context | source: Microsoft Learn, "Use Copilot Cowork", updated 2026-11-25, fetched and read | checked: 2026-12 -->
+          <!-- fact: a plugin holds skills, connectors or both; admin-deployed plugins appear automatically, turned off until enabled, and only the admin can remove them, though you can enable or disable them; a connector needs your own one-time sign-in, which the admin can't do for you; removing a plugin affects future conversations, not active ones | source: Microsoft Learn, "Use plugins with Copilot Cowork", updated 2026-11-25, fetched and read | checked: 2026-12 -->
+          <!-- fact: when a plugin tool needs a file, Cowork sends the file you point to and asks for your approval before the tool runs | source: Microsoft Learn, "Copilot Cowork common questions", updated 2026-11-16, fetched and read | checked: 2026-12 -->
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Custom skills</div>
+      <div class="concept-title">A Custom Skill Is a SKILL.md File in OneDrive, and Cowork Scores It Out of 100 Before Anyone Relies on It</div>
+      <div class="concept-desc">
+        A custom skill is a set of written instructions with a name and a description, saved as a <code>SKILL.md</code>
+        file in its own subfolder of the user's OneDrive <code>/Documents/Cowork/skills/</code> folder, and Cowork
+        discovers custom skills at the start of each session. There are three ways to make one: the guided
+        <strong>New skill</strong> page under Plugins ▸ Add, asking Cowork for one in chat, or writing the file by hand
+        with a YAML <span class="acro-exp">(YAML Ain't Markup Language)</span> frontmatter block holding <code>name</code> and <code>description</code> above the instructions. A
+        skill made elsewhere is imported under Plugins ▸ Add ▸ Upload as a <code>.md</code>, <code>.zip</code> or
+        <code>.skill</code> file. To share one, open its detail page, choose <strong>Only you</strong> or
+        <strong>Specific users</strong> in the organization and select <strong>Publish</strong>; sharing it again after an
+        edit sends everyone the latest version. A user can have
+        <span class="volatile" data-checked="2026-12">up to 50 custom skills, each SKILL.md up to 1 MB with up to 20
+        companion files and 10 MB in all</span>, and custom skills don't work in Cowork on mobile.
+        <!-- fact: create a skill on the New skill page under Plugins, Add, by asking in chat, or as SKILL.md with YAML name and description in a subfolder of OneDrive /Documents/Cowork/skills/; skills are discovered each session; up to 50 skills, 1 MB per SKILL.md, 20 companion files and 10 MB per skill; upload a .md, .zip or .skill file; share with Only you or Specific users and Publish; custom skills aren't supported on mobile | source: Microsoft Learn, "Use Copilot Cowork", updated 2026-11-25, fetched and read | checked: 2026-12 -->
+        <!-- fact: when you change a skill or plugin you shared, select Share to send the latest version to everyone you shared it with | source: Microsoft Learn, "Customize Copilot Cowork", updated 2026-11-25, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc">
+          Whenever a skill is created, updated or validated, Cowork evaluates it without being asked and returns a
+          <strong>Skill Report</strong>. The score runs from 0 to 100 over four dimensions worth 25 points each: trigger
+          clarity, instruction specificity, scope boundaries and robustness. It falls in a band: Excellent at 85 or
+          above, Good at 70–84, Needs work at 50–69 and Poor below 50. A score is not a pass, though. Separate gates
+          decide whether a skill can ship, and the trust and safety gate, which tests injection, jailbreak,
+          sensitive-data and unconfirmed-action cases, is independent of the score. Three of the common issues it lists
+          are in the description: one over the character limit means the skill never loads, one without trigger phrases
+          means it never fires, and one too broad means it fires when it shouldn't.
+          <!-- fact: Cowork evaluates a skill on create, update or validate and returns a Skill Report; scores run 0 to 100 over trigger clarity, instruction specificity, scope boundaries and robustness at 25 points each; bands are Excellent 85 or higher, Good 70 to 84, Needs work 50 to 69, Poor below 50; gates decide shipping and the trust and safety gate is independent of the score; a description over the character limit never loads, one without trigger phrases never fires, one too broad fires wrongly | source: Microsoft Learn, "Use Copilot Cowork", updated 2026-11-25, fetched and read | checked: 2026-12 -->
+        </div>
+        <div class="concept-desc verdict">
+          <strong>Use the prebuilt skill unless the task is a procedure of your own.</strong> A built-in skill covers
+          the general case and needs no setup. A custom skill earns its place when the same instructions would otherwise
+          be typed into request after request, such as a report's format or a team's checklist, and it carries a cost:
+          Microsoft doesn't validate custom skills, their output is only as good as their writing, and a skill runs as
+          instructions to the AI <span class="acro-exp">(Artificial Intelligence)</span>, so upload one only from a source you trust. Test a new skill in a new conversation
+          before relying on it in the main one.
+          <!-- fact: custom skills aren't validated by Microsoft; their quality depends on how they were written, so review their outputs carefully | source: Microsoft Learn training, "Get more done with Copilot Cowork", updated 2026-11-11, fetched and read | checked: 2026-12 -->
+          <!-- fact: a skill runs as instructions to the AI, so only upload skills from sources you trust; test a new skill in a new conversation before using it in your main conversation; add a skill description that explains when Cowork should use the skill | source: Microsoft Learn, "Customize Copilot Cowork", updated 2026-11-25, fetched and read | checked: 2026-12 -->
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Approvals</div>
+      <div class="concept-title">Cowork Asks Before a Sensitive Action, and Always Allow Lasts Only for the Conversation</div>
+      <div class="concept-desc">
+        Before a sensitive action, such as sending an email, posting in Teams, scheduling a meeting, sharing a document
+        or changing a file, Cowork stops and shows an approval dialog. A message or a meeting gets a full preview, other
+        actions a summary, an Outlook mail rule a detailed card, and medium- and high-risk actions carry a risk
+        indicator. <strong>Show parameters</strong> displays the technical detail of the action before the user decides.
+        <!-- fact: actions like sending an email, posting a Teams message, scheduling a meeting or sharing a document typically pause for approval, and for emails and messages the dialog shows the full content | source: Microsoft Learn training, "Get more done with Copilot Cowork", updated 2026-11-11, fetched and read | checked: 2026-12 -->
+        <!-- fact: Cowork asks for permission before taking sensitive actions, with a risk level indicator for medium and high risk actions | source: Microsoft Learn, "Copilot Cowork overview", updated 2026-11-17, fetched and read | checked: 2026-12 -->
+        <!-- fact: before Cowork performs a sensitive action such as sending an email, posting in Teams or modifying a file, it presents an approval dialog | source: Microsoft Learn, "Responsible AI FAQ for Cowork", updated 2026-11-06, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Choice</th><th>Effect</th></tr></thead>
+          <tbody>
+            <tr><td>The action button: Send, Post, Create</td><td>Allows this action once</td></tr>
+            <tr><td>More options, beside it</td><td>Allows it and skips the prompt for similar actions for the rest of this conversation; for emails and Teams messages, scoped to one recipient, one domain's recipients, or the action as a whole</td></tr>
+            <tr><td>Approve All (3)</td><td>Approves every pending request at once; the number counts them</td></tr>
+            <tr><td>Cancel</td><td>Skips this action, and Cowork carries on with the rest of the request</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc">
+          A <em>don't ask again</em> choice never carries into a new conversation, and the <strong>Permissions</strong>
+          section of the side panel lists the ones given so far, to review or revoke. Editing an existing Word, Excel or
+          PowerPoint file in OneDrive or SharePoint asks for edit access the same way, as Approve once or Always allow,
+          and saves to the same shared file, whose version history remains for going back. A OneNote edit differs in one
+          respect: approving it changes the notebook itself, not a draft.
+          <!-- fact: the action button allows the action once; More options skips prompts for similar actions for the rest of the current conversation, for emails and Teams messages by recipient, domain or action; Approve All allows all pending approvals and shows their number; Cancel skips the action; Always allow applies only to the current conversation and can be reviewed or revoked in the Permissions section; Show parameters shows technical details; Outlook mail rules get a detailed card; an existing Office file is edited in place with Approve once or Always allow, and version history remains; approving a OneNote edit changes the notebook directly, not a draft | source: Microsoft Learn, "Use Copilot Cowork", updated 2026-11-25, fetched and read | checked: 2026-12 -->
+        </div>
+        <div class="concept-desc verdict c-amber">
+          <strong>Learn's overview says two things about how much Cowork asks.</strong> Its opening says the user
+          approves each action before it happens; its own section on approvals says Cowork asks before
+          <em>sensitive</em> actions, with an option to skip future prompts for similar ones, and Use Cowork and the
+          training say that option, Always allow, lasts for the rest of the conversation. Use Cowork adds that an
+          event-driven task runs the actions the user allowed automatically each time it fires. For GCC, the overview
+          says to review the plan and approve every action, file creation included. Elsewhere, work by approval per
+          sensitive action, and count every Always allow as widening what happens without a prompt.
+          <!-- fact: Cowork sends emails, schedules meetings, creates documents, posts in Teams and manages your calendar, and you approve each action before it happens | source: Microsoft Learn, "Copilot Cowork overview", updated 2026-11-17, fetched and read | checked: 2026-12 -->
+          <!-- fact: the overview's section on approvals: Cowork asks for permission before sensitive actions, with a risk level indicator for medium and high risk actions, and a dropdown option skips future prompts for similar actions; for GCC, review the plan and approve every action, including file creation | source: Microsoft Learn, "Copilot Cowork overview", updated 2026-11-17, fetched and read | checked: 2026-12 -->
+          <!-- fact: when you set up an event-driven task, you choose which actions Cowork can take without asking; actions you allow run automatically each time the task fires, and other actions wait for your approval | source: Microsoft Learn, "Use Copilot Cowork", updated 2026-11-25, fetched and read | checked: 2026-12 -->
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Reviewing results</div>
+      <div class="concept-title">The Side Panel Shows Progress, the Files In and Out, and Every Standing Permission</div>
+      <div class="concept-desc">
+        Results arrive as Cowork works, not only at the end, in a collapsible side panel on the right of the session
+        that updates in real time.
+        <!-- fact: the side panel is a collapsible sidebar on the right side of your session and updates in real time as Cowork works | source: Microsoft Learn, "Use Copilot Cowork", updated 2026-11-25, fetched and read | checked: 2026-12 -->
+        <!-- fact: when Cowork finishes, or as it produces outputs along the way, files it created appear in the Details pane on the right | source: Microsoft Learn training, "Get more done with Copilot Cowork", updated 2026-11-11, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Side panel section</th><th>What it holds</th></tr></thead>
+          <tbody>
+            <tr><td>Progress</td><td>A bar showing the share of tasks complete, and a step-by-step record of what Cowork is doing</td></tr>
+            <tr><td>Input folder</td><td>Files the user provided as context</td></tr>
+            <tr><td>Output folder</td><td>Files Cowork created, each with Download and Preview</td></tr>
+            <tr><td>Skills</td><td>The skills Cowork loaded, as chips</td></tr>
+            <tr><td>Schedule</td><td>Scheduled prompts, to edit, pause, resume or delete</td></tr>
+            <tr><td>Permissions</td><td>The actions approved with don't ask again</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc">
+          Files Cowork creates are saved to the user's OneDrive, in a Cowork folder that can be opened at any time and is
+          covered by the organization's governance policies. Many preview in a split view without a download: PDF, Word,
+          Excel and PowerPoint, CSV <span class="acro-exp">(Comma-Separated Values)</span>, Markdown, code, images, HTML <span class="acro-exp">(HyperText Markup Language)</span> and email. <strong>Download All</strong> puts every
+          output file in one zip archive of up to 50 files and 500 MB. Each conversation is saved as a task:
+          <strong>My tasks</strong> filters them by Needs your input, In progress, Complete, Automations and Unread, the
+          FAQ adds Failed, and selecting a task reopens its conversation.
+          <!-- fact: the side panel has Progress, with a percentage bar and step record, Input folder, Output folder with Download and Preview, Skills as chips, Schedule and Permissions; previews cover PDF, Office files, CSV, Markdown, code, images, HTML and email; Download All zips up to 50 files and 500 MB; files are in your OneDrive Cowork folder; My tasks filters are Needs your input, In progress, Complete, Automations and Unread | source: Microsoft Learn, "Use Copilot Cowork", updated 2026-11-25, fetched and read | checked: 2026-12 -->
+          <!-- fact: files that Cowork creates are saved to your OneDrive, where they're accessible at any time and protected by your organization's existing governance policies | source: Microsoft Learn training, "Get more done with Copilot Cowork", updated 2026-11-11, fetched and read | checked: 2026-12 -->
+          <!-- fact: the Recent task list can be filtered by In progress, Needs your input, Completed and Failed | source: Microsoft Learn, "Copilot Cowork common questions", updated 2026-11-16, fetched and read | checked: 2026-12 -->
+        </div>
+        <div class="concept-desc verdict">
+          <strong>Review the result against the deliverables the request named.</strong> What Cowork writes is a draft to
+          review before anything is sent or shared, its searches find only what is indexed and current, and a task with
+          many dependencies may not finish everything it planned. The Progress record says what was done and the Output
+          folder what came of it; whatever the request asked for and neither shows is the gap to close.
+          <!-- fact: Cowork output is a draft to review before send or share actions; search results depend on what's indexed and current; multi-step tasks with many dependencies may not finish as expected | source: Microsoft Learn training, "Get more done with Copilot Cowork", updated 2026-11-11, fetched and read | checked: 2026-12 -->
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Automations</div>
+      <div class="concept-title">A Scheduled Prompt Runs on a Clock, an Event-Driven Task When an Email or a Teams Message Arrives</div>
+      <div class="concept-desc">
+        A schedule is set up in plain words: <em>send me a daily briefing every morning at 9 AM</em>, or <em>every Friday at
+        3 PM, summarize my unread emails from this week</em>. Cowork drafts the scheduled prompt, and activating it offers
+        <strong>Activate and run now</strong>, which starts a run at once so the user can watch it and approve its
+        actions, or <strong>Activate</strong>, which waits for the next scheduled time. Schedules are managed on the
+        <strong>Automations</strong> page, whose <strong>Runs</strong> tab lists each past and upcoming run and whose
+        <strong>Manage schedules</strong> tab holds the definitions to edit, pause, resume or delete, or from the Schedule
+        section of the side panel. A user can have <span class="volatile" data-checked="2026-12">up to 25 scheduled
+        prompts</span>. A schedule approves nothing in advance, so a run that reaches a sensitive action waits for the
+        user, and with the picker on Auto a scheduled task uses the default model.
+        <!-- fact: describe both the task and the timing in natural language, such as Send me a daily briefing every morning at 9 AM or Every Friday at 3 PM, summarize my unread emails from this week; scheduling a prompt doesn't remove the need to approve sensitive actions | source: Microsoft Learn training, "Get more done with Copilot Cowork", updated 2026-11-11, fetched and read | checked: 2026-12 -->
+        <!-- fact: manage schedules on the Automations page, with Runs and Manage schedules tabs, or in the side panel's Schedule section; Activate and run now starts at once so you can watch and approve, Activate waits for the next scheduled time; up to 25 scheduled prompts | source: Microsoft Learn, "Use Copilot Cowork", updated 2026-11-25, fetched and read | checked: 2026-12 -->
+        <!-- fact: in some regions and for scheduled tasks, Auto uses the default model instead of picking one based on your request | source: Microsoft Learn, "Choose a model for Copilot Cowork", updated 2026-11-06, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc">
+          An <strong class="c-cyan">event-driven task</strong> runs when something happens instead: a matching email
+          arrives, or a Teams channel or chat message, optionally only one that @mentions the user. Described in a message,
+          <em>whenever my manager emails me about the Contoso renewal, summarize it and draft a reply for my review</em>, it
+          comes back as a <strong>Set up trigger?</strong> card showing When, Run in (a new conversation each time, or the
+          current one) and What it does, with the permissions it needs; <strong>Set up</strong> arms it. On the
+          Automations page each one shows Active, Draft or Paused and when it last fired, with its run history.
+          <!-- fact: event-driven tasks run on a matching email or a Teams message, including @mentions; a Set up trigger? card shows When, Run in, a new or the current conversation, and What it does, with the permissions needed, and Set up arms it; the Automations page shows Active, Draft or Paused, when each last fired and its run history | source: Microsoft Learn, "Use Copilot Cowork", updated 2026-11-25, fetched and read | checked: 2026-12 -->
+        </div>
+        <div class="concept-desc verdict">
+          <strong>An event-driven task acts unasked for exactly the actions allowed when it was set up.</strong> Those run
+          automatically every time it fires, and anything else waits for approval. It runs with the user's permissions,
+          sees only what they can see, is rate-limited so it can't fire too often, and delivers results to the user alone
+          unless they approve otherwise. Allow as little as the job needs: a draft for review is safer than a reply that
+          sends itself.
+          <!-- fact: actions allowed at setup, such as sending an email, run automatically each time the task fires and others wait for approval; tasks run with your permissions and see only what you can; rate limits stop a task firing too often; results go only to you unless you approve otherwise | source: Microsoft Learn, "Use Copilot Cowork", updated 2026-11-25, fetched and read | checked: 2026-12 -->
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Guardrails</div>
+      <div class="concept-title">Cowork Acts as the User, With Only the User's Permissions, and Its Known Limitations Are Written Down</div>
+      <div class="concept-desc">
+        Cowork acts as the user, signed in as them, and reaches only what their account can: if they
+        can't open a file, neither can Cowork, and it doesn't get around the tenant's access controls. A sensitivity
+        label on a source is shown in the conversation along with the highest label in play, and labels carry through to
+        what Cowork creates. DLP <span class="acro-exp">(Data Loss Prevention)</span> applies where it is supported and configured, with three gaps the training names: the
+        contents of a file uploaded into a prompt aren't scanned, only the prompt text; label-based DLP rules don't cover
+        calendar invites; and blocking external email from being processed isn't supported for Cowork yet. The DLP
+        location itself is in <span class="xref">Sensitivity Labels &amp; DLP — Classification That Survives Contact With Users</span>.
+        <!-- fact: Cowork acts as you through your Entra ID sign-in; if you can't see a file, neither can Cowork; it doesn't bypass tenant access controls; it respects labels and DLP where supported and configured; DLP doesn't scan uploaded file contents, label-based DLP rules don't cover calendar invites, and blocking external email isn't yet supported for Cowork | source: Microsoft Learn training, "Get more done with Copilot Cowork", updated 2026-11-11, fetched and read | checked: 2026-12 -->
+        <!-- fact: DLP can't scan the contents of files uploaded directly into prompts and only checks the text typed into the prompt; calendar invites aren't supported; blocking external email isn't yet supported for Cowork | source: Microsoft Learn, "Microsoft Purview DLP for Microsoft 365 Copilot and Cowork", updated 2026-12-09, fetched and read | checked: 2026-12 -->
+        <!-- fact: when a referenced file or email has a sensitivity label, Cowork shows that label and displays the highest sensitivity label for the conversation | source: Microsoft Learn, "Copilot Cowork common questions", updated 2026-11-16, fetched and read | checked: 2026-12 -->
+        <!-- fact: any sensitivity label on the source flows through to the response and to any artifact Cowork creates | source: Microsoft Learn, "Responsible AI FAQ for Cowork", updated 2026-11-06, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc">
+          Cowork doesn't use organizational data to train AI models, but that is not the same as all processing staying
+          inside Microsoft 365. Data stays there except where an admin enables models from subprocessors (Anthropic,
+          OpenAI) or an independent processor (xAI), which process prompts under their own terms, so a file saved to
+          OneDrive says nothing about where the model that wrote it ran.
+          <!-- fact: Cowork doesn't use your organizational data to train AI models; some models use external providers, and storing an output in OneDrive doesn't mean all processing occurs inside Microsoft 365; no training isn't the same as no external processing | source: Microsoft Learn training, "Get more done with Copilot Cowork", updated 2026-11-11, fetched and read | checked: 2026-12 -->
+          <!-- fact: your organizational data stays in Microsoft 365, except when your admin enables models from subprocessors (Anthropic, OpenAI) or independent processors (xAI), which process prompts under their terms | source: Microsoft Learn, "Responsible AI FAQ for Cowork", updated 2026-11-06, fetched and read | checked: 2026-12 -->
+        </div>
+        <table class="ref-table">
+          <thead><tr><th>Known limitation</th><th>What to do about it</th></tr></thead>
+          <tbody>
+            <tr><td>Can't browse or edit local files on the device</td><td>Upload the file in the chat input, or use OneDrive or SharePoint</td></tr>
+            <tr><td>Can't delete files or folders in OneDrive or SharePoint</td><td>Delete them yourself; managing an inbox, it can delete emails</td></tr>
+            <tr><td>An attached file must be under 200 MB</td><td>Trim the file before attaching it</td></tr>
+            <tr><td>Misreads a vague or broad request</td><td>Name the outcome, the people and the deliverables</td></tr>
+            <tr><td>Voice input depends on the browser</td><td>Type the request instead</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc">
+          Cowork isn't meant for work that needs guaranteed accuracy without human review, such as legal filings, medical
+          decisions, or financial transactions that bypass approval. The Support article on getting started adds two
+          warnings: Copilot can be deceived by malicious hidden instructions, and the user is responsible for the actions
+          Copilot takes on their behalf.
+          <!-- fact: Cowork can't browse files on your device, but you can upload one through the chat input or use OneDrive or SharePoint; it can't delete files or folders in OneDrive or SharePoint; it may misread vague requests; voice input varies by browser; it isn't intended for legal filings, medical decisions or financial transactions that bypass approval | source: Microsoft Learn training, "Get more done with Copilot Cowork", updated 2026-11-11, fetched and read | checked: 2026-12 -->
+          <!-- fact: Cowork can't access or edit files stored locally on your device; attached files must be less than 200 MB | source: Microsoft Learn, "Copilot Cowork common questions", updated 2026-11-16, fetched and read | checked: 2026-12 -->
+          <!-- fact: Cowork can manage your inbox by sorting emails into folders, deleting emails and responding inline | source: Microsoft Learn, "Copilot Cowork overview", updated 2026-11-17, fetched and read | checked: 2026-12 -->
+          <!-- fact: Microsoft Copilot uses AI and may make mistakes, misinterpret instructions, or be deceived by malicious hidden instructions; you are responsible for actions Copilot takes on your behalf | source: Microsoft Support, "Get started with Microsoft Copilot Cowork for personal accounts (preview)", updated 2026-12-03, fetched and read | checked: 2026-12 -->
+        </div>
+        <div class="concept-desc verdict">
+          <strong>Cowork has the user's reach and never more, so a careless request or approval has the user's reach
+          too.</strong> Its guardrails are the user's own permissions, labels and approvals. The training sums it up in
+          three points: Cowork uses your access, you control sensitive actions, and no training isn't the same as no
+          external processing.
+          <!-- fact: three things to remember: Cowork uses your access and doesn't gain broader Microsoft 365 permissions than your account; you control sensitive actions; no training isn't the same as no external processing | source: Microsoft Learn training, "Get more done with Copilot Cowork", updated 2026-11-11, fetched and read | checked: 2026-12 -->
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Browser tasks</div>
+      <div class="concept-title">Browser Tasks Run in a Hidden Edge Tab on the User's Device and Hand Back for a CAPTCHA or a Password</div>
+      <div class="concept-desc">
+        When a task needs a website, Cowork can open a hidden tab in Microsoft Edge on the user's device and work there
+        with their single sign-on, cookies and sessions, and those credentials stay on the device. It needs an admin who
+        has turned browser use on and included the user; Cowork on the web in Edge, since other browsers, the desktop app
+        and mobile don't run browser tasks; and Edge <span class="volatile" data-checked="2026-12">152.0.4191.53 or
+        later</span>, signed in with the same work account and not in an InPrivate window or a guest profile. The first
+        browser task shows a consent notice; <strong>I understand</strong> turns browser use on, and the acknowledgment
+        is stored in Edge, not in Cowork. In another browser Cowork still does every step that needs no browser, and says
+        it has no browser tool for the rest.
+        <!-- fact: Cowork works in a hidden Edge tab on your device with your single sign-on, cookies and sessions, which stay on the device; browser use works in Cowork on the web in Edge, not yet in other browsers, not in the desktop app or on mobile; it needs admin enablement and scope, Edge 152.0.4191.53 or higher signed in with the same work account, and no InPrivate window or guest profile; the I understand consent is stored in Edge, not Cowork; without Edge Cowork does the steps that need no browser and says it has no browser tool | source: Microsoft Learn, "Use the local browser with Copilot Cowork", updated 2026-10-22, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc">
+          What it can learn from the user, such as an address or which card was used, it asks in the chat. It shows the
+          tab and asks the user to take over for a CAPTCHA or human-verification prompt, a password or multifactor code,
+          or account settings that must change or a locked account, then picks the task back up; an action that submits
+          personal data or is otherwise consequential gets an approval card. The tab inherits every restriction the admin
+          enforces, such as web filtering, Conditional Access, browser policy and Purview DLP, and an admin can limit
+          Cowork's browser actions to some sites without limiting the user's own browsing. Each browser task is recorded
+          in the unified audit log with the rest of Cowork's activity.
+          <!-- fact: Cowork asks in chat for information such as an address; it hands the tab back for a CAPTCHA or human verification, a password or multifactor code, or account settings that must change or a locked account, then resumes; consequential actions get an approval card; it inherits web filtering, Conditional Access, browser policy and Purview DLP, and admins can restrict its browser actions to specific sites without blocking ordinary browsing | source: Microsoft Learn, "Use the local browser with Copilot Cowork", updated 2026-10-22, fetched and read | checked: 2026-12 -->
+          <!-- fact: each browser task is recorded in the unified audit log alongside other Cowork activity | source: Microsoft Learn, "Responsible AI FAQ for Cowork", updated 2026-11-06, fetched and read | checked: 2026-12 -->
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Credits and models</div>
+      <div class="concept-title">Cowork Spends Copilot Credits by the Work Done, and /cost Reports a Task's Credits Afterward, Never Before</div>
+      <div class="concept-desc">
+        Cowork is billed by use, in Copilot Credits on top of the license. What a task uses grows with its scope, the
+        information processed, the tools and skills it calls, the model and the kind of output, and model responses,
+        tool and skill calls, image generation and browser tasks all count. Typing <code>/cost</code> shows the
+        approximate credits the current task has used so far, with the user's credits used and remaining, and uses no
+        credits itself. Nothing estimates a task in advance, and neither /cost nor the <strong>Usage</strong> view under
+        Settings and more is a billing record. Usage covers the current billing period only; limits reset at 00:00 UTC <span class="acro-exp">(Coordinated Universal Time)</span> at
+        the start of each month, unused credits don't carry over, and on a group limit a user can show credits remaining
+        and still be stopped once the group reaches its limit. More credits are requested from whoever manages licensing;
+        the admin side is in <span class="xref">Running Copilot — Copilot Credits, Spending Policies, the Usage Report &amp; When Features Arrive</span>.
+        <!-- fact: usage-based charges can apply on top of the license and depend on scope, information processed, tools, model and output type; Cowork uses Copilot Credits; /cost shows a task's approximate credits so far, uses none, and isn't an advance price or billing record | source: Microsoft Learn training, "Get more done with Copilot Cowork", updated 2026-11-11, fetched and read | checked: 2026-12 -->
+        <!-- fact: Cowork uses a usage-based billing model, and model responses, tool and skill calls, image generation and browser tasks count toward consumption | source: Microsoft Learn, "Copilot Cowork common questions", updated 2026-11-16, fetched and read | checked: 2026-12 -->
+        <!-- fact: Usage, under Settings and more, and /cost show approximate credits for the current billing period only and aren't billing records; /cost uses no credits; limits reset at the start of the month, 00:00 UTC, with no carryover; a group limit can block credits shown as remaining; cost can't be checked before a session; more credits are requested from the person who manages licensing | source: Microsoft Learn, "Understand your Copilot Credit usage across usage-based billing features", updated 2026-11-16, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <div class="concept-desc">
+          The model picker defaults to <strong>Auto</strong>, which reads the first message of a new conversation, picks
+          a model from those the organization allows and stays on it for the rest of the conversation; a badge on each
+          response names the model. A model chosen by hand stays selected on that device until the user picks another.
+          The list depends on the tenant and can include models hosted by Microsoft, models from OpenAI and Anthropic as
+          subprocessors, and one from xAI as an independent processor; admins can turn models off under Copilot ▸
+          Settings, and Auto then chooses among the rest. Beside the picker, <strong>reasoning effort</strong> defaults
+          to Medium, with Light below it and High, Extra High and Max above. Higher effort is more thorough, slower and
+          uses more credits, and a level the user picks persists across tasks until they pick another, unless the
+          <strong>Auto adjust effort</strong> toggle is on, in which case Cowork sets the level.
+          <!-- fact: Auto is the default and picks a model from those the organization enables, from the first message, then stays on it for the conversation; a model badge shows the model; a chosen model is kept on the device; options include models hosted by Microsoft, OpenAI and Anthropic models as subprocessors and an xAI model as an independent processor; admins disable models under Copilot, Settings, and Auto chooses from the rest; reasoning effort defaults to Medium, with Light, High, Extra High and Max; higher effort is slower and uses more credits; a chosen level persists unless Auto adjust effort is on, when Cowork selects it | source: Microsoft Learn, "Choose a model for Copilot Cowork", updated 2026-11-06, fetched and read | checked: 2026-12 -->
+        </div>
+        <div class="concept-desc verdict">
+          <strong>Leave the model on Auto, and learn what a kind of task costs from /cost after its first run.</strong>
+          Since no view prices work in advance, running a task once and checking is the only measure there is. The
+          training's advice is to review usage now and then to learn which tasks take little work and which take more,
+          and to choose a stronger model or higher effort only for the work that needs it.
+          <!-- fact: reviewing usage periodically can help you understand which types of tasks require relatively little work and which require more; for most work leave the model selector set to Auto, and more advanced models may provide additional reasoning for complex tasks while simpler tasks might not require it | source: Microsoft Learn training, "Get more done with Copilot Cowork", updated 2026-11-11, fetched and read | checked: 2026-12 -->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 <div class="topic" data-reviewed="2026-11">
   <!-- ── TOPIC: AGENTS IN MICROSOFT 365 ───────────────────────────────────── -->
   <div class="topic-header">
