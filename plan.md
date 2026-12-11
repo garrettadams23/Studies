@@ -73,7 +73,7 @@ the row needs was already running. Three are left, and all three want a stopwatc
 | Gates | **48**, and the same 48 in `make all` and in CI | `check_gates.py` |
 | Gate results | check · smoke **169** · search **59** · resilience **64** · axe 33/33 · mobile 16/16 · visual 2/2 · backup 3/3. The error-code lookup added one check to each of smoke, mobile and axe's two themes, the expand switch one to smoke, and the owner's 0x80070001 one more to smoke, and the codes the topics name one more. Visual is 0/2 in the container that ran the last session, and that is not a regression: its Playwright is 1.63.0, whose Chromium 153 draws the chip labels about 10% wider than the 1.56.0 CI pins (Chromium 141), and CI matched the same baselines 2/2 on 2026-10-11. `visual_test.mjs` names both versions now, and refuses `--update` under any Playwright but the pinned one | `make all` |
 | Cards ending on a table with no verdict | **10**, all deliberate lookup tables in `military` — two of the original twelve turned out to have a judgement their table was carrying silently | `lint_content.py` |
-| Session records | **25** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
+| Session records | **26** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
 
 **`make all` is the contract — and it held a claim it could not keep.** *If it passes, CI
 passes* was written when `check_gates.py` was added, because the workflow had been red on
@@ -4164,6 +4164,135 @@ written to fit what is left. `tools/page_budget.py` prices the next stop, 16.0 M
 rather than a re-derivation; the move to 12.0 MB was the owner's, and this one is too. This file is 5,746 lines after
 this record.
 
+## 210. What shipped — the two-hundred-and-fifth wave, Copilot Cowork
+
+Recorded below as *Session — the two-hundred-and-fifth wave, and a cross-reference that came out for one word*. §209's
+queue: AB-730's fourth and last gap, as a new `m365` topic placed after *Copilot in Meetings — Preparing, the
+Facilitator Agent, Catching Up, Intelligent Recap &amp; Copilot Pages* and before *Agents in Microsoft 365 — The Agent
+Registry, Entra Agent ID &amp; Who Answers for an Agent*: *Copilot Cowork — Delegating Multi-Step Work, Skills,
+Approvals, Reviewing Results, Scheduled Prompts &amp; Known Limitations*, under the *M365 • Copilot* badge, which it is
+the tenth topic to carry. Its eleven cards follow the gap's seven bullets in the guide, how Cowork carries out
+multi-step business tasks, how it uses skills, its security considerations and known limitations, choosing between
+prebuilt and custom skills, delegating a piece of work, reviewing its plan, progress and results, and managing scheduled
+tasks or prompts: a concept card on Chat, an agent and Cowork; one on how a task runs; one on writing the request; two
+on skills, the built-in and plugin ones and the user's own; one on approvals; one on reviewing results; one on
+automations; one on guardrails and known limitations; one on browser tasks; and one on credits and models, which the
+guide doesn't name and the module's unit on consumption-based usage does. The admin's side stays where it was: who may
+use Cowork with *Microsoft 365 Copilot Settings*, credits and spending policies with *Running Copilot*, the DLP location
+with *Sensitivity Labels &amp; DLP*, and what Copilot can read with *Copilot Grounding*. The topic names model providers
+and no model versions.
+
+| Card | What it says | Read on |
+|---|---|---|
+| Concept | Cowork as the part of Microsoft Copilot that carries out work instead of describing it; Chat steered each turn, an agent built for one area or workflow, and Cowork given a goal of several tasks to run in the background, in a table; the FAQ's difference in time, seconds to minutes against minutes to hours; generally available for work accounts and in preview for personal ones, in a dated span, with a work account's three prerequisites; the toggle next to Chat, and the two web addresses Learn and Support give; and the verdict, a prompt that reads like a list of steps is a sign the work belongs in Cowork | *Copilot or an Agent* |
+| How a task runs | What the conversation shows as Cowork works, and the background operations that show no steps; Work IQ under it; a queued message, a question with choices and *Needs your input*, Skip, Reconnecting, and Failed with Retry; soft and hard pause, Resume and Cancel, in a table; and the verdict, soft pause to look and cancel to change direction | *Agent Safety &amp; Sandboxing* |
+| Writing the request | The training's three ways to delegate the same meeting prep and the request it recommends, quoted; the people, the timeframe, the audience and the files; a scope neither too broad nor a single action; 250,000 characters, three sources of attachments, and the / picker for earlier chats and tasks; custom instructions on the Plugins page, up to 20 KB; and the verdict, standing preferences in custom instructions and this task's specifics in the request | *Copilot Memory &amp; Chat History* |
+| Skills | Skills loaded and announced as Cowork works, shown as chips and activated from the request without being invoked; eight built-in skills, in a table, the App skill needing the Frontier program; plugins from the Microsoft 365 App Store, admin-deployed ones that start turned off and can't be removed, a connector's one-time sign-in, and a removed plugin that lasts out the conversation in progress | *Drafting &amp; Analyzing Business Content* |
+| Custom skills | A SKILL.md file in its own subfolder of /Documents/Cowork/skills/ in OneDrive, made three ways or imported, and shared with Publish; the limits, in a dated span, and no custom skills on mobile; the Skill Report's four dimensions of 25 points and its four bands, and separate gates, the trust and safety one independent of the score; three of the common issues it lists, all in the description; and the verdict, the prebuilt skill unless the task is a procedure of your own, a custom skill being instructions to the AI that Microsoft doesn't validate | *Prompt Injection* |
+| Approvals | The dialog before a sensitive action, its previews, risk indicator and Show parameters; four choices, in a table, the one that skips similar prompts for the rest of the conversation scoped to a recipient, a domain or the action; the Permissions section, to review or revoke; edit access to an existing Office file, with its version history behind it; a OneNote edit that changes the notebook itself; and, in an amber verdict, the overview's opening, which has the user approve each action, against its own section on approvals, Use Cowork and the training, and its note for GCC, where every action is approved | *Agent Safety &amp; Sandboxing* |
+| Reviewing results | The side panel's six sections, in a table; files saved to a Cowork folder in OneDrive, previewed in a split view, and Download All, up to 50 files and 500 MB; My tasks and its filters, with the FAQ's Failed; and the verdict, the result reviewed against the deliverables the request named | *Drafting &amp; Analyzing Business Content* |
+| Automations | A schedule set up in plain words, Activate and run now against Activate, the Automations page's Runs and Manage schedules tabs, and 25 scheduled prompts, in a dated span; a schedule that approves nothing in advance; an event-driven task on an email or a Teams message, its *Set up trigger?* card and its states; and the verdict, an event-driven task acts unasked for exactly the actions allowed when it was set up | *Copilot or an Agent* |
+| Guardrails | Cowork acting as the user and reaching only what their account can; labels shown and carried into what it creates; the three DLP gaps the training names; no training on organizational data, which is not the same as no processing outside Microsoft 365, with the subprocessors and the independent processor named; five known limitations and what to do about each, in a table; the work it isn't meant for, and Support's two warnings; and the verdict, the user's reach and never more | *Sensitivity Labels &amp; DLP* |
+| Browser tasks | A hidden Edge tab on the user's device, with their sign-on, cookies and sessions; an admin's switch, Cowork on the web in Edge, and the Edge version, in a dated span; the consent notice, stored in Edge; a hand-back for a CAPTCHA, a password or a locked account, and an approval card for a consequential action; the admin's restrictions, which the tab inherits; and the unified audit log | *Copilot Grounding* |
+| Credits and models | Billing by use in Copilot Credits and what makes a task cost more; /cost, which reports a task's credits so far and uses none, and nothing that estimates in advance; the Usage view, a reset at 00:00 UTC and a group limit; the model picker's Auto and a model chosen by hand; providers named without model versions; reasoning effort from Light to Max; and the verdict, the model on Auto and a kind of task priced by /cost after its first run | *Running Copilot* |
+
+**Twenty-three pages read, seventeen cited.** AB-730's study guide was read again from the copy fetched on December 9,
+for the gap's seven bullets. Learn's catalog gave the gap's module, *Get more done with Copilot Cowork*, and twenty-two
+pages were fetched before the census queries were written: twelve Learn pages, ten on Cowork itself, its overview,
+getting started, using it, customizing it, its plugins, its models, the local browser, mobile, its responsible AI FAQ
+and its common questions, and one each on Copilot Credit usage and on Purview DLP for Copilot and Cowork; one Microsoft
+Support article, on Cowork for personal accounts; and nine of the module's units. A twenty-third, Support's *Personalize
+what Microsoft Copilot remembers*, was read again from an earlier wave's copy. Seventeen are cited by the new topic,
+eleven Learn pages, the Support article and five units; six were read and left uncited, Learn's page on Cowork on
+mobile, the module's introduction, its demonstration unit, its exercise and its summary, and Support's page on what
+Copilot remembers. 63 anchors cite the seventeen, each by its ms.date: the module eighteen times, sixteen by the date
+its units on usage, how Cowork works, writing requests and guardrails share and twice by the date of its unit on
+choosing the right tool; *Use Copilot Cowork* fourteen; *Copilot Cowork common questions* eight; the overview five; the
+responsible AI FAQ four; *Customize Copilot Cowork* three; the pages on plugins, models and the local browser and the
+Support article twice each; and the pages on getting started, Copilot Credit usage and Purview DLP once each. The oldest
+anchor date is that of the unit on choosing the right tool, August 21, 2026, and the newest that of the Purview DLP
+page, December 9, 2026. Four dated spans: Cowork for personal accounts, in preview; the custom skills' limits; 25
+scheduled prompts; and Edge 152.0.4191.53 or later.
+
+**Where the pages differ.** Four times, and once inside one page. On how much Cowork asks, Learn's *Copilot Cowork
+overview*, updated November 17, says two things: its opening, that the user approves each action before it happens, and
+its own section on approvals, that Cowork asks before sensitive actions, with an option to skip future prompts for
+similar ones. *Use Copilot Cowork*, November 25, and the training's unit on how Cowork works, November 11, say that
+option, Always allow, lasts for the rest of the conversation, and *Use Copilot Cowork* adds that an event-driven task
+runs the actions the user allowed automatically each time it fires. For GCC, the overview says to review the plan and
+approve every action, file creation included. The card gives all of it in an amber verdict and works by approval per
+sensitive action outside GCC, where every Always allow widens what happens without a prompt. Learn gives the web address
+as copilot.cloud.microsoft and Support's article for personal accounts, December 3, as m365.cloud.microsoft; the concept
+card names both. *Use Copilot Cowork* lists five filters for My tasks and the common questions add Failed; the card
+names the sixth as the FAQ's. And on memory, the common questions, November 16, say Cowork memory is available in GCC
+and Chat to Cowork memory is not, which implies both exist, while Support's *Personalize what Microsoft Copilot
+remembers*, November 18, lists where saved memories, chat history and insights from work content apply and says of each
+that it doesn't apply to Cowork. With nothing to say which a user sees, the topic says nothing of memory in Cowork.
+
+**What a second reading of the sources caught.** It came where the procedure puts it, after the screens and before the
+splice, every sentence beside the page its anchor cites, and seven of the eleven cards changed. The concept card's table
+had the user *pick* an agent, where the training has them use one built for the purpose, and its verdict had made a sign
+into a rule; the overview's anchor gained its *rather than describing*, and the sentence on spending policies got an
+anchor from the common questions, so that its source sits in this topic and not only in *Microsoft 365 Copilot
+Settings*. The Contoso request went back to the training's exact words. The skills card had said the user doesn't choose
+skills, where Use Cowork says Cowork activates them automatically, and its title changed with it. The Skill Report's
+*commonest faults* became *three of the common issues it lists*, since the page ranks none, and the verdict's *built-in
+or Microsoft plugin skill* that *asks nothing* became a built-in skill that *needs no setup*. The approvals verdict
+credits the event-driven task to Use Cowork alone, which is the only page that says it. The reviewing card gained the
+sentence before its table that says results arrive as Cowork works, its progress bar counts *tasks* rather than steps,
+and *many* file types preview, not most. And two workarounds in the limitations table that no page gives were replaced,
+one with an instruction and one with a row that later came out. One verdict it passed: the amber one on approvals set
+the overview against Use Cowork and the training, and the overview's own section on approvals says what they say; only
+its opening has the user approve each action. Writing this section found it. The verdict now says the overview says two
+things and names its note for GCC, with an anchor for that section, for a rebuild and 603 bytes, and the census after it
+moved nothing.
+
+**What the screens found.** The census row tells it query by query. The hazard scan's list on the final draft is the
+words a topic on delegated work can't do without: *first*, *time*, *belongs*, *updated* and *updates*, *works* and
+*work*; none moved a census query past 60, and the scan finds no query word missing, *vs* and *existing* having gone in
+where a card already said the thing. Two words came out before the screens: *changed*, from two sentences that said a
+choice *persists until changed*, which would have put *the user changed their name* at 60, and *Microsoft Graph*, in the
+title of a cross-reference to *Copilot Grounding* in the browser card, which the first draft screen showed widening
+*blast radius incident graph* from 11 cards to 56. The cross-reference came out and the two topics are linked by related
+links instead, which carry no visible title into the topic. The same screen widened *entra verified id*, *prebuilt
+layout* and *extract usage right*, and the words behind them, *Microsoft Entra ID sign-in*, *layouts* and the EXTRACT
+row, came out too; *waf anomaly score* went from 1 card to 2 through *score*, which stays, because *cowork skill report
+score* needs it. The word screen listed eight older queries holding every word, three recorded as wide, none at 60.
+
+**What the census after the build found.** 2,444 of 2,466 and 0 unexplained, and 211 counts moved: the 46, 162 older
+queries by exactly one, *waf anomaly score* among them, and three narrowed, each keeping its card, the same 211 the
+second draft screen found. *allow once or always allow* stands at 59 and *too many open files* at 58, and *do while
+loop*, *port already in use* and *what is our data retention policy* stay at exactly 60. Read for first cards, it found
+the topic leading 5 of the 46, alone each time. Results come in page order, and `m365` comes after every domain but
+`math`, `quotes` and `acronym`, so a query the topic shares leads with another card: thirty relax to *cowork*, the
+rarest word in each, and return ten cards, where the topic is eighth, after a `sec` card and a `career` card that say
+*coworker*, which *cowork* matches inside, and five older `m365` topics that mention Cowork from the admin's side; four
+that keep *copilot* beside *cowork* return eight, the topic sixth; and *prebuilt or custom skill* relaxes to *prebuilt*
+and finds it tenth of ten. The topic, its links and its path step cost the page 54,503 bytes, so 37,700 bytes are left,
+0.036 MiB, and the page budget's estimate fell from ~13 topics to ~5.
+
+**Links and the path.** Ten links both ways: *Copilot or an Agent*, for Chat beside agents and the prompts people
+schedule in Chat; *Microsoft 365 Copilot Settings*, for the controls behind Cowork and the AI providers its models come
+from; *Running Copilot*, for credits and spending policies from the admin's side; *Drafting &amp; Analyzing Business
+Content*, for Work IQ and the apps the built-in skills work in; *Copilot Memory &amp; Chat History*, for custom
+instructions and the chats a task can reference; *Copilot in Meetings*, for the meeting prep the training's example
+request delegates; *Sensitivity Labels &amp; DLP*, for the labels and the DLP location; *Copilot Grounding*, for what
+Copilot can read and what stops it; *Agent Safety &amp; Sandboxing*, for approvals and the reach of an agent that acts;
+and *Prompt Injection*, for the hidden instructions Support warns of and a custom skill that runs as instructions to the
+AI. The AB-730 path grows from 20 steps to 21, the topic after *Copilot or an Agent* and before *Agentic AI &amp;
+Orchestration*. Its blurb says the fourth gap is filled, as a topic, names its subjects, and says no gap the path named
+remains.
+
+**The queue.** AB-730 is complete: four gaps, four topics and a path of 21 steps. Of the AB exams the
+hundred-and-ninety-fourth wave found without a path, one is left whose guide measures skills as of a date already past:
+AB-100, *Agentic AI Business Solutions Architect*, as of November 16, 2026, and the next wave builds its path the way
+the hundred-and-ninety-fourth and two-hundred-and-first built theirs, the guide read again, the site's topics mapped
+onto its bullets and the gaps named before any census query. AB-410's and AB-620's guides change on December 18, 2026
+and AB-731's on January 11, 2027, so those wait. A path fits what is left, since AB-730's cost the page 5,276 bytes and
+37,700 are left; a topic like the last four doesn't. Filling any gap AB-100 names waits on the page budget:
+`tools/page_budget.py` prices the next stop, 16.0 MB, and says raising it is a decision rather than a re-derivation; the
+move to 12.0 MB was the owner's, and this one is too. This file is 5,919 lines after this record.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -5742,5 +5871,49 @@ again is the owner's call.
 word screen: 13 on the first draft, 8 on the final, 3 recorded wide; draft screen: 45 answered, 122 by one, 1 narrowed, 1 widened, 2 crossed 60, 0 lost; census: 165 moved, 119 by one
 second reading before the splice: 6 of 9 cards changed; after it, one anchor for a rename it had passed
 "do while loop" at exactly 60, through "while" and the Loop page's name
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the two-hundred-and-fifth wave, and a cross-reference that came out for one word
+
+§209's queue: AB-730's fourth and last gap. *Content ideas* §210 is the table.
+
+### Read first
+
+AB-730's study guide again, from the copy fetched on December 9, for the gap's seven bullets; then the gap's module in
+Learn's catalog, *Get more done with Copilot Cowork*, and twenty-two pages fetched before the census queries were
+written: twelve Learn pages, ten on Cowork itself and one each on Copilot Credit usage and on Purview DLP for Copilot
+and Cowork; one Microsoft Support article, on Cowork for personal accounts; and nine of the module's units. Support's
+*Personalize what Microsoft Copilot remembers* was read again from an earlier wave's copy. Seventeen pages are cited.
+
+### The order, kept
+
+The forty-six queries were written before the draft, from the gap's seven bullets and the pages' words, and measured a
+site without the topic, 0 of 46: twelve zeros and thirty-four that found other cards. The draft was scanned for the
+words earlier waves had to take out and for every query's own words, screened by the word screen and the draft screen,
+and read sentence by sentence beside its sources before the splice, with every sentence's anchor in this topic. The
+first draft screen widened five older queries; the words behind four came out, and the fifth, *score*, stayed for a
+query of this wave's. The second screen and the census after the build found the same 211 counts moved.
+
+### What the gates found
+
+The linter passed the splice, and the acronym pass expanded eight acronyms where each first appears in the topic, *FAQ*,
+*PDF*, *YAML*, *AI*, *CSV*, *HTML*, *DLP* and *UTC*, each reading as meant; *AI*'s went into the custom skills' verdict
+rather than into the cross-reference to *Microsoft 365 Copilot Settings*, so that title still matches.
+`check_renames.py` found no unexplained use of a renamed product. Writing the record found one sentence that said more
+than its page: the amber verdict on approvals set Learn's overview against Use Cowork and the training, and the
+overview's own section on approvals says what they say. Only its opening has the user approve each action, and its note
+for GCC has every action approved, file creation included. The verdict now says the overview says two things, and names
+the note for GCC, with an anchor for that section; the rebuild cost 603 bytes, and the census after it moved nothing.
+The topic, its links and its path step cost the page 54,503 bytes; 37,700 are left, 0.036 MiB, and the page budget's
+estimate fell from ~13 topics to ~5. A path fits in that and a topic like this one doesn't, so whatever the next path
+names waits on the owner's decision on the ceiling.
+
+```
+2 commits · 1 topic, 11 cards · 63 anchors, 4 spans · AB-730 path 20 -> 21 steps, 4 of 4 gaps filled
+46 census queries, 0 of 46 -> 46 of 46 · census 2,444 of 2,466, 0 unexplained · dated claims 2,227 -> 2,294 · topics 1,717 -> 1,718
+word screen: 8 on the final draft, 3 recorded wide; draft screen: 46 answered, 173 by one, 3 narrowed, 5 widened, 0 crossed 60; after the fixes, 161 by one and 1 widened; census: 211 moved, 162 by one
+second reading before the splice: 7 of 11 cards changed; after it, one verdict that set a page against itself
+page: 54,503 bytes for the topic, links and path step; 37,700 bytes left, ~5 topics
 48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
