@@ -73,7 +73,7 @@ the row needs was already running. Three are left, and all three want a stopwatc
 | Gates | **48**, and the same 48 in `make all` and in CI | `check_gates.py` |
 | Gate results | check · smoke **169** · search **59** · resilience **64** · axe 33/33 · mobile 16/16 · visual 2/2 · backup 3/3. The error-code lookup added one check to each of smoke, mobile and axe's two themes, the expand switch one to smoke, and the owner's 0x80070001 one more to smoke, and the codes the topics name one more. Visual is 0/2 in the container that ran the last session, and that is not a regression: its Playwright is 1.63.0, whose Chromium 153 draws the chip labels about 10% wider than the 1.56.0 CI pins (Chromium 141), and CI matched the same baselines 2/2 on 2026-10-11. `visual_test.mjs` names both versions now, and refuses `--update` under any Playwright but the pinned one | `make all` |
 | Cards ending on a table with no verdict | **10**, all deliberate lookup tables in `military` — two of the original twelve turned out to have a judgement their table was carrying silently | `lint_content.py` |
-| Session records | **30** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
+| Session records | **31** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
 
 **`make all` is the contract — and it held a claim it could not keep.** *If it passes, CI
 passes* was written when `check_gates.py` was added, because the workflow had been red on
@@ -4589,6 +4589,69 @@ guide holds from January 11, 2027. These corrections cost the page 879 bytes and
 two topics, and AB-620's eight gaps, AB-410's seven and AB-100's four still wait on the owner's decision on the page
 budget. This file is 6,383 lines after this record.
 
+## 215. What shipped — the two-hundred-and-tenth wave, Entra's retirement of SMS and voice in the two topics that taught them
+
+Recorded below as *Session — the two-hundred-and-tenth wave, a retirement two topics had not heard of*. §214's queue.
+
+| Where | Said | Says now | Learn, read in December 2026 |
+|---|---|---|---|
+| *Multi-Factor Authentication — Layers of Proof*, the registration campaign | Left Microsoft managed, Microsoft picks the method, and its Authenticator campaign targets people still using text messages or voice calls | Left Microsoft managed, it targets a passkey for users enabled for passkeys, prompted after any MFA, and otherwise Authenticator, prompted only after a text message or voice call | *Run a Registration Campaign to Set Up a Passkey or Microsoft Authenticator*, updated December 9, 2026 |
+| The same card, a new span | nothing on a retirement | Passkeys have been the default since 1 September 2026, users enabled for SMS or voice were enabled for passkeys and a tenant's campaign was set once to Microsoft managed; Microsoft-provided SMS and voice are retired on 1 February 2027, and on 1 July 2027 for Global Administrators and external users, after which a user with nothing else must register a passkey; a telephony provider through Microsoft Security Store keeps them, though not SMS sign-in | *Passkeys by default and retirement of Microsoft-provided SMS and voice authentication*, updated December 3, 2026, and its FAQ, updated December 9 |
+| *Self-Service Password Reset &amp; Password Protection*, a new span | text messages and voice calls among SSPR's methods, with no retirement | the same methods, and a retirement that covers SSPR as well as sign-in, on the same two dates, with the same way to keep them | the FAQ, and *Self-service password reset deep dive*, updated December 8, which still lists both without one |
+
+**Why now, and what Learn says.** §214's queue named Entra's FAQ on the retirement of Microsoft-provided SMS and voice,
+which the last wave's search turned up, and two topics that described both without it. Learn's main article, updated
+December 3, 2026, says Microsoft Entra ID is making passkeys the default sign-in experience and that SMS and voice will
+no longer be provided natively. Its timeline has four dates: from September 1, 2026 users enabled for SMS or voice are
+enabled for passkeys and nudged to register one when they complete MFA; on February 1, 2027 Microsoft-provided SMS and
+voice are retired for all users but Global Administrators and external users, internal guests included; after it a user
+whose only MFA method is SMS or voice must register a passkey during sign-in, a blocking prompt with no opt-out; and on
+July 1, 2027 the same comes for Global Administrators and external users. A tenant that still needs SMS or voice
+configures a telephony provider through Microsoft Security Store, Soprano and Telesign in the private preview, and no
+provider carries SMS-based single-factor sign-in, an SMS code in place of a password. The FAQ, updated December 9, adds
+that the retirement applies across Entra, SSPR included, that a provider costs money, and that a Global Administrator
+eligible in PIM but not active follows February 1. The registration campaign's page, updated December 9, says that in
+the Microsoft managed state Microsoft targets a passkey when the included users are enabled for passkeys, prompting
+after any MFA method, and Authenticator when they are not but are enabled for it, prompting only after a text message or
+voice call; that the automatic enablement and the campaign's one-time change to Microsoft managed are part of the
+retirement; and that a temporary opt-out of them exempts nobody from the date.
+
+**What was wrong, and what changed.** *Multi-Factor Authentication* said a Microsoft-managed campaign was an
+Authenticator campaign aimed at people on text messages or voice calls. That is still the Authenticator case, but no
+longer the whole of it: since September every user it described has been enabled for passkeys and targeted for one,
+unless the tenant opted out for now. The sentence now gives both cases, and a new span after it gives the retirement:
+the default, the automatic enablement and the campaign's one-time change, the two dates, the blocking passkey
+registration after them, and the telephony provider that keeps SMS or voice for a tenant that needs it, without SMS
+sign-in. *Self-Service Password Reset* listed text messages and voice calls among SSPR's methods and named no
+retirement; Learn's own SSPR deep dive, updated December 8, still lists both without one, and the FAQ is the page that
+says the retirement covers SSPR. A span there says so, with the two dates and the way to keep the methods. Both spans
+are checked December 2026 and each has its anchor. The campaign's anchor, from the page's September copy, was read
+against the December copy, every fact in it held, and it now says how Microsoft managed chooses its method. The
+temporary opt-out is in the new anchor, not the visible text, for a reason the census gave.
+
+**What the census caught.** Four queries were added before the fixes, the way the thirty-first wave added the EU AI
+Act's dates, and they opened at 0 of 4 and closed at 4 of 4: *sms and voice retired* and *sspr text message retirement*
+find their topic alone, and *telephony provider security store* and *passkeys by default* lead with it, the search
+relaxing each to its rarest word, *telephony* in six topics and *passkeys* in seven. `tools/screen_draft.py` read the
+two topics old and new before the build and caught one older query: *for a time* and *dates* would have put *date time
+group*, recorded as wide at 66, at 67, and the opt-out clause said *for now* instead. The censuses after the builds
+found four more, each one card wider. *front door classic retirement* has no topic holding all its words, and the search
+relaxes it to *door* and *retirement*; an older sentence's *data center door* and the new *The retirement comes* added
+the MFA topic, listed ahead of the Front Door topic it wants, so the span says *are retired* and the query meant for it
+became *sms and voice retired*. *how do i push back on a deadline* gained the topic through *not out of the deadline*,
+and the opt-out went to the anchor. *always allow security admin rule*, 14 cards to 15, and *publish agent to the agent
+store*, 11 to 12, gained the SSPR topic through *Microsoft Security Store*, the service's own name, and both keep their
+first card. The census stands at 2,448 of 2,470.
+
+**The queue.** These corrections cost the page 2,955 bytes and 13,127 are left, still room for about two topics at the
+average, and AB-620's eight gaps, AB-410's seven and AB-100's four still wait on the owner's decision on the page
+budget. The site names SMS in six more topics, four in `sec`, *Phishing*, *Social Engineering*, *Phishing Beyond Email*
+and *Passkeys &amp; WebAuthn*, and two in `military`, each about SMS as a channel or a method in general and none about
+Entra's delivery of it, and Azure Monitor's action groups send text messages and voice calls of their own, which this
+retirement does not touch; none changed. The next wave is AB-731's path, whose guide holds from January 11, 2027, if a
+path still fits: one the size of AB-620's would cost about 7,900 of the 13,127 bytes left. This file is 6,481 lines
+after this record.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -6379,5 +6442,40 @@ now.
 2 commits · 8 sentences corrected in 5 files · 0 topics added · paths 142, steps 3,070 · topics 1,718
 scan: 14, then 27, then 71 sentences dated on or before 12 December 2026 near a future marker, read; 2 claims had passed
 census 2,444 of 2,466, 0 unexplained, on the third build · page: 879 bytes for the corrections, 16,082 left, ~2 topics
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the two-hundred-and-tenth wave, a retirement two topics had not heard of
+
+§214's queue. *Content ideas* §215 is the table.
+
+### Read first
+
+Learn's article on passkeys by default and the retirement of Microsoft-provided SMS and voice authentication, its FAQ,
+the registration campaign's page and the SSPR deep dive, all updated between December 3 and December 9, 2026. Two topics
+were corrected: *Multi-Factor Authentication — Layers of Proof* in `sec`, whose campaign sentence now gives both of
+Microsoft managed's targets and whose new span gives the retirement, and *Self-Service Password Reset &amp; Password
+Protection* in `m365`, whose new span says the retirement covers SSPR. No topic was added and no path changed.
+
+### What the gates found
+
+Four census queries were added before the fixes and opened at 0 of 4; they closed at 4 of 4, and the census at 2,448 of
+2,470. `tools/screen_draft.py`, run on each topic's old and new HTML, caught *date time group*, recorded as wide at 66,
+which *for a time* and *dates* would have put at 67. The first census after the build caught *front door classic
+retirement* gaining the MFA topic ahead of the card it wants, through *retirement* and an older *data center door*; the
+span says *are retired* instead, and the query meant for it became *sms and voice retired*. The second caught *how do i
+push back on a deadline* gaining it through *deadline*, and the opt-out clause went to the anchor. The third census left
+two queries one card wider, *always allow security admin rule* and *publish agent to the agent store*, through
+*Microsoft Security Store* in the SSPR topic, each keeping its first card. `check_plan_numbers.py` found the *Dated
+claims* row and the README behind the two spans and two anchors: 245 spans and 2,053 anchors now, 2,298 dated claims,
+and 175,891 content elements. The campaign's older anchor was read against the page's December copy and every fact held.
+The social card did not change, and the page budget still has room for about two topics; the corrections cost 2,955
+bytes and 13,127 are left. The *Content ideas* row of the contents table points to §185 to §215 now.
+
+```
+2 commits · 2 topics corrected, 2 spans and 2 anchors added, 1 anchor re-read · 0 topics added · topics 1,718
+census: 4 queries added before the fixes, 0 of 4 then 4 of 4; 2,448 of 2,470, 0 unexplained, on the third build
+moved: 2 reworded away, 2 one card wider with their first card kept · screen: 1 caught before the build
+page: 2,955 bytes for the corrections, 13,127 left, ~2 topics
 48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
