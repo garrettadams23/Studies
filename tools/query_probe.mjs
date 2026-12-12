@@ -401,11 +401,11 @@ const READERS = [
     ["what does business premium include", "", "m365/licensing-without-tears-e3-e5-business-group-based-assignmen"],
     ["remediations license requirement", "", "endpoint/endpoint-analytics-proactive-remediations-measuring-and-self"],
     // ── fifty-sixth wave: AB-650's Copilot settings, read on Microsoft's pages, added before the topic ──
-    ["turn off web search in copilot", "", "m365/microsoft-365-copilot-settings-where-each-control-lives-web-"],
-    ["copilot ai providers subprocessor", "", "m365/microsoft-365-copilot-settings-where-each-control-lives-web-"],
-    ["block copilot self-service purchase", "", "m365/microsoft-365-copilot-settings-where-each-control-lives-web-"],
-    ["who can use copilot cowork", "", "m365/microsoft-365-copilot-settings-where-each-control-lives-web-"],
-    ["copilot connectors synced vs federated", "", "m365/microsoft-365-copilot-settings-where-each-control-lives-web-"],
+    ["turn off web search in copilot", "", "m365/microsoft-copilot-settings-where-each-control-lives-web-sear"],
+    ["copilot ai providers subprocessor", "", "m365/microsoft-copilot-settings-where-each-control-lives-web-sear"],
+    ["block copilot self-service purchase", "", "m365/microsoft-copilot-settings-where-each-control-lives-web-sear"],
+    ["who can use copilot cowork", "", "m365/microsoft-copilot-settings-where-each-control-lives-web-sear"],
+    ["copilot connectors synced vs federated", "", "m365/microsoft-copilot-settings-where-each-control-lives-web-sear"],
     // ── fifty-seventh wave: AB-650's agents, read on Microsoft's pages, added before the topic ──
     ["agent registry", "", "m365/agents-in-microsoft-365-the-agent-registry-entra-agent-id-wh"],
     ["ownerless agents", "", "m365/agents-in-microsoft-365-the-agent-registry-entra-agent-id-wh"],
@@ -2171,6 +2171,9 @@ const READERS = [
     ["telephony provider security store", "", "sec/multi-factor-authentication-layers-of-proof"],
     ["passkeys by default", "", "sec/multi-factor-authentication-layers-of-proof"],
     ["sspr text message retirement", "", "m365/self-service-password-reset-password-protection-who-can-rese"],
+    // ── two-hundred-and-twelfth wave: Microsoft 365 Copilot renamed Microsoft Copilot, the license keeping the old name, read on Learn, added before the edit ──
+    ["microsoft 365 copilot renamed", "", "m365/copilot-grounding-microsoft-graph-the-semantic-index-purview"],
+    ["microsoft copilot settings", "", "m365/microsoft-copilot-settings-where-each-control-lives-web-sear"],
     // ── fiftieth wave: the product-names class, each name read on its owner's page, added before any edit ──
     ["microsoft configuration manager", "", "endpoint/microsoft-configuration-manager-mecm"],
     ["wdac", "", "endpoint/app-control-for-business-managed-installers-audit-mode-the-a"],
