@@ -73,7 +73,7 @@ the row needs was already running. Three are left, and all three want a stopwatc
 | Gates | **48**, and the same 48 in `make all` and in CI | `check_gates.py` |
 | Gate results | check · smoke **169** · search **59** · resilience **64** · axe 33/33 · mobile 16/16 · visual 2/2 · backup 3/3. The error-code lookup added one check to each of smoke, mobile and axe's two themes, the expand switch one to smoke, and the owner's 0x80070001 one more to smoke, and the codes the topics name one more. Visual is 0/2 in the container that ran the last session, and that is not a regression: its Playwright is 1.63.0, whose Chromium 153 draws the chip labels about 10% wider than the 1.56.0 CI pins (Chromium 141), and CI matched the same baselines 2/2 on 2026-10-11. `visual_test.mjs` names both versions now, and refuses `--update` under any Playwright but the pinned one | `make all` |
 | Cards ending on a table with no verdict | **10**, all deliberate lookup tables in `military` — two of the original twelve turned out to have a judgement their table was carrying silently | `lint_content.py` |
-| Session records | **34** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
+| Session records | **35** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
 
 **`make all` is the contract — and it held a claim it could not keep.** *If it passes, CI
 passes* was written when `check_gates.py` was added, because the workflow had been red on
@@ -4868,6 +4868,52 @@ budget. The next wave is *Azure Application Gateway &amp; Front Door*, which say
 April 2026 and that Microsoft *will delete the v1 gateways nobody migrates once it has given notice*: Learn is read for
 whether that notice has been given, and the tense or the date changes.
 
+## 219. What shipped — the two-hundred-and-fourteenth wave, a deletion the site still had in the future
+
+Recorded below as *Session — the two-hundred-and-fourteenth wave, one FAQ answer read and one clause brought up to it*.
+One topic was corrected in place, and no topic was added. *Azure Application Gateway &amp; Front Door* said the v1 SKUs
+had reached retirement and that Microsoft *will delete the v1 gateways nobody migrates once it has given notice*.
+Learn's FAQ, updated December 2, 2026, says decommissioning of the remaining v1 gateways has begun, and the clause now
+says so, with the migration page's account of what decommissioning does to a gateway that is still running.
+
+| Topic | Was | Now | Learn |
+|---|---|---|---|
+| *Azure Application Gateway &amp; Front Door* | The v1 SKUs reached retirement on 28 April 2026, *without support or an SLA since*, and Microsoft *will delete the v1 gateways nobody migrates once it has given notice* | They are *no longer supported or covered by an SLA*, and decommissioning of the remaining v1 gateways has begun: they can see traffic disruptions as Microsoft blocks their data path, and Microsoft deletes those nobody migrates once it has told their owners when | *Frequently asked questions about Application Gateway*, updated December 2, 2026; *Migrate from Application Gateway V1 to V2*, August 27 |
+
+**What Learn says.** Five pages, read for what they say about v1. The FAQ answers *Is Application Gateway v1 SKU
+supported?* with no: the v1 SKU was retired on April 28, 2026, is no longer supported, and its owners should move to v2
+as soon as possible, *because decommissioning of the remaining v1 gateways has begun*; v1 behavior described elsewhere
+in the FAQ applies only to gateways not yet migrated. *Migrate from Application Gateway V1 to V2*, the page the topic's
+second anchor cites, says what it said in November: remaining v1 deployments can see traffic disruptions as Microsoft
+blocks the data path and deletes the resources, Microsoft will tell each customer the timeline for deleting their v1
+deployments, and after that notice it deletes those not migrated. Its metadata still carries August 26 and its footer
+says August 27, and the anchor now cites the footer, as the site's anchors do. *What is Azure Application Gateway?*,
+updated September 10, still says the v1 SKUs *retire on April 28, 2026, and are no longer supported*, and that gateways
+not migrated *might experience traffic disruption as the underlying hardware is decommissioned*; the topic's first
+anchor quotes it as it stands, so it was left alone. *What is Azure Application Gateway v2?*, the same date, says V1
+*retired on April 28, 2026*, and *Frequently asked questions about Application Gateway V1 retirement*, updated May 1,
+says what the migration page says, that workloads on v1 face service disruption as Microsoft blocks the data path and
+deletes the resources. No page says when a given gateway will be deleted or how far decommissioning has gone, so the
+clause says only that it has begun, and keeps the order the migration page gives: notice to the owner, then deletion. No
+other topic makes a claim about v1; the WAF topic's two mentions of WAF_v2 are about where a policy attaches, and they
+stand.
+
+**What the census caught.** Three queries were added before the edit and opened at **0 of 3**, two zeros and a miss; all
+three close answered, 2,456 of 2,478 in all. *is application gateway v1 still supported* had found three SAP topics
+through *supported*, a word the topic did not have, since it said *without support*; it now finds the topic beside them,
+because the topic says *no longer supported*, as the FAQ and the overviews do. The census after the first build caught
+two things the draft did. *application gateway v1 traffic disruption* stayed at zero, because the draft said *can be
+disrupted*, and *disrupted* does not hold *disruption*; the clause took the migration page's own *traffic disruptions*.
+And *custom themes*, recorded as wide at 191, went to 192: the search's `-es` rule offers both *theme* and *them* as
+singulars of *themes*, and the draft's *traffic through them* put a four-letter *them* in the card that has *custom
+probes*. The clause says *they* instead, and the second census moved nothing but the three new queries.
+
+**The queue.** The wave cost the page 368 bytes and 4,074 are left: `page_budget.py` still says room for about one topic
+at the average. The gaps of AB-731, AB-620, AB-410 and AB-100 still wait on the page budget. Every fact anchor on the
+site was checked in November or December 2026, so the next corrections are not found by age. They are found by the
+pages: the next wave takes the topics whose `volatile` spans were last checked in November, finds each Learn page their
+anchors cite, and re-reads the ones Learn has updated since the date the anchor gives.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -6787,5 +6833,34 @@ table points to §185 to §218 now. plan.md is 6,791 lines.
 ```
 2 commits · 4 topics corrected, 0 added · 3 spans and 1 anchor added, 3 anchors amended · 1 wrong verdict reversed
 census 2,453 of 2,475, 0 unexplained · 3 queries, 0 of 3 -> 3 of 3 · page: 2,107 bytes, 4,442 left, ~1 topic
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the two-hundred-and-fourteenth wave, one FAQ answer read and one clause brought up to it
+
+§218's queue. *Content ideas* §219 is the table.
+
+### Read first
+
+Five Learn pages on Application Gateway: *Frequently asked questions about Application Gateway*, *Migrate from
+Application Gateway V1 to V2*, *Frequently asked questions about Application Gateway V1 retirement*, *What is Azure
+Application Gateway?* and *What is Azure Application Gateway v2?*. The queue asked whether Microsoft had given its
+notice. No page says whether every owner has been told, but the FAQ says more: decommissioning of the remaining v1
+gateways has begun. The migration page says what decommissioning does and in what order, and the retirement FAQ and the
+two overviews say nothing the topic's anchors do not already hold.
+
+### What the gates found
+
+The census added three queries before the edit, opened at 0 of 3 and closed at 3 of 3, 2,456 of 2,478 in all. After the
+first build it caught one of the three still at zero, because *disrupted* does not hold *disruption*, and one older
+query one card wider, *custom themes* at 192, because the search offers *them* as a singular of *themes*; both were
+fixed in the clause, and the second census moved nothing else. The plan-numbers gate caught the dated-claims row and the
+README's element count, 250 spans and 2,055 anchors, 2,305 dated claims, and 175,896 elements, and both were updated.
+The social card did not change. The page grew by 368 bytes, and 4,074 are left. The *Content ideas* row of the contents
+table points to §185 to §219 now. plan.md is 6,866 lines.
+
+```
+2 commits · 1 topic corrected, 0 added · 1 span added, 1 anchor amended · 1 future tense the calendar overtook
+census 2,456 of 2,478, 0 unexplained · 3 queries, 0 of 3 -> 3 of 3 · page: 368 bytes, 4,074 left, ~1 topic
 48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
