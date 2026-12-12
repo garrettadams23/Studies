@@ -73,7 +73,7 @@ the row needs was already running. Three are left, and all three want a stopwatc
 | Gates | **48**, and the same 48 in `make all` and in CI | `check_gates.py` |
 | Gate results | check · smoke **169** · search **59** · resilience **64** · axe 33/33 · mobile 16/16 · visual 2/2 · backup 3/3. The error-code lookup added one check to each of smoke, mobile and axe's two themes, the expand switch one to smoke, and the owner's 0x80070001 one more to smoke, and the codes the topics name one more. Visual is 0/2 in the container that ran the last session, and that is not a regression: its Playwright is 1.63.0, whose Chromium 153 draws the chip labels about 10% wider than the 1.56.0 CI pins (Chromium 141), and CI matched the same baselines 2/2 on 2026-10-11. `visual_test.mjs` names both versions now, and refuses `--update` under any Playwright but the pinned one | `make all` |
 | Cards ending on a table with no verdict | **10**, all deliberate lookup tables in `military` — two of the original twelve turned out to have a judgement their table was carrying silently | `lint_content.py` |
-| Session records | **29** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
+| Session records | **30** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
 
 **`make all` is the contract — and it held a claim it could not keep.** *If it passes, CI
 passes* was written when `check_gates.py` was added, because the workflow had been red on
@@ -4524,6 +4524,71 @@ checked in November. The next wave reads Learn's page on it again and either cha
 happened, or the date, if it moved; it costs a few bytes and fits. After it, the next path is AB-731's, whose guide
 holds from January 11, 2027, if a path still fits what is left. This file is 6,284 lines after this record.
 
+## 214. What shipped — the two-hundred-and-ninth wave, two retirements that came while the site still said they were coming
+
+Recorded below as *Session — the two-hundred-and-ninth wave, two dates that passed while the site still said they were
+coming*. §213's queue.
+
+| Where | Said | Says now | Learn, read again in December 2026 |
+|---|---|---|---|
+| *Foundry Agent Service* | Microsoft *is retiring* Foundry's workflows on 1 December 2026 | Microsoft *set* 1 December 2026 for retiring them; since then the workflow designer and in-portal runs are out of support, a workflow's YAML definition still runs as a hosted agent, and Azure Logic Apps is the way to keep a visual designer | *Build a workflow in Microsoft Foundry (Preview)*, dated July 31, 2026, which still says *is retiring*, and its migration guide |
+| *Cert Roadmaps — Choosing a Path* | AB-650 *replaces* MS-102, *retiring* on 30 November 2026 | AB-650 *replaced* MS-102, *retired* on 30 November 2026 | MS-102's exam and certification pages: retired on November 30, 2026, at 11:59 PM Central Standard Time |
+| *Preparing Active Directory for Sync*, twice, and *Defender Threat Intelligence* | MS-102's outline, for an exam *retiring* on 30 November 2026 | for an exam *that retired* on 30 November 2026 | MS-102's study guide, in the same words |
+| MS-102's path, its blurb | Microsoft *retires* MS-102 and its certification | Microsoft *retired* them | the certification page |
+| MS-102's path, its audience | Anyone revising for MS-102 | Anyone administering Microsoft 365 the way MS-102 measured it, since the exam retired; AB-650's path reuses most of this one | AB-650's path holds 23 of its 35 steps |
+| AB-650's path, its blurb | in place of MS-102, which *retires* on 30 November 2026 | which *retired* | the exam page |
+
+**Why now, and what Learn says.** §213's queue found *Foundry Agent Service* saying that Microsoft *is retiring*
+Foundry's workflows on 1 December 2026, a date then eleven days past, in a span checked in November. Learn's page on
+building a workflow, dated July 31, 2026, still says Microsoft Foundry *is retiring* workflows on December 1, 2026, so
+the source trails its own date too, and its migration guide says what the date changed: after December 1, 2026 the
+visual designer and in-portal workflow execution aren't supported, Foundry continues to run YAML-based workflow
+definitions when they are deployed as a hosted agent, and the ways out are Microsoft Agent Framework, recommended, Azure
+Logic Apps for a fully visual, low-code designer, and agent-to-agent (A2A) for lightweight hand-offs. The date held, so
+only the tense had to change, and the sentence now says what has been true since: the designer and in-portal runs are
+out of support, a workflow's YAML definition still runs as a hosted agent, and Logic Apps is the visual alternative to
+Agent Framework. Its span and its fact anchor are checked December 2026.
+
+**The same slip elsewhere.** Every topic's visible text was scanned for a date on or before 12 December 2026 within
+reach of a word that puts it in the future, and the path blurbs the same way. The first scan found 14 sentences, a
+second with more markers 27, and a third, which added bare verbs such as *retiring*, *retires*, *ending* and *from*, 71.
+Each was read. One more date had passed under a future tense: MS-102 was retired on November 30, 2026, at 11:59 PM
+Central Standard Time, in the words of its exam page, its study guide and the certification page, and the site said it
+*retires* or was *retiring* in six places. A seventh sentence had no tense to fix: the MS-102 path's audience line said
+*Anyone revising for MS-102*, which nobody can do now, and it says instead who the path still serves, and that AB-650's
+path, which holds 23 of its 35 steps, reuses most of it. Learn's exam page still shows *Retirement date: none* beneath
+the banner that says the exam was retired, the second page this wave found trailing its own event. The rename registry
+has held MS-102 → AB-650 since November, and `check_renames.py` counts 0 unexplained uses. The other sentences held,
+because their dates come with a past tense, or with *from* or *since* and a present verb, which reads true after the
+date: the Load Balancer's inbound NAT pools, which can no longer be created from 15 November 2026; database watcher, of
+which since 9 November 2026 none can be created or edited; Targeted release, whose membership commercial tenants cannot
+change from November 2026; and the baseline security mode's Publisher block, which Learn says leaves Microsoft 365 from
+October 2026.
+
+**What the census caught.** The first rewrite of the Foundry sentence dropped the word *retiring*, and `foundry
+workflows retiring`, which this topic answers, found nothing, since the search matches the letters as written and
+*retired* does not hold *retiring*. The sentence was rewritten to keep the word: *Microsoft set 1 December 2026 for
+retiring Foundry's workflows*. The second rewrite called the designer *unsupported*, and `copilot supported file types`
+gained this topic as an eleventh card, listed ahead of the one it wants, because the search matches inside words and
+*unsupported* holds *supported*; nothing in the topic had held *support* before. *Out of support* says what Learn says
+without that substring, and the four other queries that hold *support* were tested against the topic before the build:
+none has all its words in it. The census then matched the last wave's line for line. The new sentence's YAML is the
+topic's first, and the build gave it an expansion, one more content element, which the README's count now says: 175,889.
+
+**The queue.** Learn's search for this wave also turned up Microsoft Entra's FAQ on the retirement of Microsoft-provided
+SMS and voice authentication, dated December 9, 2026. Since September 1, 2026, users enabled for SMS or voice have been
+enabled for passkeys automatically, and registration campaigns were changed once to Microsoft managed, to target
+passkeys; from February 1, 2027 users can no longer use Microsoft-provided SMS or voice for MFA, Global Administrators
+and external users from July 1, 2027, and the retirement applies across Entra, SSPR included; a tenant that needs SMS or
+voice contracts a telephony provider through Microsoft Security Store. *Multi-Factor Authentication — Layers of Proof*
+still says that a Microsoft-managed campaign targets people using text messages or voice calls with Authenticator, and
+*Self-Service Password Reset &amp; Password Protection* lists text messages and voice calls among SSPR's methods;
+neither mentions the retirement. The next wave reads Learn's main article on it and its page on the registration
+campaign, and corrects both topics; it costs a few hundred bytes and fits. After it, the next path is AB-731's, whose
+guide holds from January 11, 2027. These corrections cost the page 879 bytes and 16,082 are left, still room for about
+two topics, and AB-620's eight gaps, AB-410's seven and AB-100's four still wait on the owner's decision on the page
+budget. This file is 6,383 lines after this record.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -6280,5 +6345,39 @@ ideas* row of the contents table points to §185 to §213 now.
 terms: 36 from 36 bullets, 8 absent once 27 patterns were corrected after their hits were read
 claims: 50 on 20 steps and 18 on the topics the gaps name, 0 failed
 census 2,444 of 2,466, 0 unexplained · page: 7,890 bytes for the path, 16,961 left, ~2 topics
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the two-hundred-and-ninth wave, two dates that passed while the site still said they were coming
+
+§213's queue. *Content ideas* §214 is the table.
+
+### Read first
+
+Learn's page on building a workflow in Microsoft Foundry and its migration guide, read again in December 2026, and
+MS-102's exam page, study guide and certification page, which say the exam and its certification were retired on
+November 30, 2026. Eight sentences were corrected, five in four topics and three in two paths' entries, across five data
+files: one in `cloud`, one in `eng`, two in `infra`, one in `m365` and three in `paths.json`. No topic was added and no
+path changed its steps.
+
+### What the gates found
+
+A correction wave adds no census queries, and the census held at 2,444 of 2,466 only on the third build. The first
+rewrite of the Foundry sentence lost the word *retiring*, and `foundry workflows retiring` found nothing; the second
+said *unsupported*, which holds *supported* for a search that matches inside words, and `copilot supported file types`
+gained the topic as an eleventh card. *Out of support* kept Learn's meaning, the four other queries that hold *support*
+were tested against the topic before the build, and the third census matched the last wave's line for line.
+`check_plan_numbers.py` failed once, on the README: the expansion the build gave the new sentence's YAML is one more
+content element, 175,889, and the README said 175,888. `check_renames.py` counts 0 unexplained uses, since the registry
+already held MS-102 → AB-650. The scan behind the corrections read 71 sentences dated on or before 12 December 2026 near
+a word that once made the date future; two claims had passed, and the rest read true after their dates. The social card
+did not change, since it counts topics and domains, and the page budget still has room for about two topics; the
+corrections cost 879 bytes and 16,082 are left. The *Content ideas* row of the contents table points to §185 to §214
+now.
+
+```
+2 commits · 8 sentences corrected in 5 files · 0 topics added · paths 142, steps 3,070 · topics 1,718
+scan: 14, then 27, then 71 sentences dated on or before 12 December 2026 near a future marker, read; 2 claims had passed
+census 2,444 of 2,466, 0 unexplained, on the third build · page: 879 bytes for the corrections, 16,082 left, ~2 topics
 48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
