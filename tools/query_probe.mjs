@@ -179,6 +179,8 @@
  *   node tools/query_probe.mjs --zero       # only the ones that found nothing
  *   node tools/query_probe.mjs --reader "service desk"
  *   node tools/query_probe.mjs --self-test   # the staleness check, on fixtures
+ *   node tools/query_probe.mjs --draft cloud draft.html   # what a topic not yet
+ *                                                         # spliced would move
  */
 
 import { existsSync, readFileSync } from "fs";
@@ -241,6 +243,9 @@ const ONLY_ZERO = args.includes("--zero");
 const CHECK_PLAN = args.includes("--check-plan");
 const READER_ARG = args.includes("--reader");
 const READER = args.includes("--reader") ? args[args.indexOf("--reader") + 1] : "";
+// The draft screen at the end of this file, in place of the census.
+const DRAFT_AT = args.indexOf("--draft");
+const DRAFT = DRAFT_AT >= 0 ? args.slice(DRAFT_AT + 1, DRAFT_AT + 3) : null;
 
 // Grouped by who is asking, because that is how the gaps cluster. A query that
 // has been investigated and left alone deliberately carries `keep`, naming which
@@ -311,7 +316,7 @@ const READERS = [
      "hw/conference-room-technology-the-av-stack-and-why-it-always-br"],
     // ── batch seventeen ──
     ["how do i prove it is not the network",
-     "wide and inherent, and the widest noun this site has: `network` is the only word left after the stop list drops `how do i prove it is not the`, and it is in a fifth of the corpus. The answer is inside the set — `ops` *Troubleshooting Like a Pro* and `net`'s own troubleshooting cards are all in the 83. Ranking would pick between them; this matcher is a filter"],
+     "wide and inherent, and the widest noun this site has: `network` is the only word left after the stop list drops `how do i prove it is not the`, and it is in a fifth of the corpus. The answer is inside the set — `ops` *Troubleshooting Like a Pro* and `net`'s own troubleshooting cards are all among its matches. Ranking would pick between them; this matcher is a filter"],
     ["the user has two accounts", "",
      "infra/one-user-two-accounts-how-sync-matches-people-and-fixing-the"],
     ["the software installed but does not appear", "",
@@ -1303,6 +1308,869 @@ const READERS = [
     ["vertipaq compression", "", "cloud/semantic-model-storage-modes-import-directquery-dual-direct-"],
     ["directquery million row limit", "", "cloud/semantic-model-storage-modes-import-directquery-dual-direct-"],
     ["make changes to this model", "", "cloud/semantic-model-storage-modes-import-directquery-dual-direct-"],
+    // ── hundred-and-seventy-second wave: DP-600's DAX, as a topic after Semantic Model Storage Modes, added before it ──
+    ["dax filter context", "", "cloud/dax-row-and-filter-context-calculate-variables-iterators-win"],
+    ["row context vs filter context", "", "cloud/dax-row-and-filter-context-calculate-variables-iterators-win"],
+    ["context transition", "", "cloud/dax-row-and-filter-context-calculate-variables-iterators-win"],
+    ["calculate function dax", "", "cloud/dax-row-and-filter-context-calculate-variables-iterators-win"],
+    ["keepfilters", "", "cloud/dax-row-and-filter-context-calculate-variables-iterators-win"],
+    ["removefilters percent of total", "", "cloud/dax-row-and-filter-context-calculate-variables-iterators-win"],
+    ["dax variables", "", "cloud/dax-row-and-filter-context-calculate-variables-iterators-win"],
+    ["sumx vs sum", "", "cloud/dax-row-and-filter-context-calculate-variables-iterators-win"],
+    ["rankx", "", "cloud/dax-row-and-filter-context-calculate-variables-iterators-win"],
+    ["offset index window dax", "", "cloud/dax-row-and-filter-context-calculate-variables-iterators-win"],
+    ["running total dax", "", "cloud/dax-row-and-filter-context-calculate-variables-iterators-win"],
+    ["isinscope", "", "cloud/dax-row-and-filter-context-calculate-variables-iterators-win"],
+    ["selectedvalue", "", "cloud/dax-row-and-filter-context-calculate-variables-iterators-win"],
+    ["measure vs calculated column", "", "cloud/dax-row-and-filter-context-calculate-variables-iterators-win"],
+    ["visual calculations", "", "cloud/dax-row-and-filter-context-calculate-variables-iterators-win"],
+    ["dax user-defined functions", "", "cloud/dax-row-and-filter-context-calculate-variables-iterators-win"],
+    // ── hundred-and-seventy-third wave: DP-600's model structures, as a topic after the DAX one, added before it ──
+    ["bidirectional relationship power bi", "", "cloud/semantic-model-relationships-cardinality-cross-filter-direct"],
+    ["cross filter direction", "", "cloud/semantic-model-relationships-cardinality-cross-filter-direct"],
+    ["inactive relationship", "", "cloud/semantic-model-relationships-cardinality-cross-filter-direct"],
+    ["userelationship", "", "cloud/semantic-model-relationships-cardinality-cross-filter-direct"],
+    ["role playing dimension power bi", "", "cloud/semantic-model-relationships-cardinality-cross-filter-direct"],
+    ["many to many relationship power bi", "", "cloud/semantic-model-relationships-cardinality-cross-filter-direct"],
+    ["bridge table", "", "cloud/semantic-model-relationships-cardinality-cross-filter-direct"],
+    ["blank row in slicer", "", "cloud/semantic-model-relationships-cardinality-cross-filter-direct"],
+    ["ambiguous relationship path", "", "cloud/semantic-model-relationships-cardinality-cross-filter-direct"],
+    ["crossfilter", "", "cloud/semantic-model-relationships-cardinality-cross-filter-direct"],
+    ["treatas", "", "cloud/semantic-model-relationships-cardinality-cross-filter-direct"],
+    ["calculation groups", "", "cloud/semantic-model-relationships-cardinality-cross-filter-direct"],
+    ["selectedmeasure", "", "cloud/semantic-model-relationships-cardinality-cross-filter-direct"],
+    ["dynamic format strings", "", "cloud/semantic-model-relationships-cardinality-cross-filter-direct"],
+    ["field parameters", "", "cloud/semantic-model-relationships-cardinality-cross-filter-direct"],
+    ["discourage implicit measures", "", "cloud/semantic-model-relationships-cardinality-cross-filter-direct"],
+    // ── hundred-and-seventy-fourth wave: DP-600's third gap, optimizing a semantic model, added before the topic ──
+    ["performance analyzer power bi", "", "cloud/optimizing-a-semantic-model-performance-analyzer-dax-query-v"],
+    ["why is my power bi report slow", "", "cloud/optimizing-a-semantic-model-performance-analyzer-dax-query-v"],
+    ["dax query view", "", "cloud/optimizing-a-semantic-model-performance-analyzer-dax-query-v"],
+    ["dax studio server timings", "", "cloud/optimizing-a-semantic-model-performance-analyzer-dax-query-v"],
+    ["formula engine vs storage engine", "", "cloud/optimizing-a-semantic-model-performance-analyzer-dax-query-v"],
+    ["best practice analyzer power bi", "", "cloud/optimizing-a-semantic-model-performance-analyzer-dax-query-v"],
+    ["incremental refresh power bi", "", "cloud/optimizing-a-semantic-model-performance-analyzer-dax-query-v"],
+    ["rangestart rangeend", "", "cloud/optimizing-a-semantic-model-performance-analyzer-dax-query-v"],
+    ["incremental refresh detect data changes", "", "cloud/optimizing-a-semantic-model-performance-analyzer-dax-query-v"],
+    ["only refresh complete days", "", "cloud/optimizing-a-semantic-model-performance-analyzer-dax-query-v"],
+    ["direct lake slow first query", "", "cloud/optimizing-a-semantic-model-performance-analyzer-dax-query-v"],
+    ["incremental framing", "", "cloud/optimizing-a-semantic-model-performance-analyzer-dax-query-v"],
+    ["keep your direct lake data up to date", "", "cloud/optimizing-a-semantic-model-performance-analyzer-dax-query-v"],
+    ["directlakebehavior", "", "cloud/optimizing-a-semantic-model-performance-analyzer-dax-query-v"],
+    ["query reduction settings", "", "cloud/optimizing-a-semantic-model-performance-analyzer-dax-query-v"],
+    ["how many visuals per page", "", "cloud/optimizing-a-semantic-model-performance-analyzer-dax-query-v"],
+    // ── hundred-and-seventy-fifth wave: DP-600's fourth gap, the Power BI development lifecycle, added before the topic ──
+    ["pbip", "", "cloud/power-bi-development-lifecycle-desktop-projects-tmdl-pbir-th"],
+    ["power bi desktop project", "", "cloud/power-bi-development-lifecycle-desktop-projects-tmdl-pbir-th"],
+    ["pbir", "", "cloud/power-bi-development-lifecycle-desktop-projects-tmdl-pbir-th"],
+    ["tmdl", "", "cloud/power-bi-development-lifecycle-desktop-projects-tmdl-pbir-th"],
+    ["xmla endpoint", "", "cloud/power-bi-development-lifecycle-desktop-projects-tmdl-pbir-th"],
+    ["enable xmla read write", "", "cloud/power-bi-development-lifecycle-desktop-projects-tmdl-pbir-th"],
+    ["ssms connect to power bi workspace", "", "cloud/power-bi-development-lifecycle-desktop-projects-tmdl-pbir-th"],
+    ["power bi template", "", "cloud/power-bi-development-lifecycle-desktop-projects-tmdl-pbir-th"],
+    ["pbit vs pbix", "", "cloud/power-bi-development-lifecycle-desktop-projects-tmdl-pbir-th"],
+    ["pbids", "", "cloud/power-bi-development-lifecycle-desktop-projects-tmdl-pbir-th"],
+    ["build permission", "", "cloud/power-bi-development-lifecycle-desktop-projects-tmdl-pbir-th"],
+    ["shared semantic model", "", "cloud/power-bi-development-lifecycle-desktop-projects-tmdl-pbir-th"],
+    ["lineage view", "", "cloud/power-bi-development-lifecycle-desktop-projects-tmdl-pbir-th"],
+    ["impact analysis power bi", "", "cloud/power-bi-development-lifecycle-desktop-projects-tmdl-pbir-th"],
+    ["tabular editor deploy", "", "cloud/power-bi-development-lifecycle-desktop-projects-tmdl-pbir-th"],
+    ["cannot download pbix", "", "cloud/power-bi-development-lifecycle-desktop-projects-tmdl-pbir-th"],
+    // ── hundred-and-seventy-sixth wave: DP-600's fifth and last gap, warehouse views, functions, procedures, the query editors and OneLake integration, added before the topic ──
+    ["fabric warehouse stored procedure", "", "cloud/views-stored-procedures-functions-in-a-fabric-warehouse-the-"],
+    ["create view in fabric warehouse", "", "cloud/views-stored-procedures-functions-in-a-fabric-warehouse-the-"],
+    ["parameterized view", "", "cloud/views-stored-procedures-functions-in-a-fabric-warehouse-the-"],
+    ["inline table valued function", "", "cloud/views-stored-procedures-functions-in-a-fabric-warehouse-the-"],
+    ["scalar udf inlining", "", "cloud/views-stored-procedures-functions-in-a-fabric-warehouse-the-"],
+    ["scalar udf execution is currently unavailable in this context", "", "cloud/views-stored-procedures-functions-in-a-fabric-warehouse-the-"],
+    ["visual query editor", "", "cloud/views-stored-procedures-functions-in-a-fabric-warehouse-the-"],
+    ["visual query builder", "", "cloud/views-stored-procedures-functions-in-a-fabric-warehouse-the-"],
+    ["save as view", "", "cloud/views-stored-procedures-functions-in-a-fabric-warehouse-the-"],
+    ["sp_refreshview", "", "cloud/views-stored-procedures-functions-in-a-fabric-warehouse-the-"],
+    ["with schemabinding", "", "cloud/views-stored-procedures-functions-in-a-fabric-warehouse-the-"],
+    ["onelake integration for semantic models", "", "cloud/views-stored-procedures-functions-in-a-fabric-warehouse-the-"],
+    ["eventhouse onelake availability", "", "cloud/views-stored-procedures-functions-in-a-fabric-warehouse-the-"],
+    ["view vs function vs stored procedure", "", "cloud/views-stored-procedures-functions-in-a-fabric-warehouse-the-"],
+    ["begin tran in the fabric query editor", "", "cloud/views-stored-procedures-functions-in-a-fabric-warehouse-the-"],
+    ["stored procedure output parameter", "", "cloud/views-stored-procedures-functions-in-a-fabric-warehouse-the-"],
+    // ── hundred-and-seventy-eighth wave: PL-300's first gap, Power Query in Power BI Desktop, added before the topic ──
+    ["power query privacy levels", "", "cloud/power-query-in-power-bi-desktop-privacy-levels-credentials-p"],
+    ["formula.firewall rebuild this data combination", "", "cloud/power-query-in-power-bi-desktop-privacy-levels-credentials-p"],
+    ["fast combine", "", "cloud/power-query-in-power-bi-desktop-privacy-levels-credentials-p"],
+    ["data source settings edit permissions", "", "cloud/power-query-in-power-bi-desktop-privacy-levels-credentials-p"],
+    ["manage parameters power query", "", "cloud/power-query-in-power-bi-desktop-privacy-levels-credentials-p"],
+    ["convert to parameter", "", "cloud/power-query-in-power-bi-desktop-privacy-levels-credentials-p"],
+    ["column quality column distribution", "", "cloud/power-query-in-power-bi-desktop-privacy-levels-credentials-p"],
+    ["column profiling based on entire data set", "", "cloud/power-query-in-power-bi-desktop-privacy-levels-credentials-p"],
+    ["remove errors power query", "", "cloud/power-query-in-power-bi-desktop-privacy-levels-credentials-p"],
+    ["datasource.notfound", "", "cloud/power-query-in-power-bi-desktop-privacy-levels-credentials-p"],
+    ["change type using locale", "", "cloud/power-query-in-power-bi-desktop-privacy-levels-credentials-p"],
+    ["unpivot other columns", "", "cloud/power-query-in-power-bi-desktop-privacy-levels-credentials-p"],
+    ["parse json column", "", "cloud/power-query-in-power-bi-desktop-privacy-levels-credentials-p"],
+    ["reference vs duplicate query", "", "cloud/power-query-in-power-bi-desktop-privacy-levels-credentials-p"],
+    ["left anti join merge", "", "cloud/power-query-in-power-bi-desktop-privacy-levels-credentials-p"],
+    ["disable load staging query", "", "cloud/power-query-in-power-bi-desktop-privacy-levels-credentials-p"],
+    // ── hundred-and-seventy-ninth wave: PL-300's second gap, date tables, time intelligence, semi-additive and quick measures, statistics and column properties, added before the draft ──
+    ["mark as date table", "", "cloud/date-tables-time-intelligence-in-power-bi-mark-as-date-table"],
+    ["calendarauto", "", "cloud/date-tables-time-intelligence-in-power-bi-mark-as-date-table"],
+    ["turn off auto date time", "", "cloud/date-tables-time-intelligence-in-power-bi-mark-as-date-table"],
+    ["sameperiodlastyear", "", "cloud/date-tables-time-intelligence-in-power-bi-mark-as-date-table"],
+    ["totalytd fiscal year end", "", "cloud/date-tables-time-intelligence-in-power-bi-mark-as-date-table"],
+    ["calendar based time intelligence", "", "cloud/date-tables-time-intelligence-in-power-bi-mark-as-date-table"],
+    ["week to date", "", "cloud/date-tables-time-intelligence-in-power-bi-mark-as-date-table"],
+    ["semi-additive measure", "", "cloud/date-tables-time-intelligence-in-power-bi-mark-as-date-table"],
+    ["closingbalancemonth", "", "cloud/date-tables-time-intelligence-in-power-bi-mark-as-date-table"],
+    ["data category state or country", "", "cloud/date-tables-time-intelligence-in-power-bi-mark-as-date-table"],
+    ["quick measures", "", "cloud/date-tables-time-intelligence-in-power-bi-mark-as-date-table"],
+    ["median dax", "", "cloud/date-tables-time-intelligence-in-power-bi-mark-as-date-table"],
+    ["stdev.s vs stdev.p", "", "cloud/date-tables-time-intelligence-in-power-bi-mark-as-date-table"],
+    ["sort month name by month number", "", "cloud/date-tables-time-intelligence-in-power-bi-mark-as-date-table"],
+    ["display folder", "", "cloud/date-tables-time-intelligence-in-power-bi-mark-as-date-table"],
+    ["default summarization", "", "cloud/date-tables-time-intelligence-in-power-bi-mark-as-date-table"],
+    // ── hundred-and-eightieth wave: PL-300's third gap, building a report — visuals, the Format pane, themes, conditional formatting, slicers and filters, the page, paginated reports and Copilot, added before the draft ──
+    ["report theme json", "", "cloud/building-a-power-bi-report-choosing-a-visual-the-format-pane"],
+    ["conditional formatting rules percent", "", "cloud/building-a-power-bi-report-choosing-a-visual-the-format-pane"],
+    ["data bars conditional formatting", "", "cloud/building-a-power-bi-report-choosing-a-visual-the-format-pane"],
+    ["dynamic title dax", "", "cloud/building-a-power-bi-report-choosing-a-visual-the-format-pane"],
+    ["slicer select all", "", "cloud/building-a-power-bi-report-choosing-a-visual-the-format-pane"],
+    ["relative time slicer", "", "cloud/building-a-power-bi-report-choosing-a-visual-the-format-pane"],
+    ["lock filter power bi", "", "cloud/building-a-power-bi-report-choosing-a-visual-the-format-pane"],
+    ["filter pane apply button", "", "cloud/building-a-power-bi-report-choosing-a-visual-the-format-pane"],
+    ["paginated report vs power bi report", "", "cloud/building-a-power-bi-report-choosing-a-visual-the-format-pane"],
+    ["report builder rdl", "", "cloud/building-a-power-bi-report-choosing-a-visual-the-format-pane"],
+    ["copilot narrative visual", "", "cloud/building-a-power-bi-report-choosing-a-visual-the-format-pane"],
+    ["copilot create report page", "", "cloud/building-a-power-bi-report-choosing-a-visual-the-format-pane"],
+    ["which power bi visual to use", "", "cloud/building-a-power-bi-report-choosing-a-visual-the-format-pane"],
+    ["certified custom visual", "", "cloud/building-a-power-bi-report-choosing-a-visual-the-format-pane"],
+    ["canvas size power bi report", "", "cloud/building-a-power-bi-report-choosing-a-visual-the-format-pane"],
+    ["q&a visual deprecated", "", "cloud/building-a-power-bi-report-choosing-a-visual-the-format-pane"],
+    // ── hundred-and-eighty-first wave: PL-300's fourth gap, part one — bookmarks, buttons and navigators, drillthrough, tooltips, interactions between visuals, the Selection pane, sorting and sync slicers, added before the draft ──
+    ["bookmark resets filters", "", "cloud/power-bi-report-interactivity-bookmarks-buttons-drillthrough"],
+    ["bookmark navigator", "", "cloud/power-bi-report-interactivity-bookmarks-buttons-drillthrough"],
+    ["report page tooltip", "", "cloud/power-bi-report-interactivity-bookmarks-buttons-drillthrough"],
+    ["tooltip sentence template", "", "cloud/power-bi-report-interactivity-bookmarks-buttons-drillthrough"],
+    ["edit interactions power bi", "", "cloud/power-bi-report-interactivity-bookmarks-buttons-drillthrough"],
+    ["drilling filters other visuals", "", "cloud/power-bi-report-interactivity-bookmarks-buttons-drillthrough"],
+    ["page navigator", "", "cloud/power-bi-report-interactivity-bookmarks-buttons-drillthrough"],
+    ["conditional page navigation button", "", "cloud/power-bi-report-interactivity-bookmarks-buttons-drillthrough"],
+    ["sort table by multiple columns", "", "cloud/power-bi-report-interactivity-bookmarks-buttons-drillthrough"],
+    ["sort axis power bi", "", "cloud/power-bi-report-interactivity-bookmarks-buttons-drillthrough"],
+    ["sync slicers across pages", "", "cloud/power-bi-report-interactivity-bookmarks-buttons-drillthrough"],
+    ["apply all slicers button", "", "cloud/power-bi-report-interactivity-bookmarks-buttons-drillthrough"],
+    ["selection pane hide visual", "", "cloud/power-bi-report-interactivity-bookmarks-buttons-drillthrough"],
+    ["group visuals power bi", "", "cloud/power-bi-report-interactivity-bookmarks-buttons-drillthrough"],
+    ["drillthrough back button", "", "cloud/power-bi-report-interactivity-bookmarks-buttons-drillthrough"],
+    ["cross-report drillthrough", "", "cloud/power-bi-report-interactivity-bookmarks-buttons-drillthrough"],
+    ["drillthrough vs drill down", "", "cloud/power-bi-report-interactivity-bookmarks-buttons-drillthrough"],
+    ["lasso select data points", "", "cloud/power-bi-report-interactivity-bookmarks-buttons-drillthrough"],
+    // ── hundred-and-eighty-second wave: PL-300's fourth gap, part two — mobile layouts, accessible design, export data and its settings, personalized visuals and automatic page refresh, added before the draft ──
+    ["power bi mobile layout", "", "cloud/power-bi-reports-for-every-reader-mobile-layout-accessibilit"],
+    ["auto create mobile layout", "", "cloud/power-bi-reports-for-every-reader-mobile-layout-accessibilit"],
+    ["phone portrait report view", "", "cloud/power-bi-reports-for-every-reader-mobile-layout-accessibilit"],
+    ["mobile layout visual sizes", "", "cloud/power-bi-reports-for-every-reader-mobile-layout-accessibilit"],
+    ["export underlying data", "", "cloud/power-bi-reports-for-every-reader-mobile-layout-accessibilit"],
+    ["export summarized data", "", "cloud/power-bi-reports-for-every-reader-mobile-layout-accessibilit"],
+    ["export data with current layout", "", "cloud/power-bi-reports-for-every-reader-mobile-layout-accessibilit"],
+    ["csv export row limit", "", "cloud/power-bi-reports-for-every-reader-mobile-layout-accessibilit"],
+    ["excel export live connection", "", "cloud/power-bi-reports-for-every-reader-mobile-layout-accessibilit"],
+    ["disable export data", "", "cloud/power-bi-reports-for-every-reader-mobile-layout-accessibilit"],
+    ["personalize visuals", "", "cloud/power-bi-reports-for-every-reader-mobile-layout-accessibilit"],
+    ["perspective for report readers", "", "cloud/power-bi-reports-for-every-reader-mobile-layout-accessibilit"],
+    ["alt text power bi visual", "", "cloud/power-bi-reports-for-every-reader-mobile-layout-accessibilit"],
+    ["dynamic alt text measure", "", "cloud/power-bi-reports-for-every-reader-mobile-layout-accessibilit"],
+    ["tab order keyboard navigation report", "", "cloud/power-bi-reports-for-every-reader-mobile-layout-accessibilit"],
+    ["high contrast power bi", "", "cloud/power-bi-reports-for-every-reader-mobile-layout-accessibilit"],
+    ["line chart markers accessibility", "", "cloud/power-bi-reports-for-every-reader-mobile-layout-accessibilit"],
+    ["automatic page refresh", "", "cloud/power-bi-reports-for-every-reader-mobile-layout-accessibilit"],
+    ["change detection measure", "", "cloud/power-bi-reports-for-every-reader-mobile-layout-accessibilit"],
+    ["page refresh minimum interval", "", "cloud/power-bi-reports-for-every-reader-mobile-layout-accessibilit"],
+    // ── hundred-and-eighty-third wave: PL-300's fifth gap, patterns and trends — the Analyze feature, groups, bins and clusters, AI visuals, the Analytics pane's reference lines, error bars and forecast, outliers and anomalies, and Copilot's summary of the model, added before the draft ──
+    ["explain the increase power bi", "", "cloud/patterns-trends-in-power-bi-the-analyze-feature-groups-bins-"],
+    ["find where this distribution is different", "", "cloud/patterns-trends-in-power-bi-the-analyze-feature-groups-bins-"],
+    ["grouping and binning power bi", "", "cloud/patterns-trends-in-power-bi-the-analyze-feature-groups-bins-"],
+    ["power bi bin size", "", "cloud/patterns-trends-in-power-bi-the-analyze-feature-groups-bins-"],
+    ["automatically find clusters", "", "cloud/patterns-trends-in-power-bi-the-analyze-feature-groups-bins-"],
+    ["number of clusters scatter chart", "", "cloud/patterns-trends-in-power-bi-the-analyze-feature-groups-bins-"],
+    ["key influencers visual", "", "cloud/patterns-trends-in-power-bi-the-analyze-feature-groups-bins-"],
+    ["key influencers top segments", "", "cloud/patterns-trends-in-power-bi-the-analyze-feature-groups-bins-"],
+    ["decomposition tree ai split", "", "cloud/patterns-trends-in-power-bi-the-analyze-feature-groups-bins-"],
+    ["lock decomposition tree levels", "", "cloud/patterns-trends-in-power-bi-the-analyze-feature-groups-bins-"],
+    ["analytics pane reference line", "", "cloud/patterns-trends-in-power-bi-the-analyze-feature-groups-bins-"],
+    ["percentile line power bi", "", "cloud/patterns-trends-in-power-bi-the-analyze-feature-groups-bins-"],
+    ["error bars power bi", "", "cloud/patterns-trends-in-power-bi-the-analyze-feature-groups-bins-"],
+    ["forecast confidence interval power bi", "", "cloud/patterns-trends-in-power-bi-the-analyze-feature-groups-bins-"],
+    ["anomaly detection power bi line chart", "", "cloud/patterns-trends-in-power-bi-the-analyze-feature-groups-bins-"],
+    ["anomaly explanations explain by", "", "cloud/patterns-trends-in-power-bi-the-analyze-feature-groups-bins-"],
+    ["identify outliers power bi", "", "cloud/patterns-trends-in-power-bi-the-analyze-feature-groups-bins-"],
+    ["copilot summarize the model", "", "cloud/patterns-trends-in-power-bi-the-analyze-feature-groups-bins-"],
+    ["find insights anomalies trends", "", "cloud/patterns-trends-in-power-bi-the-analyze-feature-groups-bins-"],
+    ["symmetry shading scatter chart", "", "cloud/patterns-trends-in-power-bi-the-analyze-feature-groups-bins-"],
+    // ── hundred-and-eighty-fourth wave: PL-300's sixth gap, distribution — workspace apps and their audiences, org apps, dashboards and their tiles, email subscriptions, data alerts and Activator alerts, and the choice between them, added before the draft ──
+    ["publish a workspace app", "", "cloud/distributing-power-bi-content-workspace-apps-org-apps-dashbo"],
+    ["power bi app audiences", "", "cloud/distributing-power-bi-content-workspace-apps-org-apps-dashbo"],
+    ["org app vs workspace app", "", "cloud/distributing-power-bi-content-workspace-apps-org-apps-dashbo"],
+    ["push apps to end users", "", "cloud/distributing-power-bi-content-workspace-apps-org-apps-dashbo"],
+    ["update a published app", "", "cloud/distributing-power-bi-content-workspace-apps-org-apps-dashbo"],
+    ["pin a visual to a dashboard", "", "cloud/distributing-power-bi-content-workspace-apps-org-apps-dashbo"],
+    ["pin live report page", "", "cloud/distributing-power-bi-content-workspace-apps-org-apps-dashbo"],
+    ["power bi dashboard vs report", "", "cloud/distributing-power-bi-content-workspace-apps-org-apps-dashbo"],
+    ["dashboard tile refresh", "", "cloud/distributing-power-bi-content-workspace-apps-org-apps-dashbo"],
+    ["dashboard theme json", "", "cloud/distributing-power-bi-content-workspace-apps-org-apps-dashbo"],
+    ["power bi email subscription", "", "cloud/distributing-power-bi-content-workspace-apps-org-apps-dashbo"],
+    ["subscription attach full report pdf", "", "cloud/distributing-power-bi-content-workspace-apps-org-apps-dashbo"],
+    ["dynamic per recipient subscription", "", "cloud/distributing-power-bi-content-workspace-apps-org-apps-dashbo"],
+    ["subscribe external users power bi", "", "cloud/distributing-power-bi-content-workspace-apps-org-apps-dashbo"],
+    ["data alerts power bi", "", "cloud/distributing-power-bi-content-workspace-apps-org-apps-dashbo"],
+    ["set alert button activator", "", "cloud/distributing-power-bi-content-workspace-apps-org-apps-dashbo"],
+    ["choose a distribution method", "", "cloud/distributing-power-bi-content-workspace-apps-org-apps-dashbo"],
+    ["publish to web public report", "", "cloud/distributing-power-bi-content-workspace-apps-org-apps-dashbo"],
+    ["embed report in sharepoint online", "", "cloud/distributing-power-bi-content-workspace-apps-org-apps-dashbo"],
+    ["include my changes subscription", "", "cloud/distributing-power-bi-content-workspace-apps-org-apps-dashbo"],
+    // ── hundred-and-eighty-fifth wave: PL-300's seventh gap, securing the semantic model — its four permissions, row-level security roles, static and dynamic rules, role membership and testing, object-level security, and sensitivity labels on Power BI items, added before the draft ──
+    ["configure access to semantic models", "", "cloud/securing-a-power-bi-semantic-model-model-permissions-row-lev"],
+    ["semantic model build permission", "", "cloud/securing-a-power-bi-semantic-model-model-permissions-row-lev"],
+    ["read build reshare write permissions", "", "cloud/securing-a-power-bi-semantic-model-model-permissions-row-lev"],
+    ["manage permissions semantic model", "", "cloud/securing-a-power-bi-semantic-model-model-permissions-row-lev"],
+    ["implement row-level security roles", "", "cloud/securing-a-power-bi-semantic-model-model-permissions-row-lev"],
+    ["rls dax filter expression", "", "cloud/securing-a-power-bi-semantic-model-model-permissions-row-lev"],
+    ["dynamic rls userprincipalname", "", "cloud/securing-a-power-bi-semantic-model-model-permissions-row-lev"],
+    ["username vs userprincipalname", "", "cloud/securing-a-power-bi-semantic-model-model-permissions-row-lev"],
+    ["configure row-level security group membership", "", "cloud/securing-a-power-bi-semantic-model-model-permissions-row-lev"],
+    ["rls microsoft 365 group not supported", "", "cloud/securing-a-power-bi-semantic-model-model-permissions-row-lev"],
+    ["test as role power bi", "", "cloud/securing-a-power-bi-semantic-model-model-permissions-row-lev"],
+    ["view as roles desktop", "", "cloud/securing-a-power-bi-semantic-model-model-permissions-row-lev"],
+    ["rls not applied to contributors", "", "cloud/securing-a-power-bi-semantic-model-model-permissions-row-lev"],
+    ["user sees no data rls", "", "cloud/securing-a-power-bi-semantic-model-model-permissions-row-lev"],
+    ["rls roles are additive", "", "cloud/securing-a-power-bi-semantic-model-model-permissions-row-lev"],
+    ["object-level security tmdl view", "", "cloud/securing-a-power-bi-semantic-model-model-permissions-row-lev"],
+    ["hide a column from some users power bi", "", "cloud/securing-a-power-bi-semantic-model-model-permissions-row-lev"],
+    ["apply sensitivity labels power bi", "", "cloud/securing-a-power-bi-semantic-model-model-permissions-row-lev"],
+    ["sensitivity label downstream inheritance", "", "cloud/securing-a-power-bi-semantic-model-model-permissions-row-lev"],
+    ["mandatory label policy power bi", "", "cloud/securing-a-power-bi-semantic-model-model-permissions-row-lev"],
+    // ── hundred-and-eighty-seventh wave: AZ-120's first gap, planning SAP on Azure — sizing in SAPS, the SAP Notes that gate support, the scenarios Azure supports, vCPU quotas, licensing and support, and the migration options, added before the draft ──
+    ["size sap workloads for azure", "", "cloud/sap-on-azure-planning-saps-sizing-the-sap-notes-that-gate-su"],
+    ["saps sizing", "", "cloud/sap-on-azure-planning-saps-sizing-the-sap-notes-that-gate-su"],
+    ["sap note 1928533", "", "cloud/sap-on-azure-planning-saps-sizing-the-sap-notes-that-gate-su"],
+    ["sap note 2015553", "", "cloud/sap-on-azure-planning-saps-sizing-the-sap-notes-that-gate-su"],
+    ["sap support prerequisites azure", "", "cloud/sap-on-azure-planning-saps-sizing-the-sap-notes-that-gate-su"],
+    ["sap hana certified iaas platforms", "", "cloud/sap-on-azure-planning-saps-sizing-the-sap-notes-that-gate-su"],
+    ["sap supported scenarios on azure", "", "cloud/sap-on-azure-planning-saps-sizing-the-sap-notes-that-gate-su"],
+    ["sap two tier vs three tier", "", "cloud/sap-on-azure-planning-saps-sizing-the-sap-notes-that-gate-su"],
+    ["sap quicksizer", "", "cloud/sap-on-azure-planning-saps-sizing-the-sap-notes-that-gate-su"],
+    ["sap product availability matrix", "", "cloud/sap-on-azure-planning-saps-sizing-the-sap-notes-that-gate-su"],
+    ["lift and shift sap to azure", "", "cloud/sap-on-azure-planning-saps-sizing-the-sap-notes-that-gate-su"],
+    ["lift shift migrate to hana", "", "cloud/sap-on-azure-planning-saps-sizing-the-sap-notes-that-gate-su"],
+    ["sap database migration option", "", "cloud/sap-on-azure-planning-saps-sizing-the-sap-notes-that-gate-su"],
+    ["dmo with system move", "", "cloud/sap-on-azure-planning-saps-sizing-the-sap-notes-that-gate-su"],
+    ["downtime optimized dmo", "", "cloud/sap-on-azure-planning-saps-sizing-the-sap-notes-that-gate-su"],
+    ["homogeneous system copy", "", "cloud/sap-on-azure-planning-saps-sizing-the-sap-notes-that-gate-su"],
+    ["heterogeneous system copy", "", "cloud/sap-on-azure-planning-saps-sizing-the-sap-notes-that-gate-su"],
+    ["software provisioning manager", "", "cloud/sap-on-azure-planning-saps-sizing-the-sap-notes-that-gate-su"],
+    ["azure vcpu quota", "", "cloud/sap-on-azure-planning-saps-sizing-the-sap-notes-that-gate-su"],
+    ["total regional vcpus", "", "cloud/sap-on-azure-planning-saps-sizing-the-sap-notes-that-gate-su"],
+    ["quota vs capacity azure", "", "cloud/sap-on-azure-planning-saps-sizing-the-sap-notes-that-gate-su"],
+    ["sap licensing on azure", "", "cloud/sap-on-azure-planning-saps-sizing-the-sap-notes-that-gate-su"],
+    ["sap support contract microsoft", "", "cloud/sap-on-azure-planning-saps-sizing-the-sap-notes-that-gate-su"],
+    ["sap cloud appliance library", "", "cloud/sap-on-azure-planning-saps-sizing-the-sap-notes-that-gate-su"],
+    ["horizontal vs vertical migration strategy", "", "cloud/sap-on-azure-planning-saps-sizing-the-sap-notes-that-gate-su"],
+    ["sap on azure vmware solution", "", "cloud/sap-on-azure-planning-saps-sizing-the-sap-notes-that-gate-su"],
+    // ── hundred-and-eighty-eighth wave: AZ-120's second gap, the Azure environment around SAP and RISE with SAP — SSO for SAP and its SaaS applications, RBAC, Azure Policy and landing zones, and the networking, data, identity and security that connect a RISE landscape, added before the draft ──
+    ["sap single sign-on", "", "cloud/sap-on-azure-identity-rise-entra-sso-for-sap-and-its-saas-ap"],
+    ["sap netweaver saml", "", "cloud/sap-on-azure-identity-rise-entra-sso-for-sap-and-its-saas-ap"],
+    ["sap cloud identity services", "", "cloud/sap-on-azure-identity-rise-entra-sso-for-sap-and-its-saas-ap"],
+    ["corporate identity provider ias", "", "cloud/sap-on-azure-identity-rise-entra-sso-for-sap-and-its-saas-ap"],
+    ["btp role collections", "", "cloud/sap-on-azure-identity-rise-entra-sso-for-sap-and-its-saas-ap"],
+    ["mfa for sap gui", "", "cloud/sap-on-azure-identity-rise-entra-sso-for-sap-and-its-saas-ap"],
+    ["sap gui snc kerberos", "", "cloud/sap-on-azure-identity-rise-entra-sso-for-sap-and-its-saas-ap"],
+    ["spnego sap", "", "cloud/sap-on-azure-identity-rise-entra-sso-for-sap-and-its-saas-ap"],
+    ["sap identity management retirement", "", "cloud/sap-on-azure-identity-rise-entra-sso-for-sap-and-its-saas-ap"],
+    ["successfactors provisioning entra", "", "cloud/sap-on-azure-identity-rise-entra-sso-for-sap-and-its-saas-ap"],
+    ["provision users into sap ecc", "", "cloud/sap-on-azure-identity-rise-entra-sso-for-sap-and-its-saas-ap"],
+    ["rise with sap", "", "cloud/sap-on-azure-identity-rise-entra-sso-for-sap-and-its-saas-ap"],
+    ["sap rise vnet peering", "", "cloud/sap-on-azure-identity-rise-entra-sso-for-sap-and-its-saas-ap"],
+    ["rise firewall as a service", "", "cloud/sap-on-azure-identity-rise-entra-sso-for-sap-and-its-saas-ap"],
+    ["rise dns zone transfer", "", "cloud/sap-on-azure-identity-rise-entra-sso-for-sap-and-its-saas-ap"],
+    ["rise remote gateway transit", "", "cloud/sap-on-azure-identity-rise-entra-sso-for-sap-and-its-saas-ap"],
+    ["sap btp private link", "", "cloud/sap-on-azure-identity-rise-entra-sso-for-sap-and-its-saas-ap"],
+    ["sap self-hosted integration runtime", "", "cloud/sap-on-azure-identity-rise-entra-sso-for-sap-and-its-saas-ap"],
+    ["on-premises data gateway sap", "", "cloud/sap-on-azure-identity-rise-entra-sso-for-sap-and-its-saas-ap"],
+    ["microsoft sentinel for sap rise", "", "cloud/sap-on-azure-identity-rise-entra-sso-for-sap-and-its-saas-ap"],
+    ["sap logserv", "", "cloud/sap-on-azure-identity-rise-entra-sso-for-sap-and-its-saas-ap"],
+    ["azure monitor for sap solutions rise", "", "cloud/sap-on-azure-identity-rise-entra-sso-for-sap-and-its-saas-ap"],
+    ["landing zone for sap", "", "cloud/sap-on-azure-identity-rise-entra-sso-for-sap-and-its-saas-ap"],
+    ["azure policy for sap", "", "cloud/sap-on-azure-identity-rise-entra-sso-for-sap-and-its-saas-ap"],
+    ["azure center for sap solutions roles", "", "cloud/sap-on-azure-identity-rise-entra-sso-for-sap-and-its-saas-ap"],
+    ["sap ilm azure blob", "", "cloud/sap-on-azure-identity-rise-entra-sso-for-sap-and-its-saas-ap"],
+    ["identity federation sap cloud identity services", "", "cloud/sap-on-azure-identity-rise-entra-sso-for-sap-and-its-saas-ap"],
+    ["saml certificate rollover", "", "cloud/sap-on-azure-identity-rise-entra-sso-for-sap-and-its-saas-ap"],
+    // ── hundred-and-eighty-ninth wave: AZ-120's third gap, SAP compute — choosing an SAP-certified VM, the Azure VM extension for SAP, images, and deploying with the SAP Deployment Automation Framework or Azure Workload Center for SAP, added before the draft ──
+    ["azure vm extension for sap", "", "cloud/sap-on-azure-compute-choosing-a-certified-vm-the-vm-extensio"],
+    ["azure enhanced monitoring extension", "", "cloud/sap-on-azure-compute-choosing-a-certified-vm-the-vm-extensio"],
+    ["set-azvmaemextension", "", "cloud/sap-on-azure-compute-choosing-a-certified-vm-the-vm-extensio"],
+    ["az vm aem set", "", "cloud/sap-on-azure-compute-choosing-a-certified-vm-the-vm-extensio"],
+    ["sap host agent restart", "", "cloud/sap-on-azure-compute-choosing-a-certified-vm-the-vm-extensio"],
+    ["azure4sap metrics", "", "cloud/sap-on-azure-compute-choosing-a-certified-vm-the-vm-extensio"],
+    ["new version of the vm extension for sap", "", "cloud/sap-on-azure-compute-choosing-a-certified-vm-the-vm-extensio"],
+    ["sap certified virtual machine", "", "cloud/sap-on-azure-compute-choosing-a-certified-vm-the-vm-extensio"],
+    ["m-series sap hana", "", "cloud/sap-on-azure-compute-choosing-a-certified-vm-the-vm-extensio"],
+    ["msv3 medium memory", "", "cloud/sap-on-azure-compute-choosing-a-certified-vm-the-vm-extensio"],
+    ["hyperthreading saps", "", "cloud/sap-on-azure-compute-choosing-a-certified-vm-the-vm-extensio"],
+    ["constrained vcpu", "", "cloud/sap-on-azure-compute-choosing-a-certified-vm-the-vm-extensio"],
+    ["vm network bandwidth egress", "", "cloud/sap-on-azure-compute-choosing-a-certified-vm-the-vm-extensio"],
+    ["hana scale-out standby node", "", "cloud/sap-on-azure-compute-choosing-a-certified-vm-the-vm-extensio"],
+    ["sap custom image sysprep", "", "cloud/sap-on-azure-compute-choosing-a-certified-vm-the-vm-extensio"],
+    ["waagent deprovision", "", "cloud/sap-on-azure-compute-choosing-a-certified-vm-the-vm-extensio"],
+    ["non-generalized vhd sap", "", "cloud/sap-on-azure-compute-choosing-a-certified-vm-the-vm-extensio"],
+    ["sap netweaver quickstart templates", "", "cloud/sap-on-azure-compute-choosing-a-certified-vm-the-vm-extensio"],
+    ["sap deployment automation framework", "", "cloud/sap-on-azure-compute-choosing-a-certified-vm-the-vm-extensio"],
+    ["sdaf control plane", "", "cloud/sap-on-azure-compute-choosing-a-certified-vm-the-vm-extensio"],
+    ["sap workload zone", "", "cloud/sap-on-azure-compute-choosing-a-certified-vm-the-vm-extensio"],
+    ["sap library terraform state", "", "cloud/sap-on-azure-compute-choosing-a-certified-vm-the-vm-extensio"],
+    ["deployer vm ansible", "", "cloud/sap-on-azure-compute-choosing-a-certified-vm-the-vm-extensio"],
+    ["azure workload center for sap", "", "cloud/sap-on-azure-compute-choosing-a-certified-vm-the-vm-extensio"],
+    ["virtual instance for sap solutions", "", "cloud/sap-on-azure-compute-choosing-a-certified-vm-the-vm-extensio"],
+    ["workload virtual instance", "", "cloud/sap-on-azure-compute-choosing-a-certified-vm-the-vm-extensio"],
+    ["sapbits container", "", "cloud/sap-on-azure-compute-choosing-a-certified-vm-the-vm-extensio"],
+    ["sap bill of materials", "", "cloud/sap-on-azure-compute-choosing-a-certified-vm-the-vm-extensio"],
+    // ── hundred-and-ninetieth wave: AZ-120's fourth gap, SAP networking and storage — the direct path between the tiers, Accelerated Networking, proximity placement groups, the storage types for SAP, caching and Write Accelerator, striping, and volumes on Azure NetApp Files and Azure Files, added before the draft ──
+    ["network virtual appliance sap database", "", "cloud/sap-on-azure-networking-storage-no-appliance-between-the-tie"],
+    ["firewall between sap and database", "", "cloud/sap-on-azure-networking-storage-no-appliance-between-the-tie"],
+    ["sap application layer dbms layer peered", "", "cloud/sap-on-azure-networking-storage-no-appliance-between-the-tie"],
+    ["accelerated networking sap", "", "cloud/sap-on-azure-networking-storage-no-appliance-between-the-tie"],
+    ["accelerated networking stopped and deallocated", "", "cloud/sap-on-azure-networking-storage-no-appliance-between-the-tie"],
+    ["abapmeter", "", "cloud/sap-on-azure-networking-storage-no-appliance-between-the-tie"],
+    ["sap note 1100926", "", "cloud/sap-on-azure-networking-storage-no-appliance-between-the-tie"],
+    ["proximity placement group sap", "", "cloud/sap-on-azure-networking-storage-no-appliance-between-the-tie"],
+    ["proximity placement group intent", "", "cloud/sap-on-azure-networking-storage-no-appliance-between-the-tie"],
+    ["network spine", "", "cloud/sap-on-azure-networking-storage-no-appliance-between-the-tie"],
+    ["anchor vm ascs proximity placement group", "", "cloud/sap-on-azure-networking-storage-no-appliance-between-the-tie"],
+    ["flexible scale set fault domain sap", "", "cloud/sap-on-azure-networking-storage-no-appliance-between-the-tie"],
+    ["write accelerator", "", "cloud/sap-on-azure-networking-storage-no-appliance-between-the-tie"],
+    ["write accelerator m-series log", "", "cloud/sap-on-azure-networking-storage-no-appliance-between-the-tie"],
+    ["hana log disk caching", "", "cloud/sap-on-azure-networking-storage-no-appliance-between-the-tie"],
+    ["read write caching database disks", "", "cloud/sap-on-azure-networking-storage-no-appliance-between-the-tie"],
+    ["premium ssd v2 hana", "", "cloud/sap-on-azure-networking-storage-no-appliance-between-the-tie"],
+    ["ultra disk hana log", "", "cloud/sap-on-azure-networking-storage-no-appliance-between-the-tie"],
+    ["stripe size hana data", "", "cloud/sap-on-azure-networking-storage-no-appliance-between-the-tie"],
+    ["lvm stripe hana", "", "cloud/sap-on-azure-networking-storage-no-appliance-between-the-tie"],
+    ["hana data volume partitioning", "", "cloud/sap-on-azure-networking-storage-no-appliance-between-the-tie"],
+    ["azure netapp files hana", "", "cloud/sap-on-azure-networking-storage-no-appliance-between-the-tie"],
+    ["application volume group sap hana", "", "cloud/sap-on-azure-networking-storage-no-appliance-between-the-tie"],
+    ["manual qos capacity pool", "", "cloud/sap-on-azure-networking-storage-no-appliance-between-the-tie"],
+    ["nconnect mount option", "", "cloud/sap-on-azure-networking-storage-no-appliance-between-the-tie"],
+    ["azure files sapmnt", "", "cloud/sap-on-azure-networking-storage-no-appliance-between-the-tie"],
+    ["sap transport directory azure files", "", "cloud/sap-on-azure-networking-storage-no-appliance-between-the-tie"],
+    ["sidadm uid gid netapp", "", "cloud/sap-on-azure-networking-storage-no-appliance-between-the-tie"],
+    // ── hundred-and-ninety-first wave: AZ-120's fifth gap, SAP high availability — composite SLAs and zones, Pacemaker and STONITH with SBD or the Azure fence agent, clustered ASCS and ERS and HANA System Replication, the load balancer in front, storage-level replication and restarting instances, added before the draft ──
+    ["azure fence agent", "", "cloud/sap-on-azure-high-availability-composite-slas-zones-pacemake"],
+    ["fence agent managed identity", "", "cloud/sap-on-azure-high-availability-composite-slas-zones-pacemake"],
+    ["linux fence agent role", "", "cloud/sap-on-azure-high-availability-composite-slas-zones-pacemake"],
+    ["sbd azure shared disk", "", "cloud/sap-on-azure-high-availability-composite-slas-zones-pacemake"],
+    ["sbd iscsi target", "", "cloud/sap-on-azure-high-availability-composite-slas-zones-pacemake"],
+    ["stonith sap azure", "", "cloud/sap-on-azure-high-availability-composite-slas-zones-pacemake"],
+    ["pacemaker delayed start timer", "", "cloud/sap-on-azure-high-availability-composite-slas-zones-pacemake"],
+    ["totem token 30000", "", "cloud/sap-on-azure-high-availability-composite-slas-zones-pacemake"],
+    ["priority fencing delay", "", "cloud/sap-on-azure-high-availability-composite-slas-zones-pacemake"],
+    ["ascs ers cluster", "", "cloud/sap-on-azure-high-availability-composite-slas-zones-pacemake"],
+    ["enqueue replication ensa2", "", "cloud/sap-on-azure-high-availability-composite-slas-zones-pacemake"],
+    ["ensa1 lock lost", "", "cloud/sap-on-azure-high-availability-composite-slas-zones-pacemake"],
+    ["simple mount sap", "", "cloud/sap-on-azure-high-availability-composite-slas-zones-pacemake"],
+    ["ascs health probe port", "", "cloud/sap-on-azure-high-availability-composite-slas-zones-pacemake"],
+    ["floating ip ascs", "", "cloud/sap-on-azure-high-availability-composite-slas-zones-pacemake"],
+    ["probethreshold", "", "cloud/sap-on-azure-high-availability-composite-slas-zones-pacemake"],
+    ["tcp timestamps health probe", "", "cloud/sap-on-azure-high-availability-composite-slas-zones-pacemake"],
+    ["keepalivetime ascs", "", "cloud/sap-on-azure-high-availability-composite-slas-zones-pacemake"],
+    ["sios datakeeper", "", "cloud/sap-on-azure-high-availability-composite-slas-zones-pacemake"],
+    ["hana system replication pacemaker", "", "cloud/sap-on-azure-high-availability-composite-slas-zones-pacemake"],
+    ["saphanasr-angi", "", "cloud/sap-on-azure-high-availability-composite-slas-zones-pacemake"],
+    ["automated_register", "", "cloud/sap-on-azure-high-availability-composite-slas-zones-pacemake"],
+    ["suschksrv", "", "cloud/sap-on-azure-high-availability-composite-slas-zones-pacemake"],
+    ["composite sla sap", "", "cloud/sap-on-azure-high-availability-composite-slas-zones-pacemake"],
+    ["active passive zones sap", "", "cloud/sap-on-azure-high-availability-composite-slas-zones-pacemake"],
+    ["autostart sap instance", "", "cloud/sap-on-azure-high-availability-composite-slas-zones-pacemake"],
+    ["sap systemd startup framework", "", "cloud/sap-on-azure-high-availability-composite-slas-zones-pacemake"],
+    ["fence_kdump", "", "cloud/sap-on-azure-high-availability-composite-slas-zones-pacemake"],
+    ["fence agent outbound connectivity", "", "cloud/sap-on-azure-high-availability-composite-slas-zones-pacemake"],
+    ["zrs shared disk ascs", "", "cloud/sap-on-azure-high-availability-composite-slas-zones-pacemake"],
+    // ── hundred-and-ninety-second wave: AZ-120's sixth gap, SAP disaster recovery — Site Recovery for the VMs and the recovery plan, the database's own replication to the second region, the cluster rebuilt on the other side, Backint and snapshot backups of HANA, restores and the test failover, added before the draft ──
+    ["site recovery sap netweaver", "", "cloud/sap-on-azure-disaster-recovery-backup-site-recovery-replicat"],
+    ["asr-sql-failoverag", "", "cloud/sap-on-azure-disaster-recovery-backup-site-recovery-replicat"],
+    ["replication group port 20004", "", "cloud/sap-on-azure-disaster-recovery-backup-site-recovery-replicat"],
+    ["app-consistent snapshot frequency", "", "cloud/sap-on-azure-disaster-recovery-backup-site-recovery-replicat"],
+    ["write accelerator site recovery", "", "cloud/sap-on-azure-disaster-recovery-backup-site-recovery-replicat"],
+    ["multi-tier system replication", "", "cloud/sap-on-azure-disaster-recovery-backup-site-recovery-replicat"],
+    ["multi-target system replication", "", "cloud/sap-on-azure-disaster-recovery-backup-site-recovery-replicat"],
+    ["delta_datashipping", "", "cloud/sap-on-azure-disaster-recovery-backup-site-recovery-replicat"],
+    ["logreplay preload", "", "cloud/sap-on-azure-disaster-recovery-backup-site-recovery-replicat"],
+    ["fast-start failover observer", "", "cloud/sap-on-azure-disaster-recovery-backup-site-recovery-replicat"],
+    ["expressroute circuit dr region", "", "cloud/sap-on-azure-disaster-recovery-backup-site-recovery-replicat"],
+    ["empty backend pool failover", "", "cloud/sap-on-azure-disaster-recovery-backup-site-recovery-replicat"],
+    ["test failover isolated network", "", "cloud/sap-on-azure-disaster-recovery-backup-site-recovery-replicat"],
+    ["cloud witness dr region", "", "cloud/sap-on-azure-disaster-recovery-backup-site-recovery-replicat"],
+    ["fence agent dr region", "", "cloud/sap-on-azure-disaster-recovery-backup-site-recovery-replicat"],
+    ["robocopy sapmnt", "", "cloud/sap-on-azure-disaster-recovery-backup-site-recovery-replicat"],
+    ["cross-zone replication netapp", "", "cloud/sap-on-azure-disaster-recovery-backup-site-recovery-replicat"],
+    ["azurewlbackuphanauser", "", "cloud/sap-on-azure-disaster-recovery-backup-site-recovery-replicat"],
+    ["hana preregistration script", "", "cloud/sap-on-azure-disaster-recovery-backup-site-recovery-replicat"],
+    ["hdbuserstore hsr", "", "cloud/sap-on-azure-disaster-recovery-backup-site-recovery-replicat"],
+    ["hana log backup 15 minutes", "", "cloud/sap-on-azure-disaster-recovery-backup-site-recovery-replicat"],
+    ["backint multistreaming", "", "cloud/sap-on-azure-disaster-recovery-backup-site-recovery-replicat"],
+    ["hana instance snapshot", "", "cloud/sap-on-azure-disaster-recovery-backup-site-recovery-replicat"],
+    ["backup data close snapshot", "", "cloud/sap-on-azure-disaster-recovery-backup-site-recovery-replicat"],
+    ["azacsnap", "", "cloud/sap-on-azure-disaster-recovery-backup-site-recovery-replicat"],
+    ["hdbbackupdiag", "", "cloud/sap-on-azure-disaster-recovery-backup-site-recovery-replicat"],
+    ["cross region restore hana", "", "cloud/sap-on-azure-disaster-recovery-backup-site-recovery-replicat"],
+    ["sap license key restore", "", "cloud/sap-on-azure-disaster-recovery-backup-site-recovery-replicat"],
+    ["latest processed recovery point", "", "cloud/sap-on-azure-disaster-recovery-backup-site-recovery-replicat"],
+    ["table consistency check", "", "cloud/sap-on-azure-disaster-recovery-backup-site-recovery-replicat"],
+    // ── hundred-and-ninety-third wave: AZ-120's seventh gap, operating SAP on Azure — Azure Monitor for SAP solutions and its providers, starting, stopping and managing a Virtual Instance for SAP solutions, the LaMa connector, data tiering and the cost levers, added before the draft ──
+    ["azure monitor for sap solutions", "", "cloud/sap-on-azure-operations-azure-monitor-for-sap-solutions-star"],
+    ["netweaver provider", "", "cloud/sap-on-azure-operations-azure-monitor-for-sap-solutions-star"],
+    ["protectedwebmethods", "", "cloud/sap-on-azure-operations-azure-monitor-for-sap-solutions-star"],
+    ["sapcontrol restartservice", "", "cloud/sap-on-azure-operations-azure-monitor-for-sap-solutions-star"],
+    ["ha_cluster_exporter", "", "cloud/sap-on-azure-operations-azure-monitor-for-sap-solutions-star"],
+    ["node exporter 9100", "", "cloud/sap-on-azure-operations-azure-monitor-for-sap-solutions-star"],
+    ["pcp-pmda-hacluster", "", "cloud/sap-on-azure-operations-azure-monitor-for-sap-solutions-star"],
+    ["hana provider systemdb", "", "cloud/sap-on-azure-operations-azure-monitor-for-sap-solutions-star"],
+    ["pacemaker cluster provider", "", "cloud/sap-on-azure-operations-azure-monitor-for-sap-solutions-star"],
+    ["serverfarms subnet delegation", "", "cloud/sap-on-azure-operations-azure-monitor-for-sap-solutions-star"],
+    ["suppress sap alerts during maintenance", "", "cloud/sap-on-azure-operations-azure-monitor-for-sap-solutions-star"],
+    ["enable sap insights", "", "cloud/sap-on-azure-operations-azure-monitor-for-sap-solutions-star"],
+    ["start and stop sap systems", "", "cloud/sap-on-azure-operations-azure-monitor-for-sap-solutions-star"],
+    ["soft stop sap", "", "cloud/sap-on-azure-operations-azure-monitor-for-sap-solutions-star"],
+    ["deallocatevm", "", "cloud/sap-on-azure-operations-azure-monitor-for-sap-solutions-star"],
+    ["sap_vendor_cluster_connector", "", "cloud/sap-on-azure-operations-azure-monitor-for-sap-solutions-star"],
+    ["sap system health degraded", "", "cloud/sap-on-azure-operations-azure-monitor-for-sap-solutions-star"],
+    ["quality insights workbook", "", "cloud/sap-on-azure-operations-azure-monitor-for-sap-solutions-star"],
+    ["sap quality checks", "", "cloud/sap-on-azure-operations-azure-monitor-for-sap-solutions-star"],
+    ["costanalysis-parent", "", "cloud/sap-on-azure-operations-azure-monitor-for-sap-solutions-star"],
+    ["sap system cost analysis", "", "cloud/sap-on-azure-operations-azure-monitor-for-sap-solutions-star"],
+    ["lama connector", "", "cloud/sap-on-azure-operations-azure-monitor-for-sap-solutions-star"],
+    ["sap landscape management", "", "cloud/sap-on-azure-operations-azure-monitor-for-sap-solutions-star"],
+    ["cloud_netconfig_manage", "", "cloud/sap-on-azure-operations-azure-monitor-for-sap-solutions-star"],
+    ["bc-vcm-lvm-hyperv", "", "cloud/sap-on-azure-operations-azure-monitor-for-sap-solutions-star"],
+    ["native storage extension", "", "cloud/sap-on-azure-operations-azure-monitor-for-sap-solutions-star"],
+    ["hana data tiering", "", "cloud/sap-on-azure-operations-azure-monitor-for-sap-solutions-star"],
+    ["hana extension node", "", "cloud/sap-on-azure-operations-azure-monitor-for-sap-solutions-star"],
+    ["near-line storage", "", "cloud/sap-on-azure-operations-azure-monitor-for-sap-solutions-star"],
+    ["netapp volume change pool", "", "cloud/sap-on-azure-operations-azure-monitor-for-sap-solutions-star"],
+    ["premium ssd performance tier", "", "cloud/sap-on-azure-operations-azure-monitor-for-sap-solutions-star"],
+    ["reserved instances sap", "", "cloud/sap-on-azure-operations-azure-monitor-for-sap-solutions-star"],
+    ["savings plan sap", "", "cloud/sap-on-azure-operations-azure-monitor-for-sap-solutions-star"],
+    ["resize sap vm", "", "cloud/sap-on-azure-operations-azure-monitor-for-sap-solutions-star"],
+    ["iops consumed percentage", "", "cloud/sap-on-azure-operations-azure-monitor-for-sap-solutions-star"],
+    ["hana on-demand backup", "", "cloud/sap-on-azure-operations-azure-monitor-for-sap-solutions-star"],
+    // ── hundred-and-ninety-fifth wave: AB-900's first gap, the Microsoft 365 admin center's org settings — its Services, Security & privacy and Organization profile tabs, Baseline security mode and Customer Lockbox — and Entra's Enterprise applications as the list of a tenant's service principals, added before the draft ──
+    ["org settings", "", "m365/org-settings-enterprise-applications-tenant-wide-switches-in"],
+    ["security and privacy tab", "", "m365/org-settings-enterprise-applications-tenant-wide-switches-in"],
+    ["organization profile tab", "", "m365/org-settings-enterprise-applications-tenant-wide-switches-in"],
+    ["password expiration policy", "", "m365/org-settings-enterprise-applications-tenant-wide-switches-in"],
+    ["set passwords to never expire", "", "m365/org-settings-enterprise-applications-tenant-wide-switches-in"],
+    ["days before passwords expire", "", "m365/org-settings-enterprise-applications-tenant-wide-switches-in"],
+    ["idle session timeout", "", "m365/org-settings-enterprise-applications-tenant-wide-switches-in"],
+    ["stay signed in idle timeout", "", "m365/org-settings-enterprise-applications-tenant-wide-switches-in"],
+    ["customer lockbox", "", "m365/org-settings-enterprise-applications-tenant-wide-switches-in"],
+    ["customer lockbox access approver", "", "m365/org-settings-enterprise-applications-tenant-wide-switches-in"],
+    ["baseline security mode", "", "m365/org-settings-enterprise-applications-tenant-wide-switches-in"],
+    ["baseline security mode impact report", "", "m365/org-settings-enterprise-applications-tenant-wide-switches-in"],
+    ["block microsoft publisher", "", "m365/org-settings-enterprise-applications-tenant-wide-switches-in"],
+    ["groups guest access org settings", "", "m365/org-settings-enterprise-applications-tenant-wide-switches-in"],
+    ["external calendar sharing", "", "m365/org-settings-enterprise-applications-tenant-wide-switches-in"],
+    ["anonymous calendar sharing", "", "m365/org-settings-enterprise-applications-tenant-wide-switches-in"],
+    ["cloud pc default account type", "", "m365/org-settings-enterprise-applications-tenant-wide-switches-in"],
+    ["custom themes",
+     "wide and inherent — the exact phrase is in one card, the Org Settings topic this query wants, and a lone phrase hit escalates unless the card's slug names the query, so the all-words stage answers with every card holding `custom` and `themes`. The wanted card is in the set. A second card saying custom themes would stop the escalation, and writing one for that reason is the keyword stuffing kind 3 forbids",
+     "m365/org-settings-enterprise-applications-tenant-wide-switches-in"],
+    ["group themes", "", "m365/org-settings-enterprise-applications-tenant-wide-switches-in"],
+    ["copilot chat branded footer", "", "m365/org-settings-enterprise-applications-tenant-wide-switches-in"],
+    ["custom tiles for apps", "", "m365/org-settings-enterprise-applications-tenant-wide-switches-in"],
+    ["release preferences", "", "m365/org-settings-enterprise-applications-tenant-wide-switches-in"],
+    ["change organization name",
+     "wide and inherent — the same lone-phrase escalation as `custom themes`: the row naming this task is the only exact match, and `change`, `organization` and `name` are words most cards use, so the all-words stage reaches past 60. The wanted card is in the set",
+     "m365/org-settings-enterprise-applications-tenant-wide-switches-in"],
+    ["change country region", "", "m365/org-settings-enterprise-applications-tenant-wide-switches-in"],
+    ["sold-to address", "", "m365/org-settings-enterprise-applications-tenant-wide-switches-in"],
+    ["enterprise applications", "", "m365/org-settings-enterprise-applications-tenant-wide-switches-in"],
+    ["enterprise applications vs app registrations", "", "m365/org-settings-enterprise-applications-tenant-wide-switches-in"],
+    ["assignment required", "", "m365/org-settings-enterprise-applications-tenant-wide-switches-in"],
+    ["visible to users", "", "m365/org-settings-enterprise-applications-tenant-wide-switches-in"],
+    ["enabled for users to sign in", "", "m365/org-settings-enterprise-applications-tenant-wide-switches-in"],
+    ["activation status deactivated", "", "m365/org-settings-enterprise-applications-tenant-wide-switches-in"],
+    ["disabledbymicrosoftstatus", "", "m365/org-settings-enterprise-applications-tenant-wide-switches-in"],
+    ["agent id filter", "", "m365/org-settings-enterprise-applications-tenant-wide-switches-in"],
+    ["legacy service principal", "", "m365/org-settings-enterprise-applications-tenant-wide-switches-in"],
+    ["object id vs application id", "", "m365/org-settings-enterprise-applications-tenant-wide-switches-in"],
+    ["passwords never expire by default", "", "m365/org-settings-enterprise-applications-tenant-wide-switches-in"],
+    // ── hundred-and-ninety-sixth wave: AB-900's second gap, how Copilot reaches data — grounding through Microsoft Graph and the semantic index, the license that decides whether it grounds at all, and the controls in Microsoft 365, Purview and Defender that narrow what it can read and record what it did, added before the draft ──
+    ["semantic index", "", "m365/copilot-grounding-microsoft-graph-the-semantic-index-purview"],
+    ["copilot semantic index", "", "m365/copilot-grounding-microsoft-graph-the-semantic-index-purview"],
+    ["copilot grounding", "", "m365/copilot-grounding-microsoft-graph-the-semantic-index-purview"],
+    ["how copilot accesses data", "", "m365/copilot-grounding-microsoft-graph-the-semantic-index-purview"],
+    ["copilot microsoft graph", "", "m365/copilot-grounding-microsoft-graph-the-semantic-index-purview"],
+    ["tenant level index", "", "m365/copilot-grounding-microsoft-graph-the-semantic-index-purview"],
+    ["user level index", "", "m365/copilot-grounding-microsoft-graph-the-semantic-index-purview"],
+    ["exclude site from semantic index", "", "m365/copilot-grounding-microsoft-graph-the-semantic-index-purview"],
+    ["allow this site to appear in search results", "", "m365/copilot-grounding-microsoft-graph-the-semantic-index-purview"],
+    ["copilot chat organizational data", "", "m365/copilot-grounding-microsoft-graph-the-semantic-index-purview"],
+    ["work iq", "", "m365/copilot-grounding-microsoft-graph-the-semantic-index-purview"],
+    ["copilot respects permissions", "", "m365/copilot-grounding-microsoft-graph-the-semantic-index-purview"],
+    ["extract usage right", "", "m365/copilot-grounding-microsoft-graph-the-semantic-index-purview"],
+    ["copilot encrypted files", "", "m365/copilot-grounding-microsoft-graph-the-semantic-index-purview"],
+    ["s/mime email copilot", "", "m365/copilot-grounding-microsoft-graph-the-semantic-index-purview"],
+    ["password protected document copilot", "", "m365/copilot-grounding-microsoft-graph-the-semantic-index-purview"],
+    ["byok copilot", "", "m365/copilot-grounding-microsoft-graph-the-semantic-index-purview"],
+    ["copilot sensitivity label inheritance", "", "m365/copilot-grounding-microsoft-graph-the-semantic-index-purview"],
+    ["highest priority sensitivity label copilot", "", "m365/copilot-grounding-microsoft-graph-the-semantic-index-purview"],
+    ["copilotinteraction", "", "m365/copilot-grounding-microsoft-graph-the-semantic-index-purview"],
+    ["copilot audit log", "", "m365/copilot-grounding-microsoft-graph-the-semantic-index-purview"],
+    ["where are copilot prompts stored", "", "m365/copilot-grounding-microsoft-graph-the-semantic-index-purview"],
+    ["delete copilot activity history", "", "m365/copilot-grounding-microsoft-graph-the-semantic-index-purview"],
+    ["copilot retention policy", "", "m365/copilot-grounding-microsoft-graph-the-semantic-index-purview"],
+    ["jailbreak detected", "", "m365/copilot-grounding-microsoft-graph-the-semantic-index-purview"],
+    ["xpia", "", "m365/copilot-grounding-microsoft-graph-the-semantic-index-purview"],
+    ["cross-prompt injection", "", "m365/copilot-grounding-microsoft-graph-the-semantic-index-purview"],
+    ["copilot jailbreak classifier", "", "m365/copilot-grounding-microsoft-graph-the-semantic-index-purview"],
+    ["copilot training on prompts", "", "m365/copilot-grounding-microsoft-graph-the-semantic-index-purview"],
+    ["abuse monitoring opted out", "", "m365/copilot-grounding-microsoft-graph-the-semantic-index-purview"],
+    ["protected material detection", "", "m365/copilot-grounding-microsoft-graph-the-semantic-index-purview"],
+    ["risky ai usage policy", "", "m365/copilot-grounding-microsoft-graph-the-semantic-index-purview"],
+    ["guests copilot license", "", "m365/copilot-grounding-microsoft-graph-the-semantic-index-purview"],
+    ["copilot zero trust", "", "m365/copilot-grounding-microsoft-graph-the-semantic-index-purview"],
+    ["defender ai agent protection", "", "m365/copilot-grounding-microsoft-graph-the-semantic-index-purview"],
+    ["eu data boundary copilot", "", "m365/copilot-grounding-microsoft-graph-the-semantic-index-purview"],
+    // ── hundred-and-ninety-seventh wave: AB-900's third gap, Purview's risk tools — Compliance Manager's score and improvement actions, the alerts DLP raises and where they now land, Communication Compliance's policy violations, and what activity explorer reports, added before the draft ──
+    ["compliance manager", "", "m365/purview-risk-tools-compliance-manager-dlp-alerts-communicati"],
+    ["compliance score", "", "m365/purview-risk-tools-compliance-manager-dlp-alerts-communicati"],
+    ["how is compliance score calculated", "", "m365/purview-risk-tools-compliance-manager-dlp-alerts-communicati"],
+    ["improvement actions", "", "m365/purview-risk-tools-compliance-manager-dlp-alerts-communicati"],
+    ["data protection baseline", "", "m365/purview-risk-tools-compliance-manager-dlp-alerts-communicati"],
+    ["compliance manager roles", "", "m365/purview-risk-tools-compliance-manager-dlp-alerts-communicati"],
+    ["eu ai act template", "", "m365/purview-risk-tools-compliance-manager-dlp-alerts-communicati"],
+    ["improvement action evidence", "", "m365/purview-risk-tools-compliance-manager-dlp-alerts-communicati"],
+    ["compliance manager automatic testing", "", "m365/purview-risk-tools-compliance-manager-dlp-alerts-communicati"],
+    ["dlp alerts", "", "m365/purview-risk-tools-compliance-manager-dlp-alerts-communicati"],
+    ["dlp alerts dashboard", "", "m365/purview-risk-tools-compliance-manager-dlp-alerts-communicati"],
+    ["respond to dlp alerts", "", "m365/purview-risk-tools-compliance-manager-dlp-alerts-communicati"],
+    ["dlp alert aggregation", "", "m365/purview-risk-tools-compliance-manager-dlp-alerts-communicati"],
+    ["dlp alerts not showing in defender", "", "m365/purview-risk-tools-compliance-manager-dlp-alerts-communicati"],
+    ["dlp alert tuning", "", "m365/purview-risk-tools-compliance-manager-dlp-alerts-communicati"],
+    ["how long are dlp alerts kept", "", "m365/purview-risk-tools-compliance-manager-dlp-alerts-communicati"],
+    ["dlp false positive", "", "m365/purview-risk-tools-compliance-manager-dlp-alerts-communicati"],
+    ["behaviorinfo", "", "m365/purview-risk-tools-compliance-manager-dlp-alerts-communicati"],
+    ["communication compliance", "", "m365/purview-risk-tools-compliance-manager-dlp-alerts-communicati"],
+    ["communication compliance templates", "", "m365/purview-risk-tools-compliance-manager-dlp-alerts-communicati"],
+    ["communication compliance policy violations", "", "m365/purview-risk-tools-compliance-manager-dlp-alerts-communicati"],
+    ["global admin cannot see communication compliance", "", "m365/purview-risk-tools-compliance-manager-dlp-alerts-communicati"],
+    ["remove message in teams", "", "m365/purview-risk-tools-compliance-manager-dlp-alerts-communicati"],
+    ["escalate for investigation", "", "m365/purview-risk-tools-compliance-manager-dlp-alerts-communicati"],
+    ["report inappropriate content teams", "", "m365/purview-risk-tools-compliance-manager-dlp-alerts-communicati"],
+    ["policy match preservation", "", "m365/purview-risk-tools-compliance-manager-dlp-alerts-communicati"],
+    ["finra rule 3110", "", "m365/purview-risk-tools-compliance-manager-dlp-alerts-communicati"],
+    ["conflict of interest policy", "", "m365/purview-risk-tools-compliance-manager-dlp-alerts-communicati"],
+    ["communication compliance storage limit", "", "m365/purview-risk-tools-compliance-manager-dlp-alerts-communicati"],
+    ["pseudonymized usernames", "", "m365/purview-risk-tools-compliance-manager-dlp-alerts-communicati"],
+    ["activity explorer", "", "m365/purview-risk-tools-compliance-manager-dlp-alerts-communicati"],
+    ["activity explorer delay", "", "m365/purview-risk-tools-compliance-manager-dlp-alerts-communicati"],
+    ["sensitivity label downgraded", "", "m365/purview-risk-tools-compliance-manager-dlp-alerts-communicati"],
+    ["who removed the sensitivity label", "", "m365/purview-risk-tools-compliance-manager-dlp-alerts-communicati"],
+    ["activity explorer filter sets", "", "m365/purview-risk-tools-compliance-manager-dlp-alerts-communicati"],
+    ["label activity report", "", "m365/purview-risk-tools-compliance-manager-dlp-alerts-communicati"],
+    // ── hundred-and-ninety-eighth wave: AB-900's fourth gap, oversharing in SharePoint — the tools that find it, the data access governance reports and the site access reviews that hand them to owners, SharePoint Advanced Management and restricted access control, added before the draft ──
+    ["oversharing in sharepoint", "", "m365/oversharing-in-sharepoint-data-access-governance-reports-sit"],
+    ["find overshared sharepoint sites", "", "m365/oversharing-in-sharepoint-data-access-governance-reports-sit"],
+    ["tools to troubleshoot oversharing", "", "m365/oversharing-in-sharepoint-data-access-governance-reports-sit"],
+    ["copilot surfacing overshared files", "", "m365/oversharing-in-sharepoint-data-access-governance-reports-sit"],
+    ["shared with everyone except external users", "", "m365/oversharing-in-sharepoint-data-access-governance-reports-sit"],
+    ["eeeu report", "", "m365/oversharing-in-sharepoint-data-access-governance-reports-sit"],
+    ["sharepoint admin agent", "", "m365/oversharing-in-sharepoint-data-access-governance-reports-sit"],
+    ["content management assessment", "", "m365/oversharing-in-sharepoint-data-access-governance-reports-sit"],
+    ["data access governance report", "", "m365/oversharing-in-sharepoint-data-access-governance-reports-sit"],
+    ["run a data access governance report", "", "m365/oversharing-in-sharepoint-data-access-governance-reports-sit"],
+    ["dag reports sharepoint", "", "m365/oversharing-in-sharepoint-data-access-governance-reports-sit"],
+    ["site permissions across your organization", "", "m365/oversharing-in-sharepoint-data-access-governance-reports-sit"],
+    ["oversharing baseline report", "", "m365/oversharing-in-sharepoint-data-access-governance-reports-sit"],
+    ["sharing links activity report", "", "m365/oversharing-in-sharepoint-data-access-governance-reports-sit"],
+    ["snapshot report vs activity report", "", "m365/oversharing-in-sharepoint-data-access-governance-reports-sit"],
+    ["site permissions for users or groups", "", "m365/oversharing-in-sharepoint-data-access-governance-reports-sit"],
+    ["data access governance reports without sharepoint advanced management", "", "m365/oversharing-in-sharepoint-data-access-governance-reports-sit"],
+    ["site access review", "", "m365/oversharing-in-sharepoint-data-access-governance-reports-sit"],
+    ["sensitivity labels applied to files report", "", "m365/oversharing-in-sharepoint-data-access-governance-reports-sit"],
+    ["change history report sharepoint", "", "m365/oversharing-in-sharepoint-data-access-governance-reports-sit"],
+    ["sharepoint advanced management features", "", "m365/oversharing-in-sharepoint-data-access-governance-reports-sit"],
+    ["sharepoint advanced management licensing", "", "m365/oversharing-in-sharepoint-data-access-governance-reports-sit"],
+    ["sam included with copilot license", "", "m365/oversharing-in-sharepoint-data-access-governance-reports-sit"],
+    ["sharepoint advanced management administrator role", "", "m365/oversharing-in-sharepoint-data-access-governance-reports-sit"],
+    ["inactive site policy", "", "m365/oversharing-in-sharepoint-data-access-governance-reports-sit"],
+    ["site ownership policy", "", "m365/oversharing-in-sharepoint-data-access-governance-reports-sit"],
+    ["site attestation policy", "", "m365/oversharing-in-sharepoint-data-access-governance-reports-sit"],
+    ["restricted access control", "", "m365/oversharing-in-sharepoint-data-access-governance-reports-sit"],
+    ["restrict site access to a security group", "", "m365/oversharing-in-sharepoint-data-access-governance-reports-sit"],
+    ["restricted site access policy", "", "m365/oversharing-in-sharepoint-data-access-governance-reports-sit"],
+    ["restricted access control powershell", "", "m365/oversharing-in-sharepoint-data-access-governance-reports-sit"],
+    ["restricted access control vs restricted content discovery", "", "m365/oversharing-in-sharepoint-data-access-governance-reports-sit"],
+    ["site access restriction", "", "m365/oversharing-in-sharepoint-data-access-governance-reports-sit"],
+    ["restrict onedrive access to a security group", "", "m365/oversharing-in-sharepoint-data-access-governance-reports-sit"],
+    ["data risk assessment", "", "m365/oversharing-in-sharepoint-data-access-governance-reports-sit"],
+    ["dspm oversharing assessment", "", "m365/oversharing-in-sharepoint-data-access-governance-reports-sit"],
+    // ── hundred-and-ninety-ninth wave: AB-900's fifth gap, Copilot beside its agents — the built-in capabilities compared, the use cases for Researcher, Analyst and custom agents, and the prompts people save, share, schedule and delete, added before the draft ──
+    ["researcher agent", "", "m365/copilot-or-an-agent-researcher-analyst-custom-agents-the-pro"],
+    ["analyst agent", "", "m365/copilot-or-an-agent-researcher-analyst-custom-agents-the-pro"],
+    ["researcher vs analyst", "", "m365/copilot-or-an-agent-researcher-analyst-custom-agents-the-pro"],
+    ["copilot vs agents", "", "m365/copilot-or-an-agent-researcher-analyst-custom-agents-the-pro"],
+    ["compare copilot and agents", "", "m365/copilot-or-an-agent-researcher-analyst-custom-agents-the-pro"],
+    ["built-in capabilities of copilot and agents", "", "m365/copilot-or-an-agent-researcher-analyst-custom-agents-the-pro"],
+    ["when to use researcher", "", "m365/copilot-or-an-agent-researcher-analyst-custom-agents-the-pro"],
+    ["use cases for researcher", "", "m365/copilot-or-an-agent-researcher-analyst-custom-agents-the-pro"],
+    ["use cases for analyst", "", "m365/copilot-or-an-agent-researcher-analyst-custom-agents-the-pro"],
+    ["use cases for custom agents", "", "m365/copilot-or-an-agent-researcher-analyst-custom-agents-the-pro"],
+    ["researcher queries per month", "", "m365/copilot-or-an-agent-researcher-analyst-custom-agents-the-pro"],
+    ["how long does researcher take", "", "m365/copilot-or-an-agent-researcher-analyst-custom-agents-the-pro"],
+    ["block researcher agent", "", "m365/copilot-or-an-agent-researcher-analyst-custom-agents-the-pro"],
+    ["analyst agent python", "", "m365/copilot-or-an-agent-researcher-analyst-custom-agents-the-pro"],
+    ["analyst agent multiple files", "", "m365/copilot-or-an-agent-researcher-analyst-custom-agents-the-pro"],
+    ["agent builder", "", "m365/copilot-or-an-agent-researcher-analyst-custom-agents-the-pro"],
+    ["agent builder vs copilot studio", "", "m365/copilot-or-an-agent-researcher-analyst-custom-agents-the-pro"],
+    ["declarative agent", "", "m365/copilot-or-an-agent-researcher-analyst-custom-agents-the-pro"],
+    ["custom engine agent", "", "m365/copilot-or-an-agent-researcher-analyst-custom-agents-the-pro"],
+    ["prebuilt agents writing coach", "", "m365/copilot-or-an-agent-researcher-analyst-custom-agents-the-pro"],
+    ["save a copilot prompt", "", "m365/copilot-or-an-agent-researcher-analyst-custom-agents-the-pro"],
+    ["share a prompt with a team", "", "m365/copilot-or-an-agent-researcher-analyst-custom-agents-the-pro"],
+    ["copilot prompt gallery", "", "m365/copilot-or-an-agent-researcher-analyst-custom-agents-the-pro"],
+    ["export saved prompts", "", "m365/copilot-or-an-agent-researcher-analyst-custom-agents-the-pro"],
+    ["organizational prompts", "", "m365/copilot-or-an-agent-researcher-analyst-custom-agents-the-pro"],
+    ["organizational prompts limit", "", "m365/copilot-or-an-agent-researcher-analyst-custom-agents-the-pro"],
+    ["pin prompts for users", "", "m365/copilot-or-an-agent-researcher-analyst-custom-agents-the-pro"],
+    ["import prompts csv", "", "m365/copilot-or-an-agent-researcher-analyst-custom-agents-the-pro"],
+    ["schedule a copilot prompt", "", "m365/copilot-or-an-agent-researcher-analyst-custom-agents-the-pro"],
+    ["scheduled prompts", "", "m365/copilot-or-an-agent-researcher-analyst-custom-agents-the-pro"],
+    ["scheduled tasks copilot", "", "m365/copilot-or-an-agent-researcher-analyst-custom-agents-the-pro"],
+    ["task hub", "", "m365/copilot-or-an-agent-researcher-analyst-custom-agents-the-pro"],
+    ["scheduled prompts retirement", "", "m365/copilot-or-an-agent-researcher-analyst-custom-agents-the-pro"],
+    ["delete a scheduled prompt", "", "m365/copilot-or-an-agent-researcher-analyst-custom-agents-the-pro"],
+    ["inventory of scheduled prompts", "", "m365/copilot-or-an-agent-researcher-analyst-custom-agents-the-pro"],
+    ["microsoft 365 environment for scheduled prompts", "", "m365/copilot-or-an-agent-researcher-analyst-custom-agents-the-pro"],
+    ["delete a prompt", "", "m365/copilot-or-an-agent-researcher-analyst-custom-agents-the-pro"],
+    // ── two-hundredth wave: AB-900's sixth gap, administering agents — user access and sharing, creating one, the approval requests, monitoring in both admin centers, and blocking, deleting or reassigning, added before the draft ──
+    ["configure user access to agents", "", "m365/administering-agents-user-access-sharing-approval-requests-a"],
+    ["agent user access setting", "", "m365/administering-agents-user-access-sharing-approval-requests-a"],
+    ["no users can access agents", "", "m365/administering-agents-user-access-sharing-approval-requests-a"],
+    ["allow agents built by external publishers", "", "m365/administering-agents-user-access-sharing-approval-requests-a"],
+    ["who can share agents", "", "m365/administering-agents-user-access-sharing-approval-requests-a"],
+    ["org-wide sharing for agents", "", "m365/administering-agents-user-access-sharing-approval-requests-a"],
+    ["share agent with a group", "", "m365/administering-agents-user-access-sharing-approval-requests-a"],
+    ["can edit vs can chat", "", "m365/administering-agents-user-access-sharing-approval-requests-a"],
+    ["share copilot studio agent with everyone", "", "m365/administering-agents-user-access-sharing-approval-requests-a"],
+    ["environment maker role copilot studio", "", "m365/administering-agents-user-access-sharing-approval-requests-a"],
+    ["create a sharepoint agent", "", "m365/administering-agents-user-access-sharing-approval-requests-a"],
+    ["agent builder knowledge limits", "", "m365/administering-agents-user-access-sharing-approval-requests-a"],
+    ["uploaded files in an agent", "", "m365/administering-agents-user-access-sharing-approval-requests-a"],
+    ["agent approval process", "", "m365/administering-agents-user-access-sharing-approval-requests-a"],
+    ["approve an agent request", "", "m365/administering-agents-user-access-sharing-approval-requests-a"],
+    ["publish agent to the agent store", "", "m365/administering-agents-user-access-sharing-approval-requests-a"],
+    ["reject agent submission", "", "m365/administering-agents-user-access-sharing-approval-requests-a"],
+    ["agent pending update", "", "m365/administering-agents-user-access-sharing-approval-requests-a"],
+    ["submit agent to org catalog", "", "m365/administering-agents-user-access-sharing-approval-requests-a"],
+    ["install an agent for all users", "", "m365/administering-agents-user-access-sharing-approval-requests-a"],
+    ["installed for vs available to", "", "m365/administering-agents-user-access-sharing-approval-requests-a"],
+    ["block an agent", "", "m365/administering-agents-user-access-sharing-approval-requests-a"],
+    ["unblock an agent", "", "m365/administering-agents-user-access-sharing-approval-requests-a"],
+    ["restore a deleted agent", "", "m365/administering-agents-user-access-sharing-approval-requests-a"],
+    ["permanently delete an agent", "", "m365/administering-agents-user-access-sharing-approval-requests-a"],
+    ["assign a new owner to an agent", "", "m365/administering-agents-user-access-sharing-approval-requests-a"],
+    ["reassign ownerless agents to manager", "", "m365/administering-agents-user-access-sharing-approval-requests-a"],
+    ["agent management rules", "", "m365/administering-agents-user-access-sharing-approval-requests-a"],
+    ["agent activity tab", "", "m365/administering-agents-user-access-sharing-approval-requests-a"],
+    ["agents usage report", "", "m365/administering-agents-user-access-sharing-approval-requests-a"],
+    ["monitor copilot studio agents", "", "m365/administering-agents-user-access-sharing-approval-requests-a"],
+    ["agent session success rate", "", "m365/administering-agents-user-access-sharing-approval-requests-a"],
+    ["power platform inventory agents", "", "m365/administering-agents-user-access-sharing-approval-requests-a"],
+    ["agent counts differ between admin centers", "", "m365/administering-agents-user-access-sharing-approval-requests-a"],
+    ["ai administrator role for agents", "", "m365/administering-agents-user-access-sharing-approval-requests-a"],
+    ["agent lifecycle", "", "m365/administering-agents-user-access-sharing-approval-requests-a"],
+    ["monitor agent usage", "", "m365/administering-agents-user-access-sharing-approval-requests-a"],
+    ["pin an agent for users", "", "m365/administering-agents-user-access-sharing-approval-requests-a"],
+    // ── two-hundred-and-second wave: AB-730's first gap, Copilot's chats and what it remembers — response modes and model choice, memory and custom instructions, temporary chat, finding, renaming, deleting and filtering chats, and Notebooks, now Workspaces, added before the draft ──
+    ["copilot memory", "", "m365/copilot-memory-chat-history-response-modes-custom-instructio"],
+    ["what does copilot remember about me", "", "m365/copilot-memory-chat-history-response-modes-custom-instructio"],
+    ["delete a copilot memory", "", "m365/copilot-memory-chat-history-response-modes-custom-instructio"],
+    ["delete all memories copilot", "", "m365/copilot-memory-chat-history-response-modes-custom-instructio"],
+    ["copilot memory updated", "", "m365/copilot-memory-chat-history-response-modes-custom-instructio"],
+    ["turn off copilot memory", "", "m365/copilot-memory-chat-history-response-modes-custom-instructio"],
+    ["copilot custom instructions", "", "m365/copilot-memory-chat-history-response-modes-custom-instructio"],
+    ["custom instructions in copilot chat", "", "m365/copilot-memory-chat-history-response-modes-custom-instructio"],
+    ["copilot chat history setting", "", "m365/copilot-memory-chat-history-response-modes-custom-instructio"],
+    ["stop copilot using my chat history", "", "m365/copilot-memory-chat-history-response-modes-custom-instructio"],
+    ["copilot work insights", "", "m365/copilot-memory-chat-history-response-modes-custom-instructio"],
+    ["temporary chat copilot", "", "m365/copilot-memory-chat-history-response-modes-custom-instructio"],
+    ["copilot memory not available", "", "m365/copilot-memory-chat-history-response-modes-custom-instructio"],
+    ["enhanced personalization copilot", "", "m365/copilot-memory-chat-history-response-modes-custom-instructio"],
+    ["where is copilot memory stored", "", "m365/copilot-memory-chat-history-response-modes-custom-instructio"],
+    ["copilot memory ediscovery", "", "m365/copilot-memory-chat-history-response-modes-custom-instructio"],
+    ["copilot memory audit log", "", "m365/copilot-memory-chat-history-response-modes-custom-instructio"],
+    ["copilot remembered something wrong", "", "m365/copilot-memory-chat-history-response-modes-custom-instructio"],
+    ["copilot response modes", "", "m365/copilot-memory-chat-history-response-modes-custom-instructio"],
+    ["think deeper copilot", "", "m365/copilot-memory-chat-history-response-modes-custom-instructio"],
+    ["quick response or think deeper", "", "m365/copilot-memory-chat-history-response-modes-custom-instructio"],
+    ["copilot auto mode", "", "m365/copilot-memory-chat-history-response-modes-custom-instructio"],
+    ["choose a model in copilot chat", "", "m365/copilot-memory-chat-history-response-modes-custom-instructio"],
+    ["researcher model council", "", "m365/copilot-memory-chat-history-response-modes-custom-instructio"],
+    ["find a previous copilot chat", "", "m365/copilot-memory-chat-history-response-modes-custom-instructio"],
+    ["search copilot chat history", "", "m365/copilot-memory-chat-history-response-modes-custom-instructio"],
+    ["rename a copilot chat", "", "m365/copilot-memory-chat-history-response-modes-custom-instructio"],
+    ["delete a copilot chat", "", "m365/copilot-memory-chat-history-response-modes-custom-instructio"],
+    ["filter chats by agent", "", "m365/copilot-memory-chat-history-response-modes-custom-instructio"],
+    ["copilot conversation history", "", "m365/copilot-memory-chat-history-response-modes-custom-instructio"],
+    ["clear copilot history in word and excel", "", "m365/copilot-memory-chat-history-response-modes-custom-instructio"],
+    ["copilot notebooks", "", "m365/copilot-memory-chat-history-response-modes-custom-instructio"],
+    ["share a copilot notebook", "", "m365/copilot-memory-chat-history-response-modes-custom-instructio"],
+    ["copilot notebook references", "", "m365/copilot-memory-chat-history-response-modes-custom-instructio"],
+    ["copilot notebook instructions", "", "m365/copilot-memory-chat-history-response-modes-custom-instructio"],
+    ["copilot workspaces", "", "m365/copilot-memory-chat-history-response-modes-custom-instructio"],
+    ["copilot notebooks renamed workspaces", "", "m365/copilot-memory-chat-history-response-modes-custom-instructio"],
+    ["move chat to notebook", "", "m365/copilot-memory-chat-history-response-modes-custom-instructio"],
+    ["copilot projects vs workspaces", "", "m365/copilot-memory-chat-history-response-modes-custom-instructio"],
+    ["delete a copilot notebook", "", "m365/copilot-memory-chat-history-response-modes-custom-instructio"],
+    // ── two-hundred-and-third wave: AB-730's second gap, drafting and analyzing business content — Work IQ and the / references, federated connectors and their approvals, Copilot in Word, Excel, PowerPoint and Outlook and how much each may change, images, charts, and checking the output, added before the draft ──
+    ["work iq button", "", "m365/drafting-analyzing-business-content-with-copilot-work-iq-con"],
+    ["what is work iq", "", "m365/drafting-analyzing-business-content-with-copilot-work-iq-con"],
+    ["turn off work iq", "", "m365/drafting-analyzing-business-content-with-copilot-work-iq-con"],
+    ["copilot chat without work iq", "", "m365/drafting-analyzing-business-content-with-copilot-work-iq-con"],
+    ["reference a file in copilot chat", "", "m365/drafting-analyzing-business-content-with-copilot-work-iq-con"],
+    ["reference an email in copilot", "", "m365/drafting-analyzing-business-content-with-copilot-work-iq-con"],
+    ["copilot reference a sharepoint site", "", "m365/drafting-analyzing-business-content-with-copilot-work-iq-con"],
+    ["attach a folder to copilot", "", "m365/drafting-analyzing-business-content-with-copilot-work-iq-con"],
+    ["upload a file to copilot chat", "", "m365/drafting-analyzing-business-content-with-copilot-work-iq-con"],
+    ["copilot supported file types", "", "m365/drafting-analyzing-business-content-with-copilot-work-iq-con"],
+    ["connect a federated connector", "", "m365/drafting-analyzing-business-content-with-copilot-work-iq-con"],
+    ["copilot settings sources", "", "m365/drafting-analyzing-business-content-with-copilot-work-iq-con"],
+    ["allow once or always allow", "", "m365/drafting-analyzing-business-content-with-copilot-work-iq-con"],
+    ["copilot connector asks for approval", "", "m365/drafting-analyzing-business-content-with-copilot-work-iq-con"],
+    ["office in copilot", "", "m365/drafting-analyzing-business-content-with-copilot-work-iq-con"],
+    ["word excel and powerpoint agents", "", "m365/drafting-analyzing-business-content-with-copilot-work-iq-con"],
+    ["what copilot license do i have", "", "m365/drafting-analyzing-business-content-with-copilot-work-iq-con"],
+    ["m365 copilot basic label", "", "m365/drafting-analyzing-business-content-with-copilot-work-iq-con"],
+    ["copilot in word chat only", "", "m365/drafting-analyzing-business-content-with-copilot-work-iq-con"],
+    ["copilot in word allow editing", "", "m365/drafting-analyzing-business-content-with-copilot-work-iq-con"],
+    ["copilot in excel plan mode", "", "m365/drafting-analyzing-business-content-with-copilot-work-iq-con"],
+    ["copilot excel edit mode", "", "m365/drafting-analyzing-business-content-with-copilot-work-iq-con"],
+    ["copilot excel change data sources", "", "m365/drafting-analyzing-business-content-with-copilot-work-iq-con"],
+    ["copilot in powerpoint create a presentation", "", "m365/drafting-analyzing-business-content-with-copilot-work-iq-con"],
+    ["create an image in powerpoint with copilot", "", "m365/drafting-analyzing-business-content-with-copilot-work-iq-con"],
+    ["copilot generated images", "", "m365/drafting-analyzing-business-content-with-copilot-work-iq-con"],
+    ["dall-e 3", "", "m365/drafting-analyzing-business-content-with-copilot-work-iq-con"],
+    ["copilot brand kit", "", "m365/drafting-analyzing-business-content-with-copilot-work-iq-con"],
+    ["copilot create infographic", "", "m365/drafting-analyzing-business-content-with-copilot-work-iq-con"],
+    ["can i use copilot stock images", "", "m365/drafting-analyzing-business-content-with-copilot-work-iq-con"],
+    ["copilot excel create a chart", "", "m365/drafting-analyzing-business-content-with-copilot-work-iq-con"],
+    ["copilot excel pivottable", "", "m365/drafting-analyzing-business-content-with-copilot-work-iq-con"],
+    ["copilot excel sentiment", "", "m365/drafting-analyzing-business-content-with-copilot-work-iq-con"],
+    ["draft with copilot outlook", "", "m365/drafting-analyzing-business-content-with-copilot-work-iq-con"],
+    ["draft with copilot plain text", "", "m365/drafting-analyzing-business-content-with-copilot-work-iq-con"],
+    ["coaching by copilot", "", "m365/drafting-analyzing-business-content-with-copilot-work-iq-con"],
+    ["idea coach", "", "m365/drafting-analyzing-business-content-with-copilot-work-iq-con"],
+    ["copilot sources button", "", "m365/drafting-analyzing-business-content-with-copilot-work-iq-con"],
+    ["check copilot citations", "", "m365/drafting-analyzing-business-content-with-copilot-work-iq-con"],
+    ["validate ai generated content", "", "m365/drafting-analyzing-business-content-with-copilot-work-iq-con"],
+    ["copilot draft sensitivity label", "", "m365/drafting-analyzing-business-content-with-copilot-work-iq-con"],
+    ["copilot visualize this slide", "", "m365/drafting-analyzing-business-content-with-copilot-work-iq-con"],
+    // ── two-hundred-and-fourth wave: AB-730's third gap, Copilot in meetings — preparing in Outlook, the Facilitator agent, catching up during and between meetings, Intelligent recap with and without a transcript, and sharing the result in Copilot Pages, added before the draft ──
+    ["prepare for this meeting", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["copilot meeting prep", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["copilot draft a meeting agenda", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["copilot schedule a meeting in outlook", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["meeting insights setting", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["facilitator agent", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["what is facilitator in teams", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["turn on facilitator", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["facilitator agenda timer", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["facilitator not showing agenda", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["facilitator notes", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["facilitator tasks planner", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["facilitator create a word document", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["facilitator vs copilot in teams", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["take notes with facilitator", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["facilitator channel meeting", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["what did i miss copilot", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["copilot catch up joined late", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["is copilot in a teams meeting private", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["copilot teams open in word", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["copilot in meeting chat before the meeting", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["catch up on a teams chat with copilot", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["summarize a file shared in teams", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["copilot external meeting", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["intelligent recap", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["teams recap ai summary", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["share recap to email", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["name mention markers", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["timeline markers teams", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["speakers view recap", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["video recap", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["audio recap", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["recap without transcription", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["meeting ai toggle", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["delete meeting recap", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["meeting memory teams", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["intelligent recap license", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["copilot pages", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["edit in pages", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["share a copilot page", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["copy component copilot page", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["where are copilot pages saved", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["copilot pages without a copilot license", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["copilot page vs loop page", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    ["copilot page or workspace", "", "m365/copilot-in-meetings-preparing-the-facilitator-agent-catching"],
+    // ── two-hundred-and-fifth wave: AB-730's fourth and last gap, Copilot Cowork as its user sees it — choosing it over Chat or an agent, how a task runs, skills built in and custom, writing the request, approvals, reviewing results, scheduled and event-driven tasks, credits and models, and its known limitations, added before the draft ──
+    ["what is copilot cowork", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["cowork vs copilot chat", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["copilot chat or agent or cowork", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["when to use cowork", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["cowork multi-step task", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["open cowork in copilot", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["cowork personal account", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["cowork skills", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["cowork built-in skills", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["create a custom skill in cowork", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["skill.md file", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["prebuilt or custom skill", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["cowork skill report score", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["share a cowork skill", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["upload a skill file", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["cowork plugins", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["admin deployed plugin cowork", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["write a cowork request", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["delegate a task to cowork", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["reference a previous chat in cowork", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["cowork custom instructions", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["cowork approve action", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["cowork always allow", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["approve all cowork", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["revoke cowork permissions", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["cowork edit an existing word file", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["cowork show parameters", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["cowork side panel", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["cowork output folder", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["where does cowork save files", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["pause cowork", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["cowork needs your input", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["review cowork results", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["cowork scheduled prompt", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["cowork daily briefing", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["cowork event-driven task", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["cowork automations", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["cowork limitations", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["can cowork delete files", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["cowork local files", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["cowork browser task edge", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["cowork captcha", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["does cowork train on my data", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["cowork credits used", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["cowork model auto", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    ["cowork reasoning effort", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    // ── two-hundred-and-tenth wave: Entra's retirement of Microsoft-provided SMS and voice, read from Learn's article and FAQ, added before the fixes ──
+    ["sms and voice retired", "", "sec/multi-factor-authentication-layers-of-proof"],
+    ["telephony provider security store", "", "sec/multi-factor-authentication-layers-of-proof"],
+    ["passkeys by default", "", "sec/multi-factor-authentication-layers-of-proof"],
+    ["sspr text message retirement", "", "m365/self-service-password-reset-password-protection-who-can-rese"],
     // ── fiftieth wave: the product-names class, each name read on its owner's page, added before any edit ──
     ["microsoft configuration manager", "", "endpoint/microsoft-configuration-manager-mecm"],
     ["wdac", "", "endpoint/app-control-for-business-managed-installers-audit-mode-the-a"],
@@ -1460,7 +2328,9 @@ const READERS = [
     ["confucianism", "", "philosophy/confucianism-roles-ritual-and-the-exemplary-person-and-where"],
     ["taoism vs confucianism", "", "philosophy/confucianism-roles-ritual-and-the-exemplary-person-and-where"],
     ["9 line medevac", "", "military/military-communication-standards-clear-concise-correct"],
-    ["date time group", "", "military/military-communication-standards-clear-concise-correct"],
+    ["date time group",
+     "wide by two, and inherent — `date`, `time` and `group` are all ordinary words, and the set is every card that holds the three, in any order and any sense. It crossed 60 in the hundred-and-seventy-second wave, when the DAX topic joined it with a table named Date, a tie that raises an error at run time, and a table grouped by color, and the Power Query topic of the hundred-and-seventy-eighth added one more, with its Date/Time type and its Group by command: each word doing its ordinary job in a data tool. The answer is inside the set, the military communication card that spells out the format. Ranking would pick it; this matcher is a filter",
+     "military/military-communication-standards-clear-concise-correct"],
     ["frago", "", "military/mdmp-the-opord-the-planning-cycle-and-the-five-paragraph-ord"],
     ["mett-tc", "", "military/mdmp-the-opord-the-planning-cycle-and-the-five-paragraph-ord"],
     ["ccir", "", "military/mdmp-the-opord-the-planning-cycle-and-the-five-paragraph-ord"],
@@ -2544,6 +3414,41 @@ function staleReason(keep, hits, want) {
   return null;
 }
 
+// The census's mark for one row: what the reader got, and whether a note says
+// it was meant. One definition, because the draft screen compares two of them.
+function markFor(hits, keep, want) {
+  const missed = Boolean(want) && hits.length > 0 && !hits.includes(want);
+  return !hits.length ? (keep ? "kept" : "ZERO")
+       : missed ? (keep ? "kept" : "MISS")
+       : hits.length > WIDE ? (keep ? "wide" : "WIDE") : "ok";
+}
+
+/**
+ * How one query moved between two runs of the search, card by card.
+ *
+ * Compared as sets, because a count that holds can hide a card traded for
+ * another. The first kind that applies names the move, and the order is the
+ * point: a recorded verdict the move makes false, a wanted card lost and the
+ * line crossed come before the answers a new topic is written to give, and the
+ * draft found as one card more, which is most of what any topic does to the
+ * census, comes last, to be counted rather than read.
+ */
+function moveOf(before, after, keep, want, draftId) {
+  const was = new Set(before), now = new Set(after);
+  const added = after.filter(h => !was.has(h));
+  const removed = before.filter(h => !now.has(h));
+  if (!added.length && !removed.length) return null;
+  if (!staleReason(keep, before, want) && staleReason(keep, after, want)) return "stale";
+  if (want && was.has(want) && !now.has(want)) return "lost";
+  if (before.length <= WIDE && after.length > WIDE) return "crossed";
+  const from = markFor(before, keep, want), to = markFor(after, keep, want);
+  if ((from === "ZERO" || from === "MISS") && to === "ok") return "answered";
+  if (to === "MISS" && from !== "MISS") return "misled";
+  if (after.length < before.length) return "narrowed";
+  if (!removed.length && added.length === 1 && added[0] === draftId) return "one more";
+  return after.length > before.length ? "widened" : "traded";
+}
+
 /**
  * The plan row that quotes this census, checked against what it just counted.
  *
@@ -2676,14 +3581,47 @@ if (args.includes("--self-test")) {
     ["the zeros sentence is read where it stands, not found elsewhere", () => headlineDrift("**5 of 6**, reaching 21 cards. Of the **22** zeros and **1** wrong-card, all", 5, 6, 0, 21, 1).length === 1],
     ["…and passes when it says what the run counts", () => headlineDrift("**5 of 6**. Of the **21** zeros and **1** wrong-card, all", 5, 6, 0, 21, 1).length === 0],
   ];
-  for (const [name, fn] of G) {
+  // The draft screen's two decisions, the mark it shares with the census and
+  // the kind of move, whose order is what makes the list readable: each kind
+  // that outranks another has a fixture where both apply.
+  const cards = n => [...Array(n).keys()].map(i => `d/t${i}`);
+  const H = [
+    ["a zero is ZERO, and kept when a note says so",
+     () => markFor([], "", "") === "ZERO" && markFor([], "kind 3", "") === "kept"],
+    ["cards without the wanted one are a MISS", () => markFor(["a/b"], "", "x/y") === "MISS"],
+    ["more than the line is WIDE, and wide when a note says so",
+     () => markFor(cards(WIDE + 1), "", "") === "WIDE" && markFor(cards(WIDE + 1), "inherent", "") === "wide"],
+    ["the wanted card inside the line is ok", () => markFor(["x/y", "a/b"], "", "x/y") === "ok"],
+    ["the same cards in another order are no move",
+     () => moveOf(["a/b", "c/d"], ["c/d", "a/b"], "", "", "z/new") === null],
+    ["the draft as one card more is counted, not listed",
+     () => moveOf(["a/b"], ["a/b", "z/new"], "", "", "z/new") === "one more"],
+    ["a zero the draft answers is answered", () => moveOf([], ["z/new"], "", "z/new", "z/new") === "answered"],
+    ["…and a miss it answers", () => moveOf(["a/b"], ["a/b", "z/new"], "", "z/new", "z/new") === "answered"],
+    ["fewer cards is narrowed", () => moveOf(cards(10), cards(7), "", "", "z/new") === "narrowed"],
+    ["more cards than the draft is widened", () => moveOf(cards(11), cards(56), "", "", "z/new") === "widened"],
+    ["the same count with a card traded is traded", () => moveOf(["a/b"], ["c/d"], "", "", "z/new") === "traded"],
+    ["over the line is crossed, before widened", () => moveOf(cards(60), cards(61), "", "", "z/new") === "crossed"],
+    ["the wanted card gone is lost, before narrowed",
+     () => moveOf(["x/y", "a/b"], ["a/b"], "", "x/y", "z/new") === "lost"],
+    ["a recorded zero the draft answers makes its note stale, before answered",
+     () => moveOf([], ["z/new"], "kind 3, still zero", "", "z/new") === "stale"],
+    ["a zero answered with the wrong card is misled, before widened",
+     () => moveOf([], ["z/new"], "", "x/y", "z/new") === "misled"],
+  ];
+  for (const [name, fn] of [...G, ...H]) {
     let got;
     try { got = fn(); } catch (e) { got = `threw ${e.message}`; }
     if (got !== true) { bad++; console.log(`FAIL : ${name} — got ${got}`); }
   }
 
-  console.log(`query_probe self-test: ${F.length + G.length} fixtures, ${bad} failure(s).`);
+  console.log(`query_probe self-test: ${F.length + G.length + H.length} fixtures, ${bad} failure(s).`);
   process.exit(bad ? 1 : 0);
+}
+
+if (DRAFT && (DRAFT.length < 2 || !existsSync(DRAFT[1]))) {
+  console.error("usage: node tools/query_probe.mjs --draft DOMAIN DRAFT.html");
+  process.exit(2);
 }
 
 requireBuiltPage();
@@ -2766,6 +3704,95 @@ const wordsFor = (q, want) => page.evaluate(([query, wanted]) => {
   };
 }, [q, want || ""]);
 
+// ── the draft screen ────────────────────────────────────────────────────────
+/**
+ * What a topic not yet spliced would move, measured by the search itself.
+ *
+ * `screen_draft.py` reads a draft for the words of the queries at the edge, by
+ * the search's matching rules, and a query can move without being at the edge
+ * or having its words in the draft. The hundred-and-eightieth wave showed how:
+ * *blast radius incident graph* went from 11 cards to 56 and *azure firewall
+ * premium idps* from 1 to 10, though neither was near the line, wide or a zero
+ * and the draft held neither query. Both moved through the relaxation stage,
+ * which drops a query's commonest word by how many topics hold it, and one more
+ * topic holding *graph* or *premium* was enough. The census after the build
+ * found them, on a page already built, and they were fixed in a spliced topic.
+ *
+ * Restating the relaxation in Python would repeat the mistake the screen's
+ * first version made with the matching rules: a copy, looser than the page. So
+ * this runs the page. It searches every census query on the page as built,
+ * puts the draft into its domain's deferred block as the build would — with the
+ * id `assign_topic_ids()` would stamp and one more topic in the count the
+ * widening cap is a share of — and searches every query again. It prints the
+ * difference card by card, with the line the page shows before and after,
+ * which names the words the search kept.
+ *
+ * Not the build: the draft is read as written. The annotator's expansions
+ * would not reach the index, which strips them, and a topic's related links and
+ * path steps are not in the index at all. A screen, not the census.
+ */
+if (DRAFT) {
+  const [domain, file] = DRAFT;
+  const rows = READERS.flatMap(([reader, qs]) =>
+    qs.map(([q, keep, want]) => ({ reader, q, keep, want })));
+  for (const r of rows) r.before = await hitsFor(r.q);
+  const put = await page.evaluate(([dom, html]) => {
+    const src = domainSection(dom)?.querySelector("script.domain-src");
+    if (!src) return { error: `the page has no domain called ${JSON.stringify(dom)}` };
+    const at = html.indexOf(TOPIC_OPEN);
+    if (at < 0) return { error: "the draft holds no topic" };
+    if (html.indexOf(TOPIC_OPEN, at + TOPIC_OPEN.length) >= 0)
+      return { error: "the draft holds more than one topic; screen one at a time" };
+    const label = plainLabel(firstInner(html, RE_TOPIC_NAME));
+    if (!label) return { error: "the draft's topic has no topic-name to take an id from" };
+    const base = slugify(label);
+    const taken = new Set(Object.values(topicIndex()).flat());
+    let id = base;
+    for (let n = 2; taken.has(id); n++) id = `${base}-${n}`;
+    const cut = at + TOPIC_OPEN.length;
+    src.textContent += "\n" + html.slice(0, cut) + ` id="${id}"` + html.slice(cut);
+    topicIndex()[dom] = [...(topicIndex()[dom] || []), id];
+    _domainTopics.delete(dom);
+    return { id: `${dom}/${id}` };
+  }, [domain, readFileSync(file, "utf-8")]);
+  if (put.error) {
+    console.error(`error: ${put.error}`);
+    await browser.close();
+    process.exit(2);
+  }
+  for (const r of rows) r.after = await hitsFor(r.q);
+  await browser.close();
+
+  const LISTED = ["stale", "lost", "crossed", "misled", "widened", "traded", "narrowed", "answered"];
+  const kinds = new Map([...LISTED, "one more"].map(k => [k, []]));
+  for (const r of rows) {
+    const kind = moveOf(r.before.hits, r.after.hits, r.keep, r.want, put.id);
+    if (kind) kinds.get(kind).push(r);
+  }
+  console.log(`The draft, read as ${put.id}, against the page as built:\n`);
+  for (const kind of LISTED) {
+    for (const r of kinds.get(kind)) {
+      console.log(`  ${kind.padEnd(8)}  ${JSON.stringify(r.q).padEnd(40)} ` +
+                  `${String(r.before.hits.length).padStart(3)} -> ${String(r.after.hits.length).padEnd(3)}` +
+                  `  (${r.reader})`);
+      if (kind === "stale") console.log(`            ${staleReason(r.keep, r.after.hits, r.want)}`);
+      if (kind !== "answered") {
+        console.log(`            before: ${r.before.note.slice(0, 100)}`);
+        console.log(`            after:  ${r.after.note.slice(0, 100)}`);
+      }
+    }
+  }
+  const n = k => kinds.get(k).length;
+  const moved = [...kinds.values()].reduce((sum, v) => sum + v.length, 0);
+  console.log(`\n${rows.length} quer(ies) · ${moved} moved: ${n("answered")} answered · ` +
+              `${n("one more")} found the draft as one card more · ${n("narrowed")} narrowed · ` +
+              `${n("widened")} widened · ${n("traded")} traded a card · ${n("crossed")} crossed ${WIDE} · ` +
+              `${n("lost")} lost their card · ${n("misled")} answered with the wrong card · ` +
+              `${n("stale")} made a recorded verdict stale.`);
+  console.log("\nA screen, not the census: the census after the build is still the test.");
+  process.exit(0);
+}
+
 let total = 0, zeros = 0, explained = 0, wide = 0, wrong = 0;
 const unexplained = [];
 
@@ -2817,9 +3844,7 @@ for (const [reader, queries] of READERS) {
   if (!show.length) continue;
   console.log(`\n${reader}\n`);
   for (const [q, hits, keep, missed, want, absent] of show) {
-    const mark = !hits.length ? (keep ? "kept" : "ZERO")
-               : missed       ? (keep ? "kept" : "MISS")
-               : hits.length > WIDE ? (keep ? "wide" : "WIDE") : "ok  ";
+    const mark = markFor(hits, keep, want).padEnd(4);
     const tail = missed ? (keep || `wanted ${want}`)
                : hits.length > WIDE ? (keep || "a tenth of the site — investigate")
                : hits.length ? hits[0]

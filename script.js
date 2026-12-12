@@ -1895,13 +1895,18 @@ function highlightIn(el, term) {
 // Searching "Unified Endpoint Management" should find the UEM cards even
 // where the page only says UEM, and vice versa.
 let _acroSearchMap = null;
+// Each key maps to its alternates, and each alternate to the domains it holds
+// in: null for everywhere, or a Set.
 function acroSearchMap() {
   if (_acroSearchMap) return _acroSearchMap;
   const m = new Map();
-  const add = (key, val) => {
+  const add = (key, val, doms = null) => {
     const k = key.toLowerCase();
-    if (!m.has(k)) m.set(k, new Set());
-    m.get(k).add(val);
+    if (!m.has(k)) m.set(k, new Map());
+    const alts = m.get(k);
+    if (alts.has(val) && alts.get(val) === null) return;
+    if (!doms) { alts.set(val, null); return; }
+    alts.set(val, new Set([...(alts.get(val) || []), ...doms]));
   };
   // An acronym that is also an ordinary word (`noAnnotate` in the dictionary,
   // the 1 in the fourth field) maps one way only. "IT" still finds the cards
@@ -1910,8 +1915,22 @@ function acroSearchMap() {
   // word "it" is in almost every card. That query returned 1,452 of 1,564
   // topics, which is not a search result, it is the site. The annotator has
   // honored the flag since it existed; the search had not.
-  (typeof acroData === "function" ? acroData() : []).forEach(([a, exps, , word]) => {
-    exps.forEach(e => { add(a, e); if (!word) add(e, a); });
+  //
+  // An acronym with more than one meaning maps back only in the domains whose
+  // `byDomain` names that meaning, the fifth field. The expansion stands for
+  // one meaning and the acronym for all of them: "sharepoint advanced
+  // management" added "sam" in every domain, where SAM is also Windows'
+  // Security Account Manager and Sam is a name in beginner scripts' sample
+  // code, and the query went from 7 topics to 19. The acronym still finds every
+  // expansion, everywhere; a long phrase matches only where it is written.
+  (typeof acroData === "function" ? acroData() : []).forEach(([a, exps, , word, where]) => {
+    exps.forEach((e, i) => {
+      add(a, e);
+      if (word) return;
+      if (exps.length === 1) { add(e, a); return; }
+      const doms = Object.keys(where || {}).filter(d => where[d] === i);
+      if (doms.length) add(e, a, doms);
+    });
   });
   _acroSearchMap = m;
   return m;
@@ -1924,10 +1943,21 @@ function acroSearchMap() {
  */
 function searchTerms(term) {
   const terms = [term];
-  (acroSearchMap().get(term.toLowerCase()) || []).forEach(alt => {
+  (acroSearchMap().get(term.toLowerCase()) || new Map()).forEach((_, alt) => {
     if (alt.toLowerCase() !== term.toLowerCase()) terms.push(alt);
   });
   return terms;
+}
+
+/**
+ * A matcher for `alt`, one of searchTerms(term), that answers false outside the
+ * domains the alternate holds in. The term itself and an alternate that holds
+ * everywhere come back as the plain matcher.
+ */
+function scopedMatcher(term, alt, test) {
+  const doms = alt === term ? null
+    : (acroSearchMap().get(term.toLowerCase()) || new Map()).get(alt) || null;
+  return doms ? (text, dom) => doms.has(dom) && test(text) : test;
 }
 
 /**
@@ -2433,7 +2463,9 @@ function runSearch(raw) {
   // content the reader was looking for.
   const textTerms = q.text ? searchTerms(q.text) : [];
   _searchTermList = [...q.phrases, ...textTerms];
-  const loweredText = textTerms.map(foldCase).map(matcher);
+  // Every matcher below takes the topic's domain as a second argument, which
+  // only an acronym alternate with a domain-limited meaning reads.
+  const loweredText = textTerms.map(t => scopedMatcher(q.text, t, matcher(foldCase(t))));
   const loweredPhrases = q.phrases.map(foldCase);
 
   // The widened pass, built now and used only if the query as typed finds
@@ -2499,11 +2531,14 @@ function runSearch(raw) {
     // An alternate that is itself a function word is dropped: `plurals("whys")`
     // offers "why", which as a conjunction term matches most of the site and
     // narrows nothing. The word the reader typed is always kept.
-    const alts = searchTerms(w).flatMap(t => numberForms(foldSeparators(foldCase(t))))
-                               .flatMap(dialectForms)
-                               .flatMap(plurals)
-                               .filter((t, i) => i === 0 || !WIDE_STOP.has(t))
-                               .map(matcher);
+    // Each form keeps the term it came from, so an acronym alternate's forms
+    // stay limited to the domains the alternate holds in.
+    const alts = searchTerms(w).flatMap(t => numberForms(foldSeparators(foldCase(t)))
+                                               .flatMap(dialectForms)
+                                               .flatMap(plurals)
+                                               .map(f => [f, t]))
+                               .filter(([f], i) => i === 0 || !WIDE_STOP.has(f))
+                               .map(([f, t]) => scopedMatcher(w, t, matcher(f)));
     if (i + 1 < words.length) alts.push(matcher(joined(i)));
     if (i > 0) alts.push(matcher(joined(i - 1)));
     return alts;
@@ -2528,7 +2563,8 @@ function runSearch(raw) {
         section.classList.add("search-hidden");
         return;
       }
-      domainTopics(section.dataset.domain).forEach(t => {
+      const dom = section.dataset.domain;
+      domainTopics(dom).forEach(t => {
         // Phrases are required, all of them; the free text is satisfied by the
         // query or any of its acronym equivalents. A query that is only
         // operators and phrases matches on the phrases alone.
@@ -2541,10 +2577,10 @@ function runSearch(raw) {
           if (t.folded === undefined) t.folded = foldSeparators(t.text);
           if (wide === "fold") {
             if (!gapPhrase.test(t.folded)) return;
-          } else if (!wideMatchers.every(alts => alts.some(m => m(t.folded)))) {
+          } else if (!wideMatchers.every(alts => alts.some(m => m(t.folded, dom)))) {
             return;
           }
-        } else if (loweredText.length && !loweredText.some(m => m(t.text))) {
+        } else if (loweredText.length && !loweredText.some(m => m(t.text, dom))) {
           return;
         }
         hits.add(t.id);
@@ -2578,8 +2614,14 @@ function runSearch(raw) {
   // The number is set from measurement, not taste. The widest genuinely useful
   // result across the 66-query probe is 60, the largest gated ceiling is 120
   // (`how do i find a file`), and the narrowest degenerate case is 254
-  // (`is it good`). A share rather than a constant, so it tracks the site.
-  const wideCap = Math.max(150, Math.round(1534 * 0.12));
+  // (`is it good`). A share rather than a constant, so it tracks the site —
+  // which for a long time it did not. The share was taken of 1,534, the size of
+  // the site the day it was measured, so the cap stayed at 184 while the site
+  // grew past 1,690 topics, and a test ceiling written as a share of the live
+  // corpus could sit above it and never fire. It is taken of the live corpus
+  // now, the same count tools/search_test.mjs takes.
+  const corpusSize = Object.values(topicIndex()).reduce((n, ids) => n + ids.length, 0);
+  const wideCap = Math.max(150, Math.round(corpusSize * 0.12));
   const tooBroad = () => matchCount > wideCap;
 
   // "Stopped at the first stage that finds anything" has one failure mode, and
@@ -2703,10 +2745,10 @@ function runSearch(raw) {
     const corpus = [];
     domainSections().forEach(section => domainTopics(section.dataset.domain).forEach(t => {
       if (t.folded === undefined) t.folded = foldSeparators(t.text);
-      corpus.push(t.folded);
+      corpus.push([t.folded, section.dataset.domain]);
     }));
     const df = allMatchers.map(alts =>
-      corpus.reduce((n, text) => n + (alts.some(m => m(text)) ? 1 : 0), 0));
+      corpus.reduce((n, [text, dom]) => n + (alts.some(m => m(text, dom)) ? 1 : 0), 0));
     // A word no card contains is not filler, it is unanswerable: nothing that
     // keeps it can ever match, so it goes first whatever its rank. Subject to
     // the same floor of two — dropping down to one absent-word survivor is the
@@ -3708,7 +3750,7 @@ function stOpenErrorCodes() {
       '<div class="ec-wrap"><table class="ref-table ec-table">' +
       '<thead><tr><th scope="col">Error code</th><th scope="col">System type</th><th scope="col">Use of it</th></tr></thead>' +
       '<tbody id="ec-rows"></tbody></table></div>' +
-      '<p class="st-hint">Windows Installer, Configuration Manager and Intune codes, copied from Microsoft\'s own references. Esc to close.</p>';
+      '<p class="st-hint">Windows Installer, Configuration Manager, Intune and Windows codes, copied from Microsoft\'s own references. Esc to close.</p>';
     const input = body.querySelector("#ec-input");
     const tbody = body.querySelector("#ec-rows");
     const status = body.querySelector("#ec-status");
@@ -3736,7 +3778,7 @@ function stOpenErrorCodes() {
       tbody.innerHTML = shown.map(cell).join("") ||
         '<tr><td colspan="3" class="ec-none">No code or meaning matches. Try the code as the console printed it.</td></tr>';
       status.textContent = empty
-        ? `The ${rows.length} codes the deployment error-codes topic explains. Type any code, in any form, or a word.`
+        ? `The ${rows.length} codes the site's topics explain. Type any code, in any form, or a word.`
         : (note ? note + " " : "") +
           `${rows.length} ${rows.length === 1 ? "match" : "matches"}` +
           (rows.length > shown.length ? `, the first ${shown.length} shown.` : ".");

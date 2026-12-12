@@ -387,8 +387,26 @@ def build_acronym_payload():
     # what `noAnnotate` means in the dictionary. The search uses it to stop the
     # expansion mapping back to the word: with IT in the map, "information
     # technology" matched the word "it" and returned 1,452 of 1,564 topics.
-    compact = [[e["a"], [m["e"] for m in e["m"]], e["m"][0]["c"]]
-               + ([1] if e.get("noAnnotate") else []) for e in entries]
+    #
+    # A fifth, for an acronym with more than one meaning, is `byDomain` as
+    # indexes: which meaning each domain uses. The search maps an expansion back
+    # to its acronym only in those domains. "sharepoint advanced management"
+    # added "sam" everywhere, where SAM is also Windows' Security Account
+    # Manager and Sam is a name in beginner scripts' sample code, and the query
+    # went from 7 topics to 19. A domain whose byDomain is null gets no reverse
+    # mapping, since nobody has said which meaning it uses.
+    def compact_entry(e):
+        exps = [m["e"] for m in e["m"]]
+        row = [e["a"], exps, e["m"][0]["c"]]
+        where = {d: exps.index(x) for d, x in sorted((e.get("byDomain") or {}).items())
+                 if x in exps} if len(exps) > 1 else {}
+        if e.get("noAnnotate") or where:
+            row.append(1 if e.get("noAnnotate") else 0)
+        if where:
+            row.append(where)
+        return row
+
+    compact = [compact_entry(e) for e in entries]
     payload = json.dumps(compact, separators=(",", ":"), ensure_ascii=False)
     # A JSON block ends at the first "</script>" the parser sees, wherever it is.
     print(f"  + acronym payload ({len(payload):,} chars, {len(entries)} entries)")

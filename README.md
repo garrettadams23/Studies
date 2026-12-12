@@ -12,7 +12,7 @@ Open `index.html` in any modern web browser — no server or build step required
 
 - **One Domain at a Time** — Every domain is listed; the one you open is the
   only one the browser builds. Opening another releases the last, so the page
-  costs **479 elements at rest instead of 166,714** — measured at 1,688 topics,
+  costs **479 elements at rest instead of 175,891** — measured at 1,718 topics,
   and the gap widens with every card added — and loads in a third of the time.
   Nothing is fetched — the content is all in the page, held as inert text until
   it is asked for, so this works offline and over `file://` exactly as before.
@@ -117,7 +117,7 @@ tools/
 patches/              Historical one-time content-injection scripts (already applied)
 CONTRIBUTING.md       Canonical topic markup conventions for new content
 plan.md               The live plan: operating manual, rubric, what is measured
-plan-archive.md       The closed programmes and 467 session records
+plan-archive.md       The closed programmes, the closed *What shipped* sections and 524 session records
 .github/workflows/    CI: rebuilds index.html and fails if it is stale
 ```
 
