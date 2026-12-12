@@ -2182,6 +2182,11 @@ const READERS = [
     ["application gateway v1 decommissioning", "", "cloud/azure-application-gateway-front-door-listeners-routing-rules"],
     ["is application gateway v1 still supported", "", "cloud/azure-application-gateway-front-door-listeners-routing-rules"],
     ["application gateway v1 traffic disruption", "", "cloud/azure-application-gateway-front-door-listeners-routing-rules"],
+    // ── two-hundred-and-fifteenth wave: Learn pages updated in December 2026 after the November checks, read again, added before the edits ──
+    ["mcra latest version december", "", "sec/microsofts-security-frameworks-mcra-the-cloud-security-bench"],
+    ["does a hosted agent use its model's guardrail", "", "cloud/securing-ai-workloads-in-azure-the-ai-gateway-foundry-guardr"],
+    ["british columbia permanent daylight saving time", "", "m365/teams-voice-applications-auto-attendants-call-queues-resourc"],
+    ["when does the native execution engine help most", "", "cloud/fabric-lakehouses-spark-tables-and-files-notebooks-delta-mai"],
     // ── fiftieth wave: the product-names class, each name read on its owner's page, added before any edit ──
     ["microsoft configuration manager", "", "endpoint/microsoft-configuration-manager-mecm"],
     ["wdac", "", "endpoint/app-control-for-business-managed-installers-audit-mode-the-a"],
