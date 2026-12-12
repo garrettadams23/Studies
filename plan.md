@@ -73,7 +73,7 @@ the row needs was already running. Three are left, and all three want a stopwatc
 | Gates | **48**, and the same 48 in `make all` and in CI | `check_gates.py` |
 | Gate results | check · smoke **169** · search **59** · resilience **64** · axe 33/33 · mobile 16/16 · visual 2/2 · backup 3/3. The error-code lookup added one check to each of smoke, mobile and axe's two themes, the expand switch one to smoke, and the owner's 0x80070001 one more to smoke, and the codes the topics name one more. Visual is 0/2 in the container that ran the last session, and that is not a regression: its Playwright is 1.63.0, whose Chromium 153 draws the chip labels about 10% wider than the 1.56.0 CI pins (Chromium 141), and CI matched the same baselines 2/2 on 2026-10-11. `visual_test.mjs` names both versions now, and refuses `--update` under any Playwright but the pinned one | `make all` |
 | Cards ending on a table with no verdict | **10**, all deliberate lookup tables in `military` — two of the original twelve turned out to have a judgement their table was carrying silently | `lint_content.py` |
-| Session records | **32** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
+| Session records | **33** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
 
 **`make all` is the contract — and it held a claim it could not keep.** *If it passes, CI
 passes* was written when `check_gates.py` was added, because the workflow had been red on
@@ -4728,6 +4728,77 @@ prices the next stop, 16.0 MB; raising it is the owner's decision, as the move t
 Microsoft Copilot rename, which costs nothing and should save a few bytes, since each renamed use is four characters
 shorter.
 
+## 217. What shipped — the two-hundred-and-twelfth wave, Microsoft Copilot's new name where the site meant the product
+
+Recorded below as *Session — the two-hundred-and-twelfth wave, a rename that stops at the license*. Eleven of the site's
+24 uses of *Microsoft 365 Copilot* now say *Microsoft Copilot*, the thirteen that name the license, a feature or the
+past keep the old name, one sentence says why, and `data/renames.json` holds the rename with seven allowed phrases, so
+the renames gate can tell the two apart from now on.
+
+| Kind | Uses | Where |
+|---|---|---|
+| The product, renamed | 11 | The settings topic's title, now *Microsoft Copilot Settings — Where Each Control Lives, Web Search &amp; the AI Providers That See Your Data*, and its six cross-references, in *Copilot Grounding*, *Copilot or an Agent*, *Copilot Memory*, *Drafting &amp; Analyzing Business Content With Copilot*, *Copilot Cowork* and *Running Copilot*; Purview DLP's location for Copilot, Copilot Chat and Cowork; Communication Compliance's coverage of Copilot and Copilot Chat prompts and responses; a user's interaction with Copilot as an audit record; and Agent Builder's *New agent* in Copilot |
+| The license, kept | 10 | Personal voicemail's license in *Teams Phone Calling Features*; Analyst's licensed users and the paid users of the Word, Excel and PowerPoint agents in *Copilot or an Agent*; Support's older page on making files from Chat in *Drafting &amp; Analyzing*; Cowork's license; and the *(Basic)* and *(Premium)* experiences, four times in *Copilot Grounding* and once in *Copilot or an Agent* |
+| A feature's own name, kept | 2 | Communication Compliance's template *Detect Microsoft 365 Copilot and Copilot Chat interactions*, Purview's name for it, and *Microsoft 365 Copilot connectors*, the connectors' |
+| History, kept | 1 | *Administering Agents*, where an older page and the October 2025 training file a report under the old name |
+
+**What Learn says, and where it has not caught up.** Three Microsoft pages state the rename, all fetched and read in
+this wave. *Deploy the unified Microsoft Copilot application*, updated November 27, 2026, says the Microsoft 365 Copilot
+app is now called Microsoft Copilot, with an updated name and icon and the same experience. The AI Transformation Leader
+certification page, read in the last wave, says Microsoft has updated the product name and that the old name remains
+applicable to the license. And *Connect to the Microsoft Copilot Dashboard for Microsoft 365 customers*, updated
+December 9, shows the split in one sentence: a tenant with at least one Microsoft 365 Copilot license gets Microsoft
+Copilot adoption insights. Copilot's own documentation has moved: *Data, Privacy, and Security for Microsoft Copilot*,
+updated December 9, says *Microsoft Copilot* 68 times and the old name never. Three other sets have not. Purview's page
+on AI protections is still titled for Microsoft 365 Copilot, and *Learn about data loss prevention* lists the location
+as *Microsoft 365 Copilot and Copilot chat (preview)*; *Federated connectors overview*, updated December 3, says
+*Microsoft 365 Copilot* 19 times and the new name never; and AB-900's study guide is still titled *Microsoft 365 Copilot
+and Agent Administration Fundamentals*, which is why that path's name keeps it. The certification page warns of the same
+transition: exam questions may still use the old name for the product. So the site renames the product wherever a
+sentence names the product, and keeps the old name where a sentence gives it as the name of a license, a template, a set
+of connectors or an exam. A DLP location and a compliance policy's coverage are sentences about the product they cover,
+so both changed, though Learn's DLP page still prints the location's old label; a template and a connector set are
+things a reader looks up by the name Microsoft prints, so both kept it. The sort was read twice: the first pass renamed
+DLP's location and kept Communication Compliance's coverage, the second saw the two sentences say the same kind of thing
+and moved the second to match.
+
+**The sentence that says why.** *Copilot Grounding*, where the three licensed experiences are named, now adds that
+Microsoft has renamed the product, and the app with it, but that the old name stays on the license, and so on two of the
+three experiences, *Microsoft 365 Copilot (Basic)* and *(Premium)*, as Learn's *Microsoft Copilot overview* still calls
+them. It is a dated span with its anchor, the only words this wave added.
+
+**The slug moved, and the links followed it.** The retitled topic's slug changed with its title, from
+`microsoft-365-copilot-settings-where-each-control-lives-web-` to
+`microsoft-copilot-settings-where-each-control-lives-web-sear`. `tools/fix_topic_names.py --aliases-only` recorded the
+move in `data/slug-aliases.json`, 166 aliases now, so a shared link and the progress stored under the old id follow it,
+and its six path steps, its sixteen entries in `data/related.json` and its five census expectations moved with it.
+
+**What the gates caught.** With the entry in the registry, the renames gate flagged two uses the sort had kept. The
+voicemail license's allowed phrase did not match because the source broke the line between *Copilot* and *license*, and
+the gate reads the text as written, so the line was rewrapped. And the history in *Administering Agents* sat a few
+characters outside the gate's 90-character window of the new name, so it now says the October 2025 training put the
+report under *the old name, Microsoft 365 Copilot*, which the gate reads as history and a reader reads as the reason for
+the old name. The registry's `since` is November 2026, the month of the earliest dated Learn page found that states the
+rename, not the date of an announcement, which this wave did not find.
+
+**What the census caught.** Two queries were added before the edit and opened at **0 of 2**, both finding other cards;
+both close answered. *microsoft copilot settings*, which found 29 topics before the title moved, now finds the seven
+that carry the title as a phrase, the topic and the six that cite it. *microsoft 365 copilot renamed*, which no topic
+answers whole, relaxes to *365*, *copilot* and *renamed* and finds the grounding topic among five. A third, *microsoft
+365 copilot new name*, was written and dropped before the edit, since it already found the grounding topic among 23
+through a *new* and a *name* elsewhere in it. The census after the build found one query one card wider, *rename a
+copilot chat*, 4 to 5, through *renamed* in the new sentence, keeping its first card, and nothing else moved but the
+renamed slug in four rows.
+
+**The queue.** The wave cost the page 1,047 bytes, the new sentence and its anchor and the alias outweighing the four
+characters each renamed use saves, and 6,549 are left, room for about one topic. The gaps of AB-731, AB-620, AB-410 and
+AB-100 still wait on the page budget. The next wave is two dated sentences the expiry scan reads as still coming.
+*Building a Power BI Report* says the Q&amp;A visual is scheduled to be deprecated in December 2026, which is now, from
+the visualizations overview, while *Patterns &amp; Trends in Power BI*, written from Q&amp;A's own pages, says every
+Q&amp;A feature goes away in February 2027, so the site disagrees with itself. And *Running Copilot* says commercial
+tenants cannot change Targeted release's membership from November 2026, a month past, with retirement in January 2027.
+Learn is read again for each, and the tense or the date changes.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -6586,5 +6657,35 @@ bytes; 7,596 are left. The *Content ideas* row of the contents table points to �
 terms: 58 from 39 bullets, 8 absent once 37 patterns were corrected after their hits were read
 claims: 42 on 28 steps and 4 on the topics the gaps name, 0 failed
 census 2,448 of 2,470, 0 unexplained · page: 5,531 bytes for the path, 7,596 left, ~1 topic
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the two-hundred-and-twelfth wave, a rename that stops at the license
+
+§216's queue. *Content ideas* §217 is the table.
+
+### Read first
+
+Learn's pages on the rename: *Deploy the unified Microsoft Copilot application*, *Connect to the Microsoft Copilot
+Dashboard for Microsoft 365 customers* and *Data, Privacy, and Security for Microsoft Copilot*, beside the certification
+page the last wave read, and four sets that still use the old name: Purview's page on AI protections, *Learn about data
+loss prevention*, *Federated connectors overview* and AB-900's study guide. Each of the site's 24 uses of the old name
+was read in its sentence and sorted: eleven for the product, renamed; ten for the license and three for a feature's own
+name or the past, kept. A second reading moved Communication Compliance's coverage to the renamed, beside DLP's
+location, since both sentences say what a Purview tool covers.
+
+### What the gates found
+
+The renames gate, with the new entry, flagged two kept uses, one whose allowed phrase was split by a line break and one
+historical mention just outside its window, and both were fixed in the prose, not in the gate. The slug-alias check
+recorded the settings topic's move, 166 aliases. The census added two queries before the edit, opened at 0 of 2 and
+closed at 2 of 2, 2,450 of 2,472 in all; one older query widened by one card and kept its first. The plan-numbers gate
+caught the dated-claims row and the README's element count, 246 spans and 2,054 anchors, 2,300 dated claims, and 175,892
+elements, and both were updated. The social card did not change. The page grew by 1,047 bytes, and 6,549 are left. The
+*Content ideas* row of the contents table points to §185 to §217 now. plan.md is 6,691 lines.
+
+```
+2 commits · 11 uses renamed, 13 kept · 1 sentence and 1 anchor added · 1 slug moved, 166 aliases · renames 42 -> 43
+census 2,450 of 2,472, 0 unexplained · 2 queries, 0 of 2 -> 2 of 2 · page: 1,047 bytes, 6,549 left, ~1 topic
 48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
