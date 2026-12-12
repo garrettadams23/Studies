@@ -73,7 +73,7 @@ the row needs was already running. Three are left, and all three want a stopwatc
 | Gates | **48**, and the same 48 in `make all` and in CI | `check_gates.py` |
 | Gate results | check · smoke **169** · search **59** · resilience **64** · axe 33/33 · mobile 16/16 · visual 2/2 · backup 3/3. The error-code lookup added one check to each of smoke, mobile and axe's two themes, the expand switch one to smoke, and the owner's 0x80070001 one more to smoke, and the codes the topics name one more. Visual is 0/2 in the container that ran the last session, and that is not a regression: its Playwright is 1.63.0, whose Chromium 153 draws the chip labels about 10% wider than the 1.56.0 CI pins (Chromium 141), and CI matched the same baselines 2/2 on 2026-10-11. `visual_test.mjs` names both versions now, and refuses `--update` under any Playwright but the pinned one | `make all` |
 | Cards ending on a table with no verdict | **10**, all deliberate lookup tables in `military` — two of the original twelve turned out to have a judgement their table was carrying silently | `lint_content.py` |
-| Session records | **31** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
+| Session records | **32** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
 
 **`make all` is the contract — and it held a claim it could not keep.** *If it passes, CI
 passes* was written when `check_gates.py` was added, because the workflow had been red on
@@ -4652,6 +4652,82 @@ retirement does not touch; none changed. The next wave is AB-731's path, whose g
 path still fits: one the size of AB-620's would cost about 7,900 of the 13,127 bytes left. This file is 6,481 lines
 after this record.
 
+## 216. What shipped — the two-hundred-and-eleventh wave, an AB-731 path and a leader's exam the site mostly holds
+
+Recorded below as *Session — the two-hundred-and-eleventh wave, a leader's exam on a site written for the people who
+build*. One path, *Microsoft AB-731 (AI Transformation Leader)*, over 28 existing topics, eighteen in `ai`, five in
+`m365` and five in `cloud`, in the order of the guide's three skill areas, with four gaps named. No topic was written
+and none changed.
+
+| Skill area | Weight | Where the path reads it |
+|---|---|---|
+| Identify the business value of generative AI solutions | 35 to 40% | *Machine Learning Fundamentals*, *LLMs &amp; Generative AI*, *Training Pipeline*, *Fine-Tuning vs. Prompting vs. RAG*, *Tokens &amp; Context Windows*, *Cost &amp; Latency Optimization*, *Hallucination*, *Bias in AI Models*, *Prompt Engineering*, *Retrieval-Augmented Generation (RAG) Explained Simply*, *Machine Learning Pipeline*, *AI Security*, *Data Governance for AI* |
+| Identify benefits, capabilities, and opportunities for Microsoft's AI apps and services | 35 to 40% | *Copilot or an Agent*, *Copilot Grounding*, *Drafting &amp; Analyzing Business Content With Copilot*, *Deploying AI Assistants*, *Microsoft Foundry*, *Foundry IQ (Azure AI Search)*, *Content Understanding &amp; Document Intelligence*, *Azure Speech &amp; Translator*, *Securing AI Workloads in Azure* |
+| Identify an implementation and adoption strategy for Microsoft's AI apps and services | 20 to 25% | *AI Ethics &amp; Responsible AI (NIST AI RMF)*, *AI Governance &amp; Frameworks*, *AI Acceptable Use*, *Shadow AI*, *Reporting &amp; Usage Analytics*, *Running Copilot* |
+
+**Why AB-731 now, and from which version.** §215's queue named it as the next wave if a path still fit. Fetched again in
+this wave, the guide measures skills as of January 11, 2027, was last updated November 17, 2026, and is word for word
+the copy the hundred-and-ninety-fourth wave fetched. Its change log marks the audience profile and three groups *Minor*,
+among them the Copilot group, retitled from *Microsoft 365 Copilot and Microsoft Copilot* to *Microsoft Copilot*. With
+it, all seven AB exams the plan names have a path: AB-100, AB-410, AB-620, AB-650, AB-730, AB-731 and AB-900.
+
+**A leader's exam, on a site written for the people who build.** AB-731's candidate is a business decision-maker who
+guides AI transformation, is familiar with Microsoft 365 services, Microsoft Foundry and general AI capabilities, and is
+not expected to write any code, in the guide's words. The site's AI topics are written for practitioners, but most of
+what such a candidate is asked to recognize is in them: what generative AI is beside other AI, what it costs, where it
+fails and how grounding helps, and the Microsoft products it arrives in. The path reads them in the guide's order and
+leaves the engineering to the steps.
+
+**The count, and what reading the hits changed.** Fifty-eight terms were taken from the guide's thirty-nine bullets, in
+the guide's words where it names a feature and as the feature that does the job where it names a task, and the first
+count found 16 absent. Each pattern's hits were read before the count stood, and thirty-seven patterns changed: fifteen
+narrowed, thirteen widened and nine both. The narrowed ones had found the wrong sense of a common word. *An AI council*
+found works councils, EC-Council, the ITI Council, the American Council on Education, Copilot's own Model Council and a
+Scrum steering group, and none of them is an AI council. *Researcher or Analyst* found security researchers and SOC
+analysts. *Pay-as-you-go for agents* found SQL Server's, virtual machines', Microsoft 365 Backup's, Teams Phone's and
+FinOps' pay-as-you-go. *Tokens as a cost driver* found honeytokens, a token bucket and hardware-bound credentials. The
+widened ones had missed the site's own words. *Generative AI and other types of AI* missed the site's nesting, AI ⊃ ML ⊃
+Deep Learning ⊃ LLMs, each a circle inside the larger one. *An integrated solution's risk mitigation* missed Enterprise
+Data Protection, which the site capitalizes as Microsoft does, and the first probe for it did not. *Scenarios when
+machine learning adds value* missed the tasks the site gives each kind of learning, from spam and fraud detection to
+customer segmentation. And one pattern needed a second correction: *data type*, widened to structured and unstructured
+data, then found a Fabric lakehouse that mixes the two, a store's data rather than a model's, and was narrowed back to
+the ML pipeline's and Content Understanding's. The second count found 8 of 58 absent: an AI investment's return in the
+first skill area, none in the second, where Azure Vision is named once, and seven in the third: an AI council,
+reliability and safety as a principle, inclusiveness, an adoption team, barriers to adoption, an AI champions program
+and commitment tiers. A script compared the two counts' patterns and found every changed one marked and no unchanged one
+marked.
+
+**The four gaps.** The first is the return on a generative AI investment: the site prices tokens, seats and Copilot
+Credits, and has a one-page business case and total cost of ownership for IT in general, neither of which names AI, and
+no topic weighs an AI investment's return. The second is Foundry Tools beyond speech, search and documents: Azure Vision
+is named only among the services that share a Foundry resource, and the commitment tiers Foundry Tools are sold in
+appear nowhere, beside the pay-per-token and provisioned deployments the site has for models. The third is Microsoft's
+own responsible AI principles: the site's six goals are one common grouping, with sustainability among them, so
+inclusiveness, and reliability and safety as one principle, are never named, and neither is an AI council to guide
+strategy and oversight. And the fourth is an adoption program: an adoption team, the common barriers to adoption and an
+AI champions program; the site's nearest are a pilot group, shadow AI's sanctioned path, usage reports that count
+activity, which is not adoption, and a security champions program.
+
+**Each claim in the blurb was checked against its step**, 42 on 28 steps, every step carrying at least one, and four of
+the gaps' claims against the topics they name. One phrase was corrected on reading its step, before the check ran:
+*versions of Microsoft Copilot that can automate business processes* is, in *Copilot or an Agent*, how Microsoft
+describes agents, not Copilot, and the blurb says so.
+
+**A name in transition.** The certification page carries a note that the guide does not: Microsoft has renamed Microsoft
+365 Copilot to Microsoft Copilot, exam questions may still use the old name, and the old name remains the license's. The
+site uses *Microsoft 365 Copilot* 24 times in 11 topics, all in `m365`, and *Microsoft Copilot* 38 times in 12, and
+`data/renames.json` has no entry for it. The rename cannot be a blind replacement, since a sentence that names the
+license must keep the old name, so it is a wave of its own: Learn's announcement read first, each of the 24 uses sorted
+into the product or the license, the product's renamed and the license's kept, and an entry in the registry with the
+license's uses allowed.
+
+**The queue.** AB-731's four gaps wait on the page budget with AB-620's eight, AB-410's seven and AB-100's four. The
+path cost the page 5,531 bytes and 7,596 are left, room for about one topic at the average, and `tools/page_budget.py`
+prices the next stop, 16.0 MB; raising it is the owner's decision, as the move to 12.0 MB was. The next wave is the
+Microsoft Copilot rename, which costs nothing and should save a few bytes, since each renamed use is four characters
+shorter.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -6477,5 +6553,38 @@ bytes and 13,127 are left. The *Content ideas* row of the contents table points 
 census: 4 queries added before the fixes, 0 of 4 then 4 of 4; 2,448 of 2,470, 0 unexplained, on the third build
 moved: 2 reworded away, 2 one card wider with their first card kept · screen: 1 caught before the build
 page: 2,955 bytes for the corrections, 13,127 left, ~2 topics
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the two-hundred-and-eleventh wave, a leader's exam on a site written for the people who build
+
+§215's queue. *Content ideas* §216 is the table.
+
+### Read first
+
+AB-731's study guide, fetched again in this wave and word for word the hundred-and-ninety-fourth wave's copy: skills
+measured as of January 11, 2027, last updated November 17, 2026. Its certification page, fetched with it, notes
+Microsoft's rename of Microsoft 365 Copilot to Microsoft Copilot, a name the license keeps. The path maps AB-731's three
+skill areas onto 28 existing topics, eighteen in `ai`, five in `m365` and five in `cloud`, and names four gaps.
+
+### What the gates found
+
+A path wave adds no census queries, and the census stayed at 2,448 of 2,470, every line the same as the last wave's. The
+paths gate counted 143 paths and 3,098 steps, and every hand-written topic is still on one; all twenty-eight steps were
+on other paths already, so 1,658 topics are on a path, as before. Before the blurb named a gap, the site's visible text
+was searched for the guide's terms, and each pattern's hits were read before the count stood. The first count took 58
+terms and found 16 absent; reading the hits changed thirty-seven patterns, fifteen narrowed, thirteen widened and nine
+both, and the second count found 8 of 58 absent. A script compared the two counts' patterns and found every changed one
+marked and no unchanged one marked, once it was taught to read a term named in double quotes, which three of the guide's
+terms needed for their apostrophes. Each claim the blurb makes about a step was checked against that step, 42 on 28
+steps, and four of the gaps' claims against the topics they name. The social card did not change, since it counts topics
+and domains, and the page budget's estimate fell by one topic, to ~1, from the path alone, which cost the page 5,531
+bytes; 7,596 are left. The *Content ideas* row of the contents table points to §185 to §216 now. plan.md is 6,590 lines.
+
+```
+2 commits · 1 path, 28 steps · 4 gaps named · paths 142 -> 143, steps 3,070 -> 3,098 · topics 1,718
+terms: 58 from 39 bullets, 8 absent once 37 patterns were corrected after their hits were read
+claims: 42 on 28 steps and 4 on the topics the gaps name, 0 failed
+census 2,448 of 2,470, 0 unexplained · page: 5,531 bytes for the path, 7,596 left, ~1 topic
 48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
