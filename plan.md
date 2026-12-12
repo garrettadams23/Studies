@@ -73,7 +73,7 @@ the row needs was already running. Three are left, and all three want a stopwatc
 | Gates | **48**, and the same 48 in `make all` and in CI | `check_gates.py` |
 | Gate results | check · smoke **169** · search **59** · resilience **64** · axe 33/33 · mobile 16/16 · visual 2/2 · backup 3/3. The error-code lookup added one check to each of smoke, mobile and axe's two themes, the expand switch one to smoke, and the owner's 0x80070001 one more to smoke, and the codes the topics name one more. Visual is 0/2 in the container that ran the last session, and that is not a regression: its Playwright is 1.63.0, whose Chromium 153 draws the chip labels about 10% wider than the 1.56.0 CI pins (Chromium 141), and CI matched the same baselines 2/2 on 2026-10-11. `visual_test.mjs` names both versions now, and refuses `--update` under any Playwright but the pinned one | `make all` |
 | Cards ending on a table with no verdict | **10**, all deliberate lookup tables in `military` — two of the original twelve turned out to have a judgement their table was carrying silently | `lint_content.py` |
-| Session records | **33** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
+| Session records | **34** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
 
 **`make all` is the contract — and it held a claim it could not keep.** *If it passes, CI
 passes* was written when `check_gates.py` was added, because the workflow had been red on
@@ -4799,6 +4799,75 @@ Q&amp;A feature goes away in February 2027, so the site disagrees with itself. A
 tenants cannot change Targeted release's membership from November 2026, a month past, with retirement in January 2027.
 Learn is read again for each, and the tense or the date changes.
 
+## 218. What shipped — the two-hundred-and-thirteenth wave, a Q&amp;A date the site gave twice and a pilot that keeps its shape
+
+Recorded below as *Session — the two-hundred-and-thirteenth wave, two dates read again and a verdict that was wrong*.
+Four topics were corrected in place, and no topic was added. Two Power BI topics gave two dates for the end of Q&amp;A,
+December 2026 from the visualizations overview and February 2027 from Q&amp;A's own pages; both now give February 2027,
+and the one that quoted the overview says where the other date comes from. Two `m365` topics are brought up to Targeted
+release's present: its enrollment frozen since November 2026, its retirement in January 2027, and the Standard or
+Deferred choice moving to the Organization profile tab. And *Running Copilot*'s verdict, which said a Targeted release
+pilot had no successor of the same shape, now gives Microsoft's own mapping, which keeps it.
+
+| Topic | Was | Now | Learn |
+|---|---|---|---|
+| *Building a Power BI Report* | The Q&amp;A visual, which *drew* a chart, *scheduled to be deprecated in December 2026* | It goes away with the rest of Q&amp;A in February 2027, by Q&amp;A's own pages, which recommend Copilot instead, though the visualizations overview still has it scheduled to be deprecated in December 2026 | *Create a Q&amp;A Visual in a Report*, updated August 31, 2026; *Overview of visualizations in Power BI*, November 19 |
+| *Power BI Report Interactivity* | The Q&amp;A button's row, with no date | *Q&amp;A is going away in February 2027* | *Q&amp;A for Power BI business users*, updated July 23 |
+| *Org Settings &amp; Enterprise Applications* | Release preferences sets Standard release, Targeted release for everyone or Targeted release for selected users | Frontier, Standard or Deferred release, with user and group exceptions, and in government clouds Standard or Targeted release; rolling out since mid-November 2026, with Targeted release's users shown and frozen | *Set up the Standard or Targeted release options for Microsoft 365 services* and *Configure new Standard and Deferred release options for Microsoft 365*, both updated November 17 |
+| *Running Copilot* | Commercial tenants *cannot change its membership from November 2026*; *Copilot's own general-availability updates* follow the Standard or Deferred choice, *set on the Copilot settings page* | Since November 2026 no one can be added, removed or changed, it will be retired in January 2027, its users fall back to the Standard or Deferred choice, and that choice is moving from the Copilot settings page to Release preferences on the Organization profile tab, beside Frontier | *Configure new Standard and Deferred release options*; *Plan for the retirement of Targeted release in Microsoft 365*, updated October 7 |
+| *Running Copilot*'s verdict | *Move any Targeted release pilot before January 2027*, since it *has no successor of the same shape* | *Rebuild any Targeted release pilot before its retirement in January 2027*: Targeted release for selected users has a successor of the same shape, the organization on Deferred release and the pilot users on Standard release | *Plan for the retirement of Targeted release* |
+
+**What Learn says about Q&amp;A, and what could not be read.** Seven en-us pages on Q&amp;A itself, the Q&amp;A visual,
+the introduction, *Q&amp;A for Power BI business users*, the tutorial, best practices, limitations and the tooling
+introduction, and the en-au and en-gb copies of three of them, all say Q&amp;A experiences are going away in February
+2027 and recommend Copilot for Power BI. Only the visualizations overview says the Q&amp;A visual is scheduled for
+deprecation in December 2026, and it is the most recently updated of them, on November 19, while the Q&amp;A pages were
+last updated between May 22 and September 10. The post the Q&amp;A pages link for details, on the Fabric community site,
+answered an automated fetch with a JavaScript challenge, and so did the older Power BI blog address; its own address
+calls it a February 2027 timeline update, and that is all of it this wave read. So the dates are not settled by which
+page changed last: the Q&amp;A pages are the ones about Q&amp;A, they agree with each other in three locales, and the
+post they cite is named as the update. The site gives February 2027 and names the overview's date beside it, so a reader
+who meets the other date knows where it comes from. The buttons page, updated December 1, 2025, describes the Q&amp;A
+button with no notice, but *Q&amp;A for Power BI business users* names the Q&amp;A button as one of the two ways Q&amp;A
+reaches a report, under the same notice, and it is the buttons topic's source. *See What's New in the November 2026
+Power BI Update*, updated November 17, adds two more retirements, standalone Copilot by the end of January 2027 and
+app-scoped Copilot in January 2027; the site describes neither, so nothing changed for them.
+
+**What Learn says about Targeted release.** *Plan for the retirement of Targeted release in Microsoft 365* gives three
+dates: now, review the Standard and Deferred preferences; November 2026, administrators can no longer add users to,
+remove users from or modify Targeted release; January 2027, it retires and its users get features through their Standard
+or Deferred preference. Its table maps each old setting to a new one: Targeted release for everyone to Standard release,
+or Deferred if more time is needed; Targeted release for select users to Deferred release with the validation, support
+or pilot users assigned to Standard release, *to preserve using an early production validation group*; and Standard
+release to no change. That row is what the old verdict missed. *Configure new Standard and Deferred release options*
+says the unified release preferences experience is rolling out gradually from mid-November 2026 and may not have reached
+a tenant, that the old place for the choice, Copilot ▸ Settings ▸ View all ▸ Copilot Release Preferences: General
+Availability, retires for commercial clouds when the new one arrives, and that the choice covers new Outlook, Outlook on
+the web, OneDrive, SharePoint, Office for the web, Teams and the admin center, not Microsoft 365 Apps. It does not say
+Copilot's own updates follow the choice, which is what the site had read into the setting's name, so the sentence now
+says where the choice is set and no more. Both release pages also call the Microsoft 365 Roadmap the Microsoft Copilot
+Roadmap, formerly the Microsoft 365 Roadmap and AI at Work Roadmap; the site names neither.
+
+**What the census caught.** Three queries were added before the edit and opened at **0 of 3**, two zeros and a miss; all
+three close answered, 2,453 of 2,475 in all. The census after the first build caught three older queries the draft had
+moved. *targeted release retired* and *q&amp;a visual deprecated* went to zero when *retired* and *deprecated* left
+their cards, and both words went back. *the log says success and the data is wrong* went from 20 to 53: the old
+verdict's *successor* had gone, so *success* was in one card fewer, *says* crossed the relaxation's ratio of four to the
+rarest word and was dropped, and the conjunction lost a word. Putting *successor* back was not a trick on the search,
+because the new verdict answers the old one, so it now says in so many words that the pilot *has a successor of the same
+shape*, and the query went back to 20. A first fix for it, rewording *says* out of the Building topic, did nothing and
+was kept only because *scheduled* went back with it, which returned four *schedule* queries to their old counts. What
+moved for good: *deferred release*, *organization profile tab* and *release preferences* narrow from 8, 11 and 4 to the
+two topics that now hold each phrase, and three queries gained one card each, *Running Copilot* through *mapping* and
+the org-settings topic twice through *exceptions*.
+
+**The queue.** The wave cost the page 2,107 bytes, most of it in fact anchors, which ship in the page, and 4,442 are
+left: `page_budget.py` still says room for about one topic at the average, and the next correction waves should keep
+their anchors to the claims the prose makes. The gaps of AB-731, AB-620, AB-410 and AB-100 still wait on the page
+budget. The next wave is *Azure Application Gateway &amp; Front Door*, which says the v1 SKUs reached retirement on 28
+April 2026 and that Microsoft *will delete the v1 gateways nobody migrates once it has given notice*: Learn is read for
+whether that notice has been given, and the tense or the date changes.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -6687,5 +6756,36 @@ elements, and both were updated. The social card did not change. The page grew b
 ```
 2 commits · 11 uses renamed, 13 kept · 1 sentence and 1 anchor added · 1 slug moved, 166 aliases · renames 42 -> 43
 census 2,450 of 2,472, 0 unexplained · 2 queries, 0 of 2 -> 2 of 2 · page: 1,047 bytes, 6,549 left, ~1 topic
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the two-hundred-and-thirteenth wave, two dates read again and a verdict that was wrong
+
+§217's queue. *Content ideas* §218 is the table.
+
+### Read first
+
+Learn's pages on Q&amp;A: the visualizations overview, seven en-us pages on Q&amp;A itself and four en-au and en-gb
+copies, the buttons page and the November 2026 *What's New*; and on Targeted release, *Plan for the retirement of
+Targeted release in Microsoft 365*, *Set up the Standard or Targeted release options for Microsoft 365 services* and
+*Configure new Standard and Deferred release options for Microsoft 365*. The post the Q&amp;A pages link, on the Fabric
+community site, refused automated fetches, so its address is the only part of it read. Reading found more than the queue
+named: the site gave two dates for Q&amp;A, the buttons topic gave none, the org-settings table showed a panel
+commercial tenants can no longer use, *Running Copilot* read a Copilot rule into a setting's name, and its verdict
+denied a successor that Microsoft's own mapping provides.
+
+### What the gates found
+
+The census added three queries before the edit, opened at 0 of 3 and closed at 3 of 3, 2,453 of 2,475 in all. After the
+first build it caught three older queries the draft had moved, two emptied by a word that left its card and one widened
+from 20 to 53 by the relaxation's ratio, and all three were fixed in the prose, the last by the sentence that corrects
+the old verdict. The plan-numbers gate caught the dated-claims row and the README's element count, 249 spans and 2,055
+anchors, 2,304 dated claims, and 175,895 elements, and both were updated. The renames gate found nothing to flag. The
+social card did not change. The page grew by 2,107 bytes, and 4,442 are left. The *Content ideas* row of the contents
+table points to §185 to §218 now. plan.md is 6,791 lines.
+
+```
+2 commits · 4 topics corrected, 0 added · 3 spans and 1 anchor added, 3 anchors amended · 1 wrong verdict reversed
+census 2,453 of 2,475, 0 unexplained · 3 queries, 0 of 3 -> 3 of 3 · page: 2,107 bytes, 4,442 left, ~1 topic
 48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
