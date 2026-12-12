@@ -8271,8 +8271,8 @@ visit in the trade, and it is entirely preventable by one phone call.
 <span class="ctag ctag-secx">SecX</span>
 </div>
 <span class="domain-sub">CIA Triad · AAA · Access Control · PKI · Crypto · Cloud · Zero Trust · Kerberos</span>
-<span class="domain-meta" aria-label="100 topics, about 5h 50m to read"
->100 topics · ~5h 50m</span>
+<span class="domain-meta" aria-label="100 topics, about 5h 55m to read"
+>100 topics · ~5h 55m</span>
 <span class="chevron">▾</span>
 </div>
 <div class="domain-body"></div>
@@ -9791,13 +9791,21 @@ administrator decides which certificates count as single-factor and which as mul
 policy OID, and maps certificate fields to user attributes to find the account. A registration campaign
 moves people up the table: after an interactive sign-in with MFA, targeted users are prompted to set up
 a passkey or the Microsoft Authenticator app, one of the two at a time across the whole tenant, with users
-and groups included or excluded. Left Microsoft managed, Microsoft picks the method and the snooze rules,
-and its Authenticator campaign targets people still using text messages or voice calls; enabled, the
-administrator picks them, with up to fourteen days of snoozing. A passkey campaign needs the passkey
-method enabled with self-service setup allowed, and an Authenticator campaign skips users whose
-Authenticator mode is set to passwordless.
+and groups included or excluded. Left Microsoft managed, Microsoft picks the method and the snooze rules:
+a passkey for users enabled for passkeys, prompted after any MFA, and otherwise Authenticator, prompted
+only after a text message or voice call; enabled, the administrator picks them, with up to fourteen days
+of snoozing. A passkey campaign needs the passkey method enabled with self-service setup allowed, and an
+Authenticator campaign skips users whose Authenticator mode is set to passwordless.
+<span class="volatile" data-checked="2026-12">Since 1 September 2026 Microsoft Entra has made passkeys the
+default and has been retiring the text messages and voice calls it sends itself: users enabled for SMS or
+voice were enabled for passkeys, and a tenant's campaign was set once to Microsoft managed to prompt them.
+Microsoft-provided SMS and voice are retired on 1 February 2027, and on 1 July 2027 for Global Administrators
+and external users; after that, a user with no MFA method but Microsoft's SMS or voice must register a
+passkey to finish signing in. A tenant that still needs SMS or voice buys it from a telephony provider
+through Microsoft Security Store, though no provider carries SMS sign-in, a code in place of the password.</span>
 <!-- fact: Microsoft Entra certificate-based authentication lets users authenticate directly with X.509 certificates against Entra ID without federated AD FS, is phishing-resistant, is a free feature needing no paid edition of Entra ID, while MFA through Conditional Access requires a licensed edition; it maps certificate fields to user attributes through certificate username bindings, and lets administrators define by issuer or policy OID which certificates are single-factor or multifactor, working with Conditional Access and authentication strengths | source: Microsoft Learn, "Microsoft Entra CBA Overview", updated 2025-03-04, fetched and read | checked: 2026-11 -->
-<!-- fact: A registration campaign prompts users during an interactive sign-in with MFA to set up a passkey (FIDO2) or Microsoft Authenticator push notifications, targeting one authentication method at a time, not both in the same tenant, with users or groups included or excluded; in the Microsoft managed state Microsoft selects the method and settings, and its Authenticator campaign targets users who perform MFA by voice call or SMS; in the Enabled state the administrator selects the method, 0 to 14 days allowed to snooze and limited snoozes; a passkey campaign needs the passkey (FIDO2) method enabled with Allow self-service setup; an Authenticator campaign needs Authenticator enabled with authentication mode Any or Push, and users whose mode is Passwordless aren't eligible | source: Microsoft Learn, "Run a Registration Campaign to Set Up a Passkey or Microsoft Authenticator", updated 2026-09-15, fetched and read | checked: 2026-11 -->
+<!-- fact: A registration campaign prompts users during an interactive sign-in with MFA to set up a passkey (FIDO2) or Microsoft Authenticator push notifications, targeting one authentication method at a time, not both in the same tenant, with users or groups included or excluded; in the Microsoft managed state Microsoft selects the method and settings, targeting passkey (FIDO2) when included users are enabled for passkeys, prompted after any MFA method, and Microsoft Authenticator when they aren't but are enabled for Authenticator, prompted only after MFA by voice call or SMS; in the Enabled state the administrator selects the method, 0 to 14 days allowed to snooze and limited snoozes; a passkey campaign needs the passkey (FIDO2) method enabled with Allow self-service setup; an Authenticator campaign needs Authenticator enabled with authentication mode Any or Push, and users whose mode is Passwordless aren't eligible | source: Microsoft Learn, "Run a Registration Campaign to Set Up a Passkey or Microsoft Authenticator", updated 2026-12-09, fetched and read, again in December 2026 | checked: 2026-12 -->
+<!-- fact: from September 1, 2026 passkeys are the default and are automatically enabled for users enabled for SMS or voice, and a tenant's registration campaign is set once to Microsoft managed to target passkeys; Microsoft-provided SMS and voice are retired on February 1, 2027 for all users except Global Administrators and external users, and on July 1, 2027 for them, after which a user whose only MFA method is Microsoft-provided SMS or voice must register a passkey during sign-in, with no opt-out; the temporary opt-out of automatic enablement doesn't exempt users from their retirement date; a tenant that still requires SMS or voice configures a paid telephony provider through Microsoft Security Store, which won't support SMS single-factor sign-in, an SMS code instead of a password | source: Microsoft Learn, "Passkeys by default and retirement of Microsoft-provided SMS and voice authentication", updated 2026-12-03, and its FAQ, updated 2026-12-09, fetched and read | checked: 2026-12 -->
 </div>
 <div class="dw">
 <div class="concept-desc verdict">
@@ -147996,13 +148004,13 @@ off even from Global Administrators, are in
 </div>
 </div>
 </div>
-<div class="topic" id="self-service-password-reset-password-protection-who-can-rese" data-reviewed="2026-11" data-read="7" data-level="core">
+<div class="topic" id="self-service-password-reset-password-protection-who-can-rese" data-reviewed="2026-11" data-read="8" data-level="core">
 <!-- ── TOPIC: SELF-SERVICE PASSWORD RESET & PASSWORD PROTECTION ─── -->
 <div class="topic-header">
 <span class="topic-icon">🔁</span>
 <span class="topic-name">Self-Service Password Reset &amp; Password Protection — Who Can Reset, and Which Passwords Get Refused</span>
 <span class="topic-badge">M365 • Entra ID</span>
-<span class="topic-read" title="Rough reading time, estimated from length">7 min</span>
+<span class="topic-read" title="Rough reading time, estimated from length">8 min</span>
 <span class="topic-chev">▶</span>
 </div>
 <div class="topic-body">
@@ -148016,6 +148024,11 @@ who fails any of them is told to contact their administrator. The methods it acc
 notifications, OATH tokens, text messages, voice calls and an emailed one-time code, and a policy can
 require one or two of them. Authenticator and the OATH tokens count as one method between them, and
 Authenticator cannot be the only method when one is required.
+<span class="volatile" data-checked="2026-12">The text messages and voice calls go with Entra's retirement
+of Microsoft-provided SMS and voice, which covers SSPR as well as sign-in: from 1 February 2027, and from
+1 July 2027 for Global Administrators and external users, a tenant keeps them only through a telephony
+provider bought in Microsoft Security Store.</span>
+<!-- fact: the retirement of native SMS and voice applies across Microsoft Entra, including SSPR, and users can still use SMS and voice through a telephony provider available in Microsoft Security Store; it applies from February 1, 2027 to all users except Global Administrators and external users, whose date is July 1, 2027; the SSPR deep dive, updated 2026-12-08, still lists SMS and voice call among SSPR's methods | source: Microsoft Learn, "FAQ for Microsoft-provided SMS and voice retirement", updated 2026-12-09, and "Self-service password reset deep dive", fetched and read | checked: 2026-12 -->
 <!-- fact: SSPR checks that the user is enabled, has registered the number of methods the policy requires (one or two), and, where the password is managed on-premises (federated, pass-through or hash sync), that writeback is configured, otherwise the user is told to contact their administrator; users with an administrator role get the two-gate policy; methods are Authenticator notifications, hardware OATH tokens (preview), software OATH tokens, SMS, voice call and email OTP; Authenticator and OATH tokens count as a single method, and Authenticator can't be the only method when one is required; raising the requirement from one method to two leaves users with one registered unable to reset; registration can be required at sign-in, with reconfirmation after 0 to 730 days; Microsoft accounts invited as guests can't use SSPR | source: Microsoft Learn, "How it works: Microsoft Entra self-service password reset" (updated 2026-11-10), fetched and read | checked: 2026-11 -->
 </div>
 <div class="dw">

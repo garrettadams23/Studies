@@ -2166,6 +2166,11 @@ const READERS = [
     ["cowork credits used", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
     ["cowork model auto", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
     ["cowork reasoning effort", "", "m365/copilot-cowork-delegating-multi-step-work-skills-approvals-r"],
+    // ── two-hundred-and-tenth wave: Entra's retirement of Microsoft-provided SMS and voice, read from Learn's article and FAQ, added before the fixes ──
+    ["sms and voice retired", "", "sec/multi-factor-authentication-layers-of-proof"],
+    ["telephony provider security store", "", "sec/multi-factor-authentication-layers-of-proof"],
+    ["passkeys by default", "", "sec/multi-factor-authentication-layers-of-proof"],
+    ["sspr text message retirement", "", "m365/self-service-password-reset-password-protection-who-can-rese"],
     // ── fiftieth wave: the product-names class, each name read on its owner's page, added before any edit ──
     ["microsoft configuration manager", "", "endpoint/microsoft-configuration-manager-mecm"],
     ["wdac", "", "endpoint/app-control-for-business-managed-installers-audit-mode-the-a"],
