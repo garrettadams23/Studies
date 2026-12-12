@@ -73,7 +73,7 @@ the row needs was already running. Three are left, and all three want a stopwatc
 | Gates | **48**, and the same 48 in `make all` and in CI | `check_gates.py` |
 | Gate results | check · smoke **169** · search **59** · resilience **64** · axe 33/33 · mobile 16/16 · visual 2/2 · backup 3/3. The error-code lookup added one check to each of smoke, mobile and axe's two themes, the expand switch one to smoke, and the owner's 0x80070001 one more to smoke, and the codes the topics name one more. Visual is 0/2 in the container that ran the last session, and that is not a regression: its Playwright is 1.63.0, whose Chromium 153 draws the chip labels about 10% wider than the 1.56.0 CI pins (Chromium 141), and CI matched the same baselines 2/2 on 2026-10-11. `visual_test.mjs` names both versions now, and refuses `--update` under any Playwright but the pinned one | `make all` |
 | Cards ending on a table with no verdict | **10**, all deliberate lookup tables in `military` — two of the original twelve turned out to have a judgement their table was carrying silently | `lint_content.py` |
-| Session records | **27** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
+| Session records | **28** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
 
 **`make all` is the contract — and it held a claim it could not keep.** *If it passes, CI
 passes* was written when `check_gates.py` was added, because the workflow had been red on
@@ -4359,6 +4359,74 @@ wave reads AB-410's and AB-620's again, compares each with the hundred-and-ninet
 from whichever version holds after the date, the way this one did, if a path fits what is left. This file is 6,032 lines
 after this record.
 
+## 212. What shipped — the two-hundred-and-seventh wave, an AB-410 path and a platform the site governs but never builds on
+
+Recorded below as *Session — the two-hundred-and-seventh wave, a maker's exam on a site that only governs the platform*.
+§211's queue.
+
+| Skill area | Weight | Where the path reads it |
+|---|---|---|
+| Create a foundation for intelligent applications | 25 to 30% | *Power Platform Governance*, *Administering Agents*, *Copilot or an Agent*, *Designing a Schema From Requirements* |
+| Create intelligent applications | 25 to 30% | *Web Accessibility (a11y)* |
+| Build business application logic and automation | 40 to 45% | *Power Automate &amp; Logic Apps*, *The Relational Model*, *Prompt Engineering*, *Fine-Tuning vs. Prompting vs. RAG* |
+
+**Why AB-410 now, and from which version.** §211's queue named AB-410 and AB-620, whose guides change on December 18,
+2026, and asked for each to be read again and compared with the copy the hundred-and-ninety-fourth wave fetched. Fetched
+again in this wave, both are word for word those copies: AB-410's measures skills as of December 18, 2026, last updated
+November 19, 2026, and AB-620's as of the same date, last updated November 25, 2026. AB-410's page shows that version
+alone, and its change log marks the audience profile and the first group, *Design Microsoft Power Platform solutions by
+using AI-enabled tools*, *Minor*, and the first skill area *No % change*. The path is built from it, the version that
+holds from December 18, six days after this wave, and AB-620 waits for the next one.
+
+**A maker's exam, on a site that only governs the platform.** AB-410's candidate builds AI-powered solutions in Power
+Platform with Copilot, agents, natural language prompts and low-code tools, in the guide's words, developing Dataverse
+data models, model-driven apps and canvas apps, integrating agents and Copilot into them and into Power Pages sites, and
+creating cloud flows and business logic. Forty-eight terms were taken from the guide's forty-eight bullets, the way the
+last wave took AB-100's, and searched for in the site's visible text, the acronym pages left out. Thirty-five appear
+nowhere once each pattern's hits were read: nine of fifteen in the first skill area, Dataverse's tables in the data
+workspace, standard tables, table properties, columns, relationships, prompt columns, row summaries, public views and
+main forms; all fifteen in the second, every bullet on model-driven and canvas apps; and eleven of eighteen in the
+third, all eight on AI Hub's prompts and models, business rules, business process flows, and calculated, rollup and
+formula columns. Of the thirteen that appear, all but one are thin. Requirements mapped to an option are *Power Automate
+&amp; Logic Apps*' choice between a flow and a script; built-in agents are Copilot's own, Researcher and Analyst, and
+the prebuilt Writing Coach and Prompt Coach; extensibility is an agent's Power Automate connectors and custom APIs;
+environment types are a default environment nobody builds production in, per-team ones on request, a managed environment
+for the admin center's recommendations, and separate development and production environments; ALM is a clear story for
+how a change reaches production, named as what low-code lacks; security is the Environment Maker role and a security
+role a legacy feature's environment carries; a trigger, per-action pricing, real branching and loops, and testing before
+a run are rows of the flow-or-script table; an approval flow is one owned by someone who left; and business logic is
+that table's advice to write code when the logic is the hard part. Connectors alone are more than a name: *Power
+Automate &amp; Logic Apps* calls them the product, and *Power Platform Governance* sorts them into DLP's groups and
+meters the premium ones per user. Dataverse appears twice, in one topic, canvas apps once, as resources an AI
+Administrator doesn't see, and model-driven only as YANG's APIs. The path reads what is there, and seven gaps follow,
+one for each of the guide's groups, which the blurb names: designing a Power Platform solution, Dataverse's data model,
+model-driven apps, canvas apps, cloud flows as they are built, prompts and models in AI Hub, and business and process
+logic.
+
+**Each claim in the blurb was checked against its step**, 37 on 9 steps, and ten of the gaps' claims against the topics
+they name. None failed. The counts the gaps quote were taken over every topic, the acronym pages included and left out
+alike: Dataverse twice in one topic, canvas apps once, model-driven apps, AI Hub, AI Builder, Power Fx, generative pages
+and business process flows nowhere, and the four passages where a prompt comes within 200 characters of Power Platform,
+Power Automate or Power Apps all tying it to Copilot's legacy scheduled prompts. Three of the steps are in `m365`, two
+in `data`, two in `ai`, and one each in `script.05-platform` and `script.06-admin-automation`. Five of the nine are
+general, the schema, the relational model's constraints, the web's accessibility, prompting and retrieval, and the blurb
+names each as the site's general case, not Power Platform's. Seven candidates were left off: *Semantic Model
+Relationships*, whose cardinality and filter direction are Power BI's; *Web Accessibility (a11y) — WCAG &amp; ARIA*, the
+shorter of the two web topics; *Section 508*, which reads accessibility as US federal law; *Power BI Reports for Every
+Reader*, whose accessibility is a report's; *Automation Risk &amp; Discipline*, whose approval gate is a person
+confirming an automation, not a business approval; *Testing Automation*, whose tests are PowerShell's, Pester and dry
+runs; and *Securing AI Workloads in Azure*, whose one Power Platform sentence is a threat-detection endpoint that no
+AB-410 bullet names.
+
+**The queue.** AB-410's seven gaps wait on the page budget with AB-100's four. The path cost the page 6,172 bytes and
+24,851 are left, room for about three topics at the average, and a topic like Cowork's cost 54,503 bytes with its links
+and path step, so none of the gaps fits. `tools/page_budget.py` prices the next stop, 16.0 MB, and says raising it is a
+decision rather than a re-derivation; the move to 12.0 MB was the owner's, and this one is too. Until it is made, the
+next wave that fits is a path: AB-620's guide holds from December 18, 2026 and AB-731's from January 11, 2027, and the
+next wave builds AB-620's path from the copy this wave fetched, which is word for word the hundred-and-ninety-fourth
+wave's, if a path fits what is left. Two more paths the size of this one would leave room for about one topic. This file
+is 6,150 lines after this record.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -6028,5 +6096,55 @@ and points to §185 to §211 now.
 terms: 71 from 74 bullets, 30 absent once 29 patterns were corrected after their hits were read
 claims: 47 on 27 steps and 9 on the topics the gaps name, 0 failed
 census 2,444 of 2,466, 0 unexplained · page: 6,677 bytes for the path, 31,023 left, ~4 topics
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the two-hundred-and-seventh wave, a maker's exam on a site that only governs the platform
+
+§211's queue. *Content ideas* §212 is the table.
+
+### Read first
+
+AB-410's and AB-620's study guides, fetched again in this wave and compared with the copies the
+hundred-and-ninety-fourth wave fetched: both are word for word the same, and both measure skills as of December 18,
+2026. The path maps AB-410's three skill areas onto 9 existing topics, three in `m365`, two in `data`, two in `ai` and
+one each in `script.05-platform` and `script.06-admin-automation`, and names seven gaps, one for each of the guide's
+groups.
+
+### What the gates found
+
+A path wave adds no census queries, and the census stayed at 2,444 of 2,466, every line the same as the last wave's. The
+paths gate counted 141 paths and 3,050 steps, and every hand-written topic is still on one; all nine steps were on other
+paths already, so 1,658 topics are on a path, as before. Before the blurb named a gap, the site's visible text was
+searched for the guide's terms, and each pattern's hits were read before the count stood. The first count took 48 terms
+and found 26 absent; reading the hits changed twenty-nine patterns, twenty narrowed, four widened and five both, and the
+second count found 35 of 48 absent. Three of the narrowed ones found nothing either way and were narrowed to match a
+sibling. *Environment types* found production environments in general, a landing zone's, test data's, a data
+inventory's, a GameDay's and a single-board computer's, and the *trial environment* inside an *industrial environment*;
+*ALM* and *cloud flow actions* found Fabric Activator running a Power Automate flow; *table relationships* found Power
+BI's semantic models, a SQL aggregation, a Python course's relational database and the schema topic's join table;
+*public views* found a Linux mount namespace's *filesystem view*; *main forms* found the *domain form* of a
+userPrincipalName; *security* found Fabric's and Power BI's security roles, SOC 2's criteria and two career topics';
+*forms for model-driven apps* found YANG's model-driven APIs; *access to forms and views* found twenty-two passages on
+access to something else; *named formulas and user-defined functions* found T-SQL's and DAX's functions and two web
+component libraries; *error handling* found Go's, Python's, PowerShell's, a saga's, a user story's and OWASP's; *a
+prompt in a cloud flow* found Copilot's legacy scheduled prompts in Power Automate; *business rules* found a dataflow's,
+a T-SQL function's, hexagonal architecture's, a user story's, a type checker's and a WAF's; *calculated, rollup and
+formula columns* found DAX's calculated columns and Excel's formula columns; and *business logic* found a Fabric User
+Data Function. *A canvas app from data*, *automated processes* and *cloud flow triggers* found one sentence, the one
+saying an AI Administrator doesn't see canvas apps, cloud flows or Power Pages sites. *Extensibility* found the agent
+registry's Tools list, and once widened, *connectors* found Data Factory's SAP connector, Copilot connectors and an
+admin setting's plugins, and *approvals* the approval requests for agents; all were narrowed out. The widened ones found
+the site's own words: the choice between a flow and a script, Copilot's prebuilt agents, the connector library, real
+branching and loops, and testing before a run. Each claim the blurb makes about a step was checked against that step, 37
+on 9 steps, and ten of the gaps' claims against the topics they name. The social card did not change, since it counts
+topics and domains, and the page budget's estimate fell by one topic, to ~3, from the path alone, which cost the page
+6,172 bytes; 24,851 are left. The *Content ideas* row of the contents table points to §185 to §212 now.
+
+```
+2 commits · 1 path, 9 steps · 7 gaps named · paths 140 -> 141, steps 3,041 -> 3,050 · topics 1,718
+terms: 48 from 48 bullets, 35 absent once 29 patterns were corrected after their hits were read
+claims: 37 on 9 steps and 10 on the topics the gaps name, 0 failed
+census 2,444 of 2,466, 0 unexplained · page: 6,172 bytes for the path, 24,851 left, ~3 topics
 48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
