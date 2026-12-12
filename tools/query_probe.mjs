@@ -2178,6 +2178,10 @@ const READERS = [
     ["q&a explorer going away", "", "cloud/power-bi-report-interactivity-bookmarks-buttons-drillthrough"],
     ["targeted release retirement", "", "m365/running-copilot-copilot-credits-spending-policies-the-usage-"],
     ["targeted release for selected users", "", "m365/running-copilot-copilot-credits-spending-policies-the-usage-"],
+    // ── two-hundred-and-fourteenth wave: Application Gateway v1's decommissioning, read on Learn's FAQ, added before the edit ──
+    ["application gateway v1 decommissioning", "", "cloud/azure-application-gateway-front-door-listeners-routing-rules"],
+    ["is application gateway v1 still supported", "", "cloud/azure-application-gateway-front-door-listeners-routing-rules"],
+    ["application gateway v1 traffic disruption", "", "cloud/azure-application-gateway-front-door-listeners-routing-rules"],
     // ── fiftieth wave: the product-names class, each name read on its owner's page, added before any edit ──
     ["microsoft configuration manager", "", "endpoint/microsoft-configuration-manager-mecm"],
     ["wdac", "", "endpoint/app-control-for-business-managed-installers-audit-mode-the-a"],
