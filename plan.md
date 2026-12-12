@@ -73,7 +73,7 @@ the row needs was already running. Three are left, and all three want a stopwatc
 | Gates | **48**, and the same 48 in `make all` and in CI | `check_gates.py` |
 | Gate results | check · smoke **169** · search **59** · resilience **64** · axe 33/33 · mobile 16/16 · visual 2/2 · backup 3/3. The error-code lookup added one check to each of smoke, mobile and axe's two themes, the expand switch one to smoke, and the owner's 0x80070001 one more to smoke, and the codes the topics name one more. Visual is 0/2 in the container that ran the last session, and that is not a regression: its Playwright is 1.63.0, whose Chromium 153 draws the chip labels about 10% wider than the 1.56.0 CI pins (Chromium 141), and CI matched the same baselines 2/2 on 2026-10-11. `visual_test.mjs` names both versions now, and refuses `--update` under any Playwright but the pinned one | `make all` |
 | Cards ending on a table with no verdict | **10**, all deliberate lookup tables in `military` — two of the original twelve turned out to have a judgement their table was carrying silently | `lint_content.py` |
-| Session records | **35** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
+| Session records | **36** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
 
 **`make all` is the contract — and it held a claim it could not keep.** *If it passes, CI
 passes* was written when `check_gates.py` was added, because the workflow had been red on
@@ -4914,6 +4914,82 @@ site was checked in November or December 2026, so the next corrections are not f
 pages: the next wave takes the topics whose `volatile` spans were last checked in November, finds each Learn page their
 anchors cite, and re-reads the ones Learn has updated since the date the anchor gives.
 
+## 220. What shipped — the two-hundred-and-fifteenth wave, twelve pages Learn changed in December, read again
+
+Recorded below as *Session — the two-hundred-and-fifteenth wave, the pages found by their dates and four claims they no
+longer make*. Four topics were corrected in place, ten anchors whose claims still hold were dated to the pages' December
+versions, and no topic was added. §219's queue named the method, and this is the first wave to use it: start from the
+133 cards that carry a `volatile` span last checked in November 2026, take the Learn pages their anchors cite, 174
+distinct titles, and read again only the pages Learn has changed since.
+
+**How the pages were found.** Learn's search API, asked for each cited title in quotes, matched 91 of the 174 to a page
+and gave each a date. 82 of those dates were later than the date the anchor cites. The API's date is not the page's own:
+it dates *Zero Trust adoption framework overview* March 26, 2026, and the page still says May 5, 2025 at its foot, which
+is what the site cites. So each of the 82 pages was fetched and its own *Last updated on* read. 50 are newer than the
+date their anchors give; 12 of them were updated in December 2026, after every November check, and this wave read each
+of those twelve against every claim beside it.
+
+| Page | Updated | Cited | What the site does now |
+|---|---|---|---|
+| *Microsoft Cybersecurity Reference Architectures (MCRA)* | December 12 | November 10 | Corrected: the latest release is December 2026's |
+| *Guardrails and controls overview in Microsoft Foundry* | December 11 | November 2 | Corrected: the override rule is for prompt agents; its preview span and second anchor hold |
+| *Manage agent registry in Microsoft 365 admin center* | December 10 | November 6 | Holds; the anchor takes the page's new heading |
+| *Setup - Auto Attendant* | December 10 | November 30 | Corrected: the page no longer carries its daylight-saving warning |
+| *Planning - Overview of voice applications* | December 8 | November 30 | Holds, both anchors |
+| *Configure Azure AI Gateway in your Foundry resources* | December 7 | November 9 | Holds |
+| *Configure call forwarding and delegation settings* | December 7 | March 16 | Holds |
+| *Virtual network flow logs* | December 7 | February 10 | Holds |
+| *Native execution engine for Fabric Data Engineering* | December 5 | October 1, 2025 | Corrected: the benchmark is gone and JSON is added |
+| *What is Azure Document Intelligence in Foundry Tools?* | December 3 | September 8 | Holds |
+| *Manage Copilot Cowork for your organization* | December 2 | November 17 | Holds |
+| *Enable external threat detection and protection for Copilot Studio custom agents (preview)* | December 1 | June 1 | Holds, and its span with it |
+
+**The four corrections.** *Microsoft's Security Frameworks* said the latest MCRA, *published in June 2026, added
+Microsoft Agent 365 and Microsoft Foundry*. The page now offers a December 2026 release, whose key changes start with a
+Security Rapid Modernization Plan, the top ten security priorities as AI increases the speed and scale of attacks, and
+add AI applications and agents as an attack surface in the attack-chain diagrams; the span says that, and the list of
+diagrams gains AI security and data security, which the page now lists. The site's other RaMP, the Zero Trust one whose
+address now opens SAF's technologies page, is a different plan, and its sentence stands. *Securing AI Workloads in
+Azure* said an agent's guardrail *fully overrides its model's*. The page now gives that rule for prompt agents that
+don't use the Microsoft Copilot harness, and says a hosted agent uses a guardrail at its boundary only when its
+definition includes `rai_config`, while its model calls still use the model deployment's guardrail; the sentence now
+gives both. *Teams Voice Applications* said *Microsoft's setup page warns* that Alberta, British Columbia and Manitoba
+kept daylight saving time after 1 November 2026, so auto attendants serving them needed their time zone changed by hand.
+The setup page, updated December 10, no longer says so, and no Learn page this wave found says what an auto attendant
+should do now; *Canadian time zone changes: guidance for Fabric schedules*, updated October 30, still says the regions
+remain on permanent daylight saving time. So the clause keeps the fact, cites the Fabric page for it, and says only what
+follows from the setup page's own rule that the time zone sets the business hours: at the old offset they run an hour
+out. *Fabric Lakehouses &amp; Spark* said that *in Microsoft's TPC-DS benchmark at scale factor 1000* the native
+execution engine *ran up to six times faster than open-source Spark*. The page no longer gives a figure; it says actual
+results vary by workload and that the gain is most notable for computationally intensive queries that don't trigger the
+fallback, and it now lists JSON beside Parquet, Delta and CSV. The sentence says what the page says.
+
+**The eight that hold.** Each was read against every claim its anchors make, and each of their nine anchors now cites
+the page's current date and says it was checked in December, as does the guardrails topic's second anchor, on Azure AI
+Content Safety's classifiers, and its span on what is still in preview. *Manage agent registry* changed its heading from
+the title the anchor cited, and the anchor follows it. The Copilot Studio card's span, that threat detection is set
+*under Security, Threat detection, while the feature is in preview*, was read again on the same page and is dated
+December with it.
+
+**What the census caught.** Four queries were added before the edits and opened at **1 of 4**, three zeros; all four
+close answered, 2,460 of 2,482 in all. The census after the first build caught one older query one card wider: *how long
+do we keep backups*, 29 to 30, because the draft's auto attendant *keeps its hours*, and *keeps* holds *keep*; the
+clause says the attendant *needs a time zone at the new offset* instead, and the second census moved nothing else of
+that kind. Eight older queries narrow by one card each, and each lost card had matched only through a word the
+corrections removed: the MCRA topic's *Microsoft Foundry*, the voice topic's *setup page* and *changed by hand*, and the
+lakehouse topic's *open-source Spark*. Three gain the guardrails topic, *prompt agent* and *hosted agent* from 2 to 3
+and *copilot harness* from 1 to 2, because the topic now says how each kind of agent is judged.
+
+**The queue.** The wave cost the page 707 bytes and 3,367 are left, most of the cost in the two anchors that now carry
+the December pages' rules. The gaps of AB-731, AB-620, AB-410 and AB-100 still wait on the page budget. The method has
+three remainders, each a wave. 38 pages have a footer newer than their anchor's date but not later than November; most
+of those dates predate the November checks, so the anchor probably cited the page's metadata and not its footer, and
+each needs reading to say which. 83 titles were not matched by the search, most because the site cites a page's heading
+and the search returns its title, as with *Migrate from Application Gateway V1 to V2*, whose title is *Application
+Gateway V1 retirement and migration to V2*; they need matching by address. And 48 of the 133 cards cite no Learn page at
+all, so their pages, at CompTIA, NIST and the vendors, need another way to find what changed. The next wave takes the
+38.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -6862,5 +6938,35 @@ table points to §185 to §219 now. plan.md is 6,866 lines.
 ```
 2 commits · 1 topic corrected, 0 added · 1 span added, 1 anchor amended · 1 future tense the calendar overtook
 census 2,456 of 2,478, 0 unexplained · 3 queries, 0 of 3 -> 3 of 3 · page: 368 bytes, 4,074 left, ~1 topic
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the two-hundred-and-fifteenth wave, the pages found by their dates and four claims they no longer make
+
+§219's queue. *Content ideas* §220 is the table.
+
+### Read first
+
+The Learn pages cited beside every span last checked in November 2026, 174 titles, put through Learn's search API for a
+date each; the 82 it dated later than their anchors, fetched for their own footers; and the 12 of those updated in
+December, read again: the MCRA, Foundry's guardrails, the agent registry, the auto attendant setup and voice
+applications overview, Foundry's AI Gateway, call forwarding and delegation, virtual network flow logs, Fabric's native
+execution engine, Document Intelligence, Copilot Cowork's administration and Copilot Studio's external threat detection.
+Fabric's page on the Canadian time zone changes and the Teams devices known-issues page were read for the
+daylight-saving claim, after the setup page dropped it.
+
+### What the gates found
+
+The census added four queries before the edits, opened at 1 of 4 and closed at 4 of 4, 2,460 of 2,482 in all. After the
+first build it caught one older query one card wider, *how long do we keep backups*, through *keeps*, and the clause was
+reworded; eight older queries narrowed by one card through words the corrections removed, and three gained the
+guardrails topic, which now discusses them. The plan-numbers gate found nothing to update: no span or anchor was added
+or removed, so the dated claims stay at 250 spans and 2,055 anchors, 2,305 in all, and the README's element count did
+not move. The social card did not change. The page grew by 707 bytes, and 3,367 are left. The *Content ideas* row of the
+contents table points to §185 to §220 now. plan.md is 6,972 lines.
+
+```
+2 commits · 4 topics corrected, 0 added · 4 spans and 14 anchors dated to December pages · 12 pages read again
+census 2,460 of 2,482, 0 unexplained · 4 queries, 1 of 4 -> 4 of 4 · page: 707 bytes, 3,367 left, ~1 topic
 48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
