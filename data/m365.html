@@ -297,7 +297,7 @@
         meeting it. The organization's name and address aren't here at all.
         <!-- fact: Custom themes allow a default theme and up to four group themes, each assigned to up to 5 Microsoft 365 groups and not security or distribution groups; a user assigned to multiple group themes is shown the default theme; only global admins can customize themes and global readers have read-only access; the tabs are General, Logos, Copilot Chat and Colors; logos use an HTTPS URL allowing anonymous access, and the default theme can also upload a logo under 10 KB; a 4.5:1 contrast ratio is recommended but not required; the Copilot Chat branded footer is off by default, uses the default theme's logo with No label, Approved by, Provided by or Managed by, and applies to all users | source: Microsoft Learn, "Customize the Microsoft 365 theme for your organization", updated 2026-10-20, fetched and read | checked: 2026-12 -->
         <!-- fact: Custom tiles for Apps is on the Organization profile tab; a tile needs an HTTPS website URL and a 60x60 pixel image available without authentication, and appears for users within 24 hours | source: Microsoft Learn, "Add custom tiles to the app launcher", updated 2026-04-30, fetched and read | checked: 2026-12 -->
-        <!-- fact: Release preferences on the Organization profile tab offer Standard release, Targeted release for everyone, or Targeted release for selected users, and changes take up to 24 hours; the Office Apps Admin, Security Admin or AI Admin role is needed; government cloud customers manage Targeted release there; in November 2026 commercial clouds can no longer enroll users or tenants in Targeted release and configure Frontier, Standard and Deferred release in the unified release experience; Targeted release retires in January 2027 | source: Microsoft Learn, "Set up the Standard or Targeted release options for Microsoft 365", updated 2026-11-16, fetched and read | checked: 2026-12 -->
+        <!-- fact: Release preferences on the Organization profile tab offer Standard release, Targeted release for everyone, or Targeted release for selected users, and changes take up to 24 hours; the Office Apps Admin, Security Admin or AI Admin role is needed; government cloud customers manage Targeted release there; in November 2026 commercial clouds can no longer enroll users or tenants in Targeted release, can view existing Targeted release users and configure Frontier, Standard and Deferred release in the unified release experience; Targeted release retires in January 2027; the unified release preferences experience rolls out gradually from mid-November 2026, and its Release preferences panel takes user or security group exceptions to Standard or Deferred release | source: Microsoft Learn, "Set up the Standard or Targeted release options for Microsoft 365 services", updated 2026-11-17, and "Configure new Standard and Deferred release options for Microsoft 365", updated 2026-11-17, both fetched and read | checked: 2026-12 -->
         <!-- fact: The billing account name, sold-to address and registration number are edited at Billing, Billing accounts by a Billing account owner or Billing account contributor; the country/region in the sold-to address can't be changed; the organization's name can't be changed without assistance, through a form and support; the country/region determines available services, taxes, billing currency and data center location, and changing it needs a new account and subscription | source: Microsoft Learn, "Change your organization's address, contact preferences, and technical contact in the Microsoft 365 admin center", updated 2026-04-29, fetched and read | checked: 2026-12 -->
       </div>
       <div class="dw">
@@ -307,7 +307,7 @@
             <tr><td>Custom themes</td><td>The navigation bar's logo and colors, per group theme</td><td>One default plus four group themes; Microsoft 365 groups only</td></tr>
             <tr><td>Copilot Chat branded footer</td><td>The default theme's logo, with No label, Approved by, Provided by or Managed by, at the foot of Copilot Chat</td><td>Off by default; applies to all users, with no per-group logo</td></tr>
             <tr><td>Custom tiles for Apps</td><td>A tile in the app launcher for a site or legacy app</td><td>HTTPS address and a 60×60 image that needs no sign-in; appears within 24 hours</td></tr>
-            <tr><td>Release preferences</td><td>Standard release, Targeted release for everyone, or Targeted release for selected users</td><td><span class="volatile" data-checked="2026-12">Since November 2026 commercial clouds can't enroll anyone new in Targeted release and use the unified release experience instead; Targeted release retires in January 2027</span></td></tr>
+            <tr><td>Release preferences</td><td>Frontier, Standard release or Deferred release, with user and group exceptions; in government clouds, Standard or Targeted release</td><td><span class="volatile" data-checked="2026-12">Rolling out since mid-November 2026; commercial clouds see Targeted release's users here but can't change them, and Targeted release retires in January 2027</span></td></tr>
             <tr><td>Sold-to address</td><td>Billing ▸ Billing accounts ▸ Update sold to, by a Billing account owner or contributor</td><td>The country/region field is locked</td></tr>
             <tr><td>Change organization name</td><td>A form, then Microsoft support</td><td>Not possible in the admin center alone</td></tr>
             <tr><td>Change country/region</td><td>Not possible</td><td>It decides services, taxes, billing currency and data center location; moving means a new account and subscription</td></tr>
@@ -316,8 +316,8 @@
         <div class="concept-desc verdict">
           <strong>Get the country/region right at sign-up, because nothing in the admin center can move it
           later.</strong> Everything else on this tab is reversible in minutes. Release preferences are mid-change:
-          the Frontier, Standard and Deferred model that replaces Targeted release, and where Copilot's own release
-          preference sits, are in <span class="xref">Running Copilot — Copilot Credits, Spending Policies, the Usage Report &amp; When Features Arrive</span>.
+          the Frontier, Standard and Deferred model that replaces Targeted release, and how a Targeted release pilot
+          carries over, are in <span class="xref">Running Copilot — Copilot Credits, Spending Policies, the Usage Report &amp; When Features Arrive</span>.
         </div>
       </div>
     </div>
@@ -10426,11 +10426,13 @@ Get-MgContext | Select-Object Account, Scopes</pre>
         app, with an optional link to the organization's own AI policy; it does not appear in SharePoint, OneDrive,
         Whiteboard or Forms, and turning it on writes a tenant-level Cloud Policy. Separately, Microsoft 365 now ships
         to three audiences: Frontier, opt-in previews; Standard release, the default; and Deferred release, the same
-        features about thirty days later for major updates. Targeted release is going: commercial tenants cannot change
-        its membership from November 2026, and it will be retired in January 2027. Copilot's own general-availability updates
-        follow the same Standard or Deferred choice, set on the Copilot settings page.
+        features about thirty days later for major updates. Targeted release is going: <span class="volatile" data-checked="2026-12">since November 2026
+        commercial tenants can't add anyone to it, remove anyone or change it, and it will be retired in January
+        2027</span>, when its users fall back to the Standard or Deferred choice. That choice is moving, <span class="volatile" data-checked="2026-12">in
+        a rollout begun in mid-November 2026</span>, from the Copilot settings page, as Copilot Release Preferences:
+        General Availability, to Release preferences on the Organization profile tab, beside Frontier.
         <!-- fact: The Copilot AI disclaimer, turned on by an AI Administrator at Copilot, Settings, View all, Copilot AI disclaimer, displays "AI-generated content may be inaccurate" in Word, Excel, PowerPoint, Outlook, OneNote and the Microsoft Copilot app, not in SharePoint, OneDrive, Whiteboard or Forms; admins choose a Standard or Bold font and may add a URL to an internal AI policy; turning it on creates a tenant-level policy named Copilot AI Disclaimer in the Microsoft 365 Apps admin center | source: Microsoft Learn, "Turn on AI Disclaimers in Microsoft Copilot", updated 2025-12-10, fetched and read | checked: 2026-11 -->
-        <!-- fact: Microsoft 365 has a three-tier release model, Frontier (opt-in, pre-GA), Standard release (the default GA rollout) and Deferred release (the same features delayed about 30 days after Standard for major updates); it applies to new Outlook, Outlook on the web, OneDrive, SharePoint Online, Office for the web, Teams and the Microsoft 365 admin center, not to Microsoft 365 Apps, which use update channels; in November 2026 commercial clouds can no longer add, remove or modify Targeted release enrollment, and Targeted release retires in January 2027; Copilot's GA release preference is under Copilot, Settings, View all, Copilot Release Preferences: General Availability, with Standard as the default | source: Microsoft Learn, "Configure new Standard and Deferred release options for Microsoft 365", updated 2026-11-16, fetched and read | checked: 2026-11 -->
+        <!-- fact: Microsoft 365 has a three-tier release model, Frontier (opt-in, pre-GA), Standard release (the default GA rollout) and Deferred release (the same features delayed about 30 days after Standard for major updates); it applies to new Outlook, Outlook on the web, OneDrive, SharePoint Online, Office for the web, Teams and the Microsoft 365 admin center, not to Microsoft 365 Apps, which use update channels; in November 2026 commercial clouds can no longer add, remove or modify Targeted release enrollment, and Targeted release retires in January 2027; the Standard or Deferred preference, Standard by default, with up to 10,000 user or security group exceptions, is set at Settings, Org settings, Organization profile, Release preferences in the unified release preferences experience rolling out from mid-November 2026, beside Frontier, and at Copilot, Settings, View all, Copilot Release Preferences: General Availability until that experience reaches a tenant; Microsoft maps Targeted release for select users to Deferred release with validation or pilot users assigned to Standard release, and users left in Targeted release default to the tenant's Standard or Deferred preference | source: Microsoft Learn, "Configure new Standard and Deferred release options for Microsoft 365", updated 2026-11-17, and "Plan for the retirement of Targeted release in Microsoft 365", updated 2026-10-07, both fetched and read | checked: 2026-12 -->
       </div>
       <div class="dw">
         <table class="ref-table">
@@ -10442,10 +10444,11 @@ Get-MgContext | Select-Object Account, Scopes</pre>
           </tbody>
         </table>
         <div class="concept-desc verdict">
-          <strong class="c-amber">Move any Targeted release pilot before January 2027.</strong> The pilot group that
-          saw features first under Targeted release has no successor of the same shape: early previews are Frontier,
-          and buying time is Deferred release, so decide which of the two each pilot user was really for. None of it
-          governs Microsoft 365 Apps, whose pace is still set by update channels.
+          <strong class="c-amber">Rebuild any Targeted release pilot before its retirement in January 2027.</strong>
+          Targeted release for selected users has a successor of the same shape in Microsoft's own mapping: put the
+          organization on Deferred release and the pilot users on Standard release, so they still see each major update
+          about thirty days early, and opt in to Frontier anyone who should try previews. None of it governs Microsoft 365 Apps,
+          whose pace is still set by update channels.
         </div>
       </div>
     </div>

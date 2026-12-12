@@ -2174,6 +2174,10 @@ const READERS = [
     // ── two-hundred-and-twelfth wave: Microsoft 365 Copilot renamed Microsoft Copilot, the license keeping the old name, read on Learn, added before the edit ──
     ["microsoft 365 copilot renamed", "", "m365/copilot-grounding-microsoft-graph-the-semantic-index-purview"],
     ["microsoft copilot settings", "", "m365/microsoft-copilot-settings-where-each-control-lives-web-sear"],
+    // ── two-hundred-and-thirteenth wave: Power BI Q&A going away in February 2027 and Targeted release's retirement, read on Learn, added before the edit ──
+    ["q&a explorer going away", "", "cloud/power-bi-report-interactivity-bookmarks-buttons-drillthrough"],
+    ["targeted release retirement", "", "m365/running-copilot-copilot-credits-spending-policies-the-usage-"],
+    ["targeted release for selected users", "", "m365/running-copilot-copilot-credits-spending-policies-the-usage-"],
     // ── fiftieth wave: the product-names class, each name read on its owner's page, added before any edit ──
     ["microsoft configuration manager", "", "endpoint/microsoft-configuration-manager-mecm"],
     ["wdac", "", "endpoint/app-control-for-business-managed-installers-audit-mode-the-a"],
