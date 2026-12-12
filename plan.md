@@ -73,7 +73,7 @@ the row needs was already running. Three are left, and all three want a stopwatc
 | Gates | **48**, and the same 48 in `make all` and in CI | `check_gates.py` |
 | Gate results | check · smoke **169** · search **59** · resilience **64** · axe 33/33 · mobile 16/16 · visual 2/2 · backup 3/3. The error-code lookup added one check to each of smoke, mobile and axe's two themes, the expand switch one to smoke, and the owner's 0x80070001 one more to smoke, and the codes the topics name one more. Visual is 0/2 in the container that ran the last session, and that is not a regression: its Playwright is 1.63.0, whose Chromium 153 draws the chip labels about 10% wider than the 1.56.0 CI pins (Chromium 141), and CI matched the same baselines 2/2 on 2026-10-11. `visual_test.mjs` names both versions now, and refuses `--update` under any Playwright but the pinned one | `make all` |
 | Cards ending on a table with no verdict | **10**, all deliberate lookup tables in `military` — two of the original twelve turned out to have a judgement their table was carrying silently | `lint_content.py` |
-| Session records | **26** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
+| Session records | **27** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
 
 **`make all` is the contract — and it held a claim it could not keep.** *If it passes, CI
 passes* was written when `check_gates.py` was added, because the workflow had been red on
@@ -4293,6 +4293,72 @@ and AB-731's on January 11, 2027, so those wait. A path fits what is left, since
 `tools/page_budget.py` prices the next stop, 16.0 MB, and says raising it is a decision rather than a re-derivation; the
 move to 12.0 MB was the owner's, and this one is too. This file is 5,919 lines after this record.
 
+## 211. What shipped — the two-hundred-and-sixth wave, an AB-100 path and the platforms it found missing
+
+Recorded below as *Session — the two-hundred-and-sixth wave, an architect's exam on a site without its platforms*.
+§210's queue.
+
+| Skill area | Weight | Where the path reads it |
+|---|---|---|
+| Plan AI-powered business solutions | 35 to 40% | *Agentic AI &amp; Orchestration*, *Multi-Agent Systems*, *Copilot or an Agent*, *Fine-Tuning vs. Prompting vs. RAG*, *Prompt Engineering*, *Total Cost of Ownership*, *Cost &amp; Latency Optimization* |
+| Design AI-powered business solutions | 30 to 35% | *Microsoft Foundry*, *Foundry Agent Service*, *Model Context Protocol (MCP)*, *Content Understanding &amp; Document Intelligence*, *Foundry IQ (Azure AI Search)*, *Agents in Microsoft 365*, *Administering Agents* |
+| Deploy AI-powered business solutions | 20 to 25% | *Observability for AI*, *Foundry Evaluations, Tracing &amp; Red Teaming*, *LLM Evaluation, Guardrails &amp; Diffusion Models*, *MLOps*, *Securing AI Workloads in Azure*, *Agent Safety &amp; Sandboxing*, *AI Security*, *Prompt Injection*, *AI Ethics &amp; Responsible AI (NIST AI RMF)*, *AI Governance &amp; Frameworks*, *Data Governance for AI*, *Copilot Grounding*, *Data Residency &amp; Sovereignty* |
+
+**Why AB-100 now, and from which version.** §210's queue named it as the one AB exam left without a path whose guide
+measured skills from a date already past, November 16, 2026. Fetched again in this wave, the guide measures them as of
+January 11, 2027, last updated December 11, 2026. Its change log marks the audience profile and all three skill areas
+*No change* and four groups *Minor*, and a word-for-word comparison with the copy the hundred-and-ninety-fourth wave
+fetched finds five bullets reworded and none added or removed. Four say Microsoft Copilot where they said Microsoft 365
+Copilot, one of them naming the Sales agent and Service agent in Microsoft Copilot where it named Microsoft 365 Copilot
+for Sales and for Service, and agents and agent flows in Copilot Studio became agents and workflows. The Sales and
+Service products appear on the site under neither name, and agent flows only in a list of what an admin role sees, so
+the path names the same gaps from either version, and it is built from the one that holds after January 11.
+
+**An architect's exam, on a site without its platforms.** AB-100's candidate is a solution architect who designs
+AI-driven business solutions, with comprehensive knowledge of core Dynamics 365 products, Power Platform, Copilot
+Studio, Foundry Tools and Foundry Models, in the guide's words. Seventy-one terms were taken from the guide's
+seventy-four bullets, in the guide's words where it names a feature and as the feature that does the job where it names
+only the job, and searched for in the site's visible text, the acronym pages left out. Thirty appear nowhere once each
+pattern's hits were read: nine of twenty in the first skill area, when an agent fits task automation, data analytics or
+decision-making, organizing business data for other AI systems, the Cloud Adoption Framework's AI adoption process, a
+strategy for building AI and agents, small language models, the Microsoft AI Center of Excellence, AI solutions across
+Dynamics 365 apps, an ROI analysis and the choice to build, buy or extend; seventeen of twenty-eight in the second, the
+seven on Dynamics 365 and its Sales and Service agents, task agents and prompt-and-response agents, Copilot Studio's
+topics and fallback, its prompt actions, MCP in it and Computer Use, generative pages and the agent feed, AI components
+in a canvas app, AI hub and the Power Platform Well-Architected Framework; and four of twenty-three in the third, user
+feedback on agents, end-to-end tests across Dynamics 365 apps, and the ALM of Copilot Studio agents and of AI in
+Dynamics 365. Several of the 41 that appear are thin. Grounding data's timeliness is *Hallucination*'s advice to
+retrieve with dates in the source; Copilot Studio's knowledge sources are Restricted SharePoint Search in *Administering
+Agents*; generative orchestration is one clause in *Securing AI Workloads in Azure*, which calls the real-time
+protection only for agents that use it; agent flows are one item in a list of what an admin role sees; autonomous agents
+are a success rate and an agent built to act by itself; custom models in Foundry are a deployment type that exists only
+to evaluate fine-tuned models; the model router is model tiering; voice mode is a voice agent built in Copilot Studio
+and published to Teams Phone; test cases written with Copilot are a line saying AI can write unit tests; and the ALM of
+the Foundry Agent Service is a saved agent version. Dynamics 365 appears twice, as data Work IQ takes in through Copilot
+connectors and as an administrator role, and Copilot Studio in seven topics, as a tool to build agents with, an admin
+center's inventory and success rate, a use billed in Copilot Credits and the home of a real-time protection, never as a
+place to design one. The path reads what is there, and four gaps follow, which the blurb names: an AI strategy and its
+business case, Copilot Studio as a place to design agents, Power Platform's AI, and Dynamics 365's Copilot and agents.
+
+**Each claim in the blurb was checked against its step**, 47 on 27 steps, and nine of the gaps' claims against the
+topics they name, the seven that name Copilot Studio and the two that name Dynamics 365. None failed. Fifteen of the
+steps are in `ai`, seven in `cloud`, four in `m365` and one in `eng`. Nine candidates were left off: *Embeddings &amp;
+RAG* and *Function Calling &amp; Tools*, whose ground *Foundry IQ* and *Foundry Agent Service* cover in Microsoft's
+terms; *Hallucination*, whose one sentence for the guide is retrieval with dates; *Power Platform Governance* and *Power
+Automate &amp; Logic Apps*, neither of which names Copilot or an agent; *Azure Migration*, which has the Cloud Adoption
+Framework but not its AI adoption process; *Evaluating a Vendor &amp; Designing the PoC*, which no bullet names; *Teams
+Voice Applications*, whose one sentence on Copilot Studio is the voice agent; and *AI Tools for IT Work*, whose one line
+for the guide is the unit tests.
+
+**The queue.** AB-100's four gaps wait on the page budget. The path cost the page 6,677 bytes and 31,023 are left, room
+for about four topics at the average, and a topic like Cowork's cost 54,503 bytes with its links and path step, so none
+of the four gaps fits. `tools/page_budget.py` prices the next stop, 16.0 MB, and says raising it is a decision rather
+than a re-derivation; the move to 12.0 MB was the owner's, and this one is too. Until it is made, the next wave that
+fits is a path: AB-410's and AB-620's guides change on December 18, 2026 and AB-731's on January 11, 2027, and the next
+wave reads AB-410's and AB-620's again, compares each with the hundred-and-ninety-fourth wave's copy, and builds a path
+from whichever version holds after the date, the way this one did, if a path fits what is left. This file is 6,032 lines
+after this record.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -5915,5 +5981,52 @@ names waits on the owner's decision on the ceiling.
 word screen: 8 on the final draft, 3 recorded wide; draft screen: 46 answered, 173 by one, 3 narrowed, 5 widened, 0 crossed 60; after the fixes, 161 by one and 1 widened; census: 211 moved, 162 by one
 second reading before the splice: 7 of 11 cards changed; after it, one verdict that set a page against itself
 page: 54,503 bytes for the topic, links and path step; 37,700 bytes left, ~5 topics
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the two-hundred-and-sixth wave, an architect's exam on a site without its platforms
+
+§210's queue. *Content ideas* §211 is the table.
+
+### Read first
+
+AB-100's study guide, fetched again in this wave and compared with the copy the hundred-and-ninety-fourth wave fetched:
+its skills are now measured as of January 11, 2027 rather than November 16, 2026, and five bullets are reworded, none
+added or removed, four for Microsoft Copilot's name and one for workflows. The path maps its three skill areas onto 27
+existing topics, fifteen in `ai`, seven in `cloud`, four in `m365` and one in `eng`, and names four gaps.
+
+### What the gates found
+
+A path wave adds no census queries, and the census stayed at 2,444 of 2,466, every line the same as the last wave's. The
+paths gate counted 140 paths and 3,041 steps, and every hand-written topic is still on one. Before the blurb named a
+gap, the site's visible text was searched for the guide's terms, and each pattern's hits were read before the count
+stood. The first count took 71 terms and found 22 absent; reading the hits changed twenty-nine patterns, nineteen
+narrowed, five widened and five both, and left the acronym pages out of every count, and the second count found 30 of 71
+absent. *Computer use* found carpal tunnel syndrome; *monitoring agents* found Wazuh's endpoint agents, Google's Ops
+Agent, the Azure Monitor agent and a Teams call queue's agents; *telemetry* found Zeek's and auditd's, a stack trace, a
+certificate that traces back to Azure OpenAI and two Power BI traces; *topics in Copilot Studio* found this site's own
+word; *AI in a canvas app* found the sentence saying AI Administrators don't see canvas apps; *MCP in Copilot Studio*
+found the admin center's Tools list; *multi-agent* found a C2 framework; *ROI* found the highest-ROI skill and quality
+practice, a 401(k) match and an adversary's ROI; *Researcher* found firmware analysis done as a buyer rather than a
+researcher; *ALM* found Power BI's ALM Toolkit; and *end-to-end tests* found a CI/CD pipeline's, an accessibility
+audit's and a covert red team's, with no Dynamics 365 app near any of them. Foundry's prompt agent is a way of building
+an agent, not the guide's prompt-and-response type, so that pattern now needs the guide's words and finds nothing. The
+widened ones found the site's own words: *Hallucination*'s retrieval with dates in the source, *Copilot or an Agent*'s
+agent built to act by itself, *Microsoft Foundry*'s deployment type that exists only to evaluate fine-tuned models, *AI
+Tools for IT Work*'s writing unit tests, Foundry's AI Red Teaming Agent and prompt-agent optimizer, Copilot Studio's
+session success rate and *MLOps*'s versioned datasets. Each claim the blurb makes about a step was checked against that
+step, 47 on 27 steps, and nine of the gaps' claims against the topics they name. *AI Governance &amp; Frameworks* joined
+the path after the first build, since the guide's last group names governance, risk management and compliance and it
+holds the EU AI Act and ISO/IEC 42001; its claim, an AI Act that applies now with its high-risk rules moved to December
+2027, was checked with the rest. The social card did not change, since it counts topics and domains, and the page
+budget's estimate fell by one topic, to ~4, from the path alone, which cost the page 6,677 bytes; 31,023 are left. The
+*Content ideas* row of the contents table pointed to §185 to §207 here, though three waves had added sections after it,
+and points to §185 to §211 now.
+
+```
+2 commits · 1 path, 27 steps · 4 gaps named · paths 139 -> 140, steps 3,014 -> 3,041 · topics 1,718
+terms: 71 from 74 bullets, 30 absent once 29 patterns were corrected after their hits were read
+claims: 47 on 27 steps and 9 on the topics the gaps name, 0 failed
+census 2,444 of 2,466, 0 unexplained · page: 6,677 bytes for the path, 31,023 left, ~4 topics
 48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
