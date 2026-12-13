@@ -2187,6 +2187,10 @@ const READERS = [
     ["does a hosted agent use its model's guardrail", "", "cloud/securing-ai-workloads-in-azure-the-ai-gateway-foundry-guardr"],
     ["british columbia permanent daylight saving time", "", "m365/teams-voice-applications-auto-attendants-call-queues-resourc"],
     ["when does the native execution engine help most", "", "cloud/fabric-lakehouses-spark-tables-and-files-notebooks-delta-mai"],
+    // ── two-hundred-and-sixteenth wave: Learn pages updated in November 2026 after the dates their anchors cite, read again, added before the edits ──
+    ["direct routing ipv6", "", "m365/teams-direct-routing-pairing-the-sbc-voice-routes-translatio"],
+    ["teams sbc ipv6 range", "", "m365/teams-direct-routing-pairing-the-sbc-voice-routes-translatio"],
+    ["front door classic new profiles", "", "cloud/azure-application-gateway-front-door-listeners-routing-rules"],
     // ── fiftieth wave: the product-names class, each name read on its owner's page, added before any edit ──
     ["microsoft configuration manager", "", "endpoint/microsoft-configuration-manager-mecm"],
     ["wdac", "", "endpoint/app-control-for-business-managed-installers-audit-mode-the-a"],
