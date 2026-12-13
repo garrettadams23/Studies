@@ -73,7 +73,7 @@ the row needs was already running. Three are left, and all three want a stopwatc
 | Gates | **48**, and the same 48 in `make all` and in CI | `check_gates.py` |
 | Gate results | check · smoke **169** · search **59** · resilience **64** · axe 33/33 · mobile 16/16 · visual 2/2 · backup 3/3. The error-code lookup added one check to each of smoke, mobile and axe's two themes, the expand switch one to smoke, and the owner's 0x80070001 one more to smoke, and the codes the topics name one more. Visual is 0/2 in the container that ran the last session, and that is not a regression: its Playwright is 1.63.0, whose Chromium 153 draws the chip labels about 10% wider than the 1.56.0 CI pins (Chromium 141), and CI matched the same baselines 2/2 on 2026-10-11. `visual_test.mjs` names both versions now, and refuses `--update` under any Playwright but the pinned one | `make all` |
 | Cards ending on a table with no verdict | **10**, all deliberate lookup tables in `military` — two of the original twelve turned out to have a judgement their table was carrying silently | `lint_content.py` |
-| Session records | **40** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
+| Session records | **41** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
 
 **`make all` is the contract — and it held a claim it could not keep.** *If it passes, CI
 passes* was written when `check_gates.py` was added, because the workflow had been red on
@@ -5198,6 +5198,80 @@ next, and most of them do cite Learn: 33 name its pages in older anchor forms th
 parentheses or in words, or with no date or no title at all. Ten cite other sources, from MongoDB's limits to the PCI
 Security Standards Council's library, and five carry no anchor beside their spans, each of them a portal's name.
 
+## 225. What shipped — the two-hundred-and-twentieth wave, the 42 Learn titles cited in older anchor forms, and one clause a page stopped making
+
+Recorded below as *Session — the two-hundred-and-twentieth wave, the older anchor forms and the pages published since*.
+No topic was corrected and none was added. §224's queue named the work: 33 of the 48 cards §220 counted as citing no
+Learn page cite it in older anchor forms, quoting 42 titles. Each title now has its page. The seven pages published
+again after the date their anchors give, and the one whose anchor gives no date and whose footer is November's, were
+read with the four pages cited beside them. Every claim the cards' anchors make from them holds but one clause, which a
+page no longer makes and which has been dropped. Twelve anchors now take the standard form, with their pages' footer
+dates and a December check, and nine spans are dated December.
+
+**How the 42 were matched.** As in §223, a page counted only when its heading matched. Learn's search found ten, the
+addresses the titles suggest found 19, and 13 needed more: *Threat intelligence in Microsoft Defender* turned up under
+Defender XDR, and its links gave *Use Intel explorer in Microsoft Defender* and *Transition to the new Threat
+intelligence experience in Microsoft Defender*; the expiration policy for Microsoft 365 groups is an Entra page. One
+match first went to the wrong page: *Alert policies in the Microsoft Defender portal* heads a Defender XDR page and a
+Defender for Office 365 page, and the anchor names the second. Nine titles are not their pages' headings, among them
+*About shared mailboxes*, now *About shared mailboxes in Microsoft 365*, and *Troubleshoot outbound sending limits in
+Exchange Online*, now *Troubleshoot outbound sending limits and blocked users in Exchange Online*. All nine footers give
+the dates their anchors give, so the pages have not changed since; the anchors take the headings when the pages are next
+read.
+
+**What the dates said.** The older forms date their pages the other way from the standard ones, which §222 found citing
+`ms.date`. Of the 38 that give a date, 31 give exactly the page's footer, and on 17 of those the page's `ms.date` is
+older: *Outbound spam protection for cloud mailboxes* has `ms.date` September 3, 2025, and the anchor gives its footer,
+May 21, 2026. One gives `ms.date`, the What If tool's March 24, which the footer has since passed, and six give a date
+both have since passed, because the page was published again. Four give no date, and three of those pages were last
+published in 2023 and 2025. So 31 pages have not been published since the dates their anchors give, and those three not
+since 2025.
+
+| Page | The date its anchor gave | Its footer now | The site's claims |
+|---|---|---|---|
+| *Troubleshoot Conditional Access Policies with the What If Tool* | March 24 | August 27 | Hold |
+| *Overview of the Microsoft 365 Apps admin center* | October 5 | December 1 | Hold |
+| *Microsoft Copilot in Intune* | May 28 | November 16 | Hold on its card |
+| *Use access policies to require multi admin approval* | July 31 | November 16 | Hold, but one clause, dropped |
+| *How it works: Microsoft Entra self-service password reset* | November 10 | December 8 | Hold |
+| *Restore a deleted Microsoft 365 group* | March 11 | July 30 | Hold |
+| *Incidents and alerts in the Microsoft Defender portal* | September 23 | November 26 | Hold, with the legacy page |
+| *Windows Admin Center overview* | None | November 19 | Hold |
+
+**The clause dropped.** The anchor on the card about multi admin approval's approver group said that the Change Review
+Agent could add suggestions for Windows PowerShell script requests. The page published on November 16 no longer names
+the agent, which left the Intune admin center on August 31, as the site's card on Intune's agents already says from the
+agent's own page. The card's text never mentioned it, so only the anchor changed. Its other claims, from the approver
+group's rules to the 50 applications a policy can exclude, hold.
+
+**One page that changed its wording.** The incidents overview no longer names Defender for Endpoint, Office 365,
+Identity and Cloud Apps as the sources of alerts; it says they come from the many services that are part of Microsoft
+Defender and from others. The legacy incidents page, which the same anchor cites, still names all four, so the claim
+holds across its two pages.
+
+**The anchors and spans.** The twelve anchors are on twelve cards: eight of the 48, and four others that cite the same
+pages, two more cards on multi admin approval, one on the methods a user must register before password reset works, and
+one on the behaviors of Microsoft 365 groups. Nine spans rest only on pages read here and are dated December: the What
+If tool's place in the Entra admin center, the Microsoft 365 Apps admin center, the Copilot button in the Intune admin
+center's banner, multi admin approval's place under tenant administration, writeback's switch in the Entra admin center,
+the groups' lifetime and their 30 days of recovery, and Windows Admin Center twice. The Defender portal's address,
+security.microsoft.com, keeps its November date, because neither incidents page gives it. Eight cards leave §220's 48,
+all with standard anchors now; seven have no November span left, and the incidents card keeps that one.
+
+**What the census caught.** Nothing moved, and no query was added: the wave changed anchors and `data-checked`
+attributes, neither of which the search reads. The census stays at 2,463 of 2,485.
+
+**The queue.** The wave saved the page 19 bytes, the dropped clause's 86 being more than the standard forms add, and
+3,085 are left. 148 of the site's 250 spans and 1,173 of its 2,055 anchors now carry a December check. Reading
+*Microsoft Copilot in Intune* turned up a claim outside the 48 that no longer holds: the card on Intune's agents says
+the page, *last updated in May*, still lists all four agents, and the page published on November 16 lists only the
+Vulnerability Remediation Agent. That card has no span, so no queue since §220 reached it, and none has reached the
+other anchors on cards without one; 882 anchors still carry November's check. The next wave corrects the card and looks
+for every other anchor that cites a page these waves found published again, in any form. Then come the 25 cards of the
+48 that cite Learn and are left, for the sources the pattern can't read by title, from the Intune walkthrough's link to
+the three service descriptions behind the two cards on holds; then the ten cards with other sources, and the five
+whose spans have no anchor.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -7289,5 +7363,34 @@ to §224 now. plan.md is 7,293 lines.
 ```
 2 commits · 0 topics corrected, 0 added · 17 spans and 50 anchors dated to their pages · 42 pages read again
 census 2,463 of 2,485, 0 unexplained · 0 queries · page: 0 bytes, 3,066 left, ~1 topic
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the two-hundred-and-twentieth wave, the older anchor forms and the pages published since
+
+§224's queue. *Content ideas* §225 is the table.
+
+### Read first
+
+The 42 Learn titles that 33 of §220's 48 cards quote in older anchor forms, each matched to its page by heading, with
+the page's `ms.date` and footer. Then the eight of them published since the date their anchors give, or undated with a
+November footer, each against every claim its anchors make: the What If tool, the Microsoft 365 Apps admin center's
+overview, Copilot in Intune, multi admin approval, how self-service password reset works, restoring a deleted group, the
+Defender portal's incidents overview and Windows Admin Center's overview. With them, the four pages cited beside them:
+Cloud Policy's overview, password writeback, the groups expiration policy and the legacy incidents page. The multi admin
+approval page was read for the Change Review Agent as well, and the Copilot page for the agents it lists.
+
+### What the gates found
+
+No query was added and the census did not move, 2,463 of 2,485, because the wave changed only anchors and `data-checked`
+attributes. The plan-numbers gate found nothing to update: no span or anchor was added or removed, so the dated claims
+stay at 250 spans and 2,055 anchors, 2,305 in all. The social card did not change. The page shrank by 19 bytes, the
+dropped clause outweighing what the standard forms add, and 3,085 bytes are left. The *Content ideas* row of the
+contents table points to §185 to §225 now. plan.md is 7,396 lines.
+
+```
+2 commits · 0 topics corrected, 0 added · 9 spans and 12 anchors dated to their pages · 1 anchor clause dropped
+42 titles matched · 12 pages read again · 1 claim found stale outside the queue, for the next wave
+census 2,463 of 2,485, 0 unexplained · 0 queries · page: 19 bytes saved, 3,085 left, ~1 topic
 48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
