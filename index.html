@@ -109140,7 +109140,7 @@ dsregcmd /status
 <span class="com"># AzureAdJoined : YES  |  AzureAdPrt : YES  — if PRT is NO, SSO and device-based CA will fail</span>
 
 <span class="com"># Least-risk way to test a policy change before anyone feels it</span>
-<span class="com"># <span class="volatile" data-checked="2026-11">Entra admin center ▸ Entra ID ▸ Conditional Access ▸ Policies ▸ What If</span>  — simulate user + app + device + location</span><!-- fact: the What If tool is in the Microsoft Entra admin center under Entra ID, Conditional Access, Policies, What If; identity, target resource, device platform and client app are the required conditions | source: Microsoft Learn, "Troubleshoot Conditional Access policies with the What If tool" (updated 24 March 2026), fetched and read | checked: 2026-11 -->
+<span class="com"># <span class="volatile" data-checked="2026-12">Entra admin center ▸ Entra ID ▸ Conditional Access ▸ Policies ▸ What If</span>  — simulate user + app + device + location</span><!-- fact: the What If tool is in the Microsoft Entra admin center under Entra ID, Conditional Access, Policies, What If; identity, target resource, device platform and client app are the required conditions | source: Microsoft Learn, "Troubleshoot Conditional Access Policies with the What If Tool", updated 2026-08-27, fetched and read | checked: 2026-12 -->
 <span class="com"># then ship the policy in Report-only mode and read the results for a week</span></pre>
 <div class="concept-desc verdict">
 <strong class="c-amber">The three rules that prevent most Conditional Access outages:</strong>
@@ -134322,13 +134322,13 @@ and onboards the converted devices itself unless an exclusion says otherwise. Ri
 <div class="concept-title">Cloud Policy Follows the User to Any Device, and Outranks Group Policy</div>
 <div class="concept-desc">
 Office settings can come from Group Policy or Intune, which configure a device, or from the Cloud
-Policy service in the <span class="volatile" data-checked="2026-11">Microsoft 365 Apps admin center</span>,
+Policy service in the <span class="volatile" data-checked="2026-12">Microsoft 365 Apps admin center</span>,
 which configures a user. When someone signs into Microsoft 365 Apps on Windows, macOS, iOS or Android,
 the settings for their Entra groups follow them, managed device or not. Office checks in at the first
 sign-in and then on an interval, 90 minutes when a policy applies, and a setting takes effect when the
 app restarts. Where groups conflict, the configuration with the higher priority wins, 0 being highest,
 and Cloud Policy wins over Group Policy. It does not apply to volume-licensed Office such as LTSC <span class="acro-exp">(Long Term Servicing Channel)</span> 2021.
-<!-- fact: Cloud Policy enforces settings for Microsoft 365 Apps for enterprise for the signed-in user even on unmanaged devices, on Windows, macOS, iOS and Android; scope is all users, specific groups or anonymous Office for the web users; check-in at first sign-in and then when the interval lapses, 90 minutes when the user has a policy, and on the next Office launch after an error; settings apply when the Office app restarts; only the primary account's policies apply; conflicting group configurations are resolved by priority, 0 the highest; Cloud Policy takes precedence over Group Policy and over preferences and local policy; volume licensed Click-to-Run Office (LTSC 2021, Standard 2019) can't receive a policy configuration, and Apps for business only privacy settings; retrieved settings are under HKCU\Software\Policies\Microsoft\Cloud\Office\16.0, check-in state under HKCU\Software\Microsoft\Office\16.0\Common\CloudPolicy, and deleting that key and restarting Office forces a check-in; Office Apps Administrator is the recommended role | source: Microsoft Learn, "Overview of Cloud Policy service for Microsoft 365" (updated 2026-07-16) and "Overview of the Microsoft 365 Apps admin center" (updated 2026-10-05), fetched and read | checked: 2026-11 -->
+<!-- fact: Cloud Policy enforces settings for Microsoft 365 Apps for enterprise for the signed-in user even on unmanaged devices, on Windows, macOS, iOS and Android; scope is all users, specific groups or anonymous Office for the web users; check-in at first sign-in and then when the interval lapses, 90 minutes when the user has a policy, and on the next Office launch after an error; settings apply when the Office app restarts; only the primary account's policies apply; conflicting group configurations are resolved by priority, 0 the highest; Cloud Policy takes precedence over Group Policy and over preferences and local policy; volume licensed Click-to-Run Office (LTSC 2021, Standard 2019) can't receive a policy configuration, and Apps for business only privacy settings; retrieved settings are under HKCU\Software\Policies\Microsoft\Cloud\Office\16.0, check-in state under HKCU\Software\Microsoft\Office\16.0\Common\CloudPolicy, and deleting that key and restarting Office forces a check-in; Office Apps Administrator is the recommended role | source: Microsoft Learn, "Overview of Cloud Policy service for Microsoft 365", updated 2026-07-16, and "Overview of the Microsoft 365 Apps admin center", updated 2026-12-01, both fetched and read | checked: 2026-12 -->
 </div>
 <div class="dw">
 <table class="ref-table">
@@ -137491,7 +137491,7 @@ compliance policies of <span class="xref" data-xref="microsoft-intune-cloud-mdm-
 <div class="concept-label">Copilot in Intune</div>
 <div class="concept-title">Copilot in Intune Is Security Copilot With Intune's Data and the Asker's Permissions</div>
 <div class="concept-desc">
-Copilot in Intune is Microsoft Security Copilot <span class="volatile" data-checked="2026-11">built into the Intune admin center,
+Copilot in Intune is Microsoft Security Copilot <span class="volatile" data-checked="2026-12">built into the Intune admin center,
 behind the <em>Copilot</em> button in its top banner</span>. It answers
 questions about the tenant's devices, users, apps, policies, updates and compliance in plain language,
 and can turn an answer into a group or a custom report; it also summarizes devices and policies, helps
@@ -137500,7 +137500,7 @@ for it: it runs on Security Copilot's capacity, paid in security compute units, 
 is set up and its Intune plug-in is on. By default the Intune Administrator role inherits owner access
 and every other Intune role contributor access, and Copilot sees only what the asking admin's roles and
 scope tags allow.
-<!-- fact: Copilot in Intune is Security Copilot embedded in the Intune admin center, for data exploration in natural language (devices, users, apps, policies, updates, compliance) with results usable to add users or devices to groups and create custom reports, policy and setting management, device details and troubleshooting, EPM request analysis, Surface troubleshooting and Windows 365 Cloud PC insights; it is included with Security Copilot and consumes security compute units, with no Intune-specific license; Security Copilot must be configured with its first-run tour done, and the Intune plug-in enabled in Sources; with Intune enabled as a data source, the Entra Intune Administrator role inherits Security Copilot owner access and other Intune RBAC roles inherit contributor access by default, removable in the Security Copilot portal; Copilot honors Intune RBAC permissions and scope tags | source: Microsoft Learn, "Microsoft Copilot in Intune" (updated 2026-05-28), fetched and read | checked: 2026-11 -->
+<!-- fact: Copilot in Intune is Security Copilot embedded in the Intune admin center, for data exploration in natural language (devices, users, apps, policies, updates, compliance) with results usable to add users or devices to groups and create custom reports, policy and setting management, device details and troubleshooting, EPM request analysis, Surface troubleshooting and Windows 365 Cloud PC insights; it is included with Security Copilot and consumes security compute units, with no Intune-specific license; Security Copilot must be configured with its first-run tour done, and the Intune plug-in enabled in Sources; with Intune enabled as a data source, the Entra Intune Administrator role inherits Security Copilot owner access and other Intune RBAC roles inherit contributor access by default, removable in the Security Copilot portal; Copilot honors Intune RBAC permissions and scope tags | source: Microsoft Learn, "Microsoft Copilot in Intune", updated 2026-11-16, fetched and read | checked: 2026-12 -->
 </div>
 <div class="dw">
 <table class="ref-table">
@@ -138774,7 +138774,7 @@ and that includes Global and Intune Administrators. It covers changes made in th
 that applications make to Microsoft Graph with their own credentials. Changing an access policy
 always needs a second administrator, with no policy needed, and the tenant must have at least two
 administrators before any of it works.
-<!-- fact: Multi Admin Approval access policies require a second administrative account to approve a change before it's applied; only members of the policy's approval group can approve; an admin can't approve their own request, including Global Administrator and Intune Administrator; enforcement covers interactive delegated actions and app-authenticated Microsoft Graph calls, and only in tenants that already have access policies; protected resources are Apps (app deployments, not app protection policies), Compliance policies, Configuration policies (settings catalog), Device actions (wipe, retire, delete), Role-based access control (roles, permissions, admin and member group assignments), Scripts (scripts deployed to Windows devices) and Tenant Configuration (device categories); changes to access policies themselves always need a second administrator's approval; the tenant needs at least two administrator accounts | source: Microsoft Learn, "Use access policies to require multi admin approval" (updated 2026-07-31), fetched and read | checked: 2026-11 -->
+<!-- fact: Multi Admin Approval access policies require a second administrative account to approve a change before it's applied; only members of the policy's approval group can approve; an admin can't approve their own request, including Global Administrator and Intune Administrator; enforcement covers interactive delegated actions and app-authenticated Microsoft Graph calls, and only in tenants that already have access policies; protected resources are Apps (app deployments, not app protection policies), Compliance policies, Configuration policies (settings catalog), Device actions (wipe, retire, delete), Role-based access control (roles, permissions, admin and member group assignments), Scripts (scripts deployed to Windows devices) and Tenant Configuration (device categories); changes to access policies themselves always need a second administrator's approval; the tenant needs at least two administrator accounts | source: Microsoft Learn, "Use access policies to require multi admin approval", updated 2026-11-16, fetched and read | checked: 2026-12 -->
 </div>
 <div class="dw">
 <table class="ref-table">
@@ -138803,12 +138803,12 @@ which keeps each account's reach small to begin with.
 <div class="concept-title">Request, Approve, Then the Requestor Completes It, Within Three Days</div>
 <div class="concept-desc">
 A protected change starts the ordinary way, and on its last page the administrator writes a business
-justification and submits it. Approvers see it under <span class="volatile" data-checked="2026-11"><em>Tenant administration &gt; Multi
+justification and submits it. Approvers see it under <span class="volatile" data-checked="2026-12"><em>Tenant administration &gt; Multi
 Admin Approval</em></span> or in <em>Admin Tasks</em>, read the justification, add notes, and approve or
 reject. Approval does not apply the change: the original requestor has to open the request and select
 <em>Complete</em>. A request nobody acts on for three days is marked <em>Expired</em> and has to be submitted again, and
 only one request can be pending for any one object at a time.
-<!-- fact: The requestor enters a business justification on the Save and Review surface and tracks it under Tenant administration, Multi Admin Approval, My requests; approvers use All requests or Tenant administration, Admin Tasks, add approver notes and approve or reject; after approval the original requestor must select Complete to apply the change; a request not processed within 3 days expires and must be resubmitted; status changes stay visible 30 days; a new request can't be submitted for an object that already has one pending; creating an access policy also goes through approval and completion | source: Microsoft Learn, "Use access policies to require multi admin approval" (updated 2026-07-31), fetched and read | checked: 2026-11 -->
+<!-- fact: The requestor enters a business justification on the Save and Review surface and tracks it under Tenant administration, Multi Admin Approval, My requests; approvers use All requests or Tenant administration, Admin Tasks, add approver notes and approve or reject; after approval the original requestor must select Complete to apply the change; a request not processed within 3 days expires and must be resubmitted; status changes stay visible 30 days; a new request can't be submitted for an object that already has one pending; creating an access policy also goes through approval and completion | source: Microsoft Learn, "Use access policies to require multi admin approval", updated 2026-11-16, fetched and read | checked: 2026-12 -->
 </div>
 <div class="dw">
 <table class="ref-table">
@@ -138840,7 +138840,7 @@ members from it from time to time. Its members should be direct members, since n
 and each needs read permission for the kind of resource they approve. Automation is the other edge:
 an application calling Graph with its own credentials is held like a person, unless the policy
 excludes it, and an excluded app can change the protected resource with no approval at all.
-<!-- fact: An approver must be in the approver group assigned to the access policy and have the resource's Read permission; the approver group must be a security group (distribution lists, Microsoft 365 groups and mail-enabled security groups silently fail to resolve membership), must be directly assigned to an Intune RBAC role as a member group or its members are removed periodically, and members should be direct members because nesting may be unreliable; administrators need an Intune license unless Allow access to unlicensed admins is enabled, which is irreversible; requestors need the normal RBAC permission for the action; enterprise applications using app-auth tokens can be excluded per policy, up to 50, with additions and removals needing approval and recorded in the audit log, while delegated calls stay subject to MAA even for an excluded app; the Change Review Agent could add suggestions for Windows PowerShell script requests | source: Microsoft Learn, "Use access policies to require multi admin approval" (updated 2026-07-31), fetched and read | checked: 2026-11 -->
+<!-- fact: An approver must be in the approver group assigned to the access policy and have the resource's Read permission; the approver group must be a security group (distribution lists, Microsoft 365 groups and mail-enabled security groups silently fail to resolve membership), must be directly assigned to an Intune RBAC role as a member group or its members are removed periodically, and members should be direct members because nesting may be unreliable; administrators need an Intune license unless Allow access to unlicensed admins is enabled, which is irreversible; requestors need the normal RBAC permission for the action; enterprise applications using app-auth tokens can be excluded per policy, up to 50, with additions and removals needing approval and recorded in the audit log, while delegated calls stay subject to MAA even for an excluded app | source: Microsoft Learn, "Use access policies to require multi admin approval", updated 2026-11-16, fetched and read | checked: 2026-12 -->
 </div>
 <div class="dw">
 <table class="ref-table">
@@ -139134,7 +139134,7 @@ knowing any one of them deeply.
 <div class="dw">
 <table class="ref-table">
 <thead>
-<tr><th></th><th>Server Manager</th><th>RSAT</th><th><span class="volatile" data-checked="2026-11">Windows Admin Center</span></th></tr><!-- fact: Windows Admin Center is a browser-based management product for Windows Server infrastructure, for a single server or cluster, complementing RSAT and System Center; each non-preview version is supported until 30 days after the next is released | source: Microsoft Learn, "Windows Admin Center overview", fetched and read | checked: 2026-11 -->
+<tr><th></th><th>Server Manager</th><th>RSAT</th><th><span class="volatile" data-checked="2026-12">Windows Admin Center</span></th></tr><!-- fact: Windows Admin Center is a browser-based management product for Windows Server infrastructure, for a single server or cluster, complementing RSAT and System Center; each non-preview version is supported until 30 days after the next is released | source: Microsoft Learn, "Windows Admin Center overview", updated 2026-11-19, fetched and read | checked: 2026-12 -->
 </thead>
 <tbody>
 <tr>
@@ -139167,7 +139167,7 @@ knowing any one of them deeply.
 <div class="concept-desc verdict">
 <strong>The verdict:</strong> install RSAT on your admin workstation and use it for AD,
 DNS and Group Policy work — the snap-ins remain the most complete tools for those
-objects. Use <span class="volatile" data-checked="2026-11">Windows Admin Center</span> for everything fleet-shaped: patching status,
+objects. Use <span class="volatile" data-checked="2026-12">Windows Admin Center</span> for everything fleet-shaped: patching status,
 certificates, event logs, remote PowerShell, and anything on Server Core. Use Server
 Manager to install a role and then close it.
 </div>
@@ -148037,7 +148037,7 @@ of Microsoft-provided SMS and voice, which covers SSPR as well as sign-in: from 
 1 July 2027 for Global Administrators and external users, a tenant keeps them only through a telephony
 provider bought in Microsoft Security Store.</span>
 <!-- fact: the retirement of native SMS and voice applies across Microsoft Entra, including SSPR, and users can still use SMS and voice through a telephony provider available in Microsoft Security Store; it applies from February 1, 2027 to all users except Global Administrators and external users, whose date is July 1, 2027; the SSPR deep dive, updated 2026-12-08, still lists SMS and voice call among SSPR's methods | source: Microsoft Learn, "FAQ for Microsoft-provided SMS and voice retirement", updated 2026-12-09, and "Self-service password reset deep dive", fetched and read | checked: 2026-12 -->
-<!-- fact: SSPR checks that the user is enabled, has registered the number of methods the policy requires (one or two), and, where the password is managed on-premises (federated, pass-through or hash sync), that writeback is configured, otherwise the user is told to contact their administrator; users with an administrator role get the two-gate policy; methods are Authenticator notifications, hardware OATH tokens (preview), software OATH tokens, SMS, voice call and email OTP; Authenticator and OATH tokens count as a single method, and Authenticator can't be the only method when one is required; raising the requirement from one method to two leaves users with one registered unable to reset; registration can be required at sign-in, with reconfirmation after 0 to 730 days; Microsoft accounts invited as guests can't use SSPR | source: Microsoft Learn, "How it works: Microsoft Entra self-service password reset" (updated 2026-11-10), fetched and read | checked: 2026-11 -->
+<!-- fact: SSPR checks that the user is enabled, has registered the number of methods the policy requires (one or two), and, where the password is managed on-premises (federated, pass-through or hash sync), that writeback is configured, otherwise the user is told to contact their administrator; users with an administrator role get the two-gate policy; methods are Authenticator notifications, hardware OATH tokens (preview), software OATH tokens, SMS, voice call and email OTP; Authenticator and OATH tokens count as a single method, and Authenticator can't be the only method when one is required; raising the requirement from one method to two leaves users with one registered unable to reset; registration can be required at sign-in, with reconfirmation after 0 to 730 days; Microsoft accounts invited as guests can't use SSPR | source: Microsoft Learn, "How it works: Microsoft Entra self-service password reset", updated 2026-12-08, fetched and read | checked: 2026-12 -->
 </div>
 <div class="dw">
 <table class="ref-table">
@@ -148067,9 +148067,9 @@ When a user's password lives in Active Directory, a cloud reset is passed back t
 Sync or Cloud Sync, outbound over port 443 with no inbound firewall rule. Writeback is synchronous: the
 on-premises agent sets the password through Active Directory's own interface, so the domain's history,
 complexity, age and password filters are applied, and the user hears straight away if the password is
-refused. Writeback can be switched off <span class="volatile" data-checked="2026-11">in the Entra admin center</span> without touching Connect,
+refused. Writeback can be switched off <span class="volatile" data-checked="2026-12">in the Entra admin center</span> without touching Connect,
 and can be allowed to unlock an account without resetting it.
-<!-- fact: Password writeback is synchronous, enforcing on-premises history, complexity, age and password filters through the AD DS SetPassword API; it uses an Azure Service Bus relay, outbound on port 443, with no inbound firewall rules; the on-premises service account cannot reset passwords of users in protected groups; where Cloud Sync and Connect Sync coexist for one domain, Cloud Sync processes writeback; writeback can be disabled in the admin center without reconfiguring Connect; users can be allowed to unlock without resetting; SSPR performs the equivalent of an admin-initiated reset in AD DS, so a third-party password filter must apply to admin resets to be checked | source: Microsoft Learn, "How does self-service password reset writeback work in Microsoft Entra ID?" (updated 2026-11-11) and "How it works: Microsoft Entra self-service password reset" (updated 2026-11-10), fetched and read | checked: 2026-11 -->
+<!-- fact: Password writeback is synchronous, enforcing on-premises history, complexity, age and password filters through the AD DS SetPassword API; it uses an Azure Service Bus relay, outbound on port 443, with no inbound firewall rules; the on-premises service account cannot reset passwords of users in protected groups; where Cloud Sync and Connect Sync coexist for one domain, Cloud Sync processes writeback; writeback can be disabled in the admin center without reconfiguring Connect; users can be allowed to unlock without resetting; SSPR performs the equivalent of an admin-initiated reset in AD DS, so a third-party password filter must apply to admin resets to be checked | source: Microsoft Learn, "How does self-service password reset writeback work in Microsoft Entra ID?", updated 2026-11-11, and "How it works: Microsoft Entra self-service password reset", updated 2026-12-08, both fetched and read | checked: 2026-12 -->
 </div>
 <div class="dw">
 <table class="ref-table">
@@ -149364,15 +149364,15 @@ the defaults do.
 </table>
 <div class="concept-desc verdict">
 The expiration policy offers
-<span class="volatile" data-checked="2026-11">a preset lifetime or a custom value of at least
+<span class="volatile" data-checked="2026-12">a preset lifetime or a custom value of at least
 30 days</span>, and a group deleted at the end of it stays recoverable for
-<span class="volatile" data-checked="2026-11">30 days</span> before the site and mailbox
+<span class="volatile" data-checked="2026-12">30 days</span> before the site and mailbox
 go with it. Owners are emailed at 30, 15 and 1 day before expiry, but most teams never see one:
 any use, a channel visit, an upload, an email to the group, auto-renews the group about
 35 days ahead. <strong>So the policy deletes what nobody uses, which is the point, and the team
 at risk is a quiet one that still matters, such as an archive or a yearly project, whose owners
 have left and whose warnings go only to the fallback address in the policy.</strong>
-<!-- fact: Microsoft 365 group expiration: the lifetime is a preset value or a custom value of 30 days or more; owners are emailed 30 days, 15 days and 1 day before expiration; groups in use, an email to the group, an upload to SharePoint, a Teams channel visit or a Viva Engage post, renew automatically around 35 days before expiry with no notification; a group with no owner sends its notices to the policy's alternate address; an expired group is deleted one day after expiry and can be restored within 30 days, a period that isn't customizable | source: Microsoft Learn, "Configure the expiration policy for Microsoft 365 groups" and "Restore a deleted Microsoft 365 group" (updated 11 March 2026), fetched and read | checked: 2026-11 -->
+<!-- fact: Microsoft 365 group expiration: the lifetime is a preset value or a custom value of 30 days or more; owners are emailed 30 days, 15 days and 1 day before expiration; groups in use, an email to the group, an upload to SharePoint, a Teams channel visit or a Viva Engage post, renew automatically around 35 days before expiry with no notification; a group with no owner sends its notices to the policy's alternate address; an expired group is deleted one day after expiry and can be restored within 30 days, a period that isn't customizable | source: Microsoft Learn, "Configure the expiration policy for Microsoft 365 groups", updated 2025-01-15, and "Restore a deleted Microsoft 365 group", updated 2026-07-30, both fetched and read | checked: 2026-12 -->
 </div>
 </div>
 </div>
@@ -152374,7 +152374,7 @@ Almost every "that is not what I expected" moment with Groups comes from one of 
 <thead><tr><th>Symptom</th><th>Cause</th></tr></thead>
 <tbody>
 <tr><td>Deleting a team removed a SharePoint site nobody expected</td><td>The site belonged to the group; deletion cascades</td></tr>
-<!-- fact: Microsoft 365 group expiration: the lifetime is a preset value or a custom value of 30 days or more; owners are emailed 30 days, 15 days and 1 day before expiration; groups in use, an email to the group, an upload to SharePoint, a Teams channel visit or a Viva Engage post, renew automatically around 35 days before expiry with no notification; a group with no owner sends its notices to the policy's alternate address; an expired group is deleted one day after expiry and can be restored within 30 days, a period that isn't customizable | source: Microsoft Learn, "Configure the expiration policy for Microsoft 365 groups" and "Restore a deleted Microsoft 365 group" (updated 11 March 2026), fetched and read | checked: 2026-11 -->
+<!-- fact: Microsoft 365 group expiration: the lifetime is a preset value or a custom value of 30 days or more; owners are emailed 30 days, 15 days and 1 day before expiration; groups in use, an email to the group, an upload to SharePoint, a Teams channel visit or a Viva Engage post, renew automatically around 35 days before expiry with no notification; a group with no owner sends its notices to the policy's alternate address; an expired group is deleted one day after expiry and can be restored within 30 days, a period that isn't customizable | source: Microsoft Learn, "Configure the expiration policy for Microsoft 365 groups", updated 2025-01-15, and "Restore a deleted Microsoft 365 group", updated 2026-07-30, both fetched and read | checked: 2026-12 -->
 <tr><td>A deleted group came back</td><td>Soft delete: recoverable for 30 days, a window that can't be changed</td></tr>
 <tr><td>Renaming the team did not rename the site URL <span class="acro-exp">(Uniform Resource Locator)</span></td><td>The display name changes; the site address does not</td></tr>
 <tr><td>Owners left the company and nobody can manage the team</td><td>Ownerless groups are a governance gap — set an ownerless policy</td></tr>
@@ -153760,7 +153760,7 @@ class="c-cyan">incident</strong>, which carries the attack story, a graph of the
 mailboxes and apps involved, the evidence, and any automated investigations. A phish one user reported,
 the sign-in that followed and the inbox rule created after it can arrive as alerts from different
 products, and the incident is where they appear together.
-<!-- fact: The Defender portal's two kinds of signal are alerts and incidents, an incident being a container of related alerts that tells the story of an attack; alerts come from Defender for Endpoint, Office 365, Identity and Cloud Apps and from Sentinel when onboarded; incident cases are in preview as the recommended experience and the legacy incident experience remains available during the preview | source: Microsoft Learn, "Incidents and alerts in the Microsoft Defender portal" (updated 2026-09-23) and "Investigate incidents in the Microsoft Defender portal (legacy)" (updated 2026-11-04), fetched and read | checked: 2026-11 -->
+<!-- fact: The Defender portal's two kinds of signal are alerts and incidents, an incident being a container of related alerts that tells the story of an attack; alerts come from Defender for Endpoint, Office 365, Identity and Cloud Apps and from Sentinel when onboarded; incident cases are in preview as the recommended experience and the legacy incident experience remains available during the preview | source: Microsoft Learn, "Incidents and alerts in the Microsoft Defender portal", updated 2026-11-26, and "Investigate incidents in the Microsoft Defender portal (legacy)", updated 2026-11-04, both fetched and read | checked: 2026-12 -->
 </div>
 <div class="dw">
 <table class="ref-table">
