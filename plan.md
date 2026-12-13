@@ -73,7 +73,7 @@ the row needs was already running. Three are left, and all three want a stopwatc
 | Gates | **48**, and the same 48 in `make all` and in CI | `check_gates.py` |
 | Gate results | check · smoke **169** · search **59** · resilience **64** · axe 33/33 · mobile 16/16 · visual 2/2 · backup 3/3. The error-code lookup added one check to each of smoke, mobile and axe's two themes, the expand switch one to smoke, and the owner's 0x80070001 one more to smoke, and the codes the topics name one more. Visual is 0/2 in the container that ran the last session, and that is not a regression: its Playwright is 1.63.0, whose Chromium 153 draws the chip labels about 10% wider than the 1.56.0 CI pins (Chromium 141), and CI matched the same baselines 2/2 on 2026-10-11. `visual_test.mjs` names both versions now, and refuses `--update` under any Playwright but the pinned one | `make all` |
 | Cards ending on a table with no verdict | **10**, all deliberate lookup tables in `military` — two of the original twelve turned out to have a judgement their table was carrying silently | `lint_content.py` |
-| Session records | **37** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
+| Session records | **38** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
 
 **`make all` is the contract — and it held a claim it could not keep.** *If it passes, CI
 passes* was written when `check_gates.py` was added, because the workflow had been red on
@@ -5051,6 +5051,52 @@ anchor cites April 30 and its footer says May 1, a date before the November chec
 from the footer then. The 83 titles the search did not match and the 48 cards with no Learn source wait behind them. The
 next wave takes the 27.
 
+## 222. What shipped — the two-hundred-and-seventeenth wave, the last 27 pages with newer footers, and where their dates came from
+
+Recorded below as *Session — the two-hundred-and-seventeenth wave, 27 pages that hold and the metadata date their
+anchors cited*. No topic was corrected and none was added: every claim beside the 27 pages still holds, and 30 anchors
+now cite their pages' current headings and footer dates. §221's queue named the 27, the rest of §220's 38 pages whose
+footer is newer than the date their anchor cites, with footers from 2021 to October 2026. Each was read against every
+claim beside it, from the copy §220's wave fetched on December 12, and one more page was fetched for the second source
+of an anchor that cites two.
+
+**Where the dates came from.** Every Learn page carries two dates: the `ms.date` in its metadata, which its authors set
+when they review it, and the *Last updated on* footer, which moves whenever the page is published. The site's rule is to
+cite the footer. Of the 82 anchors §220 compared, 73 cite exactly their page's `ms.date`; the nine that don't are
+December pages whose `ms.date` moved with the change §220's wave read. So all 38 pages with newer footers were pages
+whose anchors cite the metadata date, and a newer footer said only that the page had been published again, changed or
+not: two of the 38 carried a change the site had to follow, §221's Direct Routing and Front Door corrections, and this
+wave's 27 carried none. *Automate threat response in Microsoft Sentinel with automation rules*, fetched here, shows the
+gap at its widest: `ms.date` October 16, 2024, footer May 11, 2026.
+
+| Pages | Anchors | What changed |
+|---|---|---|
+| 23 pages whose heading is the title the site cites | 24 | The footer date and a December check |
+| *Microsoft Sentinel out-of-the-box content overview*, cited as *Microsoft Sentinel Content and Solutions Overview* | 2 | The new heading, the footer date, and the notice's second page dated too |
+| *Manage and use different device management features on Windows Holographic and HoloLens devices with Intune*, cited as *Use Windows Holographic devices with Microsoft Intune* | 1 | The new heading and the footer date |
+| *Manage servers in Windows Admin Center*, cited as *Manage Servers with Windows Admin Center* | 1 | The new heading and the footer date |
+| *MDM registration error values*, cited as *MDM registration error values (MDMRegistration.h)* | 2 | The footer date only |
+
+The MDM page keeps the title the site cites, its HTML title with the header file in it, because the error-code lookup
+names it that way, as it names every Win32 reference page, *System Error Codes (0-499) (WinError.h)* among them. Twelve
+spans whose claims rest only on these pages were read on them and dated December: the emergency dial string without a
+plus, Machine Configuration's Linux upgrade from November 2026, Fabric's interval-based schedules and the warehouse's
+bulk copy API in preview, the P SKUs' retirement, warehouse source control in preview, Permissions Management's
+deprecation, the 2026-06-06 text translation API, the inbound NAT pools' dates, Sentinel's move to the Defender portal,
+resource governor in SQL Server 2025's Standard edition, and BitLocker's key rotation under *Devices, All devices*. The
+spans on the same cards that rest on other pages, such as Shared Calling's excluded countries and SIP Gateway's DoD
+status, keep their November dates.
+
+**What the census caught.** Nothing moved, and no query was added: the wave changed anchors, which are comments, and
+`data-checked` attributes, neither of which the search reads. The census stays at 2,463 of 2,485.
+
+**The queue.** The wave cost the page 54 bytes and 3,077 are left. The finding changes what a footer comparison means.
+Most of the site's other Learn anchors probably cite `ms.date` as these did, and against those a newer footer flags
+every page published since its review, changed or not. The 55 anchors these three waves re-dated now cite footers, so
+for them a newer footer will mean the page was published after the check. The other anchors take their footers as they
+are next read, and until then a comparison has to check `ms.date` first. The 83 titles the search did not match and the
+48 cards with no Learn source still wait.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -7057,5 +7103,34 @@ lines.
 ```
 2 commits · 2 topics corrected, 0 added · 5 spans and 11 anchors dated to their pages · 11 pages read again
 census 2,463 of 2,485, 0 unexplained · 3 queries, 1 of 3 -> 3 of 3 · page: 236 bytes, 3,131 left, ~1 topic
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the two-hundred-and-seventeenth wave, 27 pages that hold and the metadata date their anchors cited
+
+§221's queue. *Content ideas* §222 is the table.
+
+### Read first
+
+The 27 Learn pages left from §220's 38, each against every claim its anchors make: Teams' custom meeting templates,
+emergency calling policies, emergency call routing policies, SIP Gateway's configuration and Shared Calling's plan;
+Machine Configuration, Defender for Cloud's CSPM and CIEM pages, Fabric's pipeline triggers, warehouse ingestion,
+licenses and warehouse development, SQL Server's resource governor, Azure Translator, the load balancer's inbound NAT
+rules and SKUs, virtual hub routing, extended network for Azure, Sentinel's content overview and roles, Intune's
+Holographic and BitLocker pages, Global Secure Access's traffic forwarding profiles, Windows Admin Center's server
+tools, logman and logman create counter, and the MDM registration error values. *Automate threat response in Microsoft
+Sentinel with automation rules* was fetched for the second source of the Sentinel portal anchor.
+
+### What the gates found
+
+No query was added and the census did not move, 2,463 of 2,485, because the wave changed only anchors and `data-checked`
+attributes. The plan-numbers gate found nothing to update: no span or anchor was added or removed, so the dated claims
+stay at 250 spans and 2,055 anchors, 2,305 in all. The social card did not change. The page grew by 54 bytes, all of it
+the Holographic page's longer heading once the Sentinel and Windows Admin Center headings cancel out, and 3,077 are
+left. The *Content ideas* row of the contents table points to §185 to §222 now. plan.md is 7,136 lines.
+
+```
+2 commits · 0 topics corrected, 0 added · 12 spans and 30 anchors dated to their pages · 28 pages read again
+census 2,463 of 2,485, 0 unexplained · 0 queries · page: 54 bytes, 3,077 left, ~1 topic
 48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
