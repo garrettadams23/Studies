@@ -73,7 +73,7 @@ the row needs was already running. Three are left, and all three want a stopwatc
 | Gates | **48**, and the same 48 in `make all` and in CI | `check_gates.py` |
 | Gate results | check · smoke **169** · search **59** · resilience **64** · axe 33/33 · mobile 16/16 · visual 2/2 · backup 3/3. The error-code lookup added one check to each of smoke, mobile and axe's two themes, the expand switch one to smoke, and the owner's 0x80070001 one more to smoke, and the codes the topics name one more. Visual is 0/2 in the container that ran the last session, and that is not a regression: its Playwright is 1.63.0, whose Chromium 153 draws the chip labels about 10% wider than the 1.56.0 CI pins (Chromium 141), and CI matched the same baselines 2/2 on 2026-10-11. `visual_test.mjs` names both versions now, and refuses `--update` under any Playwright but the pinned one | `make all` |
 | Cards ending on a table with no verdict | **10**, all deliberate lookup tables in `military` — two of the original twelve turned out to have a judgement their table was carrying silently | `lint_content.py` |
-| Session records | **39** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
+| Session records | **40** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
 
 **`make all` is the contract — and it held a claim it could not keep.** *If it passes, CI
 passes* was written when `check_gates.py` was added, because the workflow had been red on
@@ -5147,6 +5147,57 @@ attributes, neither of which the search reads. The census stays at 2,463 of 2,48
 **The queue.** The wave cost the page 11 bytes, the billing page's longer heading, and 3,066 are left. The 42 pages
 published again since their anchors' dates come next, then the 48 cards with no Learn source.
 
+## 224. What shipped — the two-hundred-and-nineteenth wave, the 42 pages published again since their anchors' dates, all holding
+
+Recorded below as *Session — the two-hundred-and-nineteenth wave, 42 republished pages that hold*. No topic was
+corrected and none was added: every claim beside the 42 pages still holds, their 50 anchors now cite the pages' footer
+dates with a December check, and the 17 spans whose claims rest only on them are dated December. §223's queue named the
+42: of the 83 titles matched there, the pages published again since the date their anchors cite, with their `ms.date`
+still on that date. The cited dates run from July 2020 to November 2026 and the footers from November 2024 to December
+2026. *Use Azure Network Adapter to connect a server to an Azure Virtual Network* has the widest gap, `ms.date` July 14,
+2020 and footer November 1, 2024.
+
+**How they were read.** From the copies §223's wave fetched on December 13, in three passes. Each anchor's fact was
+split at its semicolons into 193 clauses, and the content words of each were looked for on its page; the 11 clauses with
+fewer than 85 percent of their words there were read in full. The names and numbers each anchor uses were looked for the
+same way, and the eight anchors missing one were read. And every clause that gives a preview, an availability, a
+retirement or a date, in 16 anchors, was read beside the lines of its page that give the same. Every miss was wording: a
+hyphen, an acronym the page spells out, as with the cloud security benchmark, or another phrase for the same limit, as
+with Front Door's cache expiration, which the page says *can't be greater than 366 days* where the anchor says *can't
+exceed*. Each of the 17 spans was read on its page.
+
+| The site's page | Learn pages | Anchors | Spans dated December |
+|---|---|---|---|
+| `cloud.html` | 29 | 30 | 10 |
+| `endpoint.html` | 5 | 7 | 2 |
+| `m365.html` | 4 | 9 | 3 |
+| `sec.html` | 4 | 4 | 2 |
+
+**Three that needed more than the saved text.** The tool that saves a page's text leaves out whatever the page hides
+behind a tab, so the Redis retirement FAQ's section on the Enterprise tiers, which gives their retirement on March 31,
+2027, was read in the page's HTML. The address of the Zero Trust Rapid Modernization Plan was fetched again and still
+opens *Technologies*, the Security Adoption Framework's page, as the site says. FSLogix's prerequisites page still calls
+the Kerberos change in the April 2026 Windows Server update upcoming; the site ties the change to that update and says
+the storage moves first, which still holds.
+
+**The spans that keep November.** Fourteen spans on the same cards rest at least partly on pages this wave did not read,
+and keep their November dates: the deployment plan's preview, which the workflow page does not state; Azure LLM Speech,
+which neither the batch transcription page nor the speech to text page names; serverless billing's start, Voice Live's
+models, Git integration's permission change in February 2027, Runtime 2.0, and the knowledge sources for remote
+SharePoint and MCP servers; the point-to-site extension and VPN client dates; Zebra's over-the-air path and Direct
+Stream's RDP labels; the SBC's media ports; and SC-100's skills date, MCSB v2 and Exposure Management's clouds.
+
+**What the census caught.** Nothing moved, and no query was added: the wave changed anchors and `data-checked`
+attributes, neither of which the search reads. The census stays at 2,463 of 2,485.
+
+**The queue.** The wave cost the page nothing, since every date it changed kept its length, and 3,066 bytes are left. It
+closes what §220's anchor pattern could see: all 174 titles it found on the 133 cards have their pages, the pages
+published since their anchors' dates have been read, and the rest have not been published since. 139 of the site's 250
+spans and 1,161 of its 2,055 anchors now carry a December check. The 48 cards §220 counted as citing no Learn page come
+next, and most of them do cite Learn: 33 name its pages in older anchor forms the pattern missed, with the date in
+parentheses or in words, or with no date or no title at all. Ten cite other sources, from MongoDB's limits to the PCI
+Security Standards Council's library, and five carry no anchor beside their spans, each of them a portal's name.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -7210,5 +7261,33 @@ table points to §185 to §223 now. plan.md is 7,214 lines.
 ```
 2 commits · 0 topics corrected, 0 added · 4 spans and 9 anchors dated to their pages · 83 titles matched · 8 pages read again
 census 2,463 of 2,485, 0 unexplained · 0 queries · page: 11 bytes, 3,066 left, ~1 topic
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the two-hundred-and-nineteenth wave, 42 republished pages that hold
+
+§223's queue. *Content ideas* §224 is the table.
+
+### Read first
+
+The 42 Learn pages of §223's 83 that were published again after the date their anchors cite, with their `ms.date`
+unchanged, each against every claim its anchors make, 50 anchors in all: 29 pages behind `cloud.html`, from Foundry's
+deployment types to Fabric's time travel; five behind `endpoint.html`, among them Intune's troubleshooting dashboard and
+FSLogix's prerequisites; four behind `m365.html`, dynamic emergency calling, SIP Gateway, the Survivable Branch
+Appliance and Cloud Voicemail policies; and four behind `sec.html`, Defender for IoT, the Security Adoption Framework's
+*Technologies*, the cloud security benchmark's introduction and critical asset management. The Redis retirement FAQ was
+read in its HTML as well, and the RaMP address was fetched again.
+
+### What the gates found
+
+No query was added and the census did not move, 2,463 of 2,485, because the wave changed only anchors and `data-checked`
+attributes. The plan-numbers gate found nothing to update: no span or anchor was added or removed, so the dated claims
+stay at 250 spans and 2,055 anchors, 2,305 in all. The social card did not change. The page did not grow, every date the
+wave changed keeping its length, and 3,066 bytes are left. The *Content ideas* row of the contents table points to §185
+to §224 now. plan.md is 7,293 lines.
+
+```
+2 commits · 0 topics corrected, 0 added · 17 spans and 50 anchors dated to their pages · 42 pages read again
+census 2,463 of 2,485, 0 unexplained · 0 queries · page: 0 bytes, 3,066 left, ~1 topic
 48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
