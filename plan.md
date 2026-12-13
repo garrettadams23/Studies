@@ -73,7 +73,7 @@ the row needs was already running. Three are left, and all three want a stopwatc
 | Gates | **48**, and the same 48 in `make all` and in CI | `check_gates.py` |
 | Gate results | check · smoke **169** · search **59** · resilience **64** · axe 33/33 · mobile 16/16 · visual 2/2 · backup 3/3. The error-code lookup added one check to each of smoke, mobile and axe's two themes, the expand switch one to smoke, and the owner's 0x80070001 one more to smoke, and the codes the topics name one more. Visual is 0/2 in the container that ran the last session, and that is not a regression: its Playwright is 1.63.0, whose Chromium 153 draws the chip labels about 10% wider than the 1.56.0 CI pins (Chromium 141), and CI matched the same baselines 2/2 on 2026-10-11. `visual_test.mjs` names both versions now, and refuses `--update` under any Playwright but the pinned one | `make all` |
 | Cards ending on a table with no verdict | **10**, all deliberate lookup tables in `military` — two of the original twelve turned out to have a judgement their table was carrying silently | `lint_content.py` |
-| Session records | **38** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
+| Session records | **39** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
 
 **`make all` is the contract — and it held a claim it could not keep.** *If it passes, CI
 passes* was written when `check_gates.py` was added, because the workflow had been red on
@@ -5097,6 +5097,56 @@ for them a newer footer will mean the page was published after the check. The ot
 are next read, and until then a comparison has to check `ms.date` first. The 83 titles the search did not match and the
 48 cards with no Learn source still wait.
 
+## 223. What shipped — the two-hundred-and-eighteenth wave, the 83 titles matched by their headings, and the seven pages whose metadata date moved
+
+Recorded below as *Session — the two-hundred-and-eighteenth wave, 83 titles matched and seven changed pages that hold*.
+No topic was corrected and none was added: §220's 83 unmatched titles now each have their page, the seven of those pages
+whose metadata date moved after their anchors were written still hold, and nine anchors and four spans are dated to
+them.
+
+**How the 83 were matched.** §220 searched Learn for each title in quotes and kept a result only when the result's own
+title matched, and most of the 83 failed because the site cites a page's heading, which the search does not return. This
+wave matched by the heading itself: a page counted only when its H1 was the cited title. 31 came from searching Learn
+without quotes and fetching the first few results in turn. 49 came from fetching the address the page would have, which
+Learn redirects when a page moves; *Use the Troubleshooting Dashboard to Help Users at Your Company* answered at
+Intune's old address. Three needed more. *Configure an Always On VPN device tunnel* is Azure VPN Gateway's page, not the
+Windows Server page at the guessed address, whose heading is *Configure VPN device tunnels in Windows client*. *Manage
+emergency calling* was found through the links on the Teams emergency pages. *Usage-Based Billing and Cost Management
+for Copilot Credits* is the HTML title of a page headed *Understand usage-based billing and cost management for Copilot
+Credits*, found through the setup page's links; the anchor now cites the heading.
+
+**What the dates said.** The 83 bear out §222's finding. For 76 of them the anchors cite exactly the page's `ms.date`,
+and for the other seven a date that `ms.date` has since passed; where the footer and `ms.date` differ, no anchor cites
+the footer. 34 of the 83 pages have not been published since the date their anchors cite, so they wait for nothing. 49
+have a newer footer: the seven whose `ms.date` moved, read here, and 42 published again with their `ms.date` unchanged,
+which the next wave reads.
+
+| Page | Metadata date cited and now | What the page covers beyond the site's claims | The site's claims |
+|---|---|---|---|
+| *Overview of the Managed Instance link* | November 20, December 7 | Link modes and their editions, engine versions for each direction | Hold |
+| *Role-based access control for Microsoft Foundry* | November 18, December 6 | Foundry Owner, the Azure portal's scope for Foundry Agent Consumer | Hold |
+| *What is Mirroring in Fabric?* | August 28, November 19 | The source list | Hold |
+| *Azure Content Understanding in Foundry Tools service quotas and limits* | September 11, December 3 | A fourth nested field type, the fixed table | Hold |
+| *Connect to Foundry IQ (Azure AI Search) using roles* | November 25, December 4 | Caller permissions for custom skills from API version 2026-10-01 | Hold |
+| *Document-level access control in Foundry IQ (Azure AI Search)* | November 23, December 8 | Push ingestion generally available, OneLake permissions in preview, enforcement from March 8, 2027 | Hold |
+| *Understand usage-based billing and cost management for Copilot Credits* | October 30, December 10 | The list of services, reader roles, the Cost Management API | Hold |
+
+**Where the claims stand.** Each page was read against every claim beside it, and each claim holds. The nearest to a
+correction is the Managed Instance link: the page says that two-way replication, failback included, needs matching
+engine versions, set on the managed instance by its update policy, so a managed instance on the SQL Server 2022 policy
+replicates to SQL Server 2025 one way only. The site's *From SQL Server 2022 it is disaster recovery in both directions*
+is still what the page says of SQL Server 2022 and 2025, and the condition is left for a wave with bytes to spend. *What
+is Dataflow Gen2?* was read again because its claim shares a span with mirroring's; its footer has not moved and the
+claim holds. Four spans whose claims rest only on these pages are dated December: the link's replication in each
+direction, Foundry's role rename, Dataflow Gen2's CI/CD default with BigQuery mirroring, and the source permissions that
+are generally available.
+
+**What the census caught.** Nothing moved, and no query was added: the wave changed anchors and `data-checked`
+attributes, neither of which the search reads. The census stays at 2,463 of 2,485.
+
+**The queue.** The wave cost the page 11 bytes, the billing page's longer heading, and 3,066 are left. The 42 pages
+published again since their anchors' dates come next, then the 48 cards with no Learn source.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -7132,5 +7182,33 @@ left. The *Content ideas* row of the contents table points to §185 to §222 now
 ```
 2 commits · 0 topics corrected, 0 added · 12 spans and 30 anchors dated to their pages · 28 pages read again
 census 2,463 of 2,485, 0 unexplained · 0 queries · page: 54 bytes, 3,077 left, ~1 topic
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the two-hundred-and-eighteenth wave, 83 titles matched and seven changed pages that hold
+
+§222's queue. *Content ideas* §223 is the table.
+
+### Read first
+
+The 83 Learn titles §220's search left unmatched, each matched to its page by the page's own heading: 31 through Learn's
+search without quotes, 49 at the address the page would have, and three by hand, Azure VPN Gateway's device tunnel page,
+Teams' *Manage emergency calling* and the Copilot Credits billing overview. Then the seven of them whose metadata date
+moved after their anchors were written, each against every claim its anchors make: the Managed Instance link's overview,
+Foundry's role-based access control, Fabric's mirroring overview, Content Understanding's quotas and limits, the search
+service's roles and document-level access control, and the usage-based billing overview. *What is Dataflow Gen2?* was
+read again for the span it shares with mirroring.
+
+### What the gates found
+
+No query was added and the census did not move, 2,463 of 2,485, because the wave changed only anchors and `data-checked`
+attributes. The plan-numbers gate found nothing to update: no span or anchor was added or removed, so the dated claims
+stay at 250 spans and 2,055 anchors, 2,305 in all. The social card did not change. The page grew by 11 bytes, the
+billing page's heading being longer than its HTML title, and 3,066 are left. The *Content ideas* row of the contents
+table points to §185 to §223 now. plan.md is 7,214 lines.
+
+```
+2 commits · 0 topics corrected, 0 added · 4 spans and 9 anchors dated to their pages · 83 titles matched · 8 pages read again
+census 2,463 of 2,485, 0 unexplained · 0 queries · page: 11 bytes, 3,066 left, ~1 topic
 48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
