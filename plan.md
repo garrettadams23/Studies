@@ -73,7 +73,7 @@ the row needs was already running. Three are left, and all three want a stopwatc
 | Gates | **48**, and the same 48 in `make all` and in CI | `check_gates.py` |
 | Gate results | check · smoke **169** · search **59** · resilience **64** · axe 33/33 · mobile 16/16 · visual 2/2 · backup 3/3. The error-code lookup added one check to each of smoke, mobile and axe's two themes, the expand switch one to smoke, and the owner's 0x80070001 one more to smoke, and the codes the topics name one more. Visual is 0/2 in the container that ran the last session, and that is not a regression: its Playwright is 1.63.0, whose Chromium 153 draws the chip labels about 10% wider than the 1.56.0 CI pins (Chromium 141), and CI matched the same baselines 2/2 on 2026-10-11. `visual_test.mjs` names both versions now, and refuses `--update` under any Playwright but the pinned one | `make all` |
 | Cards ending on a table with no verdict | **10**, all deliberate lookup tables in `military` — two of the original twelve turned out to have a judgement their table was carrying silently | `lint_content.py` |
-| Session records | **36** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
+| Session records | **37** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
 
 **`make all` is the contract — and it held a claim it could not keep.** *If it passes, CI
 passes* was written when `check_gates.py` was added, because the workflow had been red on
@@ -4990,6 +4990,67 @@ Gateway V1 retirement and migration to V2*; they need matching by address. And 4
 all, so their pages, at CompTIA, NIST and the vendors, need another way to find what changed. The next wave takes the
 38.
 
+## 221. What shipped — the two-hundred-and-sixteenth wave, the ten pages Learn changed in November, read again
+
+Recorded below as *Session — the two-hundred-and-sixteenth wave, ten November pages and two claims made exact*. Two
+topics were corrected in place, nine anchors whose claims still hold were dated to their pages' current versions, and no
+topic was added. §220's queue left 38 pages whose footer is newer than the date their anchor cites but not later than
+November. This wave reads the ten of them that Learn updated in November 2026, the month every one of their anchors was
+checked, because a page that changed after its check would show there first; and one more, *How requests get matched to
+a route configuration*, which sits on the same card as two of them. The pages were the copies §220's wave fetched on
+December 12 for their footers.
+
+| Page | Updated | Cited | What the site does now |
+|---|---|---|---|
+| *Overview of Microsoft 365 Backup* | November 21 | November 20 | Holds, and its span on the admin center with it |
+| *Set up Cloud Voicemail* | November 18 | March 15 | Holds, and its span on voicemail triage with it |
+| *Azure Front Door (classic) retirement FAQ* | November 17 | May 4 | Corrected: the span gives the two cutoff dates apart |
+| *Built-in evaluators reference* | November 17 | September 9 | Holds, and its preview span with it |
+| *Monitor agents with the Agent Monitoring Dashboard* | November 17 | November 11 | Holds |
+| *What is Azure Managed Redis?* | November 17 | November 9 | Holds |
+| *Plan Direct Routing* | November 12 | September 10 | Corrected: the signaling ranges gain the IPv6 one |
+| *Managing AI experiences enabled by usage-based billing* | November 11 | October 30 | Holds, and its span on the admin center path with it |
+| *Secure your origin with Private Link in Azure Front Door Premium* | November 11 | September 24, 2025 | Holds |
+| *What is Azure Speech?* | November 2 | October 2 | Holds |
+| *How requests get matched to a route configuration* | May 1 | April 30 | Holds |
+
+**The two corrections.** *Teams Direct Routing* said the SBC's firewall should admit *Microsoft's whole Teams signaling
+ranges, 52.112.0.0/14 and 52.120.0.0/14*. *Plan Direct Routing* now gives IPv6 names for the three connection points,
+sip.ipv6.pstnhub.microsoft.com and its secondary and tertiary counterparts, and says they resolve to 2603:1063:400::/40,
+so a firewall built from the sentence would admit only the IPv4 part of what it calls the whole. The sentence now names
+the IPv6 range, and its anchor says where the range comes from. *Azure Application Gateway &amp; Front Door* said Front
+Door (classic) *has accepted no new profiles or domains since 15 August 2025*. That date is the comparison page's note,
+which says both stopped then. The same page's own retirement table gives 31 March 2025 as the cutoff for creating new
+Front Door (classic) resources, and the retirement FAQ says none can be created starting 1 April 2025. The span now
+gives the two dates apart, no new profiles since 1 April 2025 and no new domains since 15 August 2025, and the FAQ's
+anchor carries the April date.
+
+**The nine that hold.** Each was read against every claim its anchor makes, and each anchor now cites the page's current
+date and says it was checked in December. Four spans were read on the same pages and are dated December with them: the
+Backup card's *Microsoft 365 admin center*, the voicemail card's sentence on triage, the evaluators card's list of what
+is in preview, and the billing card's *Copilot ▸ Cost Management*. The Speech card's span was left at November: its
+batch timings and MAI-Transcribe-2 come from pages this wave did not read. Five pages now say more than the site does,
+and none of it was added, for the page budget's sake: Backup's scale limits, a million items and a hundred policies per
+workload; triage of shared voicemail, which needs usage-based billing and no Copilot license; four agent evaluators in
+preview that the site does not name, Customer Satisfaction and three that combine several evaluators into one, with
+audio and rubric evaluators beside them; a spending policy's minimum of 2,000 credits per user per month, and model
+templates for Cowork; and Speech's MAI-Transcribe APIs and MAI-Voice models.
+
+**What the census caught.** Three queries were added before the edits and opened at **1 of 3**: *direct routing ipv6*
+and *teams sbc ipv6 range* found eleven cards and three, none of them the Direct Routing topic, and *front door classic
+new profiles*, added to guard the Front Door topic through its correction, already found it among two. All three close
+answered, 2,463 of 2,485 in all. *direct routing ipv6* relaxes to *routing* and *ipv6* and now finds the Direct Routing
+topic among twelve, and *teams sbc ipv6 range* relaxes to *sbc* and *ipv6* and finds it among four. No other query
+moved: the corrections add *IPv6*, *2603:1063:400::/40* and *1 April 2025*, and no older query reaches a card through
+them. The build expanded IPv6 at its first use in the card, as it does every acronym, so the README's element count
+moved by one, to 175,897.
+
+**The queue.** The wave cost the page 236 bytes and 3,131 are left. Of §220's 38 pages, 27 remain, each with a footer
+between 2021 and October 2026 that is newer than the date its anchor cites; route matching, read here, suggests why: its
+anchor cites April 30 and its footer says May 1, a date before the November check, so the anchor's date was not read
+from the footer then. The 83 titles the search did not match and the 48 cards with no Learn source wait behind them. The
+next wave takes the 27.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -6968,5 +7029,33 @@ contents table points to §185 to §220 now. plan.md is 6,972 lines.
 ```
 2 commits · 4 topics corrected, 0 added · 4 spans and 14 anchors dated to December pages · 12 pages read again
 census 2,460 of 2,482, 0 unexplained · 4 queries, 1 of 4 -> 4 of 4 · page: 707 bytes, 3,367 left, ~1 topic
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the two-hundred-and-sixteenth wave, ten November pages and two claims made exact
+
+§220's queue. *Content ideas* §221 is the table.
+
+### Read first
+
+The ten Learn pages that §220's footer comparison found updated in November 2026, after the dates their anchors cite:
+Microsoft 365 Backup's overview, Cloud Voicemail's setup, Front Door (classic)'s retirement FAQ, Foundry's built-in
+evaluators reference and Agent Monitoring Dashboard, Azure Managed Redis's overview, Plan Direct Routing, the page on
+managing usage-based billing, Front Door's Private Link page and Azure Speech's overview; and Front Door's route
+matching page, on the same card. Front Door's comparison with Azure CDN was read again for the retirement table behind
+the classic span. Each was read against every claim beside it.
+
+### What the gates found
+
+The census added three queries before the edits, opened at 1 of 3 and closed at 3 of 3, 2,463 of 2,485 in all, and no
+older query moved. The plan-numbers gate found the README's element count one short, because the build expanded the new
+IPv6 at its first use in the card, and the count was updated to 175,897; no span or anchor was added or removed, so the
+dated claims stay at 250 spans and 2,055 anchors, 2,305 in all. The social card did not change. The page grew by 236
+bytes, and 3,131 are left. The *Content ideas* row of the contents table points to §185 to §221 now. plan.md is 7,061
+lines.
+
+```
+2 commits · 2 topics corrected, 0 added · 5 spans and 11 anchors dated to their pages · 11 pages read again
+census 2,463 of 2,485, 0 unexplained · 3 queries, 1 of 3 -> 3 of 3 · page: 236 bytes, 3,131 left, ~1 topic
 48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
