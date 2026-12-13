@@ -73,7 +73,7 @@ the row needs was already running. Three are left, and all three want a stopwatc
 | Gates | **48**, and the same 48 in `make all` and in CI | `check_gates.py` |
 | Gate results | check · smoke **169** · search **59** · resilience **64** · axe 33/33 · mobile 16/16 · visual 2/2 · backup 3/3. The error-code lookup added one check to each of smoke, mobile and axe's two themes, the expand switch one to smoke, and the owner's 0x80070001 one more to smoke, and the codes the topics name one more. Visual is 0/2 in the container that ran the last session, and that is not a regression: its Playwright is 1.63.0, whose Chromium 153 draws the chip labels about 10% wider than the 1.56.0 CI pins (Chromium 141), and CI matched the same baselines 2/2 on 2026-10-11. `visual_test.mjs` names both versions now, and refuses `--update` under any Playwright but the pinned one | `make all` |
 | Cards ending on a table with no verdict | **10**, all deliberate lookup tables in `military` — two of the original twelve turned out to have a judgement their table was carrying silently | `lint_content.py` |
-| Session records | **41** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
+| Session records | **42** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
 
 **`make all` is the contract — and it held a claim it could not keep.** *If it passes, CI
 passes* was written when `check_gates.py` was added, because the workflow had been red on
@@ -5272,6 +5272,62 @@ for every other anchor that cites a page these waves found published again, in a
 the three service descriptions behind the two cards on holds; then the ten cards with other sources, and the five
 whose spans have no anchor.
 
+## 226. What shipped — the two-hundred-and-twenty-first wave, the Intune agents Microsoft's overviews no longer list, and two cards whose pages were published again
+
+Recorded below as *Session — the two-hundred-and-twenty-first wave, one agent left on the overviews and two older
+dates*. Two topics were corrected in place, *Security Copilot in Intune* and *Sensitivity Labels & DLP*, and none was
+added. §225's queue named the work: the card on Intune's agents, whose claim about *Microsoft Copilot in Intune* no
+longer holds, and every other anchor that cites a page these waves found published again.
+
+**How the anchors were found.** Of the 882 anchors still checked in November, 13 quote a title that an anchor checked in
+December also quotes. Eleven give the same date as the December anchor, so their pages have not changed since. Two give
+an older date: *Automate threat response in Microsoft Sentinel with automation rules*, dated October 16, 2024, its
+`ms.date`, where the page's footer is May 11, 2026, and *Microsoft Purview DLP for Microsoft 365 Copilot and Cowork*,
+dated November 9, 2026, where the page was published again on December 9. The agents card names its sources in prose,
+*both overviews*, so no title could find it; the reading in §225 did. Earlier waves recorded footers for 64 of the
+titles these anchors quote, and none of those pages was published after the date its anchor gives, or, where the anchor
+gives none, after September.
+
+**The agents card.** It said that Microsoft's overview of Copilot in Intune, *last updated in May*, still listed all
+four agents. The overview published on November 16 lists only the Vulnerability Remediation Agent, and so does *Security
+Copilot agents in Intune overview*, published on December 1, whose anchor gave April 1. The card now says the remaining
+agent is the only one the two overviews list. It had also said Microsoft's *own pages now retire* the other three, and
+their pages can no longer be found: Learn's search returns none of them, and the addresses beside the remaining agent's,
+under `intune/copilot/agents/`, open the overview. So the card says Microsoft retired three of them in 2026, and the
+anchor that gives their retirement dates keeps its November check, since its pages can't be read again. *Vulnerability
+Remediation Agent in Microsoft Intune* has not changed since May 28 and still calls the agent a public preview. The
+MD-102 study guide, headed *Study guide for Exam MD-102: Managing and Securing Microsoft 365 Endpoints by using Intune*,
+still lists the three agent skills in its skills measured as of October 27, 2026, so the card's last sentence holds.
+
+**The DLP card.** It listed four controls for the Microsoft Copilot, Copilot Chat and Cowork location and called one of
+them a preview, keeping external email out of Copilot's grounding. The page also calls a second one a preview: refusing
+to answer a prompt that holds a sensitive information type. The version the anchor cited already said so. The card now
+names both as previews. Its anchor, and the December anchor on another card that cites the same page, quoted the page's
+title bar; both now quote its heading, *Learn about using Microsoft Purview Data Loss Prevention to protect interactions
+with Microsoft 365 Copilot, Copilot Chat, and Cowork*.
+
+**The Sentinel card.** Its anchor gave the page's `ms.date`; the footer says the page was published again on May 11,
+2026, the version §221's wave read for the card beside it. Every claim this card makes, from the three triggers to
+calling a playbook, holds on that version, and the anchor now gives its footer.
+
+| Card | Its anchor's date, and the page's footer | What changed |
+|---|---|---|
+| *Of the Four Intune Agents Microsoft Documented, Three Retired in 2026* | May 28 and April 1; November 16 and December 1 | Its text and anchor |
+| *DLP Can Stop Copilot From Reading a Prompt, a Labeled File or the Web, and DSPM Shows Where to Start* | November 9; December 9 | Its text and anchor |
+| *Automation Rules Triage Incidents Without a Playbook, and Call One When They Must* | October 16, 2024; May 11, 2026 | Its anchor's date |
+
+**What the census caught.** Nothing moved, and no query was added: the census stays at 2,463 of 2,485, with the two
+cards' new text in the index.
+
+**The queue.** The wave cost the page 273 bytes, nearly all of it in anchors, two of which now quote the DLP page's long
+heading, and 2,812 are left. 148 of the site's 250 spans and 1,176 of its 2,055 anchors now carry a December check; none
+of the three cards has a span. The 879 anchors still checked in November are the larger part of what no queue since §220
+has reached. 607 of them cite Learn, quoting 568 distinct titles, though 26 quote none; 272 cite other sources. Earlier
+waves have footers for 64 of the 568 titles, and this one looked up four more, the agents' pages; matching the other 500
+to their pages by heading, as §223 did for 83, and reading those published since their anchors' dates, comes next. Then
+the 25 cards of §220's 48 that cite Learn and are left, for their sources the pattern can't read by title; then the ten
+cards with other sources, and the five whose spans have no anchor.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -7392,5 +7448,32 @@ contents table points to §185 to §225 now. plan.md is 7,396 lines.
 2 commits · 0 topics corrected, 0 added · 9 spans and 12 anchors dated to their pages · 1 anchor clause dropped
 42 titles matched · 12 pages read again · 1 claim found stale outside the queue, for the next wave
 census 2,463 of 2,485, 0 unexplained · 0 queries · page: 19 bytes saved, 3,085 left, ~1 topic
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the two-hundred-and-twenty-first wave, one agent left on the overviews and two older dates
+
+§225's queue. *Content ideas* §226 is the table.
+
+### Read first
+
+*Security Copilot agents in Intune overview*, published December 1, beside *Microsoft Copilot in Intune*, read in §225's
+wave, for the agents they list; *Vulnerability Remediation Agent in Microsoft Intune* for its status; and the MD-102
+study guide for its agent skills. Learn's search was asked for the three retired agents' pages, and their likely
+addresses were requested. Then the two pages whose anchors on other cards give older dates than their footers: the
+Purview DLP page for Microsoft 365 Copilot, Copilot Chat and Cowork in its December 9 version, against its November
+copy, and *Automate threat response in Microsoft Sentinel with automation rules*, against the copy §221's wave saved.
+
+### What the gates found
+
+No query was added and the census did not move, 2,463 of 2,485. The plan-numbers gate moved one row: the mean characters
+per concept card rose from 1,607 to 1,608. The dated claims stay at 250 spans and 2,055 anchors, 2,305 in all. The
+social card did not change. The page grew by 273 bytes, and 2,812 bytes are left. The *Content ideas* row of the
+contents table points to §185 to §226 now. plan.md is 7,479 lines.
+
+```
+2 commits · 2 topics corrected, 0 added · 3 anchors dated to their pages, 1 anchor's heading · 0 spans
+5 pages read · 3 agent pages not found · 13 November anchors compared with December ones
+census 2,463 of 2,485, 0 unexplained · 0 queries · page: 273 bytes, 2,812 left, ~1 topic
 48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
