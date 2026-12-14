@@ -73,7 +73,7 @@ the row needs was already running. Three are left, and all three want a stopwatc
 | Gates | **48**, and the same 48 in `make all` and in CI | `check_gates.py` |
 | Gate results | check · smoke **169** · search **59** · resilience **64** · axe 33/33 · mobile 16/16 · visual 2/2 · backup 3/3. The error-code lookup added one check to each of smoke, mobile and axe's two themes, the expand switch one to smoke, and the owner's 0x80070001 one more to smoke, and the codes the topics name one more. Visual is 0/2 in the container that ran the last session, and that is not a regression: its Playwright is 1.63.0, whose Chromium 153 draws the chip labels about 10% wider than the 1.56.0 CI pins (Chromium 141), and CI matched the same baselines 2/2 on 2026-10-11. `visual_test.mjs` names both versions now, and refuses `--update` under any Playwright but the pinned one | `make all` |
 | Cards ending on a table with no verdict | **10**, all deliberate lookup tables in `military` — two of the original twelve turned out to have a judgement their table was carrying silently | `lint_content.py` |
-| Session records | **44** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
+| Session records | **45** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
 
 **`make all` is the contract — and it held a claim it could not keep.** *If it passes, CI
 passes* was written when `check_gates.py` was added, because the workflow had been red on
@@ -5492,6 +5492,91 @@ that are left, the ten cards with other sources and the five whose spans have no
 data compressed but not encrypted, so the file needs protecting, where the BACPAC card says only that it is not a
 backup.
 
+## 229. What shipped — the two-hundred-and-twenty-fourth wave, the 46 titles found, the anchors with no date or no footer, and the migration strategies Microsoft rewrote
+
+Recorded below as *Session — the two-hundred-and-twenty-fourth wave, 65 pages read and one card corrected*. One topic
+was corrected in place, *Azure Migration — Cloud Adoption Framework Strategies, Azure Catalyst, Database Migration &amp;
+Data Box*, and none was added. §228's queue named the work: the 46 titles §227's search found no page for, the 10 quoted
+with no date and the 3 pages with no footer.
+
+**How the 46 were found.** Learn's search missed most of them again, so each page was fetched at the address its title
+points to. 44 answered there, and two more were found by searching their own words: *Planning - Nested Call Flows* sits
+at an address about nesting, and the page on error codes 5.7.700 to 5.7.750 is now headed for the four codes it covers.
+25 of the 46 are headed as their anchors quote them. The other 21 are not: most had been quoted by their title bar, and
+three addresses now redirect to pages headed otherwise. *Select your cloud migration strategies* goes to *Migration
+strategies*, *Get started with group managed service accounts* to *Manage group Managed Service Accounts*, and *Connect
+Microsoft 365 to Microsoft Defender for Cloud Apps* to a section of *How Defender for Cloud Apps helps protect your
+Microsoft 365 environment*. Seven more pages cited beside them on the same anchors were read too, and so was *Configure
+Microsoft Entra Connect for an existing tenant*, the install page one anchor called still unfetched.
+
+**How they were read.** As §228's wave read its 180: every clause of the 56 anchors that cite these pages was scored
+against the December copies of all the pages its anchor cites, and the numbers and capitalized names were looked for on
+them. 40 of the 247 clauses fell below the line, and each was read beside its page. Six anchors had a name or number
+missing: two were the migration and App Control anchors below, and the rest an abbreviation the page spells out, a
+capitalized phrase the screen misread, or the support article's. The five pages published in November or December after
+the dates their anchors give, or quoted with no date, were read beside their cards' text, and so was *Planning - Nested
+Call Flows*. All hold but one card.
+
+**The migration strategies.** *Migration strategies*, published on December 1, no longer lists eight strategies, the Rs
+of cloud migration. It settles each workload in two steps. Rationalization decides whether it moves at all: retire,
+retain, replace or migrate. Strategy selection then picks one of five migration strategies for the rest: rehost,
+replatform, refactor, rearchitect or rebuild. A retained workload gets a review date. The DHCP server that the card said
+must be rebuilt is gone; domain controllers are still the page's example of a rebuild, deployed new in Azure rather than
+migrated. The warnings changed too. Rehosting carries a workload's performance and reliability problems along, with
+nothing now said of architectural ones, and where the card said to rehost only a workload that would not need
+modernizing for two years, the page says a modernization planned within the next year or two is often best funded as
+part of the migration. It adds that many organizations set one default strategy and ask owners to justify exceptions.
+The card's title, text, table and anchor now say so, and the table lists the three dispositions first.
+
+**One anchor that cited the wrong page.** The App Control card's anchor quoted *Application Control for Windows*, the
+landing page of App Control's documentation, which has no footer and none of the anchor's claims. Every claim, and the
+date the anchor gave, November 17, are on *App Control for Business*, the overview beneath it, and the anchor now cites
+that page. The other two pages with no footer, the *Azure Well-Architected Framework* hub and the *Set-VMMemory* cmdlet
+reference, keep the `ms.date` their anchors give, which the pages still carry; *New-VHD*, one of the 46, is a cmdlet
+reference without a footer as well.
+
+**The anchors with no date.** Nine of the ten titles quoted with no date were left; §228's wave dated the tenth, *What
+is Microsoft Entra ID Protection?*, when it rewrote the Conditional Access anchor. The nine sit in eight anchors, and
+each now gives its pages' headings and footers. Two anchors in older forms were rewritten whole. The sync matching
+anchor had quoted the errors page from search results; the install page confirms the repair the card gives, setting
+mS-DS-ConsistencyGuid to the cloud user's ImmutableId, and the errors page, now headed *Understanding errors during
+Microsoft Entra synchronization*, confirms the match order and the July 2026 hardening. The sync errors anchor gave only
+the month it was read. The RC4 anchor cites a support article beside its Learn page; KB5073381 was fetched and read as
+well, and its dates hold.
+
+**What changed in the anchors.** 56 anchors cite the 46, the nine and the three, with the pages beside them: 65 Learn
+pages and the support article. Each now gives its pages' headings and footers, and 55 are checked in December. 26 quoted
+a title that is gone: 25 now give the heading of the page they quoted, and one the page its claims come from. One keeps
+November: the Configuration Manager anchor, whose October 2022 date for the Intune family comes from search results,
+which name no page to check. Sixteen of the pages had been published again since the date their anchors gave, three of
+them in November or December: *Data collection rules (DCRs) in Azure Monitor* on November 17, *Migration strategies* on
+December 1 and *Overview of Microsoft Agent 365* on December 9. Of the pages quoted with no date, the CDN retirement FAQ
+and *App Control for Business* were published on November 17; *Planning - Nested Call Flows*, whose anchor gave its
+`ms.date`, has a footer of November 24.
+
+| Site page | Anchors given their pages' footers | Checked in December | Learn pages they cite |
+|---|---|---|---|
+| `m365` | 17 | 17 | 24 |
+| `cloud` | 14 | 14 | 15 |
+| `infra` | 10 | 10 | 11 |
+| `endpoint` | 5 | 4 | 6 |
+| `sec` | 5 | 5 | 5 |
+| `data` | 3 | 3 | 3 |
+| `blueteam` | 2 | 2 | 2 |
+
+*App Control for Business* is cited from both `endpoint` and `sec`, so the pages column adds to 66.
+
+**What the census caught.** Nothing moved, and no query was added: the census stays at 2,463 of 2,485, with the
+migration card's new text in the index.
+
+**The queue.** The wave cost the page 277 bytes, most of it the migration card's corrected text and anchor, and 1,628
+are left. 148 of the site's 250 spans and 1,441 of its 2,056 anchors now carry a December check. The 615 still checked
+in November are what remains: 343 cite Learn, most of them pages §227 found not published since their dates, and 272
+cite other sources. Next come the 26 Learn anchors that quote no title, the 25 cards of §220's 48 that are left, the ten
+cards with other sources and the five whose spans have no anchor. One addition still waits for bytes: *Data-tier
+applications (DAC) overview* warns that a .bacpac or .dacpac holds its data compressed but not encrypted, where the
+BACPAC card says only that it is not a backup.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -7693,5 +7778,30 @@ to §185 to §228 now. plan.md is 7,697 lines.
 2 commits · 1 topic corrected, 0 added · 188 anchors dated to their pages, 187 checked in December · 1 anchor added · 0 spans
 180 pages read · 23 headings put in place of titles · 5 anchors rewritten whole · 1 card's text corrected
 census 2,463 of 2,485, 0 unexplained · 0 queries · page: 379 bytes, 1,905 left, ~1 topic
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the two-hundred-and-twenty-fourth wave, 65 pages read and one card corrected
+
+§228's queue. *Content ideas* §229 is the table.
+
+### Read first
+
+The December copies of the 46 pages §227's search found no page for, fetched at their addresses or found by their own
+words; the pages of the nine titles quoted with no date and the three with no footer; the seven pages cited beside them;
+*Configure Microsoft Entra Connect for an existing tenant*, for the sync matching card; *App Control for Business*, for
+the App Control card; and KB5073381, for the RC4 row.
+
+### What the gates found
+
+No query was added and the census did not move, 2,463 of 2,485. The plan-numbers gate moved no row, since no span or
+anchor was added or removed; the README's count of content elements fell by two, the emphasis and the DHCP expansion the
+migration card lost, and now reads 175,895. The social card did not change. The page grew by 277 bytes, and 1,628 bytes
+are left. The *Content ideas* row of the contents table points to §185 to §229 now. plan.md is 7,807 lines.
+
+```
+2 commits · 1 topic corrected, 0 added · 56 anchors dated to their pages, 55 checked in December · 0 anchors added · 0 spans
+65 Learn pages and 1 support article read · 25 headings put in place of titles · 1 wrong page replaced · 2 anchors rewritten whole · 1 card's text corrected
+census 2,463 of 2,485, 0 unexplained · 0 queries · page: 277 bytes, 1,628 left, ~1 topic
 48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
