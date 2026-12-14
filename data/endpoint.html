@@ -306,7 +306,7 @@ dsregcmd /status
                 <div class="concept-title">The Cloud Endpoint-Management Service</div>
                 <div class="concept-desc">
                   <strong class="c-cyan">Microsoft Intune</strong> (admin center
-                  <span class="volatile" data-checked="2026-11"><code>intune.microsoft.com</code></span><!-- fact: the link Microsoft Learn uses for the Microsoft Intune admin center, go.microsoft.com/fwlink/?linkid=2109431, redirects to intune.microsoft.com | source: Microsoft Learn, "Tutorial: Walkthrough Microsoft Intune admin center", updated 2026-11-12, fetched, and its link followed one hop | checked: 2026-12 -->) manages devices (<strong>MDM</strong>) and apps
+                  <span class="volatile" data-checked="2026-12"><code>intune.microsoft.com</code></span><!-- fact: the link Microsoft Learn uses for the Microsoft Intune admin center, go.microsoft.com/fwlink/?linkid=2109431, redirects to intune.microsoft.com | source: Microsoft Learn, "Tutorial: Walkthrough Microsoft Intune admin center", updated 2026-11-12, fetched, and its link followed one hop | checked: 2026-12 -->) manages devices (<strong>MDM</strong>) and apps
                   (<strong>MAM</strong>) across Windows, macOS, iOS/iPadOS, Android, and Linux — no
                   on-prem infrastructure. Admin scoping uses
                   <strong class="c-cyan">RBAC <span class="acro-exp">(Role-Based Access Control)</span> roles</strong> + <strong>scope tags</strong> (limit which
@@ -862,13 +862,13 @@ Get-WindowsAutopilotInfo <span class="var">-Online</span> <span class="var">-Gro
         24H2 or 25H2 with March 2026's builds, it also works on hybrid joined devices. Either way the user signs
         in with the same work account that made the backup, picks a backup profile from a previous device or
         chooses to start fresh, and a restore summary appears about an hour later, visible for seven days.
-        <!-- fact: Restore is disabled by default; restore during OOBE needs Windows 11 22H2 22621.3958, 23H2 22631.3958 or 24H2 26100.4770 or later, at least one backup profile, an Autopilot profile in user-driven not self-deploying mode, and an Entra joined device; restore at first sign-in after enrollment needs Windows 11 24H2 or 25H2 build 7922 or later, and an Entra or hybrid joined device; the user signs in with the same Entra account used for the backup and selects a backup profile or sets up as new; the Intune enrollment setting (Devices, Enrollment, Windows Backup and Restore, Show restore page) is tenant-wide, applies only at device enrollment, takes effect before standard MDM policy, doesn't apply to devices already enrolled, and needs Intune Service administrator or Global administrator; the settings catalog setting Enable Windows Restore applies after enrollment at the regular policy refresh; the restore summary appears about an hour after restore and is viewable for seven days | source: Microsoft Learn, "Windows settings backup and restore overview" (updated 2026-10-29) and "Windows Backup for Organizations in Microsoft Intune" (updated 2026-05-05), fetched and read | checked: 2026-11 -->
+        <!-- fact: Restore is disabled by default; restore during OOBE needs Windows 11 22H2 22621.3958, 23H2 22631.3958 or 24H2 26100.4770 or later, at least one backup profile, an Autopilot profile in user-driven not self-deploying mode, and an Entra joined device; restore at first sign-in after enrollment needs Windows 11 24H2 or 25H2 build 7922 or later, and an Entra or hybrid joined device; the user signs in with the same Entra account used for the backup and selects a backup profile or sets up as new; the Intune enrollment setting (Devices, Enrollment, Windows Backup and Restore, Show restore page) is tenant-wide, applies only at device enrollment, takes effect before standard MDM policy, doesn't apply to devices already enrolled, and needs Intune Service administrator or Global administrator; the settings catalog setting Enable Windows Restore applies after enrollment at the regular policy refresh; the restore summary appears about an hour after restore and is viewable for seven days | source: Microsoft Learn, "Windows settings backup and restore overview", updated 2026-10-29, and "Windows Backup for Organizations in Microsoft Intune", updated 2026-05-05, both fetched and read | checked: 2026-12 -->
       </div>
       <div class="dw">
         <table class="ref-table">
           <thead><tr><th>Turned on by</th><th>Reaches</th><th>When</th></tr></thead>
           <tbody>
-            <tr><td>The tenant-wide enrollment setting, <span class="volatile" data-checked="2026-11"><em>Devices &gt; Enrollment &gt; Windows Backup and Restore</em></span></td><td>Every device that enrolls from then on</td><td>At enrollment, ahead of other policy, in time for setup. Devices already enrolled never see a change to it</td></tr>
+            <tr><td>The tenant-wide enrollment setting, <span class="volatile" data-checked="2026-12"><em>Devices &gt; Enrollment &gt; Windows Backup and Restore</em></span></td><td>Every device that enrolls from then on</td><td>At enrollment, ahead of other policy, in time for setup. Devices already enrolled never see a change to it</td></tr>
             <tr><td>A settings catalog policy, <em>Enable Windows Restore</em></td><td>The groups you assign</td><td>After enrollment, at the next policy refresh</td></tr>
           </tbody>
         </table>
@@ -956,7 +956,7 @@ Get-WindowsAutopilotInfo <span class="var">-Online</span> <span class="var">-Gro
                 <div class="dw">
                   <table class="ref-table">
                     <tr><th>Feature</th><th>What it gives you</th></tr>
-                    <tr><td>Tenant attach</td><td>Surface ConfigMgr devices in the <span class="volatile" data-checked="2026-11">Intune admin center</span>; run actions/scripts from the cloud (low effort, no client change)</td></tr>
+                    <tr><td>Tenant attach</td><td>Surface ConfigMgr devices in the <span class="volatile" data-checked="2026-12">Intune admin center</span>; run actions/scripts from the cloud (low effort, no client change)</td></tr>
                     <tr><td>Co-management</td><td>Full dual management + workload migration (client must be Entra-joined/registered + enrolled)</td></tr>
                     <tr><td>Cloud Management Gateway (CMG)</td><td>Manage internet-based ConfigMgr clients through Azure — no VPN <span class="acro-exp">(Virtual Private Network)</span>, no inbound firewall</td></tr>
                     <tr><td>Cloud DP (in CMG)</td><td>Serve content to remote clients from Azure</td></tr>
@@ -1061,7 +1061,7 @@ MdmDiagnosticsTool.exe <span class="var">-area</span> <span class="str">"Autopil
                     <tr><td>Registry <code>HKLM\SOFTWARE\Microsoft\Provisioning</code></td><td>Autopilot profile &amp; ESP <span class="acro-exp">(Enrollment Status Page)</span> state</td></tr>
                     <tr><td><code>%ProgramData%\Microsoft\IntuneManagementExtension\Logs</code></td><td>Win32 app &amp; PowerShell-script (IME) logs</td></tr>
                     <tr><td>ConfigMgr <code>C:\Windows\CCM\Logs</code> + CMTrace</td><td>Co-managed/ConfigMgr client</td></tr>
-                    <tr><td><span class="volatile" data-checked="2026-11">Intune admin center</span> → Troubleshooting + Reports</td><td>Per-user/device view, policy &amp; app status, device diagnostics upload</td></tr>
+                    <tr><td><span class="volatile" data-checked="2026-12">Intune admin center</span> → Troubleshooting + Reports</td><td>Per-user/device view, policy &amp; app status, device diagnostics upload</td></tr>
                   </table>
                   <div class="concept-desc verdict">
                     <!-- fact: MENROLL_E_USERLICENSE 0x80180018, the license of user is in bad state blocking enrollment; MENROLL_E_DEVICECAPREACHED 0x80180013, the user has already enrolled too many devices, delete or unenroll old ones | source: Microsoft Learn, "MDM registration error values (MDMRegistration.h)", updated 2021-05-26, fetched and read | checked: 2026-12 -->
@@ -2673,7 +2673,7 @@ Restart-Service IntuneManagementExtension</pre>
             <tr><td>What it is</td><td>A new Windows version</td><td>Monthly cumulative fixes</td><td>Hardware and firmware from vendors</td></tr>
             <tr><td>Cadence</td><td>Annual</td><td>Second Tuesday, plus out-of-band</td><td>Continuous, vendor-driven</td></tr>
             <tr><td>Risk</td><td>High — app compatibility</td><td>Moderate — regressions happen</td><td class="c-red">Underrated — a bad driver is a brick</td></tr>
-            <tr><td>Rollback</td><td><span class="volatile" data-checked="2026-11">10 days by default</span><!-- fact: DISM /Online /Set-OSUninstallWindow sets how many days after an upgrade an uninstall can be started; a value under two or over 60 makes the system use the default of 10 | source: Microsoft Learn, "DISM operating system uninstall command-line options", fetched and read | checked: 2026-11 --> &mdash; and disk cleanup ends it early</td><td>Uninstall the LCU <span class="acro-exp">(Latest Cumulative Update)</span>, not the SSU <span class="acro-exp">(Servicing Stack Update)</span></td><td>Roll back in Device Manager, or block the update</td></tr>
+            <tr><td>Rollback</td><td><span class="volatile" data-checked="2026-12">10 days by default</span><!-- fact: DISM /Online /Set-OSUninstallWindow sets how many days after an upgrade an uninstall can be started; a value under two or over 60 makes the system use the default of 10 | source: Microsoft Learn, "DISM operating system uninstall command-line options", updated 2023-06-13, fetched and read | checked: 2026-12 --> &mdash; and disk cleanup ends it early</td><td>Uninstall the LCU <span class="acro-exp">(Latest Cumulative Update)</span>, not the SSU <span class="acro-exp">(Servicing Stack Update)</span></td><td>Roll back in Device Manager, or block the update</td></tr>
             <tr><td>Controlled by</td><td>Target version, deferral</td><td>Deferral, deadline, pause</td><td>Separate driver policy — or Autopatch</td></tr>
           </tbody>
         </table>
@@ -3051,7 +3051,7 @@ pnputil /delete-driver oem42.inf /uninstall /force</pre>
         makes eight hotpatch months and four baseline months a year, the same calendar for every operating
         system that supports it, with the occasional extra baseline when a security fix needs one. A device
         that reaches a hotpatch month without the latest baseline gets both, and restarts for the baseline.
-        <!-- fact: Hotpatch updates are Monthly B release security updates that install and take effect without a restart; packages are significantly smaller than standard cumulative updates; baselines (restart required, latest security fixes and cumulative features) are released quarterly in January, April, July and October, with hotpatches in the other two months of each quarter; eight hotpatch and four baseline months a year, the same calendar for all hotpatch-supported operating systems; occasional unplanned baselines for security reasons don't shift the planned cadence; a device in a hotpatch month that isn't on the latest baseline receives both the baseline (restart) and the hotpatch; upgrading to a new Windows version in a baseline month keeps the device on the hotpatch cycle, while upgrading in a hotpatch month switches it to standard updates until the next baseline; hotpatch is also available for Windows Server 2025 Datacenter Azure Edition and Windows 365, managed through Azure Update Manager | source: Microsoft Learn, "Hotpatch updates" (Windows Autopatch, updated 2026-06-02), fetched and read | checked: 2026-11 -->
+        <!-- fact: Hotpatch updates are Monthly B release security updates that install and take effect without a restart; packages are significantly smaller than standard cumulative updates; baselines (restart required, latest security fixes and cumulative features) are released quarterly in January, April, July and October, with hotpatches in the other two months of each quarter; eight hotpatch and four baseline months a year, the same calendar for all hotpatch-supported operating systems; occasional unplanned baselines for security reasons don't shift the planned cadence; a device in a hotpatch month that isn't on the latest baseline receives both the baseline (restart) and the hotpatch; upgrading to a new Windows version in a baseline month keeps the device on the hotpatch cycle, while upgrading in a hotpatch month switches it to standard updates until the next baseline; hotpatch is also available for Windows Server 2025 Datacenter Azure Edition and Windows 365, managed through Azure Update Manager | source: Microsoft Learn, "Hotpatch updates", updated 2026-06-02, fetched and read | checked: 2026-12 -->
       </div>
       <div class="dw">
         <table class="ref-table">
@@ -3083,7 +3083,7 @@ pnputil /delete-driver oem42.inf /uninstall /force</pre>
         running. Arm64 devices also need compiled hybrid binaries, CHPE, switched off, which can break 32-bit
         programs such as Office macros that call Windows directly and 32-bit add-ins. A device that misses anything simply gets the
         ordinary cumulative update and its restart. Update rings, deadlines and active hours all still apply.
-        <!-- fact: Hotpatch requires Windows Autopatch's quality update policy in Intune with "When available, apply without restarting the device (Hotpatch)" set to Allow; licenses: Windows 11 Enterprise E3 or E5, Microsoft 365 F3, Windows 11 Education A3 or A5, Microsoft 365 Business Premium or Windows 365 Enterprise; Windows 11 24H2 or later; the latest baseline; VBS turned on (also reported by the Autopatch alert Hotpatch – VBS not running); Arm64 devices must disable CHPE with the DisableCHPE policy or HotPatchRestrictions=1 under HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management and a restart, which can break 32-bit programs such as VBA with Declare statements or 32-bit COM add-ins; security updates for 32-bit Microsoft 365 Apps on Arm end in December 2026; ineligible devices receive the standard latest cumulative update with a restart; turning hotpatch on doesn't change existing deadlines, deferrals or active hours | source: Microsoft Learn, "Hotpatch updates" (Windows Autopatch, updated 2026-06-02), fetched and read | checked: 2026-11 -->
+        <!-- fact: Hotpatch requires Windows Autopatch's quality update policy in Intune with "When available, apply without restarting the device (Hotpatch)" set to Allow; licenses: Windows 11 Enterprise E3 or E5, Microsoft 365 F3, Windows 11 Education A3 or A5, Microsoft 365 Business Premium or Windows 365 Enterprise; Windows 11 24H2 or later; the latest baseline; VBS turned on (also reported by the Autopatch alert Hotpatch – VBS not running); Arm64 devices must disable CHPE with the DisableCHPE policy or HotPatchRestrictions=1 under HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management and a restart, which can break 32-bit programs such as VBA with Declare statements or 32-bit COM add-ins; security updates for 32-bit Microsoft 365 Apps on Arm end in December 2026; ineligible devices receive the standard latest cumulative update with a restart; turning hotpatch on doesn't change existing deadlines, deferrals or active hours | source: Microsoft Learn, "Hotpatch updates", updated 2026-06-02, fetched and read | checked: 2026-12 -->
       </div>
       <div class="dw">
         <table class="ref-table">
@@ -3091,7 +3091,7 @@ pnputil /delete-driver oem42.inf /uninstall /force</pre>
           <tbody>
             <tr><td>Windows 11 24H2 or later, on the latest baseline</td><td>The build against Microsoft's hotpatch release notes</td></tr>
             <tr><td>Virtualization-based security running</td><td><em>System Information</em>: <em>Virtualization-based security</em> reads <em>Running</em></td></tr>
-            <tr><td>The policy reached it</td><td><span class="volatile" data-checked="2026-11"><em>Settings &gt; Windows Update &gt; Advanced options &gt; Configured update policies</em></span> lists <em>Enable hotpatching when available</em></td></tr>
+            <tr><td>The policy reached it</td><td><span class="volatile" data-checked="2026-12"><em>Settings &gt; Windows Update &gt; Advanced options &gt; Configured update policies</em></span> lists <em>Enable hotpatching when available</em></td></tr>
             <tr><td>Arm64 only: CHPE off</td><td><code>HotPatchRestrictions</code> set to 1 under <code>HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management</code>, then a restart</td></tr>
           </tbody>
         </table>
@@ -3114,7 +3114,7 @@ pnputil /delete-driver oem42.inf /uninstall /force</pre>
         built-in monitor checks the health of installed hotpatches, logs any error in the Application log,
         and on a critical one installs the standard cumulative update so the device is not left unprotected.
         Microsoft's troubleshooting runs in a fixed order, from eligibility to the event log.
-        <!-- fact: Automatic rollback of a hotpatch isn't supported, but it can be uninstalled, which requires a restart, followed by the LCU; an inbox monitor service checks hotpatch health and logs errors to the Windows Application log, installing the standard LCU on a critical error; Microsoft's troubleshooting steps are eligibility and baseline, VBS running in System Information, the policy and the Enable hotpatching when available entry, CHPE on Arm64, AllowRebootlessUpdates in Event Viewer, and hotpatch errors in Windows Logs | source: Microsoft Learn, "Hotpatch updates" (Windows Autopatch, updated 2026-06-02), fetched and read | checked: 2026-11 -->
+        <!-- fact: Automatic rollback of a hotpatch isn't supported, but it can be uninstalled, which requires a restart, followed by the LCU; an inbox monitor service checks hotpatch health and logs errors to the Windows Application log, installing the standard LCU on a critical error; Microsoft's troubleshooting steps are eligibility and baseline, VBS running in System Information, the policy and the Enable hotpatching when available entry, CHPE on Arm64, AllowRebootlessUpdates in Event Viewer, and hotpatch errors in Windows Logs | source: Microsoft Learn, "Hotpatch updates", updated 2026-06-02, fetched and read | checked: 2026-12 -->
       </div>
       <div class="dw">
         <table class="ref-table">
@@ -3539,7 +3539,7 @@ Remove-PSSession $s
           <tbody>
             <tr><td>1 Connect</td><td>Enable the Intune ↔ Defender connector in both consoles</td></tr>
             <tr><td>2 Onboard</td><td>EDR policy pushes the onboarding package; device registers with the service</td></tr>
-            <tr><td>3 Verify</td><td>Device appears in the <span class="volatile" data-checked="2026-11">Defender portal</span> and the detection test script alerts</td></tr>
+            <tr><td>3 Verify</td><td>Device appears in the <span class="volatile" data-checked="2026-12">Defender portal</span> and the detection test script alerts</td></tr>
             <tr><td>4 Risk flows</td><td>Device risk level becomes a Conditional Access signal</td></tr>
           </tbody>
         </table>
@@ -3663,13 +3663,13 @@ Remove-PSSession $s
       <div class="concept-desc">
         Defender Vulnerability Management uses the Defender for Endpoint sensor to inventory software and
         configuration on every onboarded device and match them against known vulnerabilities. Its dashboard,
-        <span class="volatile" data-checked="2026-11">under <em>Exposure management</em> for tenants in Microsoft's preview and under <em>Endpoints</em> for
+        <span class="volatile" data-checked="2026-12">under <em>Exposure management</em> for tenants in Microsoft's preview and under <em>Endpoints</em> for
         the rest</span>, leads with two numbers that move in opposite directions. The
         <strong class="c-cyan">exposure score</strong>, from 0 to 100, is how exposed the devices are, so lower
         is better. <strong class="c-cyan">Microsoft Secure Score for Devices</strong> is a percentage for how
         well they are configured, so higher is better. Both count only devices seen in the last 30 days, which
         is not Defender for Endpoint's rule: it calls a device inactive after seven days of silence.
-        <!-- fact: Vulnerability Management is under Exposure management for customers in the Defender XDR + Defender for Identity preview, and under Endpoints for existing customers; exposure score levels are 0-29 low, 30-69 medium and 70-100 high, a lower score meaning less vulnerable, recalculated daily with up to 24 hours for remediation to show; the updated exposure score model, rolling out during a transition, combines CVSS and EPSS, weighs internet-facing status and asset criticality, and averages asset scores for the organization; devices not active in the last 30 days are not factored in, while Defender for Endpoint marks a device Inactive after seven days without communicating; Secure Score for Devices covers application, operating system, network, accounts and security controls, and currently supports configuration set via Group Policy, with settings made through Intune possibly showing as misconfigured | source: Microsoft Learn, "Defender Vulnerability Management dashboard" (updated 2025-12-01), "Exposure score" (updated 2026-05-26), "Security recommendations" (updated 2026-06-04) and "Microsoft Secure Score for devices" (updated 2025-12-01), fetched and read | checked: 2026-11 -->
+        <!-- fact: Vulnerability Management is under Exposure management for customers in the Defender XDR + Defender for Identity preview, and under Endpoints for existing customers; exposure score levels are 0-29 low, 30-69 medium and 70-100 high, a lower score meaning less vulnerable, recalculated daily with up to 24 hours for remediation to show; the updated exposure score model, rolling out during a transition, combines CVSS and EPSS, weighs internet-facing status and asset criticality, and averages asset scores for the organization; devices not active in the last 30 days are not factored in, while Defender for Endpoint marks a device Inactive after seven days without communicating; Secure Score for Devices covers application, operating system, network, accounts and security controls, and currently supports configuration set via Group Policy, with settings made through Intune possibly showing as misconfigured | source: Microsoft Learn, "Microsoft Defender Vulnerability Management overview page", updated 2025-12-01, "Exposure score in Defender Vulnerability Management", updated 2026-05-26, "Security recommendations", updated 2026-06-04, and "Microsoft Secure Score for Devices", updated 2025-12-01, all fetched and read | checked: 2026-12 -->
       </div>
       <div class="dw">
         <table class="ref-table">
@@ -3729,11 +3729,11 @@ Remove-PSSession $s
         From a recommendation, <em>Request remediation</em> creates a remediation activity that the security
         team can track and, if the Microsoft Intune connection is turned on, a security task in Intune.
         Submitting it changes nothing on any device. An Intune administrator accepts or rejects the task and
-        deploys the fix. The connection is a toggle under <span class="volatile" data-checked="2026-11"><em>Settings &gt; Endpoints &gt; General &gt;
+        deploys the fix. The connection is a toggle under <span class="volatile" data-checked="2026-12"><em>Settings &gt; Endpoints &gt; General &gt;
         Advanced features</em></span>, off by default, and without it there is no option to create the Intune task.
         One request sends at most 10,000 devices to Intune, the <em>attention required</em> option creates
         nothing that can be tracked, and completed activities are deleted after 180 days.
-        <!-- fact: Remediation requests need the Microsoft Intune connection toggle under Settings, Endpoints, General, Advanced features, off by default; submitting a request creates a remediation activity and doesn't trigger remediation or change devices, and the IT administrator approves or rejects it in Intune and starts the deployment; at most 10,000 devices are sent to Intune; the attention required option creates no remediation action to track; completed remediation activities are removed after 180 days; the Completed by column shows an email address, System confirmation, or N/A | source: Microsoft Learn, "Remediate vulnerabilities with Microsoft Defender Vulnerability Management" (updated 2026-08-08), fetched and read | checked: 2026-11 -->
+        <!-- fact: Remediation requests need the Microsoft Intune connection toggle under Settings, Endpoints, General, Advanced features, off by default; submitting a request creates a remediation activity and doesn't trigger remediation or change devices, and the IT administrator approves or rejects it in Intune and starts the deployment; at most 10,000 devices are sent to Intune; the attention required option creates no remediation action to track; completed remediation activities are removed after 180 days; the Completed by column shows an email address, System confirmation, or N/A | source: Microsoft Learn, "Remediate vulnerabilities with Microsoft Defender Vulnerability Management", updated 2026-08-08, fetched and read | checked: 2026-12 -->
       </div>
       <div class="dw">
         <table class="ref-table">
@@ -3977,14 +3977,14 @@ Remove-PSSession $s
         For several years the answer to &ldquo;can Intune do this?&rdquo; was often &ldquo;yes, for
         more money&rdquo; — a set of premium capabilities sold as a separate per-user add-on. That
         changed:
-        <span class="volatile" data-checked="2026-11">from 2026 Remote Help, Advanced Analytics and Intune
+        <span class="volatile" data-checked="2026-12">from 2026 Remote Help, Advanced Analytics and Intune
         Plan 2 are included in Microsoft 365 E3, and E5 adds Endpoint Privilege Management, Enterprise
         Application Management and Cloud PKI <span class="acro-exp">(Public Key Infrastructure)</span>, rolled out by 1 August, with a list-price rise at each
         customer's first renewal after 1 July 2026</span>. So the useful question inverted.
         It is no longer &ldquo;is this worth buying?&rdquo; but <strong>&ldquo;what are we already
         entitled to and not using?&rdquo;</strong>
       </div>
-      <!-- fact: Microsoft 365 E3 and E5 gain Intune Remote Help, Intune Advanced Analytics and Intune Plan 2, and E5 also Intune Endpoint Privilege Management, Enterprise Application Management and Microsoft Cloud PKI; new commercial pricing for the suites is effective 1 July 2026, at existing customers' next renewal after that date; rollout of these features completes by 1 August 2026 | source: the Microsoft 365 blog, "Advancing Microsoft 365: New capabilities and pricing update" (4 December 2025), and Microsoft's 2026 Microsoft 365 packaging and pricing FAQ, fetched and read | checked: 2026-11 -->
+      <!-- fact: Microsoft 365 E3 and E5 gain Intune Remote Help, Intune Advanced Analytics and Intune Plan 2, and E5 also Intune Endpoint Privilege Management, Enterprise Application Management and Microsoft Cloud PKI; new commercial pricing for the suites is effective 1 July 2026, at existing customers' next renewal after that date; rollout of these features completes by 1 August 2026 | source: the Microsoft Copilot Blog, "Advancing Microsoft 365: New capabilities and pricing update" (4 December 2025), and Microsoft's "Microsoft 365 Packaging and Pricing Updates Public FAQ", fetched and read | checked: 2026-12 -->
       <div class="dw">
         <table class="ref-table mb-14">
           <tr><th>What people do</th><th>What it costs them</th></tr>

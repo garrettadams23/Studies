@@ -243,7 +243,7 @@ Invoke-Command <span class="kw">-ComputerName</span> DC01,DC02,DC03 <span class=
 <div class="topic" data-reviewed="2026-12">
   <div class="topic-header">
     <span class="topic-icon">🛠️</span>
-    <span class="topic-name">Server Manager, RSAT <span class="acro-exp">(Remote Server Administration Tools)</span> &amp; <span class="volatile" data-checked="2026-11">Windows Admin Center</span> — Which Console Wins</span>
+    <span class="topic-name">Server Manager, RSAT <span class="acro-exp">(Remote Server Administration Tools)</span> &amp; <span class="volatile" data-checked="2026-12">Windows Admin Center</span> — Which Console Wins</span>
     <span class="topic-badge">Server • Tooling</span>
     <span class="topic-chev">▶</span>
   </div>
@@ -1682,7 +1682,7 @@ w32tm /stripchart /computer:dc01 /samples:5 /dataonly</pre>
       <div class="concept-desc">
         The related operational risk is an accidental mass deletion — someone moves an OU out of
         sync scope and the objects are deleted in the cloud. Accidental deletion prevention stops
-        this by default at <span class="volatile" data-checked="2026-11">500 objects</span><!-- fact: Entra Connect's accidental-delete prevention is enabled by default and stops an export with more than 500 deletes; the threshold is changed with Enable-ADSyncExportDeletionThreshold | source: Microsoft Learn, "Prevent accidental deletes" (updated 9 April 2025), fetched and read | checked: 2026-11 --> per run; know the threshold exists before you meet it.
+        this by default at <span class="volatile" data-checked="2026-12">500 objects</span><!-- fact: Entra Connect's accidental-delete prevention is enabled by default and stops an export with more than 500 deletes; the threshold is changed with Enable-ADSyncExportDeletionThreshold | source: Microsoft Learn, "Microsoft Entra Connect Sync: Prevent accidental deletes", updated 2025-04-09, fetched and read | checked: 2026-12 --> per run; know the threshold exists before you meet it.
       </div>
       <pre class="code-block">Get-ADSyncExportDeletionThreshold
 Get-ADSyncScheduler                 <span class="com"># is sync even running?</span>
@@ -5307,7 +5307,7 @@ Enable-VMIntegrationService <span class="kw">-VMName</span> Lab01 <span class="k
         creates counter, trace and configuration data collectors, starts and stops them, and imports or exports a data
         collector set as an XML <span class="acro-exp">(eXtensible Markup Language)</span> file. A counter collector, made with logman create counter, takes the counters, a sample
         interval, a log format and limits on size and time; a CSV <span class="acro-exp">(Comma-Separated Values)</span> log stops at 2 GB.
-        <span class="volatile" data-checked="2026-11">Windows Admin Center</span> has a Performance Monitor tool of its
+        <span class="volatile" data-checked="2026-12">Windows Admin Center</span> has a Performance Monitor tool of its
         own, for reading counters from a browser.
         <!-- fact: logman creates and manages Event Trace Session and Performance logs and supports many functions of Performance Monitor from the command line; logman create makes a counter, trace, configuration data collector or API; logman start and stop start or stop data collection; logman import and export move a data collector set from or to an XML file | source: Microsoft Learn, "logman", updated 2024-11-01, fetched and read | checked: 2026-12 -->
         <!-- fact: logman create counter takes -c for counters or -cf for a file listing one counter per line, -si for the sample interval, -f for the log format (bin, bincirc, csv, tsv or sql, with a csv log limited to 2 GB), -max for the maximum log size in MB, -cnf to start a new file, -b and -e for begin and end times, -rf to run for a period, -r to repeat daily and -s for a remote computer; its example is logman create counter perf_log -c \Processor(_Total)\% Processor time -max 10 -rf 01:00 | source: Microsoft Learn, "logman create counter", updated 2024-11-01, fetched and read | checked: 2026-12 -->
