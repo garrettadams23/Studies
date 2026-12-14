@@ -73,7 +73,7 @@ the row needs was already running. Three are left, and all three want a stopwatc
 | Gates | **48**, and the same 48 in `make all` and in CI | `check_gates.py` |
 | Gate results | check · smoke **169** · search **59** · resilience **64** · axe 33/33 · mobile 16/16 · visual 2/2 · backup 3/3. The error-code lookup added one check to each of smoke, mobile and axe's two themes, the expand switch one to smoke, and the owner's 0x80070001 one more to smoke, and the codes the topics name one more. Visual is 0/2 in the container that ran the last session, and that is not a regression: its Playwright is 1.63.0, whose Chromium 153 draws the chip labels about 10% wider than the 1.56.0 CI pins (Chromium 141), and CI matched the same baselines 2/2 on 2026-10-11. `visual_test.mjs` names both versions now, and refuses `--update` under any Playwright but the pinned one | `make all` |
 | Cards ending on a table with no verdict | **10**, all deliberate lookup tables in `military` — two of the original twelve turned out to have a judgement their table was carrying silently | `lint_content.py` |
-| Session records | **42** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
+| Session records | **43** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
 
 **`make all` is the contract — and it held a claim it could not keep.** *If it passes, CI
 passes* was written when `check_gates.py` was added, because the workflow had been red on
@@ -5328,6 +5328,94 @@ to their pages by heading, as §223 did for 83, and reading those published sinc
 the 25 cards of §220's 48 that cite Learn and are left, for their sources the pattern can't read by title; then the ten
 cards with other sources, and the five whose spans have no anchor.
 
+## 227. What shipped — the two-hundred-and-twenty-second wave, the 500 November titles matched to their pages, and the fifteen whose metadata date moved
+
+Recorded below as *Session — the two-hundred-and-twenty-second wave, 453 pages found and fifteen read*. Three topics
+were corrected in place, *Landing Zones & Multi-Account Structure*, *Foundry Agent Service — Prompt, Voice and Hosted
+Agents, Conversations, Toolboxes, Memory & Agent Identity* and *Defender Threat Intelligence — Threat Analytics, Intel
+Explorer & What a Reputation Score Means*, and none was added. §226's queue named the work: matching the 500 titles that
+anchors checked in November quote, and that no earlier wave had found, to their pages, and reading the ones published
+since the dates their anchors give.
+
+**How the 500 were matched.** Each title was searched on Learn in quotes, and again without them when no result's own
+title matched. A page counted when its heading was the cited title, or when its title bar was, less Learn's suffix and
+the product after the last dash. 453 were matched, 406 by heading and 47 by title bar, and 47 found no page. Of the 453,
+242 have not been published since the date their anchors give, so they wait for nothing; 183 were published again with
+their `ms.date` unchanged; 15 have an `ms.date` later than the date their anchors give, and this wave read them; 10 are
+quoted with no date, and 3 pages show no footer.
+
+**What the fifteen said.** Nine hold as the site states them, and their anchors now give their footers. Six did not, or
+not as cited.
+
+**The Cloud Adoption Framework.** *What is the Cloud Adoption Framework?*, published again on December 1, lays out an
+Azure foundation in six phases, Strategy, Planning, Architecture (Ready), Governance, Security and Management, which
+eight adoption scenarios, among them migration, modernization and AI, build on. There is no Adopt phase. The card's
+title said the landing zone was one phase of seven, and its text named the seven; both now give the six.
+
+**Threat analytics.** *Threat analytics in Microsoft Defender*, published again on December 6, no longer lists the
+dashboard's latest, high-impact and highest-exposure threats. It describes a dashboard card of the top threats by known
+impact and by exposure, and defines a report's exposure level by the severity of the vulnerabilities and
+misconfigurations the threat exploits and the number of devices that have them. The card now says that, and its table
+adds cloud resources to the assets a report lists. The card above it names the same three lists from its own page,
+*Threat intelligence in Microsoft Defender*, which §225's wave found unchanged since September 23.
+
+**Foundry's agents.** *Agents in Microsoft Foundry*, published again on December 8, calls one of the hosted-agent
+frameworks the Claude Agent SDK, which the card called the Anthropic Agent SDK. The page also no longer lists memory or
+OpenAPI among the tools, or the step that promotes a tested toolbox version to default, so the toolbox card's anchor now
+cites the overview for the tools it does name, *What is Toolbox in Foundry?* for OpenAPI, and *Memory in Microsoft
+Foundry Agent Service (preview)*, unchanged since June 2, for the memory search tool. *Agent identity concepts in
+Microsoft Foundry*, published again on December 9, says an agent identity acting on behalf of a user is in preview, and
+the card's delegated access now says so.
+
+**Two anchors that cited the wrong heading.** *Microsoft 365 Copilot connectors overview*, the developer page, published
+again on November 16, no longer has the table of tenant, self-serve and federated configuration that the anchor quotes.
+The admin page headed *Copilot connectors overview* has it, last published on October 6, the date the anchor gave, so
+the anchor now cites that page, and the card holds. *Learn about the Microsoft Purview Information Protection scanner*
+is now only the title bar of a page headed *Learn about the information protection scanner*, published again on November
+30; its claims hold, and the anchor quotes the heading.
+
+| Page | Date its anchor gave, and its footer | The site's claims |
+|---|---|---|
+| *What is the Cloud Adoption Framework?* | August 26; December 1 | Corrected: six phases |
+| *Threat analytics in Microsoft Defender* | November 8; December 6 | Corrected: a dashboard card, not three lists |
+| *Agents in Microsoft Foundry* | October 26; December 8 | Corrected: the SDK's name, and the tool list's sources |
+| *Agent identity concepts in Microsoft Foundry* | October 28; December 9 | Corrected: delegated access is a preview |
+| *Microsoft 365 Copilot connectors overview* | October 6; November 16 | Hold, on the admin page |
+| *Learn about the information protection scanner* | March 26; November 30 | Hold, under the new heading |
+| *How to choose the right Azure key management solution* | November 9; December 7 | Hold |
+| *How to configure network isolation for Microsoft Foundry* | September 29; December 11 | Hold |
+| *Use function calling with Microsoft Foundry agents* | October 15; December 5 | Hold |
+| *What is Toolbox in Foundry?* | October 26; December 8 | Hold, with OpenAPI added |
+| *Connect agents to Model Context Protocol servers* | November 17; December 10 | Hold |
+| *Relevance in Foundry IQ (Azure AI Search)* | November 9; December 11 | Hold |
+| *Firewall rules and network access control for Azure Blob, Data Lake, Queue, and Table Storage* | October 23; November 29 | Hold |
+| *Statistics*, SQL Server's | September 30; December 7 | Hold |
+| *Restricted management administrative units in Microsoft Entra ID* | March 4; December 7 | Hold |
+
+**Beside the fifteen.** Two pages are headed *Statistics*: SQL Server's, which the match found, and Fabric Data
+Warehouse's, which the warehouse card cites. The second was read too; its claims hold, and its footer is a day after the
+`ms.date` its anchor gave. *Manage Microsoft Copilot Search*, on the connectors card, was published again on November 3
+and holds. Because the Cloud Adoption Framework card was being corrected, its other pages were read as well, and all
+hold: *What is an Azure landing zone?*, published again on October 1, for this card and for the two other anchors that
+cite it; *Platform landing zone implementation options*, also published again on October 1; and *Azure landing zone
+design areas and conceptual architecture*, published again on December 19, 2025. *Subscription considerations and
+recommendations* has not been published since its anchor's date. The Zero Trust card that says Microsoft's Zero Trust
+adoption framework reuses the Cloud Adoption Framework's lifecycle, from strategy to manage, describes its own page,
+unchanged since May 5, 2025, and stays as it is.
+
+**What the census caught.** Nothing moved, and no query was added: the census stays at 2,463 of 2,485, with the four
+cards' new text in the index.
+
+**The queue.** The wave cost the page 528 bytes, nearly all of it in anchors, and 2,284 are left. 148 of the site's 250
+spans and 1,198 of its 2,055 anchors now carry a December check; none of the cards read has a span. The 857 anchors
+still checked in November are the larger part of what remains: 585 cite Learn and 272 cite other sources. The 180 pages
+published again with their `ms.date` unchanged come next, read as §224's wave read 42; then the 46 titles no page was
+found for, the 10 quoted with no date and the 3 pages with no footer; then the 26 Learn anchors that quote no title, the
+25 cards of §220's 48 that are left, the ten cards with other sources and the five whose spans have no anchor. One
+addition waits for bytes: *Federated connectors overview*, published again on December 3, says Copilot can create,
+update or delete data through a federated connector that offers the tools, with the user's approval, where the
+connectors card says only that such connectors fetch.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -7475,5 +7563,32 @@ contents table points to §185 to §226 now. plan.md is 7,479 lines.
 2 commits · 2 topics corrected, 0 added · 3 anchors dated to their pages, 1 anchor's heading · 0 spans
 5 pages read · 3 agent pages not found · 13 November anchors compared with December ones
 census 2,463 of 2,485, 0 unexplained · 0 queries · page: 273 bytes, 2,812 left, ~1 topic
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the two-hundred-and-twenty-second wave, 453 pages found and fifteen read
+
+§226's queue. *Content ideas* §227 is the table.
+
+### Read first
+
+Learn's search, for each of the 500 titles, and each candidate page's heading, title bar, `ms.date` and footer. Then the
+fifteen pages whose `ms.date` had passed their anchors' dates, against every claim beside them; *Copilot connectors
+overview* and *Federated connectors overview*, for the connectors card's claims; *Manage Microsoft Copilot Search*, on
+the same card; Fabric Data Warehouse's *Statistics*, which shares a heading with SQL Server's; *Memory in Microsoft
+Foundry Agent Service (preview)*, for the memory search tool; and the Cloud Adoption Framework card's other pages, *What
+is an Azure landing zone?*, *Platform landing zone implementation options* and *Azure landing zone design areas and
+conceptual architecture*.
+
+### What the gates found
+
+No query was added and the census did not move, 2,463 of 2,485. The plan-numbers gate moved no row. The dated claims
+stay at 250 spans and 2,055 anchors, 2,305 in all. The social card did not change. The page grew by 528 bytes, and 2,284
+bytes are left. The *Content ideas* row of the contents table points to §185 to §227 now. plan.md is 7,594 lines.
+
+```
+2 commits · 3 topics corrected, 0 added · 22 anchors dated to their pages, 3 anchors' sources · 0 spans
+500 titles searched, 453 pages matched · 23 pages read · 4 cards' text corrected
+census 2,463 of 2,485, 0 unexplained · 0 queries · page: 528 bytes, 2,284 left, ~1 topic
 48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
