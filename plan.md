@@ -73,7 +73,7 @@ the row needs was already running. Three are left, and all three want a stopwatc
 | Gates | **48**, and the same 48 in `make all` and in CI | `check_gates.py` |
 | Gate results | check · smoke **169** · search **59** · resilience **64** · axe 33/33 · mobile 16/16 · visual 2/2 · backup 3/3. The error-code lookup added one check to each of smoke, mobile and axe's two themes, the expand switch one to smoke, and the owner's 0x80070001 one more to smoke, and the codes the topics name one more. Visual is 0/2 in the container that ran the last session, and that is not a regression: its Playwright is 1.63.0, whose Chromium 153 draws the chip labels about 10% wider than the 1.56.0 CI pins (Chromium 141), and CI matched the same baselines 2/2 on 2026-10-11. `visual_test.mjs` names both versions now, and refuses `--update` under any Playwright but the pinned one | `make all` |
 | Cards ending on a table with no verdict | **10**, all deliberate lookup tables in `military` — two of the original twelve turned out to have a judgement their table was carrying silently | `lint_content.py` |
-| Session records | **43** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
+| Session records | **44** here, **524** in `plan-archive.md` | `check_plan_numbers.py` |
 
 **`make all` is the contract — and it held a claim it could not keep.** *If it passes, CI
 passes* was written when `check_gates.py` was added, because the workflow had been red on
@@ -5416,6 +5416,82 @@ addition waits for bytes: *Federated connectors overview*, published again on De
 update or delete data through a federated connector that offers the tools, with the user's approval, where the
 connectors card says only that such connectors fetch.
 
+## 228. What shipped — the two-hundred-and-twenty-third wave, the 180 pages published again with their metadata date unchanged, and a federated connector that can write
+
+Recorded below as *Session — the two-hundred-and-twenty-third wave, 180 pages read again and one card corrected*. One
+topic was corrected in place, *Microsoft Copilot Settings — Where Each Control Lives, Web Search & the AI Providers That
+See Your Data*, and none was added. §227's queue named the work: the 180 pages that have been published again since the
+dates their anchors give, with their `ms.date` unchanged, read as §224's wave read 42.
+
+**How they were read.** Four passes ran over the December copies §227's wave saved. First, every clause of the 188
+anchors that cite the 180 was scored against its page; 45 of the 761 screened, in 35 titles, fell below the line, and
+each was read beside the page. All hold, most of them paraphrase. One saved copy was the wrong page: the copy of
+*Microsoft Defender SmartScreen* had a file name, cut to ninety characters, that its settings page shared, and the
+settings page had overwritten it. The overview was fetched again into a folder of its own, none of the other 179 copies
+was another page, and the card holds. Second, every number and capitalized name in those anchors was looked for on the
+pages they cite. Sixteen anchors had one missing, and each was the page's own term abbreviated, pluralized or spelled
+another way, a date the anchor gives for another page, or a term from the second page the anchor cites, which says it.
+Third, the seventeen anchors with a preview, availability, retirement or date clause were read beside their pages; each
+of their 22 markers is still there and still names the same feature. Fourth, the 133 cards that hold the anchors: the
+numbers and acronyms in their visible text were looked for on every page each card cites, and none of those missing
+rests on the 180; each is an acronym the page spells out, the site's own arithmetic, an example, or another source's.
+None of the 133 cards has a span checked in November.
+
+**What the footers said about the risk.** 136 of the 180 were last published before November, so the November reading
+already saw the version Learn serves now; only the date their anchors gave was older. The other 44 were published again
+in November or December, in the month of the check or after it, and their cards were read in full against the December
+copies. All hold. Some of them added things the cards do not need: *Defender for Servers* now describes Defender Experts
+for Servers; *Management groups* lists a Security group under Platform, where the card names the platform group without
+its children; *How to create and configure resource accounts for Teams Rooms and panels* now says a room's user
+principal name must match its email address.
+
+**What changed in the anchors.** Each of the 188 now gives its page's heading and its footer. 187 are checked in
+December. One keeps November, the anchor on *Understanding AI functionality and models in Microsoft Online Services*,
+because its other source is "the Copilot settings page", which names no page to check. Sixteen of the pages had been
+quoted by their title bar rather than their heading: *Partition and share GPUs with virtual machines on Hyper-V* is
+headed *GPU partitioning*, *Apply mitigations to help prevent attacks through vulnerabilities* is *Protect devices from
+exploits*, *Overview of Defender for Servers in Defender for Cloud* is *Defender for Servers*, *Use automated
+investigations to investigate and remediate threats* is *Overview of automated investigations*, and *Microsoft Entra CBA
+Overview* is *What is Microsoft Entra certificate-based authentication?*. Six more differed from their headings only in
+capitals. On one anchor that was being rewritten, *Get started with content explorer* is now quoted by its heading, *Get
+started with Content Explorer (classic)*, with its date kept. Five anchors in older forms were rewritten whole: *Get
+started with Storage Explorer*, which gave its `ms.date` with a note, *Conditional Access: Conditions*, whose date was
+in words and whose second page, *What is Microsoft Entra ID Protection?*, had none, the three-page Purview anchor on the
+trainable classifiers card, the anchor on the automated investigation card in the Defender XDR incidents topic, and the
+AI providers anchor.
+
+| Site page | Pages read | Anchors given their footers | Checked in December | Of them, pages published in November or December |
+|---|---|---|---|---|
+| `cloud` | 95 | 98 | 98 | 24 |
+| `infra` | 23 | 23 | 23 | 4 |
+| `m365` | 21 | 20 | 19 | 9 |
+| `endpoint` | 17 | 21 | 21 | 4 |
+| `sec` | 12 | 13 | 13 | 3 |
+| `data` | 11 | 11 | 11 | 0 |
+| `blueteam` | 2 | 2 | 2 | 0 |
+
+*Automation levels in automated investigation and remediation capabilities* is cited from both `endpoint` and `m365`, so
+the pages column adds to 181.
+
+**The correction.** The connectors card on the Copilot settings topic said federated connectors fetch data live through
+the Model Context Protocol and index nothing. *Federated connectors overview*, published again on December 3, says that
+where a connector provides the tools, Copilot can also create, update or delete data in the connected system, with the
+user's approval, and that admins can audit the activity in Microsoft Purview. The card now says so, from a new anchor.
+The *Drafting & Analyzing Business Content With Copilot* topic already taught the approval prompts from the same page.
+
+**What the census caught.** Nothing moved, and no query was added: the census stays at 2,463 of 2,485, with the
+corrected sentence in the index.
+
+**The queue.** The wave cost the page 379 bytes: the corrected sentence and its anchor added 464, and the anchors' new
+headings and dates saved 85. 1,905 are left. 148 of the site's 250 spans and 1,386 of its 2,056 anchors now carry a
+December check. The 670 still checked in November are what remains: 398 cite Learn, most of them pages §227 found not
+published since their dates, and 272 cite other sources. Next come the 46 titles no page was found for, the 10 quoted
+with no date and the 3 pages with no footer; then the 26 Learn anchors that quote no title, the 25 cards of §220's 48
+that are left, the ten cards with other sources and the five whose spans have no anchor. One addition waits for bytes:
+*Data-tier applications (DAC) overview*, published again on December 10, now warns that a .bacpac or .dacpac holds its
+data compressed but not encrypted, so the file needs protecting, where the BACPAC card says only that it is not a
+backup.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -7590,5 +7666,32 @@ bytes are left. The *Content ideas* row of the contents table points to §185 to
 2 commits · 3 topics corrected, 0 added · 22 anchors dated to their pages, 3 anchors' sources · 0 spans
 500 titles searched, 453 pages matched · 23 pages read · 4 cards' text corrected
 census 2,463 of 2,485, 0 unexplained · 0 queries · page: 528 bytes, 2,284 left, ~1 topic
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the two-hundred-and-twenty-third wave, 180 pages read again and one card corrected
+
+§227's queue. *Content ideas* §228 is the table.
+
+### Read first
+
+The December copies of the 180 pages published again since their anchors' dates with their `ms.date` unchanged, against
+every anchor that cites them and, for the 44 published in November or December, every card's visible text; *Microsoft
+Defender SmartScreen* again, fetched into a folder of its own after its saved copy proved to be its settings page; the
+pages cited beside them on the anchors being rewritten, *What is Microsoft Entra ID Protection?*, *Get started with data
+explorer* and *Get started with Content Explorer (classic)*; and *Federated connectors overview*, for the connectors
+card.
+
+### What the gates found
+
+No query was added and the census did not move, 2,463 of 2,485. The plan-numbers gate moved one row, the dated claims,
+which now stand at 250 spans and 2,056 anchors, 2,306 in all, with the federated connectors anchor. The social card did
+not change. The page grew by 379 bytes, and 1,905 bytes are left. The *Content ideas* row of the contents table points
+to §185 to §228 now. plan.md is 7,697 lines.
+
+```
+2 commits · 1 topic corrected, 0 added · 188 anchors dated to their pages, 187 checked in December · 1 anchor added · 0 spans
+180 pages read · 23 headings put in place of titles · 5 anchors rewritten whole · 1 card's text corrected
+census 2,463 of 2,485, 0 unexplained · 0 queries · page: 379 bytes, 1,905 left, ~1 topic
 48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
