@@ -3265,7 +3265,7 @@ valgrind --leak-check=full ./prog</pre>
 <!-- /domain-body cs -->
 
 <!-- ── TOPIC: MODULAR ARITHMETIC ─────────────────────────────── -->
-<div class="topic" data-reviewed="2026-11">
+<div class="topic" data-reviewed="2026-12">
   <div class="topic-header">
     <span class="topic-icon">🕐</span>
     <span class="topic-name">Modular Arithmetic — The Clock Maths Behind Hashing, Checksums &amp; Crypto</span>
@@ -3349,21 +3349,22 @@ valgrind --leak-check=full ./prog</pre>
         flipped bit, which is what lets it repair the bit instead of only reporting it.
       </div>
       <div class="dw">
-        <!-- fact: ECC memory uses a (72,64) SECDED code: 64 data bits and 8 check bits, the eighth an overall parity bit that adds double-error detection | source: Wikipedia's Hamming code and ECC memory articles, fetched and read | checked: 2026-12 -->
+        <!-- fact: ECC memory up to DDR4 uses a (72,64) SECDED code: 64 data bits and 8 check bits, the eighth an overall parity bit that adds double-error detection; DDR5's is two 40-bit subchannels of 32 data and 8 check bits | source: Wikipedia's Hamming code and ECC memory articles, fetched and read | checked: 2026-12 -->
         <table class="ref-table">
           <thead><tr><th>Scheme</th><th>Extra bits</th><th>Detects</th><th>Corrects</th><th>Where</th></tr></thead>
           <tbody>
             <tr><td>Parity</td><td>1 per unit</td><td>Any odd number of flipped bits, and no even number</td><td class="c-muted">Nothing</td><td>Serial links, older memory</td></tr>
             <tr><td>CRC-32</td><td>32 per frame</td><td>Every burst of errors up to 32 bits long, and most longer ones</td><td class="c-muted">Nothing: the data is sent again</td><td>Ethernet frames, ZIP, PNG <span class="acro-exp">(Portable Network Graphics)</span></td></tr>
             <tr><td>Hamming (7,4)</td><td>3 per 4 data bits</td><td>Two flips, if it is not also correcting</td><td>One flipped bit</td><td>The idea behind ECC <span class="acro-exp">(Error-Correcting Code)</span></td></tr>
-            <tr><td>SECDED (72,64): single-error correcting, double-error detecting</td><td>8 per 64 data bits</td><td>Two flips</td><td class="c-green">One flipped bit</td><td>ECC memory</td></tr>
+            <tr><td>SECDED (72,64): single-error correcting, double-error detecting</td><td>8 per 64 data bits</td><td>Two flips</td><td class="c-green">One flipped bit</td><td>ECC memory up to DDR4</td></tr>
           </tbody>
         </table>
         <div class="concept-desc verdict">
           <strong class="c-amber">The third row has the trap the fourth exists to close.</strong> A Hamming code
           used to correct cannot tell two flipped bits from one, so it repairs the wrong bit and reports success.
-          ECC memory adds an eighth check bit to each 64 for exactly that: one flip is fixed without asking, and
-          two are reported instead of miscorrected. A CRC can only tell you to ask again, which is fine on a
+          ECC memory up to DDR4 adds an eighth check bit to each 64 for exactly that: one flip is fixed without
+          asking, and two are reported instead of miscorrected. DDR5 gives each 32-bit half of the bus 8 check
+          bits. A CRC can only tell you to ask again, which is fine on a
           network that can resend and useless in memory that cannot. The memory half is
           <span class="xref">Memory Deep — Channels, Ranks, Timings, ECC &amp; Diagnosing Bad RAM</span>.
         </div>
