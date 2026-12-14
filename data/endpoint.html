@@ -306,7 +306,7 @@ dsregcmd /status
                 <div class="concept-title">The Cloud Endpoint-Management Service</div>
                 <div class="concept-desc">
                   <strong class="c-cyan">Microsoft Intune</strong> (admin center
-                  <span class="volatile" data-checked="2026-11"><code>intune.microsoft.com</code></span><!-- fact: the link Microsoft Learn uses for the Microsoft Intune admin center, go.microsoft.com/fwlink/?linkid=2109431, redirects to intune.microsoft.com | source: Microsoft Learn Intune walkthrough, fetched, and the link followed one hop | checked: 2026-11 -->) manages devices (<strong>MDM</strong>) and apps
+                  <span class="volatile" data-checked="2026-11"><code>intune.microsoft.com</code></span><!-- fact: the link Microsoft Learn uses for the Microsoft Intune admin center, go.microsoft.com/fwlink/?linkid=2109431, redirects to intune.microsoft.com | source: Microsoft Learn, "Tutorial: Walkthrough Microsoft Intune admin center", updated 2026-11-12, fetched, and its link followed one hop | checked: 2026-12 -->) manages devices (<strong>MDM</strong>) and apps
                   (<strong>MAM</strong>) across Windows, macOS, iOS/iPadOS, Android, and Linux — no
                   on-prem infrastructure. Admin scoping uses
                   <strong class="c-cyan">RBAC <span class="acro-exp">(Role-Based Access Control)</span> roles</strong> + <strong>scope tags</strong> (limit which
@@ -5239,7 +5239,7 @@ Get-NetIPsecMainModeSA</pre>
                       <tr><td><code>bcdedit /set {default} safeboot minimal</code></td><td>A command prompt, including the one in WinRE</td><td class="c-red">It persists the same way. Undo it with <code>bcdedit /deletevalue {default} safeboot</code></td></tr>
                     </tbody>
                   </table>
-                  <!-- fact: WinRE starts automatically after two consecutive failed attempts to start Windows | source: Microsoft Learn, Windows Recovery Environment (Windows RE) technical reference, as quoted in search results; Microsoft's consumer page describes the same thing as WinRE on the third start | checked: 2026-11 -->
+                  <!-- fact: WinRE starts automatically after two consecutive failed attempts to start Windows | source: Microsoft Learn, "Windows Recovery Environment (Windows RE)", updated 2026-10-27, and Microsoft Support, "Windows recovery environment", updated 2026-08-18, both fetched and read | checked: 2026-12 -->
                   <div class="concept-desc verdict">
                     <strong class="c-amber">The last two rows are the same trap twice.</strong> Both write the
                     choice into the boot configuration, so the machine keeps starting in Safe Mode after the fix,
@@ -5267,7 +5267,7 @@ Get-NetIPsecMainModeSA</pre>
                   the domain, will not take BitLocker policy and cannot be reached by Remote Desktop. Nothing is
                   broken. Home leaves out exactly the features an organization manages a machine with, and the
                   first thing to check is the edition, in Settings, System, About, or with <code>winver</code>.
-                  <!-- fact: Home cannot join an AD domain or be Entra joined; BitLocker Drive Encryption is Pro, Enterprise and Education, while Device Encryption also reaches Home; Home lacks Hyper-V, Windows Sandbox and the Remote Desktop host | source: Microsoft Support's Device Encryption page and Microsoft Learn's Entra join page, both fetched; domain join from Microsoft Q&A and Sandbox, Hyper-V and the host from Windows Central, as quoted in search results | checked: 2026-11 -->
+                  <!-- fact: Home cannot join an AD domain or be Entra joined; BitLocker Drive Encryption is Pro, Enterprise and Education, while Device Encryption also reaches Home; Home lacks Hyper-V, Windows Sandbox and the Remote Desktop host | source: Microsoft Learn, "Join a computer to a domain", updated 2025-06-06, "Microsoft Entra joined devices", updated 2026-04-28, "Install Hyper-V", updated 2025-05-26, and "Windows Sandbox", updated 2026-03-29, and Microsoft Support, "Device Encryption in Windows", updated 2026-03-16, and "How to use Remote Desktop", updated 2026-03-31, all fetched and read | checked: 2026-12 -->
                 </div>
                 <div class="dw">
                   <table class="ref-table">
@@ -5301,7 +5301,7 @@ Get-NetIPsecMainModeSA</pre>
                   to Enterprise when a user with a Windows Enterprise E3 or E5 license signs in with their Entra
                   account, with no reinstall and no restart. When the subscription ends or moves to someone else, the
                   device steps back down to Pro after a grace period. Home is not a starting point for any of this.
-                  <!-- fact: subscription activation steps Pro up to Enterprise when a user with an E3 or E5 license signs in, and reverts to Pro when the subscription expires or moves, after a grace period of up to 90 days; Home is not a supported starting edition | source: Microsoft Learn's Windows subscription activation page, as quoted in search results; not fetched | checked: 2026-11 -->
+                  <!-- fact: subscription activation steps Pro up to Enterprise when a user with an E3 or E5 license signs in, with no reboot; when the subscription expires or moves to another user, the device reverts to Pro once the current subscription validity expires; Home is not a supported starting edition | source: Microsoft Learn, "Windows subscription activation", updated 2026-07-15, fetched and read | checked: 2026-12 -->
                 </div>
                 <div class="dw">
                   <table class="ref-table">
@@ -5372,7 +5372,7 @@ Get-NetIPsecMainModeSA</pre>
                   UEFI firmware only from a GPT disk, and legacy BIOS only from MBR. A mismatch between the disk and the
                   firmware's boot mode is the commonest install failure that looks like a hardware fault. Setup says it
                   cannot install to this disk, or the finished machine reports no bootable device.
-                  <!-- fact: MBR addresses disks up to 2 TB and holds four partition table entries; Windows allows 128 GPT partitions and boots UEFI only from GPT; MBR2GPT converts without deleting data; Windows 11 requires UEFI with Secure Boot capability and TPM 2.0 | source: Microsoft Learn's Windows and GPT FAQ and MBR2GPT pages, fetched; the 2 TB limit from Microsoft Learn's disk-management pages and Windows 11's requirements from Microsoft Support, as quoted in search results | checked: 2026-11 -->
+                  <!-- fact: MBR addresses disks up to 2 TB and holds four partition table entries; Windows allows 128 GPT partitions and boots UEFI only from GPT; MBR2GPT converts without deleting data; Windows 11 requires UEFI with Secure Boot capability and TPM 2.0 | source: Microsoft Learn, "Windows and GPT FAQ", updated 2022-03-18, "Convert a disk to GPT or MBR partition scheme", updated 2025-06-17, "MBR2GPT.EXE", updated 2026-07-14, and "Windows 11 requirements", updated 2026-07-14, all fetched and read | checked: 2026-12 -->
                 </div>
                 <div class="dw">
                   <table class="ref-table">
@@ -6428,7 +6428,7 @@ Get-NetIPsecMainModeSA</pre>
         InstallShield or WiX, or a bootstrapper that unpacks an MSI and runs that. A .intunewin file is not an
         installer at all. It is the whole setup folder, compressed by Microsoft's Win32 Content Prep Tool so
         Intune can carry it, and the install command you give Intune runs whatever is inside.
-        <!-- fact: The Win32 Content Prep Tool (IntuneWinAppUtil.exe, parameters -c setup folder, -s setup file, -o output folder, -q quiet) zips every file and subfolder of the setup folder into the .intunewin file, reads the information Intune needs from an MSI setup file, caps a Windows app at 30 GB, and requires installers that run silently | source: Microsoft Learn, Prepare Win32 app content for upload, fetched and read | checked: 2026-11 -->
+        <!-- fact: The Win32 Content Prep Tool (IntuneWinAppUtil.exe, parameters -c setup folder, -s setup file, -o output folder, -q quiet) zips every file and subfolder of the setup folder into the .intunewin file, reads the information Intune needs from an MSI setup file, caps a Windows app at 30 GB, and requires installers that run silently | source: Microsoft Learn, "Prepare Win32 App Content for Upload", updated 2026-04-14, fetched and read | checked: 2026-12 -->
       </div>
       <div class="dw">
         <table class="ref-table">
@@ -6439,7 +6439,7 @@ Get-NetIPsecMainModeSA</pre>
             <tr><td>.intunewin</td><td>Nothing by itself: Intune unpacks it and runs the install command you configured</td><td>Whatever the installer inside needs</td><td>Nothing. Intune decides an app is installed with the detection rule you give it</td></tr>
           </tbody>
         </table>
-        <!-- fact: msiexec /i installs, /x uninstalls, /qn means no UI, /quiet no user interaction, /passive a progress bar only, /norestart suppresses the restart, and /L with flags such as *v writes a log | source: Microsoft Learn, msiexec (Windows commands), fetched and read | checked: 2026-11 -->
+        <!-- fact: msiexec /i installs, /x uninstalls, /qn means no UI, /quiet no user interaction, /passive a progress bar only, /norestart suppresses the restart, and /L with flags such as *v writes a log | source: Microsoft Learn, "msiexec", updated 2023-02-03, fetched and read | checked: 2026-12 -->
         <!-- fact: Inno Setup's /SILENT and /VERYSILENT, with /SUPPRESSMSGBOXES and /NORESTART; a very silent setup that needs a restart reboots without asking unless /NORESTART is given | source: jrsoftware.org, Setup Command Line Parameters, fetched and read | checked: 2026-11 -->
         <!-- fact: NSIS installers take /S for a silent install, and the switch is case sensitive, so /s does not work; an installer's author can disable it | source: the NSIS wiki and SilentInstall reference as quoted in search results; the NSIS manual's page refused the request and was not read | checked: 2026-11 -->
         <div class="concept-desc verdict">
@@ -6459,7 +6459,7 @@ Get-NetIPsecMainModeSA</pre>
         and its detection rule from the file. A Script Installer deployment type, which is what an EXE needs,
         knows only what you type. Intune works the same way: give the Content Prep Tool an MSI and it records
         what Intune needs, give it an EXE and the commands and detection rule are yours to write.
-        <!-- fact: MECM can automatically detect application information from installation files; a Windows Installer (*.msi) application type imports the folder's files; a Windows Installer detection clause checks an MSI product code; File System and Registry clauses offer "associated with a 32-bit application on 64-bit systems"; Install for system installs once for all users | source: Microsoft Learn, Create applications in Configuration Manager, fetched and read | checked: 2026-11 -->
+        <!-- fact: MECM can automatically detect application information from installation files; a Windows Installer (*.msi) application type imports the folder's files; a Windows Installer detection clause checks an MSI product code; File System and Registry clauses offer "associated with a 32-bit application on 64-bit systems"; Install for system installs once for all users | source: Microsoft Learn, "Create applications in Configuration Manager", updated 2022-10-04, fetched and read | checked: 2026-12 -->
       </div>
       <div class="dw">
         <table class="ref-table">
@@ -6489,7 +6489,7 @@ Get-NetIPsecMainModeSA</pre>
         unseen, until the tool gives up: by default after 120 minutes in MECM, its maximum allowed run time, and
         60 minutes in Intune, which allows up to 1,440. Microsoft's own advice is to test the exact command in
         the system context first.
-        <!-- fact: MECM's Maximum allowed run time defaults to 120 minutes; Intune's Installation time required defaults to 60 minutes with a maximum of 1,440; Microsoft's general tip is to test the command with psexec -accepteula -s -i cmd and confirm with whoami; calling powershell.exe from an Intune Win32 app launches 32-bit PowerShell | source: Microsoft Learn, Create applications in Configuration Manager, Add and assign Win32 apps to Intune, and the Configuration Manager application installation error codes reference, fetched and read | checked: 2026-11 -->
+        <!-- fact: MECM's Maximum allowed run time defaults to 120 minutes; Intune's Installation time required defaults to 60 minutes with a maximum of 1,440; Microsoft's general tip is to test the command with psexec -accepteula -s -i cmd and confirm with whoami; calling powershell.exe from an Intune Win32 app launches 32-bit PowerShell | source: Microsoft Learn, "Create applications in Configuration Manager", updated 2022-10-04, "Add, Assign, and Monitor a Win32 App in Microsoft Intune", updated 2026-11-11, and "Application installation common error codes reference", updated 2023-02-22, all fetched and read | checked: 2026-12 -->
       </div>
       <div class="dw">
         <pre class="code-block"><span class="com"># A command prompt running as SYSTEM, from an administrator prompt, with Sysinternals PsExec</span>
@@ -6570,9 +6570,9 @@ echo %ERRORLEVEL%</pre>
       <div class="concept-desc">
         Error 1603 and exit code 3010 mean the same thing in both tools, because both come from Windows
         Installer. The agent codes differ by tool, but several are pairs: the same failure, numbered twice.
-        <!-- fact: Windows Installer: 0 success; 1602 user canceled; 1603 fatal error during installation; 1605 only valid for installed products; 1618 another installation in progress; 1619 package could not be opened; 1625 forbidden by system policy; 1633 not supported on this platform; 1638 another version already installed; 1641 the installer has initiated a restart, success; 3010 a restart is required to complete the install, success | source: Microsoft Learn, MsiExec.exe and InstMsi.exe error messages, fetched and read | checked: 2026-11 -->
-        <!-- fact: Configuration Manager: 0x87D00324 the application was not detected after installation completed; 0x87D00325 application was still detected after uninstall completed; 0x87D00327 script is not signed; 0x87D00607 content not found; 0x87D00667 no current or future service window; 0x87D01106 failed to verify the executable file or construct the command line; 0x87D01201 not enough space in cache; 0x87D103E8 error unknown; 0x80091007 the hash value is not correct | source: Microsoft Learn, Application installation common error codes reference (Configuration Manager), fetched and read | checked: 2026-11 -->
-        <!-- fact: Intune: 0x87D1041C (-2016345060) the application was not detected after installation completed successfully; 0x87D103E8 unknown error | source: Microsoft Learn, Intune app installation error reference, fetched and read | checked: 2026-11 -->
+        <!-- fact: Windows Installer: 0 success; 1602 user canceled; 1603 fatal error during installation; 1605 only valid for installed products; 1618 another installation in progress; 1619 package could not be opened; 1625 forbidden by system policy; 1633 not supported on this platform; 1638 another version already installed; 1641 the installer has initiated a restart, success; 3010 a restart is required to complete the install, success | source: Microsoft Learn, "MsiExec.exe and InstMsi.exe error messages (for developers)", updated 2023-03-08, fetched and read | checked: 2026-12 -->
+        <!-- fact: Configuration Manager: 0x87D00324 the application was not detected after installation completed; 0x87D00325 application was still detected after uninstall completed; 0x87D00327 script is not signed; 0x87D00607 content not found; 0x87D00667 no current or future service window; 0x87D01106 failed to verify the executable file or construct the command line; 0x87D01201 not enough space in cache; 0x87D103E8 error unknown; 0x80091007 the hash value is not correct | source: Microsoft Learn, "Application installation common error codes reference", updated 2023-02-22, fetched and read | checked: 2026-12 -->
+        <!-- fact: Intune: 0x87D1041C (-2016345060) the application was not detected after installation completed successfully; 0x87D103E8 unknown error | source: Microsoft Learn, "Intune app installation error reference", updated 2026-03-30, fetched and read | checked: 2026-12 -->
       </div>
       <div class="dw">
         <table class="ref-table">
@@ -6610,7 +6610,7 @@ echo %ERRORLEVEL%</pre>
         app, with a type for each code, and an exit code nobody mapped is a failure. An MSI's codes are known in
         advance, and a vendor's EXE may return anything, so its codes have to be found and added before the
         first deployment.
-        <!-- fact: Intune Win32 return code types are Failed, Hard reboot, Soft reboot, Retry and Success; Retry makes three attempts five minutes apart; Installation time required defaults to 60 minutes, maximum 1,440. MECM return code types are Success (no reboot), Failure (no reboot), Hard Reboot, Soft Reboot and Fast Retry, which retries every two hours for a total of 10 times; Maximum allowed run time defaults to 120 minutes | source: Microsoft Learn, Add and assign Win32 apps to Intune, and Create applications in Configuration Manager, fetched and read | checked: 2026-11 -->
+        <!-- fact: Intune Win32 return code types are Failed, Hard reboot, Soft reboot, Retry and Success; Retry makes three attempts five minutes apart; Installation time required defaults to 60 minutes, maximum 1,440. MECM return code types are Success (no reboot), Failure (no reboot), Hard Reboot, Soft Reboot and Fast Retry, which retries every two hours for a total of 10 times; Maximum allowed run time defaults to 120 minutes | source: Microsoft Learn, "Add, Assign, and Monitor a Win32 App in Microsoft Intune", updated 2026-11-11, and "Create applications in Configuration Manager", updated 2022-10-04, both fetched and read | checked: 2026-12 -->
         <!-- fact: Intune's default return codes on a new Win32 app are 0 and 1707 success, 3010 soft reboot, 1641 hard reboot and 1618 retry | source: AdminStudio and Patch My PC documentation and a PowerShell Gallery module, as quoted in search results; Microsoft's page says defaults are added but was not found listing them | checked: 2026-11 -->
       </div>
       <div class="dw">
