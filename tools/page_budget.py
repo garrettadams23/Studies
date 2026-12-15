@@ -189,6 +189,33 @@ would: 3.85x when first set, 3.672x at 1,535 topics, **3.628x today**. gzip_kb
 is therefore re-derived rather than scaled — 12.0 MB at 3.628x is 3,387 KB, and
 the budget is 3,550 KB so that raw_mb still fails about 5% first.
 
+### And to 16.0 MB, the stop that was already priced
+
+The 12.0 MB ceiling fired at 1,718 topics, 80 bytes under it, when the owner
+asked for two endpoint topics that came to about 27 KB together: 32-bit against
+64-bit Windows, and dependencies against supersedence. Asked on December 15,
+2026, the owner took the stop this file had already priced, 16.0 MB, over a
+13.0 MB step, over trimming content to fit, and over the lever below.
+
+What the estimate above got wrong was the size of a topic, not how fast topics
+arrive. "~900 cards of headroom" divided 4.3 MB by about 4.9 KB a topic; topics
+are 7.2 KB as built today, so the same megabytes held fewer of them. At 7.2 KB,
+16.0 MB is ~570 more topics: a ceiling a wave can still walk into, so it is
+still a budget. What it costs, read off the curve above: ~5.3 s of throttled
+load at the ceiling, ~53 ms of search and ~65 MB of heap.
+
+The lever not pulled, priced for whoever reaches 16.0: the fact anchors are
+1.3 MB of the built page, 10.8% of it, as 2,074 HTML comments that no check
+reads from index.html. `check_volatility.py`, `check_error_codes.py` and
+`screen_draft.py` read them in data/*.html, so the build could drop them from
+the page without a reader or a gate noticing. The cost is that the live page's
+source would stop carrying its citations, which is the owner's call as well.
+
+gzip_kb is re-derived from the page as built with the two topics, which
+compresses at **3.612x**: 16.0 MB at that ratio is 4,537 KB, and the budget is
+4,750 KB so that raw_mb still fails about 5% first. content_elements moves with
+the ceiling, 262,500 to 350,000, keeping its ratio to raw_mb.
+
 ### The tripwire had got in front of the wall
 
 3.85x held when it was measured. At 1,535 topics the page compresses at
@@ -239,10 +266,10 @@ PAGE = ROOT / "index.html"
 # values. raw_mb is the one meant to bind; the other three sit behind it so that
 # whichever fails, it is the one a content wave actually moves.
 BUDGET = {
-    "raw_mb": 12.0,               # the real ceiling — the owner's call, priced above, not derived from load time
-    "gzip_kb": 3_550,             # 12.0 MB at the measured 3.628x, plus drift room — re-derive when raw_mb moves
+    "raw_mb": 16.0,               # the real ceiling — the owner's call, priced above, not derived from load time
+    "gzip_kb": 4_750,             # 16.0 MB at the measured 3.612x, plus drift room — re-derive when raw_mb moves
     "dom_elements": 1_500,        # built at load: shell + one header per domain. ~70 domains of room
-    "content_elements": 262_500,  # the deferred library at the raw_mb ceiling, at 80 elements/topic
+    "content_elements": 350_000,  # the deferred library at the raw_mb ceiling, moved with it from 262,500 at 12.0
 }
 
 # Topics, so the report can turn "7% left" into "room for ~139 more cards".

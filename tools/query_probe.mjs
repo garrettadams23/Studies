@@ -337,6 +337,22 @@ const READERS = [
     ["intune vs mecm error codes", "", "endpoint/app-deployment-error-codes-intune-and-mecm-side-by-side-by-w"],
     ["error 1603", "", "endpoint/app-deployment-error-codes-intune-and-mecm-side-by-side-by-w"],
     ["exit code 3010", "", "endpoint/app-deployment-error-codes-intune-and-mecm-side-by-side-by-w"],
+    // ── two-hundred-and-fifty-fifth wave: the owner's architecture and supersedence items, added before their topics ──
+    // Opened at 0 of 12: two zeros, `syswow64` a word the site had never written and `x86 vs x64` with both
+    // words on the site but in no card together, and ten that found other cards. `wow6432node` reached one,
+    // the MSI topic's trap row, which names the key and not why it exists.
+    ["32 bit vs 64 bit", "", "endpoint/32-bit-vs-64-bit-windows-x86-x64-arm64-what-wow64-redirects"],
+    ["x86 vs x64", "", "endpoint/32-bit-vs-64-bit-windows-x86-x64-arm64-what-wow64-redirects"],
+    ["what does x86 mean", "", "endpoint/32-bit-vs-64-bit-windows-x86-x64-arm64-what-wow64-redirects"],
+    ["program files x86", "", "endpoint/32-bit-vs-64-bit-windows-x86-x64-arm64-what-wow64-redirects"],
+    ["syswow64 vs system32", "", "endpoint/32-bit-vs-64-bit-windows-x86-x64-arm64-what-wow64-redirects"],
+    ["wow6432node", "", "endpoint/32-bit-vs-64-bit-windows-x86-x64-arm64-what-wow64-redirects"],
+    ["is my windows 32 or 64 bit", "", "endpoint/32-bit-vs-64-bit-windows-x86-x64-arm64-what-wow64-redirects"],
+    ["dependencies vs supersedence", "", "endpoint/dependencies-vs-supersedence-what-installs-first-and-what-ge"],
+    ["intune app supersedence", "", "endpoint/dependencies-vs-supersedence-what-installs-first-and-what-ge"],
+    ["win32 app dependencies", "", "endpoint/dependencies-vs-supersedence-what-installs-first-and-what-ge"],
+    ["uninstall previous version", "", "endpoint/dependencies-vs-supersedence-what-installs-first-and-what-ge"],
+    ["supersede an application", "", "endpoint/dependencies-vs-supersedence-what-installs-first-and-what-ge"],
     // ── sixteenth wave: MS-102's identity and Purview objectives, added before their topics ──
     // Opened at 0 of 13: nine zeros, `idfix` and `password writeback` among them, and four that
     // found other cards. `endpoint dlp` reached ten, none of them about Purview's endpoint agent.

@@ -6635,6 +6635,238 @@ echo %ERRORLEVEL%</pre>
     </div>
   </div>
 </div>
+<div class="topic" data-reviewed="2026-12">
+  <!-- ── TOPIC: 32-BIT VS 64-BIT WINDOWS ────────────────────────────── -->
+  <div class="topic-header">
+    <span class="topic-icon">🔀</span>
+    <span class="topic-name">32-bit vs 64-bit Windows — x86, x64, ARM64 &amp; What WOW64 Redirects</span>
+    <span class="topic-badge">Packaging • Architecture</span>
+    <span class="topic-chev">▶</span>
+  </div>
+  <div class="topic-body">
+    <div class="concept-card">
+      <div class="concept-label">The names</div>
+      <div class="concept-title">x86 Is the 32-bit One: the 86 Names a Processor Family, Not a Bit Count</div>
+      <div class="concept-desc">
+        The labels come from history, not arithmetic. Intel's 8086 of 1978 was followed by the 80186, 80286,
+        80386 and 80486, and because those model numbers end in 86 the family became x86. The 80386 of 1985 was
+        its first 32-bit processor, which is why Windows still calls 32-bit software x86. The 64-bit extension
+        of the same instruction set, announced by AMD <span class="acro-exp">(Advanced Micro Devices)</span> in 1999 and first sold in its Opteron in 2003, goes by
+        several names, AMD64, x86-64 and Intel 64 among them, and Microsoft calls it x64. So x64 is the 64-bit
+        successor of x86, not a rival to it, and a 64-bit Windows PC runs x86 programs as well as x64 ones. A
+        32-bit Windows can't run 64-bit code at all, even on a 64-bit processor.
+        <!-- fact: x86 is named for the successors of Intel's 8086 (1978) whose names end in 86, the 80186, 80286, 80386 and 80486; its 32-bit generation, IA-32, began with the 80386 in 1985; x86-64, also known as AMD64, x86_64, x64 and Intel 64, is a 64-bit extension of the x86 instruction set, announced in 1999 and first available in AMD's Opteron in 2003; Microsoft uses x64, and Windows uses AMD64 internally; a 32-bit operating system on an x86-64 processor runs in legacy mode, where only 16-bit and 32-bit code can be executed; the x32 ABI, introduced in Linux 3.4, runs programs in 64-bit mode with 32-bit pointers | source: Wikipedia's x86 and x86-64 articles, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Name</th><th>Bits</th><th>What it is</th><th>Where Windows shows it</th></tr></thead>
+          <tbody>
+            <tr><td>x86, IA-32</td><td>32</td><td>Intel's 8086 family, from the 80386 on</td><td><code>Program Files (x86)</code>, and <code>PROCESSOR_ARCHITECTURE=x86</code> in a 32-bit process</td></tr>
+            <tr><td>x64, AMD64, x86-64, Intel 64</td><td>64</td><td>The 64-bit extension of x86, which runs x86 programs too</td><td><code>PROCESSOR_ARCHITECTURE=AMD64</code>, on Intel and AMD processors alike</td></tr>
+            <tr><td>ARM64</td><td>64</td><td>64-bit Arm, the processors in Windows on Arm PCs</td><td><code>PROCESSOR_ARCHITECTURE=ARM64</code></td></tr>
+            <tr><td>x32</td><td>64-bit mode, 32-bit pointers</td><td>A Linux ABI <span class="acro-exp">(Application Binary Interface)</span>, added in Linux 3.4</td><td>Nowhere: it is not among the values Windows sets</td></tr>
+          </tbody>
+        </table>
+        <!-- fact: for a 64-bit process WOW64 sets PROCESSOR_ARCHITECTURE to AMD64, IA64 or ARM64; for a 32-bit process it sets PROCESSOR_ARCHITECTURE=x86, PROCESSOR_ARCHITEW6432 to the native value, ProgramFiles to ProgramFiles(x86) and ProgramW6432 to the 64-bit ProgramFiles | source: Microsoft Learn, "WOW64 Implementation Details", updated 2020-08-19, fetched and read | checked: 2026-12 -->
+        <div class="concept-desc verdict">
+          <strong class="c-amber">x86 means 32-bit and x64 means 64-bit, whoever made the processor.</strong>
+          AMD64 in a Windows variable is x64 on an Intel processor too, and a download offered as x86 is the
+          32-bit build. 32x, 64x and 84x are not architecture names, only slips for x86 and x64.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">What WOW64 does</div>
+      <div class="concept-title">System32 Is the 64-bit Folder: How 64-bit Windows Keeps 32-bit Programs Apart</div>
+      <div class="concept-desc">
+        64-bit Windows runs 32-bit programs through WOW64, a layer that comes with Windows and needs no
+        enabling, on x64 and ARM64 alike. It keeps the two kinds from colliding, and no process can mix them:
+        a 32-bit process can't load a 64-bit DLL <span class="acro-exp">(Dynamic Link Library)</span>, and a 64-bit process can't load a 32-bit one. 16-bit
+        programs don't run at all; they fail with <code>ERROR_BAD_EXE_FORMAT</code>. What the 64 bits buy is
+        memory. A 32-bit Windows 10 uses 4 GB of RAM <span class="acro-exp">(Random Access Memory)</span> at most, where 64-bit Windows 10 Pro reaches 2 TB, and on
+        64-bit Windows a 32-bit process still gets 2 GB of address space by default, or 4 GB if it is built
+        large-address aware, against 128 TB for a 64-bit one.
+        <!-- fact: WOW64 is the x86 emulator that lets 32-bit Windows applications run on 64-bit Windows, x86 on x64 and x86 or 32-bit ARM on ARM64; it is provided with the operating system and does not have to be enabled; 32-bit processes cannot load 64-bit DLLs for execution, and 64-bit processes cannot load 32-bit DLLs; 64-bit Windows does not run 16-bit applications, which fail with ERROR_BAD_EXE_FORMAT | source: Microsoft Learn, "Running 32-bit Applications", updated 2020-08-19, fetched and read | checked: 2026-12 -->
+        <!-- fact: physical memory limits for Windows 10, X86 against X64: Home 4 GB and 128 GB, Pro 4 GB and 2 TB, Pro for Workstations 4 GB and 6 TB; on 64-bit Windows a 32-bit process gets 2 GB of user-mode address space by default and 4 GB with IMAGE_FILE_LARGE_ADDRESS_AWARE set, and a 64-bit process 128 TB on x64 from Windows 8.1 | source: Microsoft Learn, "Memory Limits for Windows and Windows Server Releases", updated 2025-06-11, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>A 32-bit program asks for</th><th>WOW64 gives it</th><th>To reach the 64-bit one</th></tr></thead>
+          <tbody>
+            <tr><td><code>%windir%\System32</code></td><td><code>%windir%\SysWOW64</code>, where the 32-bit copies of the system DLLs live; <code>catroot</code>, <code>catroot2</code>, <code>driverstore</code>, <code>drivers\etc</code>, <code>logfiles</code> and <code>spool</code> are not redirected</td><td><code>%windir%\Sysnative</code>, an alias only a 32-bit process can use</td></tr>
+            <tr><td><code>HKLM\SOFTWARE</code></td><td><code>HKLM\SOFTWARE\Wow6432Node</code>, uninstall entries included; some subkeys, such as <code>Policies</code> and <code>App Paths</code> under <code>CurrentVersion</code>, are shared, one copy for both</td><td><code>reg query</code> with <code>/reg:64</code>, or any 64-bit tool</td></tr>
+            <tr><td><code>%ProgramFiles%</code></td><td><code>Program Files (x86)</code>, because WOW64 points a 32-bit process's variable there</td><td><code>%ProgramW6432%</code></td></tr>
+          </tbody>
+        </table>
+        <!-- fact: %windir%\System32 is reserved for 64-bit applications on 64-bit Windows; because most DLL names did not change, 32-bit versions are stored in another directory, %windir%\SysWOW64, and WOW64 redirects a 32-bit application there; catroot, catroot2, driverstore, drivers\etc, logfiles and spool under system32 are exempt; a 32-bit application reaches the native system directory through %windir%\Sysnative, a virtual directory that 64-bit applications cannot use | source: Microsoft Learn, "File System Redirector", updated 2023-02-02, fetched and read | checked: 2026-12 -->
+        <!-- fact: redirected keys are mapped to physical locations under Wow6432Node, HKEY_LOCAL_MACHINE\Software to HKEY_LOCAL_MACHINE\Software\Wow6432Node; from Windows 7, HKLM\SOFTWARE is redirected and subkeys inherit the parent's behavior unless listed, so CurrentVersion\Uninstall is redirected, while CurrentVersion\App Paths and CurrentVersion\Policies are shared; reg query takes /reg:32 and /reg:64 to read the 32-bit or the 64-bit registry view | source: Microsoft Learn, "Registry Redirector", updated 2019-08-23, "Registry Keys Affected by Windows Installations That Include Windows on Windows (WOW) Support For Multiple Processor Architectures", updated 2022-03-25, and "reg query", updated 2023-02-03, all fetched and read | checked: 2026-12 -->
+        <div class="concept-desc verdict">
+          <strong class="c-amber">System32 holds the 64-bit files and SysWOW64 the 32-bit ones.</strong>
+          The names read backward because most system DLLs kept their names when they became 64-bit, so the
+          32-bit copies were the ones moved. A 32-bit tool that cannot see a file in System32 or a key under
+          <code>HKLM\SOFTWARE</code> is usually being shown its own view.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Packaging and support</div>
+      <div class="concept-title">Tell the Deployment Tool Which View to Look In, and Check the Architecture First</div>
+      <div class="concept-desc">
+        The deployment tools see the same split. An Intune Win32 app's requirements name the architectures it
+        installs on, and its detection rules look in the 64-bit registry and paths unless
+        <em>Associated with a 32-bit app on 64-bit clients</em> is set to Yes; MECM <span class="acro-exp">(Microsoft Endpoint Configuration Manager)</span>'s File System and Registry
+        clauses have the same option. An Intune install command that calls <code>powershell.exe</code> gets
+        32-bit PowerShell, so a script writing to <code>HKLM\SOFTWARE</code> lands in Wow6432Node; Microsoft's
+        fix is to call <code>%SystemRoot%\Sysnative\WindowsPowerShell\v1.0\powershell.exe</code>. At the desk,
+        the answer is next to System type in Settings &gt; System &gt; About. Windows 11 is 64-bit only, and a
+        32-bit Windows 10 PC becomes 64-bit only by a clean install: reformat the disk, install 64-bit Windows,
+        and reinstall everything.
+        <!-- fact: an Intune Win32 app's requirements include Operating system architecture, the architectures needed to install the app; file, folder and registry detection rules have Associated with a 32-bit app on 64-bit clients, No by default, which searches the 64-bit registry and expands paths in the 64-bit context; script rules have Run script as 32-bit process on 64-bit clients, No by default; calling powershell.exe in the install or uninstall command launches 32-bit PowerShell, and %SystemRoot%\Sysnative\WindowsPowerShell\v1.0\powershell.exe forces 64-bit | source: Microsoft Learn, "Add, Assign, and Monitor a Win32 App in Microsoft Intune", updated 2026-11-11, fetched and read | checked: 2026-12 -->
+        <!-- fact: MECM's File System and Registry detection clauses offer an option saying the file, folder or key is associated with a 32-bit application on 64-bit systems, which makes the client check the 32-bit locations first | source: Microsoft Learn, "Create applications in Configuration Manager", updated 2022-10-04, fetched and read | checked: 2026-12 -->
+        <!-- fact: upgrading from the 32-bit to the 64-bit version of Windows requires reformatting the hard disk, installing the 64-bit version and reinstalling everything else; Windows 11 and later are 64-bit only; the architecture is listed next to System type under Device specifications in Settings, System, About | source: Microsoft Support, "32-bit and 64-bit Windows: Frequently asked questions", updated 2026-03-20, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <pre class="code-block"><span class="com">REM Which Windows is this? AMD64 means x64, whoever made the processor</span>
+echo %PROCESSOR_ARCHITECTURE%
+<span class="com">REM Start a 32-bit prompt and ask again: x86, then the real architecture</span>
+%windir%\SysWOW64\cmd.exe
+echo %PROCESSOR_ARCHITECTURE% %PROCESSOR_ARCHITEW6432%
+exit
+<span class="com">REM A 32-bit app's uninstall entry, read through the 32-bit registry view</span>
+reg query "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall" /s /f "Contoso" /reg:32</pre>
+        <table class="ref-table">
+          <thead><tr><th>Where</th><th>What goes wrong</th><th>Fix</th></tr></thead>
+          <tbody>
+            <tr><td>A detection rule for a 32-bit app</td><td>Left at No, it looks in the 64-bit registry and paths and never finds the app</td><td>Set the rule's 32-bit option, in Intune or MECM</td></tr>
+            <tr><td><code>powershell.exe</code> in an Intune install command</td><td>32-bit PowerShell runs, and its registry and System32 paths are redirected</td><td>Call PowerShell through <code>Sysnative</code></td></tr>
+            <tr><td>An app or driver on Windows on Arm</td><td>Windows 11 emulates x86 and x64 apps, Windows 10 x86 only, and emulation covers user-mode code, never drivers</td><td>The vendor's ARM64 build where there is one; for a driver, nothing else works</td></tr>
+          </tbody>
+        </table>
+        <!-- fact: Windows 11 on Arm emulates x86 and x64 apps, with the Prism emulator from Windows 11 24H2, and Windows 10 on Arm x86 apps only; x86 apps on Arm get WOW64's file system and registry redirection, and x64 apps have no WOW64 layer; emulation supports only user-mode code and not drivers, so kernel-mode components must be compiled as Arm64 | source: Microsoft Learn, "How emulation works on Arm", updated 2025-11-07, fetched and read | checked: 2026-12 -->
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Find out which build an app is before you write its detection rule.</strong>
+          A path under Program Files (x86) or an uninstall key under Wow6432Node says 32-bit, and every rule
+          that looks for the app must say so too. What each package is, and how its failures read, are in
+          <span class="xref">MSI, EXE &amp; .intunewin — What Each Package Is, and How It Installs</span> and
+          <span class="xref">App Deployment Error Codes — Intune and MECM Side by Side, by What Raised Them</span>;
+          why processors are moving to ARM64 is in
+          <span class="xref">Instruction Sets — x86-64, ARM64, RISC-V &amp; Why the Shift Is Happening</span>.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="topic" data-reviewed="2026-12">
+  <!-- ── TOPIC: DEPENDENCIES VS SUPERSEDENCE ────────────────────────── -->
+  <div class="topic-header">
+    <span class="topic-icon">🔗</span>
+    <span class="topic-name">Dependencies vs Supersedence — What Installs First, and What Gets Replaced</span>
+    <span class="topic-badge">Packaging • Relationships</span>
+    <span class="topic-chev">▶</span>
+  </div>
+  <div class="topic-body">
+    <div class="concept-card">
+      <div class="concept-label">Two relationships</div>
+      <div class="concept-title">A Dependency Installs Before the App; a Superseded App Is Updated or Replaced by It</div>
+      <div class="concept-desc">
+        Both are set on the app you deploy, and they answer different questions. A dependency names an app that
+        must be on the device first, such as a runtime the app was built with, so Intune or MECM <span class="acro-exp">(Microsoft Endpoint Configuration Manager)</span> installs it
+        before the app. Supersedence names an app this one takes the place of: it either updates the old app, when the
+        new installer upgrades it in place, or replaces it, when the old app is uninstalled and the new one
+        installed. Both tools call the prerequisite the <em>dependent app</em>, the reverse of everyday English,
+        and in Intune both relationships exist only between Win32 apps.
+        <!-- fact: Intune app dependencies require one or more dependent apps to be installed before the app; any Win32 app dependency must also be a Win32 app; supersedence can only be applied to Win32 apps, and updates or replaces existing ones with newer versions of the same app or an entirely different app; MECM dependencies are deployment types from another application that the client must install before this deployment type | source: Microsoft Learn, "Add, Assign, and Monitor a Win32 App in Microsoft Intune", updated 2026-11-11, "Add Win32 app supersedence", updated 2026-04-14, and "Create applications in Configuration Manager", updated 2022-10-04, all fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th></th><th>Dependency</th><th>Supersedence</th></tr></thead>
+          <tbody>
+            <tr><td>The question</td><td>What must be on the device first?</td><td>What does this app take the place of?</td></tr>
+            <tr><td>Does the other app need assigning?</td><td>No. A dependent app set to <em>Automatically install</em>, Intune's default, installs without an assignment, and in MECM one set to <em>Auto Install</em> needs no deployment</td><td>The superseding app does. Unassigned, Intune ignores it; assigned, it supersedes the old app on that device whether the old app is assigned or not</td></tr>
+            <tr><td>When it can't be met</td><td>With automatic install off, Intune doesn't attempt the app and reports the dependency as failed</td><td>When a replaced app's detection rule still finds it after the uninstall, the new app isn't installed</td></tr>
+            <tr><td>How large</td><td>Intune: 100, counting nested dependencies and the app itself. MECM: five in a chain</td><td>Intune: 10 apps across the whole relationship. MECM: Microsoft advises five levels at most</td></tr>
+            <tr><td>On uninstall</td><td>Uninstalling the app does nothing to its dependencies, and the Company Portal shows no uninstall button for a dependent app</td><td>Replacement runs the old app's uninstall command; an update sends none</td></tr>
+          </tbody>
+        </table>
+        <!-- fact: Automatically install is Yes by default for each dependency, and dependent apps need not be assigned; with it off, the Win32 app installation is not attempted and the dependency is flagged as failed; there is a maximum of 100 dependencies, including nested ones and the app itself; dependencies do not apply to uninstalling a Win32 app, and the Company Portal shows no uninstall button for a dependent app; superseding apps get no automatic targeting and are ignored when untargeted, and supersede on a targeted device whether or not the superseded app is targeted; a replaced app that detection still finds keeps the superseding app from installing; there is a maximum of 10 nodes in a supersedence relationship | source: Microsoft Learn, "Add, Assign, and Monitor a Win32 App in Microsoft Intune", updated 2026-11-11, and "Add Win32 app supersedence", updated 2026-04-14, both fetched and read | checked: 2026-12 -->
+        <!-- fact: MECM supports at most five dependencies in a chain, and a dependent application set to Auto Install needs no deployment; supersedence chains are best limited to five levels deep | source: Microsoft Learn, "Create applications in Configuration Manager", updated 2022-10-04, and "Revise and supersede applications in Configuration Manager", updated 2022-10-04, both fetched and read | checked: 2026-12 -->
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Dependencies are pulled in; supersedence has to be pushed.</strong>
+          A dependency installs with no assignment of its own, and a superseding app with no assignment does
+          nothing at all. When supersedence seems to have done nothing, check that the new app is assigned, and
+          then check the old app's detection rule.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Update or replace</div>
+      <div class="concept-title">Uninstall Previous Version: Off to Update, On to Replace</div>
+      <div class="concept-desc">
+        One setting per superseded app decides what supersedence does. In Intune it is <em>Uninstall previous
+        version</em>. Off, the new installer is trusted to upgrade the old app and Intune sends no uninstall;
+        on, Intune runs the old app's uninstall command, and installs the new app once detection no longer
+        finds the old one. When you supersede an application in MECM the same choice is the <em>Uninstall</em>
+        box, and Microsoft draws the line by identity: a newer version of the same application is an upgrade with the box
+        clear, and a different application is a replacement with it checked. With the box checked, both deployments must target the same kind of
+        collection: one deployed to devices can't be superseded by one deployed to users.
+        <!-- fact: to update an app, disable Uninstall previous version, and to replace one, enable it; if the new installer updates the old app automatically, no uninstall command is needed; on replacement the old app is uninstalled and the new one installed once the agent no longer detects the old; in MECM, Uninstall left clear updates to a newer version of the same application with the same application ID, and selected changes to a different application with a different ID; with uninstall chosen, a deployment type deployed to a device collection cannot be superseded by one deployed to a user collection | source: Microsoft Learn, "Add, Assign, and Monitor a Win32 App in Microsoft Intune", updated 2026-11-11, "Add Win32 app supersedence", updated 2026-04-14, and "Revise and supersede applications in Configuration Manager", updated 2022-10-04, all fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>On the device, with the new app assigned</th><th>Update (uninstall off)</th><th>Replace (uninstall on)</th></tr></thead>
+          <tbody>
+            <tr><td>Neither app</td><td>Install the new app</td><td>Install the new app</td></tr>
+            <tr><td>Only the old app</td><td>Install the new app; the old one goes only if the new installer removes it</td><td>Uninstall the old app, then install the new one</td></tr>
+            <tr><td>Only the new app</td><td>Nothing</td><td>Nothing</td></tr>
+            <tr><td>Both</td><td>Nothing</td><td>Uninstall the old app</td></tr>
+          </tbody>
+        </table>
+        <!-- fact: Intune's cases with both apps targeted: neither detected installs the superseding app; only the superseded app detected installs the new app on update, leaving the old to the new installer, and on replacement uninstalls the old then installs the new; only the superseding app detected does nothing; both detected does nothing on update and uninstalls the old app on replacement; every app in a chain is superseded by the chain's superseding app; for available intent only superseding apps show in the Company Portal | source: Microsoft Learn, "Add Win32 app supersedence", updated 2026-04-14, fetched and read | checked: 2026-12 -->
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Let the installer decide which one you choose.</strong>
+          If the new version's installer upgrades the old one itself, leave uninstall off: Microsoft's guidance
+          is that the uninstall command isn't needed. Turn it on when the two are different products. A chain
+          ends at one app: in Intune every app in it is superseded by the app that supersedes the rest, and for an Available
+          assignment the Company Portal shows only the superseding app.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">When they meet</div>
+      <div class="concept-title">When a Dependency and a Supersedence Share an App, Supersedence Wins or Intune Reports a Conflict</div>
+      <div class="concept-desc">
+        Both relationships can sit in one group of related apps, and Intune enforces supersedence in preference
+        to a dependency, reporting a conflict where the two can't both hold. Apps in a dependency relationship
+        can't be deleted until it is removed, and creating either relationship takes the Mobile apps
+        <em>Relate</em> permission, which the built-in Application Manager and School administrator roles have.
+        In MECM, to move a main application to a new version of its runtime, put both versions of the runtime in the
+        same dependency group and supersede the old with the new; the client installs the one highest in the
+        supersedence chain.
+        <!-- fact: supersedence and dependency relationships can be in the same app subgraph; enforcement prefers supersedence, and Intune reports a conflict state; A depends on B and C supersedes B reports a conflict; A depends on B and C replaces A installs C, replaces A and leaves B; A depends on B and C with B superseding C does not go through; creating either relationship needs the Mobile apps Relate permission, in the Application Manager and School administrator roles; Win32 apps in a dependency relationship cannot be deleted until it is removed | source: Microsoft Learn, "Add Win32 app supersedence", updated 2026-04-14, and "Add, Assign, and Monitor a Win32 App in Microsoft Intune", updated 2026-11-11, both fetched and read | checked: 2026-12 -->
+        <!-- fact: to update a dependent application, keep the new and original dependent applications in the same dependency group of the main application and supersede the original with the new; Configuration Manager installs the highest dependent application in the supersedence chain | source: Microsoft Learn, "Revise and supersede applications in Configuration Manager", updated 2022-10-04, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Relationships</th><th>What Intune does</th></tr></thead>
+          <tbody>
+            <tr><td>A depends on B; C supersedes B</td><td>A reports a conflict</td></tr>
+            <tr><td>A depends on B; C replaces A</td><td>C installs and A is replaced; B stays on the device</td></tr>
+            <tr><td>A depends on B and C; B supersedes C</td><td>The supersedence doesn't go through</td></tr>
+          </tbody>
+        </table>
+        <!-- fact: decline superseded updates in WSUS once the superseding updates are deployed and the superseded ones are no longer needed | source: Microsoft Learn, "Windows Server Update Services (WSUS) maintenance guide for Configuration Manager", updated 2026-03-30, fetched and read | checked: 2026-12 -->
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Superseding an app leaves its dependencies behind.</strong>
+          Replacing A does not remove the runtime A pulled in, so retire a dependency on purpose, once nothing on
+          the device needs it. Software updates use the word for something else: a superseded Windows update is
+          declined in WSUS <span class="acro-exp">(Windows Server Update Services)</span> once the update superseding it is deployed, which is covered in
+          <span class="xref">MECM Deployment &amp; Content Troubleshooting</span>. The packaging steps around
+          both relationships are in <span class="xref">Win32 App Packaging — .intunewin End to End</span>.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- /domain-body endpoint -->
 

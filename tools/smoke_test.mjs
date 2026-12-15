@@ -734,9 +734,14 @@ const startJump = await page.evaluate(async () => {
   const t = document.getElementById(location.hash.slice(1));
   // The heading carries its inline acronym expansions; the card stores the
   // title as written. Compare like for like by dropping the expansion spans,
-  // which is exactly what plainLabel() does when the card's names are matched.
+  // which is exactly what plainLabel() does when the card's names are matched,
+  // and take the space in front of each span with it, as labelText() does.
   const name = t?.querySelector(".topic-name")?.cloneNode(true);
-  name?.querySelectorAll(".acro-exp").forEach(e => e.remove());
+  name?.querySelectorAll(".acro-exp").forEach(e => {
+    const before = e.previousSibling;
+    if (before && before.nodeType === 3) before.textContent = before.textContent.replace(/\s+$/, "");
+    e.remove();
+  });
   const got = (name?.textContent || "").replace(/\s+/g, " ").trim();
   return { want, got,
            open: !!t?.querySelector(".topic-body")?.classList.contains("open") };
@@ -834,7 +839,13 @@ const saJump = await page.evaluate(async () => {
   await new Promise(r => setTimeout(r, 400));
   const t = document.getElementById(location.hash.slice(1));
   const name = t?.querySelector(".topic-name")?.cloneNode(true);
-  name?.querySelectorAll(".acro-exp").forEach(e => e.remove());
+  // The span owns the space in front of it, as script.js's labelText() has it: removing the span alone strands
+  // that space before any punctuation that followed the acronym, and "MSI, EXE" reads back as "MSI , EXE".
+  name?.querySelectorAll(".acro-exp").forEach(e => {
+    const before = e.previousSibling;
+    if (before && before.nodeType === 3) before.textContent = before.textContent.replace(/\s+$/, "");
+    e.remove();
+  });
   return { want, got: (name?.textContent || "").replace(/\s+/g, " ").trim(),
            open: !!t?.querySelector(".topic-body")?.classList.contains("open") };
 });
