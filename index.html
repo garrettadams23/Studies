@@ -96293,7 +96293,7 @@ sit behind both, so an app that spans platforms can hold one standard of moderat
 </div>
 </div>
 <!-- ── TOPIC: AZURE SPEECH & TRANSLATOR ─────────────────────────────── -->
-<div class="topic" id="azure-speech-translator-real-time-fast-and-batch-transcripti" data-reviewed="2026-11" data-read="11" data-level="core">
+<div class="topic" id="azure-speech-translator-real-time-fast-and-batch-transcripti" data-reviewed="2026-12" data-read="11" data-level="core">
 <div class="topic-header">
 <span class="topic-icon">🗣️</span>
 <span class="topic-name">Azure Speech &amp; Translator — Real-Time, Fast and Batch Transcription, Custom Speech, Neural Voices and SSML, Speech Translation, Voice Live</span>
@@ -96321,10 +96321,12 @@ and training.
 minutes to start and 24 hours to finish, though Microsoft puts the 90th percentile under six hours. Azure LLM
 Speech, a speech model built on a large language model and reached through enhanced mode on the fast endpoint,
 adds transcription and translation tuned by prompt, and
-MAI-Transcribe-2 is offered as an alternative model whose availability Microsoft says to check first.</span>
+MAI-Transcribe-2 is offered as an alternative model whose availability Microsoft says to check first. A
+second model of its family, MAI-Transcribe-2.5, covers 65 languages to its 60.</span>
 <!-- fact: Azure Speech in Foundry Tools provides speech to text, text to speech and other capabilities through a Microsoft Foundry resource, runs in the cloud or at the edge in containers, and is used through the Speech CLI, Speech SDK and REST APIs; Azure LLM Speech, available through enhanced mode on the fast transcription endpoint, supports transcribe and translate with prompt-tuning | source: Microsoft Learn, "What is Azure Speech?", updated 2026-11-02, fetched and read | checked: 2026-12 -->
 <!-- fact: speech to text supports real-time, fast (synchronous) and batch (asynchronous) transcription; real-time transcription gives intermediate results for live audio, suits live captioning and contact center agents, and can transcribe up to two audio channels independently; fast transcription returns results synchronously and faster than real time with predictable latency, for voicemail, meeting notes and video editing; Azure Transcribe, the default model when enhanced mode isn't enabled, offers diarization, phrase lists, language identification and timestamps; MAI-Transcribe-2 is an alternative model whose availability and preview status should be checked; batch transcription suits large volumes of stored audio such as contact center post-call analytics for QA, compliance, customer satisfaction and agent training | source: Microsoft Learn, "What is speech to text?", updated 2026-11-02, fetched and read | checked: 2026-12 -->
 <!-- fact: batch transcription takes multiple files per request or an Azure Blob Storage container, transcribes files concurrently, and stores results in a storage container; jobs are scheduled on a best-effort basis, and at peak hours a job might take up to 30 minutes to start processing and up to 24 hours to complete, while the 90th percentile latency is less than 6 hours | source: Microsoft Learn, "What is batch transcription?", updated 2026-06-25, fetched and read | checked: 2026-12 -->
+<!-- fact: MAI-Transcribe is a speech-to-text model family built by the Microsoft AI team, and its supported models are MAI-Transcribe-2.5 and MAI-Transcribe-2; MAI-Transcribe-2 supports 60 languages and MAI-Transcribe-2.5 supports 65 languages | source: Microsoft Learn, "MAI-Transcribe in Azure Speech", updated 2026-12-03, fetched and read | checked: 2026-12 -->
 </div>
 <div class="dw">
 <table class="ref-table">
@@ -98692,12 +98694,12 @@ A client that assumed one node meets a cluster; the hostname and key are the eas
 </div>
 </div>
 <!-- ── TOPIC: AZURE MIGRATION ──────────────────────────────────────── -->
-<div class="topic" id="azure-migration-cloud-adoption-framework-strategies-azure-ca" data-reviewed="2026-12" data-read="13" data-level="core">
+<div class="topic" id="azure-migration-cloud-adoption-framework-strategies-azure-ca" data-reviewed="2026-12" data-read="14" data-level="core">
 <div class="topic-header">
 <span class="topic-icon">🚚</span>
 <span class="topic-name">Azure Migration — Cloud Adoption Framework Strategies, Azure Catalyst, Database Migration &amp; Data Box</span>
 <span class="topic-badge">Azure • Migration</span>
-<span class="topic-read" title="Rough reading time, estimated from length">13 min</span>
+<span class="topic-read" title="Rough reading time, estimated from length">14 min</span>
 <span class="topic-chev">▶</span>
 </div>
 <div class="topic-body">
@@ -98866,9 +98868,10 @@ explicit that a BACPAC is not for backup and restore: Azure SQL takes its own ba
 <strong class="c-cyan">DACPAC</strong> is the other data-tier application package, the build artifact of
 a SQL database project, holding the schema and no data by default; deploying it to an existing database
 computes the difference and applies it as an incremental update, which is how schema changes travel
-through a DevOps pipeline.
+through a DevOps pipeline. Neither file protects what it carries: the data in a .bacpac, and in a .dacpac
+extracted with its data, is compressed but not encrypted, and Microsoft says to secure both.
 <!-- fact: a BACPAC file is a ZIP file with a BACPAC extension containing the metadata and data from a database, exported for archiving or moving to another platform, stored in Azure Blob storage or local storage and imported into Azure SQL Database, Azure SQL Managed Instance or a SQL Server instance; an export is transactionally consistent only with no write activity during it or when exporting from a transactionally consistent copy; exports to blob storage are limited to a 200 GB BACPAC, larger ones go to local storage with SqlPackage, an export exceeding 20 hours might be canceled, and without clustered indexes on large tables an export might fail; SqlPackage is recommended for scale and performance in most production environments; BACPACs aren't intended for backup and restore operations because Azure automatically creates backups for every user database | source: Microsoft Learn, "Export to a BACPAC file - Azure SQL Database and Azure SQL Managed Instance", updated 2026-03-02, fetched and read | checked: 2026-12 -->
-<!-- fact: a data-tier application is a logical database entity, portable in .dacpac and .bacpac packages; a .bacpac by default encapsulates the schema and the data, its objects limited to the surface area of Azure SQL Database, its primary use moving a database between servers or to the cloud and archiving a database in an open format; a .dacpac is the build artifact of SQL database projects, used in database lifecycle management and DevOps, without data by default; deploying a .dacpac to an existing database dynamically calculates the difference and applies it as an incremental update | source: Microsoft Learn, "Data-tier applications (DAC) overview", updated 2026-12-10, fetched and read | checked: 2026-12 -->
+<!-- fact: a data-tier application is a logical database entity, portable in .dacpac and .bacpac packages; a .bacpac by default encapsulates the schema and the data, its objects limited to the surface area of Azure SQL Database, its primary use moving a database between servers or to the cloud and archiving a database in an open format; a .dacpac is the build artifact of SQL database projects, used in database lifecycle management and DevOps, without data by default; deploying a .dacpac to an existing database dynamically calculates the difference and applies it as an incremental update; the data in .bacpac and .dacpac files is compressed but not encrypted, a .bacpac holds a database's data by default and a .dacpac when the option is specified during extract, and both files should be protected by securing them appropriately | source: Microsoft Learn, "Data-tier applications (DAC) overview", updated 2026-12-10, fetched and read | checked: 2026-12 -->
 </div>
 <div class="dw">
 <table class="ref-table">
