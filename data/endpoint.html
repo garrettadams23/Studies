@@ -1376,7 +1376,7 @@ ccmsetup.exe /mp:mp01.contoso.com /forceinstall SMSSITECODE=P01 <span class="str
 <span class="com">#   8        setup already running</span>
 <span class="com">#   9        prerequisite evaluation failure</span>
 <span class="com">#   10       setup manifest hash validation failure</span></pre>
-        <!-- fact: CCMSetup.exe return codes: 0 Success, 6 Error, 7 Reboot required, 8 Setup already running, 9 Prerequisite evaluation failure, 10 Setup manifest hash validation failure; review ccmsetup.log for context | source: Microsoft Learn, "Client installation parameters and properties", updated 2022-04-05, fetched and read | checked: 2026-12 -->
+        <!-- fact: CCMSetup.exe return codes: 0 Success, 6 Error, 7 Reboot required, 8 Setup already running, 9 Prerequisite evaluation failure, 10 Setup manifest hash validation failure; review ccmsetup.log for context | source: Microsoft Learn, "Client installation parameters and properties", updated 2023-04-11, fetched and read | checked: 2026-12 -->
         <div class="concept-desc verdict">
           <strong class="c-amber">The boundary trap:</strong> a client on an IP <span class="acro-exp">(Internet Protocol)</span> with no boundary
           in a boundary group has no site assignment and no content source. It will look
@@ -1432,7 +1432,7 @@ ccmsetup.exe /mp:mp01.contoso.com /forceinstall SMSSITECODE=P01 <span class="str
       <div class="concept-label">Error Reference</div>
       <div class="concept-title">Codes You Will See Weekly</div>
       <div class="dw">
-        <!-- fact: 0x87D00607 Content not found; verify the content for the application is on a distribution point and that the distribution point is accessible to the client | source: Microsoft Learn, "Application installation error codes reference", updated 2022-07-11, fetched and read | checked: 2026-12 -->
+        <!-- fact: 0x87D00607 Content not found; verify the content for the application is on a distribution point and that the distribution point is accessible to the client | source: Microsoft Learn, "Application installation error codes reference", updated 2023-02-22, fetched and read | checked: 2026-12 -->
         <!-- fact: Required management point not found (Error: 87D00269): the machine can't communicate with the management point; for an MP on a custom website, a copy of default.htm in the website's root folder and no HTTP redirection on the default website | source: Microsoft Learn, "Troubleshoot the Install Application task sequence step", updated 2026-03-30, fetched and read | checked: 2026-12 -->
         <!-- fact: system error 5 (0x5) is ERROR_ACCESS_DENIED, Access is denied. | source: Microsoft Learn, "System Error Codes (0-499) (WinError.h)", updated 2025-07-14, fetched and read | checked: 2026-12 -->
         <table class="ref-table">
@@ -1480,9 +1480,9 @@ ccmsetup.exe /mp:mp01.contoso.com /forceinstall SMSSITECODE=P01 <span class="str
           </tbody>
         </table>
         <div class="concept-desc verdict">
-          <!-- fact: 0x80244010 WU_E_PT_EXCEEDED_MAX_SERVER_TRIPS, The number of round trips to the server exceeded the maximum limit. | source: Microsoft Learn, "Windows Update error code list by component", updated 2018-09-18, fetched and read | checked: 2026-12 -->
+          <!-- fact: 0x80244010 WU_E_PT_EXCEEDED_MAX_SERVER_TRIPS, The number of round trips to the server exceeded the maximum limit. | source: Microsoft Learn, "Windows Update error code list by component", updated 2023-08-29, fetched and read | checked: 2026-12 -->
           <!-- fact: decline superseded updates in the WSUS server to help clients scan more efficiently; more than 1500 superseded updates can cause software update issues on both the server and client sides; run the WSUS Server Cleanup Wizard | source: Microsoft Learn, "Windows Server Update Services (WSUS) maintenance guide for Configuration Manager", updated 2026-03-30, fetched and read | checked: 2026-12 -->
-          <!-- fact: 0x80072EE2 WININET_E_TIMEOUT, The operation timed out: unable to scan for updates due to a connectivity issue to Windows Update, Configuration Manager, or WSUS | source: Microsoft Learn, "Common Windows Update errors", updated 2026-02-12, fetched and read | checked: 2026-12 -->
+          <!-- fact: 0x80072EE2 WININET_E_TIMEOUT, The operation timed out: unable to scan for updates due to a connectivity issue to Windows Update, Configuration Manager, or WSUS | source: Microsoft Learn, "Common Windows Update errors", updated 2026-05-06, fetched and read | checked: 2026-12 -->
           <strong class="c-red">0x80244010</strong> — "exceeded max server round trips" — is the
           classic sign of an unmaintained WSUS: decline superseded updates and run the cleanup
           so the client can finish enumerating. <strong class="c-red">0x80072ee2</strong> is a
@@ -1549,7 +1549,7 @@ net use \\dp01\SMSPKGD$ /user:CONTOSO\svc-osd</pre>
       <div class="concept-title">The Usual Suspects</div>
       <div class="dw">
         <!-- fact: system errors 2 ERROR_FILE_NOT_FOUND, The system cannot find the file specified; 112 (0x70) ERROR_DISK_FULL, There is not enough space on the disk. | source: Microsoft Learn, "System Error Codes (0-499) (WinError.h)", updated 2025-07-14, fetched and read | checked: 2026-12 -->
-        <!-- fact: ERROR_INTERNET_NAME_NOT_RESOLVED 12007, The server name could not be resolved. | source: Microsoft Learn, "Error Messages (Wininet.h)", updated 2018-05-31, fetched and read | checked: 2026-12 -->
+        <!-- fact: ERROR_INTERNET_NAME_NOT_RESOLVED 12007, The server name could not be resolved. | source: Microsoft Learn, "Error Messages (Wininet.h)", updated 2022-01-26, fetched and read | checked: 2026-12 -->
         <table class="ref-table">
           <thead><tr><th>Code</th><th>Usually means</th><th>Check</th></tr></thead>
           <tbody>
@@ -2505,7 +2505,7 @@ PsExec64.exe -s -i cmd.exe</pre>
         Win32 apps and PowerShell scripts are delivered by the Intune Management Extension,
         which keeps its own logs on the device. Read them in this order; the console is a
         summary of what these files already said.
-        <!-- fact: the IME logs are in C:\ProgramData\Microsoft\IntuneManagementExtension\Logs. IntuneManagementExtension.log is the main client log: agent check-in, policy request, policy processing and reporting. AppWorkload.log is the main app workload log: app check-ins, app installs, app applicability and app detection. AppActionProcessor.log has the detection and applicability checks. AgentExecutor.log tracks PowerShell script execution, ClientHealth.log the agent's client health | source: Microsoft Learn, "Troubleshoot Win32 Apps in Microsoft Intune", updated 2025-10-02, fetched and read | checked: 2026-12 -->
+        <!-- fact: the IME logs are in C:\ProgramData\Microsoft\IntuneManagementExtension\Logs. IntuneManagementExtension.log is the main client log: agent check-in, policy request, policy processing and reporting. AppWorkload.log is the main app workload log: app check-ins, app installs, app applicability and app detection. AppActionProcessor.log has the detection and applicability checks. AgentExecutor.log tracks PowerShell script execution, ClientHealth.log the agent's client health | source: Microsoft Learn, "Troubleshoot Win32 Apps in Microsoft Intune", updated 2026-04-14, fetched and read | checked: 2026-12 -->
         <!-- fact: in the IME log flow of a Win32 app install, the step after the installer finishes is lpExitCode, the exit code that determines whether it is a success | source: Microsoft Learn, "Support Tip - Understanding the flow behind deployment, delivery, and processing of a Win32 application through Intune", updated 2026-03-30, fetched and read | checked: 2026-12 -->
       </div>
       <div class="dw">
