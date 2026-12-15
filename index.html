@@ -138330,8 +138330,8 @@ Intune can carry it, and the install command you give Intune runs whatever is in
 </tbody>
 </table>
 <!-- fact: msiexec /i installs, /x uninstalls, /qn means no UI, /quiet no user interaction, /passive a progress bar only, /norestart suppresses the restart, and /L with flags such as *v writes a log | source: Microsoft Learn, "msiexec", updated 2023-02-03, fetched and read | checked: 2026-12 -->
-<!-- fact: Inno Setup's /SILENT and /VERYSILENT, with /SUPPRESSMSGBOXES and /NORESTART; a very silent setup that needs a restart reboots without asking unless /NORESTART is given | source: jrsoftware.org, Setup Command Line Parameters, fetched and read | checked: 2026-11 -->
-<!-- fact: NSIS installers take /S for a silent install, and the switch is case sensitive, so /s does not work; an installer's author can disable it | source: the NSIS wiki and SilentInstall reference as quoted in search results; the NSIS manual's page refused the request and was not read | checked: 2026-11 -->
+<!-- fact: Inno Setup's /SILENT shows a progress window and /VERYSILENT nothing; /SUPPRESSMSGBOXES suppresses message boxes and /NORESTART prevents an automatic restart | source: Splashtop's silent-install guide and NC State's Silent Installer Tips, fetched and read | checked: 2026-12 -->
+<!-- fact: NSIS installers take /S for a silent install, and the switch is case sensitive, so /s does not work; an installer's author can override it | source: Splashtop's silent-install guide and NC State's Silent Installer Tips, fetched and read | checked: 2026-12 -->
 <div class="concept-desc verdict">
 <strong class="c-amber">Packaging into .intunewin changes nothing about how the installer behaves.</strong>
 An EXE that shows a dialog box shows it inside a .intunewin too, and an MSI that needs a restart still
@@ -138502,7 +138502,7 @@ app, with a type for each code, and an exit code nobody mapped is a failure. An 
 advance, and a vendor's EXE may return anything, so its codes have to be found and added before the
 first deployment.
 <!-- fact: Intune Win32 return code types are Failed, Hard reboot, Soft reboot, Retry and Success; Retry makes three attempts five minutes apart; Installation time required defaults to 60 minutes, maximum 1,440. MECM return code types are Success (no reboot), Failure (no reboot), Hard Reboot, Soft Reboot and Fast Retry, which retries every two hours for a total of 10 times; Maximum allowed run time defaults to 120 minutes | source: Microsoft Learn, "Add, Assign, and Monitor a Win32 App in Microsoft Intune", updated 2026-11-11, and "Create applications in Configuration Manager", updated 2022-10-04, both fetched and read | checked: 2026-12 -->
-<!-- fact: Intune's default return codes on a new Win32 app are 0 and 1707 success, 3010 soft reboot, 1641 hard reboot and 1618 retry | source: AdminStudio and Patch My PC documentation and a PowerShell Gallery module, as quoted in search results; Microsoft's page says defaults are added but was not found listing them | checked: 2026-11 -->
+<!-- fact: Intune's default return codes on a new Win32 app are 0 and 1707 success, 3010 soft reboot, 1641 hard reboot and 1618 retry | source: the IntuneGraph module's Get-DefaultReturnCode on the PowerShell Gallery and Patch My PC's Manage Return Codes page, fetched and read | checked: 2026-12 -->
 </div>
 <div class="dw">
 <table class="ref-table">
