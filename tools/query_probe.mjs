@@ -2344,6 +2344,9 @@ const READERS = [
     ["zap by checkmarx", "", "redteam/zap-by-checkmarx-the-open-source-web-scanner"],
     ["owasp zap", "", "redteam/zap-by-checkmarx-the-open-source-web-scanner"],
     ["netexec", "", "pentest/post-exploitation-privesc"],
+    // ── two-hundred-and-fifty-ninth wave: §263's three leads, ISACA, Google's certificate and QRadar, each read on its owner's page, added before any edit ──
+    ["ibm qradar siem", "", "sec/siem-log-analysis-blue-team-fundamentals"],
+    ["siem elastic security sentinel", "", "ops/siem-log-analysis-finding-signals-in-the-noise"],
   ]],
   ["a learner meeting a subject", [
     ["what is a subnet mask", "", "net/ip-addresses-subnets-gently"],
@@ -3341,6 +3344,10 @@ const READERS = [
     ["dod 8140", "", "career/certifications-the-roadmap-and-how-to-actually-study"],
     ["dod 8570 security+", "", "career/certifications-the-roadmap-and-how-to-actually-study"],
     ["isc2 code of ethics", "", "career/professional-ethics-the-responsibility-that-comes-with-acces"],
+    // ── two-hundred-and-fifty-ninth wave: §263's three leads, ISACA, Google's certificate and QRadar, each read on its owner's page, added before any edit ──
+    ["isaca code of professional ethics", "", "career/professional-ethics-the-responsibility-that-comes-with-acces"],
+    ["google it support certificate cost", "", "career/certification-roadmap-charting-a-path-through-the-alphabet-s"],
+    ["google it support coursera free trial", "", "career/certification-roadmap-charting-a-path-through-the-alphabet-s"],
   ]],
   ["somebody answerable to an auditor", [
     ["do we need iso 27001", "", "grc/nist-csf-iso-27001-grc-frameworks-explained"],
@@ -3396,6 +3403,8 @@ const READERS = [
     // ── fortieth wave: the CIS Controls' version and parts, read from CIS, added before the fix ──
     ["cis controls v8.1", "", "blueteam/cis-benchmarks-cis-cat-hardening-baselines"],
     ["cis safeguards implementation groups", "", "blueteam/cis-benchmarks-cis-cat-hardening-baselines"],
+    // ── two-hundred-and-fifty-ninth wave: §263's three leads, ISACA, Google's certificate and QRadar, each read on its owner's page, added before any edit ──
+    ["cobit isaca", "", "grc/policies-standards-procedures-guidelines-the-security-docume"],
   ]],
 ];
 
