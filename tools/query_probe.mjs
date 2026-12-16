@@ -2211,6 +2211,9 @@ const READERS = [
     ["microsoft configuration manager", "", "endpoint/microsoft-configuration-manager-mecm"],
     ["wdac", "", "endpoint/app-control-for-business-managed-installers-audit-mode-the-a"],
     ["msonline retired", "", "script/microsoft-graph-from-powershell-the-modern-admin-api"],
+    // ── two-hundred-and-fifty-eighth wave: the old-name census, each name read on its owner's page, added before any edit ──
+    ["powershell core", "", "shortcut/powershell-windows-and-cross-platform-scripting"],
+    ["psedition core desktop", "", "shortcut/powershell-windows-and-cross-platform-scripting"],
   ]],
   ["a SOC analyst or defender", [
     ["phishing email reported", "", "blueteam/a-user-reported-a-phishing-email-the-first-ten-minutes"],
@@ -2335,6 +2338,12 @@ const READERS = [
     // ── fortieth wave: Kerberos RC4 after CVE-2026-20833, read from Microsoft, added before the fix ──
     ["cve-2026-20833", "", "sec/active-directory-structure-objects-attacks"],
     ["defaultdomainsupportedenctypes", "", "sec/active-directory-structure-objects-attacks"],
+    // ── two-hundred-and-fifty-eighth wave: the old-name census, each name read on its owner's page, added before any edit ──
+    ["elastic security siem", "", "sec/siem-log-analysis-blue-team-fundamentals"],
+    ["levelblue otx", "", "threat/threat-hunting-proactively-finding-what-slipped-through"],
+    ["zap by checkmarx", "", "redteam/zap-by-checkmarx-the-open-source-web-scanner"],
+    ["owasp zap", "", "redteam/zap-by-checkmarx-the-open-source-web-scanner"],
+    ["netexec", "", "pentest/post-exploitation-privesc"],
   ]],
   ["a learner meeting a subject", [
     ["what is a subnet mask", "", "net/ip-addresses-subnets-gently"],
@@ -3328,6 +3337,10 @@ const READERS = [
     ["az-500 retired", "", "eng/cert-roadmaps-choosing-a-path"],
     ["sc-500 certification", "", "eng/cert-roadmaps-choosing-a-path"],
     ["what replaces ms-102", "", "eng/cert-roadmaps-choosing-a-path"],
+    // ── two-hundred-and-fifty-eighth wave: the old-name census, each name read on its owner's page, added before any edit ──
+    ["dod 8140", "", "career/certifications-the-roadmap-and-how-to-actually-study"],
+    ["dod 8570 security+", "", "career/certifications-the-roadmap-and-how-to-actually-study"],
+    ["isc2 code of ethics", "", "career/professional-ethics-the-responsibility-that-comes-with-acces"],
   ]],
   ["somebody answerable to an auditor", [
     ["do we need iso 27001", "", "grc/nist-csf-iso-27001-grc-frameworks-explained"],

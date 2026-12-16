@@ -4283,7 +4283,7 @@ Get-Mailbox <span class="var">-Identity</span> <span class="str">"support@contos
 </div>
 
 <!-- ── TOPIC: TEAMS ROOMS & DEVICES ──────────────────────────────── -->
-<div class="topic" data-reviewed="2026-11">
+<div class="topic" data-reviewed="2026-12">
   <div class="topic-header">
     <span class="topic-icon">🖥️</span>
     <span class="topic-name">Teams Rooms &amp; Devices — Rooms Basic and Pro, Room Resource Accounts, Pro Management, Third-Party Join &amp; SIP <span class="acro-exp">(Session Initiation Protocol)</span> Gateway</span>
@@ -4392,20 +4392,22 @@ Get-Mailbox <span class="var">-Identity</span> <span class="str">"support@contos
         Webex, Zoom and Google Meet meetings as a guest, needs direct internet access from the room, sends and receives
         video up to 720p on one display, cannot share content from HDMI <span class="acro-exp">(High-Definition Multimedia Interface)</span> or a content camera, and works with either
         license. <strong class="c-cyan">Cross-platform meetings via SIP join</strong> is the video interop route: it
-        reaches Amazon Chime, Webex, Google Meet, GoToMeeting, RingCentral, Zoom and other SIP services, needs a paid SIP
+        reaches Amazon Chime (<span class="volatile" data-checked="2026-12">still on Learn's list</span>, though Chime's support ended on February 20,
+        2026), Webex, Google Meet, GoToMeeting, RingCentral, Zoom and other SIP services, needs a paid SIP
         dialing plan, gives 1080p on up to two displays with HDMI and content camera sharing, and needs Pro. Either way
         the room reads a third-party meeting's link from the invite's body, so its mailbox must keep the body and accept
         invites from outside, set with Set-CalendarProcessing -ProcessExternalMeetingMessages $True -DeleteComments
         $False; a link scanner other than Defender for Office 365's Safe Links must leave the services' links unrewritten;
         no tenant policy may block them; and the device must be set to allow third-party meetings.
         <!-- fact: Teams Rooms support one-touch and join-by-ID experiences for third-party meetings in two forms, Direct Guest Join, a WebRTC solution, and cross-platform meetings via SIP join, with the third-party provider driving the experience; Direct Guest Join's join button covers Cisco Webex, Zoom and Google Meet, video up to 720p at 30 fps, one front-of-room display, no HDMI or content camera sharing, requires direct internet access and no SIP dialing plan, and works with Teams Rooms Basic or Pro; SIP join covers Amazon Chime, Cisco Webex, Google Meet, GoToMeeting, RingCentral, Zoom and other SIP services, up to 1080p at 30 fps, two displays, HDMI and content camera sharing, requires a paid SIP dialing plan and Teams Rooms Pro; for third-party meetings Teams Rooms read the invite message body, so the room mailbox is set with Set-CalendarProcessing -ProcessExternalMeetingMessages $True -DeleteComments $False to retain the body and accept externally created invites; Defender for Office 365 Safe Links needs no extra steps, but a third-party URL scanner that rewrites meeting links needs the services' URLs on its exception list; no tenant policies may block the services, and third-party meetings are allowed on the device | source: Microsoft Learn, "Third-party meetings on Teams Rooms", updated 2026-09-28, fetched and read | checked: 2026-12 -->
+        <!-- fact: On February 20, 2026, AWS ended support for the Amazon Chime service; Chime can still be used in special cases to join meetings, and the Amazon Chime SDK service is not affected | source: AWS, "Amazon Chime - Getting Started", fetched and read | checked: 2026-12 -->
       </div>
       <div class="dw">
         <table class="ref-table">
           <thead><tr><th>Question</th><th>Direct Guest Join</th><th>Cross-platform via SIP</th></tr></thead>
           <tbody>
             <tr><td>Technology</td><td>WebRTC, as a guest</td><td>SIP video interop</td></tr>
-            <tr><td>Platforms with a join button</td><td>Webex, Zoom, Google Meet</td><td>Amazon Chime, Webex, Google Meet, GoToMeeting, RingCentral, Zoom, other SIP services</td></tr>
+            <tr><td>Platforms with a join button</td><td>Webex, Zoom, Google Meet</td><td>Webex, Google Meet, GoToMeeting, RingCentral, Zoom, other SIP services; Learn also lists Amazon Chime, whose support ended February 20, 2026</td></tr>
             <tr><td>Video and displays</td><td>Up to 720p, one display</td><td>Up to 1080p, two displays</td></tr>
             <tr><td>Sharing from the room</td><td>None from HDMI or a content camera</td><td>HDMI and content camera</td></tr>
             <tr><td>Needs</td><td>Direct internet access; Basic or Pro</td><td>A paid SIP dialing plan; Pro</td></tr>

@@ -68,10 +68,34 @@ HISTORICAL = re.compile(
 WINDOW = 90
 
 
+# Tags that end a run of text: a table cell, a row, a paragraph, a line break.
+BLOCK_TAG_RE = re.compile(
+    r"</?(?:td|th|tr|thead|tbody|table|li|ul|ol|p|div|br|h[1-6]|dt|dd|pre|blockquote)\b", re.I)
+
+
+def keep_lines(m):
+    """What a removed tag leaves: its line breaks, or one space.
+
+    A fact anchor is a comment over two or three lines, and replaced by one
+    space it took its lines with it, so every finding below one reported a line
+    too early. The two-hundred-and-fifty-eighth wave counted 75 of the site's
+    87 mentions of registered names reported on a line that did not hold them.
+
+    A tag that ends a run of text leaves a bar as well, because a name does not
+    run on from one table cell into the next: with only whitespace between
+    them, a row ending in CCNA and the next row's Security read as CCNA
+    Security, a certification Cisco retired, in a table that never named it.
+    """
+    breaks = "\n" * m.group(0).count("\n")
+    if BLOCK_TAG_RE.match(m.group(0)):
+        return " | " + breaks
+    return breaks or " "
+
+
 def prose(text):
-    text = PRE_RE.sub(" ", text)
-    text = ACRO_EXP_RE.sub(" ", text)
-    return TAG_RE.sub(" ", text)
+    text = PRE_RE.sub(keep_lines, text)
+    text = ACRO_EXP_RE.sub(keep_lines, text)
+    return TAG_RE.sub(keep_lines, text)
 
 
 def flatten(text):
@@ -118,16 +142,45 @@ def pattern_for(entry):
 
     Words are joined by any run of whitespace, not by the space the registry
     writes, because a line break can sit between them: see `flatten`.
+
+    The ends are guarded by lookarounds that refuse a word character either
+    side, not by word boundaries, which ask for a word character on one side.
+    For every name in the registry the two agree, because each begins and ends
+    with a letter or a digit. They part at a name that begins or ends with
+    punctuation, which the next names to be registered do: a boundary after
+    "CASP+" needs a word character after the plus sign and never sees the exam
+    in "the CASP+ exam", and one before ".NET Core" needs a word character
+    before the dot, so it sees "ASP.NET Core", the current name, and nothing
+    else. The two-hundred-and-fifty-eighth wave found this writing a census of
+    old names, whose list has several.
     """
     words = r"\s+".join(re.escape(w) for w in entry["old"].split())
-    return r"\b" + words + (INFLECTIONS if entry.get("inflect") else "") + r"\b"
+    return r"(?<!\w)" + words + (INFLECTIONS if entry.get("inflect") else "") + r"(?!\w)"
 
 
 def explained(text, start, end, new):
     """Historical, or beside the current name. `new` is None for a product
-    that has closed, which has no current name to sit beside."""
-    window = squash(text[max(0, start - WINDOW): end + WINDOW])
-    return bool(HISTORICAL.search(window)) or (new is not None and new.lower() in window.lower())
+    that has closed, which has no current name to sit beside.
+
+    The current name counts only where it reaches outside the old one,
+    because a current name can be part of an old one: .NET Core became .NET
+    and PowerShell Core became PowerShell, and a window that held the match
+    found the new name in every mention of the old one, which was then excused
+    by itself. An old name can also begin its current one, as Amazon SageMaker
+    begins Amazon SageMaker AI, and there the match is the current name. No
+    entry in the registry had either shape when the two-hundred-and-fifty-eighth
+    wave found them, and the census of names the registry does not hold has
+    both.
+    """
+    lo = max(0, start - WINDOW)
+    window = text[lo: end + WINDOW]
+    if HISTORICAL.search(squash(window)):
+        return True
+    if new is None:
+        return False
+    current = re.compile(r"\s+".join(re.escape(w) for w in new.split()), re.I)
+    return any(not (start <= lo + m.start() and lo + m.end() <= end)
+               for m in current.finditer(window))
 
 
 def names_to_check(entry):
@@ -142,17 +195,20 @@ def names_to_check(entry):
     return [(entry["old"], entry["new"], f"should be '{entry['new']}'")]
 
 
-def findings_in(text, registry, domain="-"):
+def findings_in(text, registry, domain="-", flags=re.I):
     """Every unexplained use of a renamed name in one already-prose string.
 
     Split out of scan() so the self-test can hand it text instead of a file. The
     logic below is the whole check; scan() is the file walk around it.
+    `flags` is for tools/rename_census.py, which reads a product name in its
+    own case, so that "Bard" the product is not "bard" the poet. The check
+    itself never passes it: see `pattern_for`.
     """
     text = flatten(text)
     findings = []
     for entry in registry:
         for old, new, advice in names_to_check(entry):
-            for m in re.finditer(pattern_for({**entry, "old": old}), text, re.I):
+            for m in re.finditer(pattern_for({**entry, "old": old}), text, flags):
                 s, e = m.start(), m.end()
                 # An allowed phrase means the old string is part of a name that
                 # is still correct — check the text actually there, not the
@@ -204,6 +260,10 @@ def self_test():
         {"old": "Facebook Workplace", "new": "Workplace from Meta", "since": "2021-10",
          "allow": [], "closed": "2026-05"},
         {"old": "Deployment Manager", "new": "Infrastructure Manager", "since": "2026-03", "allow": []},
+        {"old": "CASP+", "new": "SecurityX", "since": "2024-12", "allow": []},
+        {"old": ".NET Core", "new": ".NET", "since": "2020-11", "allow": []},
+        {"old": "Amazon SageMaker", "new": "Amazon SageMaker AI", "since": "2024-12", "allow": []},
+        {"old": "CCNA Security", "new": "CCNA", "since": "2020-02", "allow": []},
     ]
     cases = [
         ("lowercase, as the registry writes it", "use a whitelist for this", 1),
@@ -236,10 +296,25 @@ def self_test():
         ("a history word wrapped", "the Deployment Manager that Google\n        shut down", 0),
         ("a wrapped name reports the line it starts on",
          "one\n\ntwo\nthree Deployment\n    Manager", 1, 4),
+        ("a line an anchor spans is still a line",
+         "<!-- fact: one\n two | checked: 2026-12 -->\n<p>sign in\n with Azure AD</p>", 1, 4),
+        ("a name does not run from one table cell into the next",
+         "<tr><td>Network+, CCNA</td></tr>\n<tr><td>Security</td></tr>", 0),
+        ("a name inside a cell is still a name", "<td>sign in with Azure\n AD</td>", 1),
+        ("a name the markup styles is still a name", "sign in with <strong>Azure AD</strong>", 1),
+        ("a name that ends in punctuation", "passed the CASP+ exam in May", 1),
+        ("a name that starts with punctuation, and holds its current name",
+         "ported to .NET Core 3.1", 1),
+        ("its current name beside it, apart from the match",
+         "on .NET 8, the successor to .NET Core", 0),
+        ("the same letters inside a current name", "ASP.NET Core serves the API", 0),
+        ("an old name that begins its current one is the current one",
+         "Amazon SageMaker AI trains the model", 0),
+        ("and on its own it is still the old one", "trained in Amazon SageMaker", 1),
     ]
     bad = 0
     for name, text, expect, *line in cases:
-        found = findings_in(text, reg)
+        found = findings_in(prose(text), reg)
         got = len(found)
         if got != expect or (line and found and found[0][1] != line[0]):
             bad += 1

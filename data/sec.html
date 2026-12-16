@@ -2788,7 +2788,7 @@ alert tcp any any -&gt; any 80 (msg:"Possible SQLi";
 
 <!-- BEGINNER31-SEC v1 -->
 <!-- ── TOPIC: SIEM & Log Analysis ─────────────────────────────── -->
-<div class="topic" data-reviewed="2026-07">
+<div class="topic" data-reviewed="2026-12">
   <div class="topic-header">
     <span class="topic-icon">📊</span>
     <span class="topic-badge">Beginner</span>
@@ -2806,7 +2806,8 @@ alert tcp any any -&gt; any 80 (msg:"Possible SQLi";
         them in one place, and helps you search for threats.
         Think of it as the security camera DVR for your entire network.<br><br>
         <strong>Common SIEMs:</strong> Splunk, IBM QRadar, Microsoft Sentinel,
-        Elastic SIEM (ELK), Wazuh (open-source).<br><br>
+        Elastic Security (Elastic's SIEM, the security side of the ELK stack), Wazuh (open-source).<br><br>
+        <!-- fact: Elastic's SIEM is the product Elastic names Elastic Security, which it calls its open, agentic security operations platform | source: Elastic, "Elastic Security: Agentic SIEM, EDR, XDR, and automation", fetched and read | checked: 2026-12 -->
         <strong>What gets sent to a SIEM:</strong><br>
         &bull; Windows Event Logs (logins, process creation, PowerShell activity).<br>
         &bull; Linux syslog / auditd events.<br>
@@ -4212,7 +4213,7 @@ eyJhbGciOiJIUzI1NiJ9  <span class="com"># header  → {"alg":"HS256","typ":"JWT"
             </div>
           </div>
 
-          <div class="topic" data-reviewed="2026-08">
+          <div class="topic" data-reviewed="2026-12">
             <div class="topic-header">
               <span class="topic-icon">🔎</span>
               <span class="topic-name">SAST <span class="acro-exp">(Static Application Security Testing)</span>, DAST <span class="acro-exp">(Dynamic Application Security Testing)</span> &amp; SCA <span class="acro-exp">(Software Composition Analysis)</span> — Automated Security Testing</span>
@@ -4245,7 +4246,7 @@ eyJhbGciOiJIUzI1NiJ9  <span class="com"># header  → {"alg":"HS256","typ":"JWT"
                     <tr><td>Finds</td><td>Injection, hardcoded secrets, unsafe calls</td><td>Auth flaws, XSS <span class="acro-exp">(Cross-Site Scripting)</span>, misconfig, real exploits</td><td>Known CVEs <span class="acro-exp">(Common Vulnerabilities and Exposures)</span> in libraries</td></tr>
                     <tr><td>Needs it running?</td><td class="c-green">No</td><td class="c-red">Yes</td><td class="c-green">No</td></tr>
                     <tr><td>Weakness</td><td>False positives; no runtime view</td><td>Misses source-level bugs; needs a live target</td><td>Only known vulns</td></tr>
-                    <tr><td>Tools</td><td>Semgrep, CodeQL, SonarQube</td><td>OWASP <span class="acro-exp">(Open Worldwide Application Security Project)</span> ZAP <span class="acro-exp">(Zed Attack Proxy)</span>, Burp</td><td>Dependabot, Snyk, Trivy</td></tr>
+                    <tr><td>Tools</td><td>Semgrep, CodeQL, SonarQube</td><td>ZAP <span class="acro-exp">(Zed Attack Proxy)</span>, Burp</td><td>Dependabot, Snyk, Trivy</td></tr>
                   </table>
                   <div class="concept-desc verdict">
                     <strong>Start with dependency scanning; it finds the
