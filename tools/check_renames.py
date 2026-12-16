@@ -74,6 +74,25 @@ def prose(text):
     return TAG_RE.sub(" ", text)
 
 
+def flatten(text):
+    """Each run of whitespace as one space, or as the line breaks it held.
+
+    The source wraps a sentence wherever its line ends, so a name of two words
+    arrives as "Deployment" at the end of one line and "Manager" twenty spaces
+    into the next as often as it arrives with a space. A pattern with a space in
+    it never saw those. The two-hundred-and-fifty-seventh wave counted 79
+    mentions of old names the check could see and 88 once lines were joined,
+    and 3 of the 9 it had missed were unexplained. A run keeps its line breaks,
+    so the line a finding reports does not move, and `squash` reads a window as
+    one line.
+    """
+    return re.sub(r" *\n *", "\n", re.sub(r"[^\S\n]+", " ", text))
+
+
+def squash(text):
+    return re.sub(r"\s+", " ", text)
+
+
 # Endings a renamed *word* takes. Only words opt in, via `"inflect": true` in
 # the registry — a product name does not pluralise into a different product, and
 # `(?:s|d|ed|ing)?` hung on "Azure AD" would be noise looking for somewhere to
@@ -96,14 +115,18 @@ def pattern_for(entry):
     The trailing `\b` did the rest of the hiding: `\bwhitelist\b` does not match
     *whitelisting*, and the word most often appears as a gerund. Five of the six
     misses were one or the other; four of them were both.
+
+    Words are joined by any run of whitespace, not by the space the registry
+    writes, because a line break can sit between them: see `flatten`.
     """
-    return r"\b" + re.escape(entry["old"]) + (INFLECTIONS if entry.get("inflect") else "") + r"\b"
+    words = r"\s+".join(re.escape(w) for w in entry["old"].split())
+    return r"\b" + words + (INFLECTIONS if entry.get("inflect") else "") + r"\b"
 
 
 def explained(text, start, end, new):
     """Historical, or beside the current name. `new` is None for a product
     that has closed, which has no current name to sit beside."""
-    window = text[max(0, start - WINDOW): end + WINDOW]
+    window = squash(text[max(0, start - WINDOW): end + WINDOW])
     return bool(HISTORICAL.search(window)) or (new is not None and new.lower() in window.lower())
 
 
@@ -125,6 +148,7 @@ def findings_in(text, registry, domain="-"):
     Split out of scan() so the self-test can hand it text instead of a file. The
     logic below is the whole check; scan() is the file walk around it.
     """
+    text = flatten(text)
     findings = []
     for entry in registry:
         for old, new, advice in names_to_check(entry):
@@ -134,12 +158,12 @@ def findings_in(text, registry, domain="-"):
                 # is still correct — check the text actually there, not the
                 # registry's idea of it.
                 longest = max((len(a) for a in entry["allow"]), default=0)
-                context = text[s: s + longest + 4] if entry["allow"] else ""
+                context = squash(text[s: s + longest + 4]) if entry["allow"] else ""
                 lowered = context.lower()
                 # Wide enough for an allowed phrase that *ends* in the old string:
                 # "Defender for Office 365" is the product's current name, and a
                 # fixed 12 characters stopped one short of its first letter.
-                near = text[max(0, s - longest): e + longest].lower()
+                near = squash(text[max(0, s - longest): e + longest]).lower()
                 if any(lowered.startswith(a.lower()) or a.lower() in near
                        for a in entry["allow"]):
                     continue
@@ -179,6 +203,7 @@ def self_test():
          "allow": ["Defender for Office 365"]},
         {"old": "Facebook Workplace", "new": "Workplace from Meta", "since": "2021-10",
          "allow": [], "closed": "2026-05"},
+        {"old": "Deployment Manager", "new": "Infrastructure Manager", "since": "2026-03", "allow": []},
     ]
     cases = [
         ("lowercase, as the registry writes it", "use a whitelist for this", 1),
@@ -203,13 +228,23 @@ def self_test():
         ("a retirement is history", "the retired Azure AD Graph API", 0),
         ("a retirement announced is said, not hidden",
          "the outline for an exam retiring on 30 November 2026, still naming Azure AD", 0),
+        ("a name the source wraps across two lines",
+         "GCP's equivalents are Deployment\n                    Manager and Config Controller", 1),
+        ("an allowed phrase the source wraps", "Azure AD\n      Connect syncs the directory", 0),
+        ("the new name beside it, wrapped",
+         "Infrastructure\n   Manager, which replaced Deployment Manager", 0),
+        ("a history word wrapped", "the Deployment Manager that Google\n        shut down", 0),
+        ("a wrapped name reports the line it starts on",
+         "one\n\ntwo\nthree Deployment\n    Manager", 1, 4),
     ]
     bad = 0
-    for name, text, expect in cases:
-        got = len(findings_in(text, reg))
-        if got != expect:
+    for name, text, expect, *line in cases:
+        found = findings_in(text, reg)
+        got = len(found)
+        if got != expect or (line and found and found[0][1] != line[0]):
             bad += 1
-            print(f"FAIL : {name} — expected {expect}, got {got}")
+            where = f", on line {found[0][1]}" if line and found else ""
+            print(f"FAIL : {name} — expected {expect}, got {got}{where}")
     print(f"check_renames self-test: {len(cases)} fixtures, {bad} failure(s).")
     return bad
 

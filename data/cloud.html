@@ -4344,7 +4344,7 @@ gcloud compute instances list --project my-prod-project</pre>
               </div>
             </div>
           </div>
-<div class="topic" data-reviewed="2026-09">
+<div class="topic" data-reviewed="2026-12">
             <div class="topic-header">
               <span class="topic-icon">📜</span>
               <span class="topic-name">AWS-Native IaC <span class="acro-exp">(Infrastructure as Code)</span> — CloudFormation &amp; CDK <span class="acro-exp">(Cloud Development Kit)</span></span>
@@ -4371,8 +4371,10 @@ gcloud compute instances list --project my-prod-project</pre>
                   </table>
                   <div class="concept-desc verdict">
                     Rule of thumb: all-in on AWS → CloudFormation/CDK is tightly integrated;
-                    multi-cloud or tool consistency → Terraform. GCP <span class="acro-exp">(Google Cloud Platform)</span>'s equivalents are Deployment
-                    Manager and Config Controller (Terraform is common on GCP too).
+                    multi-cloud or tool consistency → Terraform. GCP <span class="acro-exp">(Google Cloud Platform)</span>'s equivalents are Infrastructure
+                    Manager, which runs Terraform for you and replaced Deployment Manager, and Config Controller, which
+                    manages Google Cloud resources with a declarative Kubernetes model.
+                    <!-- fact: Infrastructure Manager automates the deployment and management of Google Cloud infrastructure resources by using Terraform configurations, as a managed infrastructure as code service; Cloud Deployment Manager reached end of support on March 31, 2026, and its users are told to migrate to Infrastructure Manager; Config Controller creates and manages Google Cloud resources with a declarative, Kubernetes model, as a hosted version of Config Connector | source: Google Cloud documentation, "Infrastructure Manager overview", "Deployment Manager deprecation" and "Config Controller overview", fetched and read | checked: 2026-12 -->
                   </div>
                 </div>
               </div>
@@ -19624,9 +19626,10 @@ RETURN
                   semantic models, reports, dashboards, dataflows, paginated reports and .pbix files. An admin enables them
                   in the admin portal's tenant settings, under Information protection, with <strong class="c-cyan">Allow
                   users to apply sensitivity labels for content</strong>, for the entire organization, the default, or for
-                  specific security groups. To apply sensitivity labels in Power BI, a user needs the organization's Azure
-                  Information Protection P1 or P2 licensing, a Pro or PPU license, and edit permission on the item; on a free
-                  license only items in My workspace can be labeled. In the service, a report's or dashboard's More options,
+                  specific security groups. To apply sensitivity labels in Power BI, a user needs an Azure Information
+                  Protection Premium P1 or Premium P2 license, a license that keeps the product's old name, as well as a Pro
+                  or PPU license and edit permission on the item; on a free license only items in My workspace can be
+                  labeled. In the service, a report's or dashboard's More options,
                   Settings, Sensitivity label sets it, as does the Semantic models or Dataflows tab of a model's or
                   dataflow's settings. In Power BI Desktop, Sensitivity on the toolbar sets it and the status bar shows it,
                   and a label can be removed only in Desktop. A label that applies protection can be switched or removed only
