@@ -3353,6 +3353,11 @@ const READERS = [
     ["isaca code of professional ethics", "", "career/professional-ethics-the-responsibility-that-comes-with-acces"],
     ["google it support certificate cost", "", "career/certification-roadmap-charting-a-path-through-the-alphabet-s"],
     ["google it support coursera free trial", "", "career/certification-roadmap-charting-a-path-through-the-alphabet-s"],
+    // ── two-hundred-and-sixty-first wave: §265's two leads, AWS's retired Machine Learning Specialty and Google's closed TensorFlow exam, each read on its owner's page, added before any edit ──
+    ["aws machine learning engineer associate", "", "career/certification-roadmap-charting-a-path-through-the-alphabet-s"],
+    ["google professional machine learning engineer", "", "career/certification-roadmap-charting-a-path-through-the-alphabet-s"],
+    ["tensorflow developer certificate", "", "career/certification-roadmap-charting-a-path-through-the-alphabet-s"],
+    ["aws machine learning specialty retired", "", "career/certification-roadmap-charting-a-path-through-the-alphabet-s"],
   ]],
   ["somebody answerable to an auditor", [
     ["do we need iso 27001", "", "grc/nist-csf-iso-27001-grc-frameworks-explained"],
