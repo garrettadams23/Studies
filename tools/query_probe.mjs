@@ -2214,6 +2214,11 @@ const READERS = [
     // ── two-hundred-and-fifty-eighth wave: the old-name census, each name read on its owner's page, added before any edit ──
     ["powershell core", "", "shortcut/powershell-windows-and-cross-platform-scripting"],
     ["psedition core desktop", "", "shortcut/powershell-windows-and-cross-platform-scripting"],
+    // ── two-hundred-and-sixtieth wave: the expansions the guard could not read, and Apple's renames, each read on its owner's page, added before any edit ──
+    ["apple business automated device enrollment", "", "endpoint/apple-fleet-management-apple-business-ade-jamf-vs-intune-fil"],
+    ["apple business manager", "", "endpoint/apple-fleet-management-apple-business-ade-jamf-vs-intune-fil"],
+    ["managed apple accounts", "", "endpoint/apple-fleet-management-apple-business-ade-jamf-vs-intune-fil"],
+    ["microsoft endpoint configuration manager", "", "endpoint/microsoft-configuration-manager-mecm"],
   ]],
   ["a SOC analyst or defender", [
     ["phishing email reported", "", "blueteam/a-user-reported-a-phishing-email-the-first-ten-minutes"],

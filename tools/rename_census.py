@@ -9,6 +9,10 @@ each with the name that replaced it or null for a product that retired, matched
 with the guard's own rule. It reads prose only, skips the same allowed phrases,
 and excuses a mention that is historical or beside its current name, so a
 mention it reports is one the guard would report if the name were registered.
+Prose includes the expansion the dictionary writes after an acronym, as the
+guard reads it: the two-hundred-and-sixtieth wave found 44 mentions there that
+this census had never counted, 33 of them Google Cloud Platform beside GCP, and
+19 of a name the guard holds.
 
 The list is a census input, not a registry. It was written from memory, and its
 current names are guesses until each is read at its owner's page. A hit is a
@@ -49,7 +53,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 CANDIDATES = ROOT / "tools" / "rename_candidates.json"
 sys.path.insert(0, str(ROOT / "tools"))
-from check_renames import findings_in, flatten, pattern_for, prose  # noqa: E402
+from check_renames import EXPANSION_RE, findings_in, flatten, in_expansions, pattern_for, prose  # noqa: E402
 from lint_content import topic_blocks, topic_label  # noqa: E402
 
 
@@ -69,12 +73,13 @@ def load():
 
 
 def pages():
-    """(domain, source, prose) for each data file the guard reads."""
+    """(domain, source, prose, prose with its expansions) for each data file the
+    guard reads, the two readings `check_renames.read` takes."""
     for path in sorted(DATA.glob("*.html")):
         if path.stem == "acronym":
             continue
         source = path.read_text(encoding="utf-8")
-        yield path.stem, source, prose(source)
+        yield path.stem, source, prose(source), prose(source, expansions=True)
 
 
 def topic_at(blocks, line):
@@ -90,7 +95,11 @@ def topic_at(blocks, line):
 def census(only_group=None):
     kept, refused = load()
     rows = []  # (candidate, mentions, [(domain, line, topic, snippet)])
-    texts = [(d, s, p, flatten(p)) for d, s, p in pages()]
+    texts = []
+    for d, s, p, k in pages():
+        flat_k = flatten(k)
+        texts.append((d, s, p, flatten(p), k, flat_k,
+                      [m.span() for m in EXPANSION_RE.finditer(flat_k)]))
     blocks = {d: [(n, topic_label(b)[0]) for n, b in topic_blocks(s)] for d, s, *_ in texts}
     for c, entry in kept:
         if only_group and c["group"] != only_group:
@@ -103,14 +112,17 @@ def census(only_group=None):
         # files have none.
         loose = re.compile(r"\s+".join(re.escape(w) for w in c["old"].split()), flags)
         mentions, found = 0, []
-        for domain, source, text, flat in texts:
-            if not loose.search(flat):
+        for domain, source, text, flat, kept, flat_k, spans in texts:
+            if not (loose.search(flat) or loose.search(flat_k)):
                 continue
-            hits = len(pattern.findall(flat))
+            # The text around the expansions, then the expansions themselves.
+            hits = len(pattern.findall(flat)) + sum(
+                1 for m in pattern.finditer(flat_k) if in_expansions(spans, *m.span()))
             if not hits:
                 continue
             mentions += hits
-            for _, line, _, _, snippet in findings_in(text, [entry], domain, flags):
+            for _, line, _, _, snippet in (findings_in(text, [entry], domain, flags)
+                                           + findings_in(kept, [entry], domain, flags, inside=True)):
                 found.append((domain, line, topic_at(blocks[domain], line), snippet))
         rows.append((c, mentions, found))
     return rows, kept, refused

@@ -30,7 +30,10 @@ mention the way "formerly" does.
 
 Scope is deliberately narrow. It reads prose only — no code blocks, no
 attributes, no generated acronym domain — because a name inside a command or a
-URL is usually still correct and always noisy.
+URL is usually still correct and always noisy. The expansion `make acronyms`
+writes after an acronym's first use in a topic is prose, though, because it is
+what the reader sees there: `read` takes a name from inside one as well as from
+the text around it.
 
 Exit status is 1 on any unexplained use, so CI can gate on it.
 
@@ -52,7 +55,11 @@ sys.path.insert(0, str(ROOT / "tools"))
 from lint_content import TAG_RE  # noqa: E402
 
 PRE_RE = re.compile(r"<(pre|code)\b.*?</\1>", re.S | re.I)
-ACRO_EXP_RE = re.compile(r'<span class="acro-exp">\([^<]*?\)</span\s*>')
+ACRO_EXP_RE = re.compile(r'<span class="acro-exp">\(([^<]*?)\)</span\s*>')
+# Where an expansion starts and ends in `prose(..., expansions=True)`. Neither is
+# a word character or whitespace, so the lookarounds and `flatten` pass them by.
+OPEN, CLOSE = "\x02", "\x03"
+EXPANSION_RE = re.compile(OPEN + "[^" + CLOSE + "]*" + CLOSE)
 
 # Words that mark a mention as deliberately historical.
 HISTORICAL = re.compile(
@@ -92,10 +99,47 @@ def keep_lines(m):
     return breaks or " "
 
 
-def prose(text):
+def prose(text, expansions=False):
+    """The text a reader sees, with its lines where the source has them.
+
+    Two readings, because the expansion `make acronyms` writes is two things.
+    Without `expansions` it is removed, and the words either side of it close
+    up: the annotator puts it straight after the acronym, which can be the
+    middle of a name, so "RDP Shortpath" arrives as RDP, the expansion, then
+    Shortpath, and only with the expansion gone is it the name. With
+    `expansions` it stays where it stands, between OPEN and CLOSE, so a name
+    written inside one can be found and the sentence around it still explains
+    it or not. A code block is removed first either way, expansion and all.
+
+    Only the first reading existed until the two-hundred-and-sixtieth wave, and
+    so the check never saw a name the dictionary wrote. The
+    two-hundred-and-fifty-ninth wave found the Information Systems Audit and
+    Control Association in an expansion, a name ISACA no longer uses, and the
+    census could not count it. The next wave read the expansions and found
+    Microsoft Endpoint Configuration Manager, a name the registry has held since
+    it was made, written out nineteen times beside MECM with every gate green.
+    Its first version kept the expansion in the one reading, and lost four
+    mentions of RDP Shortpath, RDP properties and OWASP ZAP that an expansion
+    split, which is why there are two.
+    """
     text = PRE_RE.sub(keep_lines, text)
-    text = ACRO_EXP_RE.sub(keep_lines, text)
+    if expansions:
+        text = ACRO_EXP_RE.sub(lambda m: OPEN + "(" + m.group(1) + ")" + CLOSE, text)
+    else:
+        text = ACRO_EXP_RE.sub(keep_lines, text)
     return TAG_RE.sub(keep_lines, text)
+
+
+def read(source, registry, domain="-", flags=re.I):
+    """Every unexplained use in one file's markup: the text around the
+    expansions, then the expansions. Neither reading sees the other's names,
+    because the second keeps only a match that lies inside an expansion."""
+    return (findings_in(prose(source), registry, domain, flags)
+            + findings_in(prose(source, expansions=True), registry, domain, flags, inside=True))
+
+
+def in_expansions(spans, start, end):
+    return any(a <= start and end <= b for a, b in spans)
 
 
 def flatten(text):
@@ -195,21 +239,25 @@ def names_to_check(entry):
     return [(entry["old"], entry["new"], f"should be '{entry['new']}'")]
 
 
-def findings_in(text, registry, domain="-", flags=re.I):
+def findings_in(text, registry, domain="-", flags=re.I, inside=False):
     """Every unexplained use of a renamed name in one already-prose string.
 
     Split out of scan() so the self-test can hand it text instead of a file. The
     logic below is the whole check; scan() is the file walk around it.
     `flags` is for tools/rename_census.py, which reads a product name in its
     own case, so that "Bard" the product is not "bard" the poet. The check
-    itself never passes it: see `pattern_for`.
+    itself never passes it: see `pattern_for`. `inside` keeps only the matches
+    that lie inside an expansion, for the second reading in `read`.
     """
     text = flatten(text)
+    spans = [m.span() for m in EXPANSION_RE.finditer(text)] if inside else []
     findings = []
     for entry in registry:
         for old, new, advice in names_to_check(entry):
             for m in re.finditer(pattern_for({**entry, "old": old}), text, flags):
                 s, e = m.start(), m.end()
+                if inside and not in_expansions(spans, s, e):
+                    continue
                 # An allowed phrase means the old string is part of a name that
                 # is still correct — check the text actually there, not the
                 # registry's idea of it.
@@ -226,7 +274,8 @@ def findings_in(text, registry, domain="-", flags=re.I):
                 if explained(text, s, e, new):
                     continue
                 line = text[: s].count("\n") + 1
-                snippet = re.sub(r"\s+", " ", text[max(0, s - 40): e + 40]).strip()
+                snippet = re.sub(r"\s+", " ", text[max(0, s - 40): e + 40])
+                snippet = snippet.replace(OPEN, "").replace(CLOSE, "").strip()
                 findings.append((domain, line, old, advice, snippet))
     return findings
 
@@ -240,7 +289,7 @@ def scan(only_domain=None):
         # legitimately records old expansions.
         if domain == "acronym" or (only_domain and domain != only_domain):
             continue
-        findings += findings_in(prose(path.read_text(encoding="utf-8")), registry, domain)
+        findings += read(path.read_text(encoding="utf-8"), registry, domain)
     return findings
 
 
@@ -264,6 +313,9 @@ def self_test():
         {"old": ".NET Core", "new": ".NET", "since": "2020-11", "allow": []},
         {"old": "Amazon SageMaker", "new": "Amazon SageMaker AI", "since": "2024-12", "allow": []},
         {"old": "CCNA Security", "new": "CCNA", "since": "2020-02", "allow": []},
+        {"old": "Microsoft Endpoint Configuration Manager", "new": "Microsoft Configuration Manager",
+         "since": "2022-10", "allow": []},
+        {"old": "RDP Shortpath", "new": "DS Shortpath", "since": "2026-11", "allow": []},
     ]
     cases = [
         ("lowercase, as the registry writes it", "use a whitelist for this", 1),
@@ -311,10 +363,26 @@ def self_test():
         ("an old name that begins its current one is the current one",
          "Amazon SageMaker AI trains the model", 0),
         ("and on its own it is still the old one", "trained in Amazon SageMaker", 1),
+        ("the dictionary's expansion is read where it stands",
+         'pushed with MECM <span class="acro-exp">(Microsoft Endpoint Configuration Manager)</span> overnight', 1),
+        ("and an expansion naming the current product passes",
+         'pushed with MECM <span class="acro-exp">(Microsoft Configuration Manager)</span> overnight', 0),
+        ("an expansion inside a code block goes with the block",
+         '<code>MECM <span class="acro-exp">(Microsoft Endpoint Configuration Manager)</span></code>', 0),
+        ("a name an expansion splits is still the name",
+         'set RDP <span class="acro-exp">(Remote Desktop Protocol)</span> Shortpath to on', 1),
+        ("and an allowed phrase an expansion splits is still allowed",
+         'Azure AD <span class="acro-exp">(Active Directory)</span> Connect syncs the directory', 0),
+        ("an expansion is read once, not once in each reading",
+         'MECM <span class="acro-exp">(Microsoft Endpoint Configuration Manager)</span> and sign in with Azure AD', 2),
+        ("a history word outside the expansion explains it",
+         'formerly MECM <span class="acro-exp">(Microsoft Endpoint Configuration Manager)</span>', 0),
+        ("an expansion reports the line it is on",
+         'one\ntwo\nMECM <span class="acro-exp">(Microsoft Endpoint Configuration Manager)</span>', 1, 3),
     ]
     bad = 0
     for name, text, expect, *line in cases:
-        found = findings_in(prose(text), reg)
+        found = read(text, reg)
         got = len(found)
         if got != expect or (line and found and found[0][1] != line[0]):
             bad += 1
