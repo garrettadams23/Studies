@@ -3371,6 +3371,11 @@ const READERS = [
     ["oscp+ expires", "", "career/certifications-the-roadmap-and-how-to-actually-study"],
     ["terraform associate 004", "", "career/certifications-the-roadmap-and-how-to-actually-study"],
     ["cissp five years experience", "", "career/certifications-the-roadmap-and-how-to-actually-study"],
+    // ── two-hundred-and-sixty-fourth wave: §268's queue, the career paths topic's table and sequence card, each certification read on its owner's page, added before any edit ──
+    ["rhcsa ex200", "", "career/it-career-paths-finding-your-lane"],
+    ["a+ v15", "", "career/it-career-paths-finding-your-lane"],
+    ["cisa five years to apply", "", "career/it-career-paths-finding-your-lane"],
+    ["cysa+ v4 cs0-004 security operations", "", "career/it-career-paths-finding-your-lane"],
   ]],
   ["somebody answerable to an auditor", [
     ["do we need iso 27001", "", "grc/nist-csf-iso-27001-grc-frameworks-explained"],
