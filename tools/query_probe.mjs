@@ -3358,6 +3358,12 @@ const READERS = [
     ["google professional machine learning engineer", "", "career/certification-roadmap-charting-a-path-through-the-alphabet-s"],
     ["tensorflow developer certificate", "", "career/certification-roadmap-charting-a-path-through-the-alphabet-s"],
     ["aws machine learning specialty retired", "", "career/certification-roadmap-charting-a-path-through-the-alphabet-s"],
+    // ── two-hundred-and-sixty-second wave: §266's queue, the roadmap's nineteen certifications without an anchor, each read on its owner's page, added before any edit ──
+    ["security+ sy0-801", "", "career/certification-roadmap-charting-a-path-through-the-alphabet-s"],
+    ["when does security+ v7 retire", "", "career/certification-roadmap-charting-a-path-through-the-alphabet-s"],
+    ["cysa+ cs0-004", "", "career/certification-roadmap-charting-a-path-through-the-alphabet-s"],
+    ["security blue team btl1", "", "career/certification-roadmap-charting-a-path-through-the-alphabet-s"],
+    ["iso 27001 lead auditor experience", "", "career/certification-roadmap-charting-a-path-through-the-alphabet-s"],
   ]],
   ["somebody answerable to an auditor", [
     ["do we need iso 27001", "", "grc/nist-csf-iso-27001-grc-frameworks-explained"],
