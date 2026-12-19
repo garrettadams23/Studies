@@ -3364,6 +3364,13 @@ const READERS = [
     ["cysa+ cs0-004", "", "career/certification-roadmap-charting-a-path-through-the-alphabet-s"],
     ["security blue team btl1", "", "career/certification-roadmap-charting-a-path-through-the-alphabet-s"],
     ["iso 27001 lead auditor experience", "", "career/certification-roadmap-charting-a-path-through-the-alphabet-s"],
+    // ── two-hundred-and-sixty-third wave: §267's queue, the other roadmap topic's two tables, each certification read on its owner's page, added before any edit ──
+    ["linux+ xk0-006", "", "career/certifications-the-roadmap-and-how-to-actually-study"],
+    ["lpic-1 101-500", "", "career/certifications-the-roadmap-and-how-to-actually-study"],
+    ["security+ v8 dod 8140", "", "career/certifications-the-roadmap-and-how-to-actually-study"],
+    ["oscp+ expires", "", "career/certifications-the-roadmap-and-how-to-actually-study"],
+    ["terraform associate 004", "", "career/certifications-the-roadmap-and-how-to-actually-study"],
+    ["cissp five years experience", "", "career/certifications-the-roadmap-and-how-to-actually-study"],
   ]],
   ["somebody answerable to an auditor", [
     ["do we need iso 27001", "", "grc/nist-csf-iso-27001-grc-frameworks-explained"],
