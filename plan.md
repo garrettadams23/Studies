@@ -1840,6 +1840,7 @@ condition is that an exam path exists first.
 | Symptom phrases in existing cards | **No** | `query_probe.mjs` calls this kind 3 and forbids it. Row 14 is a new topic because the causes are absent, which is the test for kind 2 |
 | Converting `ai-table` to `ref-table` | **No** | `CONTRIBUTING.md`: that is a redesign |
 | Anything fetched from another host | **No** | The CSP and the smoke test both refuse it, and that refusal is part of the look |
+| New exam paths, and waves planned from an exam's outline | **Decided against by the owner, December 28, 2026** | The site is a wealth of knowledge, not a guide to one certification at a time. A gap is a subject the site does not explain, found by subject. The paths already built stay as reading orders over topics that exist, and an exam's code, price or date is written only where it helps somebody understand the subject |
 
 ## 7. Before any of this is written
 
@@ -5049,15 +5050,18 @@ found the roadmap topic through CKA's expansion. After the edits all three find 
 of 2,524, 0 unexplained. One older query, *why do certificates expire*, gained the pentest topic and still finds the
 card it wants. The *Reader questions answered* row records both.
 
-**The queue.** Review waits for June 2027, as Phase 11 §6 now says. Until then the queue is the content the exam paths
-already named: twenty-three gaps in four paths, which waited on the page budget until the owner raised it to 16.0 MB on
-December 15. AB-620's eight and AB-100's second are Copilot Studio as a place to build agents. AB-410's seven and
-AB-100's third are building on Power Platform, from Dataverse's tables to canvas apps and AI Hub. AB-731's four and
-AB-100's first are leading an AI program, from its business case to its adoption. AB-100's fourth is Dynamics 365's
-Copilot and agents. Merged where two paths ask the same question, they are about seventeen topics. Each is read on
-Microsoft Learn before it is written, gets its census queries first, and becomes a step on the paths that named it. At
-about 50,000 bytes a topic they would leave about 3.3 MB of the budget. Copilot Studio goes first, because two paths ask
-for it and the site already holds its admin side. The order of the site's dates still waits on the owner.
+**The queue.** Review waits for June 2027, as Phase 11 §6 now says. The queue as first written was the content the exam
+paths had named, twenty-three gaps in AB-100, AB-410, AB-620 and AB-731, about seventeen topics. The owner set it aside
+the same day: the site is meant as a wealth of knowledge, not a set of guides to one certification at a time, and what
+matters is the knowledge behind the exams. Content ideas §6 now says so. The queue is a map of what each field rests on,
+drawn by subject and checked against the site, filled most basic first. The first holes were measured while the decision
+was recorded. ARP is in the networking pages only as a table entry and a command comment, and no card says how an
+address becomes a MAC address, what the cache holds or why a gratuitous reply matters. A hash function's security
+properties are absent: *preimage* appears nowhere and *collision resistance* once, against SHA-256 in six domains. RFCs
+are cited in 17 topics across 12 domains, and how an internet standard comes to exist, the IETF and the words MUST and
+SHOULD, is explained nowhere. Low-code application platforms are governed on the site and never built on: Dataverse
+appears 4 times, canvas apps twice and Power Fx not at all. ARP goes first, because it is the most basic. The order of
+the site's dates still waits on the owner.
 
 # Error codes and packaging — three items from the owner
 
