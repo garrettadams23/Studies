@@ -2499,6 +2499,25 @@ const READERS = [
     ["argon2id parameters", "", "sec/passwords-hashing-how-logins-are-stored-safely"],
     ["bcrypt 72 bytes", "", "sec/passwords-hashing-how-logins-are-stored-safely"],
     ["pbkdf2 iterations", "", "sec/passwords-hashing-how-logins-are-stored-safely"],
+    // ── two-hundred-and-sixty-fifth wave: how an internet standard comes to exist, the third topic
+    // planned by subject. Added before the card, so every query wants a topic that does not exist
+    // yet, by the slug of its title ──
+    ["what is an rfc", "", "net/internet-standards-who-writes-the-rfcs-and-what-must-means"],
+    ["what is the ietf", "", "net/internet-standards-who-writes-the-rfcs-and-what-must-means"],
+    ["rfc 2119", "", "net/internet-standards-who-writes-the-rfcs-and-what-must-means"],
+    ["must vs should", "", "net/internet-standards-who-writes-the-rfcs-and-what-must-means"],
+    ["internet draft", "", "net/internet-standards-who-writes-the-rfcs-and-what-must-means"],
+    ["proposed standard vs internet standard", "", "net/internet-standards-who-writes-the-rfcs-and-what-must-means"],
+    ["is every rfc a standard", "", "net/internet-standards-who-writes-the-rfcs-and-what-must-means"],
+    ["rfc errata", "", "net/internet-standards-who-writes-the-rfcs-and-what-must-means"],
+    ["obsoleted rfc", "", "net/internet-standards-who-writes-the-rfcs-and-what-must-means"],
+    ["rough consensus", "", "net/internet-standards-who-writes-the-rfcs-and-what-must-means"],
+    ["april fools rfc", "", "net/internet-standards-who-writes-the-rfcs-and-what-must-means"],
+    ["418 teapot", "", "net/internet-standards-who-writes-the-rfcs-and-what-must-means"],
+    ["robustness principle", "", "net/internet-standards-who-writes-the-rfcs-and-what-must-means"],
+    ["who makes internet standards", "", "net/internet-standards-who-writes-the-rfcs-and-what-must-means"],
+    ["ieee vs ietf", "", "net/internet-standards-who-writes-the-rfcs-and-what-must-means"],
+    ["how to read an rfc", "", "net/internet-standards-who-writes-the-rfcs-and-what-must-means"],
   ]],
   // Added from a batch of study notes (plan.md, *Study notes, batch two*) before
   // any of them was fixed, so each fix can be seen to close its own query. The
