@@ -2480,6 +2480,25 @@ const READERS = [
     ["stale arp entry", "", "net/arp-how-an-ip-address-finds-a-mac-address"],
     ["neighbor discovery ipv6", "", "net/arp-how-an-ip-address-finds-a-mac-address"],
     ["arp probe", "", "net/arp-how-an-ip-address-finds-a-mac-address"],
+    // ── two-hundred-and-sixty-fourth wave: what a hash function promises, the second topic planned
+    // by subject. Added before the card, so the first group wants a topic that does not exist yet,
+    // by the slug of its title; the last three want the passwords topic, whose card on the right
+    // tools names no parameters yet ──
+    ["preimage resistance", "", "sec/hash-functions-what-a-digest-promises-and-what-breaks"],
+    ["second preimage", "", "sec/hash-functions-what-a-digest-promises-and-what-breaks"],
+    ["collision resistance", "", "sec/hash-functions-what-a-digest-promises-and-what-breaks"],
+    ["is md5 broken", "", "sec/hash-functions-what-a-digest-promises-and-what-breaks"],
+    ["sha1 collision", "", "sec/hash-functions-what-a-digest-promises-and-what-breaks"],
+    ["length extension attack", "", "sec/hash-functions-what-a-digest-promises-and-what-breaks"],
+    ["hmac vs hash", "", "sec/hash-functions-what-a-digest-promises-and-what-breaks"],
+    ["verify a file hash", "", "sec/hash-functions-what-a-digest-promises-and-what-breaks"],
+    ["md5 vs sha256", "", "sec/hash-functions-what-a-digest-promises-and-what-breaks"],
+    ["sha-3 vs sha-2", "", "sec/hash-functions-what-a-digest-promises-and-what-breaks"],
+    ["get-filehash sha256", "", "sec/hash-functions-what-a-digest-promises-and-what-breaks"],
+    ["what does a hash function guarantee", "", "sec/hash-functions-what-a-digest-promises-and-what-breaks"],
+    ["argon2id parameters", "", "sec/passwords-hashing-how-logins-are-stored-safely"],
+    ["bcrypt 72 bytes", "", "sec/passwords-hashing-how-logins-are-stored-safely"],
+    ["pbkdf2 iterations", "", "sec/passwords-hashing-how-logins-are-stored-safely"],
   ]],
   // Added from a batch of study notes (plan.md, *Study notes, batch two*) before
   // any of them was fixed, so each fix can be seen to close its own query. The

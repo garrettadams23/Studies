@@ -451,7 +451,7 @@
           </div>
 
           <!-- ── TOPIC: CRYPTOGRAPHY ─────────────────────────────────── -->
-          <div class="topic" data-reviewed="2026-11">
+          <div class="topic" data-reviewed="2026-12">
             <div class="topic-header">
               <span class="topic-icon">🔑</span>
               <span class="topic-name">Cryptography Algorithm Reference</span>
@@ -505,7 +505,7 @@
                       <td>SHA-256 / SHA-3</td>
                       <td>Hashing</td>
                       <td>256/384/512-bit</td>
-                      <td>Integrity, digital signatures, password hashing</td>
+                      <td>Integrity, digital signatures, HMAC <span class="acro-exp">(Hash-based Message Authentication Code)</span></td>
                       <td class="c-green">✔ Current</td>
                     </tr>
                     <tr>
@@ -1386,7 +1386,7 @@ TLS_CHACHA20_POLY1305_SHA256   <span class="com"># for devices without hardware 
 
 <!-- BEGINNER6-SEC v1 -->
 <!-- ── TOPIC: PASSWORDS & HASHING ────────────────────────── -->
-<div class="topic" data-reviewed="2026-07">
+<div class="topic" data-reviewed="2026-12">
   <div class="topic-header">
     <span class="topic-icon">🔑</span>
     <span class="topic-name">Passwords &amp; Hashing — How Logins Are Stored Safely</span>
@@ -1411,7 +1411,7 @@ h = hashlib.sha256(text.encode()).hexdigest()
 
 text2 = <span class="str">"hunter3"</span>   <span class="com"># one char different</span>
 h2 = hashlib.sha256(text2.encode()).hexdigest()
-<span class="com"># 7a20f6f8c04b1a590a39c74b4f6b3c4a8e6a7f1c2d3e4f5a6b7c8d9e0f1a2b3</span>
+<span class="com"># fb8c2e2b85ca81eb4350199faddd983cb26af3064614e737ea9f479621cfa57a</span>
 <span class="com"># Completely different — avalanche effect</span></pre>
     </div>
     <div class="concept-card">
@@ -1422,7 +1422,8 @@ h2 = hashlib.sha256(text2.encode()).hexdigest()
     <div class="concept-card">
       <div class="concept-label">RIGHT TOOLS FOR PASSWORDS</div>
       <div class="concept-title">Use bcrypt, scrypt, or Argon2</div>
-      <div class="concept-desc">SHA-256 is fast — that's GOOD for verifying file integrity, BAD for passwords (attackers can try billions/sec). <strong>bcrypt</strong>, <strong>scrypt</strong>, and <strong>Argon2</strong> are deliberately slow and memory-hard. They automatically handle salting. Never hand-roll password hashing.</div>
+      <div class="concept-desc">SHA-256 is fast — that's GOOD for verifying file integrity, BAD for passwords (attackers can try billions/sec). <strong>bcrypt</strong>, <strong>scrypt</strong>, and <strong>Argon2</strong> are deliberately slow, and scrypt and Argon2 are memory-hard as well: every guess also needs a block of memory, which blunts the GPUs <span class="acro-exp">(Graphics Processing Unit)</span> and purpose-built chips attackers use. Most libraries generate and store the salt for you. Never hand-roll password hashing. OWASP <span class="acro-exp">(Open Worldwide Application Security Project)</span>'s cheat sheet gives the parameters to start from: Argon2id with at least 19 MiB of memory, 2 iterations and a parallelism of 1; scrypt with a cost of 2<sup>17</sup> where Argon2id isn't available; bcrypt only on legacy systems, with a work factor of 10 or more and passwords capped at 72 bytes; and PBKDF2-HMAC-SHA256 at 600,000 iterations where FIPS-140 compliance is required.
+      <!-- fact: OWASP Password Storage Cheat Sheet: use Argon2id with a minimum configuration of 19 MiB of memory, an iteration count of 2, and 1 degree of parallelism; if Argon2id is not available, use scrypt with a minimum CPU/memory cost parameter of 2^17, a minimum block size of 8 (1024 bytes), and a parallelization parameter of 1; for legacy systems using bcrypt, use a work factor of 10 or more and a password limit of 72 bytes; if FIPS-140 compliance is required, use PBKDF2 with a work factor of 600,000 or more and an internal hash function of HMAC-SHA-256; most widely used implementations and libraries automatically generate and manage salts internally. RFC 9106, September 2021, describes Argon2 as a memory-hard function for password hashing; RFC 7914, August 2016, says scrypt is based on memory-hard functions, which offer added protection against attacks using custom hardware | source: OWASP Cheat Sheet Series, "Password Storage Cheat Sheet"; rfc-editor.org, rfc9106.html and rfc7914.html, fetched and read | checked: 2026-12 --></div>
       <pre class="code-block"><span class="com"># pip install bcrypt</span>
 <span class="kw">import</span> bcrypt
 
@@ -2341,6 +2342,170 @@ alert tcp any any -&gt; any 80 (msg:"Possible SQLi";
       <div class="concept-label">DON'T ROLL YOUR OWN</div>
       <div class="concept-title">The Cardinal Rule of Crypto</div>
       <div class="concept-desc">Never invent your own cryptographic algorithm or implementation. Decades of expert scrutiny go into vetted libraries; homemade crypto is almost always broken in subtle ways. Use established, audited libraries (libsodium, the OS's TLS stack, Python's <code>cryptography</code>), use them in their default/recommended modes, and keep them updated. Your job is to use crypto correctly, not to build it.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── TOPIC: HASH FUNCTIONS ──────────────────────────────────────── -->
+<div class="topic" data-reviewed="2026-12">
+  <div class="topic-header">
+    <span class="topic-icon">🧾</span>
+    <span class="topic-name">Hash Functions — What a Digest Promises, and What Breaks</span>
+    <span class="topic-badge">SEC • Foundation</span>
+    <span class="topic-chev">▶</span>
+  </div>
+  <div class="topic-body">
+    <div class="concept-card">
+      <div class="concept-label">Concept</div>
+      <div class="concept-title">Three Promises, and Each Use of a Hash Leans on a Different One</div>
+      <div class="concept-desc">
+        A hash function such as SHA-256 turns an input of any length into a short digest of fixed length,
+        256 bits in its case, and the same input always gives the same digest. There is no key: anyone can
+        compute one. What it can guarantee comes down to three promises, which NIST <span class="acro-exp">(National Institute of Standards and Technology)</span> lists for every hash
+        function it approves and which are easy to blur into one. <strong>Preimage resistance</strong>:
+        given a digest, nobody can find an input that produces it. <strong>Second preimage
+        resistance</strong>: given one input, nobody can find a different input with the same digest.
+        <strong>Collision resistance</strong>: nobody can find any two different inputs with the same
+        digest. The difference is who chooses. In a collision attack the attacker picks both inputs, and
+        that freedom makes it far cheaper.
+        <!-- fact: NIST CSRC, Hash Functions: approved hash algorithms are specified in FIPS 180-4, which specifies SHA-1 and the SHA-2 family SHA-224, SHA-256, SHA-384, SHA-512, SHA-512/224 and SHA-512/256, and in FIPS 202, which specifies SHA3-224, SHA3-256, SHA3-384 and SHA3-512 and the extendable-output functions SHAKE128 and SHAKE256; an approved hash function is expected to have collision resistance, computationally infeasible to find two different inputs with the same hash value, preimage resistance, given a randomly chosen hash value computationally infeasible to find an input that hashes to it, and second preimage resistance, computationally infeasible to find a second input with the same hash value as any other specified input | source: NIST CSRC, "Hash Functions", updated September 16, 2026, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Use</th><th>The promise it rests on</th><th>What breaking it would allow</th></tr></thead>
+          <tbody>
+            <tr><td>Checking a download against a digest published somewhere else</td><td>Second preimage</td><td>A different file carrying the real file's digest</td></tr>
+            <tr><td>Signing a certificate, a contract or a software release</td><td>Collision</td><td>An innocent version gets signed, and the signature then fits a twin prepared beside it</td></tr>
+            <tr><td>Naming content by its digest, as Git names objects</td><td>Collision</td><td>Two different objects under one name</td></tr>
+            <tr><td>Storing the digest of a long random secret, such as an API <span class="acro-exp">(Application Programming Interface)</span> token</td><td>Preimage</td><td>Working back from the digest to a value that matches it</td></tr>
+            <tr><td>Storing a password</td><td>None of them is enough, because people pick guessable passwords</td><td>Guessing, which only a slow, salted function makes expensive</td></tr>
+          </tbody>
+        </table>
+        <!-- fact: NIST CSRC, Hash Functions, Security Strengths of Approved Hash Functions: collision resistance strength in bits SHA-1 under 80, SHA-224 112, SHA-256 128, SHA-384 192, SHA-512 256, SHA3-256 128, SHA3-512 256; preimage resistance SHA-1 160, SHA-256 256, SHA-512 512; second preimage resistance SHA-1 160 minus L(M), SHA-256 256 minus L(M), SHA3-256 256; the collision resistance strength in bits is equal to half of the output size of the hash function, and the preimage resistance strength is equal to the output size | source: NIST CSRC, "Hash Functions", updated September 16, 2026, fetched and read | checked: 2026-12 -->
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Collision resistance is worth half the digest.</strong> A collision
+          attack can compare every pair of candidates, so it needs about 2<sup>n/2</sup> attempts against
+          an n-bit digest, where a preimage needs about 2<sup>n</sup>: the square-root rule in
+          <span class="xref">The Birthday Paradox &amp; Collisions — Hash Collisions, ID Reuse &amp; Key Spaces</span>.
+          NIST's table puts it in numbers. SHA-256 is rated 128 bits against collisions and 256 against
+          preimages, and SHA-1 under 80 against collisions but 160 against preimages. So a hash whose
+          collision resistance has fallen can still be out of reach for matching a digest somebody else
+          made. The final row is the reason passwords need a function of their own, slow and salted, and not
+          a faster hash.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">What Broke</div>
+      <div class="concept-title">MD5 <span class="acro-exp">(Message Digest 5)</span> and SHA-1: Collisions Found, Preimages Still Standing</div>
+      <div class="concept-desc">
+        Collision resistance is the promise that has failed, twice. MD5, a 128-bit hash published in 1992,
+        saw its first collision pairs published in 2004, and within two years one could be found in about a
+        minute on a notebook PC. MD5 collisions were later used to produce X.509 certificates, and RFC <span class="acro-exp">(Request for Comments)</span> 6151
+        has said since March 2011 that MD5 is no longer acceptable where collision resistance is required,
+        such as digital signatures. NIST deprecated SHA-1 in 2011 and disallowed it for digital signatures
+        at the end of 2013. On February 23, 2017 Google and the CWI Institute in Amsterdam announced the
+        first SHA-1 collision: two PDF <span class="acro-exp">(Portable Document Format)</span> files with the same digest, after about nine quintillion SHA-1
+        computations, 6,500 years of CPU <span class="acro-exp">(Central Processing Unit)</span> time and 110 years of GPU <span class="acro-exp">(Graphics Processing Unit)</span> time. A chosen-prefix collision followed
+        in 2019, in which each input can begin with whatever the attacker picks. It took two months on 900
+        rented gaming GPUs and was used to forge PGP <span class="acro-exp">(Pretty Good Privacy)</span> key certifications.
+        <!-- fact: RFC 6151, Updated Security Considerations for the MD5 Message-Digest and the HMAC-MD5 Algorithms, March 2011: MD5 produces a 128-bit digest and was published in 1992 as an Informational RFC; the first paper demonstrating two collision pairs for MD5 was published in 2004; the attacks in KLIM2006 find an MD5 collision in about one minute on a standard notebook PC; collision attacks on MD5 were applied to X.509 certificates; MD5 is no longer acceptable where collision resistance is required such as digital signatures. NIST CSRC, Hash Functions: NIST deprecated the use of SHA-1 in 2011 and disallowed its use for digital signatures at the end of 2013, based on both the Wang et al. attack and the potential for brute-force attack. Google Online Security Blog, Announcing the first SHA1 collision, February 23, 2017: two years of research from a collaboration between the CWI Institute in Amsterdam and Google; two PDFs with identical SHA-1 hashes but different content; nine quintillion (9,223,372,036,854,775,808) SHA1 computations in total, 6,500 years of CPU computation for the first phase and 110 years of GPU computation for the second. SHA-1 is a Shambles: the very first chosen-prefix collision for SHA-1, run during two months using 900 GPUs (Nvidia GTX 1060), cheap gaming or mining GPUs rented from GPUserversrental, demonstrated with two PGP keys with different UserIDs and colliding certificates; the GnuPG developers were informed of the collision on October 1, 2019 | source: rfc-editor.org, rfc6151.html; NIST CSRC, "Hash Functions"; Google Online Security Blog, "Announcing the first SHA1 collision"; sha-mbles.github.io, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Hash</th><th>Digest</th><th>Against collisions</th><th>Standing</th></tr></thead>
+          <tbody>
+            <tr><td>MD5</td><td>128 bits</td><td>Broken: a collision in about a minute on a 2006 notebook</td><td>Error checks only, never signatures</td></tr>
+            <tr><td>SHA-1</td><td>160 bits</td><td>Rated under 80 bits, and collisions computed</td><td>NIST: phase out by December 31, 2030</td></tr>
+            <tr><td>SHA-256, SHA-512</td><td>256, 512 bits</td><td>128, 256 bits</td><td>Current, the SHA-2 family</td></tr>
+            <tr><td>SHA3-256, SHA3-512</td><td>256, 512 bits</td><td>128, 256 bits</td><td>Current, a different design built on Keccak</td></tr>
+          </tbody>
+        </table>
+        <!-- fact: RFC 6151: where the MD5 checksum is used inline with the protocol solely to protect against errors, an MD5 checksum is still an acceptable use; the best preimage attack on MD5 is faster than exhaustive search but its complexity, 2 to the power 123.4, is still pretty high. NIST, NIST Retires SHA-1 Cryptographic Algorithm, December 15, 2022: SHA-1 should be phased out by December 31, 2030 in favor of the SHA-2 and SHA-3 groups, and by that date NIST plans to publish FIPS 180-5 to remove the SHA-1 specification. git-scm.com, hash-function-transition: Git v2.13.0 and later moved to a hardened SHA-1 implementation by default, which is not vulnerable to the SHAttered attack, and in late 2018 the project picked SHA-256 as its successor hash | source: rfc-editor.org, rfc6151.html; NIST, "NIST Retires SHA-1 Cryptographic Algorithm", updated April 8, 2026; git-scm.com, "hash-function-transition", fetched and read | checked: 2026-12 -->
+        <div class="concept-desc verdict">
+          <strong class="c-green">An MD5 checksum still catches accidents, just not people.</strong> RFC
+          6151 still accepts MD5 where it only guards against errors, and the best preimage attack it
+          reports costs about 2<sup>123.4</sup>, far out of reach. What a collision attack breaks is any use
+          where the attacker gets to prepare the input: a signature, a certificate, a Git object. NIST
+          announced on December 15, 2022 that SHA-1 should be phased out by December 31, 2030, and that it
+          will publish FIPS <span class="acro-exp">(Federal Information Processing Standards)</span> 180-5 without it. Git switched to a hardened SHA-1 that isn't vulnerable to the
+          2017 attack in v2.13.0, and picked SHA-256 as its successor toward the end of 2018.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Keys</div>
+      <div class="concept-title">A Digest Is Not a Signature: Length Extension, and Why HMAC <span class="acro-exp">(Hash-based Message Authentication Code)</span> Exists</div>
+      <div class="concept-desc">
+        Anyone can compute a digest, so a digest proves integrity only if it reached you by a route an
+        attacker could not touch. A checksum printed beside a download catches a corrupted transfer, but
+        whoever can replace the file can usually replace the checksum too. Protection against people takes
+        a key: an HMAC, built on a secret both sides share, or a digital signature, made with a private
+        key. The obvious keyed design, hashing the key followed by the message, is unsafe with SHA-1 and
+        SHA-2. For SHA-1, SHA-256 and SHA-512 the digest is the function's whole internal state after the
+        final block, so someone who sees the digest of key plus message can carry on hashing from it and
+        produce a valid digest for that message with more data appended, without ever learning the key.
+        This is the length-extension weakness. HMAC, defined in RFC 2104 in February 1997, nests two hashes
+        with the key mixed in at both ends: H(K XOR opad, H(K XOR ipad, text)), where ipad is the byte 0x36
+        and opad the byte 0x5C, each repeated to the hash's block length.
+        <!-- fact: RFC 2104, HMAC: Keyed-Hashing for Message Authentication, February 1997, Informational: ipad is the byte 0x36 repeated B times and opad the byte 0x5C repeated B times, B the block length of the hash function, and HMAC is computed as H(K XOR opad, H(K XOR ipad, text)). Team Keccak, Keccak strengths: unlike SHA-1 and SHA-2, Keccak does not have the length-extension weakness, hence does not need the HMAC nested construction; instead, MAC computation can be performed by simply prepending the message with the key. NIST CSRC, Hash Functions: NIST SP 800-185, SHA-3 Derived Functions: cSHAKE, KMAC, TupleHash and ParallelHash | source: rfc-editor.org, rfc2104.html; keccak.team, "Keccak strengths"; NIST CSRC, "Hash Functions", fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <pre class="code-block"><span class="kw">import</span> hmac, hashlib
+
+tag = hmac.new(key, body, hashlib.sha256).hexdigest()   <span class="com"># sender: HMAC-SHA256 of the body</span>
+hmac.compare_digest(tag, received)                       <span class="com"># receiver: compare in constant time</span>
+hashlib.sha256(key + body)                               <span class="com"># not a MAC: open to length extension</span></pre>
+        <!-- fact: Python documentation, hmac, Keyed-Hashing for Message Authentication: hmac.new(key, msg, digestmod) returns a new hmac object; hmac.compare_digest(a, b) returns a == b using an approach designed to prevent timing analysis by avoiding content-based short circuiting behaviour, making it appropriate for cryptography, and the documentation advises compare_digest() instead of the == operator when comparing the output of digest() to an externally supplied digest, to reduce the vulnerability to timing attacks | source: docs.python.org, "hmac, Keyed-Hashing for Message Authentication", fetched and read | checked: 2026-12 -->
+        <div class="concept-desc verdict">
+          <strong class="c-cyan">SHA-3 doesn't need the nested trick.</strong> Its sponge design has no
+          length-extension weakness, so its designers point out that a MAC can simply put the key in front
+          of the message, and NIST standardizes that use as KMAC in SP 800-185. Whatever the hash, compare
+          a received tag with a constant-time function such as Python's <code>hmac.compare_digest</code>,
+          which avoids content-based short-circuiting. An ordinary equality test stops at the first byte
+          that differs, and the time it takes tells a forger how much of a guessed tag was right.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">In Practice</div>
+      <div class="concept-title">Checking a Digest: What a Match Tells You, and What It Can't</div>
+      <div class="concept-desc">
+        Every platform ships a tool to verify one. PowerShell's Get-FileHash uses SHA256 unless -Algorithm
+        names SHA1, SHA384, SHA512 or MD5, and Microsoft's page says MD5 and SHA1 should only be used for
+        simple change validation, never for files that need protection from attack or tampering.
+        <code>certutil -hashfile</code> does the same from cmd, and on Linux <code>sha256sum</code> prints
+        a digest or, with <code>-c</code>, checks every file listed in a file of digests. Microsoft's page
+        also states the promise plainly: if the hash values of two files are identical, their contents are
+        identical. With SHA-256 that is what collision resistance delivers in practice. With MD5 and SHA-1
+        it is the promise they no longer keep.
+        <!-- fact: Microsoft Learn, Get-FileHash: by default the cmdlet uses the SHA256 algorithm; the acceptable values for -Algorithm are SHA1, SHA256, SHA384, SHA512 and MD5; MD5 and SHA1, which are no longer considered secure, should only be used for simple change validation, and should not be used to generate hash values for files that require protection from attack or tampering; if the hash values of two files are identical, the contents of the files are also identical. Microsoft Learn, certutil: certutil [options] -hashfile InFile [HashAlgorithm] generates and displays a cryptographic hash over a file. man7.org, sha256sum(1): print or check SHA256 (256-bit) checksums; -c, --check reads checksums from the FILEs and checks them | source: Microsoft Learn, "Get-FileHash", updated 2022-12-12, and "certutil", updated 2025-05-01; man7.org, sha256sum(1), fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <pre class="code-block">Get-FileHash .\setup.exe                     <span class="com"># PowerShell: SHA256 unless told otherwise</span>
+Get-FileHash .\setup.exe -Algorithm SHA512   <span class="com"># or SHA1, SHA384, MD5</span>
+certutil -hashfile setup.exe SHA256          <span class="com"># cmd: the same check with an older tool</span>
+sha256sum ubuntu.iso                         <span class="com"># Linux: print the digest</span>
+sha256sum -c SHA256SUMS                      <span class="com"># Linux: check every file the list names</span></pre>
+        <table class="ref-table">
+          <thead><tr><th>The digest you compared against came from</th><th>A match proves</th></tr></thead>
+          <tbody>
+            <tr><td>The same page as the download</td><td>The transfer wasn't corrupted. Nothing about who made the file</td></tr>
+            <tr><td>A list of digests signed with a key you trusted beforehand</td><td>The file is the one that key's holder published</td></tr>
+            <tr><td>A code signature the operating system checks</td><td>Nobody has altered the file since whoever its certificate names signed it</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">A digest is only as trustworthy as the place it came from.</strong> A
+          match against a digest from the same server proves the download arrived intact, and nothing
+          more. What turns integrity into trust is a signature checked against a key or certificate
+          obtained some other way, which is the subject of
+          <span class="xref">Code Signing &amp; the Key That Cannot Leak</span>.
+        </div>
+      </div>
     </div>
   </div>
 </div>
