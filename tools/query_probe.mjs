@@ -3358,6 +3358,10 @@ const READERS = [
     ["google professional machine learning engineer", "", "career/certification-roadmap-charting-a-path-through-the-alphabet-s"],
     ["tensorflow developer certificate", "", "career/certification-roadmap-charting-a-path-through-the-alphabet-s"],
     ["aws machine learning specialty retired", "", "career/certification-roadmap-charting-a-path-through-the-alphabet-s"],
+    // ── two-hundred-and-sixty-second wave: the roadmap's other certifications, each read on its owner's page, added before any edit ──
+    ["jncia junos", "", "career/certification-roadmap-charting-a-path-through-the-alphabet-s"],
+    ["certified kubernetes administrator", "", "career/certification-roadmap-charting-a-path-through-the-alphabet-s"],
+    ["does oscp expire", "", "pentest/getting-started-in-ethical-hacking-the-right-way"],
   ]],
   ["somebody answerable to an auditor", [
     ["do we need iso 27001", "", "grc/nist-csf-iso-27001-grc-frameworks-explained"],
