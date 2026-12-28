@@ -2466,6 +2466,20 @@ const READERS = [
     ["what is a service principal"],
     ["what is dns propagation"],
     ["what is a bloom filter"],
+    // ── two-hundred-and-sixty-third wave: ARP, the first topic planned by subject and not by an
+    // exam's outline, at the owner's direction of December 28, 2026. Added before the card, so
+    // every want names a topic that does not exist yet, by the slug of its title ──
+    ["what is arp", "", "net/arp-how-an-ip-address-finds-a-mac-address"],
+    ["how does arp work", "", "net/arp-how-an-ip-address-finds-a-mac-address"],
+    ["arp cache", "", "net/arp-how-an-ip-address-finds-a-mac-address"],
+    ["gratuitous arp", "", "net/arp-how-an-ip-address-finds-a-mac-address"],
+    ["arp spoofing", "", "net/arp-how-an-ip-address-finds-a-mac-address"],
+    ["dynamic arp inspection", "", "net/arp-how-an-ip-address-finds-a-mac-address"],
+    ["mac address for an ip", "", "net/arp-how-an-ip-address-finds-a-mac-address"],
+    ["proxy arp", "", "net/arp-how-an-ip-address-finds-a-mac-address"],
+    ["stale arp entry", "", "net/arp-how-an-ip-address-finds-a-mac-address"],
+    ["neighbor discovery ipv6", "", "net/arp-how-an-ip-address-finds-a-mac-address"],
+    ["arp probe", "", "net/arp-how-an-ip-address-finds-a-mac-address"],
   ]],
   // Added from a batch of study notes (plan.md, *Study notes, batch two*) before
   // any of them was fixed, so each fix can be seen to close its own query. The

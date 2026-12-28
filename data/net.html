@@ -3183,6 +3183,213 @@ nslookup -type=MX google.com</pre>
   </div>
 </div>
 
+<!-- ── TOPIC: ARP ─────────────────────────────────────────────────── -->
+<div class="topic" data-reviewed="2026-12">
+  <div class="topic-header">
+    <span class="topic-icon">📇</span>
+    <span class="topic-name">ARP <span class="acro-exp">(Address Resolution Protocol)</span> — How an IP <span class="acro-exp">(Internet Protocol)</span> Address Finds a MAC <span class="acro-exp">(Media Access Control)</span> Address</span>
+    <span class="topic-badge">NET • Foundation</span>
+    <span class="topic-chev">▶</span>
+  </div>
+  <div class="topic-body">
+    <div class="concept-card">
+      <div class="concept-label">Concept</div>
+      <div class="concept-title">Before a Frame Leaves, the Host Asks the Link: Who Has This Address?</div>
+      <div class="concept-desc">
+        An IP address says where a packet is going, but on Ethernet or Wi-Fi a frame is delivered to a MAC
+        address, and no formula turns one into the other. So before an IPv4 <span class="acro-exp">(Internet Protocol version 4)</span> host sends to a neighbor it has
+        no entry for, it broadcasts a question to every device on the link, and the device that owns the
+        address answers with its MAC address. That exchange is ARP, the Address Resolution Protocol, defined
+        in RFC <span class="acro-exp">(Request for Comments)</span> 826 in November 1982. The question is always about the <em>next hop</em>, never the far end.
+        The host first compares the destination with its own address and subnet mask. For a destination on
+        its own subnet, the host asks for that destination's MAC address. Anything else is sent to the default gateway, so the host asks for
+        the router's MAC address, and the IP header still carries the far address.
+        <!-- fact: RFC 826, An Ethernet Address Resolution Protocol, David C. Plummer, November 1982: a host with no table entry for the target's protocol address broadcasts a REQUEST to all stations on the cable, carrying its own hardware and protocol addresses and the target's protocol address, and does not set the target hardware address, because that is the value it is trying to determine; the target swaps the fields, sets the opcode to REPLY and sends it to the asker's hardware address. RFC 1122, Requirements for Internet Hosts, Communication Layers, October 1989, 3.3.1: if the destination is on a connected network the datagram is sent directly to it, otherwise to a gateway on a connected network, decided with the address mask as 3.3.1.1 requires | source: rfc-editor.org, rfc826.html and rfc1122.html, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <div class="dt">▸ RESOLVING THE GATEWAY: FOUR STEPS</div>
+        <div class="dora-seq">
+          <div class="dora-item">
+            <div class="dora-letter">1</div>
+            <div class="dora-word">Look</div>
+            <div class="dora-desc">Check the ARP cache. A fresh entry is used at once, and nothing goes on the wire</div>
+          </div>
+          <div class="c-muted">→</div>
+          <div class="dora-item">
+            <div class="dora-letter">2</div>
+            <div class="dora-word">Ask</div>
+            <div class="dora-desc">Broadcast to the whole link: who has 192.168.1.1? Tell 192.168.1.50, at this MAC address</div>
+          </div>
+          <div class="c-muted">→</div>
+          <div class="dora-item">
+            <div class="dora-letter">3</div>
+            <div class="dora-word">Answer</div>
+            <div class="dora-desc">The owner replies to the asker alone: 192.168.1.1 is at its MAC. It has already cached the asker's pair from the request</div>
+          </div>
+          <div class="c-muted">→</div>
+          <div class="dora-item">
+            <div class="dora-letter">4</div>
+            <div class="dora-word">Send</div>
+            <div class="dora-desc">Cache the answer and send the packet that was held while the question was out</div>
+          </div>
+        </div>
+        <table class="ref-table">
+          <thead><tr><th>Sending from 192.168.1.50/24 to</th><th>ARP asks for</th><th>Destination MAC on the frame</th></tr></thead>
+          <tbody>
+            <tr><td>192.168.1.20, on the same subnet</td><td>192.168.1.20</td><td>That host's own</td></tr>
+            <tr><td>8.8.8.8, on another network</td><td>The default gateway, 192.168.1.1</td><td>The router's, while the IP header still says 8.8.8.8</td></tr>
+            <tr><td>Anything the cache already holds fresh</td><td>Nothing</td><td>The cached one</td></tr>
+          </tbody>
+        </table>
+        <!-- fact: RFC 826: the target merges the sender's protocol and hardware addresses into its table before it looks at the opcode, on the assumption that communication is bidirectional, so if A has some reason to talk to B, B will probably have some reason to talk to A. RFC 1122 2.3.2.2: the link layer SHOULD save at least the latest packet for each unresolved address and send it when the address is resolved, or the first packet of every exchange is lost. RFC 1027, Using ARP to Implement Transparent Subnet Gateways, October 1987: if hosts A and B are on different physical networks, B will not receive A's ARP broadcast and cannot respond to it | source: rfc-editor.org, rfc826.html, rfc1122.html and rfc1027.html, fetched and read | checked: 2026-12 -->
+        <div class="concept-desc verdict">
+          <strong class="c-amber">ARP never crosses a router.</strong> The question is a broadcast, and a host
+          on another network never hears it. So the MAC address on a frame is always that of the next device
+          on the same link, which is why a capture taken on a host shows the router's MAC as the destination of
+          almost every frame, whatever server the packet is for. The two neighbors this card leans on are
+          <span class="xref">Switching &amp; VLANs — Dividing Your Network Logically</span>, which delivers the
+          frame once the MAC is known, and
+          <span class="xref">Subnetting — The Math That Scares Beginners (It Shouldn't)</span>, which decides
+          what counts as the same subnet.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">The Packet</div>
+      <div class="concept-title">Not Inside IP: 28 Bytes, No TTL <span class="acro-exp">(Time To Live)</span>, and Believed by Every Device That Hears It</div>
+      <div class="concept-desc">
+        ARP doesn't travel inside an IP packet. It rides in an Ethernet frame of its own, whose EtherType is
+        0x0806, where IPv4's is 0x0800, so it carries no TTL and no port number, and no router forwards it. For IPv4 over
+        Ethernet the message is 28 bytes: five fixed fields, then the sender's MAC and IP addresses and the
+        target's. One habit makes it fast and, as the last card shows, easy to abuse. A device that receives
+        any ARP message and already holds an entry for the sender's IP address overwrites the MAC with the
+        one in the message, and the target adds the sender if it had no entry, all before it checks whether
+        the message is a request or a reply.
+        <!-- fact: IANA, IEEE 802 Numbers, last updated 2024-11-03: EtherType 0x0806 is Address Resolution Protocol (ARP) and 0x0800 is Internet Protocol version 4 (IPv4). IANA, Address Resolution Protocol (ARP) Parameters, last updated 2023-05-19: operation code 1 is REQUEST and 2 is REPLY; hardware type 1 is Ethernet (10Mb). RFC 826 packet format: ar$hrd and ar$pro 16 bits each, ar$pro drawn from the Ethernet type values; ar$hln and ar$pln 8 bits each; ar$op 16 bits; then the sender's hardware and protocol addresses and the target's, 6 and 4 bytes each for Ethernet and IPv4, 28 bytes in all. A receiver that already holds the pair of protocol type and sender protocol address updates the entry's hardware address from the packet, and the new address supersedes the old | source: iana.org, the ieee-802-numbers and arp-parameters registries, and rfc-editor.org, rfc826.html, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Field</th><th>Size</th><th>For IPv4 over Ethernet</th></tr></thead>
+          <tbody>
+            <tr><td>Hardware type</td><td>2 bytes</td><td>1, Ethernet</td></tr>
+            <tr><td>Protocol type</td><td>2 bytes</td><td>0x0800, IPv4, the same number as the EtherType</td></tr>
+            <tr><td>Hardware and protocol address lengths</td><td>1 byte each</td><td>6 and 4</td></tr>
+            <tr><td>Operation</td><td>2 bytes</td><td>1 for a request, 2 for a reply</td></tr>
+            <tr><td>Sender MAC, sender IP</td><td>6 and 4 bytes</td><td>The sender's own addresses</td></tr>
+            <tr><td>Target MAC, target IP</td><td>6 and 4 bytes</td><td>The address being asked about. In a request the MAC is the unknown and carries nothing useful</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-cyan">IPv6 <span class="acro-exp">(Internet Protocol version 6)</span> has no ARP.</strong> Its Neighbor Discovery asks the same question with
+          ICMPv6: a Neighbor Solicitation goes to a solicited-node multicast address derived from the target's
+          own address, spreading the questions over about 16 million groups so that nearly every other device
+          ignores them, and the target answers with a unicast Neighbor Advertisement. Because the question
+          now travels inside IP, it has a hop limit, and Neighbor Discovery sets it to 255, so a forged
+          message from beyond the link arrives with less and is ignored. The addressing around it is in
+          <span class="xref">IPv6 — The Internet's Upgrade</span>.
+        </div>
+        <!-- fact: RFC 4861, Neighbor Discovery for IP version 6 (IPv6), September 2007: nodes resolve addresses by multicasting a Neighbor Solicitation to the solicited-node multicast address of the target, which returns its link-layer address in a unicast Neighbor Advertisement; Neighbor Discovery corresponds to IPv4's ARP, ICMP Router Discovery and ICMP Redirect combined; address resolution multicasts are spread over 16 million (2^24) multicast addresses, greatly reducing interrupts on nodes other than the target; by setting the Hop Limit to 255, Neighbor Discovery is immune to off-link senders; unlike ARP it detects half-link failures with Neighbor Unreachability Detection | source: rfc-editor.org, rfc4861.html, fetched and read | checked: 2026-12 -->
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">The Cache</div>
+      <div class="concept-title">Reachable, Stale, Probe: Why an Entry Ages in Seconds and Is Still Not Wrong</div>
+      <div class="concept-desc">
+        Every answer is cached, so ARP isn't asked for every packet, and every cached answer has to age,
+        because a device's MAC address changes when its network card is replaced. RFC 826 left aging out of
+        its scope. RFC 1122 made a way to flush out-of-date entries a requirement in 1989, and added a limit
+        on asking for the same address over and over, which it recommends hold to one request a second.
+        Windows since Vista, and Linux, run IPv4's cache with the neighbor states IPv6's Neighbor Discovery
+        defines. An entry confirmed recently is Reachable, and stays so for a time drawn at random between
+        15 and 45 seconds, half to one and a half times a base of 30, on both. After that it is Stale: still
+        used, but checked again the next time the host sends to it. Linux gives the layers above 5 seconds
+        to confirm the neighbor, a TCP <span class="acro-exp">(Transmission Control Protocol)</span> acknowledgment counting as proof, then sends up to 3 probes to the
+        MAC it has, and broadcasts a new question only if those go unanswered.
+        <!-- fact: RFC 826 leaves table aging and timeouts outside the scope of the protocol. RFC 1122 2.3.2.1: an ARP implementation MUST provide a mechanism to flush out-of-date cache entries, its timeout SHOULD be configurable, and a mechanism to prevent ARP flooding, repeatedly sending an ARP Request for the same IP address at a high rate, MUST be included, with a recommended maximum of 1 per second per destination | source: rfc-editor.org, rfc826.html and rfc1122.html, fetched and read | checked: 2026-12 -->
+        <!-- fact: the TCP/IP stack of Windows Vista and later complies with RFC 4861 for both IPv4 and IPv6 neighbor discovery, and the ArpCacheLife and ArpCacheMinReferencedLife entries of Windows XP no longer apply; Reachable Time is BaseReachable Time, 30,000 ms, times a random factor between 0.5 and 1.5, so between 15 and 45 seconds, after which an unused entry changes to Stale and the host must send an ARP request to reach that destination; netsh interface ipv4 show interface shows the values; the default neighbor cache limit is 256 on client versions of Windows and 1024 on Windows Server | source: Microsoft Learn, "Description of Address Resolution Protocol (ARP) caching behavior in TCP/IP implementations", updated 2026-02-12, fetched and read | checked: 2026-12 -->
+        <!-- fact: Linux arp(7), man-pages 6.20 of 2026-02-08: with no positive feedback for a mapping, for example a successful TCP ACK, the entry is considered stale; ARP then asks a local daemon app_solicit times (default 0), sends a unicast probe ucast_solicit times (default 3) if an old MAC address is known, and if that fails broadcasts a new ARP request, sending requests only when data is queued; base_reachable_time_ms defaults to 30000 and a found neighbor is valid for a random time between half and one and a half times it; delay_first_probe_time, the delay before the first probe once a neighbor is stale, defaults to 5 seconds; mcast_solicit defaults to 3; unres_qlen, packets queued for each unresolved address, defaults to 3; gc_thresh1, 2 and 3 default to 128, 512 and 1024 entries; permanent entries are never garbage-collected | source: man7.org, arp(7), fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>State</th><th>What it means</th><th>What happens to traffic</th></tr></thead>
+          <tbody>
+            <tr><td>Incomplete</td><td>The question is out, and nothing has answered yet</td><td>Held back, up to 3 packets per address by default on Linux</td></tr>
+            <tr><td>Reachable</td><td>Confirmed recently</td><td>Sent, with no checks</td></tr>
+            <tr><td>Stale</td><td>Not confirmed lately, still believed</td><td>Sent, and the send starts a check</td></tr>
+            <tr><td>Delay, then Probe</td><td>Traffic went to a stale entry, so the host waits briefly for proof from above, then probes the cached MAC</td><td>Sent to the cached MAC while the check runs</td></tr>
+            <tr><td>Failed, or Unreachable on Windows</td><td>No probe was answered</td><td>Nowhere to send it. Windows shows the MAC as all zeros</td></tr>
+            <tr><td>Permanent</td><td>Added by hand</td><td>Sent to that MAC indefinitely, never checked</td></tr>
+          </tbody>
+        </table>
+        <!-- fact: ip-neighbour(8): permanent, valid forever and removable only administratively; noarp; reachable, valid until the reachability timeout expires; stale, valid but suspicious; none; incomplete, not yet validated or resolved; delay, validation currently delayed; probe, being probed; failed, the maximum number of probes exceeded without success. Get-NetNeighbor: Unreachable; Incomplete, resolution in progress; Probe, no longer known to be reachable and unicast probes are being sent; Delay, traffic was recently sent and probing is delayed so upper layers can confirm reachability; Stale, no longer known to be reachable and not verified until traffic is sent; Reachable, known reachable recently, within the last minute; Permanent, statically provisioned and never expiring unless removed through configuration; a link-layer address of all zeroes means the neighbor is unreachable. RFC 4861 7.3.2 defines INCOMPLETE, REACHABLE, STALE, DELAY and PROBE, and DELAY gives upper-layer protocols time to confirm reachability before a probe is sent; 7.3.3: while reasserting a neighbor's reachability a node continues sending packets to it using the cached link-layer address | source: man7.org, ip-neighbour(8); Microsoft Learn, "Get-NetNeighbor"; rfc-editor.org, rfc4861.html, fetched and read | checked: 2026-12 -->
+        <pre class="code-block">arp -a                                <span class="com"># Windows: the IPv4 cache, one table per interface</span>
+Get-NetNeighbor -AddressFamily IPv4   <span class="com"># Windows PowerShell: the same entries, with each one's state</span>
+arp -d *                              <span class="com"># Windows: delete every entry</span>
+ip neigh                              <span class="com"># Linux: the neighbour table, states included</span>
+ip neigh flush dev eth0               <span class="com"># Linux: clear the entries on one interface</span></pre>
+        <!-- fact: arp -a displays the current ARP entries, with a separate table for each network adapter; -d deletes an entry and * as a wildcard deletes all; -s adds a static entry, and entries added with -s are removed if the TCP/IP protocol is stopped and started. Get-NetNeighbor filters the neighbor cache with -AddressFamily and -State. ip neigh shows the kernel's neighbour table, and ip neigh flush dev eth0 removes the entries on eth0 | source: Microsoft Learn, "arp", updated 2025-08-15, and "Get-NetNeighbor"; man7.org, ip-neighbour(8), fetched and read | checked: 2026-12 -->
+        <div class="concept-desc verdict">
+          <strong class="c-green">Stale is a normal state, not a fault.</strong> It only means the entry
+          hasn't been confirmed in the last minute or so. The entries worth a second look are Incomplete or
+          Failed ones for an address that should answer, which mean nothing replied at layer 2, and
+          Permanent ones nobody can account for. A static entry never learns that the device behind it was
+          replaced, and on Windows one added with <code>arp -s</code> is gone when the TCP/IP <span class="acro-exp">(Transmission Control Protocol / Internet Protocol)</span> stack
+          restarts, so it isn't even a dependable workaround.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Trust</div>
+      <div class="concept-title">Gratuitous ARP, Conflicts and Spoofing: ARP Believes the Last Thing It Heard</div>
+      <div class="concept-desc">
+        A host can also send ARP nobody asked for. A gratuitous ARP, which RFC 5227 calls an ARP
+        Announcement, is a request carrying the sender's own IP address in both address fields: <em>this
+        address is mine now</em>. Every device holding an entry for that address takes the new MAC,
+        which is how a failover moves an address to other hardware without waiting for caches to age. A
+        VRRP <span class="acro-exp">(Virtual Router Redundancy Protocol)</span> router that becomes the active one broadcasts it for each shared address, announcing a virtual
+        MAC, 00-00-5E-00-01 followed by the group number, that stays the same whichever router is active.
+        An ARP Probe asks before claiming. Its sender IP is all zeros, so nobody caches it, and a host that
+        hears no answer to 3 probes, sent 1 to 2 seconds apart, then announces twice, 2 seconds apart.
+        RFC 5227 added the probe in 2008 because a lone gratuitous ARP detects nothing: the machine that already
+        holds the address records an error, and the two go on resetting each other's TCP connections.
+        <!-- fact: RFC 5227, IPv4 Address Conflict Detection, Stuart Cheshire, July 2008: an ARP Probe is an ARP request broadcast on the local link with an all-zero sender IP address, to avoid polluting other hosts' caches; an ARP Announcement is identical except that the sender and target IP address fields both hold the address being announced; a host waits a random 0 to 1 second, sends 3 probes spaced 1 to 2 seconds apart, and with no conflict broadcasts 2 Announcements 2 seconds apart; what Stevens describes as Gratuitous ARP is the same packet as an Announcement, sent once when an interface is configured, and does not provide effective duplicate address detection: the existing holder logs an error, the offender carries on, and both machines keep resetting each other's TCP connections | source: rfc-editor.org, rfc5227.html, fetched and read | checked: 2026-12 -->
+        <!-- fact: RFC 9568, Virtual Router Redundancy Protocol (VRRP) Version 3 for IPv4 and IPv6, April 2024, which obsoletes RFC 5798: a backup router whose Active_Down_Timer fires, and an address owner at startup, broadcast a gratuitous ARP containing the Virtual Router MAC address for each IPv4 address of the virtual router; the IPv4 virtual router MAC address is 00-00-5E-00-01-{VRID}; the Active Router answers ARP requests with the virtual MAC and never its physical one, so a host always uses the same MAC whichever router is active | source: rfc-editor.org, rfc9568.html, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>What the cache shows</th><th>What it usually means</th></tr></thead>
+          <tbody>
+            <tr><td>The gateway Incomplete or Failed</td><td>Nothing answered at layer 2: a cable, a port in the wrong VLAN <span class="acro-exp">(Virtual Local Area Network)</span>, or the gateway itself down</td></tr>
+            <tr><td>One address whose MAC changes back and forth</td><td>Two devices claim the address. Either a conflict, or somebody poisoning the segment</td></tr>
+            <tr><td>Many addresses, one MAC</td><td>A router answering for other networks by proxy ARP, a device holding several addresses, or poisoning</td></tr>
+          </tbody>
+        </table>
+        <!-- fact: RFC 1027, Using ARP to Implement Transparent Subnet Gateways, October 1987: a gateway that sees an ARP request for a host on a different physical network answers for it with its own network address, a technique commonly known as Proxy ARP or the ARP hack. arp(7): Linux automatically adds a nonpermanent proxy ARP entry when it receives a request for an address it forwards to and proxy ARP is enabled on the receiving interface | source: rfc-editor.org, rfc1027.html, and man7.org, arp(7), fetched and read | checked: 2026-12 -->
+        <div class="concept-desc verdict">
+          <strong class="c-red">The habit that lets ARP recover in seconds is the habit that makes it easy to
+          lie to.</strong> RFC 826 let a new answer replace the old one so that a host that moved would be
+          reached again quickly, and ARP has no way to check who is speaking. So any device on the segment can
+          answer for the gateway's address with its own MAC and receive everyone's traffic: ARP spoofing, or
+          cache poisoning, the usual way into the middle of a LAN <span class="acro-exp">(Local Area Network)</span>, and the first capability listed in
+          <span class="xref">Bettercap — The MITM Framework</span>. A host can't tell a moved device from a
+          liar, so the fix belongs on the switch. Dynamic ARP Inspection checks every ARP message arriving
+          on an untrusted port against the table DHCP <span class="acro-exp">(Dynamic Host Configuration Protocol)</span> snooping builds from leases, and drops any whose IP
+          and MAC don't match an entry, so DHCP snooping has to be on first, and a device with a fixed address
+          isn't in that table unless someone adds it. The snooping half is in
+          <span class="xref">Switch Port Configuration — Access, Trunk, Port Security &amp; Edge Protection</span>.
+          What still gets through, TLS <span class="acro-exp">(Transport Layer Security)</span> covers: a machine in the middle can carry encrypted traffic but can't
+          read it without a certificate the client trusts.
+        </div>
+        <!-- fact: RFC 5227 section 5: Address Conflict Detection inherits ARP's vulnerabilities; a malicious host may send fraudulent ARP packets, and it is easy for a host to answer all ARP Requests with Replies giving its own hardware address, claiming ownership of every address on the network. RFC 826: if an entry already exists for the sender's protocol address, the new hardware address supersedes the old one, which lessens the time recovery takes if a host moves | source: rfc-editor.org, rfc5227.html and rfc826.html, fetched and read | checked: 2026-12 -->
+        <!-- fact: Juniper, Understanding and Using Dynamic ARP Inspection (DAI): ARP spoofing is one way to initiate man-in-the-middle attacks; DAI intercepts ARP packets from access ports, validates them against the DHCP snooping database, and drops any for which no IP-MAC entry corresponds, without updating the local ARP cache; on EX Series and QFX Series switches access ports are untrusted and trunk ports trusted by default; DAI is configured for each VLAN and is disabled by default; an interface set as a DHCP trusted port is also trusted for ARP packets | source: Juniper, "Understanding and Using Dynamic ARP Inspection (DAI)", fetched and read | checked: 2026-12 -->
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ── TOPIC: ROUTING PROTOCOLS 101 ──────────────────────── -->
 <div class="topic" data-reviewed="2026-11">
   <div class="topic-header">
