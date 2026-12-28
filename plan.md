@@ -28,12 +28,12 @@ What is left here is what a session actually reads.
 |---|---|---|
 | **The session operating manual** | The loop, the ordering constraints, and ten failures with their guards | 📘 **start here** |
 | **The card rubric** | What the good cards have, measured from forty written in one session | 📘 reference |
-| **Phase 11 — the verification debt** | What is dated, and why the denominator is not countable. A standing discipline, not a queue | 📘 living |
+| **Phase 11 — the verification debt** | What is dated, and why the denominator is not countable. A standing discipline, run as a review pass twice a year since the owner asked on December 28, 2026; the next is due in June 2027 | 📘 living |
 | **The risk register, revisited** | Four accumulation risks that only a measurement could find | 📘 living |
 | **Knowledge integration** | Seven items of incoming study notes mapped onto the domains — the first queue in a while that arrived as a list, and three of its seven destinations moved when they were checked. Conducted: one moved again, one of the five concepts §2 called absent was written behind a hyphen, and nine of the reader's sixteen misses found the wrong sense of a word | ✅ **shipped** — see its §6 |
 | **csvistool** | An outbound link to [csvistool.com](https://csvistool.com/), Georgia Tech's data-structures visualizer, and its 41 concepts checked against the site. Half already have a card to hang a link on, 12 of 40 searches return nothing, and one cluster (minimum spanning trees and union-find) is a real gap. Conducted: 39 deep links on the cards that already teach each concept, the gap and both candidates written, and a reader that opened at 0 of 16 closed at 16 of 16 | ✅ **shipped** — see its §5 |
 | **Study notes, batch two** | Study notes on databases, SQL, regex, pandas and Java, checked against the site. The notes are in SQL Server and Java, and the site is in Postgres and Python, so most of the concepts are written and most of the words are not. UML is now asked for by both batches, twelve claims should not reach a card as written, and two regex examples were broken by the spelling sweep | ✅ **shipped** — see its §8 |
-| **Content ideas** | A request for more content to add, in the same clean look. 839 candidate phrases in 17 reader groups, each checked against the content and against the built page's search: 81 are owned by a title, 452 are mentioned in passing and 306 are absent. The largest finding was not on the list: the page is headed *Cycles, Concepts &amp; Diagrams* and 58 of 1,503 hand-written topics carry a shape. Twenty diagrams from components that already exist, about thirty-five candidate cards, exam paths that need no new content, and a look contract with one hole in it. First wave conducted: the hole fixed and gated, the exam reader at 16 of 16, the UML lines drawn, six cards and a topic. Second wave conducted: twelve cards over ten rows, the reader's second batch at 23 of 23, and three tools fixed at their own edges. Third wave conducted: a topic and ten cards over five rows, twelve connectors drawn, the reader's third batch at 16 of 16, and two census answers that were coincidences. Fourth wave conducted: seven theory cards, the theory reader at 15 of 15, and a spelling gate taught a suffix. Fifth wave conducted: three topics and eight cards in the human domains, each under its row's condition, at 17 of 17. Sixth wave conducted: three quotes topics, every line read at its source, two lines moved to Misattributed, at 10 of 10. Seventh wave conducted: the nineteen remaining pictures of §2 in fourteen domains, eight of them drawn with another component than their row named, and two numbers corrected by drawing them. Eighth wave conducted: four exam paths over topics that exist, a path as a deck, the two gaps the census carried, search that no longer reads acronym expansions, and a spelling gate that knows prefixes. Ninth wave conducted: §16's list emptied, five topics for the A+ objectives the paths skipped and a Security+ SY0-801 path read from CompTIA's own objectives. Tenth wave conducted: four more exam paths, PenTest+, CySA+, Linux+ and CISSP, each read from the exam body's own document, and six topics for the objectives they found with nothing to point at. Eleventh wave conducted: a SecurityX path read from CompTIA's own document, and the two CISSP objectives the tenth left, one of which SecurityX needed too. Fourteenth wave conducted: MD-102 and MS-102 paths read from Microsoft's study guides, AZ-800 found retired and its tag corrected, and the gaps both outlines found listed as the next queue. Fifteenth wave conducted: four topics for MS-102's Defender XDR area, each read from Microsoft's own pages first, at 13 of 13. Sixteenth wave conducted: MS-102's identity and Purview gaps, four topics at 13 of 13, and IdFix found retired. Seventeenth wave conducted: MS-102's last three Defender objectives, three topics at 13 of 13, and the standalone Defender Threat Intelligence portal found retired. Eighteenth wave conducted: four of MD-102's seven gaps at 13 of 13, the Semi-Annual Enterprise Channel found merged into Monthly Enterprise and Windows Backup for Organizations found renamed. Nineteenth wave conducted: MD-102's last three gaps at 13 of 13, and three of the four Security Copilot agents in Intune found retired. Twentieth wave conducted: RASP and IAST from NIST's catalog, and a CKA path read from the Linux Foundation's outline with its three gaps, at 15 of 15, and Ingress NGINX found retired. Twenty-first wave conducted: a GCIH path read from GIAC's objectives and a topic for SANS's DAIR, at 5 of 5, and two statements about NIST SP 800-61 corrected. Twenty-second wave conducted: an AWS SAA-C03 path read from AWS's exam guide, topics for its three gaps, and two AWS services found closed to new customers. Twenty-third wave conducted: seven services the guide gives as examples and the site had never mentioned, at 15 of 15. Twenty-fourth wave conducted: the guide's remaining examples and in-scope services, at 17 of 17, and a discovery service found closed. Twenty-fifth wave conducted: cards inside the AWS topics that already owned each subject, and purpose-built databases, at 15 of 15. Twenty-sixth wave conducted: the NAT instance and AWS's regional NAT gateway, after which every service the SAA-C03 task statements name is on the site. Twenty-seventh wave conducted: a Google Cloud Associate Cloud Engineer path read from Google's exam guide, three gap topics, and Cloud Functions found renamed. Twenty-eighth wave conducted: Deployment Manager's retirement written as a retirement, and two more groups of the guide's items, at 12 of 12. Twenty-ninth wave conducted: the guide's operations and storage items, as cards in the topics that owned them, at 10 of 10. Thirtieth wave conducted: the AI+ tag found to name no CompTIA exam, replaced with SecAI+ and a 30-step path. Thirty-first wave conducted: OWASP's 2026 lists for LLM applications and for agents, and the EU AI Act's dates after the AI Omnibus. Thirty-second wave conducted: NIST AI RMF's seven characteristics and its Generative AI Profile, and a card that had put NIST's name on somebody else's list. Thirty-third wave conducted: OWASP Top 10:2025 in the three topics that teach it, with a map from 2021. Thirty-fourth wave conducted: NIST CSF 2.0's six functions wherever `grc` named five, in NIST's own colors. Thirty-fifth wave conducted: SecAI+'s words for what two `blueteam` topics already taught, and a PenTest+ badge two exams old. Thirty-sixth wave conducted: ATT&amp;CK version 19's fifteen tactics. Thirty-seventh wave conducted: NIST IR 8547's post-quantum dates, HQC, and AES-128 as NIST rates it. Thirty-eighth wave conducted: public TLS certificate lifetimes falling to 47 days, and revocation after Let's Encrypt ended OCSP. Thirty-ninth wave conducted: the EU Cyber Resilience Act, a regulation the site had never named. Fortieth wave conducted: the CIS Controls named at version 8.1, and Kerberos RC4 against Microsoft's current defaults. Forty-first wave conducted: how a package repository is trusted, in the thinnest topic on the site, and Netlify Functions at the owner's request. Forty-second wave conducted: three thin topics deepened from FM 6-0, NVD and GitHub's documentation, and the visual baseline's failure traced to a Playwright version. Forty-third wave conducted: the last three thin topics, a SQL puzzle run on PostgreSQL 16, HTTP errors read by the layer that sends them and what certifications cost to keep, and a gate taught to check a row's headline. Forty-fourth wave conducted: the twelve oldest dated claims re-checked against their owners' current pages, seven corrected, and CI green on the first pull request since the runner pin. Forty-fifth wave conducted: the twenty-two `m365` claims from September re-checked, four corrected. Forty-sixth wave conducted: the seventeen `endpoint`, `infra` and `cloud` claims from September, two corrected and six given their owners' pages in place of secondhand sources. Forty-seventh wave conducted: September's last twenty-six claims, the csvistool routes confirmed against the live site, and no dated claim left older than October. Forty-eighth wave conducted: the October claim's page read at last, and every dated claim on the site checked this month. Forty-ninth wave conducted: Phase 11's tier-gating pass redone against Microsoft's pages, two of three claims corrected. Fiftieth wave conducted: the product-names class, eight stale names corrected in seventeen topics from their owners' pages, and the rename guard's own current names found aged. Fifty-first wave conducted: the registry's other twenty-three current names re-checked on their owners' pages, all twenty-three current, and each entry now dated. Fifty-second wave conducted: the thirty comparison tables read, two cells corrected on their owners' pages, and a census query the fiftieth wave broke put back. Fifty-fourth wave conducted: Microsoft's 2026 certification retirements, AZ-500 gone and MS-102 going, corrected on the roadmap and the MS-102 path. Fifty-fifth wave conducted: an AB-650 path read from Microsoft's study guide, the header tags moved off MS-102 and MEM, and AB-650's gaps listed as the next queue. Fifty-sixth wave conducted: Microsoft 365 Copilot's settings, the first AB-650 gap, read from six Microsoft pages, at 5 of 5. Fifty-seventh wave conducted: agents in Microsoft 365, the agent registry, Entra Agent ID and Conditional Access for agents, at 5 of 5. Fifty-eighth wave conducted: running Copilot, its credits, spending policies, usage reports and release timing, and Microsoft 365 E7 in the licensing table, at 6 of 6. Fifty-ninth wave conducted: Copilot's data readiness and Purview for AI, as cards in the two topics that own them, at 5 of 5. Sixtieth wave conducted: AB-650's last three gaps, Microsoft 365 Backup, Copilot in Teams meetings and network connectivity, as cards, at 3 of 3, and every gap the guide showed now answered. Sixty-first wave conducted: an AZ-802 path read from Microsoft's study guide, the exam that replaced AZ-800 and AZ-801, with the infra header tag moved to it and its gaps listed. Sixty-second wave conducted: read-only domain controllers and domain controllers in Azure, AZ-802's first gap, at 4 of 4, and a stamping tool taught where a topic ends. Sixty-third wave conducted: Azure Files and Azure File Sync, AZ-802's second gap, as a card in File Services, at 3 of 3. Sixty-fourth wave conducted: Hyper-V's own features, AZ-802's third gap, as a card in the Hyper-V topic, at 4 of 4. Sixty-fifth wave conducted: Windows Server storage, AZ-802's fourth gap, as two cards, at 3 of 3 | ✅ **shipped** — see its §9 to §219 in `plan-archive.md` and §220 to §266 here |
+| **Content ideas** | A request for more content to add, in the same clean look. 839 candidate phrases in 17 reader groups, each checked against the content and against the built page's search: 81 are owned by a title, 452 are mentioned in passing and 306 are absent. The largest finding was not on the list: the page is headed *Cycles, Concepts &amp; Diagrams* and 58 of 1,503 hand-written topics carry a shape. Twenty diagrams from components that already exist, about thirty-five candidate cards, exam paths that need no new content, and a look contract with one hole in it. First wave conducted: the hole fixed and gated, the exam reader at 16 of 16, the UML lines drawn, six cards and a topic. Second wave conducted: twelve cards over ten rows, the reader's second batch at 23 of 23, and three tools fixed at their own edges. Third wave conducted: a topic and ten cards over five rows, twelve connectors drawn, the reader's third batch at 16 of 16, and two census answers that were coincidences. Fourth wave conducted: seven theory cards, the theory reader at 15 of 15, and a spelling gate taught a suffix. Fifth wave conducted: three topics and eight cards in the human domains, each under its row's condition, at 17 of 17. Sixth wave conducted: three quotes topics, every line read at its source, two lines moved to Misattributed, at 10 of 10. Seventh wave conducted: the nineteen remaining pictures of §2 in fourteen domains, eight of them drawn with another component than their row named, and two numbers corrected by drawing them. Eighth wave conducted: four exam paths over topics that exist, a path as a deck, the two gaps the census carried, search that no longer reads acronym expansions, and a spelling gate that knows prefixes. Ninth wave conducted: §16's list emptied, five topics for the A+ objectives the paths skipped and a Security+ SY0-801 path read from CompTIA's own objectives. Tenth wave conducted: four more exam paths, PenTest+, CySA+, Linux+ and CISSP, each read from the exam body's own document, and six topics for the objectives they found with nothing to point at. Eleventh wave conducted: a SecurityX path read from CompTIA's own document, and the two CISSP objectives the tenth left, one of which SecurityX needed too. Fourteenth wave conducted: MD-102 and MS-102 paths read from Microsoft's study guides, AZ-800 found retired and its tag corrected, and the gaps both outlines found listed as the next queue. Fifteenth wave conducted: four topics for MS-102's Defender XDR area, each read from Microsoft's own pages first, at 13 of 13. Sixteenth wave conducted: MS-102's identity and Purview gaps, four topics at 13 of 13, and IdFix found retired. Seventeenth wave conducted: MS-102's last three Defender objectives, three topics at 13 of 13, and the standalone Defender Threat Intelligence portal found retired. Eighteenth wave conducted: four of MD-102's seven gaps at 13 of 13, the Semi-Annual Enterprise Channel found merged into Monthly Enterprise and Windows Backup for Organizations found renamed. Nineteenth wave conducted: MD-102's last three gaps at 13 of 13, and three of the four Security Copilot agents in Intune found retired. Twentieth wave conducted: RASP and IAST from NIST's catalog, and a CKA path read from the Linux Foundation's outline with its three gaps, at 15 of 15, and Ingress NGINX found retired. Twenty-first wave conducted: a GCIH path read from GIAC's objectives and a topic for SANS's DAIR, at 5 of 5, and two statements about NIST SP 800-61 corrected. Twenty-second wave conducted: an AWS SAA-C03 path read from AWS's exam guide, topics for its three gaps, and two AWS services found closed to new customers. Twenty-third wave conducted: seven services the guide gives as examples and the site had never mentioned, at 15 of 15. Twenty-fourth wave conducted: the guide's remaining examples and in-scope services, at 17 of 17, and a discovery service found closed. Twenty-fifth wave conducted: cards inside the AWS topics that already owned each subject, and purpose-built databases, at 15 of 15. Twenty-sixth wave conducted: the NAT instance and AWS's regional NAT gateway, after which every service the SAA-C03 task statements name is on the site. Twenty-seventh wave conducted: a Google Cloud Associate Cloud Engineer path read from Google's exam guide, three gap topics, and Cloud Functions found renamed. Twenty-eighth wave conducted: Deployment Manager's retirement written as a retirement, and two more groups of the guide's items, at 12 of 12. Twenty-ninth wave conducted: the guide's operations and storage items, as cards in the topics that owned them, at 10 of 10. Thirtieth wave conducted: the AI+ tag found to name no CompTIA exam, replaced with SecAI+ and a 30-step path. Thirty-first wave conducted: OWASP's 2026 lists for LLM applications and for agents, and the EU AI Act's dates after the AI Omnibus. Thirty-second wave conducted: NIST AI RMF's seven characteristics and its Generative AI Profile, and a card that had put NIST's name on somebody else's list. Thirty-third wave conducted: OWASP Top 10:2025 in the three topics that teach it, with a map from 2021. Thirty-fourth wave conducted: NIST CSF 2.0's six functions wherever `grc` named five, in NIST's own colors. Thirty-fifth wave conducted: SecAI+'s words for what two `blueteam` topics already taught, and a PenTest+ badge two exams old. Thirty-sixth wave conducted: ATT&amp;CK version 19's fifteen tactics. Thirty-seventh wave conducted: NIST IR 8547's post-quantum dates, HQC, and AES-128 as NIST rates it. Thirty-eighth wave conducted: public TLS certificate lifetimes falling to 47 days, and revocation after Let's Encrypt ended OCSP. Thirty-ninth wave conducted: the EU Cyber Resilience Act, a regulation the site had never named. Fortieth wave conducted: the CIS Controls named at version 8.1, and Kerberos RC4 against Microsoft's current defaults. Forty-first wave conducted: how a package repository is trusted, in the thinnest topic on the site, and Netlify Functions at the owner's request. Forty-second wave conducted: three thin topics deepened from FM 6-0, NVD and GitHub's documentation, and the visual baseline's failure traced to a Playwright version. Forty-third wave conducted: the last three thin topics, a SQL puzzle run on PostgreSQL 16, HTTP errors read by the layer that sends them and what certifications cost to keep, and a gate taught to check a row's headline. Forty-fourth wave conducted: the twelve oldest dated claims re-checked against their owners' current pages, seven corrected, and CI green on the first pull request since the runner pin. Forty-fifth wave conducted: the twenty-two `m365` claims from September re-checked, four corrected. Forty-sixth wave conducted: the seventeen `endpoint`, `infra` and `cloud` claims from September, two corrected and six given their owners' pages in place of secondhand sources. Forty-seventh wave conducted: September's last twenty-six claims, the csvistool routes confirmed against the live site, and no dated claim left older than October. Forty-eighth wave conducted: the October claim's page read at last, and every dated claim on the site checked this month. Forty-ninth wave conducted: Phase 11's tier-gating pass redone against Microsoft's pages, two of three claims corrected. Fiftieth wave conducted: the product-names class, eight stale names corrected in seventeen topics from their owners' pages, and the rename guard's own current names found aged. Fifty-first wave conducted: the registry's other twenty-three current names re-checked on their owners' pages, all twenty-three current, and each entry now dated. Fifty-second wave conducted: the thirty comparison tables read, two cells corrected on their owners' pages, and a census query the fiftieth wave broke put back. Fifty-fourth wave conducted: Microsoft's 2026 certification retirements, AZ-500 gone and MS-102 going, corrected on the roadmap and the MS-102 path. Fifty-fifth wave conducted: an AB-650 path read from Microsoft's study guide, the header tags moved off MS-102 and MEM, and AB-650's gaps listed as the next queue. Fifty-sixth wave conducted: Microsoft 365 Copilot's settings, the first AB-650 gap, read from six Microsoft pages, at 5 of 5. Fifty-seventh wave conducted: agents in Microsoft 365, the agent registry, Entra Agent ID and Conditional Access for agents, at 5 of 5. Fifty-eighth wave conducted: running Copilot, its credits, spending policies, usage reports and release timing, and Microsoft 365 E7 in the licensing table, at 6 of 6. Fifty-ninth wave conducted: Copilot's data readiness and Purview for AI, as cards in the two topics that own them, at 5 of 5. Sixtieth wave conducted: AB-650's last three gaps, Microsoft 365 Backup, Copilot in Teams meetings and network connectivity, as cards, at 3 of 3, and every gap the guide showed now answered. Sixty-first wave conducted: an AZ-802 path read from Microsoft's study guide, the exam that replaced AZ-800 and AZ-801, with the infra header tag moved to it and its gaps listed. Sixty-second wave conducted: read-only domain controllers and domain controllers in Azure, AZ-802's first gap, at 4 of 4, and a stamping tool taught where a topic ends. Sixty-third wave conducted: Azure Files and Azure File Sync, AZ-802's second gap, as a card in File Services, at 3 of 3. Sixty-fourth wave conducted: Hyper-V's own features, AZ-802's third gap, as a card in the Hyper-V topic, at 4 of 4. Sixty-fifth wave conducted: Windows Server storage, AZ-802's fourth gap, as two cards, at 3 of 3 | ✅ **shipped** — see its §9 to §219 in `plan-archive.md` and §220 to §267 here |
 | **Error codes and packaging** | Three items from the owner, added as written: an error-code lookup in the header's row of buttons, the Intune and MECM codes compared, and MSI, .intunewin and EXE explained. Each checked against the site first, with the owner's guide to MSI against EXE in MECM kept beside them as written | ✅ **shipped** — see its §5, §6 for a code the owner found missing, and §7 for the fourteen the pages named without a row |
 | Domain shape | The connectivity graph: hubs, broadcasters, islands. Both navigation layers complete — 0 hand-written orphans, 0 hand-written topics off a path, and **both halves now derived**: the second was prose for weeks while three topics were off one | 📘 reference |
 | Session records | The recent ones. The rest are in `plan-archive.md`, oldest first — **the counts are the *Session records* row of the measured-state table**, and were a second copy here that had been wrong by five since the split | 📘 living |
@@ -73,7 +73,7 @@ the row needs was already running. Three are left, and all three want a stopwatc
 | Gates | **48**, and the same 48 in `make all` and in CI | `check_gates.py` |
 | Gate results | check · smoke **169** · search **59** · resilience **64** · axe 33/33 · mobile 16/16 · visual 2/2 · backup 3/3. The error-code lookup added one check to each of smoke, mobile and axe's two themes, the expand switch one to smoke, and the owner's 0x80070001 one more to smoke, and the codes the topics name one more. Visual is 0/2 in the container that ran the last session, and that is not a regression: its Playwright is 1.63.0, whose Chromium 153 draws the chip labels about 10% wider than the 1.56.0 CI pins (Chromium 141), and CI matched the same baselines 2/2 on 2026-10-11. `visual_test.mjs` names both versions now, and refuses `--update` under any Playwright but the pinned one | `make all` |
 | Cards ending on a table with no verdict | **10**, all deliberate lookup tables in `military` — two of the original twelve turned out to have a judgement their table was carrying silently | `lint_content.py` |
-| Session records | **47** here, **559** in `plan-archive.md` | `check_plan_numbers.py` |
+| Session records | **48** here, **559** in `plan-archive.md` | `check_plan_numbers.py` |
 
 **`make all` is the contract — and it held a claim it could not keep.** *If it passes, CI
 passes* was written when `check_gates.py` was added, because the workflow had been red on
@@ -203,6 +203,12 @@ python3 tools/check_volatility.py the vendor-console queue
 
 The last two exist because **a census nobody reads is decoration**, and this file has made
 that mistake once already with a counter that rose 39% while being "tracked".
+
+**Review is a pass twice a year, not a session's opening move.** Since December 28, 2026,
+at the owner's request, re-reading claims at their owners' pages runs as one pass every six
+months, and the next is due in June 2027. A session between passes reads the queue in the
+newest record and adds content; `check_volatility.py` is for the pass. Phase 11 §6 has the
+rule, and what happens to a claim found stale in between.
 
 
 ---
@@ -434,6 +440,16 @@ near-matches in §2 are that second kind.
 **And the counter-discipline:** every wave should *reduce* the number of dated claims where
 it can, by rewriting. A rising volatile-span count is not automatically progress — it can
 mean the site is accumulating promises to re-check things that never needed a number.
+
+**Since December 28, 2026, this queue runs twice a year, at the owner's request.** The waves
+above, with the rename census and `check_volatility.py --expiry`, are one review pass every
+six months. The next is due in June 2027, six months after December's, when every dated
+claim on the site but IdFix's carried a December check. Between passes a wave adds content.
+A dated claim on a card that a content wave edits is read with that card, because the card
+is open anyway, and a claim the owner reports wrong is fixed when it is reported. Anything
+else waits for the pass, and a sentence whose date falls between passes, an exam's beta
+ending or a version retiring, stays as written until then. That is the cost of the cadence
+the owner chose, and it is why the pass starts with `check_volatility.py --expiry`.
 
 ## 7. Audit pass — V1, V3 and V5 read after Phase 7 closed
 
@@ -4966,6 +4982,83 @@ certifications have no anchor: the specialty table's fifteen beside the ai row, 
 Google's certificate. Each wants its owner's page, and they are the next wave. Cisco's site refuses this client, so CCNA
 will be read elsewhere or left unread, and said so. The order of the site's dates still waits on the owner.
 
+## 267. What shipped — the two-hundred-and-sixty-second wave, the roadmap's other certifications, and review moved to twice a year
+
+Recorded below as *Session — the two-hundred-and-sixty-second wave, the roadmap's other certifications*. §266 left the
+roadmap topic's other certifications without an anchor: the specialty table's fifteen beside the ai row, and the
+entry-level table's four beside Google's certificate. This wave read each at its owner's page, wherever the owner
+answered. Every certification read is still offered under the name the site gives it. Two names were cut short, and the
+pentest topic's OSCP row was missing the OSCP+ a pass now earns.
+
+**The owner's decision, made as the wave closed.** On December 28, 2026 the owner asked for review only twice a year.
+This is the last review wave until the next pass, which is due in June 2027, six months after December's, when every
+dated claim on the site but IdFix's carried a December check. Phase 11 §6 and the session-start checklist now say so.
+The waves between passes add content, and the queue below is the content the exam paths already named.
+
+**What the owners say.**
+- **Juniper's pages are HPE's now.** *Junos, Associate (JNCIA-Junos) Certification Overview* sits on HPE Juniper
+  Networking's training site. Exam JN0-106 is 90 minutes and 65 multiple-choice questions, and the certification is
+  valid for three years.
+- **Security Blue Team's site redirects to Centri.** *Blue Team Level 1 (BTL1)* is one 24-hour practical incident
+  response exam. The site names neither organization, and the row's *Blue Team Level 1* is the name the page uses.
+- **CySA+ is changing version.** *Cybersecurity Analyst+ (CySA+) Certification* says V4 is the new version, and CompTIA
+  set V3's English retirement for December 22, 2026. The site's CySA+ path already names CS0-004 and that date.
+- **OSCP now earns OSCP+ as well.** *PEN-200: Penetration Testing with Kali Linux* says the exam is 24 hours, proctored
+  by an OffSec employee over a private VPN, and a pass earns both. OSCP+ expires three years from issuance and is kept
+  by a recertification exam, another qualifying OffSec exam (OSEP, OSWA, OSED or OSEE) or OffSec's CPE program. OSCP has
+  no expiration date.
+- **The rest answer to the names the table gives.** INE Security's eJPT is valid for three years. Red Hat's RHCSA is
+  earned by passing the performance-based EX200. The Linux Foundation's LFCS and CKA are each a 2-hour performance-based
+  exam, the CKA's on Kubernetes v1.37. AWS's Solutions Architect – Associate is 130 minutes and 65 questions, valid for
+  3 years. Microsoft's Azure Administrator Associate is exam AZ-104, renewed every 12 months. ISACA's CISA and CRISC and
+  PECB's ISO/IEC 27001 Lead Auditor answered under those names.
+- **The entry-level four.** CompTIA's A+ is two exams, Core 1 and Core 2. Network+ V9, N10-009, launched June 20, 2024,
+  with its retirement estimated in 2027. Security+ V8 is the version CompTIA recommends, and V7 remains available until
+  it retires. AWS Certified Cloud Practitioner is a 90-minute exam of 65 questions at 100 USD, valid for 3 years.
+
+**What was not read.** TCM Security's PNPT page, Mirantis's Docker Certified Associate page and Zero-Point Security's
+Red Team Ops page answered 403 and were not retried. Cisco's site refuses this client, so CCNA was not read either, and
+the Tier 2 anchor says PNPT and CCNA were not read. Docker and CRTO sit on other cards, *Once You Pick a Direction*'s
+DevOps row and `eng`'s red-team study order, and no anchor claims them.
+
+**What changed.** Two cards in the roadmap topic, *Certification Roadmap – Charting a Path Through the Alphabet Soup*,
+and one in `pentest`:
+- **Tier 1.** A second anchor beside Google's, for the four.
+- **Tier 2.** A second anchor beside the ML one, for the thirteen read. *Juniper JNCIA* became *Juniper JNCIA-Junos*,
+  and *Certified Kubernetes Admin (CKA)* became *Certified Kubernetes Administrator (CKA)*, the Linux Foundation's name.
+  The table's widest line is 89 characters.
+- **Industry-Recognized Pentest Certs**, in *Getting Started in Ethical Hacking — The Right Way*. The OSCP row's exam is
+  a *24-hr proctored practical exam*, and its focus says a pass also earns OSCP+, which lapses after three years unless
+  renewed, while OSCP itself does not expire. The anchor follows the verdict.
+
+**Found on the way.** The same pages support claims on cards that have no anchor of their own: *Once You Pick a
+Direction* in career's *Certifications — The Roadmap (and How to Actually Study)*, whose rows name AWS Solutions
+Architect, AZ-104, Google ACE, CySA+, GCIH, BTL1, eJPT, OSCP, CISA, CISM, Terraform Associate and CKA; `eng`'s *A Study
+Order for the Big Tracks*, in *Cert Roadmaps — Choosing a Path*; and the pentest table's other rows. They wait for the
+June pass, with CISSP, PenTest+, CEH and GPEN, whose pages this wave did not fetch.
+
+`check_volatility.py --expiry` lists 89 sentences, as §266 counted. This wave's prose adds none.
+
+**What the edit was.** Three cards on two pages came to 3,247 bytes on the page: three anchors, two names given in full
+and the OSCP row. Two topics are stamped December. The census list and the registry are unchanged. The page is
+12,628,061 bytes, with 4,149,155 left, ~565 topics.
+
+**What the census caught.** Three queries were added to the job-seeker group before any edit. They opened at 1 of 3:
+*jncia junos* found nothing, *does oscp expire* found another card, and *certified kubernetes administrator* already
+found the roadmap topic through CKA's expansion. After the edits all three find their topics, and the census reads 2,502
+of 2,524, 0 unexplained. One older query, *why do certificates expire*, gained the pentest topic and still finds the
+card it wants. The *Reader questions answered* row records both.
+
+**The queue.** Review waits for June 2027, as Phase 11 §6 now says. Until then the queue is the content the exam paths
+already named: twenty-three gaps in four paths, which waited on the page budget until the owner raised it to 16.0 MB on
+December 15. AB-620's eight and AB-100's second are Copilot Studio as a place to build agents. AB-410's seven and
+AB-100's third are building on Power Platform, from Dataverse's tables to canvas apps and AI Hub. AB-731's four and
+AB-100's first are leading an AI program, from its business case to its adoption. AB-100's fourth is Dynamics 365's
+Copilot and agents. Merged where two paths ask the same question, they are about seventeen topics. Each is read on
+Microsoft Learn before it is written, gets its census queries first, and becomes a step on the paths that named it. At
+about 50,000 bytes a topic they would leave about 3.3 MB of the budget. Copilot Studio goes first, because two paths ask
+for it and the site already holds its admin side. The order of the site's dates still waits on the owner.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -6664,5 +6757,46 @@ The *Content ideas* row of the contents table points to §220 to §266 here now.
 2 commits · 1 card corrected · 2 retired exams replaced · 4 census candidates added · 1 topic stamped · topics 1,720
 6 pages fetched, 6 answered · 2 spans and 1 anchor added · the table's columns aligned
 census 2,499 of 2,521, 0 unexplained · 4 queries · dated claims 2,346 -> 2,349 · page: 2,509 bytes, 4,152,402 left, ~566 topics
+48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
+```
+
+## Session — the two-hundred-and-sixty-second wave, the roadmap's other certifications
+
+§266's queue: the roadmap topic's other certifications, each at its owner's page. *Content ideas* §267 is the table.
+
+### Read first
+
+The owners' pages, fetched on December 16 with the plain client:
+- **The specialty table:** HPE Juniper Networking's *Junos, Associate (JNCIA-Junos) Certification Overview*; CompTIA's
+  *Cybersecurity Analyst+ (CySA+) Certification*; Centri's *Blue Team Level 1 (BTL1)*; INE's *eJPT Certification*;
+  OffSec's *PEN-200: Penetration Testing with Kali Linux*; Red Hat's *Red Hat Certified System Administrator*; the Linux
+  Foundation's *Linux Foundation Certified System Administrator (LFCS)* and *Certified Kubernetes Administrator (CKA)*;
+  AWS's *AWS Certified Solutions Architect - Associate*; Microsoft Learn's *Microsoft Certified: Azure Administrator
+  Associate*; ISACA's CISA and CRISC pages; and PECB's *ISO/IEC 27001 Lead Auditor*.
+- **The entry-level table:** CompTIA's *A+ Certification*, *Network+ (Plus) Certification* and *Security+ (Plus)
+  Certification*, and AWS's *AWS Certified Cloud Practitioner*.
+- **For other cards:** OffSec's *PEN-300: Evasion Techniques and Breaching Defenses*, ISACA's CISM page, AWS's *AWS
+  Certified Security - Specialty*, Google Cloud's *Associate Cloud Engineer*, GIAC's *GIAC Certified Incident Handler
+  (GCIH)* and HashiCorp's *Certifications*.
+
+26 pages were fetched and 23 answered. The three that answered 403, TCM Security's, Mirantis's and Zero-Point
+Security's, were not retried. One search found CompTIA's CySA+ page.
+
+### What the gates found
+
+The gates ran on the final tree and were green. `check_acronyms.py` reads 1,204 meanings with 0 unexplained, the guard
+reads 0 unexplained, and the old-name census reports 0 to read. `make acronyms` changed nothing. `stamp_freshness.py
+--touched` stamped two topics, the roadmap topic and `pentest`'s *Getting Started in Ethical Hacking — The Right Way*.
+`check_plan_numbers.py` found two rows drifted: *Dated claims* moved from 2,349 to 2,352, for three anchors, and *Page
+budget* from ~566 topics to ~565. The probe check found a third: *Reader questions answered* moved from 2,499 of 2,521
+to 2,502 of 2,524. The first run of the gates stopped during `make probe-check`, before it reported; the wave's CySA+
+anchor was then reworded to say CompTIA *set* V3's retirement for December 22, a date now past, and every gate ran again
+on the final tree. The *Content ideas* row of the contents table points to §220 to §267 here now. plan.md is 6,802
+lines.
+
+```
+2 commits · 3 cards anchored · 2 names given in full · 1 OSCP row corrected · 2 topics stamped · topics 1,720
+26 pages fetched, 23 answered, 3 refused · PNPT and CCNA not read · review moved to twice a year
+census 2,502 of 2,524, 0 unexplained · 3 queries · dated claims 2,349 -> 2,352 · page: 3,247 bytes, 4,149,155 left, ~565 topics
 48 gates green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3
 ```
