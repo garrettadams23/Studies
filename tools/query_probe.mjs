@@ -2556,6 +2556,24 @@ const READERS = [
     ["private wifi address", "", "net/ethernet-frames-mac-addresses-reading-the-first-14-bytes"],
     ["ethernet ii vs 802.3", "", "net/ethernet-frames-mac-addresses-reading-the-first-14-bytes"],
     ["qinq", "", "net/ethernet-frames-mac-addresses-reading-the-first-14-bytes"],
+    // ── two-hundred-and-seventy-first wave: ICMP, the second hole the knowledge map found. Added
+    // before the card, so every query wants a topic that does not exist yet, by the slug of its title ──
+    ["what is icmp", "", "net/icmp-what-ping-and-traceroute-send-and-what-comes-back"],
+    ["how does traceroute work", "", "net/icmp-what-ping-and-traceroute-send-and-what-comes-back"],
+    ["tracert vs traceroute", "", "net/icmp-what-ping-and-traceroute-send-and-what-comes-back"],
+    ["request timed out", "", "net/icmp-what-ping-and-traceroute-send-and-what-comes-back"],
+    ["destination host unreachable", "", "net/icmp-what-ping-and-traceroute-send-and-what-comes-back"],
+    ["ttl expired in transit", "", "net/icmp-what-ping-and-traceroute-send-and-what-comes-back"],
+    ["what port does ping use", "", "net/icmp-what-ping-and-traceroute-send-and-what-comes-back"],
+    ["should i block icmp", "", "net/icmp-what-ping-and-traceroute-send-and-what-comes-back"],
+    ["asterisks in traceroute", "", "net/icmp-what-ping-and-traceroute-send-and-what-comes-back"],
+    ["icmp types and codes", "", "net/icmp-what-ping-and-traceroute-send-and-what-comes-back"],
+    ["echo request and echo reply", "", "net/icmp-what-ping-and-traceroute-send-and-what-comes-back"],
+    ["port unreachable", "", "net/icmp-what-ping-and-traceroute-send-and-what-comes-back"],
+    ["icmp rate limiting", "", "net/icmp-what-ping-and-traceroute-send-and-what-comes-back"],
+    ["communication administratively prohibited", "", "net/icmp-what-ping-and-traceroute-send-and-what-comes-back"],
+    ["source quench", "", "net/icmp-what-ping-and-traceroute-send-and-what-comes-back"],
+    ["icmpv6 firewall rules", "", "net/icmp-what-ping-and-traceroute-send-and-what-comes-back"],
   ]],
   // Added from a batch of study notes (plan.md, *Study notes, batch two*) before
   // any of them was fixed, so each fix can be seen to close its own query. The
