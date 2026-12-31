@@ -109,6 +109,13 @@ somebody had thought of: the convention was stated site-wide, applied to `centre
 **2,192 British spellings sat in the content with the build green**, including a
 `licence` in the note beside an acronym expanding to *Client Access License*.
 
+**Word choices are found, never fixed.** *Maths*, *fortnight* and *postcode* have no one
+American form to swap in: *a fortnight* is *two weeks* in one sentence and *every two
+weeks* in the next, and a *postcode* is a *ZIP code* only where the example is American,
+and a *postal code* in a form that takes any country's address. The checker lists them in
+`VOCABULARY` and fails the build on them like a spelling, and `--fix` leaves each one
+for you to rewrite the sentence.
+
 If a British string is genuinely correct, add it to `ALLOW` in the checker with the
 reason. There is one: **Fibre Channel**, which is the standard's own name. Unlike
 Lenovo's *ThinkCentre*, the word boundary does not save it — there is a space where

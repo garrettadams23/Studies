@@ -55,6 +55,19 @@ dictionary, not a rule.*
     going to implement stress: `cancelled` is two `l`s and `installed` is two
     `l`s and no regex separates them.
 
+## Word choices, found and never fixed
+
+A spelling has one American form, so a rule can rewrite it. A word choice has
+none, which is why the two-hundred-and-sixty-eighth wave rewrote its 92 by hand.
+*Maths* was *math* almost every time, but *a fortnight* was *two weeks* in one
+sentence and *every two weeks* in the next, and a *postcode* was a *ZIP code*
+where the research being described measured ZIP codes and a *postal code* in an
+address form that takes every country's. So `VOCABULARY` lists the words and
+what American English says instead, the report names each one and fails like a
+spelling, and `--fix` leaves every one of them alone for a person to rewrite. It
+is the bargain the contrast rule below already makes: a wrong automatic edit
+that passes every gate afterwards is worse than a finding a person has to read.
+
 ## What it reads
 
 Prose only, the same definition `check_renames.py` uses — no `<pre>`, no
@@ -268,6 +281,21 @@ ALLOW = ["Fibre Channel", "Enquiry, as the standard spells it"]
 ALLOW_RE = re.compile("|".join(re.escape(a) for a in ALLOW), re.I)
 HOLD_RE = re.compile(r"\x00(\d+)\x00")
 
+# Word choices: reported, never rewritten (see the docstring). The value is what
+# the report suggests, and a suggestion is all it is; the sentence decides.
+VOCABULARY = {
+    "maths": "math",
+    "fortnight": "two weeks",
+    "fortnights": "two weeks",
+    "fortnightly": "every two weeks",
+    "postcode": "ZIP code, or postal code outside the US",
+    "postcodes": "ZIP codes, or postal codes outside the US",
+}
+# Findings the fix reports and leaves in place, so its count of replacements skips them.
+LEFT_ALONE = ("contrast", "word choice")
+VOCAB_RE = re.compile(r"(?<![A-Za-z])(" + "|".join(sorted(VOCABULARY, key=len, reverse=True))
+                      + r")(?![A-Za-z])", re.I)
+
 # A British spelling with its own American form a few words away is not a
 # spelling mistake. It is a sentence *about* the two spellings, and rewriting it
 # turns a contrast into a tautology. The sweep did exactly that to two regex
@@ -306,7 +334,8 @@ def apply_rules(text):
         return f"\x00{len(held) - 1}\x00"
 
     text = ALLOW_RE.sub(hold, text)
-    found = []
+    found = [("word choice", m.group(0), VOCABULARY[m.group(0).lower()], m.start())
+             for m in VOCAB_RE.finditer(text)]
     for name, rx, fn in RULES:
         def swap(m, name=name, fn=fn, text=text):
             new = fn(m)
@@ -443,9 +472,10 @@ def fix():
             if json.loads(out) == json.loads(text):
                 out = text
         if out != text:
-            n = sum(1 for _ in findings(prose_of(text) if kind == "html"
+            n = sum(1 for f in findings(prose_of(text) if kind == "html"
                                         else "\n".join(s for _, s in walk_json(
-                                            json.loads(text), JSON_PROSE[label]))))
+                                            json.loads(text), JSON_PROSE[label])))
+                    if f[0] not in LEFT_ALONE)
             path.write_text(out, encoding="utf-8")
             changed.append((label, n))
     return changed
@@ -546,7 +576,20 @@ def self_test():
         bad += 1
         print(f"FAIL : the contrast window reached into another sentence — {FAR!r}")
 
-    print(f"check_spelling self-test: {len(F) + len(CONTRAST) + 6} fixtures, {bad} failure(s).")
+    # A word choice is found like a spelling and never rewritten, and a longer
+    # word that merely ends in one is not it: `aftermaths` holds `maths`.
+    WORDS = [("maths", True), ("Applied Maths", True), ("a fortnight", True),
+             ("FORTNIGHTLY", True), ("Postcodes", True), ("aftermath", False),
+             ("aftermaths", False), ("math", False), ("two weeks", False),
+             ("postal code", False), ("ZIP code", False)]
+    for src, want in WORDS:
+        hit = [f for f in findings(src) if f[0] == "word choice"]
+        if rewrite(src) != src or bool(hit) != want:
+            bad += 1
+            print(f"FAIL : the word choice in {src!r} was rewritten, missed or invented")
+
+    print(f"check_spelling self-test: {len(F) + len(CONTRAST) + len(WORDS) + 6} fixtures, "
+          f"{bad} failure(s).")
     return 1 if bad else 0
 
 
@@ -563,6 +606,8 @@ def main():
         print(f"-yse      rule, {len(YSE_KEEP)} exception(s): {', '.join(sorted(YSE_KEEP))}")
         print(f"-our      rule, {len(OUR_KEEP)} exception(s): {', '.join(sorted(OUR_KEEP))}")
         print(f"irregular dictionary, {len(IRREGULAR)} entr(ies)")
+        print(f"vocabulary, {len(VOCABULARY)} word choice(s), reported and never rewritten: "
+              f"{', '.join(VOCABULARY)}")
         return 0
     if "--fix" in args:
         changed = fix()
@@ -586,6 +631,11 @@ def main():
                   f"--fix leaves it alone; put the pair in <code>\n"
                   f"    …{' '.join(ctx.split())}…")
             continue
+        if rule == "word choice":
+            print(f"{label}: {found} is a word choice, not a spelling; American English says "
+                  f"{new}. --fix leaves it for a person to rewrite the sentence\n"
+                  f"    …{' '.join(ctx.split())}…")
+            continue
         print(f"{label}: {found} -> {new}  [{rule}]\n    …{' '.join(ctx.split())}…")
     if len(hits) > 400:
         print(f"\n… and {len(hits) - 400:,} more. Run --census for the distinct words.")
@@ -594,7 +644,7 @@ def main():
               f"CONTRIBUTING.md: the site is written in American English.")
         return 1
     print(f"0 British spelling(s) across {len(sources())} file(s) — "
-          f"3 rules and {len(IRREGULAR)} dictionary entries.")
+          f"3 rules, {len(IRREGULAR)} dictionary entries and {len(VOCABULARY)} word choices.")
     return 0
 
 
