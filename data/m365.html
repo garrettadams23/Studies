@@ -5201,6 +5201,269 @@ Get-MgContext | Select-Object Account, Scopes</pre>
   </div>
 </div>
 
+<!-- ── TOPIC: POWER APPS ─────────────────────────────────────────── -->
+<div class="topic" data-reviewed="2026-12">
+  <div class="topic-header">
+    <span class="topic-icon">🧱</span>
+    <span class="topic-name">Power Apps — Dataverse Tables, Canvas vs Model-Driven Apps, and Power Fx</span>
+    <span class="topic-badge">Power Apps • Foundations</span>
+    <span class="topic-chev">▶</span>
+  </div>
+  <div class="topic-body">
+    <div class="concept-card">
+      <div class="concept-label">Concept</div>
+      <div class="concept-title">Two Kinds of App: One Starts From a Blank Screen, the Other From the Data</div>
+      <div class="concept-desc">
+        Power Apps is Microsoft's low-code platform for business apps: a suite of apps, services and
+        connectors with a data platform underneath, meant as a rapid way to make custom apps for a
+        business. An app's data can live in that data platform, Dataverse, or in a source the app connects to,
+        such as a SharePoint list, an Excel workbook or a SQL <span class="acro-exp">(Structured Query Language)</span> Server database. Power Apps makes two kinds of
+        app. A <strong>canvas app</strong> starts from a blank screen: the maker drags controls where they
+        want them and writes formulas in Power Fx, a formula language modeled on Excel's, in a designer,
+        Power Apps Studio, that is meant to feel like arranging the slides of a presentation. A
+        <strong>model-driven app</strong> starts from the data: the maker picks Dataverse tables and adds
+        forms, views, charts and dashboards to them, and the screens follow from the data model, so without
+        Dataverse there is no model-driven app. A third kind, the <strong>code app</strong>, is for
+        developers: a web app written with a framework such as React or Vue in a development tool such as Visual
+        Studio Code, which reaches the same connectors from JavaScript once an admin turns code apps on for
+        the environment. Running an app needs a license, and the environments and
+        DLP <span class="acro-exp">(Data Loss Prevention)</span> policies of <span class="xref">Power Platform Governance — Environments, DLP Policies &amp; the Citizen Developer Problem</span>
+        apply to all three.
+        <!-- fact: Power Apps is a suite of apps, services and connectors, as well as a data platform, that provides a rapid development environment to build custom apps; apps connect to data in Dataverse or in many online and on-premises sources such as SharePoint, Microsoft 365, Dynamics 365 and SQL Server; there are two types of apps, canvas and model-driven; Power Apps Studio is the app designer for canvas apps and makes creating apps feel more like building a slide deck in PowerPoint; a license is needed to play the apps made with Power Apps | source: Microsoft Learn, "What is Power Apps?", updated 2026-11-24, fetched and read | checked: 2026-12 -->
+        <!-- fact: canvas apps start from a blank design surface where components are dragged and dropped, and connect to hundreds of data sources such as Dataverse, SharePoint, Excel and SQL | source: Microsoft Learn, "What are canvas apps?", updated 2026-04-16, fetched and read | checked: 2026-12 -->
+        <!-- fact: model-driven apps are built by adding forms, views, charts and dashboards to tables; without a data model housed within Dataverse a model-driven app can't be created; they are especially well suited to process driven apps that are data dense and make it easy to move between related records | source: Microsoft Learn, "What are model-driven apps in Power Apps?", updated 2026-01-09, fetched and read | checked: 2026-12 -->
+        <!-- fact: code apps let developers build web apps in a code-first IDE such as Visual Studio Code with frameworks such as React and Vue, calling 1,500+ connectors directly from JavaScript; Power Platform admins and environment admins enable code apps per environment; end users need Power Apps Premium, pay-as-you-go, an App Pass, auto-claim or a Dynamics license that includes Power Apps use rights | source: Microsoft Learn, "Power Apps code apps overview", updated 2026-12-08, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <div class="dt">▸ MODEL-DRIVEN OR CANVAS, SIDE BY SIDE</div>
+        <!-- fact: the comparison of model-driven and canvas apps: data platform Dataverse only against Dataverse and many others using connectors; no-code component focused design against control properties set with Power Fx expressions; limited UI control, predominantly customization, against full control; high app consistency against often low; simple migration between environments against potentially complex, since data sources might need updating; rapid creation against relative to the complexity of the design; automatically responsive against only responsive if designed that way; navigation through relationships automatic where relationships exist against only where designed with Power Fx formulas; accessibility built in against designed into the app | source: Microsoft Learn, "What are model-driven apps in Power Apps?", updated 2026-01-09, fetched and read | checked: 2026-12 -->
+        <table class="ref-table">
+          <thead><tr><th>Question</th><th>Model-driven app</th><th>Canvas app</th></tr></thead>
+          <tbody>
+            <tr><td>Where can the data live?</td><td>Dataverse only</td><td>Dataverse, or many other sources through connectors</td></tr>
+            <tr><td>How is it designed?</td><td>Components chosen and arranged, with no code</td><td>Each control's properties set with Power Fx formulas</td></tr>
+            <tr><td>How much of each screen can the maker shape?</td><td>Little: mostly customization</td><td>All of it</td></tr>
+            <tr><td>Do the apps look alike?</td><td>Yes, differing mainly in the tables and views chosen</td><td>Often not, since every designer decides</td></tr>
+            <tr><td>Moving it to a different environment</td><td>Simple</td><td>Possibly complex, if data sources must be updated</td></tr>
+            <tr><td>Fits a phone's screen</td><td>Automatically</td><td>Only if designed to</td></tr>
+            <tr><td>Moving from a row to its related rows</td><td>Automatic, where relationships exist</td><td>Only where built with Power Fx formulas</td></tr>
+            <tr><td>Accessibility</td><td>Built in</td><td>Designed into each app by its maker</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-cyan">Start from the data, then pick the kind.</strong>
+          A process over plenty of related records, such as cases, approvals or an asset register, suits a
+          model-driven app: the screens come with the tables, and model-driven apps look much alike. A task done screen by screen, such as an inspection checklist on a phone, suits a canvas
+          app, at the price of designing every screen and making it responsive and accessible by hand. Both
+          kinds can read the same Dataverse tables, so a table built for one can serve the other later.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Dataverse</div>
+      <div class="concept-title">Dataverse Keeps Data in Tables, Under Names Microsoft Revised in 2020</div>
+      <div class="concept-desc">
+        Dataverse is the database underneath Power Apps, and Dynamics 365's apps keep their data in
+        it too, so an app can be built on that same data with no integration in between. Its data sits in tables,
+        each a set of rows and columns, and every column holds one type of data: text, a number, a date, a
+        choice from a list, a file, an image, or a lookup to a row of a different table. Every database arrives
+        with standard tables, such as Account, Contact, Task and User, and a maker adds custom tables of their
+        own. Three other types of table have narrower uses. An <strong>activity table</strong> holds something that could
+        go on a calendar, such as an appointment, a task or an email, with a subject, a start, a stop, a
+        due date and a duration; a <strong>virtual table</strong> shows rows from a source outside
+        Dataverse, read whenever the app asks for them; and an <strong>elastic table</strong> is for a very large dataset, in
+        excess of tens of millions of rows. Each custom table also gets an ownership type when it is made,
+        and it is permanent: a table that proves to need a different ownership has to be deleted and
+        made again. Organization-owned rows belong to the whole organization. User- or team-owned rows each
+        belong to one user or team, which is what lets security give each person their own rows and not
+        everyone's, and activity tables can only be owned that way. Filtered ownership, the third kind,
+        lets users create or read rows according to the value of a column. Rules can live in the table too: a
+        business rule validates columns and warns the user whichever app the row is edited in.
+        <!-- fact: data within Dataverse is stored in tables; a table is a set of rows, formerly records, and columns, formerly fields or attributes, and each column stores a certain type of data; Dataverse includes standard tables by default and custom tables extend them; business rules validate data across multiple columns and tables and provide warning and error messages regardless of the app used; Dynamics 365 applications also use Dataverse to store and secure their data, so apps can be built against that data without integration | source: Microsoft Learn, "What is Microsoft Dataverse?", updated 2026-12-02, fetched and read | checked: 2026-12 -->
+        <!-- fact: table types are Standard (account, business unit, contact, task and user are examples), Activity (rows with a subject, start time, stop time, due date and duration, such as appointment, task, email and phone call), Virtual (populated with data from an external source at runtime) and Elastic (a very large dataset in excess of tens of millions of rows); activity tables can only be owned by a user or team; custom table ownership is User or team, Organization, or Filtered, where filtered ownership lets users create or read records based on the value of a column, and once a table is created the ownership type can't be changed, so a table of the wrong type must be deleted and created again | source: Microsoft Learn, "Types of tables", updated 2026-08-31, fetched and read | checked: 2026-12 -->
+        <!-- fact: Dataverse column types include Choice, Choices, Currency, Date and time, File, Image, Lookup, Text and Yes/No | source: Microsoft Learn, "Types of columns", updated 2026-09-14, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <div class="dt">▸ THE OLD NAMES STILL TURN UP</div>
+        <!-- fact: effective November 2020 Dataverse terminology changed: entity to table, field or attribute to column, record to row, option set, multi select option set or picklist to choice, Two Options to Yes/No; the updates don't apply to APIs or messages in the Dataverse web services, such as CreateEntityRequest and CreateAttributeRequest | source: Microsoft Learn, "What is Microsoft Dataverse?", updated 2026-12-02, fetched and read | checked: 2026-12 -->
+        <table class="ref-table">
+          <thead><tr><th>Older articles and posts</th><th>Dataverse's name now</th></tr></thead>
+          <tbody>
+            <tr><td>Entity</td><td>Table</td></tr>
+            <tr><td>Field, attribute</td><td>Column</td></tr>
+            <tr><td>Record</td><td>Row</td></tr>
+            <tr><td>Option set, picklist</td><td>Choice, or Choices for a column that holds several</td></tr>
+            <tr><td>Two Options</td><td>Yes/No</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc">
+          The new names arrived in November 2020, but never reached Dataverse's web services, where a
+          request is still named CreateEntityRequest or CreateAttributeRequest. So developer code, older
+          answers online and some product text keep saying entity, attribute and option set for what the
+          maker's screens now show as a table, a column and a choice.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Relationships</div>
+      <div class="concept-title">A Lookup Column Makes a Relationship, and the Relationship Decides What a Delete Does</div>
+      <div class="concept-desc">
+        Dataverse has only two kinds of relationship. In a <strong>one-to-many</strong> relationship, one
+        row of the primary table, the parent, has any number of rows in the related table, its children,
+        the way one classroom holds many courses. Adding a lookup column creates one, with the lookup on
+        the child naming its parent; the many-to-one relationship the designer also lists is the same
+        relationship seen from the child. In a <strong>many-to-many relationship</strong>, any number of rows on
+        each side relate to any number on the other, as students and courses do, and Dataverse keeps the
+        pairs in a relationship table of its own, also called an intersect table. A one-to-many
+        relationship also carries behavior: what happens to the children when something happens to the
+        parent. Deleting a parent can delete its children with it (Cascade All), clear the lookup on each
+        child (Remove Link), or be refused while any child exists (Restrict). A change of owner, a share or a
+        reparent can cascade from a parent to all its children, to the active ones, to the ones with the same
+        owner, or to none. A lookup also leaks a little: anyone who can read a row can also read the
+        primary name of the row its lookup points to, even when they can't read that row, so nothing
+        sensitive should go in a primary name column.
+        <!-- fact: Dataverse has two types of table relationships, one-to-many and many-to-many; a many-to-one relationship is the child perspective of a one-to-many; adding a lookup column creates a new 1:N relationship; an N:N relationship depends on a special Relationship table, sometimes called an Intersect table; behaviors are Cascade Active, Cascade All, Cascade None, Remove Link, Restrict (prevent the primary row from being deleted when related rows exist) and Cascade User Owned; the delete action allows Cascade All, Remove Link or Restrict; anyone who can access the record that contains a lookup column can view the related record's primary name value even without permission to view that record, so sensitive information should not be stored in a primary name column | source: Microsoft Learn, "Microsoft Dataverse table relationships", updated 2026-09-14, fetched and read | checked: 2026-12 -->
+        <!-- fact: creating a new lookup column creates a new many-to-one (N:1) table relationship between the table and the lookup's target row type | source: Microsoft Learn, "Types of columns", updated 2026-09-14, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <div class="dt">▸ WHO SEES WHICH ROWS</div>
+        <div class="concept-desc">
+          Dataverse gathers privileges into <strong>security roles</strong>. A role grants each table's
+          privileges, Create, Read, Write, Delete, Append, Append To, Assign and Share, each at an access
+          level, and the levels follow the <strong>business units</strong> that divide the organization
+          into security boundaries. Every database has one root business unit, and each user is in exactly
+          one unit. A user can hold several roles, directly or through a team, and their privileges add up.
+        </div>
+        <!-- fact: a security role's table privileges are Create, Read, Write, Delete, Append, Append To, Assign and Share; access levels are Organization (all records in the organization), Parent: Child Business Unit (the user's business unit and all units subordinate to it), Business Unit (the user's business unit), User (records the user owns and records shared with the organization, with the user or with a team the user is a member of) and None; a user can have multiple security roles and privileges are cumulative; new roles can be created by copying the predefined App Opener role, the minimum privileges to run an app, or Basic User, the minimum privileges including the core business tables | source: Microsoft Learn, "Security roles and privileges for Dataverse", updated 2025-12-09, fetched and read | checked: 2026-12 -->
+        <!-- fact: security roles are assigned directly to users or to Dataverse teams; privileges are cumulative, a user receives the broadest access granted by all their roles and team memberships, so one role can't hide a contact another role grants organization-level read access to; every Dataverse database has one root business unit and every user belongs to a business unit | source: Microsoft Learn, "Ownership-based security in Microsoft Dataverse", updated 2026-11-02, fetched and read | checked: 2026-12 -->
+        <table class="ref-table">
+          <thead><tr><th>Access level</th><th>Which rows the privilege reaches</th></tr></thead>
+          <tbody>
+            <tr><td>Organization</td><td>Every row in the organization, in any business unit</td></tr>
+            <tr><td>Parent: Child Business Unit</td><td>Rows in the user's business unit and in every unit below it</td></tr>
+            <tr><td>Business Unit</td><td>Rows in the user's own business unit</td></tr>
+            <tr><td>User</td><td>Rows the user owns, and rows shared with the user, with a team the user is in, or with the whole organization</td></tr>
+            <tr><td>None</td><td>No rows</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Privileges only add up, so no role can take access away.</strong>
+          If one of a user's roles reads every contact in the organization, a second role can't hide one of
+          them. To narrow what someone sees, remove the role that grants too much. Start a new role by
+          copying App Opener, which holds the minimum to run an app, or Basic User, which adds the core
+          business tables, and give it only what the app needs.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Power Fx</div>
+      <div class="concept-title">Power Fx Works Like a Spreadsheet: Formulas Recalculate, and Variables Are the Exception</div>
+      <div class="concept-desc">
+        Power Fx is the newer name for the formula language of canvas apps, which Microsoft is extracting
+        for use across Power Platform; Dataverse's formula columns use it as well. Microsoft describes it as
+        general-purpose, strongly typed, declarative and functional, and it is written in an Excel-like
+        formula bar. A control's properties hold formulas, and formulas recalculate the way a
+        spreadsheet's cells do: set a label's Text to TextInput1 + TextInput2 and it shows the sum as either
+        box changes, with no OnChange event handler, as other languages commonly need. Unlike in Excel, a
+        formula doesn't begin with =. Some things should happen only when a user acts, so Power
+        Fx adds <strong>behavior formulas</strong>, on properties such as OnSelect and OnStart.
+        Some functions, such as Navigate and Collect, work only there, and a semicolon separates one step
+        from the next. Behavior formulas are where variables come in. Learn's advice is to avoid them, and to
+        ask first what you would do in Excel, but in some cases only a variable gives the experience you want.
+        None is declared on its own: a variable exists, with its type, because a function somewhere in
+        the app sets it.
+        <!-- fact: Power Fx is the low-code language Power Platform uses, general-purpose, strongly typed, declarative and functional, written in an Excel-like formula bar or a Visual Studio Code window; formula logic recalculates automatically, similar to a spreadsheet, with no OnChange event handlers as other languages would have; Power Fx offers imperative logic when needed; Microsoft Power Fx is the new name for the formula language for canvas apps, which Microsoft is extracting for other Power Platform products and as open source | source: Microsoft Learn, "Microsoft Power Fx overview", updated 2026-08-06, fetched and read | checked: 2026-12 -->
+        <!-- fact: a formula isn't preceded by an equals sign or a plus sign as in Excel; behavior formulas go on properties such as OnSelect, OnVisible, OnHidden and OnStart; some functions, such as Navigate and Collect, are used only in behavior formulas; more than one action is taken by separating functions with a semicolon | source: Microsoft Learn, "Get started with formulas in canvas apps", updated 2026-10-08, fetched and read | checked: 2026-12 -->
+        <!-- fact: instead of reaching for a variable, ask what you would do in Excel; in general avoid using variables, but sometimes only a variable creates the experience you want; variables are implicitly created and typed when they appear in functions that set their values; global variables (Set) have app scope, context variables (UpdateContext, Navigate) screen scope and pass values to a screen like parameters, collections (Collect, ClearCollect) app scope and can be saved to the local device | source: Microsoft Learn, "Understand variables in canvas apps", updated 2025-08-27, fetched and read | checked: 2026-12 -->
+        <!-- fact: formula columns display a calculated value in a Dataverse table and use Power Fx, built the same way as a formula in Excel | source: Microsoft Learn, "Work with formula columns", updated 2026-01-09, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <div class="dt">▸ THREE KINDS OF VARIABLE</div>
+        <table class="ref-table">
+          <thead><tr><th>Kind</th><th>Made by</th><th>Seen from</th><th>Use it for</th></tr></thead>
+          <tbody>
+            <tr><td>Global variable</td><td>Set</td><td>Anywhere in the app</td><td>A number, text, record or table the whole app needs, such as a running total</td></tr>
+            <tr><td>Context variable</td><td>UpdateContext, or Navigate to a screen</td><td>One screen</td><td>Passing a value to a screen, much as an argument is passed to a function</td></tr>
+            <tr><td>Collection</td><td>Collect, ClearCollect</td><td>Anywhere in the app</td><td>A table the app changes as it runs, which can be saved to the device</td></tr>
+          </tbody>
+        </table>
+        <pre class="code-block"><span class="com">// a running total, held in a global variable by a button's OnSelect</span>
+Set( RunningTotal, RunningTotal + TextInput1 )
+<span class="com">// a context variable, seen only on this screen</span>
+UpdateContext( { ShowDetails: true } )
+<span class="com">// change one column of an existing row: the source, the row, the change</span>
+Patch( Customers, LookUp( Customers, Name = "Contoso" ), { Phone: "1-212-555-1234" } )
+<span class="com">// create a row: Defaults supplies a new, empty one to patch</span>
+Patch( Customers, Defaults( Customers ), { Name: "Contoso" } )</pre>
+        <!-- fact: Patch modifies or creates one or more records in a data source; Patch( Customers, LookUp( Customers, Name = "Contoso" ), { Phone: "1-212-555-1234" } ) modifies a record and Patch( Customers, Defaults( Customers ), { Name: "Contoso" } ) creates one, since Patch with the Defaults function creates records; for simple changes the Edit form control updates records more easily | source: Microsoft Learn, "Patch function", updated 2026-05-04, fetched and read | checked: 2026-12 -->
+        <!-- fact: Set( RunningTotal, RunningTotal + TextInput1 ) creates RunningTotal as a global variable holding a number | source: Microsoft Learn, "Understand variables in canvas apps", updated 2025-08-27, fetched and read | checked: 2026-12 -->
+        <div class="concept-desc verdict">
+          <strong class="c-green">Reach for a formula before a variable.</strong>
+          A label whose Text is a formula over other controls can't go stale; a variable holds whatever was
+          last put in it until a behavior formula changes it, and every place that changes it is a place to
+          get wrong. Keep Set for what the app really must hold on to, such as a running total, and
+          UpdateContext for what matters to one screen. For a plain edit screen, the Edit form control saves
+          a row with no Patch at all. Patch is for the rest, such as a change no user makes by hand or a
+          form spread across several screens.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">In Practice</div>
+      <div class="concept-title">Delegation: Why a Canvas App Can Miss Rows and Say Nothing</div>
+      <div class="concept-desc">
+        A canvas app runs on a phone or in a browser, and a large table can't be brought down to the device
+        to search. So Power Apps tries to <strong>delegate</strong> each query: to hand the filtering or
+        sorting to the data source, which runs it there and sends back only the rows that match. Whether it
+        can depends on the source and on the formula. Dataverse, SharePoint, SQL Server and Salesforce are
+        among the sources that accept delegation, and Filter, Search, LookUp and Sort are among the
+        functions that can be delegated, but a formula that uses something its source can't run, such as
+        Len or Mod applied to a column inside a Filter, is not delegable. Then Power Apps takes the first 500 records from
+        the source and runs the query on those alone. If the matching row is record 501, Filter never sees
+        it: the gallery shows what it found and nothing tells the user what it missed, and an Average that can't be
+        delegated averages only those 500. The 500 is the app's Data row limit, which can be raised to
+        10,000 at most; that hides the problem in a small table rather than solving it. Learn's advice runs
+        the other way: set the limit to 1 while testing, so anything that can't be delegated comes back as a
+        single row and shows itself at once. As the formula is typed, the delegation warning marks
+        it, a yellow triangle beside the control and a wavy underline under the part that can't be
+        delegated, but only for a source that can delegate; a source that can't delegate at all
+        gives no warning.
+        <!-- fact: when a query is nondelegable, Power Apps gets the first 500 records from the data source and runs the query on them; the limit can be changed to a maximum of 10,000; Data row limit can be set from 1 to 10,000, and set to 1 to make sure an app scales, since anything that can't be delegated then returns a single record; Power Apps shows a warning (yellow triangle) for a formula that can't be delegated and a blue wavy underline; delegation warnings appear only on formulas that use delegable data sources; delegable data sources include Dataverse, SharePoint, SQL Server and Salesforce; if the record you want is record 501 or 500,001, Filter doesn't find or return it, and an Average that can't be delegated averages only the first 500 records | source: Microsoft Learn, "Query limitations: Delegation and query limits", updated 2026-10-07, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <div class="dt">▸ WHAT CAN BE DELEGATED</div>
+        <!-- fact: Filter, Search, First and LookUp can be delegated, and within them And, Or, Not, In, the comparison operators, plus and minus, TrimEnds, IsBlank, StartsWith and EndsWith; not on that list are If, multiply, divide and Mod, Text and Value, concatenation with the ampersand, ExactIn and string functions such as Lower, Upper, Left, Mid and Len; Sort and SortByColumns can be delegated; Sum, Average, Min, Max, CountRows and Count can be delegated based on back-end support; FirstN, Last, LastN, Choices, Concat, Collect, ClearCollect, GroupBy and Ungroup can't delegate; collections and imported static Excel data are in memory and don't need delegation; Power Apps allows up to two lookup levels | source: Microsoft Learn, "Query limitations: Delegation and query limits", updated 2026-10-07, fetched and read | checked: 2026-12 -->
+        <table class="ref-table">
+          <thead><tr><th>Part of a formula</th><th>Delegated?</th></tr></thead>
+          <tbody>
+            <tr><td>Filter, Search, First, LookUp</td><td>Yes, if every part inside them can be delegated too</td></tr>
+            <tr><td>Comparisons, And, Or, Not, In, StartsWith, EndsWith, IsBlank, plus and minus</td><td>Yes, inside Filter and LookUp, where the source handles them</td></tr>
+            <tr><td>Sort, SortByColumns</td><td>Yes, when the sort formula is a single column's name</td></tr>
+            <tr><td>Sum, Average, Min, Max, CountRows, Count</td><td>On some sources</td></tr>
+            <tr><td>If, the * and / operators, Mod, Text, Value, joining text with an ampersand, Lower, Upper, Mid, Len</td><td>Not on a column's values, so a filter that applies them to a column isn't delegated</td></tr>
+            <tr><td>FirstN, Last, LastN, Choices, Concat, Collect, ClearCollect, GroupBy, Ungroup</td><td>Never</td></tr>
+            <tr><td>Collections, and Excel data added to the app as static data</td><td>Not needed: the data is in memory from the start</td></tr>
+          </tbody>
+        </table>
+        <!-- fact: for SharePoint, expressions joined with And or Or are delegable but Not won't delegate; SharePoint system fields don't generally delegate; SharePoint ID fields show as numbers but are text and support only the equal operation for delegation; Filter with IsBlank on a text column won't delegate to SharePoint while a comparison with Blank() will, though it doesn't treat the empty string as empty; StartsWith on subfields of Choice or Lookup columns doesn't delegate | source: Microsoft Learn, "Connect to SharePoint from a canvas app", updated 2026-10-16, fetched and read | checked: 2026-12 -->
+        <div class="concept-desc">
+          Each source keeps its own list. A SharePoint list delegates And and Or but not Not, compares its ID
+          column only for equality, though it looks like a number, and won't delegate IsBlank on a text
+          column, where comparing the column with Blank() does delegate, though it doesn't count an empty
+          string as blank. Check the source's own table before trusting a formula on a large list.
+        </div>
+        <div class="concept-desc verdict">
+          <strong class="c-red">Test with the Data row limit at 1, not 10,000.</strong>
+          An app built on a test list of 200 rows works until the list passes 500, and then it quietly
+          gives wrong answers. A limit of 1 while the app is being made makes every formula that can't be
+          delegated show itself on the first test, while it is still cheap to rewrite, and the lasting fix is a
+          formula the source can run, not a higher limit.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ── TOPIC: POWER PLATFORM GOVERNANCE ──────────────────────── -->
 <div class="topic" data-reviewed="2026-08">
   <div class="topic-header">

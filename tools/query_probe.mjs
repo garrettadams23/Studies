@@ -2518,6 +2518,25 @@ const READERS = [
     ["who makes internet standards", "", "net/internet-standards-who-writes-the-rfcs-and-what-must-means"],
     ["ieee vs ietf", "", "net/internet-standards-who-writes-the-rfcs-and-what-must-means"],
     ["how to read an rfc", "", "net/internet-standards-who-writes-the-rfcs-and-what-must-means"],
+    // ── two-hundred-and-sixty-sixth wave: low-code apps as a builder meets them, the fourth topic
+    // planned by subject. Added before the card, so every query wants a topic that does not exist
+    // yet, by the slug of its title ──
+    ["what is dataverse", "", "m365/power-apps-dataverse-tables-canvas-vs-model-driven-apps-and-"],
+    ["canvas app vs model driven app", "", "m365/power-apps-dataverse-tables-canvas-vs-model-driven-apps-and-"],
+    ["model driven app", "", "m365/power-apps-dataverse-tables-canvas-vs-model-driven-apps-and-"],
+    ["what is power fx", "", "m365/power-apps-dataverse-tables-canvas-vs-model-driven-apps-and-"],
+    ["delegation warning", "", "m365/power-apps-dataverse-tables-canvas-vs-model-driven-apps-and-"],
+    ["first 500 records", "", "m365/power-apps-dataverse-tables-canvas-vs-model-driven-apps-and-"],
+    ["patch function", "", "m365/power-apps-dataverse-tables-canvas-vs-model-driven-apps-and-"],
+    ["dataverse vs sharepoint list", "", "m365/power-apps-dataverse-tables-canvas-vs-model-driven-apps-and-"],
+    ["lookup column", "", "m365/power-apps-dataverse-tables-canvas-vs-model-driven-apps-and-"],
+    ["many to many relationship", "", "m365/power-apps-dataverse-tables-canvas-vs-model-driven-apps-and-"],
+    ["cascade delete", "", "m365/power-apps-dataverse-tables-canvas-vs-model-driven-apps-and-"],
+    ["option set", "", "m365/power-apps-dataverse-tables-canvas-vs-model-driven-apps-and-"],
+    ["set vs updatecontext", "", "m365/power-apps-dataverse-tables-canvas-vs-model-driven-apps-and-"],
+    ["global variable vs context variable", "", "m365/power-apps-dataverse-tables-canvas-vs-model-driven-apps-and-"],
+    ["dataverse security roles", "", "m365/power-apps-dataverse-tables-canvas-vs-model-driven-apps-and-"],
+    ["onselect", "", "m365/power-apps-dataverse-tables-canvas-vs-model-driven-apps-and-"],
   ]],
   // Added from a batch of study notes (plan.md, *Study notes, batch two*) before
   // any of them was fixed, so each fix can be seen to close its own query. The
