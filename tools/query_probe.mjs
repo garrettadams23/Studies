@@ -2537,6 +2537,25 @@ const READERS = [
     ["global variable vs context variable", "", "m365/power-apps-dataverse-tables-canvas-vs-model-driven-apps-and-"],
     ["dataverse security roles", "", "m365/power-apps-dataverse-tables-canvas-vs-model-driven-apps-and-"],
     ["onselect", "", "m365/power-apps-dataverse-tables-canvas-vs-model-driven-apps-and-"],
+    // ── two-hundred-and-seventieth wave: the Ethernet frame and the MAC address, the fifth topic
+    // planned by subject and the first hole the knowledge map found. Added before the card, so
+    // every query wants a topic that does not exist yet, by the slug of its title ──
+    ["ethernet frame format", "", "net/ethernet-frames-mac-addresses-reading-the-first-14-bytes"],
+    ["what is an ethertype", "", "net/ethernet-frames-mac-addresses-reading-the-first-14-bytes"],
+    ["minimum ethernet frame size", "", "net/ethernet-frames-mac-addresses-reading-the-first-14-bytes"],
+    ["maximum ethernet frame size", "", "net/ethernet-frames-mac-addresses-reading-the-first-14-bytes"],
+    ["frame check sequence", "", "net/ethernet-frames-mac-addresses-reading-the-first-14-bytes"],
+    ["ethernet header size", "", "net/ethernet-frames-mac-addresses-reading-the-first-14-bytes"],
+    ["what is an oui", "", "net/ethernet-frames-mac-addresses-reading-the-first-14-bytes"],
+    ["mac address vendor lookup", "", "net/ethernet-frames-mac-addresses-reading-the-first-14-bytes"],
+    ["locally administered mac address", "", "net/ethernet-frames-mac-addresses-reading-the-first-14-bytes"],
+    ["multicast mac address", "", "net/ethernet-frames-mac-addresses-reading-the-first-14-bytes"],
+    ["802.1q tag format", "", "net/ethernet-frames-mac-addresses-reading-the-first-14-bytes"],
+    ["how many vlans", "", "net/ethernet-frames-mac-addresses-reading-the-first-14-bytes"],
+    ["mac address randomization", "", "net/ethernet-frames-mac-addresses-reading-the-first-14-bytes"],
+    ["private wifi address", "", "net/ethernet-frames-mac-addresses-reading-the-first-14-bytes"],
+    ["ethernet ii vs 802.3", "", "net/ethernet-frames-mac-addresses-reading-the-first-14-bytes"],
+    ["qinq", "", "net/ethernet-frames-mac-addresses-reading-the-first-14-bytes"],
   ]],
   // Added from a batch of study notes (plan.md, *Study notes, batch two*) before
   // any of them was fixed, so each fix can be seen to close its own query. The

@@ -3428,6 +3428,267 @@ nslookup -type=MX google.com</pre>
   </div>
 </div>
 
+<!-- ── TOPIC: ETHERNET FRAMES & MAC ADDRESSES ─────────────────────── -->
+<div class="topic" data-reviewed="2026-12">
+  <div class="topic-header">
+    <span class="topic-icon">🧱</span>
+    <span class="topic-name">Ethernet Frames &amp; MAC <span class="acro-exp">(Media Access Control)</span> Addresses — Reading the First 14 Bytes</span>
+    <span class="topic-badge">NET • Foundation</span>
+    <span class="topic-chev">▶</span>
+  </div>
+  <div class="topic-body">
+    <div class="concept-card">
+      <div class="concept-label">Concept</div>
+      <div class="concept-title">Six Bytes To, Six Bytes From, Two Bytes Saying What Is Inside</div>
+      <div class="concept-desc">
+        Every packet that crosses a wired LAN <span class="acro-exp">(Local Area Network)</span> travels inside an Ethernet frame, and every frame starts the
+        same way: the destination MAC address in 6 bytes, the source MAC address in 6, and a 2-byte type
+        field that says what the payload is. Those 14 bytes are the whole header, and they are all an
+        ordinary switch needs: the destination to decide where the frame goes, and the source to learn where
+        the sender is. Then comes the payload, at least 46 bytes and at most 1,500 on a standard link, and
+        last a 4-byte frame check sequence, the FCS: a CRC <span class="acro-exp">(Cyclic Redundancy Check)</span> the sender computes over the frame and the
+        receiver computes again, throwing the frame away when the two disagree. Nothing in the header counts
+        hops or says where the frame has been, because a frame lasts one link. A router takes the packet
+        out of the frame it arrived in, changes the IP <span class="acro-exp">(Internet Protocol)</span> header, and puts the packet in a new frame for the
+        next link, with new addresses on both sides.
+        <!-- fact: Linux include/uapi/linux/if_ether.h: ETH_ALEN 6, octets in one ethernet address; ETH_TLEN 2, octets in the ethernet type field; ETH_HLEN 14, total octets in the header; ETH_ZLEN 60, minimum octets in a frame without the FCS; ETH_DATA_LEN 1500, maximum octets in the payload; ETH_FRAME_LEN 1514, maximum octets in a frame without the FCS; ETH_FCS_LEN 4, octets in the FCS. RFC 1812, Requirements for IP Version 4 Routers, June 1995: a router generally removes the Link Layer header a message was received with, modifies the IP header, and replaces the Link Layer header for retransmission | source: git.kernel.org, include/uapi/linux/if_ether.h in torvalds/linux, and rfc-editor.org, rfc1812.txt, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <div class="dt">▸ THE FRAME, FIELD BY FIELD</div>
+        <table class="ref-table">
+          <thead><tr><th>Field</th><th>Bytes</th><th>What it holds</th></tr></thead>
+          <tbody>
+            <tr><td>Preamble</td><td>8</td><td>Sent ahead of the frame. The card strips it, so no capture ever shows it</td></tr>
+            <tr><td>Destination MAC</td><td>6</td><td>The next device on this link, or a group address that many devices accept</td></tr>
+            <tr><td>Source MAC</td><td>6</td><td>The interface that sent the frame</td></tr>
+            <tr><td>Type</td><td>2</td><td>What the payload is: 0x0800 for IPv4 <span class="acro-exp">(Internet Protocol version 4)</span>, 0x86DD for IPv6 <span class="acro-exp">(Internet Protocol version 6)</span>, 0x0806 for ARP <span class="acro-exp">(Address Resolution Protocol)</span>. The next card reads it</td></tr>
+            <tr><td>Payload</td><td>46 to 1,500</td><td>The packet. One shorter than 46 bytes is padded with zeros to make 46</td></tr>
+            <tr><td>FCS</td><td>4</td><td>A CRC over the frame. Most cards check it and drop it before software sees the frame</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">The minimum frame size is 64 bytes and the maximum 1,518, both counting the FCS.</strong>
+          A frame shorter than 64 bytes is padded up to it, so an ARP request, a 28-byte message behind a
+          14-byte header, leaves as 42 bytes of content, 18 bytes of padding and 4 of FCS. The padding is not
+          part of the packet, so the protocol inside has to carry its own length: RFC <span class="acro-exp">(Request for Comments)</span> 894 says IPv4's padding
+          belongs neither to the IP packet nor to its total length field. The maximum, 1,500 bytes of payload,
+          is the 1,500-byte MTU <span class="acro-exp">(Maximum Transmission Unit)</span> that
+          <span class="xref">MTU, Fragmentation &amp; the Half-Loading Website</span> starts from.
+        </div>
+        <!-- fact: Wireshark Wiki, Ethernet (IEEE 802.3): the packet format is preamble 8 bytes, destination MAC address 6, source MAC address 6, type or length 2, user data 46 to 1500, FCS 4; packets with less than the minimum 64 bytes, header, user data and FCS, are padded to 64, so less than 46 bytes of user data gets padding; the minimum of 64 bytes includes the FCS; the Ethernet hardware filters the preamble, so it is not given to Wireshark or any other application, and most interfaces don't supply the FCS either; the sending host fills the FCS in with a CRC, and a receiving host that detects a wrong CRC throws the packet away; sending uninitialized padding data is considered a security threat. RFC 894, A Standard for the Transmission of IP Datagrams over Ethernet Networks, April 1984: the minimum length of the data field is 46 octets, padded if necessary with octets of zero, and the padding is not part of the IP packet and is not included in the total length field of the IP header | source: wiki.wireshark.org, Ethernet, and rfc-editor.org, rfc894.txt, fetched and read | checked: 2026-12 -->
+        <div class="dt">▸ AN ARP REQUEST, AS THE RECEIVING HOST CAPTURES IT</div>
+        <pre class="code-block">ff ff ff ff ff ff                <span class="com"># destination: broadcast, every device on the link</span>
+00 00 5e 00 53 01                <span class="com"># source: the asker, an address set aside for documentation</span>
+08 06                            <span class="com"># type 0x0806: the payload is ARP</span>
+00 01 08 00 06 04 00 01          <span class="com"># ARP: Ethernet, IPv4, lengths 6 and 4, operation 1, a request</span>
+00 00 5e 00 53 01 c0 00 02 0a    <span class="com"># sender: the same MAC address, and 192.0.2.10</span>
+00 00 00 00 00 00 c0 00 02 01    <span class="com"># target: MAC address unknown, and 192.0.2.1</span>
+00 00 00 00 00 00 00 00 00       <span class="com"># padding: 18 bytes of zeros, to reach 60</span>
+00 00 00 00 00 00 00 00 00
+                                 <span class="com"># the 4-byte FCS that made it 64 was checked and dropped by the card</span></pre>
+        <div class="concept-desc verdict">
+          <strong class="c-cyan">A capture misses the first 8 bytes and usually the last 4.</strong> The card
+          removes the preamble before software sees anything, and most cards don't pass the FCS up either, so
+          a capture shows a full-size frame as 1,514 bytes and a minimum one as 60: the 64-byte minimum less
+          its FCS. The addresses above come from ranges RFC 9542 and RFC 5737 set aside for documentation, so
+          an example can't be confused with a real device's. Reading frames like this one is the starting
+          point of <span class="xref">Packet Analysis – Reading the Network's Mind with Wireshark</span>.
+        </div>
+        <!-- fact: RFC 9542 2.1.4: 00-00-5E-00-53-00 through 00-00-5E-00-53-FF are assigned for unicast use in documentation, and 01-00-5E-90-10-00 through 01-00-5E-90-10-FF for multicast. RFC 5737, IPv4 Address Blocks Reserved for Documentation, January 2010: 192.0.2.0/24, TEST-NET-1, is provided for use in documentation, and designated ranges reduce the likelihood of conflicts and confusion with addresses assigned for other purposes | source: rfc-editor.org, rfc9542.txt and rfc5737.txt, fetched and read | checked: 2026-12 -->
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">The Type Field</div>
+      <div class="concept-title">Two Bytes That Name a Protocol or Give a Length: Ethernet II and 802.3</div>
+      <div class="concept-desc">
+        The two bytes after the addresses do one of two jobs, and their value says which. A value of 0x0600,
+        1,536, or more is an EtherType, naming the protocol in the payload. A value of 1,500 or less is a
+        length, and the payload then opens with an 802.2 LLC <span class="acro-exp">(Logical Link Control)</span> header, whose service access points name the
+        protocol instead. Both meanings fit in one field because no payload is longer than 1,500 bytes, and
+        RFC 9542 keeps a length below 0x05DD so that it can't be mistaken for an EtherType. The EtherType form
+        is the older one, from the Ethernet that Digital, Intel and Xerox specified before the IEEE <span class="acro-exp">(Institute of Electrical and Electronics Engineers)</span>'s 802.3,
+        which is why it's called DIX or Ethernet II, and it's the frame format IPv4, IPv6 and ARP use. The
+        length form survives in a few link-layer protocols, Spanning Tree among them, so a capture of a BPDU <span class="acro-exp">(Bridge Protocol Data Unit)</span>
+        shows a length where the type would be.
+        <!-- fact: RFC 9542, IANA Considerations and IETF Protocol and Documentation Usage for IEEE 802 Parameters, April 2024, BCP 141, obsoleting RFC 7042: EtherTypes are 16-bit identifiers that, as unsigned integers, are equal to or larger than 0x0600; a length followed by a pair of LSAPs must be less than 0x5DD or it could be mistaken for an EtherType, and that kind of protocol identification is sometimes called LLC; 0x88B5 and 0x88B6 are for local, experimental use; the C-Tag, formerly the Q-Tag, provides customer VLAN and priority information; a device processing a frame cannot, in general, safely process anything in the frame past an EtherType it does not understand; EtherTypes are assigned by the IEEE Registration Authority, not by IANA; Ethernet was originally specified by Digital Equipment Corporation, Intel and Xerox, and pre-IEEE Ethernet is sometimes called DIX. Wireshark Wiki, Ethernet: a type or length value of 1500 or lower is a length field followed by an 802.2 header, otherwise a type field. Wireshark Wiki, STP: STP typically uses 802.2 LLC as its transport protocol | source: rfc-editor.org, rfc9542.txt, and wiki.wireshark.org, Ethernet and STP, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Value</th><th>What the payload is</th></tr></thead>
+          <tbody>
+            <tr><td>0x0800</td><td>IPv4</td></tr>
+            <tr><td>0x86DD</td><td>IPv6</td></tr>
+            <tr><td>0x0806</td><td>ARP, which <span class="xref">ARP — How an IP Address Finds a MAC Address</span> takes apart</td></tr>
+            <tr><td>0x8100</td><td>An 802.1Q customer VLAN <span class="acro-exp">(Virtual Local Area Network)</span> tag, the C-Tag, once called the Q-Tag, with the real type field after it</td></tr>
+            <tr><td>0x88A8</td><td>An 802.1Q service VLAN tag, the S-Tag: the outer tag of QinQ</td></tr>
+            <tr><td>0x888E</td><td>802.1X port-based network access control</td></tr>
+            <tr><td>0x88CC</td><td>LLDP, the Link Layer Discovery Protocol</td></tr>
+            <tr><td>0x8847</td><td>MPLS <span class="acro-exp">(Multiprotocol Label Switching)</span></td></tr>
+            <tr><td>0x88B5 and 0x88B6</td><td>Nothing assigned: kept for local experiments</td></tr>
+            <tr><td>0 to 1,500</td><td>Not a type at all: a length, then an 802.2 LLC header</td></tr>
+          </tbody>
+        </table>
+        <!-- fact: IANA, IEEE 802 Numbers, last updated 2024-11-03: 0x0800 Internet Protocol version 4; 0x0806 Address Resolution Protocol; 0x86DD Internet Protocol version 6; 0x8100 Customer VLAN Tag Type, C-Tag, formerly called the Q-Tag; 0x88A8 IEEE Std 802.1Q Service VLAN tag identifier, S-Tag; 0x888E IEEE Std 802.1X Port-based network access control; 0x88CC IEEE Std 802.1AB Link Layer Discovery Protocol, LLDP; 0x8847 MPLS | source: iana.org, ieee-802-numbers registry, fetched and read | checked: 2026-12 -->
+        <div class="concept-desc verdict">
+          <strong class="c-cyan">A device stops reading at a type it doesn't know.</strong> RFC 9542 puts the
+          rule plainly: a device processing a frame can't, in general, safely process anything past an
+          EtherType it doesn't understand. That rule is what makes it safe to insert a tag in front of the type
+          field. The tag begins with an EtherType of its own, so an older device sees an unknown type and
+          leaves the rest alone, instead of reading a VLAN number as the start of an IP header. The numbers are
+          the IEEE's to assign; IANA <span class="acro-exp">(Internet Assigned Numbers Authority)</span> keeps a copy of the list.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">The VLAN Tag</div>
+      <div class="concept-title">Four Bytes After the Source Address, and Why There Are 4,094 VLANs, Not 4,096</div>
+      <div class="concept-desc">
+        On a trunk, a switch tells the next switch which VLAN a frame belongs to by inserting a 4-byte 802.1Q
+        tag between the source address and the type field. The tag's first two bytes, 0x8100, sit where the
+        EtherType was, and the original type field follows the tag. The other two bytes hold three fields: a
+        3-bit priority code point, 0 to 7, which is the frame's 802.1p class of service; a 1-bit drop
+        eligible indicator, marking frames that may be dropped first under congestion, which was the
+        canonical format indicator when Ethernet had Token Ring to bridge to; and a 12-bit VLAN ID. Twelve
+        bits make 4,096 values, but two are reserved. VLAN 0 means the tag carries a priority and no VLAN, and
+        4095 is kept for implementations, so 4,094 VLANs are usable, and Linux refuses to create VLAN 4095 at
+        all. The tag makes the frame four bytes longer while its payload may still be 1,500, so the largest
+        frame grew from 1,518 bytes to 1,522, and a switch that inserts a tag has to compute a new FCS,
+        because the frame the old one covered is no longer the same.
+        <!-- fact: Wikipedia, IEEE 802.1Q: the 16-bit TPID is set to 0x8100 and sits at the position of the EtherType in untagged frames; the TCI holds a 3-bit priority code point that refers to the IEEE 802.1p class of service, a 1-bit drop eligible indicator, formerly the canonical format indicator, that may mark frames eligible to be dropped under congestion, and a 12-bit VLAN identifier whose values 0 and 4095 are reserved, allowing up to 4,094 VLANs; VID 0 means the tag specifies only a priority and is called a priority tag, and 0xFFF is reserved for implementation use; IEEE 802.3ac increased the maximum frame size from 1518 to 1522 bytes to fit the tag; inserting the tag forces a recalculation of the FCS; IEEE 802.1ad double tagging puts an outer S-Tag, TPID 0x88a8, before the inner C-Tag. Wireshark Wiki, VLAN: the tag is priority 3 bits, CFI 1 bit and ID 12 bits, the priority ranging from 0 to 7; user data is still at most 1500, so a VLAN packet is at most 1518 bytes, 4 more than usual, a count that leaves out the FCS; the CFI was replaced with a drop eligible indicator in 802.1ad and in 802.1Q from 2011 | source: en.wikipedia.org, IEEE 802.1Q, and wiki.wireshark.org, VLAN, fetched and read | checked: 2026-12 -->
+        <!-- fact: Linux include/linux/if_vlan.h: VLAN_HLEN 4; VLAN_ETH_HLEN 18; VLAN_ETH_FRAME_LEN 1518, maximum octets in a frame without the FCS; VLAN_PRIO_MASK 0xe000, the priority code point; VLAN_CFI_MASK 0x1000, canonical format indicator or drop eligible indicator; VLAN_VID_MASK 0x0fff, the VLAN identifier; VLAN_N_VID 4096. Linux net/8021q/vlan.c and vlan_netlink.c: register_vlan_device, and the netlink validation with the message Invalid VLAN id, return ERANGE for a VLAN ID equal to or greater than VLAN_VID_MASK | source: git.kernel.org, include/linux/if_vlan.h, net/8021q/vlan.c and net/8021q/vlan_netlink.c in torvalds/linux, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <div class="dt">▸ A TAGGED FRAME'S FIRST 18 BYTES</div>
+        <pre class="code-block">00 00 5e 00 53 02     <span class="com"># destination</span>
+00 00 5e 00 53 01     <span class="com"># source</span>
+81 00                 <span class="com"># TPID 0x8100: an 802.1Q tag comes next, not the payload</span>
+a0 0a                 <span class="com"># 101 0 000000001010 = priority 5, DEI 0, VLAN 10</span>
+08 00                 <span class="com"># the original type field: IPv4</span></pre>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">When 4,094 runs out, the answer is a second tag, or no tag at all.</strong>
+          A provider carrying a customer's tagged frames can put its own service tag, EtherType 0x88A8, in
+          front of the customer's 0x8100 tag, so the customer keeps all 4,094 of its VLANs inside one of the
+          provider's. That is 802.1ad, double tagging or QinQ. A data center that outgrows it can use VXLAN, which
+          carries the whole frame inside UDP <span class="acro-exp">(User Datagram Protocol)</span> with a 24-bit segment ID, enough for 16 million segments: RFC 7348
+          gives a 4,094-VLAN limit too small for many multi-tenant data centers as its reason. The priority bits are
+          the link layer's part of <span class="xref">QoS — Quality of Service &amp; Traffic Shaping</span>, and
+          which ports add and strip tags, with the one VLAN per trunk whose frames cross untagged, is
+          <span class="xref">Switch Port Configuration — Access, Trunk, Port Security &amp; Edge Protection</span>.
+        </div>
+        <!-- fact: RFC 7348, Virtual eXtensible Local Area Network (VXLAN), August 2014: a 12-bit VLAN ID divides a layer 2 network into broadcast domains, which has served data centers needing fewer than 4094 VLANs, and the current VLAN limit of 4094 is inadequate for many multi-tenant environments; each VXLAN segment is identified by a 24-bit segment ID, the VXLAN Network Identifier, allowing up to 16 M VXLAN segments in one administrative domain; the inner MAC frame travels behind outer Ethernet, IP and UDP headers | source: rfc-editor.org, rfc7348.txt, fetched and read | checked: 2026-12 -->
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">The Address</div>
+      <div class="concept-title">Who Made the Card, and Two Bits That Say What Kind of Address It Is</div>
+      <div class="concept-desc">
+        A MAC address is 48 bits, written as six pairs of hex digits with hyphens or colons between them, and
+        its first byte holds the two facts most worth knowing. The lowest bit of that byte is the I/G bit: 0
+        for an individual address, which names one interface, and 1 for a group address, which every
+        interested device accepts. The bit beside it is the U/L bit: 0 for a universally administered
+        address, from a block the IEEE Registration Authority assigned to the card's maker, and 1 for a
+        locally administered address, set by software or an administrator. Both bits sit in the second hex
+        digit, so the kind of address can be read at a glance. A universal address begins with its holder's
+        prefix. The original block, now called MA-L, is a 24-bit OUI <span class="acro-exp">(Organizationally Unique Identifier)</span> with 16,777,216 addresses behind it,
+        which is why the first three bytes are said to name the vendor. Since January 1, 2014 the IEEE has
+        also assigned smaller blocks, MA-M with a 28-bit prefix and 1,048,576 addresses and MA-S with a
+        36-bit prefix and 4,096, so a vendor lookup has to match those lengths too. Anyone can search the registry,
+        and a lookup names the holder unless the holder chose the private listing.
+        <!-- fact: IEEE Registration Authority, Guidelines for Use of Extended Unique Identifier (EUI), Organizationally Unique Identifier (OUI), and Company ID (CID), 2017-08-03: when used as a MAC address, the least significant bit of Octet 0, the I/G bit, is 0 for an individual address and 1 for a group address, and the second least significant bit, the U/L bit, is 0 for universal and 1 for local administration; an MA-L block provides 2 to the 24th EUI-48 identifiers, an MA-M block 2 to the 20th and an MA-S block 2 to the 12th; MA-M and MA-S became available January 1, 2014; assignments are public so that a user can identify the manufacturer, except that for an assignee electing the private listing option the assignment is public and the assignee's identity is not. RFC 9542 2.1: prefixes of 24, 28 and 36 bits are named MA-L, MA-M and MA-S, leaving 24, 20 and 12 bits to the owner | source: standards.ieee.org, the IEEE RA guidelines PDF, and rfc-editor.org, rfc9542.txt, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <div class="dt">▸ THE SECOND HEX DIGIT SAYS WHAT KIND OF ADDRESS IT IS</div>
+        <table class="ref-table">
+          <thead><tr><th>Second digit</th><th>I/G and U/L</th><th>What it is</th></tr></thead>
+          <tbody>
+            <tr><td>0, 4, 8, C</td><td>Individual, universal</td><td>A burned-in address from a maker's block. A vendor lookup names the maker</td></tr>
+            <tr><td>2, 6, A, E</td><td>Individual, local</td><td>Made up by software or set by an administrator, a phone's randomized Wi-Fi address among them. There is no maker to look up</td></tr>
+            <tr><td>1, 5, 9, D</td><td>Group, universal</td><td>Multicast from an assigned block, such as 01-00-5E for IPv4</td></tr>
+            <tr><td>3, 7, B, F</td><td>Group, local</td><td>33-33 for IPv6 multicast, and broadcast, FF-FF-FF-FF-FF-FF</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-green">Read the second digit before trusting a vendor lookup.</strong> If it's 2,
+          6, A or E, the address was made up, and RFC 9542 says the holder of an OUI has no authority over a
+          local address whose first bytes happen to match it, so the company a lookup names had nothing to do
+          with the device. And no address proves who sent a frame. The source is whatever the sender's
+          software puts there, as every randomized address shows, which is why
+          <span class="xref">802.1X &amp; NAC — Who Gets On the Network?</span> asks a device to authenticate
+          instead of trusting its address.
+        </div>
+        <!-- fact: RFC 9542 2.1.2: MA-L, MA-M and MA-S prefixes are assigned with the Local bit zero; if the Local bit is one, the holder of an OUI has no special authority over MAC identifiers whose first 3 octets correspond to their OUI or the beginning of their longer prefix. 2.3.1: the 33-33 identifiers used for IPv6 multicast have the Group bit on, and the Local bit on as well | source: rfc-editor.org, rfc9542.txt, fetched and read | checked: 2026-12 -->
+        <div class="dt">▸ GROUP ADDRESSES: BROADCAST AND MULTICAST</div>
+        <table class="ref-table">
+          <thead><tr><th>Sent to</th><th>Destination MAC</th><th>The rule</th></tr></thead>
+          <tbody>
+            <tr><td>Broadcast</td><td>FF-FF-FF-FF-FF-FF</td><td>All 48 bits set. Every device on the link accepts it, which is how ARP asks its question</td></tr>
+            <tr><td>224.0.0.1, all IPv4 hosts</td><td>01-00-5E-00-00-01</td><td>01-00-5E, then the low 23 bits of the group address</td></tr>
+            <tr><td>225.0.0.1 or 239.128.0.1</td><td>01-00-5E-00-00-01 as well</td><td>A group address has 28 significant bits and the mapping keeps 23, so 32 groups share each MAC address</td></tr>
+            <tr><td>ff02::1, IPv6</td><td>33-33-00-00-00-01</td><td>33-33, then the last 32 bits of the group address</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-cyan">The card filters first, and the IP layer finishes the job.</strong> A host
+          that joins a group tells its card which multicast MAC address to accept. Because 32 IPv4 groups
+          share each address, frames for groups the host never joined can get through, and RFC 1112 has the IP
+          layer discard those silently, reporting nothing.
+        </div>
+        <!-- fact: RFC 1112, Host Extensions for IP Multicasting, August 1989, 6.4: an IP host group address is mapped to an Ethernet multicast address by placing its low-order 23 bits into the low-order 23 bits of 01-00-5E-00-00-00, and because a host group address has 28 significant bits, more than one group may map to the same Ethernet multicast address; 224.0.0.1 is the permanent group of all IP hosts; the local network module maps joined groups to local addresses to update its multicast reception filter; datagrams for groups the host does not belong to are discarded without an error report or log entry, which should happen only through inadequate multicast filtering in the local network module. RFC 2464, Transmission of IPv6 Packets over Ethernet Networks, December 1998, 7: an IPv6 multicast packet goes to the Ethernet address whose first two octets are 3333 hexadecimal and whose last four are the last four octets of the destination. Wireshark Wiki, Ethernet: a destination of ff:ff:ff:ff:ff:ff is a broadcast, and one whose first byte has its low-order bit set is a multicast | source: rfc-editor.org, rfc1112.txt and rfc2464.txt, and wiki.wireshark.org, Ethernet, fetched and read | checked: 2026-12 -->
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Privacy</div>
+      <div class="concept-title">A Different Address on Every Network, and What That Breaks</div>
+      <div class="concept-desc">
+        A burned-in address is the same on every network the device joins, and Wi-Fi sends it unencrypted,
+        in the probes a device sends while it looks for networks and in every frame after it joins one, so
+        anyone listening can follow the device from place to place. Phones and computers now make an address up
+        instead, which is MAC address randomization, and they use the U/L bit to do it: Android sets the locally administered bit to 1 and the group bit to 0 and
+        picks the other 46 bits at random, which is why a phone's Wi-Fi address so often has 2, 6, A or E as
+        its second digit. How long a made-up address lasts depends on the platform. Android, since version
+        10, uses one per network by default, derived from the network's name and security type and kept until
+        a factory reset, even if the network is forgotten and added again. Apple's devices, iPhones since iOS
+        14 and Macs since macOS Sequoia 15, give each network its own private Wi-Fi address. Since iOS 18 and macOS Sequoia 15 the setting reads Off,
+        Fixed or Rotating: Fixed by default on a network with WPA2 <span class="acro-exp">(Wi-Fi Protected Access 2)</span> or stronger security, and Rotating, a new
+        address every two weeks, on one with weak security or none. Forgetting the network, unless it was
+        last forgotten less than a day before, or resetting network settings gets an Apple device a new
+        address. Windows can do it too: in tests from September 2021 that RFC 9724 reports, Windows 10 could
+        take a new address per network or daily.
+        <!-- fact: Android Open Source Project, MAC randomization behavior: MAC addresses are transmitted without encryption and can be captured and used to track a user's location; the feature sets the locally administered bit to 1 and the unicast bit to 0 and randomizes the other 46 bits; devices running Android 10 or higher use a randomized address by default, which can be disabled for a network in Network details; persistent randomization, the default, generates the address from the network profile's parameters, including SSID and security type, keeps it until a factory reset and does not re-randomize when the network is forgotten and re-added, and persistent addresses help remember a device to bypass a login screen or enable parental controls; from Android 12, non-persistent randomization is used when a network suggestion app asks for it, or on an open network that hasn't met a captive portal when an overlay, off by default, enables it | source: source.android.com, MAC randomization behavior, fetched and read | checked: 2026-12 -->
+        <!-- fact: Apple Support, Use private Wi-Fi addresses on Apple devices, published December 05, 2025: a device identifies itself to each network with a different Wi-Fi address; it requires iOS 14, iPadOS 14 or later, and macOS Sequoia 15 or later on a Mac; from iOS 18, iPadOS 18, macOS Sequoia 15, watchOS 11 and visionOS 2 the settings are Off, Fixed and Rotating; Fixed, which the device chooses by default for a network with WPA2 or stronger security, does not rotate; Rotating, the default for a network with weak or no security, rotates to a different private address every 2 weeks; forgetting a network forgets the private address used with it, unless it has been less than 24 hours since the network was last forgotten; erasing all content and settings or resetting network settings gives a different private address; organizations might need to update their Wi-Fi network security to work with private addresses, or can use an MDM-defined network profile to turn the feature off for enrolled devices | source: support.apple.com, 102509, fetched and read | checked: 2026-12 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>What relied on the MAC address</th><th>What a changing address does to it</th></tr></thead>
+          <tbody>
+            <tr><td>A DHCP <span class="acro-exp">(Dynamic Host Configuration Protocol)</span> reservation, and the lease itself</td><td>The device arrives as a stranger and gets an address from the pool. Its old lease is held for a while in case it comes back, so enough changing devices can run the scope dry</td></tr>
+            <tr><td>A MAC filter, parental control or blocklist</td><td>Stops matching, so the control no longer applies</td></tr>
+            <tr><td>802.1X on the port</td><td>The port closes to the device's traffic until the authentication server accepts the new address</td></tr>
+            <tr><td>A NAC <span class="acro-exp">(Network Access Control)</span> policy or a list of known devices</td><td>An unrecognized device can land in quarantine</td></tr>
+            <tr><td>A guest portal that recognizes returning devices</td><td>Asks the user to sign in again</td></tr>
+            <tr><td>A support ticket about a device</td><td>The address it had when the problem happened is gone, unless the user can read out the current one</td></tr>
+          </tbody>
+        </table>
+        <!-- fact: RFC 9724, State of Affairs for Randomized and Changing Media Access Control (MAC) Addresses, March 2025, 2.2: a station exposes its MAC address in Probe Requests while actively scanning and in the address fields of frames once associated, and the bit marking an address as locally administered lets random addresses be generated without global coordination; 7, Table 2, behavior observed in September 2021: Windows 10 randomized per network and daily. RFC 9797, Randomized and Changing Media Access Control (MAC) Addresses: Context, Network Impacts, and Use Cases, June 2025, 6.1: without a unique device identity, DHCPv4 servers lose track of which address is validly assigned and risk scope exhaustion, typically holding a released address for a time in case the MAC returns; an IEEE 802.1X authenticator closes the port to the device's data traffic after a MAC change until the AAA server confirms the new address; residential policies based on the MAC address, such as parental controls and blocklists, lose that control; real-time IT support is possible only if the user can provide the current MAC address; in managed enterprises a device not identified properly may be quarantined | source: rfc-editor.org, rfc9724.txt and rfc9797.txt, fetched and read | checked: 2026-12 -->
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Identify the user or the certificate, not the address.</strong> On a WPA2 or
+          stronger network an Apple device keeps the same private address for that network, so a reservation
+          made for it keeps working until the device forgets the network. For devices an organization manages,
+          Apple's advice is to update the network's security to work with private addresses, or to turn the
+          feature off for that network with an MDM <span class="acro-exp">(Mobile Device Management)</span> profile. The lasting fix is to stop treating a MAC address
+          as an identity: 802.1X asks for a user or a certificate, and
+          <span class="xref">DHCP Administration — Scopes, Reservations, Failover &amp; Relay</span> covers
+          the reservations that still need a fixed address.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ── TOPIC: ARP ─────────────────────────────────────────────────── -->
 <div class="topic" data-reviewed="2026-12">
   <div class="topic-header">
