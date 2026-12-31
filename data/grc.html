@@ -3452,7 +3452,7 @@ THIRD LINE  - Internal audit, reporting directly to the board,
 
 
           <!-- ── TOPIC: PRIVACY ENGINEERING VS COMPLIANCE ──────────────── -->
-          <div class="topic" data-reviewed="2026-08">
+          <div class="topic" data-reviewed="2026-12">
             <div class="topic-header">
               <span class="topic-icon">🛡️</span>
               <span class="topic-name">Privacy Engineering vs Compliance — Building Systems That Need Less Proving</span>
@@ -3511,7 +3511,8 @@ THIRD LINE  - Internal audit, reporting directly to the board,
                       <tr><td>Do not collect the field</td><td>Everything downstream, permanently</td></tr>
                       <tr><td>Collect a derived value instead of the raw one</td><td>Age band rather than date of birth; region rather than address</td></tr>
                       <tr><td>Verify without storing</td><td>Check age or eligibility, keep the boolean, discard the document</td></tr>
-                      <tr><td>Truncate on arrival</td><td>Last octet of an address, first three digits of a ZIP code</td></tr>
+                      <tr><td>Truncate on arrival</td><td>An IP <span class="acro-exp">(Internet Protocol)</span> address's last octet; all but the first three digits of a ZIP code</td></tr>
+                      <!-- fact: HIPAA's Safe Harbor de-identification removes all geographic subdivisions smaller than a state, including zip code, except the initial three digits of a zip code where the unit formed by combining all zip codes with those three digits contains more than 20,000 people; smaller units have the three digits changed to 000 | source: eCFR, "45 CFR 164.514", paragraph (b)(2)(i)(B), current to 2026-12-29, fetched and read; the HHS final rule published November 19, 2026 adds only paragraph (h)(2)(v) to this section | checked: 2026-12 -->
                       <tr><td>Shorten retention at the point of collection</td><td>Turns an indefinite liability into a bounded one</td></tr>
                       <tr><td>Separate identifiers from observations</td><td>Makes the analytical dataset far less sensitive by construction</td></tr>
                     </tbody>
@@ -3751,7 +3752,7 @@ THIRD LINE  - Internal audit, reporting directly to the board,
           </div>
 
           <!-- ── TOPIC: TOKENIZATION & FPE ─────────────────────────────── -->
-          <div class="topic" data-reviewed="2026-08">
+          <div class="topic" data-reviewed="2026-12">
             <div class="topic-header">
               <span class="topic-icon">🎫</span>
               <span class="topic-name">Tokenization &amp; Format-Preserving Encryption — Protecting Data That Must Stay Usable</span>
@@ -3827,6 +3828,7 @@ THIRD LINE  - Internal audit, reporting directly to the board,
                       <tr><td>Keeping the mapping "in case we need it"</td><td>Guarantees the data stays personal, whatever it is called</td></tr>
                       <tr><td>Deterministic tokens across contexts</td><td>The same token everywhere makes the whole estate joinable again</td></tr>
                       <tr><td>Ignoring quasi-identifiers</td><td>ZIP code, birth date and sex identify most individuals without a name</td></tr>
+                      <!-- fact: 87% (216 million of 248 million) of the population in the United States had reported characteristics that likely made them unique based only on 5-digit ZIP, gender and date of birth | source: L. Sweeney, "Simple Demographics Often Identify People Uniquely", Carnegie Mellon University, Data Privacy Working Paper 3, Pittsburgh 2000, read as its PDF | checked: 2026-12 -->
                       <tr><td>Tokenizing the identifier and keeping the free text</td><td>The support note names the person the token was hiding</td></tr>
                       <tr><td>Unlogged vault access</td><td>The one system that must be auditable, and frequently is not</td></tr>
                     </tbody>
