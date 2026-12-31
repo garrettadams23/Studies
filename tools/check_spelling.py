@@ -95,7 +95,7 @@ ISE_RE = re.compile(r"(?<![A-Za-z])([A-Za-z]{3,}?)is(e|es|ed|ing|er|ers|ation|at
                     r"|able|ably|ability|abilities)(?![A-Za-z])", re.I)
 YSE_RE = re.compile(r"(?<![A-Za-z])([A-Za-z]{3,}?)ys(e|ed|ing|er|ers)(?![A-Za-z])", re.I)
 OUR_RE = re.compile(r"(?<![A-Za-z])([A-Za-z]{3,}?)our"
-                    r"(s|ed|ing|al|ally|ite|ites|able|ably|less|ful|fully|ist|ists)?"
+                    r"(s|ed|ing|al|ally|ite|ites|able|ably|less|ful|fully|ist|ists|hood|hoods)?"
                     r"(?![A-Za-z])", re.I)
 
 # Words where `ise` is not the suffix: one word, not one word spelled twice.
@@ -162,6 +162,11 @@ IRREGULAR = {
     "equalled": "equaled", "equalling": "equaling",
     "dialled": "dialed", "dialling": "dialing",
     "marshalled": "marshaled", "marshalling": "marshaling",
+    "labeller": "labeler", "labellers": "labelers",
+    "modeller": "modeler", "modellers": "modelers", "modellable": "modelable",
+    "traveller": "traveler", "travellers": "travelers",
+    "counsellor": "counselor", "counsellors": "counselors",
+    "defenceless": "defenseless", "jewellery": "jewelry",
     "marvellous": "marvelous", "skilful": "skillful", "skilfully": "skillfully",
     "wilful": "willful", "wilfully": "willfully",
     "enrol": "enroll", "enrols": "enrolls",
@@ -469,6 +474,9 @@ def self_test():
         ("behaviour", "behavior"), ("Behavioural", "Behavioral"),
         ("colourful", "colorful"), ("favourite", "favorite"),
         ("neighbouring", "neighboring"), ("rigour", "rigor"),
+        # -hood, which the suffix list stopped short of until the 267th wave found
+        # neighbourhood in three cards' prose
+        ("neighbourhood", "neighborhood"), ("Neighbourhoods", "Neighborhoods"),
         ("four", None), ("hour", None), ("tour", None), ("pour", None),
         ("your", None), ("flour", None), ("our", None), ("sour", None),
         ("detour", None), ("glamour", None),
@@ -482,6 +490,7 @@ def self_test():
         # a prefix is part of the word, and the American prefixed forms survive
         ("unlabelled", "unlabeled"), ("Relabelled", "Relabeled"), ("mislabelled", "mislabeled"),
         ("misjudgement", "misjudgment"), ("UNLABELLED", "UNLABELED"),
+        ("unmodellable", "unmodelable"),
         ("unlabeled", None), ("relabeled", None), ("prefix", None), ("reinstall", None),
         # the allow phrase, and the same word without it
         ("Fibre Channel", None), ("fibre channel zoning", None),
