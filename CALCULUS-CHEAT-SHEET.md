@@ -206,9 +206,9 @@ Position → velocity → acceleration is the same fact applied twice: v = s′,
 ### Optimization and related rates — the same four steps — Ch 10
 
 ```
-# OPTIMISATION
+# OPTIMIZATION
 1. Draw it. Label what varies with letters.
-2. Write the quantity to optimise as an equation.
+2. Write the quantity to optimize as an equation.
 3. Use a CONSTRAINT to reduce it to ONE variable.
 4. Differentiate, set = 0, solve, then test the critical
    points AND the endpoints of the domain.
