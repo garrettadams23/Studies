@@ -205,6 +205,19 @@ jobs:
       - name: Check the pre-splice screen reads the search's rules
         run: python tools/screen_draft.py --self-test
 
+      # The knowledge map lists what nine fields rest on, in two layers, and
+      # records for each concept what reading it in place found: a title that
+      # names it, the topic that teaches it under another title, or a hole. It
+      # fails when a recorded home is renamed away, when a hole's topic goes,
+      # or when a title starts naming a hole, because each of those means the
+      # record is no longer what the site says. Titles alone were wrong twice:
+      # a focus topic's "Interrupt-Driven" and a post-quantum card's "Digital
+      # Signature Algorithm" both passed as teaching what they only name.
+      - name: Check the knowledge map against the site
+        run: |
+          python tools/knowledge_map.py --self-test
+          python tools/knowledge_map.py --check
+
       # Every id in data/related.json resolves, and no topic points at itself.
       - name: Check the related-topics map
         run: python tools/suggest_related.py --check
