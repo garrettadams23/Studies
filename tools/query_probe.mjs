@@ -2664,6 +2664,25 @@ const READERS = [
     ["registry value name length limit", "", "endpoint/the-windows-registry-hives-keys-values-who-reads-them"],
     ["ntuser.dat", "", "endpoint/the-windows-registry-hives-keys-values-who-reads-them"],
     ["audit registry changes event 4657", "", "endpoint/the-windows-registry-hives-keys-values-who-reads-them"],
+    // ── two-hundred-and-seventy-eighth wave: Windows services and Task Scheduler, the fourth and fifth holes
+    // of the knowledge map's second layer, one topic. Added before the card, so every query wants a topic
+    // that does not exist yet ──
+    ["what is a windows service", "", "endpoint/windows-services-scheduled-tasks-who-starts-them-and-as-whom"],
+    ["services.msc", "", "endpoint/windows-services-scheduled-tasks-who-starts-them-and-as-whom"],
+    ["automatic delayed start", "", "endpoint/windows-services-scheduled-tasks-who-starts-them-and-as-whom"],
+    ["manual vs automatic startup type", "", "endpoint/windows-services-scheduled-tasks-who-starts-them-and-as-whom"],
+    ["localservice vs networkservice", "", "endpoint/windows-services-scheduled-tasks-who-starts-them-and-as-whom"],
+    ["why so many svchost processes", "", "endpoint/windows-services-scheduled-tasks-who-starts-them-and-as-whom"],
+    ["restart service automatically on failure", "", "endpoint/windows-services-scheduled-tasks-who-starts-them-and-as-whom"],
+    ["sc config start", "", "endpoint/windows-services-scheduled-tasks-who-starts-them-and-as-whom"],
+    ["sc qtriggerinfo", "", "endpoint/windows-services-scheduled-tasks-who-starts-them-and-as-whom"],
+    ["event 7045 new service installed", "", "endpoint/windows-services-scheduled-tasks-who-starts-them-and-as-whom"],
+    ["schtasks create", "", "endpoint/windows-services-scheduled-tasks-who-starts-them-and-as-whom"],
+    ["run task when user is not logged on", "", "endpoint/windows-services-scheduled-tasks-who-starts-them-and-as-whom"],
+    ["event 4698 scheduled task created", "", "endpoint/windows-services-scheduled-tasks-who-starts-them-and-as-whom"],
+    ["task stopped after 72 hours", "", "endpoint/windows-services-scheduled-tasks-who-starts-them-and-as-whom"],
+    ["register-scheduledtask", "", "endpoint/windows-services-scheduled-tasks-who-starts-them-and-as-whom"],
+    ["service password expired", "", "endpoint/windows-services-scheduled-tasks-who-starts-them-and-as-whom"],
   ]],
   // Added from a batch of study notes (plan.md, *Study notes, batch two*) before
   // any of them was fixed, so each fix can be seen to close its own query. The
