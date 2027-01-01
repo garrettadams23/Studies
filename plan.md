@@ -33,7 +33,7 @@ What is left here is what a session actually reads.
 | **Knowledge integration** | Seven items of incoming study notes mapped onto the domains — the first queue in a while that arrived as a list, and three of its seven destinations moved when they were checked. Conducted: one moved again, one of the five concepts §2 called absent was written behind a hyphen, and nine of the reader's sixteen misses found the wrong sense of a word | ✅ **shipped** — see its §6 |
 | **csvistool** | An outbound link to [csvistool.com](https://csvistool.com/), Georgia Tech's data-structures visualizer, and its 41 concepts checked against the site. Half already have a card to hang a link on, 12 of 40 searches return nothing, and one cluster (minimum spanning trees and union-find) is a real gap. Conducted: 39 deep links on the cards that already teach each concept, the gap and both candidates written, and a reader that opened at 0 of 16 closed at 16 of 16 | ✅ **shipped** — see its §5 |
 | **Study notes, batch two** | Study notes on databases, SQL, regex, pandas and Java, checked against the site. The notes are in SQL Server and Java, and the site is in Postgres and Python, so most of the concepts are written and most of the words are not. UML is now asked for by both batches, twelve claims should not reach a card as written, and two regex examples were broken by the spelling sweep | ✅ **shipped** — see its §8 |
-| **Content ideas** | A request for more content to add, in the same clean look. 839 candidate phrases in 17 reader groups, each checked against the content and against the built page's search: 81 are owned by a title, 452 are mentioned in passing and 306 are absent. The largest finding was not on the list: the page is headed *Cycles, Concepts &amp; Diagrams* and 58 of 1,503 hand-written topics carry a shape. Twenty diagrams from components that already exist, about thirty-five candidate cards, exam paths that need no new content, and a look contract with one hole in it. First wave conducted: the hole fixed and gated, the exam reader at 16 of 16, the UML lines drawn, six cards and a topic. Second wave conducted: twelve cards over ten rows, the reader's second batch at 23 of 23, and three tools fixed at their own edges. Third wave conducted: a topic and ten cards over five rows, twelve connectors drawn, the reader's third batch at 16 of 16, and two census answers that were coincidences. Fourth wave conducted: seven theory cards, the theory reader at 15 of 15, and a spelling gate taught a suffix. Fifth wave conducted: three topics and eight cards in the human domains, each under its row's condition, at 17 of 17. Sixth wave conducted: three quotes topics, every line read at its source, two lines moved to Misattributed, at 10 of 10. Seventh wave conducted: the nineteen remaining pictures of §2 in fourteen domains, eight of them drawn with another component than their row named, and two numbers corrected by drawing them. Eighth wave conducted: four exam paths over topics that exist, a path as a deck, the two gaps the census carried, search that no longer reads acronym expansions, and a spelling gate that knows prefixes. Ninth wave conducted: §16's list emptied, five topics for the A+ objectives the paths skipped and a Security+ SY0-801 path read from CompTIA's own objectives. Tenth wave conducted: four more exam paths, PenTest+, CySA+, Linux+ and CISSP, each read from the exam body's own document, and six topics for the objectives they found with nothing to point at. Eleventh wave conducted: a SecurityX path read from CompTIA's own document, and the two CISSP objectives the tenth left, one of which SecurityX needed too. Fourteenth wave conducted: MD-102 and MS-102 paths read from Microsoft's study guides, AZ-800 found retired and its tag corrected, and the gaps both outlines found listed as the next queue. Fifteenth wave conducted: four topics for MS-102's Defender XDR area, each read from Microsoft's own pages first, at 13 of 13. Sixteenth wave conducted: MS-102's identity and Purview gaps, four topics at 13 of 13, and IdFix found retired. Seventeenth wave conducted: MS-102's last three Defender objectives, three topics at 13 of 13, and the standalone Defender Threat Intelligence portal found retired. Eighteenth wave conducted: four of MD-102's seven gaps at 13 of 13, the Semi-Annual Enterprise Channel found merged into Monthly Enterprise and Windows Backup for Organizations found renamed. Nineteenth wave conducted: MD-102's last three gaps at 13 of 13, and three of the four Security Copilot agents in Intune found retired. Twentieth wave conducted: RASP and IAST from NIST's catalog, and a CKA path read from the Linux Foundation's outline with its three gaps, at 15 of 15, and Ingress NGINX found retired. Twenty-first wave conducted: a GCIH path read from GIAC's objectives and a topic for SANS's DAIR, at 5 of 5, and two statements about NIST SP 800-61 corrected. Twenty-second wave conducted: an AWS SAA-C03 path read from AWS's exam guide, topics for its three gaps, and two AWS services found closed to new customers. Twenty-third wave conducted: seven services the guide gives as examples and the site had never mentioned, at 15 of 15. Twenty-fourth wave conducted: the guide's remaining examples and in-scope services, at 17 of 17, and a discovery service found closed. Twenty-fifth wave conducted: cards inside the AWS topics that already owned each subject, and purpose-built databases, at 15 of 15. Twenty-sixth wave conducted: the NAT instance and AWS's regional NAT gateway, after which every service the SAA-C03 task statements name is on the site. Twenty-seventh wave conducted: a Google Cloud Associate Cloud Engineer path read from Google's exam guide, three gap topics, and Cloud Functions found renamed. Twenty-eighth wave conducted: Deployment Manager's retirement written as a retirement, and two more groups of the guide's items, at 12 of 12. Twenty-ninth wave conducted: the guide's operations and storage items, as cards in the topics that owned them, at 10 of 10. Thirtieth wave conducted: the AI+ tag found to name no CompTIA exam, replaced with SecAI+ and a 30-step path. Thirty-first wave conducted: OWASP's 2026 lists for LLM applications and for agents, and the EU AI Act's dates after the AI Omnibus. Thirty-second wave conducted: NIST AI RMF's seven characteristics and its Generative AI Profile, and a card that had put NIST's name on somebody else's list. Thirty-third wave conducted: OWASP Top 10:2025 in the three topics that teach it, with a map from 2021. Thirty-fourth wave conducted: NIST CSF 2.0's six functions wherever `grc` named five, in NIST's own colors. Thirty-fifth wave conducted: SecAI+'s words for what two `blueteam` topics already taught, and a PenTest+ badge two exams old. Thirty-sixth wave conducted: ATT&amp;CK version 19's fifteen tactics. Thirty-seventh wave conducted: NIST IR 8547's post-quantum dates, HQC, and AES-128 as NIST rates it. Thirty-eighth wave conducted: public TLS certificate lifetimes falling to 47 days, and revocation after Let's Encrypt ended OCSP. Thirty-ninth wave conducted: the EU Cyber Resilience Act, a regulation the site had never named. Fortieth wave conducted: the CIS Controls named at version 8.1, and Kerberos RC4 against Microsoft's current defaults. Forty-first wave conducted: how a package repository is trusted, in the thinnest topic on the site, and Netlify Functions at the owner's request. Forty-second wave conducted: three thin topics deepened from FM 6-0, NVD and GitHub's documentation, and the visual baseline's failure traced to a Playwright version. Forty-third wave conducted: the last three thin topics, a SQL puzzle run on PostgreSQL 16, HTTP errors read by the layer that sends them and what certifications cost to keep, and a gate taught to check a row's headline. Forty-fourth wave conducted: the twelve oldest dated claims re-checked against their owners' current pages, seven corrected, and CI green on the first pull request since the runner pin. Forty-fifth wave conducted: the twenty-two `m365` claims from September re-checked, four corrected. Forty-sixth wave conducted: the seventeen `endpoint`, `infra` and `cloud` claims from September, two corrected and six given their owners' pages in place of secondhand sources. Forty-seventh wave conducted: September's last twenty-six claims, the csvistool routes confirmed against the live site, and no dated claim left older than October. Forty-eighth wave conducted: the October claim's page read at last, and every dated claim on the site checked this month. Forty-ninth wave conducted: Phase 11's tier-gating pass redone against Microsoft's pages, two of three claims corrected. Fiftieth wave conducted: the product-names class, eight stale names corrected in seventeen topics from their owners' pages, and the rename guard's own current names found aged. Fifty-first wave conducted: the registry's other twenty-three current names re-checked on their owners' pages, all twenty-three current, and each entry now dated. Fifty-second wave conducted: the thirty comparison tables read, two cells corrected on their owners' pages, and a census query the fiftieth wave broke put back. Fifty-fourth wave conducted: Microsoft's 2026 certification retirements, AZ-500 gone and MS-102 going, corrected on the roadmap and the MS-102 path. Fifty-fifth wave conducted: an AB-650 path read from Microsoft's study guide, the header tags moved off MS-102 and MEM, and AB-650's gaps listed as the next queue. Fifty-sixth wave conducted: Microsoft 365 Copilot's settings, the first AB-650 gap, read from six Microsoft pages, at 5 of 5. Fifty-seventh wave conducted: agents in Microsoft 365, the agent registry, Entra Agent ID and Conditional Access for agents, at 5 of 5. Fifty-eighth wave conducted: running Copilot, its credits, spending policies, usage reports and release timing, and Microsoft 365 E7 in the licensing table, at 6 of 6. Fifty-ninth wave conducted: Copilot's data readiness and Purview for AI, as cards in the two topics that own them, at 5 of 5. Sixtieth wave conducted: AB-650's last three gaps, Microsoft 365 Backup, Copilot in Teams meetings and network connectivity, as cards, at 3 of 3, and every gap the guide showed now answered. Sixty-first wave conducted: an AZ-802 path read from Microsoft's study guide, the exam that replaced AZ-800 and AZ-801, with the infra header tag moved to it and its gaps listed. Sixty-second wave conducted: read-only domain controllers and domain controllers in Azure, AZ-802's first gap, at 4 of 4, and a stamping tool taught where a topic ends. Sixty-third wave conducted: Azure Files and Azure File Sync, AZ-802's second gap, as a card in File Services, at 3 of 3. Sixty-fourth wave conducted: Hyper-V's own features, AZ-802's third gap, as a card in the Hyper-V topic, at 4 of 4. Sixty-fifth wave conducted: Windows Server storage, AZ-802's fourth gap, as two cards, at 3 of 3 | ✅ **shipped** — see its §9 to §254 in `plan-archive.md` and §255 to §279 here |
+| **Content ideas** | A request for more content to add, in the same clean look. 839 candidate phrases in 17 reader groups, each checked against the content and against the built page's search: 81 are owned by a title, 452 are mentioned in passing and 306 are absent. The largest finding was not on the list: the page is headed *Cycles, Concepts &amp; Diagrams* and 58 of 1,503 hand-written topics carry a shape. Twenty diagrams from components that already exist, about thirty-five candidate cards, exam paths that need no new content, and a look contract with one hole in it. First wave conducted: the hole fixed and gated, the exam reader at 16 of 16, the UML lines drawn, six cards and a topic. Second wave conducted: twelve cards over ten rows, the reader's second batch at 23 of 23, and three tools fixed at their own edges. Third wave conducted: a topic and ten cards over five rows, twelve connectors drawn, the reader's third batch at 16 of 16, and two census answers that were coincidences. Fourth wave conducted: seven theory cards, the theory reader at 15 of 15, and a spelling gate taught a suffix. Fifth wave conducted: three topics and eight cards in the human domains, each under its row's condition, at 17 of 17. Sixth wave conducted: three quotes topics, every line read at its source, two lines moved to Misattributed, at 10 of 10. Seventh wave conducted: the nineteen remaining pictures of §2 in fourteen domains, eight of them drawn with another component than their row named, and two numbers corrected by drawing them. Eighth wave conducted: four exam paths over topics that exist, a path as a deck, the two gaps the census carried, search that no longer reads acronym expansions, and a spelling gate that knows prefixes. Ninth wave conducted: §16's list emptied, five topics for the A+ objectives the paths skipped and a Security+ SY0-801 path read from CompTIA's own objectives. Tenth wave conducted: four more exam paths, PenTest+, CySA+, Linux+ and CISSP, each read from the exam body's own document, and six topics for the objectives they found with nothing to point at. Eleventh wave conducted: a SecurityX path read from CompTIA's own document, and the two CISSP objectives the tenth left, one of which SecurityX needed too. Fourteenth wave conducted: MD-102 and MS-102 paths read from Microsoft's study guides, AZ-800 found retired and its tag corrected, and the gaps both outlines found listed as the next queue. Fifteenth wave conducted: four topics for MS-102's Defender XDR area, each read from Microsoft's own pages first, at 13 of 13. Sixteenth wave conducted: MS-102's identity and Purview gaps, four topics at 13 of 13, and IdFix found retired. Seventeenth wave conducted: MS-102's last three Defender objectives, three topics at 13 of 13, and the standalone Defender Threat Intelligence portal found retired. Eighteenth wave conducted: four of MD-102's seven gaps at 13 of 13, the Semi-Annual Enterprise Channel found merged into Monthly Enterprise and Windows Backup for Organizations found renamed. Nineteenth wave conducted: MD-102's last three gaps at 13 of 13, and three of the four Security Copilot agents in Intune found retired. Twentieth wave conducted: RASP and IAST from NIST's catalog, and a CKA path read from the Linux Foundation's outline with its three gaps, at 15 of 15, and Ingress NGINX found retired. Twenty-first wave conducted: a GCIH path read from GIAC's objectives and a topic for SANS's DAIR, at 5 of 5, and two statements about NIST SP 800-61 corrected. Twenty-second wave conducted: an AWS SAA-C03 path read from AWS's exam guide, topics for its three gaps, and two AWS services found closed to new customers. Twenty-third wave conducted: seven services the guide gives as examples and the site had never mentioned, at 15 of 15. Twenty-fourth wave conducted: the guide's remaining examples and in-scope services, at 17 of 17, and a discovery service found closed. Twenty-fifth wave conducted: cards inside the AWS topics that already owned each subject, and purpose-built databases, at 15 of 15. Twenty-sixth wave conducted: the NAT instance and AWS's regional NAT gateway, after which every service the SAA-C03 task statements name is on the site. Twenty-seventh wave conducted: a Google Cloud Associate Cloud Engineer path read from Google's exam guide, three gap topics, and Cloud Functions found renamed. Twenty-eighth wave conducted: Deployment Manager's retirement written as a retirement, and two more groups of the guide's items, at 12 of 12. Twenty-ninth wave conducted: the guide's operations and storage items, as cards in the topics that owned them, at 10 of 10. Thirtieth wave conducted: the AI+ tag found to name no CompTIA exam, replaced with SecAI+ and a 30-step path. Thirty-first wave conducted: OWASP's 2026 lists for LLM applications and for agents, and the EU AI Act's dates after the AI Omnibus. Thirty-second wave conducted: NIST AI RMF's seven characteristics and its Generative AI Profile, and a card that had put NIST's name on somebody else's list. Thirty-third wave conducted: OWASP Top 10:2025 in the three topics that teach it, with a map from 2021. Thirty-fourth wave conducted: NIST CSF 2.0's six functions wherever `grc` named five, in NIST's own colors. Thirty-fifth wave conducted: SecAI+'s words for what two `blueteam` topics already taught, and a PenTest+ badge two exams old. Thirty-sixth wave conducted: ATT&amp;CK version 19's fifteen tactics. Thirty-seventh wave conducted: NIST IR 8547's post-quantum dates, HQC, and AES-128 as NIST rates it. Thirty-eighth wave conducted: public TLS certificate lifetimes falling to 47 days, and revocation after Let's Encrypt ended OCSP. Thirty-ninth wave conducted: the EU Cyber Resilience Act, a regulation the site had never named. Fortieth wave conducted: the CIS Controls named at version 8.1, and Kerberos RC4 against Microsoft's current defaults. Forty-first wave conducted: how a package repository is trusted, in the thinnest topic on the site, and Netlify Functions at the owner's request. Forty-second wave conducted: three thin topics deepened from FM 6-0, NVD and GitHub's documentation, and the visual baseline's failure traced to a Playwright version. Forty-third wave conducted: the last three thin topics, a SQL puzzle run on PostgreSQL 16, HTTP errors read by the layer that sends them and what certifications cost to keep, and a gate taught to check a row's headline. Forty-fourth wave conducted: the twelve oldest dated claims re-checked against their owners' current pages, seven corrected, and CI green on the first pull request since the runner pin. Forty-fifth wave conducted: the twenty-two `m365` claims from September re-checked, four corrected. Forty-sixth wave conducted: the seventeen `endpoint`, `infra` and `cloud` claims from September, two corrected and six given their owners' pages in place of secondhand sources. Forty-seventh wave conducted: September's last twenty-six claims, the csvistool routes confirmed against the live site, and no dated claim left older than October. Forty-eighth wave conducted: the October claim's page read at last, and every dated claim on the site checked this month. Forty-ninth wave conducted: Phase 11's tier-gating pass redone against Microsoft's pages, two of three claims corrected. Fiftieth wave conducted: the product-names class, eight stale names corrected in seventeen topics from their owners' pages, and the rename guard's own current names found aged. Fifty-first wave conducted: the registry's other twenty-three current names re-checked on their owners' pages, all twenty-three current, and each entry now dated. Fifty-second wave conducted: the thirty comparison tables read, two cells corrected on their owners' pages, and a census query the fiftieth wave broke put back. Fifty-fourth wave conducted: Microsoft's 2026 certification retirements, AZ-500 gone and MS-102 going, corrected on the roadmap and the MS-102 path. Fifty-fifth wave conducted: an AB-650 path read from Microsoft's study guide, the header tags moved off MS-102 and MEM, and AB-650's gaps listed as the next queue. Fifty-sixth wave conducted: Microsoft 365 Copilot's settings, the first AB-650 gap, read from six Microsoft pages, at 5 of 5. Fifty-seventh wave conducted: agents in Microsoft 365, the agent registry, Entra Agent ID and Conditional Access for agents, at 5 of 5. Fifty-eighth wave conducted: running Copilot, its credits, spending policies, usage reports and release timing, and Microsoft 365 E7 in the licensing table, at 6 of 6. Fifty-ninth wave conducted: Copilot's data readiness and Purview for AI, as cards in the two topics that own them, at 5 of 5. Sixtieth wave conducted: AB-650's last three gaps, Microsoft 365 Backup, Copilot in Teams meetings and network connectivity, as cards, at 3 of 3, and every gap the guide showed now answered. Sixty-first wave conducted: an AZ-802 path read from Microsoft's study guide, the exam that replaced AZ-800 and AZ-801, with the infra header tag moved to it and its gaps listed. Sixty-second wave conducted: read-only domain controllers and domain controllers in Azure, AZ-802's first gap, at 4 of 4, and a stamping tool taught where a topic ends. Sixty-third wave conducted: Azure Files and Azure File Sync, AZ-802's second gap, as a card in File Services, at 3 of 3. Sixty-fourth wave conducted: Hyper-V's own features, AZ-802's third gap, as a card in the Hyper-V topic, at 4 of 4. Sixty-fifth wave conducted: Windows Server storage, AZ-802's fourth gap, as two cards, at 3 of 3 | ✅ **shipped** — see its §9 to §254 in `plan-archive.md` and §255 to §280 here |
 | **Error codes and packaging** | Three items from the owner, added as written: an error-code lookup in the header's row of buttons, the Intune and MECM codes compared, and MSI, .intunewin and EXE explained. Each checked against the site first, with the owner's guide to MSI against EXE in MECM kept beside them as written | ✅ **shipped** — see its §5, §6 for a code the owner found missing, and §7 for the fourteen the pages named without a row |
 | Domain shape | The connectivity graph: hubs, broadcasters, islands. Both navigation layers complete — 0 hand-written orphans, 0 hand-written topics off a path, and **both halves now derived**: the second was prose for weeks while three topics were off one | 📘 reference |
 | Session records | The recent ones. The rest are in `plan-archive.md`, oldest first — **the counts are the *Session records* row of the measured-state table**, and were a second copy here that had been wrong by five since the split | 📘 living |
@@ -73,7 +73,7 @@ the row needs was already running. Three are left, and all three want a stopwatc
 | Gates | **50**, and the same 50 in `make all` and in CI | `check_gates.py` |
 | Gate results | check · smoke **169** · search **59** · resilience **64** · axe 33/33 · mobile 16/16 · visual 2/2 · backup 3/3. The error-code lookup added one check to each of smoke, mobile and axe's two themes, the expand switch one to smoke, and the owner's 0x80070001 one more to smoke, and the codes the topics name one more. Visual is 0/2 in the container that ran the last session, and that is not a regression: its Playwright is 1.63.0, whose Chromium 153 draws the chip labels about 10% wider than the 1.56.0 CI pins (Chromium 141), and CI matched the same baselines 2/2 on 2026-10-11. `visual_test.mjs` names both versions now, and refuses `--update` under any Playwright but the pinned one | `make all` |
 | Cards ending on a table with no verdict | **10**, all deliberate lookup tables in `military` — two of the original twelve turned out to have a judgement their table was carrying silently | `lint_content.py` |
-| Session records | **25** here, **594** in `plan-archive.md` | `check_plan_numbers.py` |
+| Session records | **26** here, **594** in `plan-archive.md` | `check_plan_numbers.py` |
 
 **`make all` is the contract — and it held a claim it could not keep.** *If it passes, CI
 passes* was written when `check_gates.py` was added, because the workflow had been red on
@@ -4040,6 +4040,146 @@ Task Scheduler, and kernel mode with interrupts and direct memory access; then S
 cards. Each wave that fills one takes it out of the map, or `--check` fails. HHS's Privacy Rule amendment stays a lead.
 Review waits for June 2027, and the order of the site's dates still waits on the owner.
 
+## 280. What shipped — the two-hundred-and-seventy-fifth wave, unicast, broadcast, multicast and anycast
+
+Recorded below as *Session — the two-hundred-and-seventy-fifth wave, unicast, broadcast, multicast and anycast*. §279's
+knowledge map listed 23 holes, most basic first, and this wave fills the first of its five topics: *Unicast, Broadcast,
+Multicast & Anycast — Who Receives a Packet*, in `net`, placed after Ethernet Frames & MAC Addresses and before ARP, so
+a reader meets the four kinds of destination before the protocol that broadcasts. It fills two of the map's holes, the
+delivery types and IGMP with PIM, whose four title matches had all been Entra's Privileged Identity Management.
+
+**What it teaches, in six cards.**
+- **The destination address.** Unicast names one interface, broadcast every host on the local network, multicast a
+  group wherever its members are, and anycast several interfaces, of which routing delivers to the nearest. IPv6 keeps
+  three and has no broadcast, because multicast takes its place. A table sets the four side by side in IPv4 and IPv6,
+  and six addresses show the destination alone deciding. The verdict: only multicast asks who wants the packet, because
+  joining sets the card's address filter, as RFC 1112 asks, and for any single packet anycast is unicast.
+- **Broadcast.** The limited broadcast never leaves its network, a directed broadcast names a subnet, and RFC 1122 tells
+  hosts to prefer the limited form. A DHCP client broadcasts DHCPDISCOVER from 0.0.0.0, and a relay carries it across a
+  router with its own address in giaddr. A table adds 0.0.0.0, which is not a broadcast, and ff02::1. RFC 1812 had made
+  forwarding directed broadcasts a router's default. RFC 2644 reversed it in August 1999, because directed broadcasts on
+  the backbone appeared to be entirely attacks, Smurf among them, and RFC 4732 said in 2006 that Smurf was no longer a
+  serious problem. Three tcpdump filters pick out broadcast, multicast and DHCP, and the verdict says a router marks the
+  edge of a broadcast domain.
+- **Multicast addresses.** 224.0.0.0/4 names host groups that anyone may send to, delivered best effort. The Local
+  Network Control Block never leaves its link whatever the TTL, the Internetwork Control Block may, 232.0.0.0/8 is for
+  source-specific multicast and 239.0.0.0/8 is scoped to one organization. A table gives ten groups an ordinary network
+  carries, each with its IPv6 form from IANA's registry. IPv6 writes the scope into every multicast address, and the
+  solicited-node group keeps neighbor discovery's question to the few nodes whose addresses end alike. The verdict:
+  RFC 1112 defaults a multicast datagram to a TTL of 1, Linux gives each socket a multicast TTL of 1, and a socket made
+  in this container read back 1.
+- **Joining.** IGMP runs only between hosts and routers on one link, as protocol 2 with a TTL of 1 and the Router Alert
+  option. The querier asks every 125 seconds and drops a group after the Group Membership Interval. RFC 9776, which
+  replaced RFC 3376 in March 2025, counts two query response intervals in it where RFC 3376 counted one, so the default
+  is 270 seconds where it was 260. A table gives IGMP's three versions and MLDv2. IGMPv3 makes a join and a leave one
+  operation, and snooping switches, as RFC 4541 describes them, send each group only where members and routers are,
+  with two cases flooded. Python joins 239.1.2.3, `/proc/net/dev_mcast` shows the card accepting 01005e010203, and
+  `netsh` lists the groups Windows has joined. The verdict: multicast that stops after a few minutes is usually a
+  snooping switch with no querier.
+- **Routing.** PIM Sparse Mode, RFC 7761, reads the unicast routing table in reverse and accepts a packet only on the
+  interface toward the source or the rendezvous point. A table and a message sequence give RFC 7761's three phases: the
+  shared tree, Register-Stop, and the shortest path with its (S,G,rpt) Prune. Source-specific multicast needs no
+  rendezvous point, and RFC 4607's channels mean no one coordinates group addresses. The verdict: Google Cloud's VPC
+  networks don't support broadcast or multicast, Azure virtual networks block both, and in AWS, multicast between the
+  subnets of attached VPCs needs a Transit Gateway acting as the multicast router.
+- **Anycast.** RFC 4786's definition, an address announced from several locations through an interior gateway protocol
+  or BGP, and IPv6's Subnet-Router anycast address. The DNS root has 13 names and 12 operators, and on January 1, 2027,
+  root-servers.org counted 2,060 instances. A table says where anycast fits and where it strains: one-packet DNS, TCP
+  across the Internet, equal-cost paths, per-packet load balancing and a node whose service fails. `dig +nsid` asks an
+  instance to name itself, with RFC 5001's option. The verdict: the network chooses the server and can change its mind,
+  which is why RFC 4786 suggests handing a long transaction to unicast after an anycast first step.
+
+**A cell corrected.** *IPv6 — The Internet's Upgrade* compares IPv6's address types with IPv4's, and its anycast row
+said IPv4 had no direct equivalent. IPv4 anycast is the practice the DNS root runs on, so the cell now says it is the
+same practice with no reserved range, and an anchor after the table cites RFC 4786 and RFC 4291. The topic's review date
+moved from July 2026 to January 2027.
+
+**Sources.** Twenty-six anchors, 25 in the topic and 1 in the IPv6 topic, cite 32 documents from eight sites, and two
+anchors add runs in this container:
+- **rfc-editor.org:** twenty RFCs. 919, *Broadcasting Internet Datagrams*, October 1984; 1112, *Host Extensions for IP
+  Multicasting*, August 1989; 1122, the host requirements, October 1989; 2131, DHCP, March 1997; 2236, IGMPv2, November
+  1997; 2365, *Administratively Scoped IP Multicast*, July 1998; 2644, *Changing the Default for Directed Broadcasts in
+  Routers*, August 1999; 4291, *IP Version 6 Addressing Architecture*, February 2006; 4541, on IGMP and MLD snooping
+  switches, May 2006; 4607, *Source-Specific Multicast for IP*, August 2006; 4732, on denial of service, November 2006;
+  4786, *Operation of Anycast Services*, December 2006; 4861, IPv6 neighbor discovery, September 2007; 5001, *DNS Name
+  Server Identifier (NSID) Option*, August 2007; 5771, *IANA Guidelines for IPv4 Multicast Address Assignments*, March
+  2010; 6762, *Multicast DNS*, February 2013; 7346, *IPv6 Multicast Address Scopes*, August 2014; 7761, PIM Sparse Mode,
+  March 2016; and 9776 and 9777, IGMPv3 and MLDv2, both March 2025.
+- **iana.org:** the IPv4 and IPv6 multicast address registries and the Root Servers page.
+- **man7.org:** `pcap-filter(7)`, `IP_MULTICAST_TTL(2const)` and `IP_ADD_MEMBERSHIP(2const)`, Linux man-pages 6.20.
+- **learn.microsoft.com:** *netsh interface*, updated October 31, 2025, and the Azure Virtual Network FAQ, updated July
+  8, 2026.
+- **docs.cloud.google.com, docs.aws.amazon.com, root-servers.org and bind9.readthedocs.io:** Google Cloud's *VPC
+  networks*, last updated December 10, 2026; AWS's *Multicast in AWS Transit Gateway*; root-servers.org's count, read
+  January 1, 2027; and BIND 9's `dig` manual, for `+nsid`.
+
+**Links and the path.** The topic links to eleven neighbors in `related.json`: Ethernet Frames & MAC Addresses, ARP,
+Switching & VLANs, IPv6, DHCP Administration, Routing Protocols, BGP, DNS, DoS / DDoS & Network Attack Types, GCP Load
+Balancing & DNS and AWS Shield & Global Accelerator, and all eleven link back. Two of them began as cross-references in
+the text, DHCP Administration and AWS Shield & Global Accelerator, and the census showed their titles bringing the topic
+into answers about failover and about DDoS protection, so the text now describes them and the related links point to
+them. The *Network Foundations* path places the topic after Switching & VLANs and before ARP, and it now has 27 steps.
+PIM had one meaning in `acronyms.json`, Privileged Identity Management. It now has Protocol Independent Multicast too,
+decided by domain: `net` renders the routing protocol, and `cloud`, `m365` and `sec`, where every use was read and
+each is Entra's PIM or a PIM/PAM product, render Privileged Identity Management.
+
+**Left out, each read and not needed by a reader question.**
+- **RFC 7761's Assert messages.** Where several PIM routers share a LAN, more than one may forward the same packet, and
+  PIM detects the duplication and elects one forwarder with Asserts, §4.6. It changes which router forwards, not who
+  receives.
+- **RFC 5771's GLOP and AD-HOC blocks.** GLOP maps a 16-bit autonomous system number X.Y to 233.X.Y.0/24, and IANA
+  assigns the AD-HOC blocks. The topic's table lists the groups an ordinary network carries.
+- **RFC 9776's other timers.** Its §8 lists thirteen timers and counters. The topic uses four, the Group Membership
+  Interval and the three values it is made from, because that interval explains a stream that stops.
+- **`ip maddress`.** Its `show` lists an interface's multicast addresses and its `add` attaches a static link-layer
+  address, which, its page notes, cannot join a protocol group. `/proc/net/dev_mcast` showed the card's list in the run.
+- **Three RFCs fetched and not cited.** RFC 2644 states the RFC 1812 default it replaced, and RFC 9776 and RFC 9777
+  replaced RFC 3376 and RFC 3810.
+
+**What the edit was.** The page is 12,935,025 bytes, 53,966 more than before. The twenty-six anchors ship in the build
+and take 25,422 of them. The page has 3,842,191 bytes left, about 514 topics at the current average.
+
+**What the census caught.** Sixteen queries went into the census before the card was written, each wanting a topic that
+did not exist yet. Probed before the splice, they stood at 0 of 16: three found nothing and thirteen found other cards.
+The screen flagged eleven census rows with every word in the draft, each already recorded as wide, kept or answered, and
+four phrases were reworded before the splice. The sixteen, probed with the draft injected, stood at 15 of 16, and
+*solicited node multicast address* joined once the card wrote *solicited-node multicast address* whole. The probe of
+every query with the draft injected was not run before the splice, and it should have been. The first census on the
+built page read 2,640 of 2,662, 0 unexplained, and showed the topic in 49 rows besides its own, first in 19 of them:
+- *who signed off on this exception* through *assigned*, which holds *signed*, and *exceptions*;
+- *leaving a job well* and *how long should i stay in a job* through *multicast does that job*, *leaving*, *as well as*,
+  *stay flooded* and *as long as*;
+- *administrative distance* through *administratively scoped* and the routing protocols' *measure of distance*;
+- *should i block icmp*, where the topic came ahead of the ICMP topic, and *echo request and echo reply*, which went
+  from 1 card to 3, through the Smurf sentence's ICMP echo requests and echo replies;
+- *clean source principle* through *start cleanly* and *in principle*, and *time travel query* through *traffic may
+  travel*, *time out* and *General Query*;
+- *replace a file server with azure files* through *a file copy*, *replaced* and *Azure virtual networks*;
+- *agent id filter* and *share agent with a group* through DHCP's *relay agent*, and *what is an api gateway* through
+  *registered through the API* and a *virtual gateway address*;
+- *ddos network protection vs ip protection* and *write accelerator site recovery* through the cross-reference to AWS
+  Shield & Global Accelerator.
+
+The first pass reworded 33 phrases and took that cross-reference out, and the second run showed 27 rows. Six were new,
+brought by the rewording itself: *PowerShell* in the netsh comment brought two PowerShell questions, *global load
+balancer* two load-balancer questions, *hashes* brought *what is a hash*, and the spelled-out *Internet Architecture
+Board* brought *the change board blocks everything*. The second pass reworded those and the Smurf sentence, which now
+describes a request every host will answer without naming ICMP, echo or reply, and the DoS topic it names keeps the
+detail. The third run showed 18. The third pass replaced the cross-reference to DHCP Administration, whose title's
+*Failover* brought *failover response codes*, with a pointer to See also, and took *Windows* out of the netsh comment,
+where the second pass had put it in place of *PowerShell*: with *Bootstrap*, whose first five letters spell *boots*, it
+brought *windows won't boot*. The fourth run showed 16, each through words the topic uses for its own subject, and each
+is named in the *Reader questions answered* row. Every run read 2,640 of 2,662, 0 unexplained.
+
+**The queue.** The knowledge map now counts 21 holes, and §279's order stands:
+- **Four topics.** Digital signatures, what signing and verifying do, in `sec`, next. Then the Windows registry, Windows
+  services with Task Scheduler, and kernel mode and user mode with system calls, hardware interrupts and direct memory
+  access.
+- **Two more, and twelve cards.** SSD internals and profiling, and the twelve cards §279 names.
+
+HHS's Privacy Rule amendment stays a lead. Review waits for June 2027, and the order of the site's dates still waits on
+the owner.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -5368,4 +5508,52 @@ and passed. The *Content ideas* row of the contents table points to §255 to §2
 2 commits · 0 topics changed · tools/knowledge_map.py: 2 layers, 360 concepts · 2 gates added to make check and CI, 48 → 50
 knowledge map: 282 named by titles · 55 taught under other titles · 23 holes · 0 problems · the first run flagged 55 of the second layer's 179
 make check passed with the map in it · no page changed, so no build, census or browser suite ran
+```
+
+## Session — the two-hundred-and-seventy-fifth wave, unicast, broadcast, multicast and anycast
+
+§279's first hole: unicast, broadcast, multicast and anycast, with IGMP and PIM, now a topic in `net`. *Content ideas*
+§280 is the table.
+
+### Read first
+
+- **RFC 1112, RFC 919 and RFC 1122**, for host groups, the two broadcast forms, the multicast TTL default of 1 and how
+  a group maps to an Ethernet address.
+- **RFC 2644 and RFC 4732**, for the directed-broadcast default RFC 2644 reversed and what RFC 4732 said of Smurf.
+- **RFC 9776, RFC 2236, RFC 9777 and RFC 4541**, for IGMP's versions, the querier and its timers, MLDv2 and snooping
+  switches. RFC 9776 replaced RFC 3376 in March 2025, and its Group Membership Interval counts two query response
+  intervals where RFC 3376 counted one, so the default is 270 seconds.
+- **RFC 7761 and RFC 4607**, for PIM Sparse Mode's reverse-path check, its three phases and source-specific channels.
+- **RFC 4786, RFC 4291, RFC 5001, root-servers.org and IANA's Root Servers page**, for anycast, the Subnet-Router anycast
+  address, the NSID option and the root's 13 names and 2,060 instances.
+- **IANA's two multicast registries, RFC 5771, RFC 2365, RFC 6762 and RFC 7346**, for the address blocks, the scopes and
+  the groups in the table.
+- **Three man7.org pages, Learn's *netsh interface*, and Google Cloud's, Azure's and AWS's pages**, for the commands, the
+  socket options, and whether each cloud carries multicast. Two runs in this container read a socket's multicast TTL
+  and the card's multicast list.
+
+### What the gates found
+
+The browser suites were green on the first run: 169 smoke checks, 59 search checks, 33 of 33 accessibility scans, 64 of
+64 resilience checks, 16 of 16 mobile checks and 3 of 3 backup checks. The probe check found the row's six numbers in
+its headline on the first run, because the plan's rows moved before the gates. `make check` stopped twice. The first
+stop was the share image, which still said 1,728 topics, and `make og` redrew it. The second was `lint_content.py`: PIM,
+given a second meaning, rendered in `cloud`, `m365` and `sec` with no decision by domain. Every use there was read, each
+was Privileged Identity Management, and the entry now names it in all three. That adds 27 bytes to the page, the three
+decisions in its acronym table, and the build, `make check` and the probe check ran again on it and passed.
+`check_plan_numbers.py` found the seven rows a new topic moves: topics, mean card length, the depth tail's median, the
+learning paths, related links, page headroom and dated claims, with README's topic and element counts. `orphan_report.py
+--islands` gave the mainland, 1,653 topics, and each number was set to the tool's value. `suggest_related.py --check`
+found no one-way links, because all eleven of the topic's links were written both ways, and `related.json`'s new key
+went at the end. The build's acronym pass expanded the topic's acronyms at their first use, and each expansion was read
+in place. IAB has no entry, so the sentence now says *RFC 4732 said in 2006*. LLMNR went unexpanded, because the pass
+skips an acronym whose expansion's words are nearby, so the table spells it out. The knowledge map's `--check` reads 21
+holes, and both of this topic's holes came out of the map in the same commit. With the record in, `make check` stopped
+once more, on the *Session records* row, which still said 25, and passed in full once the row said 26. The *Content
+ideas* row of the contents table points to §255 to §280 here now. plan.md is 5,559 lines.
+
+```
+2 commits · 1 topic of 6 cards in net · 1 cell corrected in IPv6 · 26 anchors citing 32 documents from 8 sites · 11 related links out, 11 back · 1 path step · PIM given its second meaning
+census 2,640 of 2,662, 0 unexplained · 16 new queries 0 → 16 · 4 runs on the built page · 49 rows changed on the first, 16 on the last, each through the topic's own subject · page: 12,935,025 bytes, +53,966, 3,842,191 left, ~514 topics
+browser suites green on the first run · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3 · check: share image redrawn, PIM decided in 3 domains · probe-check green on the first run and again on the final page
 ```
