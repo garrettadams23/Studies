@@ -4639,6 +4639,181 @@ comment, which the search doesn't read, and the probe check ran on the final pag
 HHS's Privacy Rule amendment stays a lead. Review waits for June 2027, and the order of the site's dates still waits on
 the owner.
 
+## 284. What shipped — the two-hundred-and-seventy-ninth wave, kernel mode and user mode
+
+Recorded below as *Session — the two-hundred-and-seventy-ninth wave, kernel mode and user mode*. §279's knowledge map
+listed three holes that one topic could fill: the first layer's *Interrupts and I/O* and *Kernel and user space; system
+calls*, and the second layer's *Direct memory access*. This wave writes that topic: *Kernel Mode & User Mode — System
+Calls, Interrupts & DMA*, in `cs`, placed first in the operating system theory cluster, before Processes, Threads &
+Scheduling, so the line between the two modes comes before the scheduler that switches across it. The site already named
+`strace`, the TLB, page table isolation and Thunderbolt's DMA risk in other topics, but no card said *kernel mode* or
+IRQL_NOT_LESS_OR_EQUAL, and none explained what a system call does, how an interrupt is handled or what a device does
+when it writes memory by itself.
+
+**What it teaches, in seven cards.**
+- **What kernel mode is.** A processor running Windows switches between user mode and kernel mode by the code it runs.
+  Applications run in user mode, each in a process with its own virtual address space and handle table, so a crash ends
+  only that process. The core of the operating system and most drivers run in kernel mode, which shares one address
+  space, so a kernel-mode driver that writes to the wrong address can damage the system and one that crashes takes the
+  system down. Windows calls the shared half system space and the Linux kernel's documentation kernel space. A 64-bit
+  process on 64-bit Windows has 128 terabytes of user space, and 32-bit Windows splits its 4 gigabytes 2 and 2, a split
+  BCDEdit's increaseuserva setting can move to 3 and 1. Elevation doesn't cross the line, because it changes the token
+  and not the mode, which is User Account Control's topic. A UMDF driver runs in user mode inside Wudfhost, with a
+  kernel-mode reflector carrying its requests, and file system, full display and print drivers can't be UMDF drivers. A
+  table sets the two sides against each other. The verdict: a kernel-mode driver is the most trusted code on the
+  machine. Malware authors now exploit flaws in signed drivers, and Windows answers with the vulnerable driver
+  blocklist, on by default since the Windows 11 2022 update and updated quarterly with no promise of completeness, and
+  memory integrity, which checks kernel-mode code inside a hypervisor-built environment and never lets an executable
+  page be written.
+- **System calls.** A system call is the fundamental interface between an application and the kernel, in the Linux
+  manual's words. The C library's wrapper puts the arguments and the call's number in registers, traps into the kernel
+  and, when the call fails, stores the error number in errno and returns -1. The instruction is `syscall` on x86-64,
+  `svc #0` on arm64, `ecall` on RISC-V and `int $0x80` on 32-bit x86, and a table gives each one's registers. Windows
+  counts the trips in Performance Monitor's System Calls/sec. Each trip costs something: the manual says some calls are
+  made often enough to dominate a program's performance, the vDSO answers questions such as the time without crossing,
+  and page table isolation, since Meltdown, switches page tables at every entry and exit at around a hundred cycles
+  each. A code block runs `strace` and `strace -c`. The verdict: count the crossings before blaming the kernel, and
+  never time a program under `strace`, which slows it.
+- **Hardware interrupts.** A device interrupts whatever thread is running, in an arbitrary process, so interrupt code
+  can't assume whose memory it is in. A driver registers an interrupt service routine, which does the urgent half and,
+  on Windows, queues a deferred procedure call for the rest. Linux makes the same split with threaded handlers, whose
+  first half checks that its device raised the interrupt and returns IRQ_WAKE_THREAD, and the kernel's documentation
+  says the split is what makes shared lines workable. NAPI keeps a network card's interrupts masked while a poll
+  collects its packets. `/proc/interrupts` counts every interrupt by CPU and device, with the system's own, NMI, LOC,
+  TLB, RES and CAL, beside them. A table follows one interrupt through both halves on each system. The verdict: the
+  first half runs on borrowed time, so it has to be short, and when a slow machine has no busy program, count
+  interrupts.
+- **Interrupt request levels.** Windows ranks the code on each processor by IRQL, from PASSIVE_LEVEL through APC_LEVEL
+  and DISPATCH_LEVEL to a device's DIRQL, and code masks interrupts at its level and below. Two rules follow: above
+  APC_LEVEL no paged memory, and at DISPATCH_LEVEL or above no waiting, which are one rule seen twice, because paged
+  memory may be on disk and fetching it means waiting. Stop code 0xA, IRQL_NOT_LESS_OR_EQUAL, is Windows or a driver
+  touching paged memory at an invalid address at a raised IRQL, and a first parameter below 0x1000 points to a NULL
+  pointer. 0xD1, DRIVER_IRQL_NOT_LESS_OR_EQUAL, is the same mistake pinned on a driver, whose name is printed on the
+  blue screen when Windows can tell. A table gives each stop code and where Microsoft's pages say to look, with Driver
+  Verifier for the case where nothing is named. The verdict: the stop code names the mistake, and the blue screen and
+  the System log name the culprit. Start with what was installed last.
+- **MSI-X and IRQ affinity.** Since PCI 2.2 a device can signal by writing a value to a memory address, and PCI 3.0's
+  MSI-X gives one device up to 2,048 messages, each with its own address and mask. Windows uses MSI-X when a device
+  supports both. The Linux kernel's guide gives three reasons it matters: pin-based interrupts are often shared, a
+  message can't overtake the data written before it, and one device can have many. With receive-side scaling each
+  receive queue gets its own interrupt and CPU. `/proc/irq/N/smp_affinity` takes a bitmask and `smp_affinity_list` a
+  list, the kernel refuses a setting with no CPU, and irqbalance may move things back. A table sets a pin against a
+  message, and a code block reads `/proc/interrupts` and sets the kernel's own IRQ 44 example. The verdict: read
+  `/proc/interrupts` before buying processors, because one CPU doing all of a busy card's counting is a spreading
+  problem.
+- **Direct memory access.** A capable device reads and writes system memory without the processor. It can't use the
+  kernel's virtual addresses, so it uses bus addresses, which an IOMMU often translates, and a Linux driver gets one
+  from `dma_map_single()` for as long as the transfer needs it. Windows frames the same machinery as adapter objects,
+  for system DMA and for bus-master devices. The IOMMU is also the guard: a device whose driver supports DMA remapping
+  reaches only the memory mapped for it, a stray write raises an interrupt and a log line the card quotes, and the
+  firmware describes the IOMMU in DMAR on Intel and IVRS on AMD. Windows 11's Kernel DMA Protection puts that guard in
+  front of Thunderbolt, USB4 and CFexpress, which carry PCIe outside the machine: an external device whose driver can't
+  remap is held until an authorized user signs in or unlocks the screen. It doesn't cover FireWire, PCMCIA, CardBus or
+  ExpressCard, nor the boot before Windows loads. A table checks it on one PC, in Windows Security, msinfo32, Device
+  Manager's DMA Remapping Policy and the enumeration policy. The verdict: on a laptop with Thunderbolt or USB4, check
+  that the IOMMU is on. An ordinary USB device isn't the risk, because USB devices that aren't PCI devices don't do DMA.
+- **Watching the split.** `top` splits processor time into us, sy, ni, id, wa, hi, si and st, and `vmstat` adds
+  interrupts and context switches per second. Performance Monitor names the same split % User Time, % Privileged Time, %
+  Interrupt Time and % DPC Time, with four rates beside them. Microsoft's troubleshooting page sets the thresholds:
+  processor use continuously above 85% is a bottleneck, % DPC Time above 15% with the processor above 85% deserves
+  investigation if it stays, and % Interrupt Time above 30% is high and above 50% very high. One table puts each tool's
+  words side by side, and another says where each high number points. The verdict: ask which side of the line the time
+  went to before asking which program used it. User time, system time, interrupt and DPC time and steal time are four
+  different investigations.
+
+**Two acronym decisions.** `acronyms.json` gave PCI two meanings, Payment Card Industry and Peripheral Component
+Interconnect, with `byDomain` choices for `cloud`, `grc`, `hw`, `infra` and `linux` and none for `cs`, where PCI had not
+appeared. The topic writes *PCI 2.2* and *PCI 3.0*, and `lint_content.py` fails an acronym with two meanings that
+renders in a domain with no decision, so `cs` now chooses Peripheral Component Interconnect. MDM was the same case,
+found by `make check` rather than ahead of it: it means Master Data Management in `data`, and the Kernel DMA Protection
+table's *DmaGuard MDM policies* put it in `cs` for the first time, so `cs` now chooses Mobile Device Management, the
+expansion the build had already rendered. The build expanded both at their first use in the topic, and each expansion
+was read in place. No acronym entry was added. MSI means Microsoft Installer on this site, so the topic writes
+*message-signaled interrupt* and *MSI-X*, which the annotator's guard leaves alone, and never a bare MSI. LOC and CAL,
+which mean Lines of Code and Client Access License here, stay in `<code>` as the names `/proc/interrupts` prints.
+
+**Sources.** Thirty-seven anchors cite 33 documents from three sites:
+- **learn.microsoft.com:** 15 pages. *User Mode and Kernel Mode*, October 29, 2025; *Virtual Address Spaces*, June 28,
+  2024; *Overview of UMDF*, December 15, 2021; *Microsoft recommended driver block rules*, May 4, 2026; *Memory
+  integrity enablement*, October 28, 2025; *Introduction to Interrupt Service Routines*, May 12, 2025; *Introduction to
+  DPC Objects*, May 1, 2025; *Managing Hardware Priorities* and *Introduction to Message-Signaled Interrupts*, February
+  21, 2025; *Bug Check 0xA IRQL_NOT_LESS_OR_EQUAL*, December 20, 2022; *Bug Check 0xD1 DRIVER_IRQL_NOT_LESS_OR_EQUAL*,
+  March 18, 2022; *Kernel direct memory access (DMA) protection*, November 17, 2026; *Introduction to Adapter Objects*,
+  November 7, 2025; *Troubleshoot issues using Performance Monitor*, February 12, 2026; and SQL Server's *Monitor CPU
+  Usage*, June 23, 2026.
+- **man7.org:** 8 pages. From Linux man-pages 6.20, *intro(2)*, *syscalls(2)* and *proc_interrupts(5)*, February 8,
+  2026; *syscall(2)*, February 2, 2026; and *vdso(7)*, December 25, 2025. *strace(1)*, strace 7.3, November 2, 2026;
+  *vmstat(8)*, procps-ng, July 19, 2024; and *top(1)*, procps-ng, September 1, 2026.
+- **docs.kernel.org:** 10 pages from The Linux Kernel 7.4.0. *Entry/exit handling for exceptions, interrupts, syscalls
+  and KVM*, *Kernel Entries*, *Page Table Isolation (PTI)*, *Linux generic IRQ handling*, *NAPI*, *The MSI Driver Guide
+  HOWTO*, *Scaling in the Linux Networking Stack*, *SMP IRQ affinity*, *Dynamic DMA mapping Guide* and *x86 IOMMU
+  Support*.
+
+**Links and the path.** The topic links to twelve neighbors in `related.json`: Processes, Threads & Scheduling, Virtual
+Memory, Speculative Execution & Its Security Cost, strace & ltrace, Performance Debugging — When You Need to Go Deeper,
+Docks, USB-C & Thunderbolt, The Hardware Attack Surface, Linux Device Management, eBPF — Programmable Kernel
+Observability & Security, Virtualization Fundamentals, Instruction Sets and User Account Control. All twelve link back.
+The *CS for Working Engineers* path places it after Divide & Conquer, Greedy, Dynamic Programming and before Processes,
+Threads & Scheduling, as step 8 of 19, so the modes come before the context switch between them. The text
+cross-references eight of the neighbors, and Windows Event Logs for reading the System log.
+
+**Left out, each read and not needed by a reader question.**
+- **Privilege rings and exception levels.** No page read for this wave gives x86's rings 0 to 3 or Arm's exception
+  levels. amd.com is blocked from here and developer.arm.com serves only a script shell, so the topic speaks of two
+  modes and numbers no ring.
+- **Windows' own system-call path.** No Learn page read for this wave describes how a Windows call crosses into the
+  kernel, so the topic names only the System Calls/sec counter and gives the instruction for Linux alone.
+
+**What the edit was.** The page is 13,166,544 bytes, 59,219 more than before. The 37 anchors ship in the build and take
+27,280 of them. The page has 3,610,672 bytes left, about 475 topics at the current average.
+
+**What the census caught.** Sixteen queries went into the census before the card was written, each wanting a topic that
+did not exist yet. Probed before the splice, they stood at 0 of 16: eight found nothing, and eight found other cards,
+among them *what is a system call* at 165 cards. The screen found the draft holding every word of several queries at the
+edge, and seven phrases were reworded. *as long as* and three uses of *already* went, which would have put *how long to
+keep logs* and *port already in use*, both at 60, over the limit. *attackers now exploit* became *malware authors now
+exploit* and *one alert saying the CPU is high* became *a single high-CPU warning*, which kept the topic out of *is the
+attacker still in* and *which of these two alerts do i work first*, both recorded as wide. *which belongs to* became
+*inside*, because the plural *longs* matches inside *belongs* and still pulled in *how long to keep logs*. The screen
+then listed 8: the new row *what is a system call*, *i cannot install software*, recorded as wide since the twentieth
+wave, and six that stay at 60 or under with the topic added.
+
+The probe with the draft injected ran twice. The first answered all 16 and moved six older rows without changing a
+verdict. Three widened, because a word the topic added made it common enough that the search dropped a word it had kept:
+*blast radius incident graph* went from 11 cards to 56 through *graphics*, *fslogix antivirus exclusions* from 2 to 5
+through *antivirus* and *is copilot in a teams meeting private* from 3 to 10 through *private*. Three narrowed the other
+way: *fence agent managed identity* and *linux fence agent role* from 10 cards to 4 through the IOMMU's *fence*, and
+*uac shield icon* from 2 to 1. Eight rewordings followed: *graphics cards* became *other quick devices*, *antivirus
+product* became *security program*, the three uses of *private* went, and the IOMMU's *fence* became *guard* twice and
+left the card's title, which now ends *the IOMMU That Checks Where They Write*. Three more changed before the splice:
+*dear* and *dearer* became *costly* and *costlier*, and *waste the processor* became *tie the processor up*. The second
+probe moved only *uac shield icon*.
+
+That one stays. *uac shield icon* went from 2 cards to 1 with its wanted card, User Account Control, still the one
+result. The search adds *user account control* to a query holding *uac*, and the topic's cross-reference to User Account
+Control gives *uac* one more card, enough that the search no longer drops *icon*, the commonest of the three words, and
+needs all three.
+
+The first census on the built page read 2,704 of 2,726, 0 unexplained, and found the topic in 45 older rows. It came
+first in two. *blue screen* is a fair match, because the topic says where the blue screen names a driver. *msix app
+attach* is not: *MSI-X* folds to *msix*, *app* is in Smart App Control, and *attach* was in *a newly attached device*
+and in SATA's expansion, *Serial Advanced Technology Attachment*. Two wordings followed Learn's own: *a newly attached
+device* became *an external device*, as Learn writes *external peripherals*, and *AHCI and SATA controllers* became
+*AHCI storage controllers*, from Learn's *Storage AHCI/SATA Controllers*. The second run read the same 2,704 of 2,726
+and the same 45 rows, first in the same two, with no other row moved. The search relaxes *msix app attach* to *msix*
+alone whenever that returns ten cards or fewer, and *MSI-X* folds to *msix*, so the package format and the interrupt
+share a spelling the topic can't give up. The two wordings stayed, because they follow Learn more closely. A third run,
+on the page with MDM's decision, read the same, row for row. The 45 are named in the *Reader questions answered* row.
+
+**The queue.** The knowledge map now counts 14 holes, the first layer none. §279's order stands, after one small fix:
+- **One acronym.** IOMMU has no entry in `acronyms.json`, so neither this topic nor the dock topic in `hw` spells it
+  out. It goes in first, with its own census, since its expansion adds words to both topics and to the acronym page.
+- **One topic.** SSD internals, NAND, wear leveling and TRIM, in `hw`, next.
+- **One more, and twelve cards.** Profiling, in `script`, and the twelve cards §279 names.
+
+HHS's Privacy Rule amendment stays a lead. Review waits for June 2027, and the order of the site's dates still waits on
+the owner.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -6167,4 +6342,57 @@ on the final page, and the probe check passed on its first run. The *Content ide
 2 commits · 1 topic of 7 cards in endpoint · SCM's second meaning, chosen for endpoint · 30 anchors citing 54 documents from 2 sites · 12 related links out, 12 back · 1 path step
 census 2,688 of 2,710, 0 unexplained · 16 new queries 0 → 16 · 2 probes with the draft injected · 4 runs on the built page · 58 rows gaining the topic on the first, first in none · 33 on the last, first in none · page: 13,107,325 bytes, +67,842, 3,669,891 left, ~485 topics
 browser suites green on the first run · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3 · check: stopped once, for the seven rows and README's counts · probe-check green on the first run
+```
+
+## Session — the two-hundred-and-seventy-ninth wave, kernel mode and user mode
+
+Three of §279's holes, kernel and user space with system calls, interrupts and I/O, and direct memory access, now one
+topic in `cs`. *Content ideas* §284 is the table.
+
+### Read first
+
+- **Learn's pages on the two modes**, *User Mode and Kernel Mode*, *Virtual Address Spaces* and *Overview of UMDF*, for
+  what runs on each side, the address spaces and where a user-mode driver lives.
+- **The Linux manual's system-call pages**, *intro(2)*, *syscalls(2)*, *syscall(2)* and *vdso(7)*, with the kernel's
+  *Entry/exit handling for exceptions, interrupts, syscalls and KVM*, *Kernel Entries* and *Page Table Isolation (PTI)*,
+  for what a call is, the instruction and registers on each processor and what the crossing costs.
+- **Interrupt handling on both systems**, Learn's *Introduction to Interrupt Service Routines*, *Introduction to DPC
+  Objects* and *Managing Hardware Priorities*, and the kernel's *Linux generic IRQ handling* and *NAPI*, with
+  *proc_interrupts(5)*, for the two halves, the IRQL ladder and the counts Linux keeps.
+- **The two stop codes**, *Bug Check 0xA IRQL_NOT_LESS_OR_EQUAL* and *Bug Check 0xD1 DRIVER_IRQL_NOT_LESS_OR_EQUAL*, for
+  what each means, the NULL-pointer parameter and where Microsoft says to look.
+- **Message-signaled interrupts and affinity**, Learn's *Introduction to Message-Signaled Interrupts* and the kernel's
+  *The MSI Driver Guide HOWTO*, *Scaling in the Linux Networking Stack* and *SMP IRQ affinity*, for MSI-X's limits, the
+  three reasons it matters and the affinity files.
+- **DMA and the IOMMU**, the kernel's *Dynamic DMA mapping Guide* and *x86 IOMMU Support*, and Learn's *Introduction to
+  Adapter Objects* and *Kernel direct memory access (DMA) protection*, for the three kinds of address, the guard and the
+  checks on one PC.
+- **The driver defenses**, *Microsoft recommended driver block rules* and *Memory integrity enablement*, for card 1's
+  verdict.
+- **The tools that show the split**, *top(1)*, *vmstat(8)* and *strace(1)*, with Learn's *Troubleshoot issues using
+  Performance Monitor* and SQL Server's *Monitor CPU Usage*, for the last card's columns, counters and thresholds.
+
+### What the gates found
+
+The browser suites were green on the first run and again on the final page: 169 smoke checks, 59 search checks, 33 of 33
+accessibility scans, 64 of 64 resilience checks, 16 of 16 mobile checks and 3 of 3 backup checks. The seven rows a new
+topic moves, topics, mean card length, the depth tail, the learning paths, related links, page headroom and dated
+claims, were set to the tools' values before `make check` ran, and so were README's topic and element counts;
+`orphan_report.py --islands` gave the mainland, 1,657 topics. `make check` stopped twice. The first stop was
+`lint_content.py`: MDM, which means Master Data Management in `data`, rendered in `cs` with no decision, and `cs` now
+chooses Mobile Device Management. That changed no text on the page, only seven characters of the search's acronym data,
+and the suites, the census and the probe check ran again on that page with the same results. The second stop was
+README's element count, set before the census rewordings took SATA's expansion away: 179,617, not 179,618. It was set
+again, and `make check` passed. All twelve of the topic's links were written both ways, and `related.json`'s new key
+went at the end. The build's acronym pass expanded fourteen acronyms at their first use: DMA in the title, IRQ, CPU,
+TLB, BIOS, PCI, I/O, AMD, PCIe, UEFI, MDM, USB, AHCI and NVMe. Each expansion was read in place. ISR, DPC, IRQL and UMDF
+have no entries and are spelled out beside their first use. IOMMU has no entry and isn't, which the queue takes up. The
+knowledge map's `--check` reads 14 holes, and the three holes came out of the map in the same commit. The suites and the
+probe check ran on the final page, and the probe check passed both times. The *Content ideas* row of the contents table
+points to §255 to §284 here now. plan.md is 6,398 lines.
+
+```
+2 commits · 1 topic of 7 cards in cs · PCI's and MDM's meanings chosen for cs · 37 anchors citing 33 documents from 3 sites · 12 related links out, 12 back · 1 path step
+census 2,704 of 2,726, 0 unexplained · 16 new queries 0 → 16 · 2 probes with the draft injected · 3 runs on the built page · 45 rows gaining the topic on the first, first in 2 · 45 on the last, first in 2 · page: 13,166,544 bytes, +59,219, 3,610,672 left, ~475 topics
+browser suites green on both runs · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3 · check: stopped twice, for MDM's decision in cs and README's element count · probe-check green on both runs
 ```
