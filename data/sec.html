@@ -1690,7 +1690,7 @@ sudo certbot renew --dry-run</pre>
 </div>
 
 <!-- ── TOPIC: ENCRYPTION FUNDAMENTALS ────────────────────── -->
-<div class="topic" data-reviewed="2026-07">
+<div class="topic" data-reviewed="2027-01">
   <div class="topic-header">
     <span class="topic-icon">🔐</span>
     <span class="topic-name">Encryption Fundamentals — Symmetric vs Asymmetric</span>
@@ -1730,9 +1730,12 @@ sudo certbot renew --dry-run</pre>
     <div class="concept-card">
       <div class="concept-label">DIGITAL SIGNATURES</div>
       <div class="concept-title">Prove It Came From You and Wasn't Changed</div>
-      <div class="concept-desc"><strong>Signing</strong>: hash the document, encrypt the hash with your PRIVATE key → signature.<br>
-      <strong>Verifying</strong>: decrypt signature with sender's PUBLIC key → get hash. Hash the document yourself. If hashes match → not tampered, signed by private key holder.<br>
-      Used in: software distribution (code signing), email (S/MIME, PGP), TLS certificates, git commits, JWT <span class="acro-exp">(JSON Web Token)</span> tokens.</div>
+      <div class="concept-desc"><strong>Signing</strong>: hash the document, then compute a signature from the hash with your PRIVATE key.<br>
+      <strong>Verifying</strong>: anyone checks the signature against the document and your PUBLIC key, and the answer is yes or no. Yes → not tampered with, and signed by whoever holds the private key.<br>
+      The familiar "encrypt the hash with the private key" describes RSA alone, where signing and decryption share the same arithmetic. ECDSA <span class="acro-exp">(Elliptic Curve Digital Signature Algorithm)</span> and EdDSA encrypt nothing: the verifier checks an equation. The full picture is in <span class="xref">Digital Signatures — What Signing and Verifying Prove</span>.<br>
+      Used in: software distribution (code signing), email (S/MIME, PGP), TLS certificates, git commits, JWT <span class="acro-exp">(JSON Web Token)</span> tokens.
+      <!-- fact: FIPS 186-5, Digital Signature Standard, February 3, 2023: signature generation uses a private key and verification uses the corresponding public key; for RSA, ECDSA and HashEdDSA the message is condensed by an approved hash function first. RFC 8017, PKCS #1 v2.2, November 2016, section 5.2: RSASP1 and RSAVP1 are the same as RSADP and RSAEP except for the names of their input and output arguments, distinguished because they are intended for different purposes. OpenSSL 3.0 manual, openssl-pkeyutl: Ed25519 and Ed448 only support signing and verifying | source: nvlpubs.nist.gov, NIST.FIPS.186-5.pdf; rfc-editor.org, rfc8017.txt; docs.openssl.org, 3.0, openssl-pkeyutl, fetched and read | checked: 2027-01 -->
+      </div>
     </div>
   </div>
 </div>
@@ -2504,6 +2507,325 @@ sha256sum -c SHA256SUMS                      <span class="com"># Linux: check ev
           more. What turns integrity into trust is a signature checked against a key or certificate
           obtained some other way, which is the subject of
           <span class="xref">Code Signing &amp; the Key That Cannot Leak</span>.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── TOPIC: DIGITAL SIGNATURES ──────────────────────────────────── -->
+<div class="topic" data-reviewed="2027-01">
+  <div class="topic-header">
+    <span class="topic-icon">✍️</span>
+    <span class="topic-name">Digital Signatures — What Signing and Verifying Prove</span>
+    <span class="topic-badge">SEC • Foundation</span>
+    <span class="topic-chev">▶</span>
+  </div>
+  <div class="topic-body">
+    <div class="concept-card">
+      <div class="concept-label">Concept</div>
+      <div class="concept-title">A Private Key Signs, a Public Key Checks — and a Hash or a MAC Proves Less</div>
+      <div class="concept-desc">
+        A digital signature is a short value computed from a message and a private key, which anyone holding
+        the matching public key can check. NIST <span class="acro-exp">(National Institute of Standards and Technology)</span>'s Digital Signature Standard, FIPS <span class="acro-exp">(Federal Information Processing Standards)</span> 186-5, puts the whole
+        arrangement in a few sentences: signing uses a private key, verifying uses a public key that corresponds
+        to it but is not the same, anyone can verify, and only the holder of the private key can sign. A signature
+        that verifies tells the verifier three things. The message hasn't been altered since it was
+        signed. The signature was made with the private key that belongs to this public key. And because nobody
+        else holds that key, the recipient can show the signature to a third party as evidence of who signed it,
+        which the standard calls non-repudiation: the signer cannot easily deny it later.
+        <!-- fact: FIPS 186-5, Digital Signature Standard (DSS), published February 3, 2023, supersedes FIPS 186-4; Explanation: a digital signature is computed using a set of rules and parameters that allow the identity of the signatory and the integrity of the data to be verified; signature generation uses a private key to generate a digital signature; signature verification uses a public key that corresponds to but is not the same as the private key; anyone can verify the signature by employing the signatory's public key; only the user that possesses the private key can perform signature generation; Applications: the recipient of a signed message can use a digital signature as evidence in demonstrating to a third party that the signature was, in fact, generated by the claimed signatory, known as non-repudiation since the signatory cannot easily repudiate the signature at a later time; agencies are advised that digital signature key pairs shall not be used for other purposes | source: nvlpubs.nist.gov, NIST.FIPS.186-5.pdf, fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="concept-desc">
+        The two neighbors make the idea sharper. A hash has no key at all, so anyone can compute one, and a digest
+        says nothing about who made a file unless it reached you by a route nobody else could touch. A message
+        authentication code such as HMAC <span class="acro-exp">(Hash-based Message Authentication Code)</span> has a key, but it is one secret held by both ends: RFC <span class="acro-exp">(Request for Comments)</span> 2104 describes
+        MACs as used between two parties that share a secret key. Either party can compute a valid tag, so a tag
+        convinces the receiver, who knows they didn't make it, and no one else. A signature splits the key in two.
+        The half that makes signatures stays with one party, and the half that checks them can be published to
+        the world.
+        <!-- fact: RFC 2104, HMAC: Keyed-Hashing for Message Authentication, February 1997, Informational, section 1: mechanisms that provide such integrity check based on a secret key are usually called message authentication codes (MAC); typically, message authentication codes are used between two parties that share a secret key in order to validate information transmitted between these parties | source: rfc-editor.org, rfc2104.txt, fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th></th><th>Key</th><th>Who can make one</th><th>Who can check one</th><th>Convinces a third party?</th></tr></thead>
+          <tbody>
+            <tr><td>A hash, such as SHA-256</td><td>None</td><td>Anyone</td><td>Anyone</td><td>No: it says nothing about who made the data</td></tr>
+            <tr><td>A MAC, such as HMAC-SHA256</td><td>One secret, held by both ends</td><td>Either holder of the secret</td><td>Only a holder of the secret</td><td>No: either end could have made it</td></tr>
+            <tr><td>A signature, such as Ed25519</td><td>A pair: private to sign, public to verify</td><td>Only the private key's holder</td><td>Anyone with the public key</td><td>Yes: that is non-repudiation</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-cyan">Choose by who has to be convinced.</strong> When the same party makes the tag
+          and later checks it, as a server does with its own session cookie, a MAC is enough, and it is smaller and
+          faster. When the checker is somebody else, or thousands of somebodies, as with a software release, a
+          certificate or a token checked by other parties, only a signature works, because handing every checker the
+          MAC secret would hand every checker the power to forge. The hash's row is the subject of
+          <span class="xref">Hash Functions — What a Digest Promises, and What Breaks</span>.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Signing</div>
+      <div class="concept-title">Hash, Then Sign — How Signing Really Works, and Where “Encrypt With the Private Key” Comes From</div>
+      <div class="concept-desc">
+        Signing works on a digest, not on the whole document. For RSA <span class="acro-exp">(Rivest-Shamir-Adleman)</span>, ECDSA <span class="acro-exp">(Elliptic Curve Digital Signature Algorithm)</span> and HashEdDSA, FIPS 186-5 has the
+        message condensed by a hash function the standard allows, and the digest is what goes into the signature
+        algorithm; the verifier needs the message, the signature, the signer's public key and the same hash
+        function. Plain EdDSA works differently: it takes the message itself and does its hashing inside the
+        algorithm. Either way, verifying recovers nothing. It runs a check over the message, the signature and
+        the public key, and the answer is yes or no.
+        <!-- fact: FIPS 186-5, Explanation: a hash function is often used in the signature generation process to obtain a condensed version of the data to be signed, often called a message digest, which is input to the digital signature algorithm; the verifying entity verifies the signature by using the claimed signatory's public key and the same hash function that was used to generate the signature; section 3, General Discussion: for both the signature generation and verification processes of RSA, ECDSA, and HashEdDSA, the message is converted to a fixed-length representation of the message by means of an approved hash function, and both the original message and the digital signature are made available to a verifier; footnote: for EdDSA, the message/data is not hashed before being input into the signature generation and verification processes | source: nvlpubs.nist.gov, NIST.FIPS.186-5.pdf, fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="concept-desc">
+        The textbook line, “encrypt the hash with your private key and the receiver decrypts it with your public
+        key,” comes from RSA, where it is nearly literal. PKCS <span class="acro-exp">(Public Key Cryptography Standards)</span> #1, published as RFC 8017, notes that its signature
+        primitive RSASP1 and verification primitive RSAVP1 are the same exponentiations as RSA decryption and
+        encryption, differing only in what their inputs and outputs are called, and kept apart because they are
+        meant for different purposes. Even in RSA, a real signature first wraps the digest in an encoding, PSS or
+        PKCS #1 v1.5, before the arithmetic touches it. For ECDSA and EdDSA the line doesn't apply at all. Neither
+        encrypts anything; the verifier evaluates an equation over points on a curve, and it holds or it fails.
+        OpenSSL's manual says of Ed25519 and Ed448 that they only support signing and verifying.
+        <!-- fact: RFC 8017, PKCS #1: RSA Cryptography Specifications Version 2.2, November 2016, section 5.2: the signature primitive RSASP1 and verification primitive RSAVP1; the main mathematical operation in each primitive is exponentiation, as in the encryption and decryption primitives of section 5.1; RSASP1 and RSAVP1 are the same as RSADP and RSAEP except for the names of their input and output arguments; they are distinguished as they are intended for different purposes; section 8: the signature generation operations apply a message encoding operation to a message to produce an encoded message, which is converted to an integer message representative before the signature primitive is applied; to verify a signature constructed with this type of scheme, it is necessary to have the message itself. OpenSSL 3.0 manual, openssl-pkeyutl, ED25519 AND ED448 ALGORITHMS: these algorithms only support signing and verifying; OpenSSL only implements the pure variants of these algorithms so raw data can be passed directly to them without hashing them first; the option -rawin must be used with these algorithms with no -digest specified | source: rfc-editor.org, rfc8017.txt; docs.openssl.org, 3.0, openssl-pkeyutl, fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="dw">
+        <pre class="code-block">openssl genpkey -algorithm ed25519 -out key.pem     <span class="com"># the private key: it never leaves the signer</span>
+openssl pkey -in key.pem -pubout -out key.pub        <span class="com"># the public key: give it to anyone</span>
+openssl pkeyutl -sign -inkey key.pem -rawin -in pay.txt -out pay.sig
+openssl pkeyutl -verify -pubin -inkey key.pub -rawin -in pay.txt -sigfile pay.sig
+Signature Verified Successfully
+sed -i 's/100/900/' pay.txt                          <span class="com"># "Pay Alice 100 dollars" becomes 900</span>
+openssl pkeyutl -verify -pubin -inkey key.pub -rawin -in pay.txt -sigfile pay.sig
+Signature Verification Failure
+
+openssl dgst -sha256 -sign ec.pem -out pay.sig pay.txt       <span class="com"># ECDSA or RSA: hash, then sign</span>
+openssl dgst -sha256 -verify ec.pub -signature pay.sig pay.txt
+Verified OK</pre>
+        <!-- fact: run in this container with OpenSSL 3.0.13: an Ed25519 key generated with genpkey, its public key written with pkey -pubout, pay.txt holding Pay Alice 100 dollars signed with pkeyutl -sign -rawin, a 64-byte signature; pkeyutl -verify printed Signature Verified Successfully; after sed changed 100 to 900 it printed Signature Verification Failure with exit status 1; a signature with one bit of one byte flipped, the original signature checked against a second Ed25519 public key, both printed Signature Verification Failure; a second key pair signing Pay Mallory 100 dollars verified against its own public key printed Signature Verified Successfully; a P-256 key signing with dgst -sha256 -sign verified with dgst -verify printed Verified OK. OpenSSL 3.0 manual, openssl-dgst: -sign digitally sign the digest using the given private key, and this option does not support Ed25519 or Ed448 private keys, use openssl-pkeyutl instead; -verify output is either Verified OK or Verification Failure; openssl-pkeyutl: -rawin indicates that the signature or verification input data is raw data, which is not hashed by any message digest algorithm | source: runs in this container; docs.openssl.org, 3.0, openssl-dgst and openssl-pkeyutl, fetched and read | checked: 2027-01 -->
+        <table class="ref-table">
+          <thead><tr><th>Altered before verifying</th><th>Result of the run</th></tr></thead>
+          <tbody>
+            <tr><td>Nothing</td><td>Verified</td></tr>
+            <tr><td>One digit of the message, 100 to 900</td><td>Failure</td></tr>
+            <tr><td>One byte of the signature</td><td>Failure</td></tr>
+            <tr><td>Checked against someone else's public key</td><td>Failure</td></tr>
+            <tr><td>An attacker's own key pair, with the attacker's public key handed over as the sender's</td><td>Verified</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">The last row is why certificates exist.</strong> The arithmetic ties a signature
+          to a key, never a key to a person. FIPS 186-5 draws a line between the two steps: verification is the mathematical
+          check, and validation adds the assurances that the public key really belongs to the claimed signer, that
+          it is a valid key, and that its owner holds the private key. Leave out the second, the standard warns, and
+          forging a signature reduces to falsely claiming an identity: anyone with a mathematically consistent key
+          pair can sign a message and claim the signatory was the President of the United States. Binding keys to
+          identities is the subject of <span class="xref">PKI &amp; Certificate Lifecycle</span>.
+          <!-- fact: FIPS 186-5, section 3, General Discussion: a verifier requires assurance that the signatory is the actual owner of the public/private key pair used to generate and verify a digital signature, which can only be provided if the owner's identity and public key are bound together, such as in a certificate issued from a public key infrastructure; a verifier also requires assurance that the key pair owner actually possesses the private key associated with the public key and that the public key is a mathematically correct key; digital signature validation includes both (mathematically) verifying the digital signature and obtaining the appropriate assurances; if a verifier does not obtain assurance that a signatory is the actual owner of the key pair, the problem of forging a signature is reduced to the problem of falsely claiming an identity, for example, anyone in possession of a mathematically consistent key pair can sign a message and claim that the signatory was the President of the United States | source: nvlpubs.nist.gov, NIST.FIPS.186-5.pdf, fetched and read | checked: 2027-01 -->
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Algorithms</div>
+      <div class="concept-title">RSA, ECDSA and EdDSA — What FIPS 186-5 Allows, and the Number Each Signature Needs</div>
+      <div class="concept-desc">
+        FIPS 186-5 allows three families. RSA signatures follow PKCS #1 in one of two encodings: RSASSA-PSS, the Probabilistic Signature
+        Scheme, which mixes a random salt into every signature, and the older RSASSA-PKCS1-v1_5, which has none. RFC 8017 is
+        direct about the choice: no attacks are known against PKCS #1 v1.5, but in the interest of increased
+        robustness RSASSA-PSS is required in new applications, and v1.5 remains only for compatibility with
+        existing ones. ECDSA signs with an elliptic-curve key and needs a new secret number, k, for every
+        signature; its deterministic form, from RFC 6979, derives k from the private key and the message instead.
+        EdDSA, the Edwards-curve Digital Signature Algorithm of RFC 8032, is a variant of Schnorr's signature
+        scheme. It needs no unique
+        random number per signature, is more resilient to attacks that measure timing or power, and in its Ed25519 form has
+        32-byte public keys and 64-byte signatures at around the 128-bit security level. The original DSA <span class="acro-exp">(Digital Signature Algorithm)</span> has
+        been dropped from the standard: it may now be used only to verify signatures made in the past.
+        <!-- fact: FIPS 186-5, section 1, Introduction: approves RSA as specified in RFC 8017 with additional requirements, ECDSA and deterministic ECDSA with curves in SP 800-186, and EdDSA as specified in RFC 8032, plus HashEdDSA, a version of EdDSA where the signature is generated on the hash of the message rather than the message itself; the Digital Signature Algorithm (DSA) is no longer specified in this standard and may only be used to verify previously generated digital signatures; section 6.3.2: deterministic ECDSA is a variant of ECDSA where the per-message secret number is a function of the message that is signed and the private key. RFC 8017, November 2016, section 8: two signature schemes with appendix are specified, RSASSA-PSS and RSASSA-PKCS1-v1_5; although no attacks are known against RSASSA-PKCS1-v1_5, in the interest of increased robustness, RSASSA-PSS is REQUIRED in new applications; RSASSA-PKCS1-v1_5 is included only for compatibility with existing applications. RFC 8032, Edwards-Curve Digital Signature Algorithm (EdDSA), January 2017, Informational, IRTF, section 1: EdDSA is a variant of Schnorr's signature system with (possibly twisted) Edwards curves; the use of a unique random number for each signature is not required; it is more resilient to side-channel attacks; EdDSA uses small public keys (32 or 57 bytes) and signatures (64 or 114 bytes) for Ed25519 and Ed448, respectively; Ed25519 is intended to operate at around the 128-bit security level and Ed448 at around the 224-bit security level; section 5.1.6: signing hashes the private key with SHA-512 and computes SHA-512 of the second half of that digest and the message to get the per-signature value | source: nvlpubs.nist.gov, NIST.FIPS.186-5.pdf; rfc-editor.org, rfc8017.txt and rfc8032.txt, fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Signing one 22-byte message twice</th><th>Signature size</th><th>The two signatures</th><th>Where a difference could come from</th></tr></thead>
+          <tbody>
+            <tr><td>RSA-2048, PKCS #1 v1.5</td><td>256 bytes</td><td>Identical</td><td>Nowhere: the encoding is fixed</td></tr>
+            <tr><td>RSA-2048, PSS</td><td>256 bytes</td><td>Different</td><td>A random salt</td></tr>
+            <tr><td>ECDSA, P-256</td><td>70 to 72 bytes as OpenSSL writes it; 64 as the raw pair a JSON <span class="acro-exp">(JavaScript Object Notation)</span> Web Signature carries</td><td>Different</td><td>The secret number k, new each time</td></tr>
+            <tr><td>Ed25519</td><td>64 bytes</td><td>Identical</td><td>Nowhere: the per-signature value is derived from the key and the message</td></tr>
+          </tbody>
+        </table>
+        <!-- fact: run in this container with OpenSSL 3.0.13 on the 22-byte message Pay Alice 100 dollars: an RSA 2048-bit key signing with dgst -sha256 twice in the default PKCS1 padding gave identical 256-byte signatures, and twice with -sigopt rsa_padding_mode:pss gave two different 256-byte signatures that both verified; a P-256 key signing twice gave two different signatures, and 300 signatures measured 70 bytes 82 times, 71 bytes 158 times and 72 bytes 60 times in OpenSSL's DER encoding; an Ed25519 key signing twice with pkeyutl gave identical 64-byte signatures. RFC 7518, JSON Web Algorithms, May 2015, section 3.4: for ECDSA the JWS Signature value is R and S as big-endian octet sequences, each 32 octets long for ES256, concatenated into a 64-octet sequence. OpenSSL 3.0 manual, openssl-pkeyutl: rsa_padding_mode accepts pkcs1, none, oaep, x931 and pss | source: runs in this container; rfc-editor.org, rfc7518.txt; docs.openssl.org, 3.0, openssl-pkeyutl, fetched and read | checked: 2027-01 -->
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Deterministic isn't the same as predictable.</strong> PKCS #1 v1.5 and Ed25519
+          give the same signature for the same message every time, and that's harmless: nothing secret varies
+          between runs. The danger is in a number that must be secret and different for every signature, which
+          is ECDSA's k. RFC 6979 observes that DSA and ECDSA need a fresh random k for each signature, that even
+          slight biases in producing it may be turned into attacks, and that automatic tests cannot tell whether
+          the randomness is good enough, so failures are often discovered only once the code is deployed and
+          attacked. What a reused k gives away is shown in the fifth card. The hard problems underneath each
+          family are in <span class="xref">Primes &amp; Factoring — Why RSA Rests on a Hard Problem</span> and
+          <span class="xref">Discrete Logs &amp; Elliptic Curves — The Other Hard Problem, and Why Keys Shrank</span>.
+          <!-- fact: RFC 6979, Deterministic Usage of the Digital Signature Algorithm (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA), T. Pornin, August 2013, Independent Submission, Informational, section 1: DSA and ECDSA need to produce, for each signature generation, a fresh random value k; for effective security, k must be chosen randomly and uniformly from a set of modular integers, using a cryptographically secure process; even slight biases in that process may be turned into attacks on the signature schemes; RSA with PKCS #1 type 1 padding, not PSS, is deterministic and thus does not require a source of randomness; the randomized nature of DSA and ECDSA also makes implementations harder to test; automatic tests cannot reliably detect whether the implementation uses a source of randomness of high enough quality, making the implementation process more vulnerable to catastrophic failures, often discovered after the system has been deployed and successfully attacked | source: rfc-editor.org, rfc6979.txt, fetched and read | checked: 2027-01 -->
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">In Use</div>
+      <div class="concept-title">Certificates, TLS <span class="acro-exp">(Transport Layer Security)</span>, Mail and Commits — One Check in Four Places</div>
+      <div class="concept-desc">
+        Most of the signatures a person relies on are checked by software, out of sight. An X.509 certificate
+        is itself a signed document: the issuing CA <span class="acro-exp">(Certificate Authority)</span> signs the certificate's body, the tbsCertificate, in its binary
+        DER encoding, and by doing so, in RFC 5280's words, certifies the binding between the public key inside
+        and the subject it identifies. In a TLS 1.3 handshake the server then proves it holds the private key for that
+        certificate. Its CertificateVerify message is a signature over a hash of the handshake so far, preceded
+        by 64 space bytes and a context string such as “TLS 1.3, server CertificateVerify,” so a signature made
+        for one context is hard to pass off in another. DKIM <span class="acro-exp">(DomainKeys Identified Mail)</span> has a sending domain sign a list of header fields and
+        a hash of the message body, and it publishes the public key in DNS <span class="acro-exp">(Domain Name System)</span>, under a selector and
+        <code>_domainkey</code>, where any receiving server can fetch it.
+        <!-- fact: RFC 5280, Internet X.509 Public Key Infrastructure Certificate and CRL Profile, May 2008, section 4.1.1.3: the signatureValue field contains a digital signature computed upon the ASN.1 DER encoded tbsCertificate; by generating this signature, a CA certifies the validity of the information in the tbsCertificate field; in particular, the CA certifies the binding between the public key material and the subject of the certificate; section 4.1: TBSCertificate holds version, serialNumber, signature, issuer, validity, subject, subjectPublicKeyInfo, the optional unique identifiers and extensions. RFC 8446, The Transport Layer Security (TLS) Protocol Version 1.3, August 2018, section 4.4.3: the CertificateVerify message is used to provide explicit proof that an endpoint possesses the private key corresponding to its certificate; servers MUST send it when authenticating via a certificate; the signature covers Transcript-Hash(Handshake Context, Certificate), computed over the concatenation of octet 32 (0x20) repeated 64 times, the context string, a single 0 byte and the content to be signed; the context string for a server signature is TLS 1.3, server CertificateVerify; it is used to provide separation between signatures made in different contexts, helping against potential cross-protocol attacks. RFC 6376, DomainKeys Identified Mail (DKIM) Signatures, September 2011, sections 3.5 and 3.6.2.1: h= lists the signed header fields, bh= is the hash of the canonicalized body, b= is the signature data; all DKIM keys are stored in a subdomain named _domainkey, so a d= tag of example.com and an s= tag of foo.bar give a DNS query for foo.bar._domainkey.example.com, using a TXT record | source: rfc-editor.org, rfc5280.txt, rfc8446.txt and rfc6376.txt, fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="concept-desc">
+        Git signs a commit when asked with <code>-S</code>, using an OpenPGP key by default or an X.509 or SSH <span class="acro-exp">(Secure Shell)</span> key
+        if <code>gpg.format</code> says so, and the signature travels inside the commit object itself. Checking one
+        shows the same two steps as FIPS 186-5's verification and validation: Git first checks the signature
+        against the key, then looks the key up in a list of keys the reader has chosen to trust, and a good
+        signature from an unlisted key still fails.
+        <!-- fact: Git documentation, git-config, last updated in 2.98.0: gpg.format specifies which key format to use when signing with the gpg-sign option; default is openpgp, other possible values are x509 and ssh; gpg.ssh.allowedSignersFile is a file containing ssh public keys which you are willing to trust, one or more lines of principals followed by an ssh public key, and when the public key is not present in it, the trust level is undefined and git verify-commit/tag will fail; user.signingkey, if gpg.format is set to ssh, can contain the path to the private ssh key; git-commit: the -S option, long form gpg-sign, GPG-signs commits; git-verify-commit: check the GPG signature of commits. Run in this container with Git 2.43.0 and OpenSSH 9.6p1: an Ed25519 SSH key signed a commit with git commit -S; git verify-commit printed Good git signature for dev@example.com with ED25519 key and exited 0; git cat-file -p showed the signature in a gpgsig header of the commit object; an unsigned commit failed verify-commit with exit 1; with the allowed signers file emptied, verify-commit printed Good git signature with ED25519 key, then No principal matched, and exited 1 | source: git-scm.com, git-config, git-commit and git-verify-commit, fetched and read; runs in this container | checked: 2027-01 -->
+      </div>
+      <div class="dw">
+        <pre class="code-block">git config gpg.format ssh                               <span class="com"># openpgp unless told otherwise; x509 also works</span>
+git config user.signingkey ~/.ssh/id_ed25519
+git commit -S -m "Fix the parser"                        <span class="com"># the signature goes inside the commit object</span>
+git config gpg.ssh.allowedSignersFile ~/.ssh/allowed_signers
+git verify-commit HEAD
+Good "git" signature for dev@example.com with ED25519 key SHA256:mP5cHEvC…
+                                                         <span class="com"># the same commit, with the key taken off the list:</span>
+Good "git" signature with ED25519 key SHA256:mP5cHEvC…
+No principal matched.                                    <span class="com"># exit status 1: good math, unknown signer</span></pre>
+        <table class="ref-table">
+          <thead><tr><th>Where</th><th>What is signed</th><th>Who holds the private key</th><th>Where the checker gets the public key</th></tr></thead>
+          <tbody>
+            <tr><td>An X.509 certificate</td><td>The tbsCertificate: issuer, subject, validity dates, public key, extensions</td><td>The issuing CA</td><td>The issuer's own certificate, and so on up to a root the checker trusts in advance</td></tr>
+            <tr><td>A TLS 1.3 handshake</td><td>A hash of the handshake so far, in CertificateVerify</td><td>The server, and the client when it presents a certificate</td><td>The certificate sent earlier in the same handshake</td></tr>
+            <tr><td>A DKIM-signed message</td><td>The listed header fields and a hash of the body</td><td>The sending domain's mail servers</td><td>A DNS TXT <span class="acro-exp">(Text Record)</span> record at the selector under <code>_domainkey</code></td></tr>
+            <tr><td>A Git commit or tag</td><td>The commit or tag object</td><td>The person who made it</td><td>The checker's own keyring or allowed signers file</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-cyan">Every row ends in a key the checker trusted beforehand.</strong> A root store,
+          the DNS, a keyring: each is a list someone had to get right, and each signature is only as good as the
+          list. TLS shows why both steps are needed. CertificateVerify proves the server holds a private key, and
+          only the chain of signatures above the certificate proves whose key it is. Those steps are walked
+          through in <span class="xref">TLS — Handshake, Cipher Suites &amp; Certificate Chain</span>, and DKIM's
+          place beside SPF and DMARC <span class="acro-exp">(Domain-based Message Authentication, Reporting and Conformance)</span> in <span class="xref">Email Authentication — SPF, DKIM, DMARC</span>.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">What Breaks</div>
+      <div class="concept-title">The Math Rarely Fails — the Verifier, the Nonce and the Key Do</div>
+      <div class="concept-desc">
+        Attacks on current signature algorithms almost never break the mathematics; they go around it. The best
+        documented are in JSON Web Tokens, whose header states its own algorithm in an <code>alg</code> field.
+        RFC 8725, the IETF <span class="acro-exp">(Internet Engineering Task Force)</span>'s best current practice for JWTs, records what followed from libraries that trusted
+        that field: a token edited to say <code>"none"</code>, which some libraries then accepted without checking
+        any signature, and a token swapped from RS256, an RSA signature, to HS256, an HMAC, which some libraries
+        then checked using the RSA public key, which anyone can read, as the HMAC secret. Its fix puts the choice
+        with the verifier: a library must let the caller list the algorithms it accepts and must use no others,
+        and each key must be used with exactly one algorithm. HS256 is sound on its own terms, but only with a
+        random key; RFC 8725 forbids using a secret a person can memorize as the key, because one captured token is
+        enough to test guesses against offline.
+        <!-- fact: RFC 8725, JSON Web Token Best Current Practices, February 2020, BCP 225, updates RFC 7519, section 2.1: signed JSON Web Tokens carry an explicit indication of the signing algorithm in the alg Header Parameter; the algorithm can be changed to none by an attacker, and some libraries would trust this value and validate the JWT without checking any signature; an RS256 (RSA, 2048 bit) parameter value can be changed into HS256 (HMAC, SHA-256), and some libraries would try to validate the signature using HMAC-SHA256 and using the RSA public key as the HMAC shared secret (CVE-2015-9235); section 2.2: some applications use a keyed MAC algorithm such as HS256 with a weak symmetric key with insufficient entropy such as a human-memorable password, and such keys are vulnerable to offline brute-force or dictionary attacks once an attacker gets hold of such a token; section 3.1: libraries MUST enable the caller to specify a supported set of algorithms and MUST NOT use any other algorithms when performing cryptographic operations; each key MUST be used with exactly one algorithm, and this MUST be checked when the cryptographic operation is performed; section 3.5: human-memorizable passwords MUST NOT be directly used as the key to a keyed-MAC algorithm such as HS256. RFC 7518, May 2015, section 3.1: HS256 is HMAC using SHA-256, RS256 is RSASSA-PKCS1-v1_5 using SHA-256, ES256 is ECDSA using P-256 and SHA-256, PS256 is RSASSA-PSS using SHA-256 and MGF1 with SHA-256, and none is no digital signature or MAC performed; section 3.2: a key of the same size as the hash output, 256 bits for HS256, or larger MUST be used | source: rfc-editor.org, rfc8725.txt and rfc7518.txt, fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="concept-desc">
+        ECDSA's per-signature number, often called the nonce, is the other classic failure. FIPS 186-5 requires a
+        new secret k for every signature and, if k is computed ahead of time, protection for it equal to the
+        private key's. Its own signing equation shows why: s = k⁻¹(e + r·d) mod n, where e comes from the message's
+        hash, r from k, and d is the private key, so anyone who learns one k can solve for d. If one k is reused
+        for two messages, no one has to learn it. The two signatures share the same r, subtracting one equation
+        from the other gives k, and k gives d. Deterministic ECDSA and EdDSA take the random number out of the
+        signer's hands, which is the point of both.
+        <!-- fact: FIPS 186-5, section 6.3: a new secret random number k, 0 below k below n, shall be generated prior to the generation of each digital signature, and shall be protected from unauthorized disclosure and modification; when k and its inverse are pre-computed, their confidentiality and integrity shall be protected in the same manner as the private key; section 6.3.2: deterministic ECDSA protects against attacks arising from generating signatures with insufficient randomness in the per-message secret number that would reveal a private key; section 6.4.1, ECDSA Signature Generation Algorithm: compute H = Hash(M), derive the integer e from H, generate k, compute R = [k]G and r from the x-coordinate of R mod n, compute s = k inverse times (e + r times d) mod n, securely destroy k and its inverse, output (r, s). Run in this container: a Python script using P-256's parameters as printed by openssl ecparam -param_enc explicit and the private key of an OpenSSL-generated P-256 key signed Pay Bob 5 dollars and Pay Bob 5000 dollars with one k; openssl dgst -sha256 -verify printed Verified OK for both DER signatures; openssl asn1parse showed the same r, 2AEDEAF8 and onward, in both; k = (e1 minus e2) divided by (s1 minus s2) mod n and d = (s1 times k minus e1) divided by r mod n recovered the key, equal to the real private key | source: nvlpubs.nist.gov, NIST.FIPS.186-5.pdf, fetched and read; runs in this container | checked: 2027-01 -->
+      </div>
+      <div class="dw">
+        <pre class="code-block"><span class="com"># two P-256 signatures made with one k, both accepted by OpenSSL</span>
+openssl dgst -sha256 -verify ec.pub -signature k1.der m1.txt      <span class="com"># Verified OK</span>
+openssl dgst -sha256 -verify ec.pub -signature k2.der m2.txt      <span class="com"># Verified OK</span>
+openssl asn1parse -inform DER -in k1.der     <span class="com"># r = 2AEDEAF8…   s = 9E199E3A…</span>
+openssl asn1parse -inform DER -in k2.der     <span class="com"># r = 2AEDEAF8…   s = AB0CC620…   the same r</span>
+
+<span class="com"># from s = k⁻¹(e + r·d) mod n, written out for both messages:</span>
+k = (e1 − e2) / (s1 − s2)   mod n
+d = (s1·k − e1) / r         mod n             <span class="com"># the private key, equal to the real one</span></pre>
+        <table class="ref-table">
+          <thead><tr><th>Failure</th><th>What the attacker gets</th><th>What prevents it</th></tr></thead>
+          <tbody>
+            <tr><td>The verifier accepts <code>alg: none</code></td><td>Unsigned tokens accepted as signed</td><td>An allow-list of algorithms, set by the verifier</td></tr>
+            <tr><td>RS256 swapped for HS256</td><td>Tokens “signed” with the public key as the secret</td><td>One algorithm per key, checked when the key is used</td></tr>
+            <tr><td>HS256 keyed with a memorable secret</td><td>The key, guessed offline from one token</td><td>A random key at least 256 bits long</td></tr>
+            <tr><td>An ECDSA nonce reused, biased or leaked</td><td>The private key</td><td>Deterministic ECDSA, or EdDSA</td></tr>
+            <tr><td>A hash whose collision resistance has fallen, such as MD5 <span class="acro-exp">(Message Digest 5)</span> or SHA-1</td><td>One signature that fits two documents, one of them prepared</td><td>SHA-256 or stronger</td></tr>
+            <tr><td>The private key stolen</td><td>Valid signatures on anything</td><td>Keys held in hardware, revocation, and signing that is watched</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-red">Never let the thing being verified choose how it is verified.</strong> The
+          <code>alg</code> header is the clearest case: a token that picks its own algorithm has been handed the
+          verifier's decision. The last two rows belong to other topics. Collisions, and why MD5 and SHA-1 fell
+          out of signatures, are in <span class="xref">Hash Functions — What a Digest Promises, and What Breaks</span>;
+          the stolen key, and how to stop one from being stolen, in
+          <span class="xref">Code Signing &amp; the Key That Cannot Leak</span>. How the same tokens carry a
+          session is in <span class="xref">Sessions, Cookies &amp; JWT — Managing Web Auth State</span>.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Over Time</div>
+      <div class="concept-title">Signatures Outlive Their Keys — Timestamps, and the Quantum-Resistant Replacements</div>
+      <div class="concept-desc">
+        A signed contract or installer is kept far longer than the certificate that vouched for its signer, and
+        certificates expire and get revoked. What matters later is whether the signature was made while the
+        certificate was still good, and a time-stamp answers that. RFC 3161's Time-Stamp Protocol lets a trusted
+        third party assert that a datum existed before a particular time: a Time Stamping
+        Authority receives only a hash of the data, adds a trustworthy time and signs the pair with a key kept for
+        nothing else. A verifier can then accept a signature whose certificate has since lapsed, as long as the
+        time-stamp shows it was made in time.
+        <!-- fact: RFC 3161, Internet X.509 Public Key Infrastructure Time-Stamp Protocol (TSP), August 2001, section 1: a time-stamping service supports assertions of proof that a datum existed before a particular time; section 2.1, the TSA is REQUIRED to use a trustworthy source of time, to include a trustworthy time value for each time-stamp token, to only time-stamp a hash representation of the datum, not to examine the imprint being time-stamped in any way other than its length, and to sign each time-stamp token using a key generated exclusively for this purpose and have this property of the key indicated on the corresponding certificate | source: rfc-editor.org, rfc3161.txt, fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="concept-desc">
+        Every algorithm in FIPS 186-5 shares one known weakness: the standard notes they are not expected to resist a
+        large-scale quantum computer, and RFC 8032 says the same of Ed25519 and Ed448. NIST published the
+        replacements on August 13, 2024. ML-DSA <span class="acro-exp">(Module-Lattice-Based Digital Signature Algorithm)</span>, in FIPS 204, is built on module lattices and is believed to be
+        secure even against an adversary with a large-scale quantum computer. SLH-DSA <span class="acro-exp">(Stateless Hash-Based Digital Signature Algorithm)</span>, in FIPS 205, rests only on
+        the difficulty of inverting hash functions and is designed to resist the same attacks. The price is size.
+        The smallest ML-DSA signature is 2,420 bytes against Ed25519's 64, and the smallest SLH-DSA signature is
+        7,856 bytes, though its public key is still 32.
+        <!-- fact: FIPS 186-5, section 1: the algorithms in this standard are not expected to provide resistance to attacks from a large-scale quantum computer; digital signature algorithms that will provide security from quantum computers will be specified in future NIST publications. RFC 8032, section 1: a sufficiently large quantum computer would be able to break both Ed25519 and Ed448. FIPS 204, Module-Lattice-Based Digital Signature Standard, published August 13, 2024: ML-DSA is believed to be secure, even against adversaries in possession of a large-scale quantum computer; Table 2, sizes in bytes of keys and signatures: ML-DSA-44 private key 2560, public key 1312, signature 2420; ML-DSA-65 4032, 1952, 3309; ML-DSA-87 4896, 2592, 4627. FIPS 205, Stateless Hash-Based Digital Signature Standard, published August 13, 2024, section 1.1: the security of SLH-DSA relies on the presumed difficulty of finding preimages for hash functions as well as several related properties of the same hash functions; unlike the algorithms specified in FIPS 186-5, SLH-DSA is designed to provide resistance against attacks from a large-scale quantum computer; Table 2: SLH-DSA-SHA2-128s and SHAKE-128s public key 32 bytes, signature 7856; 128f 32 and 17088; 192s 48 and 16224; 192f 48 and 35664; 256s 64 and 29792; 256f 64 and 49856 | source: nvlpubs.nist.gov, NIST.FIPS.186-5.pdf, NIST.FIPS.204.pdf and NIST.FIPS.205.pdf; rfc-editor.org, rfc8032.txt, fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="dw">
+        <table class="ref-table">
+          <thead><tr><th>Scheme</th><th>Public key</th><th>Signature</th><th>Against a large quantum computer</th></tr></thead>
+          <tbody>
+            <tr><td>Ed25519</td><td>32 bytes</td><td>64 bytes</td><td>Breakable</td></tr>
+            <tr><td>RSA-2048</td><td>A 256-byte modulus</td><td>256 bytes</td><td>Breakable</td></tr>
+            <tr><td>ML-DSA-44</td><td>1,312 bytes</td><td>2,420 bytes</td><td>Believed secure</td></tr>
+            <tr><td>ML-DSA-65</td><td>1,952 bytes</td><td>3,309 bytes</td><td>Believed secure</td></tr>
+            <tr><td>ML-DSA-87</td><td>2,592 bytes</td><td>4,627 bytes</td><td>Believed secure</td></tr>
+            <tr><td>SLH-DSA-128s</td><td>32 bytes</td><td>7,856 bytes</td><td>Designed to resist</td></tr>
+            <tr><td>SLH-DSA-128f</td><td>32 bytes</td><td>17,088 bytes</td><td>Designed to resist</td></tr>
+            <tr><td>SLH-DSA-256f</td><td>64 bytes</td><td>49,856 bytes</td><td>Designed to resist</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">The sizes are what make the switch hard.</strong> A single TLS handshake carries
+          several signatures and public keys, one certificate's worth for each link in the chain and one more in
+          CertificateVerify, so every byte in the table is paid several times on every full handshake. Why
+          signatures can move after key exchange, and the dates set for each, are in the
+          topic on the quantum threat under See also; signing in software
+          builds, where a signature records how an artifact was made, in
+          <span class="xref">Signing, Sigstore &amp; Attestation — Proving How an Artifact Was Made</span>.
         </div>
       </div>
     </div>
@@ -5016,7 +5338,7 @@ factory.setXIncludeAware(<span class="kw">false</span>);</pre>
 
     <div class="concept-card">
       <div class="concept-label">The standards</div>
-      <div class="concept-title">ML-KEM <span class="acro-exp">(Module-Lattice Key Encapsulation Mechanism)</span> and ML-DSA <span class="acro-exp">(Module-Lattice Digital Signature Algorithm)</span>, and Why Deployments Are Hybrid</div>
+      <div class="concept-title">ML-KEM <span class="acro-exp">(Module-Lattice-Based Key-Encapsulation Mechanism)</span> and ML-DSA <span class="acro-exp">(Module-Lattice-Based Digital Signature Algorithm)</span>, and Why Deployments Are Hybrid</div>
       <div class="concept-desc">
         NIST standardized the first post-quantum algorithms in 2024: <strong>ML-KEM</strong>
         (formerly Kyber) for key encapsulation and <strong>ML-DSA</strong> (formerly Dilithium)

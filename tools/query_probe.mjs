@@ -2628,6 +2628,24 @@ const READERS = [
     ["pim sparse mode", "", "net/unicast-broadcast-multicast-anycast-who-receives-a-packet"],
     ["rendezvous point", "", "net/unicast-broadcast-multicast-anycast-who-receives-a-packet"],
     ["solicited node multicast address", "", "net/unicast-broadcast-multicast-anycast-who-receives-a-packet"],
+    // ── two-hundred-and-seventy-sixth wave: digital signatures, the second hole of the knowledge map's second
+    // layer. Added before the card, so every query wants a topic that does not exist yet ──
+    ["what is a digital signature", "", "sec/digital-signatures-what-signing-and-verifying-prove"],
+    ["how do digital signatures work", "", "sec/digital-signatures-what-signing-and-verifying-prove"],
+    ["sign vs encrypt", "", "sec/digital-signatures-what-signing-and-verifying-prove"],
+    ["digital signature vs hmac", "", "sec/digital-signatures-what-signing-and-verifying-prove"],
+    ["rsa vs ecdsa", "", "sec/digital-signatures-what-signing-and-verifying-prove"],
+    ["what is ed25519", "", "sec/digital-signatures-what-signing-and-verifying-prove"],
+    ["eddsa vs ecdsa", "", "sec/digital-signatures-what-signing-and-verifying-prove"],
+    ["rsa pss vs pkcs1 v1.5", "", "sec/digital-signatures-what-signing-and-verifying-prove"],
+    ["ecdsa nonce reuse", "", "sec/digital-signatures-what-signing-and-verifying-prove"],
+    ["deterministic ecdsa", "", "sec/digital-signatures-what-signing-and-verifying-prove"],
+    ["non repudiation", "", "sec/digital-signatures-what-signing-and-verifying-prove"],
+    ["verify a signature with openssl", "", "sec/digital-signatures-what-signing-and-verifying-prove"],
+    ["hash then sign", "", "sec/digital-signatures-what-signing-and-verifying-prove"],
+    ["rs256 vs hs256", "", "sec/digital-signatures-what-signing-and-verifying-prove"],
+    ["signed git commits", "", "sec/digital-signatures-what-signing-and-verifying-prove"],
+    ["ml-dsa signature size", "", "sec/digital-signatures-what-signing-and-verifying-prove"],
   ]],
   // Added from a batch of study notes (plan.md, *Study notes, batch two*) before
   // any of them was fixed, so each fix can be seen to close its own query. The
