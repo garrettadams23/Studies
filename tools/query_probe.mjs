@@ -2646,6 +2646,24 @@ const READERS = [
     ["rs256 vs hs256", "", "sec/digital-signatures-what-signing-and-verifying-prove"],
     ["signed git commits", "", "sec/digital-signatures-what-signing-and-verifying-prove"],
     ["ml-dsa signature size", "", "sec/digital-signatures-what-signing-and-verifying-prove"],
+    // ── two-hundred-and-seventy-seventh wave: the Windows registry, the third hole of the knowledge map's
+    // second layer. Added before the card, so every query wants a topic that does not exist yet ──
+    ["what is the windows registry", "", "endpoint/the-windows-registry-hives-keys-values-who-reads-them"],
+    ["registry hives", "", "endpoint/the-windows-registry-hives-keys-values-who-reads-them"],
+    ["hklm vs hkcu", "", "endpoint/the-windows-registry-hives-keys-values-who-reads-them"],
+    ["reg_sz vs reg_expand_sz", "", "endpoint/the-windows-registry-hives-keys-values-who-reads-them"],
+    ["reg_dword vs reg_qword", "", "endpoint/the-windows-registry-hives-keys-values-who-reads-them"],
+    ["where is the registry stored on disk", "", "endpoint/the-windows-registry-hives-keys-values-who-reads-them"],
+    ["reg query command", "", "endpoint/the-windows-registry-hives-keys-values-who-reads-them"],
+    ["set a registry value for every new user", "", "endpoint/the-windows-registry-hives-keys-values-who-reads-them"],
+    ["powershell registry provider", "", "endpoint/the-windows-registry-hives-keys-values-who-reads-them"],
+    ["what is hkey_classes_root", "", "endpoint/the-windows-registry-hives-keys-values-who-reads-them"],
+    ["registry run keys", "", "endpoint/the-windows-registry-hives-keys-values-who-reads-them"],
+    ["regback folder empty", "", "endpoint/the-windows-registry-hives-keys-values-who-reads-them"],
+    ["registry key permissions", "", "endpoint/the-windows-registry-hives-keys-values-who-reads-them"],
+    ["registry value name length limit", "", "endpoint/the-windows-registry-hives-keys-values-who-reads-them"],
+    ["ntuser.dat", "", "endpoint/the-windows-registry-hives-keys-values-who-reads-them"],
+    ["audit registry changes event 4657", "", "endpoint/the-windows-registry-hives-keys-values-who-reads-them"],
   ]],
   // Added from a batch of study notes (plan.md, *Study notes, batch two*) before
   // any of them was fixed, so each fix can be seen to close its own query. The

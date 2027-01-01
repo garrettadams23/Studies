@@ -3390,6 +3390,376 @@ Remove-PSSession $s
 </div>
 
 
+<!-- ── TOPIC: THE WINDOWS REGISTRY ──────────────────────────────────── -->
+<div class="topic" data-reviewed="2027-01">
+  <div class="topic-header">
+    <span class="topic-icon">🗄️</span>
+    <span class="topic-name">The Windows Registry — Hives, Keys, Values &amp; Who Reads Them</span>
+    <span class="topic-badge">Endpoint • Foundation</span>
+    <span class="topic-chev">▶</span>
+  </div>
+  <div class="topic-body">
+    <div class="concept-card">
+      <div class="concept-label">Concept</div>
+      <div class="concept-title">One Database Shaped Like a File System — Keys Hold Keys, Values Hold the Settings</div>
+      <div class="concept-desc">
+        The Windows registry is a hierarchical database of data that Windows, and the applications and services
+        running on it, need in order to work. Microsoft's article for advanced users lists what Windows keeps
+        looking up there while it runs, such as a profile for each user, the applications installed and the kinds of
+        document each can create, property sheet settings for folders and application icons, and the hardware on the
+        system. It replaced most of the text .ini files of Windows 3.x, and the MS-DOS
+        configuration files Autoexec.bat and Config.sys. Its shape is a tree. Each node is a key, and a key can
+        hold subkeys and values, the way a folder holds folders and files. A value is a name with typed data: the
+        setting itself. Sometimes the presence of a key is all a program needs; otherwise it opens
+        the key and reads the values under it.
+        <!-- fact: Microsoft Learn, Structure of the Registry, updated 2021-06-02: the registry is a hierarchical database that contains data that is critical for the operation of Windows and the applications and services that run on Windows, structured in a tree format; each node in the tree is called a key; each key can contain both subkeys and data entries called values; sometimes the presence of a key is all the data that an application requires, other times an application opens a key and uses the values associated with the key. Microsoft Learn, Windows registry information for advanced users, original KB number 256986, updated 2026-02-12: the Registry contains information that Windows continually references during operation, such as profiles for each user, the applications installed on the computer and the types of documents that each can create, property sheet settings for folders and application icons, what hardware exists on the system, and the ports that are being used; the Registry replaces most of the text-based .ini files that are used in Windows 3.x and MS-DOS configuration files, such as the Autoexec.bat and Config.sys | source: Microsoft Learn, "Structure of the Registry" and "Windows registry information for advanced users", fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="concept-desc">
+        Key names can use any printable character but one. They aren't case sensitive, so HKLM\Software and
+        HKLM\SOFTWARE are the same key, and the one character they can't contain is the backslash, which divides
+        each key from the next in a path. Value names and data can contain it. A subkey's name has to be unique only under its own parent, and key names are never
+        translated into other languages, though values may be. A tree can be 512 levels deep. Learn's table of
+        limits gives a key name 255 characters and a value name 16,383. A value's data is limited only by
+        memory in the latest hive format, and to 1 MB in the standard one, and Microsoft's advice is to
+        keep anything over 2,048 bytes in a file and put the file's location in the registry instead.
+        <!-- fact: Microsoft Learn, Structure of the Registry: key names are not case sensitive; key names cannot include the backslash character, but any other printable character can be used; value names and data can include the backslash character; the name of each subkey is unique with respect to the key that is immediately above it in the hierarchy; key names are not localized into other languages, although values may be; a registry tree can be 512 levels deep, and up to 32 levels can be created at a time through a single registry API call. Microsoft Learn, Registry element size limits, updated 2022-07-22: key name, 255 characters, the page adding that the key name includes the absolute path of the key in the registry, always starting at a base key such as HKEY_LOCAL_MACHINE; value name, 16,383 characters; value, available memory in the latest format and 1 MB in the standard format; long values, more than 2,048 bytes, should be stored in a file, and the location of the file should be stored in the registry, which helps the registry to perform efficiently | source: Microsoft Learn, "Structure of the Registry" and "Registry element size limits", fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="dw">
+        <div class="dt">▸ THE WORDS, AND WHAT EACH ONE NAMES</div>
+        <table class="ref-table">
+          <thead><tr><th>Word</th><th>What it is</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>Key</td><td>A node in the tree, holding subkeys and values, like a folder</td><td><code>HKLM\HARDWARE\DEVICEMAP</code></td></tr>
+            <tr><td>Subkey</td><td>A key inside another key; its name is unique only under that parent</td><td><code>VIDEO</code>, under <code>DEVICEMAP</code></td></tr>
+            <tr><td>Value</td><td>A name, a type and data, held by a key: the setting itself</td><td><code>MaxObjectNumber</code> and <code>VgaCompatible</code>, under <code>VIDEO</code></td></tr>
+            <tr><td>Root key</td><td>A predefined key, open at all times, that every path starts from</td><td><code>HKEY_LOCAL_MACHINE</code>, written <code>HKLM</code></td></tr>
+            <tr><td>Hive</td><td>A group of keys, subkeys and values kept in its own files, loaded at startup or sign-in</td><td>The Software hive, shown as <code>HKLM\SOFTWARE</code></td></tr>
+          </tbody>
+        </table>
+        <!-- fact: Microsoft Learn, Structure of the Registry: the HKEY_LOCAL_MACHINE key has the subkeys HARDWARE, SAM, SECURITY, SOFTWARE, and SYSTEM; the HARDWARE key has the subkeys DESCRIPTION, DEVICEMAP, and RESOURCEMAP, and the DEVICEMAP key has several subkeys including VIDEO; each value consists of a value name and its associated data, if any, and MaxObjectNumber and VgaCompatible are values that contain data under the VIDEO subkey. Microsoft Learn, Predefined Keys, updated 2021-01-07: an application must open a key before it can add data to the registry, by supplying a handle to another key that is already open; the system defines predefined keys that are always open, and applications can use handles to them as entry points to the registry. Microsoft Learn, Registry Hives, updated 2021-01-07: a hive is a logical group of keys, subkeys, and values that has a set of supporting files loaded into memory when the operating system is started or a user logs in; HKLM\Software has the supporting files Software, Software.log and Software.sav | source: Microsoft Learn, "Structure of the Registry", "Predefined Keys" and "Registry Hives", fetched and read | checked: 2027-01 -->
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Ask for all three parts of a setting: the key's full path, the value's name and its type.</strong>
+          A guide that says "set it to 1" has omitted two of them. The same name under a different key is a
+          different value, one the program looking for the setting never opens, and the type is kept with the
+          data: functions such as RegQueryValueEx hand it to the program reading the value, so code written for a
+          number has no reason to accept a string. The types are in the fourth card, and how each tool writes all
+          three parts is in the fifth.
+          <!-- fact: Microsoft Learn, Registry value types, updated 2023-02-09: when you store data in a registry value, for instance by calling the RegSetValueEx function, you can indicate the type of data being stored; when you retrieve a registry value, functions such as RegQueryValueEx use these types to indicate the type of data retrieved | source: Microsoft Learn, "Registry value types", fetched and read | checked: 2027-01 -->
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Root Keys</div>
+      <div class="concept-title">Five Root Keys, Two Stores — HKCU, HKCR and HKCC Are Views Into HKLM and HKU</div>
+      <div class="concept-desc">
+        Every path starts at a predefined key, one of the roots at the top of regedit's tree, and only two of the
+        five hold data of their own. HKEY_LOCAL_MACHINE, written HKLM, describes the computer: its physical state,
+        including the bus type, system memory and installed hardware and software, in the subkeys HARDWARE, SAM <span class="acro-exp">(Security Account Manager)</span>,
+        SECURITY, SOFTWARE and SYSTEM. HKEY_USERS, HKU, holds the default configuration for new users and the
+        current user's configuration. The other three are views. HKEY_CURRENT_USER maps to the current user's
+        branch of HKU, a mapping made per process the first time the process refers to HKCU, from the security
+        context of the thread that did. If no hive is loaded for that context it maps to HKU\.DEFAULT instead, and
+        once made the mapping stays, even if the thread's context changes. HKEY_CURRENT_CONFIG is an alias for
+        HKLM\System\CurrentControlSet\Hardware Profiles\Current. The two real stores show through elsewhere too.
+        Regedit connected to another computer lists only HKEY_USERS and HKEY_LOCAL_MACHINE, reg accepts only HKLM
+        and HKU as roots on a remote computer, and event 4657 in the security log writes every key under one of
+        two roots, \REGISTRY\MACHINE or \REGISTRY\USER.
+        <!-- fact: Microsoft Learn, Predefined Keys: HKEY_LOCAL_MACHINE entries define the physical state of the computer, including data about the bus type, system memory, and installed hardware and software; HKEY_USERS entries define the default user configuration for new users on the local computer and the user configuration for the current user; HKEY_CURRENT_USER maps to the current user's branch in HKEY_USERS; the mapping is per process and is established the first time the process references HKEY_CURRENT_USER, based on the security context of the first thread to reference it; if this security context does not have a registry hive loaded in HKEY_USERS, the mapping is established with HKEY_USERS\.Default, and after it is established it persists even if the security context of the thread changes; HKEY_CURRENT_CONFIG is an alias for HKEY_LOCAL_MACHINE\System\CurrentControlSet\Hardware Profiles\Current. Microsoft Learn, Windows registry information for advanced users: when you access the registry of a remote computer, only two predefined keys appear, HKEY_USERS and HKEY_LOCAL_MACHINE. Microsoft Learn, reg add, updated 2024-01-04: if a remote computer is specified, valid root keys are HKLM and HKU. Microsoft Learn, 4657(S) A registry value was modified, updated 2021-09-07: Object Name is the full path and name of the registry key, in the format \REGISTRY\HIVE\PATH, where HKEY_LOCAL_MACHINE is \REGISTRY\MACHINE, HKEY_CURRENT_USER is \REGISTRY\USER\[USER_SID], the SID of the current user, HKEY_CLASSES_ROOT is \REGISTRY\MACHINE\SOFTWARE\Classes, HKEY_USERS is \REGISTRY\USER and HKEY_CURRENT_CONFIG is \REGISTRY\MACHINE\SYSTEM\ControlSet001\Hardware Profiles\Current | source: Microsoft Learn, "Predefined Keys", "Windows registry information for advanced users", "reg add" and "4657(S): A registry value was modified.", fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="concept-desc">
+        HKEY_CLASSES_ROOT holds file name extension associations and COM class registration, the ProgIDs, CLSIDs
+        and IIDs. It merges two keys. HKLM\Software\Classes holds the defaults for every user of the computer and
+        HKCU\Software\Classes the interactive user's own settings, and where both have an entry the user's wins,
+        so the computer's default can open .doc files with one program while one user opens them with another.
+        Writing through the merged view is where it surprises people. A new key written under HKCR lands in
+        HKLM\Software\Classes, but a value written to a key that exists under HKCU\Software\Classes as well lands
+        there. Microsoft's advice is to write to the real location, HKCU\Software\Classes for the user or
+        HKLM\Software\Classes for the default. A process running as anyone other than the interactive user
+        shouldn't use HKCR at all: it opens HKLM\Software\Classes directly, or calls RegOpenUserClassesRoot for a
+        given user's merged view.
+        <!-- fact: Microsoft Learn, HKEY_CLASSES_ROOT Key, updated 2021-01-07: HKCR contains file name extension associations and COM class registration information such as ProgIDs, CLSIDs, and IIDs; HKLM\Software\Classes contains default settings that can apply to all users on the local computer, HKCU\Software\Classes contains settings that apply only to the interactive user, and HKCR provides a view of the registry that merges the information from these two sources; the user-specific settings have priority over the default settings, for example the default setting might specify a particular application to handle .doc files and a user can override it; to change the settings for the interactive user, store the changes under HKCU\Software\Classes rather than HKCR, and to change the default settings, under HKLM\Software\Classes; if you write keys to a key under HKCR, the system stores the information under HKLM\Software\Classes, and if you write values to a key under HKCR and the key already exists under HKCU\Software\Classes, the system stores the information there instead; processes running in a security context other than that of the interactive user should not use HKCR with the registry functions, and can instead open HKLM\Software\Classes explicitly or call RegOpenUserClassesRoot for the merged view of a specified user | source: Microsoft Learn, "HKEY_CLASSES_ROOT Key", fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="dw">
+        <div class="dt">▸ THE ROOT KEYS, AND WHERE EACH ONE'S DATA LIVES</div>
+        <table class="ref-table">
+          <thead><tr><th>Root key</th><th>Holds</th><th>Where the data really is</th><th>As event 4657 writes it</th></tr></thead>
+          <tbody>
+            <tr><td><code>HKEY_LOCAL_MACHINE</code>, <code>HKLM</code></td><td>The computer: hardware, installed software and system configuration, the same for every user</td><td>Its own hives, in <code>%SystemRoot%\System32\Config</code></td><td><code>\REGISTRY\MACHINE</code></td></tr>
+            <tr><td><code>HKEY_USERS</code>, <code>HKU</code></td><td>The default configuration, and each user profile whose hive is loaded</td><td>Each user's <code>Ntuser.dat</code>, and the Default file for <code>.DEFAULT</code></td><td><code>\REGISTRY\USER</code></td></tr>
+            <tr><td><code>HKEY_CURRENT_USER</code>, <code>HKCU</code></td><td>The current user's preferences: environment variables, printers, network connections, application settings</td><td>Nowhere of its own: a branch of HKU, chosen per process</td><td><code>\REGISTRY\USER\</code> and the user's SID <span class="acro-exp">(Security Identifier)</span></td></tr>
+            <tr><td><code>HKEY_CLASSES_ROOT</code>, <code>HKCR</code></td><td>File name extension associations and COM class registration</td><td>Nowhere of its own: <code>HKLM\Software\Classes</code> merged with <code>HKCU\Software\Classes</code></td><td><code>\REGISTRY\MACHINE\SOFTWARE\Classes</code></td></tr>
+            <tr><td><code>HKEY_CURRENT_CONFIG</code>, <code>HKCC</code></td><td>The current hardware profile, as its differences from the standard configuration</td><td>Nowhere of its own: an alias for a key under <code>HKLM\System</code></td><td><code>\REGISTRY\MACHINE\SYSTEM\ControlSet001\Hardware Profiles\Current</code></td></tr>
+          </tbody>
+        </table>
+        <!-- fact: Microsoft Learn, Predefined Keys: HKEY_CURRENT_USER entries define the preferences of the current user, including the settings of environment variables, data about program groups, colors, printers, network connections, and application preferences; HKEY_CLASSES_ROOT entries define types or classes of documents and the properties associated with those types, used by Shell and COM applications; HKEY_CURRENT_CONFIG contains information about the current hardware profile and describes only the differences between the current hardware configuration and the standard configuration. Microsoft Learn, Registry Hives: most of the supporting files for the hives are in the %SystemRoot%\System32\Config directory; HKEY_CURRENT_USER has the supporting files Ntuser.dat and Ntuser.dat.log, and HKEY_USERS\.DEFAULT has Default, Default.log and Default.sav; user profile hives are located under the HKEY_USERS key | source: Microsoft Learn, "Predefined Keys" and "Registry Hives", fetched and read | checked: 2027-01 -->
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Don't use HKCU in code that runs as another account.</strong> HKCU means
+          whoever the process runs as, so a script that runs as the system account reads and writes
+          the system account's settings, not those of the person signed in. Microsoft says the HKCU and HKCR
+          handles shouldn't be used in a service or in an application that impersonates different users, and
+          names RegOpenCurrentUser as the call to use instead. For installers, the same trap is the
+          subject of <span class="xref">Install Contexts — System vs User</span>.
+          <!-- fact: Microsoft Learn, Predefined Keys: the HKEY_CLASSES_ROOT handle should not be used in a service or an application that impersonates different users; the HKEY_CURRENT_USER handle should not be used in a service or an application that impersonates different users, and such code should call the RegOpenCurrentUser function instead | source: Microsoft Learn, "Predefined Keys", fetched and read | checked: 2027-01 -->
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Hives</div>
+      <div class="concept-title">Hives Are Files — Where the Registry Sits on Disk, and How to Edit One Windows Hasn't Loaded</div>
+      <div class="concept-desc">
+        A hive is a group of keys, subkeys and values held in a set of files that are loaded into memory when
+        Windows starts or a user signs in. Most of those files are in %SystemRoot%\System32\Config, one set for each of
+        the machine's hives: Sam, Security, Software and System, which HKLM shows under the same names, and
+        Default, which is HKU\.DEFAULT. A user's settings are a hive of their own. Each time a new user signs in to
+        a computer, Windows creates a hive for them with a separate file, Ntuser.dat in the user's profile, and
+        shows it under HKEY_USERS. The extension says what each file holds. The file with none is the complete
+        copy of the hive, a .log file is a transaction log of changes to its keys and values, and a .sav file is
+        a backup copy; only System also has an .alt file, a backup of that critical hive. There are two formats:
+        the standard format, the only one Windows 2000 supported, and the latest, supported from Windows XP.
+        HKCU, HKLM\SAM, HKLM\Security and HKU\.DEFAULT still use the standard format, and every other hive the
+        latest.
+        <!-- fact: Microsoft Learn, Registry Hives, updated 2021-01-07: a hive is a logical group of keys, subkeys, and values in the registry that has a set of supporting files loaded into memory when the operating system is started or a user logs in; each time a new user logs on to a computer, a new hive is created for that user with a separate file for the user profile, the user profile hive, and user profile hives are located under the HKEY_USERS key; registry files have two formats, standard and latest; the standard format is the only format supported by Windows 2000, and the latest format is supported starting with Windows XP; HKEY_CURRENT_USER, HKLM\SAM, HKLM\Security and HKEY_USERS\.DEFAULT still use the standard format, and all other hives use the latest format; most of the supporting files are in the %SystemRoot%\System32\Config directory; no extension, a complete copy of the hive data; .alt, a backup copy of the critical HKLM\System hive, and only the System key has an .alt file; .log, a transaction log of changes to the keys and value entries in the hive; .sav, a backup copy of a hive; supporting files: HKLM\SAM, Sam, Sam.log and Sam.sav; HKLM\Security, Security, Security.log and Security.sav; HKLM\Software, Software, Software.log and Software.sav; HKLM\System, System, System.alt, System.log and System.sav; HKEY_USERS\.DEFAULT, Default, Default.log and Default.sav; HKEY_CURRENT_USER, Ntuser.dat and Ntuser.dat.log. Microsoft Learn, Create mandatory user profiles, updated 2025-08-18: the NTuser.dat file is the registry hive of each user's profile | source: Microsoft Learn, "Registry Hives" and "Create mandatory user profiles", fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="concept-desc">
+        Because a hive is a file, one that Windows hasn't loaded can still be edited by loading it yourself. The
+        case that comes up most is the Default user. Windows uses the default user profile as the template for
+        each new user's profile, so a setting written into C:\Users\Default\NTUSER.DAT reaches every account that
+        signs in for the first time afterward, and no account that has a profile from before. Windows doesn't load that hive
+        on its own. In regedit, select HKEY_USERS and choose File, Load Hive, open the file and give it a
+        temporary key name, make the change under that key, then select the key and choose Unload Hive. Two
+        limits apply. Some settings, Default Apps among them, are protected by a hash tied to the user, so Windows
+        treats copied ones as invalid and resets them at first sign-in. And a mandatory profile is the same file
+        under another name: an administrator makes a roaming profile mandatory by renaming Ntuser.dat to
+        Ntuser.man, and the .man extension makes the profile read-only.
+        <!-- fact: Microsoft Learn, Customize the default user profile by using CopyProfile, updated 2022-05-16: Windows uses the default user profile as a template to assign a profile to each new user, and by customizing the default user profile you can configure settings for all user accounts that are created on the computer; some user profile settings, including Default Apps, are encrypted by using a hash that is specific to the user, and if you copy these settings to another user profile Windows treats them as invalid and resets them the first time that the user signs in; in Registry Editor select HKEY_USERS and on the File menu select Load Hive; the default user hive isn't present by default and must be loaded, edited, and then unloaded manually; type C:\Users\Default\NTUSER.DAT in the File name box, type a temporary name in the Key Name box, then on the File menu select UnLoad Hive. Microsoft Learn, Run a logon script once a new user logs on, original KB number 325347, updated 2026-02-12: the steps apply only to new users who have never logged on to the computer, and if a user already has a local user profile or a roaming profile, the script or program doesn't run. Microsoft Learn, Create mandatory user profiles: a mandatory user profile is a roaming user profile that has been preconfigured by an administrator; user profiles become mandatory profiles when the administrator renames the NTuser.dat file of each user's profile from NTuser.dat to NTuser.man, and the .man extension causes the user profile to be a read-only profile | source: Microsoft Learn, "Customize the default user profile by using CopyProfile", "Run a logon script once a new user logs on" and "Create mandatory user profiles", fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="dw">
+        <div class="dt">▸ THE FILES BEHIND EACH HIVE</div>
+        <table class="ref-table">
+          <thead><tr><th>Hive</th><th>Shown as</th><th>Files</th><th>Loaded</th></tr></thead>
+          <tbody>
+            <tr><td>SAM</td><td><code>HKLM\SAM</code></td><td><code>Sam</code>, <code>Sam.log</code>, <code>Sam.sav</code> in <code>System32\Config</code></td><td>When Windows starts</td></tr>
+            <tr><td>Security</td><td><code>HKLM\SECURITY</code></td><td><code>Security</code>, with its .log and .sav</td><td>When Windows starts</td></tr>
+            <tr><td>Software</td><td><code>HKLM\SOFTWARE</code></td><td><code>Software</code>, with its .log and .sav</td><td>When Windows starts</td></tr>
+            <tr><td>System</td><td><code>HKLM\SYSTEM</code>, and HKCC inside it</td><td><code>System</code>, the only hive with an <code>.alt</code> copy as well</td><td>When Windows starts</td></tr>
+            <tr><td>Default</td><td><code>HKU\.DEFAULT</code></td><td><code>Default</code>, with its .log and .sav</td><td>When Windows starts</td></tr>
+            <tr><td>A user's hive</td><td><code>HKU\</code> and the user's SID, and HKCU to that user's processes</td><td><code>Ntuser.dat</code> and <code>Ntuser.dat.log</code> in the user's profile</td><td>When the user signs in</td></tr>
+            <tr><td>The Default user</td><td>Nothing, until someone loads it</td><td><code>C:\Users\Default\NTUSER.DAT</code></td><td>Only by hand; it's copied into each new profile</td></tr>
+          </tbody>
+        </table>
+        <!-- fact: Microsoft Learn, Registry Hives: supporting files are loaded into memory when the operating system is started or a user logs in; HKEY_CURRENT_CONFIG has the supporting files System, System.alt, System.log and System.sav. Microsoft Learn, Registry Virtualization, updated 2022-04-18: per-user locations under HKEY_USERS are named by the user's SID, for example HKEY_USERS\ followed by the user SID and _Classes\VirtualStore. Microsoft Learn, Customize the default user profile by using CopyProfile: the default user hive, C:\Users\Default\NTUSER.DAT, isn't present by default and must be loaded, edited, and then unloaded manually | source: Microsoft Learn, "Registry Hives", "Registry Virtualization" and "Customize the default user profile by using CopyProfile", fetched and read | checked: 2027-01 -->
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Don't count on the RegBack folder.</strong> Since Windows 10, version 1803,
+          Windows no longer backs up the system registry to \Windows\System32\config\RegBack. The folder still
+          shows each hive, but every file is 0 KB, by design, to shrink Windows' footprint on disk. Microsoft's
+          answer for a corrupt hive is a system restore point, one rung of the ladder in
+          <span class="xref">Windows Will Not Start — The Repair Ladder, Safe Mode to Reset</span>. The old backup
+          can be switched back on with a REG_DWORD named EnablePeriodicBackup, set to 1 under
+          HKLM\System\CurrentControlSet\Control\Session Manager\Configuration Manager, and a restart; Windows then
+          backs up at restart and creates a RegIdleBackup task for the backups after that.
+          <!-- fact: Microsoft Learn, The system registry is no longer backed up to the RegBack folder starting in Windows 10 version 1803, original KB number 4509719, updated 2026-02-12: starting in Windows 10, version 1803, Windows no longer automatically backs up the system registry to the RegBack folder; browsing to the \Windows\System32\config\RegBack folder still shows each registry hive, but each file is 0 kb in size; the change is by design and is intended to help reduce the overall disk footprint size of Windows; to recover a system with a corrupt registry hive, Microsoft recommends that you use a system restore point; the legacy backup behavior can be re-enabled by configuring HKLM\System\CurrentControlSet\Control\Session Manager\Configuration Manager\EnablePeriodicBackup, type REG_DWORD, value 1, and then restarting the computer; Windows then backs up the registry to the RegBack folder when the computer restarts, and creates a RegIdleBackup task to manage subsequent backups, stored in the Scheduled Task Library in the Microsoft\Windows\Registry folder | source: Microsoft Learn, "The system registry is no longer backed up to the RegBack folder starting in Windows 10 version 1803", fetched and read | checked: 2027-01 -->
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Values</div>
+      <div class="concept-title">Every Value Carries a Type — Strings, Numbers and Bytes, and What the Reader Must Check</div>
+      <div class="concept-desc">
+        A value has three parts: a name, a type and the data. The type is recorded when a program writes the value
+        and handed back when one reads it. Strings come in three kinds. REG_SZ is a single null-terminated string.
+        REG_EXPAND_SZ is a string holding unexpanded references to environment variables, such as %PATH%: the
+        registry keeps the percent signs as written, and the references are resolved when a program or service
+        uses the data, by calling ExpandEnvironmentStrings. REG_MULTI_SZ is a list, a sequence of null-terminated
+        strings closed by an empty one, which is why it can't hold an empty string anywhere in the middle. The
+        numbers are REG_DWORD, four bytes, and REG_QWORD, eight bytes, both stored little-endian because Windows is
+        designed to run on little-endian architectures, and REG_DWORD_BIG_ENDIAN exists for the other byte order.
+        REG_BINARY is bytes in any form, which regedit shows in hexadecimal, REG_NONE has no defined type, and
+        REG_LINK holds the target path of a symbolic link.
+        <!-- fact: Microsoft Learn, Registry value types, updated 2023-02-09: the registry value types are defined in the winnt.h header file; REG_BINARY, binary data in any form; REG_DWORD, a 32-bit number; REG_DWORD_LITTLE_ENDIAN, a 32-bit number in little-endian format, and because Windows is designed to run on little-endian computer architectures this value is defined as REG_DWORD in the Windows header files; REG_DWORD_BIG_ENDIAN, a 32-bit number in big-endian format; REG_EXPAND_SZ, a null-terminated string that contains unexpanded references to environment variables, for example %PATH%, and to expand the references use the ExpandEnvironmentStrings function; REG_LINK, a null-terminated Unicode string that contains the target path of a symbolic link created by calling RegCreateKeyEx with REG_OPTION_CREATE_LINK; REG_MULTI_SZ, a sequence of null-terminated strings, terminated by an empty string, and it's not possible to include a zero-length string in the sequence; REG_NONE, no defined value type; REG_QWORD, a 64-bit number, with REG_QWORD_LITTLE_ENDIAN defined as REG_QWORD; REG_SZ, a null-terminated string. Microsoft Learn, Windows registry information for advanced users: REG_EXPAND_SZ includes variables that are resolved when a program or service uses the data; REG_BINARY is displayed in Registry Editor in hexadecimal format | source: Microsoft Learn, "Registry value types" and "Windows registry information for advanced users", fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="concept-desc">
+        The type is a claim the writer makes, and nothing enforces what follows it. Learn warns that a REG_SZ,
+        REG_MULTI_SZ or REG_EXPAND_SZ string might not have been stored with its terminating null, so code that
+        reads one has to make sure it's terminated before using it, or it can overrun a buffer. A REG_MULTI_SZ
+        should finish with two nulls. The common writer's mistake is the same null from the other side: the length
+        passed when writing a string has to count the terminating null, and C's strlen doesn't, so the right
+        length is strlen plus one. The script below demonstrates the byte order and the list in Python, with no Windows
+        involved: a DWORD of 0x12345678 stored lowest byte first, and Learn's own routine for
+        walking a REG_MULTI_SZ, which stops at the first empty string.
+        <!-- fact: Microsoft Learn, Registry value types, String values: if data has the REG_SZ, REG_MULTI_SZ, or REG_EXPAND_SZ type, the string might not have been stored with the proper terminating null characters, so when reading a string from the registry you must ensure that the string is properly terminated before using it, otherwise it might overwrite a buffer; REG_MULTI_SZ strings should have two terminating null characters; when you write a string to the registry you must specify the length of the string including the terminating null character, and a common error is to use strlen, which returns only the count of characters, not counting the terminating null, so calculate the length as strlen(string) + 1; the page's example walks a REG_MULTI_SZ with a loop that prints each string until it reaches an empty one | source: Microsoft Learn, "Registry value types", fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="dw">
+        <pre class="code-block"><span class="com"># demo277.py, run with python3 -I</span>
+<span class="kw">import</span> struct
+<span class="fn">print</span>(struct.pack(<span class="str">'&lt;I'</span>, 0x12345678).hex(<span class="str">' '</span>))   <span class="com"># a REG_DWORD of 0x12345678, as stored</span>
+<span class="fn">print</span>(struct.pack(<span class="str">'&lt;Q'</span>, 1).hex(<span class="str">' '</span>))            <span class="com"># a REG_QWORD of 1, as stored</span>
+
+<span class="kw">def</span> <span class="fn">walk</span>(s):                                    <span class="com"># Learn's multi-string walk</span>
+    out, i = [], 0
+    <span class="kw">while</span> s[i] != <span class="str">'\0'</span>:
+        j = s.index(<span class="str">'\0'</span>, i)
+        out.append(s[i:j])
+        i = j + 1
+    <span class="kw">return</span> out
+
+<span class="fn">print</span>(walk(<span class="str">'String1\0String2\0String3\0LastString\0\0'</span>))
+<span class="fn">print</span>(walk(<span class="str">'fax\0\0mail\0\0'</span>))                  <span class="com"># an empty string ends the list early</span>
+
+<span class="com"># output</span>
+78 56 34 12
+01 00 00 00 00 00 00 00
+['String1', 'String2', 'String3', 'LastString']
+['fax']</pre>
+        <!-- fact: run in this container with Python 3.13: struct.pack with the little-endian format I on 0x12345678 printed 78 56 34 12, and with Q on 1 printed 01 followed by seven 00 bytes; a loop modeled on Learn's SampleSzz, which prints each string and advances past its terminating null until it reaches an empty string, returned String1, String2, String3 and LastString for Learn's example String1, String2, String3, LastString followed by two nulls, and returned only fax for fax, an empty string, mail; Microsoft Learn, Registry value types: little-endian format stores the least significant byte at the lowest address, so a 32-bit number such as 0x12345678 is stored as the bytes 78 56 34 12 | source: runs in this container; Microsoft Learn, "Registry value types", fetched and read | checked: 2027-01 -->
+        <div class="dt">▸ THE TYPES, AND WHAT POWERSHELL CALLS THEM</div>
+        <table class="ref-table">
+          <thead><tr><th>Type</th><th>Holds</th><th>PowerShell's <code>-Type</code></th><th>Watch for</th></tr></thead>
+          <tbody>
+            <tr><td><code>REG_SZ</code></td><td>One string</td><td><code>String</code>, the default</td><td>May be stored without its terminating null</td></tr>
+            <tr><td><code>REG_EXPAND_SZ</code></td><td>A string with <code>%VARIABLE%</code> references</td><td><code>ExpandString</code></td><td>Expanded by the program that reads it, not by the registry</td></tr>
+            <tr><td><code>REG_MULTI_SZ</code></td><td>A list of strings</td><td><code>MultiString</code></td><td>An empty entry ends the list</td></tr>
+            <tr><td><code>REG_DWORD</code></td><td>A four-byte number</td><td><code>DWord</code></td><td>Stored lowest byte first</td></tr>
+            <tr><td><code>REG_QWORD</code></td><td>An eight-byte number</td><td><code>QWord</code></td><td>Stored lowest byte first</td></tr>
+            <tr><td><code>REG_BINARY</code></td><td>Bytes in any form</td><td><code>Binary</code></td><td>Regedit shows it in hexadecimal</td></tr>
+            <tr><td>Hardware resource lists and others</td><td>Types PowerShell doesn't support</td><td><code>Unknown</code></td><td>Written by the system, read as binary</td></tr>
+          </tbody>
+        </table>
+        <!-- fact: Microsoft Learn, about_Registry_Provider, updated 2025-09-29: the Type dynamic parameter establishes or changes the data type of a registry value, and the default is String (REG_SZ); String is used for REG_SZ values, ExpandString for REG_EXPAND_SZ values, with unexpanded references to environment variables that are expanded when the value is retrieved, Binary for REG_BINARY values, DWord for REG_DWORD values, MultiString for REG_MULTI_SZ values, QWord for REG_QWORD values, and Unknown indicates an unsupported registry data type such as REG_RESOURCE_LIST values. Microsoft Learn, Windows registry information for advanced users: REG_RESOURCE_LIST, REG_RESOURCE_REQUIREMENTS_LIST and REG_FULL_RESOURCE_DESCRIPTOR are series of nested arrays detected and written by the system and displayed in Registry Editor in hexadecimal format as a Binary Value | source: Microsoft Learn, "about_Registry_Provider" and "Windows registry information for advanced users", fetched and read | checked: 2027-01 -->
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Name the type every time you write a value.</strong> PowerShell's registry
+          provider documents String as its default type, so a number meant to be a DWORD needs
+          <code>-Type DWord</code> spelled out, and reg add takes the type in <code>/t</code>. When a setting
+          doesn't take, read back the type along with the data before anything else: a path and a name can both
+          be right while the type is wrong.
+          <!-- fact: Microsoft Learn, about_Registry_Provider: the Type parameter's default is String (REG_SZ), and the page's example creates a DWORD value with New-ItemProperty -Path $path -Name Test -Type DWord -Value 1. Microsoft Learn, reg add: /t specifies the type for the registry entry | source: Microsoft Learn, "about_Registry_Provider" and "reg add", fetched and read | checked: 2027-01 -->
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Tools</div>
+      <div class="concept-title">Regedit, the reg Command and PowerShell — Three Ways In, and One Caution for All of Them</div>
+      <div class="concept-desc">
+        Registry Editor, which Microsoft names as Regedit.exe or Regedt32.exe, draws each root key as a folder
+        and lets you find, add, change, delete and rename keys and values. Its Edit menu's Permissions shows who
+        can do what to a key, because every key has a security descriptor of its own. A key created without an
+        explicit one gets a default descriptor whose access control lists are inherited from its direct parent,
+        and when a program opens a key, Windows checks the access it asks for, such as KEY_READ or KEY_WRITE,
+        against that descriptor; if the access isn't granted, the open fails.
+        <!-- fact: Microsoft Learn, Windows registry information for advanced users: administrators can modify the registry by using Registry Editor, Regedit.exe or Regedt32.exe; Registry Editor can locate a subtree, key, subkey, or value, add a subkey or a value, change a value, delete a subkey or a value, and rename a subkey or a value, and its navigation area displays folders, each representing a predefined key on the local computer. Microsoft Learn, Registry Key Security and Access Rights, updated 2021-01-07: you can specify a security descriptor for a registry key when you call the RegCreateKeyEx or RegSetKeySecurity function, and if you specify NULL the key gets a default security descriptor whose ACLs are inherited from its direct parent key; KEY_READ is 0x20019, KEY_WRITE is 0x20006 and KEY_ALL_ACCESS is 0xF003F; when you call RegOpenKeyEx the system checks the requested access rights against the key's security descriptor, and if the user does not have the correct access to the registry key, the open operation fails; to view the current access rights for a key, including the predefined keys, use the Registry Editor, navigate to the key, go to the Edit menu and select Permissions | source: Microsoft Learn, "Windows registry information for advanced users" and "Registry Key Security and Access Rights", fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="concept-desc">
+        The reg command does the same work from a command line or a script. reg query lists the next tier of subkeys
+        and values under a key: /v names one value, /s goes down through every subkey, /f searches for a pattern, and /reg:32 or /reg:64
+        picks which registry view to read. reg add writes a value, with /v for its name, /t for its type, /d for
+        the data and /f to add it without asking for confirmation. reg export writes keys to a .reg file and reg import
+        reads one back in, both on the local computer only. reg save copies a key to a file and reg restore writes
+        it back; reg load mounts a saved file under a new key, and reg unload takes it away again. Each operation
+        exits with 0 when it succeeds and 1 when it fails, which is what lets a script rely on it.
+        <!-- fact: Microsoft Learn, Windows registry information for advanced users: administrators can also modify the registry with Group Policy, System Policy, Registry .reg files, scripts, and the Console Registry Tool for Windows, Reg.exe. Microsoft Learn, reg commands, updated 2023-02-03: reg add, compare, copy, delete, export, import, load, query, restore, save and unload; reg query returns a list of the next tier of subkeys and entries located under a specified subkey; reg export copies subkeys, entries and values of the local computer into a file; reg import copies the contents of a file containing exported registry subkeys, entries and values into the registry of the local computer; reg load writes saved subkeys and entries into a different subkey; reg restore writes saved subkeys and entries back to the registry; reg unload removes a section of the registry that was loaded using reg load. Microsoft Learn, reg query, updated 2023-02-03: /v, the value name to query; /s, query all subkeys and value names recursively; /f, the data or pattern to search for; /reg:32 and /reg:64, access the key using the 32-bit or the 64-bit registry view; return values 0, success, and 1, failure. Microsoft Learn, reg add: /v, the name of the registry entry; /t, its type; /d, its data; /f, adds the entry without prompting for confirmation. Microsoft Learn, reg export, updated 2023-02-03: the export operation only works with the local computer, and the file must have a .reg extension; reg load, updated 2023-02-03: the file must be created in advance by using the reg save command and must have a .hiv extension, and returns 0 for success and 1 for failure; reg save, updated 2023-02-03: saves a copy of specified subkeys, entries, and values of the registry in a specified file | source: Microsoft Learn, "Windows registry information for advanced users", "reg commands", "reg query", "reg add", "reg export", "reg load" and "reg save", fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="concept-desc">
+        PowerShell reaches the registry through its Registry provider, which exposes two drives, HKLM: and HKCU:.
+        Keys are items that hold other keys, the way folders do, so Set-Location moves into one and Get-ChildItem lists its
+        subkeys, just as they would on a disk. Values aren't items in that hierarchy but properties of their key,
+        which PowerShell calls item properties, read with Get-ItemProperty and written with New-ItemProperty or
+        Set-ItemProperty. Any root can also be named in full after the provider's name and two colons, as in
+        Registry::HKEY_LOCAL_MACHINE\Software, which is the way to reach HKEY_USERS, a root with no drive of its
+        own.
+        <!-- fact: Microsoft Learn, about_Registry_Provider: the PowerShell Registry provider lets you get, add, change, clear, and delete registry keys, entries, and values; its drives are HKLM: and HKCU:; the Registry drives are a hierarchical namespace containing the registry keys and subkeys, and registry entries and values aren't components of that hierarchy but properties of each of the keys; in a Registry drive each key is a container, use Get-ChildItem to view registry keys and Set-Location to navigate to a key path; registry values are attributes of a registry key, called Item Properties; the path syntax using the provider name followed by two colons allows the full HIVE name instead of the mapped drive name, for example cd Registry::HKEY_LOCAL_MACHINE\Software; supported cmdlets include Get-Location, Set-Location, Get-Item, Get-ChildItem, Get-ItemProperty, New-ItemProperty and Set-ItemProperty; dir and ls are aliases for Get-ChildItem and cd for Set-Location | source: Microsoft Learn, "about_Registry_Provider", fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="dw">
+        <pre class="code-block"><span class="com">REM reg: read one value, then write one with its type named</span>
+<span class="fn">reg</span> query HKLM\SYSTEM\CurrentControlSet\Services\Spooler /v Start
+<span class="fn">reg</span> add HKLM\Software\MyCo /v Data /t REG_BINARY /d fe340ead
+<span class="com">REM Save a key to a file before changing it; reg restore puts it back</span>
+<span class="fn">reg</span> save HKLM\Software\MyCo\MyApp AppBkUp.hiv
+
+<span class="com"># PowerShell: the same key as an item, its values as item properties</span>
+<span class="fn">Get-ItemProperty</span> <span class="var">-Path</span> HKLM:\SYSTEM\CurrentControlSet\Services\Spooler
+<span class="fn">New-ItemProperty</span> <span class="var">-Path</span> HKLM:\SOFTWARE\ContosoCompany <span class="var">-Name</span> Test <span class="var">-Type</span> DWord <span class="var">-Value</span> 1
+<span class="fn">Get-ChildItem</span> Registry::HKEY_USERS     <span class="com"># a root with no drive of its own</span></pre>
+        <!-- fact: Windows commands, taken from the examples on Microsoft Learn and not run here, since this container has no Windows: reg save's example saves HKLM\Software\MyCo\MyApp into the current folder as AppBkUp.hiv; reg add's example adds a value named Data of type REG_BINARY with data fe340ead to HKLM\Software\MyCo; about_Registry_Provider's examples use Get-Item and Get-ChildItem on HKLM:\SYSTEM\CurrentControlSet\Services\Spooler and create a DWORD value with New-ItemProperty on HKLM:\SOFTWARE\ContosoCompany; reg save's remarks: before editing any registry entries, save the parent subkey using reg save, and if the edit fails, restore the original subkey using reg restore | source: Microsoft Learn, "reg save", "reg add" and "about_Registry_Provider", fetched and read | checked: 2027-01 -->
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Change a setting through the tool that owns it, and save the key before you touch it directly.</strong>
+          Microsoft's own caution on the reg command is to edit the registry directly only when there's no
+          alternative: the editor bypasses the safeguards that the usual settings tools
+          apply, and a bad setting can degrade performance, damage the system or mean
+          reinstalling Windows. If you must, back it up first, with reg save on the parent key or an export of the
+          keys you're about to edit. On a managed device the tool that owns a setting is often a policy, and which
+          policy won is the subject of <span class="xref">Policy Conflicts — Proving Which One Won</span>.
+          <!-- fact: Microsoft Learn, reg commands, Caution: don't edit the registry directly unless you have no alternative; the registry editor bypasses standard safeguards, allowing settings that can degrade performance, damage your system, or even require you to reinstall Windows; you can safely alter most registry settings by using the programs in Control Panel or Microsoft Management Console (MMC); if you must edit the registry directly, back it up first. Microsoft Learn, reg save: before editing any registry entries, you must save the parent subkey using the reg save command, and if the edit fails you can restore the original subkey using the reg restore operation. Microsoft Learn, Windows registry information for advanced users: before you edit the registry, export the keys in the registry that you plan to edit, or back up the whole registry | source: Microsoft Learn, "reg commands", "reg save" and "Windows registry information for advanced users", fetched and read | checked: 2027-01 -->
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Who Reads It</div>
+      <div class="concept-title">Services, Run Keys, Uninstall Entries and Policy — the Keys Worth Knowing, and How to Watch Them Change</div>
+      <div class="concept-desc">
+        A few keys explain a lot of what Windows does. HKLM\SYSTEM\CurrentControlSet\Services holds a key for each
+        service and driver on the system, and its Start value says when that one loads: 0 by the boot loader, 1 by
+        the I/O <span class="acro-exp">(Input/Output)</span> subsystem, 2 automatically by the Service Control Manager during startup, 3 on demand, and 4 not
+        at all, because it's disabled. HKLM\Software\Microsoft\Windows\CurrentVersion\Uninstall holds the entries
+        installers write about themselves. Windows Installer writes a subkey named by the package's product code GUID <span class="acro-exp">(Globally Unique Identifier)</span>, with
+        values such as DisplayName and DisplayVersion taken from the package's own properties. Under
+        WOW64, a 32-bit program writing to that key is redirected to a different one, and the topic on what
+        WOW64 redirects, under See also, shows where.
+        The Group Policy Object Editor keeps its registry-based settings in two Registry.pol files under
+        \Windows\System32\GroupPolicy, one for computer settings and one for user settings, and each entry names
+        a key path without HKLM or HKCU, because the file it's in decides which root it goes to. Where those files
+        sit in a domain, and the policy branches of the registry they end up in, are in
+        <span class="xref">Group Policy Architecture — Where the Settings Actually Live</span>.
+        <!-- fact: Microsoft Learn, Registry Redirector, updated 2019-08-23: the registry redirector isolates 32-bit and 64-bit applications by providing separate logical views of certain portions of the registry on WOW64, and redirected keys are mapped to physical locations under Wow6432Node, HKEY_LOCAL_MACHINE\Software to HKEY_LOCAL_MACHINE\Software\Wow6432Node. Microsoft Learn, Registry Keys Affected by Windows Installations That Include Windows on Windows (WOW) Support For Multiple Processor Architectures, updated 2022-03-25: on Windows Server 2008 R2, Windows 7 and newer, HKEY_LOCAL_MACHINE\SOFTWARE is redirected and subkeys inherit the parent key's behavior unless otherwise specified; the table lists CurrentVersion\App Paths, Group Policy, Policies and Setup as shared and lists no Uninstall key, so CurrentVersion\Uninstall is redirected | source: Microsoft Learn, "Registry Redirector" and "Registry Keys Affected by Windows Installations That Include Windows on Windows (WOW) Support For Multiple Processor Architectures", fetched and read | checked: 2027-01 -->
+        <!-- fact: Microsoft Learn, HKLM\SYSTEM\CurrentControlSet\Services Registry Tree, updated 2024-10-09: the Services registry tree stores information about each service on the system, and each driver has a key of the form HKLM\SYSTEM\CurrentControlSet\Services\DriverName; the Start value specifies when the service should be started: 0x0, Boot, loaded by the boot loader; 0x1, System, loaded by the I/O subsystem; 0x2, Automatic, loaded automatically by the Service Control Manager during system startup; 0x3, Demand, loaded automatically by PnP if it is needed for a device; 0x4, Disabled, the service is disabled and will not be loaded. Microsoft Learn, Windows Installer Properties for the Uninstall Registry Key, updated 2021-03-30: installer properties give the values written under HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Uninstall, stored in a subkey identified by the application's product code GUID; DisplayName from the ProductName property, DisplayVersion derived from ProductVersion, Publisher from the Manufacturer property. Microsoft Learn, Registry Policy File Format, updated 2018-05-31: the Group Policy Object Editor stores registry-based configuration settings in two Registry.pol files, stored in folders under the drive:\Windows\System32\GroupPolicy folder, one containing computer settings and the other user settings; the editor saves the settings to these files on exit and imports them on startup; the header holds the signature REGFILE_SIGNATURE, 0x67655250, and a version; the body holds entries of the form key;value;type;size;data in brackets, and the key path must not include HKEY_LOCAL_MACHINE or HKEY_CURRENT_USER, since the location of the file determines which of these keys is used | source: Microsoft Learn, "HKLM\SYSTEM\CurrentControlSet\Services Registry Tree", "Windows Installer Properties for the Uninstall Registry Key" and "Registry Policy File Format", fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="concept-desc">
+        Four keys start programs at sign-in: Run and RunOnce, each under both HKLM and HKCU at
+        Software\Microsoft\Windows\CurrentVersion. Run starts its programs every time the user signs in. RunOnce
+        starts them once, and deletes the value before the command runs unless the value's name begins with an
+        exclamation point, which puts the deletion off until after. Each value's data is a command line of no
+        more than 260 characters, the order among several values is indeterminate, Safe Mode ignores the keys
+        unless a RunOnce value's name starts with an asterisk, and the machine-wide RunOnce runs only when a member
+        of Administrators signs in after the restart. That makes them one of the first places an intruder uses and
+        an investigator checks. MITRE ATT&amp;CK <span class="acro-exp">(Adversarial Tactics, Techniques, and Common Knowledge)</span> lists registry run keys and the startup folder as sub-technique
+        T1547.001, under both persistence and privilege escalation: the program runs in the user's context, with
+        that account's permissions. To see such a change when it happens, add "Set Value" auditing to the key's
+        SACL <span class="acro-exp">(System Access Control List)</span>. Windows then logs event 4657 each time a value under the key is
+        created, modified or deleted, with the process that did it and the old and new values, though not when the
+        key itself changes.
+        <!-- fact: Microsoft Learn, Run and RunOnce Registry Keys, updated 2026-02-21: the Run key makes the program run every time the user logs on, while the RunOnce key makes the program run one time, and then the key is deleted; the keys can be set for the user or the machine; the data value is a command line no longer than 260 characters; if more than one program is registered under a key, the order in which they run is indeterminate; the four keys are HKEY_LOCAL_MACHINE and HKEY_CURRENT_USER, Software\Microsoft\Windows\CurrentVersion\Run and RunOnce; HKLM RunOnce only executes when members of the Administrators group log on after the reboot; by default the value of a RunOnce key is deleted before the command line is run, and an exclamation point prefix defers deletion until after the command runs; by default these keys are ignored in Safe Mode, and an asterisk prefix on a RunOnce value name forces the program to run even in Safe Mode. MITRE ATT&CK, T1547.001, Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder, version 2.1, last modified 04 November 2026: adversaries may achieve persistence by adding a program to a startup folder or referencing it with a Registry run key, and the program is executed when a user logs in, under the context of the user and with the account's associated permissions level; tactics Persistence and Privilege Escalation. Microsoft Learn, 4657(S) A registry value was modified: subcategory Audit Registry; the event generates when a registry key value was modified, not when a registry key was modified, and only if Set Value auditing is set in the registry key's SACL; it records the Object Name, the Operation Type, such as new registry value created, registry value deleted or existing registry value modified, the Process ID and Process Name, and the old and new value types and values | source: Microsoft Learn, "Run and RunOnce Registry Keys" and "4657(S): A registry value was modified."; MITRE ATT&CK, T1547.001, fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="dw">
+        <div class="dt">▸ KEYS THAT EXPLAIN WHAT WINDOWS DOES</div>
+        <table class="ref-table">
+          <thead><tr><th>Key or file</th><th>What's in it</th><th>Why it matters</th></tr></thead>
+          <tbody>
+            <tr><td><code>HKLM\SYSTEM\CurrentControlSet\Services\</code> name</td><td>One key per service or driver, with <code>Start</code> from 0 to 4</td><td>A service that never starts may simply be set to 4, Disabled</td></tr>
+            <tr><td><code>…\CurrentVersion\Run</code>, in HKLM and HKCU</td><td>One command line per value, up to 260 characters</td><td>Runs at every sign-in: ATT&amp;CK's T1547.001</td></tr>
+            <tr><td><code>…\CurrentVersion\RunOnce</code>, in HKLM and HKCU</td><td>The same, run once; the value goes first unless its name starts with <code>!</code></td><td>HKLM's runs only for an administrator; <code>*</code> runs it in Safe Mode</td></tr>
+            <tr><td><code>HKLM\Software\Microsoft\Windows\CurrentVersion\Uninstall</code></td><td>A subkey per product code GUID, with <code>DisplayName</code> and <code>DisplayVersion</code></td><td>What an installer says about itself; 32-bit entries sit in a different view</td></tr>
+            <tr><td><code>Registry.pol</code>, in <code>System32\GroupPolicy</code></td><td>Group Policy's registry settings, one file for the computer and one for users</td><td>Each entry leaves out the root; the file's folder supplies it</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Audit the handful of keys that start programs, not the whole registry.</strong>
+          Microsoft's guidance for event 4657 is to watch for every event on a key that's sensitive or critical, and
+          the Run and RunOnce keys and the Services tree qualify, since a value written there can start a program
+          the next time the machine starts or someone signs in. Its other suggestion works on any key: flag a
+          process name outside the standard folders, not in System32 or Program Files. Which other Windows events
+          to collect is in <span class="xref">Windows Event Logs — The IDs That Matter</span>, and choosing a
+          persistence mechanism from the intruder's side, along with removing it, is in
+          <span class="xref">Persistence — Choosing a Mechanism You Can Also Remove</span>.
+          <!-- fact: Microsoft Learn, 4657(S) A registry value was modified, Security Monitoring Recommendations: if Object Name is a sensitive or critical registry key for which you need to monitor any modification of its values, monitor all 4657 events; you can monitor to see if Process Name is not in a standard folder, for example not in System32 or Program Files, or is in a restricted folder. Microsoft Learn, Run and RunOnce Registry Keys: the Run key makes a program run every time the user logs on. Microsoft Learn, HKLM\SYSTEM\CurrentControlSet\Services Registry Tree: a Start value of 0x2, Automatic, is loaded automatically by the Service Control Manager during system startup | source: Microsoft Learn, "4657(S): A registry value was modified.", "Run and RunOnce Registry Keys" and "HKLM\SYSTEM\CurrentControlSet\Services Registry Tree", fetched and read | checked: 2027-01 -->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ── TOPIC: BITLOCKER AT SCALE ───────────────────────── -->
 <div class="topic" data-reviewed="2026-11">
   <div class="topic-header">

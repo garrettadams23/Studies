@@ -261,7 +261,7 @@ LAYER1 = {
   C('Scheduled jobs: cron', r"\bcron\b", r"\bcrontab\b"),
   C('SSH and keys', r"\bSSH\b", r"\bssh-keygen\b", r"\bauthorized_keys\b"),
   C('Windows registry',
-    r"\bWindows [Rr]egistry\b", r"\bregistry hives?\b", r"\bHKLM\b", r"\bregedit\b", hole='a topic in endpoint'),
+    r"\bWindows [Rr]egistry\b", r"\bregistry hives?\b", r"\bHKLM\b", r"\bregedit\b"),
   C('Windows services',
     r"\bWindows [Ss]ervices\b", r"\bservices\.msc\b", r"\bstartup types?\b",
     hole='a topic in endpoint, with scheduled tasks'),
