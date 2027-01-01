@@ -2574,6 +2574,24 @@ const READERS = [
     ["communication administratively prohibited", "", "net/icmp-what-ping-and-traceroute-send-and-what-comes-back"],
     ["source quench", "", "net/icmp-what-ping-and-traceroute-send-and-what-comes-back"],
     ["icmpv6 firewall rules", "", "net/icmp-what-ping-and-traceroute-send-and-what-comes-back"],
+    // ── two-hundred-and-seventy-second wave: User Account Control, the third hole the knowledge map found.
+    // Added before the card, so every query wants a topic that does not exist yet, by the slug of its title ──
+    ["what is uac", "", "endpoint/user-account-control-why-an-administrator-runs-as-a-standard"],
+    ["uac prompt", "", "endpoint/user-account-control-why-an-administrator-runs-as-a-standard"],
+    ["run as administrator", "", "endpoint/user-account-control-why-an-administrator-runs-as-a-standard"],
+    ["admin approval mode", "", "endpoint/user-account-control-why-an-administrator-runs-as-a-standard"],
+    ["consent prompt vs credential prompt", "", "endpoint/user-account-control-why-an-administrator-runs-as-a-standard"],
+    ["secure desktop", "", "endpoint/user-account-control-why-an-administrator-runs-as-a-standard"],
+    ["integrity levels", "", "endpoint/user-account-control-why-an-administrator-runs-as-a-standard"],
+    ["filtered token", "", "endpoint/user-account-control-why-an-administrator-runs-as-a-standard"],
+    ["administrator protection", "", "endpoint/user-account-control-why-an-administrator-runs-as-a-standard"],
+    ["requestedexecutionlevel", "", "endpoint/user-account-control-why-an-administrator-runs-as-a-standard"],
+    ["uac virtualization", "", "endpoint/user-account-control-why-an-administrator-runs-as-a-standard"],
+    ["is uac a security boundary", "", "endpoint/user-account-control-why-an-administrator-runs-as-a-standard"],
+    ["disable uac", "", "endpoint/user-account-control-why-an-administrator-runs-as-a-standard"],
+    ["uac shield icon", "", "endpoint/user-account-control-why-an-administrator-runs-as-a-standard"],
+    ["elevated command prompt", "", "endpoint/user-account-control-why-an-administrator-runs-as-a-standard"],
+    ["consentpromptbehavioradmin", "", "endpoint/user-account-control-why-an-administrator-runs-as-a-standard"],
   ]],
   // Added from a batch of study notes (plan.md, *Study notes, batch two*) before
   // any of them was fixed, so each fix can be seen to close its own query. The

@@ -82,7 +82,7 @@ check("export keeps JSON values as objects (a readable file)", readable);
 // 3. Merge keeps the later SRS due date — an import must not pull a card forward.
 const merge = await page.evaluate(() => {
   localStorage.clear();
-  localStorage.setItem("srs:card", JSON.stringify({ d: "2026-12-01", ivl: 30 })); // local: far future
+  localStorage.setItem("srs:card", JSON.stringify({ d: "2026-12-01", ivl: 30 })); // local: the later date
   const incoming = { "srs:card": { d: "2026-09-01", ivl: 2 } };                    // file: sooner
   bkApply(incoming, "merge");
   const got = JSON.parse(localStorage.getItem("srs:card"));

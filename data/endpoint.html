@@ -3777,6 +3777,295 @@ Remove-PSSession $s
   </div>
 </div>
 
+<!-- ── TOPIC: USER ACCOUNT CONTROL ───────────────────────── -->
+<div class="topic" data-reviewed="2027-01">
+  <div class="topic-header">
+    <span class="topic-icon">🎟️</span>
+    <span class="topic-name">User Account Control — Why an Administrator Runs as a Standard User</span>
+    <span class="topic-badge">Endpoint • Security</span>
+    <span class="topic-chev">▶</span>
+  </div>
+  <div class="topic-body">
+    <div class="concept-card">
+      <div class="concept-label">Concept</div>
+      <div class="concept-title">Two Tokens at Sign-In, and the Desktop Gets the Smaller One</div>
+      <div class="concept-desc">
+        Windows decides what a program may do by the access token it runs with, a record built at sign-in
+        that lists the account's security identifiers (SIDs) and privileges. Before Windows Vista brought
+        User Account Control, administrators typically ran everything with full rights, so a mail program, and any
+        attachment opened from it, could change the whole system. UAC splits the administrator in
+        two. When a member of the Administrators group signs in, Windows builds two tokens: a full
+        administrator token, and a standard one with the same user information but with the administrative
+        privileges and SIDs removed. The desktop itself, explorer.exe, starts with the standard token, and
+        every program started from it inherits that token, so an administrator reads mail and browses as a standard
+        user. Elevation means starting one program with the full token instead, and
+        Windows asks first. A standard user has only the one token, so for them elevating means typing the
+        name and password of an account that has the other kind.
+        <!-- fact: Microsoft Learn, How User Account Control works, updated 2026-04-23: when a user signs in, the system creates an access token containing specific security identifiers (SIDs) and Windows privileges; when an administrator logs on, two separate access tokens are created, a standard user access token and an administrator access token; the standard token contains the same user-specific information with the administrative Windows privileges and SIDs removed, is used to start apps that don't perform administrative tasks, and is used to display the desktop by executing explorer.exe, the parent process from which all other user-initiated processes inherit their access token, so all apps run as a standard user unless a user provides consent or credentials; a member of the Administrators group can browse the Web and read e-mail while using a standard user access token; when a standard user attempts to run an app that requires an administrator access token, UAC requires valid administrator credentials. Microsoft Learn, User Account Control and remote restrictions, original KB number 951016, updated 2026-02-12: UAC is a new security component of Windows Vista. Microsoft Learn, Registry Virtualization, updated 2022-04-18: prior to Windows Vista, applications were typically run by administrators and could freely access system files and registry keys | source: Microsoft Learn, How User Account Control works, User Account Control and remote restrictions and Registry Virtualization, fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="dw">
+        <div class="dt">▸ WHO SIGNS IN, AND WHAT ELEVATING ASKS FOR</div>
+        <table class="ref-table">
+          <thead><tr><th>Who signs in</th><th>What their programs run with</th><th>What elevating asks for</th></tr></thead>
+          <tbody>
+            <tr><td>A standard user</td><td>The standard token, the only one the account has</td><td>The credential prompt: the user name and password of an administrator account</td></tr>
+            <tr><td>A member of Administrators, in Admin Approval Mode, the default</td><td>The standard token, with the full one kept linked to it</td><td>The consent prompt, a Yes or No. At the default setting, only programs that aren't part of Windows ask</td></tr>
+            <tr><td>The built-in Administrator account</td><td>Full rights, because Admin Approval Mode for this one account is off by default</td><td>Nothing, since it never runs as a standard user</td></tr>
+            <tr><td>An administrator with Administrator protection on</td><td>A deprivileged token; admin rights don't persist between tasks</td><td>Windows Hello, then a new administrator token from a hidden system account, destroyed when the program exits</td></tr>
+          </tbody>
+        </table>
+        <!-- fact: Microsoft Learn, How User Account Control works: the default, built-in UAC elevation component for standard users is the credential prompt, and for an administrator account in Admin Approval Mode it is the consent prompt. Microsoft Learn, User Account Control settings and configuration, updated 2026-05-14: Admin Approval Mode for the built-in Administrator account is Disabled by default, in which case the built-in Administrator account runs all applications with full administrative privilege; the default behavior of the elevation prompt for administrators in Admin Approval Mode is Prompt for consent for non-Windows binaries. Microsoft Learn, Administrator protection, updated 2026-11-20: a user signing in receives a deprivileged user token; once an operation is authorized, Windows uses a hidden, system-generated, profile-separated user account to create an isolated admin token, issued to the requesting process and destroyed once the process ends, so admin privileges don't persist; it is integrated with Windows Hello for authorization | source: Microsoft Learn, How User Account Control works, User Account Control settings and configuration and Administrator protection, fetched and read | checked: 2027-01 -->
+        <pre class="code-block"><span class="com">REM Run in an ordinary window, then in one opened with Run as administrator</span>
+<span class="fn">whoami</span> /groups | <span class="fn">findstr</span> /c:"Mandatory Label"
+Mandatory Label\Medium Mandatory Level    Label    S-1-16-8192
+<span class="fn">whoami</span> /groups | <span class="fn">findstr</span> /c:"Mandatory Label"
+Mandatory Label\High Mandatory Level      Label    S-1-16-12288
+<span class="com">REM A sketch of whoami's output, its other columns trimmed</span></pre>
+        <!-- fact: Microsoft Learn, TOKEN_ELEVATION_TYPE (winnt.h), updated 2024-02-22: TokenElevationTypeDefault, the token does not have a linked token; TokenElevationTypeFull, the token is an elevated token; TokenElevationTypeLimited, the token is a limited token. Microsoft Learn, TOKEN_LINKED_TOKEN (winnt.h), updated 2024-02-22: a handle to a token linked to the token being queried. Microsoft Learn, whoami, updated 2025-05-26: whoami /groups displays the user groups to which the current user belongs. Microsoft Learn, Mandatory Integrity Control, updated 2025-07-08: standard users receive medium, elevated users receive high, and the integrity SID of a security principal is stored in its access token. Microsoft Learn, [MS-DTYP] Well-Known SID Structures, updated 2023-08-28: S-1-16-8192 a medium integrity level and S-1-16-12288 a high integrity level. The label names in the sketch are the names Windows displays for these two SIDs, not quoted from either page | source: Microsoft Learn, TOKEN_ELEVATION_TYPE, TOKEN_LINKED_TOKEN, whoami, Mandatory Integrity Control and [MS-DTYP] Well-Known SID Structures, fetched and read | checked: 2027-01 -->
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Run as administrator doesn't sign you in again; it reaches for the other token.</strong>
+          For an administrator in Admin Approval Mode, the elevated window is the same account's,
+          started with the full token linked to the standard one. A program can ask which kind it holds:
+          Windows gives a token's elevation type as Full for the elevated token, Limited for the standard
+          one, and Default for a token with no linked partner, as a standard user's is. At a command prompt
+          the quickest tell is the integrity label among the token's groups, medium in an ordinary window and
+          high in an elevated one, and the third card explains what those levels do.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Reference</div>
+      <div class="concept-title">The Prompt — Consent or Credentials, Gray or Yellow, on the Secure Desktop</div>
+      <div class="concept-desc">
+        Which prompt shows depends on who asks. An administrator in Admin Approval Mode gets the consent
+        prompt, which needs only a Yes; a standard user gets the credential prompt, which needs an
+        administrator's user name and password, and administrators can be made to type credentials too.
+        Before showing either, Windows looks at the program's publisher, and the color of the prompt is
+        the verdict: gray for a Windows administrative app, such as a Control Panel item, or for a program
+        signed by a verified publisher, and yellow for one that is unsigned, or signed but not trusted. A
+        shield icon on a button marks the single action behind it that needs the full token. Date and Time
+        is the usual example: anyone can open it and view the clock, but the Change date and time button carries the
+        shield, because setting the system clock takes an administrator.
+        <!-- fact: Microsoft Learn, How User Account Control works, updated 2026-04-23: the consent prompt is presented when a user attempts a task that requires the administrative access token and is the default for an administrator account in Admin Approval Mode; the credential prompt is presented when a standard user attempts such a task, and administrators can also be required to provide credentials by setting the administrators' prompt behavior policy to Prompt for credentials; Windows first analyzes the executable file to determine its publisher, in three categories, Windows, Publisher verified (signed) and Publisher not verified (unsigned); a gray background means a Windows administrative app, such as a Control Panel item, or an application signed by a verified publisher, and a yellow background means the application is unsigned or signed but isn't trusted; in Date and Time, standard users can view the clock and change the time zone, but a full administrator access token is required to change the local system time, and the shield icon on the Change date and time button indicates that the process requires a full administrator access token | source: Microsoft Learn, How User Account Control works, fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="dw">
+        <div class="dt">▸ THE SECURE DESKTOP, AND WHY A FAKE PROMPT MATTERS</div>
+        <div class="concept-desc">
+          By default both prompts show on the secure desktop. Windows dims the user's desktop and changes over to a
+          separate one that only Windows processes can access, so no other program can answer the
+          prompt in the user's place, and since Windows Server 2019 nothing can be pasted into it either. The
+          choice of prompt matters when malware draws a fake one. An imitation of the secure desktop can show
+          a consent prompt, but choosing Yes on it elevates nothing. An imitation credential prompt is worse,
+          because it can collect the password the user types. That password doesn't give the malware
+          elevation by itself, and Windows has other protections against a program taking over the screen,
+          but the attacker now holds it.
+          <!-- fact: Microsoft Learn, How User Account Control works: the consent and credential prompts are displayed on the secure desktop by default, and only Windows processes can access the secure desktop; when an executable file requests elevation, the interactive desktop is switched to the secure desktop, which dims the user desktop and displays an elevation prompt that must be answered before continuing; starting in Windows Server 2019 it's not possible to paste the content of the clipboard on the secure desktop, the same as supported Windows client versions; malware can present an imitation of the secure desktop, but when the administrators' prompt behavior is Prompt for consent the malware doesn't gain elevation if the user selects Yes on the imitation, while with Prompt for credentials malware imitating the credential prompt might gather the credentials, though it doesn't gain elevated privilege and the system has other protections that mitigate malware taking control of the user interface even with a harvested password; Microsoft recommends keeping the policy Switch to the secure desktop when prompting for elevation enabled. Microsoft Learn, User Account Control settings and configuration: with that policy disabled, all elevation requests go to the interactive user's desktop | source: Microsoft Learn, How User Account Control works and User Account Control settings and configuration, fetched and read | checked: 2027-01 -->
+        </div>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">A prompt no one expected is the warning.</strong> Yellow means Windows
+          couldn't tie the program to a trusted publisher, and a consent prompt that shows up when no one started an
+          install or a settings change is a program asking for the whole machine. Leave the secure
+          desktop on, as Microsoft recommends; turned off, every prompt is drawn on the user's own desktop,
+          beside whatever else is running there.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Reference</div>
+      <div class="concept-title">Integrity Levels and the Manifest — What a Program Asks For</div>
+      <div class="concept-desc">
+        The two tokens also differ in a value that decides a great deal: the integrity level. Windows defines
+        four, low, medium, high and system. A standard token runs at medium and an elevated one at high,
+        system services run at system, and a program whose executable file is labeled low starts at low.
+        Microsoft's example of a low-integrity application is a browser, whose work could compromise
+        the system, and of a high one a disk partitioning tool. A new process gets the lower of the user's
+        level and its file's level, so it never runs above its file. This check runs before the object's access
+        control list is read: by default Windows creates every object so that a process of lower
+        integrity can't write to it, even where that list would allow the write, and an
+        object with no label counts as medium. That is why a low-integrity process can't change the user's
+        files, and why an application at medium can't change one running at high.
+        <!-- fact: Microsoft Learn, Mandatory Integrity Control, updated 2025-07-08: MIC evaluates access before access checks against an object's DACL; a principal with a low integrity level cannot write to an object with a medium integrity level, even if that object's DACL allows write access to the principal; Windows defines four integrity levels, low, medium, high and system; standard users receive medium, elevated users receive high; processes you start receive your integrity level, or low if the executable file's level is low; system services receive system integrity; objects that lack an integrity label are treated as medium; a new process is created with the minimum of the user integrity level and the file integrity level, so it never executes with higher integrity than the executable file; by default the system creates every object with an access mask of SYSTEM_MANDATORY_LABEL_NO_WRITE_UP. Microsoft Learn, How User Account Control works: a high integrity application performs tasks that modify system data, such as a disk partitioning application; a low integrity application performs tasks that could potentially compromise the operating system, like a Web browser; applications with lower integrity levels can't modify data in applications with higher integrity levels | source: Microsoft Learn, Mandatory Integrity Control and How User Account Control works, fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="dw">
+        <div class="dt">▸ WHAT A PROGRAM'S MANIFEST CAN ASK FOR</div>
+        <div class="concept-desc">
+          A program declares the token it needs in its application manifest, with the level attribute of a
+          requestedExecutionLevel element inside trustInfo. Microsoft's manifest reference shows it like this:
+        </div>
+        <pre class="code-block">&lt;trustInfo xmlns=<span class="str">"urn:schemas-microsoft-com:asm.v2"</span>&gt;
+  &lt;security&gt;
+    &lt;requestedPrivileges xmlns=<span class="str">"urn:schemas-microsoft-com:asm.v3"</span>&gt;
+      &lt;requestedExecutionLevel level=<span class="str">"asInvoker"</span> uiAccess=<span class="str">"false"</span> /&gt;
+    &lt;/requestedPrivileges&gt;
+  &lt;/security&gt;
+&lt;/trustInfo&gt;</pre>
+        <table class="ref-table">
+          <thead><tr><th>In the manifest</th><th>What happens</th></tr></thead>
+          <tbody>
+            <tr><td><code>asInvoker</code></td><td>The program runs with the same token as the one that started it. Elevating is the user's choice, with Run as administrator. Microsoft's C++ linker writes this level into a program's manifest by default</td></tr>
+            <tr><td><code>highestAvailable</code></td><td>The highest token the user has. For an administrator that is the same as <code>requireAdministrator</code>; a standard user runs it with their own token, with no prompt</td></tr>
+            <tr><td><code>requireAdministrator</code></td><td>Administrator rights or nothing. If the program that starts it isn't elevated, Windows prompts</td></tr>
+            <tr><td><code>uiAccess="true"</code></td><td>A separate attribute, for accessibility software only, that lets a program send input to windows at a higher level. It must be signed and, by default, sit under one of the Program Files folders or %SystemRoot%\system32</td></tr>
+          </tbody>
+        </table>
+        <!-- fact: Microsoft Learn, Application manifests, updated 2024-05-30: the requested execution level is specified with the level attribute of the requestedExecutionLevel descendant of the trustInfo element; asInvoker runs at the same permission level as the process that started it, and the application can be elevated by selecting Run as Administrator; requireAdministrator runs using administrator permissions, and if the opening process isn't running with administrative permissions the system prompts for credentials; highestAvailable runs at the highest permission level it can, the same as requireAdministrator for a member of the Administrators group, prompts only if the highest available level is higher than the opening process's, and runs for both members of the Administrators group and those who are not; by default the Visual C++ linker embeds a UAC fragment with an execution level of asInvoker; the optional uiAccess attribute lets an application bypass user interface protection levels and drive input to higher-permission windows on the desktop, is to be set to true only for user interface accessibility applications, and defaults to false; specifying the requestedExecutionLevel node disables file and registry virtualization; the example block is a trustInfo element in the urn:schemas-microsoft-com:asm.v2 namespace holding security, then requestedPrivileges in the urn:schemas-microsoft-com:asm.v3 namespace, then requestedExecutionLevel with level asInvoker and uiAccess false. Microsoft Learn, User Account Control settings and configuration: Only elevate UIAccess applications that are installed in secure locations is Enabled by default, the secure locations being %ProgramFiles% and %ProgramFiles(x86)% with their subfolders and %SystemRoot%\system32\, and Windows enforces a digital signature check on any interactive app that requests to run with a UIAccess integrity level regardless of that setting | source: Microsoft Learn, Application manifests and User Account Control settings and configuration, fetched and read | checked: 2027-01 -->
+        <div class="concept-desc verdict">
+          <strong class="c-amber">A program that names no level gets a compatibility net, and the net hides changes.</strong>
+          Software written when everyone ran as an administrator writes its settings into Program Files or
+          HKLM\Software, which a standard token can't change. For a 32-bit interactive program whose manifest
+          names no execution level, Windows catches the write that fails and redirects it to a per-user copy, in
+          the registry under HKEY_USERS\&lt;user SID&gt;_Classes\VirtualStore, then shows the program a merged
+          view with its own copy on top. The program works, and the change sits where few people think to
+          look, unseen by other users and by any service that reads the real key. 64-bit processes, services
+          and programs whose manifests name a level get no virtualization, and Microsoft calls it an interim
+          technology it intends to remove, so an application that relies on it is one to fix.
+          <!-- fact: Microsoft Learn, User Account Control settings and configuration, updated 2026-05-14: Virtualize file and registry write failures to per-user locations, Enabled by default, mitigates applications that run as administrator and write run-time data to %ProgramFiles%, %Windir%, %Windir%\system32 or HKLM\Software by redirecting write failures at run time to defined user locations for both the file system and registry; when Disabled, apps that write to protected locations fail. Microsoft Learn, Registry Virtualization, updated 2022-04-18: an interim application compatibility technology that Microsoft intends to remove from future versions of Windows; a write a limited user makes to HKEY_LOCAL_MACHINE\Software\AppKey1 is redirected to HKEY_USERS\(User SID)_Classes\VirtualStore\Machine\Software\AppKey1, and reads present a merged view in which virtual values take precedence over global ones; it is enabled only for 32-bit interactive processes, keys in HKEY_LOCAL_MACHINE\Software and keys an administrator can write to, and disabled for 64-bit processes, processes that are not interactive such as services, and processes that have requestedExecutionLevel specified in their manifests; a service reading the global store will not see what an application wrote to the virtual store | source: Microsoft Learn, User Account Control settings and configuration and Registry Virtualization, fetched and read | checked: 2027-01 -->
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Reference</div>
+      <div class="concept-title">The Settings Behind the Prompt, and What Turning UAC Off Really Does</div>
+      <div class="concept-desc">
+        Every UAC behavior is a security policy, under Computer Configuration\Windows Settings\Security
+        Settings\Local Policies\Security Options in Group Policy, and each is kept as a value under
+        HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System. Intune sets the same policies from a
+        settings catalog profile, in the category Local Policies Security Options, or through the
+        LocalPoliciesSecurityOptions CSP <span class="acro-exp">(Configuration Service Provider)</span>, whose names for them all begin with UserAccountControl_. The
+        values below decide most of what users notice.
+        <!-- fact: Microsoft Learn, User Account Control settings and configuration, updated 2026-05-14: UAC can be configured with Microsoft Intune, by creating a Settings catalog policy with the settings under the category Local Policies Security Options, with the LocalPoliciesSecurityOptions Policy CSP, whose names include UserAccountControl_RunAllAdministratorsInAdminApprovalMode, UserAccountControl_BehaviorOfTheElevationPromptForAdministrators and UserAccountControl_SwitchToTheSecureDesktopWhenPromptingForElevation, with group policy, the settings located under Computer Configuration\Windows Settings\Security Settings\Local Policies\Security Options, or in the registry under HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System | source: Microsoft Learn, User Account Control settings and configuration, fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="dw">
+        <div class="dt">▸ THE VALUES THAT DECIDE IT</div>
+        <table class="ref-table">
+          <thead><tr><th>Registry value</th><th>Default</th><th>What it controls</th></tr></thead>
+          <tbody>
+            <tr><td>EnableLUA</td><td>1</td><td>Run all administrators in Admin Approval Mode. At 0, Admin Approval Mode and every related UAC policy stop, and Windows Security warns that the system's security is reduced</td></tr>
+            <tr><td>ConsentPromptBehaviorAdmin</td><td>5</td><td>The administrators' prompt: 0 elevate without prompting, 1 credentials on the secure desktop, 2 consent on the secure desktop, 3 credentials, 4 consent, 5 consent for non-Windows binaries</td></tr>
+            <tr><td>ConsentPromptBehaviorUser</td><td>3</td><td>The standard users' prompt: 3 credentials, 1 credentials on the secure desktop, 0 deny every request with an access-denied message</td></tr>
+            <tr><td>PromptOnSecureDesktop</td><td>1</td><td>At 0, every prompt shows on the user's own desktop</td></tr>
+            <tr><td>FilterAdministratorToken</td><td>0</td><td>At 1, the built-in Administrator account runs in Admin Approval Mode, and whatever needs elevation prompts</td></tr>
+            <tr><td>EnableInstallerDetection</td><td>0, or 1 on Home</td><td>At 1, an installation package Windows detects prompts for elevation. Microsoft advises turning it off where a tool such as Intune installs software for standard users</td></tr>
+            <tr><td>ValidateAdminCodeSignatures</td><td>0</td><td>At 1, only programs whose signing certificate validates may elevate</td></tr>
+          </tbody>
+        </table>
+        <!-- fact: Microsoft Learn, User Account Control settings and configuration: registry values under HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System; EnableLUA, Run all administrators in Admin Approval Mode, 1 default, and when disabled Admin Approval Mode and all related UAC policy settings are disabled and Windows Security notifies that the overall security of the operating system is reduced; ConsentPromptBehaviorAdmin 0 Elevate without prompting, 1 Prompt for credentials on the secure desktop, 2 Prompt for consent on the secure desktop, 3 Prompt for credentials, 4 Prompt for consent, 5 (default) Prompt for consent for non-Windows binaries; ConsentPromptBehaviorUser 0 Automatically deny elevation requests, which displays a configurable access denied error message, 1 Prompt for credentials on the secure desktop, 3 (default) Prompt for credentials; PromptOnSecureDesktop 1 default, and when disabled all elevation requests go to the interactive user's desktop; FilterAdministratorToken 0 default, and when enabled the built-in Administrator account uses Admin Approval Mode and any operation that requires elevation prompts; EnableInstallerDetection 1 enabled, the default for home edition only, and 0 disabled, the default, and enterprises running standard user desktops with delegated installation technologies such as Microsoft Intune should disable it; ValidateAdminCodeSignatures 0 default, and when enabled it enforces certificate certification path validation for an executable before it's permitted to run | source: Microsoft Learn, User Account Control settings and configuration, fetched and read | checked: 2027-01 -->
+        <div class="concept-desc verdict">
+          <strong class="c-amber">"Turn off UAC" names two different changes, and neither is small.</strong>
+          Setting ConsentPromptBehaviorAdmin to 0 keeps the two tokens but hands the full one to any program
+          that asks, so whatever an administrator runs can take the machine without a word; Microsoft limits
+          that option to the most constrained environments. Setting EnableLUA to 0 goes further: Admin
+          Approval Mode ends, administrators' programs run with full rights from the start, and every other
+          value in this table stops having any effect. Neither fixes the app that made someone ask. Its manifest, a
+          per-app elevation rule or a settings policy does, and those are in
+          <span class="xref">Local Admin Rights — Removing Them, and Endpoint Privilege Management</span>.
+          <!-- fact: Microsoft Learn, User Account Control settings and configuration: Elevate without prompting allows privileged accounts to perform an operation that requires elevation without requiring consent or credentials, and should be used only in the most constrained environments; disabling Run all administrators in Admin Approval Mode disables Admin Approval Mode and all related UAC policy settings | source: Microsoft Learn, User Account Control settings and configuration, fetched and read | checked: 2027-01 -->
+        </div>
+        <div class="dt">▸ OVER THE NETWORK, A LOCAL ADMINISTRATOR ISN'T ONE</div>
+        <div class="concept-desc">
+          UAC also filters network logons from other machines. When a local account in the target's
+          Administrators group connects over the network, for instance with <code>net use</code> to an
+          administrative share, it gets the filtered token and no way to elevate, so it can't perform
+          administrative tasks there. A domain account in the local Administrators group gets the full token
+          remotely, and UAC plays no part. The LocalAccountTokenFilterPolicy value, in the same registry key,
+          builds the filtered token at 0, its default, and the full one at 1. ATT&amp;CK <span class="acro-exp">(Adversarial Tactics, Techniques, and Common Knowledge)</span> lists the other half
+          as a way around UAC: it is a mechanism of a single system, a remote machine can't know the
+          integrity of the process at the other end, and so an attacker who holds a domain administrator's
+          credentials meets no prompt by connecting from somewhere else.
+          <!-- fact: Microsoft Learn, User Account Control and remote restrictions, original KB number 951016, applies to Windows Vista, updated 2026-02-12: UAC restrictions on the network help prevent loopback attacks and local malicious software running remotely with administrative rights; a member of the local Administrators group on the remote computer who establishes a remote administrative connection with a local account, for example with the net use command to an administrative share, won't connect as a full administrator, has no elevation potential on the remote computer and cannot perform administrative tasks; a domain user who is a member of the Administrators group runs with a full administrator access token on the remote computer, and UAC won't be in effect; the LocalAccountTokenFilterPolicy entry under HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System at 0, the default, builds a filtered token with the administrator credentials removed, and at 1 builds an elevated token. MITRE ATT&CK, T1548.002 Bypass User Account Control, version 3.0, last modified 4 November 2026: another bypass is possible through some lateral movement techniques if credentials for an account with administrator privileges are known, since UAC is a single system security mechanism and the privilege or integrity of a process running on one system will be unknown on remote systems and default to high integrity | source: Microsoft Learn, User Account Control and remote restrictions, and MITRE ATT&CK, Abuse Elevation Control Mechanism: Bypass User Account Control, T1548.002, fetched and read | checked: 2027-01 -->
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Choosing</div>
+      <div class="concept-title">Not a Security Boundary — Bypasses, and What Actually Stops Them</div>
+      <div class="concept-desc">
+        Microsoft's servicing criteria for Windows sort its defenses into security boundaries, whose breaches
+        it fixes in security updates and pays bounties for, and defense-in-depth features, which it doesn't
+        service by default. UAC is in the second list: its stated goal is to prevent unwanted system-wide
+        changes without administrator consent, with no servicing and no bounty. So a UAC bypass, code
+        running with an administrator's standard token that reaches the full token without a prompt, isn't a
+        vulnerability in Microsoft's terms, and plenty are public. MITRE ATT&amp;CK tracks them as T1548.002:
+        at any level below the strictest, certain Windows programs elevate without prompting, and malware
+        has used eventvwr.exe and fodhelper.exe to run its own code that way. The default, consent only for
+        non-Windows binaries, is one of those lower levels.
+        <!-- fact: Microsoft Security Response Center, Microsoft Security Servicing Criteria for Windows: Microsoft intends to address a vulnerability through a security update when it violates the goal or intent of a security boundary or a security feature and meets the severity bar; defense-in-depth security features may provide protection without a robust defense, and any vulnerability or bypass that affects those without a servicing plan will not be serviced by default; User Account Control (UAC), category User safety, security goal Prevent unwanted system-wide changes (files, registry, etc) without administrator consent, intent to service No, bounty No; for the NT kernel only, Administrator-to-kernel is not a security boundary. MITRE ATT&CK, T1548.002 Bypass User Account Control: if the UAC protection level of a computer is set to anything but the highest level, certain Windows programs can elevate privileges or execute some elevated Component Object Model objects without prompting the user; many methods have been discovered to bypass UAC, and additional methods are regularly discovered; eventvwr.exe can auto-elevate and execute a specified binary or script; procedure examples of fodhelper.exe include Earth Lusca, KOCTOPUS, Raspberry Robin and Saint Bot | source: Microsoft Security Response Center, Microsoft Security Servicing Criteria for Windows, and MITRE ATT&CK, Abuse Elevation Control Mechanism: Bypass User Account Control, T1548.002, fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="dw">
+        <div class="dt">▸ WHAT ACTUALLY STOPS SILENT ELEVATION</div>
+        <table class="ref-table">
+          <thead><tr><th>Option</th><th>What it changes</th><th>What it costs</th></tr></thead>
+          <tbody>
+            <tr><td>Standard accounts for daily work</td><td>There is no full token to reach, and elevating takes a second account's password. Microsoft calls this the recommended and more secure way to run Windows, and removing users from the local Administrators group is one of ATT&amp;CK's mitigations</td><td>Someone has to answer credential prompts, or a tool has to install software for users</td></tr>
+            <tr><td>ConsentPromptBehaviorAdmin 2, consent on the secure desktop for every program</td><td>Windows's own programs prompt too, which takes away the auto-elevation that bypasses such as eventvwr.exe depend on</td><td>More prompts for administrators, and still a feature rather than a boundary: ATT&amp;CK lists it as a mitigation, not a cure</td></tr>
+            <tr><td>Administrator protection</td><td>A deprivileged token at sign-in, Windows Hello for every elevation, no auto-elevation, and a new admin token from a hidden account each time</td><td>The elevated side has a profile of its own, which breaks some apps. The last card has the details</td></tr>
+            <tr><td>Endpoint Privilege Management</td><td>A standard user elevates a named, verified app without an administrator's password</td><td>A license, and rules to maintain</td></tr>
+          </tbody>
+        </table>
+        <!-- fact: Microsoft Learn, How User Account Control works: the recommended and more secure method of running Windows is to ensure your primary user account is a standard user, which helps to maximize security for a managed environment. Microsoft Learn, User Account Control settings and configuration: Prompt for consent on the secure desktop prompts on the secure desktop whenever an operation requires elevation, while the default, Prompt for consent for non-Windows binaries, prompts when an operation for a non-Microsoft application requires elevation. MITRE ATT&CK, T1548.002: mitigations M1026 Privileged Account Management, remove users from the local administrator group on systems, and M1052 User Account Control, although UAC bypass techniques exist it is still prudent to use the highest enforcement level for UAC when possible and mitigate bypass opportunities. Microsoft Learn, Administrator protection: no auto-elevations, users need to interactively authorize every admin operation, and malware can no longer silently acquire admin privileges | source: Microsoft Learn, How User Account Control works, User Account Control settings and configuration and Administrator protection, and MITRE ATT&CK, T1548.002, fetched and read | checked: 2027-01 -->
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Treat UAC as a speed bump for administrators, not as the wall between them and
+          malware.</strong>
+          On an administrator's account, a program the user runs can often reach the full
+          token without asking, through a bypass that is already public. The control that holds is not
+          having the full token at all: standard accounts for daily work, with elevation routed through a
+          second account, a deployment tool or per-app rules. UAC then does what it does well, which is
+          making each elevation visible.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Reference</div>
+      <div class="concept-title">Administrator Protection — A New Admin Token for Each Elevation</div>
+      <div class="concept-desc">
+        Administrator protection is Windows 11's rebuilt Admin Approval Mode. An administrator signs in with
+        a deprivileged token, and admin rights don't persist between tasks. When something needs them,
+        Windows asks the user to authorize it with Windows Hello, then creates an isolated admin token from a hidden
+        account that Windows creates and manages, with a profile of its own, gives it to that one process, and
+        destroys it when the process ends; the next task gets a new one. Nothing auto-elevates, because every
+        administrative operation is authorized interactively, and Microsoft's claim is that malware can no
+        longer acquire admin rights silently.
+        <span class="volatile" data-checked="2027-01">It arrived with KB5120998 and is off by default, on
+        Windows 11 Home, Pro, Enterprise and Education, and Microsoft plans it for Windows Server, Windows 365 and
+        other hosted desktops in a future release. Microsoft's security baselines for Windows 11 versions 26H2,
+        25H2 and 24H2 turn it on by default as of the October 2026 security update, so any organization that uses them
+        gets it unless it changes the baseline.</span>
+        <!-- fact: Microsoft Learn, Administrator protection, updated 2026-11-20: a platform security feature in Windows 11; when a user signs in they receive a deprivileged user token, and when admin privileges are needed Windows requests that the user authorize the operation, then uses a hidden, system-generated, profile-separated user account to create an isolated admin token, issued to the requesting process and destroyed once the process ends; the admin token is discarded after use and recreated when another task requiring admin privileges is performed; no auto-elevations, users need to interactively authorize every admin operation; integrated with Windows Hello; malware can no longer silently acquire admin privileges; available with KB5120998 and off by default; supported editions Windows 11 Home, Pro, Enterprise, Education; applies outside Windows 365 Cloud PCs and Azure Virtual Desktop session hosts, with support for those and for Windows Server editions planned for a future release; if an organization uses Windows security baselines, Administrator protection becomes enabled by default with the October 2026 Windows security update, and the baselines for Windows 11 versions 26H2, 25H2 and 24H2 include the new default settings, manageable by policy | source: Microsoft Learn, Administrator protection, fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="dw">
+        <div class="dt">▸ TURNING IT ON, AND WATCHING IT</div>
+        <table class="ref-table">
+          <thead><tr><th>Where</th><th>How</th></tr></thead>
+          <tbody>
+            <tr><td>Group Policy</td><td>User Account Control: Configure type of Admin Approval Mode, set to Admin Approval Mode with Administrator protection, then reboot. Legacy Admin Approval Mode (Default) turns it off again, after another reboot</td></tr>
+            <tr><td>Intune</td><td>A settings catalog profile, Local Policies Security Options: User Account Control Type Of Admin Approval Mode turns it on, and User Account Control Behavior Of the Elevation Prompt for Administrator Protection chooses consent or credentials</td></tr>
+            <tr><td>CSP</td><td>LocalPoliciesSecurityOptions, UserAccountControl_TypeOfAdminApprovalMode</td></tr>
+            <tr><td>Windows Security</td><td>Account protection, the Administrator protection toggle, which Microsoft is still rolling out; a reboot applies it</td></tr>
+            <tr><td>Auditing</td><td>Two ETW <span class="acro-exp">(Event Tracing for Windows)</span> events from the Microsoft-Windows-LUA provider: 15031 when an elevation is granted, 15032 when it is denied, fails or times out. Each records the user's SID, the application and its path, the outcome, the system-managed account used and the authentication method</td></tr>
+          </tbody>
+        </table>
+        <pre class="code-block"><span class="com">REM Trace elevations, stop the session by the same name, then analyze the resulting .etl file</span>
+<span class="fn">logman</span> start AdminProtectionTrace -p {93c05d69-51a3-485e-877f-1806a8731346} -ets
+<span class="fn">logman</span> stop AdminProtectionTrace -ets</pre>
+        <!-- fact: Microsoft Learn, Administrator protection: in Intune, a Settings catalog policy with the settings under Local Policies Security Options, User Account Control Type Of Admin Approval Mode, which enables the feature, and User Account Control Behavior Of the Elevation Prompt for Administrator Protection; in the LocalPoliciesSecurityOptions CSP, UserAccountControl_TypeOfAdminApprovalMode enables it and UserAccountControl_BehaviorOfTheElevationPromptForAdministratorProtection chooses between consent and credential prompts; in group policy, set User Account Control: Configure type of Admin Approval Mode to Admin Approval Mode with Administrator protection and restart the device, and set it back to Legacy Admin Approval Mode (Default) to disable the feature, with a restart required; in the Windows Security app, a toggle under Account protection, introduced gradually, with a restart; two ETW events under the Microsoft-Windows-LUA provider with GUID {93c05d69-51a3-485e-877f-1806a8731346}, 15031 Elevation Approved and 15032 Elevation Denied/Fail, logged when elevation is denied, fails or times out, recording the SID of the user, the application name and path, the elevation outcome, the system managed admin account used and the authentication method; capture with Logman or WPR, filter for the two event IDs and analyze the resulting .etl file with Windows Performance Analyzer; sample command logman start AdminProtectionTrace -p {93c05d69-51a3-485e-877f-1806a8731346} -ets. Microsoft Learn, logman start and logman stop, updated 2024-11-01: logman stop stops a Data Collector Set, and -ets sends commands to Event Trace Sessions directly, without saving or scheduling | source: Microsoft Learn, Administrator protection, and logman start and logman stop, fetched and read | checked: 2027-01 -->
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Pilot it before a baseline turns it on for you.</strong> The elevated process
+          runs as a different, hidden account with its own profile, so it doesn't see what the user's session
+          has. Single sign-on credentials have to be established again inside it, network drives mapped in the
+          normal session aren't there (Microsoft's workaround is <code>net use</code> in the elevated terminal,
+          every time), app settings don't carry between the two profiles, and tools such as WSL <span class="acro-exp">(Windows Subsystem for Linux)</span> need installing
+          again on the elevated side. Microsoft advises against enabling it on devices that need Hyper-V, on devices
+          managed with Windows LAPS <span class="acro-exp">(Local Administrator Password Solution)</span>, or where apps share files across profiles; how LAPS works is in
+          <span class="xref">Windows LAPS — Local Admin Password Rotation in Entra and AD</span>. Remote
+          administration changes as well: domain accounts in the local Administrators group log on remotely
+          without elevation unless a policy allows it, the reverse of the rule in the fourth card.
+          <!-- fact: Microsoft Learn, Administrator protection, troubleshooting: do not enable it on Windows 365 Cloud PCs, Azure Virtual Desktop session hosts, devices that require Hyper-V, devices using apps that access shared files across profiles, or devices managed with Local Administrator Password Solution (LAPS); settings data for applications don't carry over across the unelevated and elevated profiles; development tools such as Windows Subsystem for Linux (WSL) need to be reinstalled and configured in the elevated profile separately; when apps run elevated, Single Sign-On (SSO) credentials from the standard session aren't available, and domain or cloud authentication must be re-established within the elevated session; elevated apps can't reach network drives, shares or domain resources mapped or signed into from the unelevated session, and the workaround for a script is to open an elevated terminal and access the share with net use, which lasts only for that elevated session; the policy User Account Control: Allow remote logon with elevated privileges for domain users in the local Administrators group when Administrator protection is enabled is Disabled by default, so domain users in the local Administrators group perform remote logons without elevated privileges, and Enabled matches traditional UAC behavior | source: Microsoft Learn, Administrator protection, fetched and read | checked: 2027-01 -->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ── TOPIC: LOCAL ADMIN RIGHTS & EPM ───────────────────────── -->
 <div class="topic" data-reviewed="2026-08">
   <div class="topic-header">
