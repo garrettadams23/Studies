@@ -2610,6 +2610,24 @@ const READERS = [
     ["hierarchical state machine", "", "cs/finite-state-machines-states-transitions-and-the-machines-in"],
     ["boolean flags vs state machine", "", "cs/finite-state-machines-states-transitions-and-the-machines-in"],
     ["state machine in code", "", "cs/finite-state-machines-states-transitions-and-the-machines-in"],
+    // ── two-hundred-and-seventy-fifth wave: unicast, broadcast, multicast and anycast, the first hole of the
+    // knowledge map's second layer. Added before the card, so every query wants a topic that does not exist yet ──
+    ["unicast vs multicast", "", "net/unicast-broadcast-multicast-anycast-who-receives-a-packet"],
+    ["broadcast vs multicast", "", "net/unicast-broadcast-multicast-anycast-who-receives-a-packet"],
+    ["what is anycast", "", "net/unicast-broadcast-multicast-anycast-who-receives-a-packet"],
+    ["anycast dns", "", "net/unicast-broadcast-multicast-anycast-who-receives-a-packet"],
+    ["does ipv6 have broadcast", "", "net/unicast-broadcast-multicast-anycast-who-receives-a-packet"],
+    ["directed broadcast", "", "net/unicast-broadcast-multicast-anycast-who-receives-a-packet"],
+    ["limited broadcast address", "", "net/unicast-broadcast-multicast-anycast-who-receives-a-packet"],
+    ["multicast address range", "", "net/unicast-broadcast-multicast-anycast-who-receives-a-packet"],
+    ["224.0.0.251", "", "net/unicast-broadcast-multicast-anycast-who-receives-a-packet"],
+    ["what is igmp", "", "net/unicast-broadcast-multicast-anycast-who-receives-a-packet"],
+    ["igmp snooping", "", "net/unicast-broadcast-multicast-anycast-who-receives-a-packet"],
+    ["join a multicast group", "", "net/unicast-broadcast-multicast-anycast-who-receives-a-packet"],
+    ["source specific multicast", "", "net/unicast-broadcast-multicast-anycast-who-receives-a-packet"],
+    ["pim sparse mode", "", "net/unicast-broadcast-multicast-anycast-who-receives-a-packet"],
+    ["rendezvous point", "", "net/unicast-broadcast-multicast-anycast-who-receives-a-packet"],
+    ["solicited node multicast address", "", "net/unicast-broadcast-multicast-anycast-who-receives-a-packet"],
   ]],
   // Added from a batch of study notes (plan.md, *Study notes, batch two*) before
   // any of them was fixed, so each fix can be seen to close its own query. The

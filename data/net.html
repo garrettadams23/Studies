@@ -3689,6 +3689,356 @@ a0 0a                 <span class="com"># 101 0 000000001010 = priority 5, DEI 0
   </div>
 </div>
 
+<!-- ── TOPIC: UNICAST, BROADCAST, MULTICAST & ANYCAST ──────────────────── -->
+<div class="topic" data-reviewed="2027-01">
+  <div class="topic-header">
+    <span class="topic-icon">📣</span>
+    <span class="topic-name">Unicast, Broadcast, Multicast &amp; Anycast — Who Receives a Packet</span>
+    <span class="topic-badge">NET • Foundation</span>
+    <span class="topic-chev">▶</span>
+  </div>
+  <div class="topic-body">
+    <div class="concept-card">
+      <div class="concept-label">Concept</div>
+      <div class="concept-title">One, All, Some, or the Nearest — What the Destination Address Decides</div>
+      <div class="concept-desc">
+        Every packet's destination address answers one question before any router reads it: who is meant to
+        receive this? There are four answers. A unicast address names a single interface, and nearly all
+        traffic is unicast: a web request, an SSH <span class="acro-exp">(Secure Shell)</span> session, a download. A broadcast address means every host
+        on the local network. A multicast address names a group, and the packet goes to every interface that
+        has joined it, wherever the members are, as long as the routers in between carry it. An anycast
+        address is held by several interfaces at once, usually on different machines, and the network delivers
+        the packet to just one of them, the nearest as the routing protocols measure it. IPv6 <span class="acro-exp">(Internet Protocol version 6)</span>'s
+        addressing architecture defines three of these and leaves out the fourth: IPv6 has no broadcast
+        addresses at all, because multicast takes their place.
+        <!-- fact: RFC 4291, IP Version 6 Addressing Architecture, February 2006, section 2: there are three types of addresses; unicast, an identifier for a single interface, a packet sent to it delivered to the interface identified by that address; anycast, an identifier for a set of interfaces typically belonging to different nodes, a packet sent to it delivered to one of the interfaces identified by that address, the nearest one according to the routing protocols' measure of distance; multicast, an identifier for a set of interfaces typically belonging to different nodes, a packet sent to it delivered to all interfaces identified by that address; there are no broadcast addresses in IPv6, their function being superseded by multicast addresses. RFC 1122, October 1989, section 3.2.1.3: a datagram sent to the limited broadcast address is received by every host on the connected physical network but not forwarded outside it | source: rfc-editor.org, rfc4291.txt and rfc1122.txt, fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="dw">
+        <div class="dt">▸ THE FOUR DELIVERY TYPES SIDE BY SIDE</div>
+        <table class="ref-table">
+          <thead><tr><th>Type</th><th>Who receives it</th><th>In IPv4 <span class="acro-exp">(Internet Protocol version 4)</span></th><th>In IPv6</th><th>An everyday example</th></tr></thead>
+          <tbody>
+            <tr><td>Unicast</td><td>One interface</td><td>Most of the address space</td><td>Most of the address space</td><td>Loading a web page</td></tr>
+            <tr><td>Broadcast</td><td>Every host on the local network, and no router passes it on</td><td>255.255.255.255, and a subnet's all-ones host address, such as 192.168.1.255 in 192.168.1.0/24</td><td>Doesn't exist</td><td>A DHCP <span class="acro-exp">(Dynamic Host Configuration Protocol)</span> client looking for a server</td></tr>
+            <tr><td>Multicast</td><td>Every interface that has joined the group</td><td>224.0.0.0 to 239.255.255.255, or 224.0.0.0/4</td><td>ff00::/8</td><td>OSPF <span class="acro-exp">(Open Shortest Path First)</span> routers greeting each other on 224.0.0.5</td></tr>
+            <tr><td>Anycast</td><td>One of the interfaces sharing the address, the nearest by routing</td><td>No range of its own: an ordinary unicast address announced from several places</td><td>Taken from the unicast space and written the same way</td><td>The DNS <span class="acro-exp">(Domain Name System)</span> root servers</td></tr>
+          </tbody>
+        </table>
+        <!-- fact: RFC 1112, Host Extensions for IP Multicasting, August 1989, section 4: host groups are identified by class D addresses, with 1110 as their high-order four bits, ranging from 224.0.0.0 to 239.255.255.255. RFC 4291, section 2.7: binary 11111111 at the start of an address identifies it as multicast, which is ff00::/8; section 2.6: anycast addresses are allocated from the unicast address space and are syntactically indistinguishable from unicast addresses. RFC 4786, Operation of Anycast Services, December 2006, Best Current Practice 126: a service is associated with a stable set of IP addresses and reachability to them is advertised in a routing system from multiple independent nodes, and the techniques apply to services reachable over both IPv4 and IPv6. IANA, IPv4 Multicast Address Space Registry, last updated 2026-12-22: 224.0.0.5 OSPFIGP All Routers | source: rfc-editor.org, rfc1112.txt, rfc4291.txt and rfc4786.txt, and iana.org, multicast-addresses, fetched and read | checked: 2027-01 -->
+        <pre class="code-block"><span class="com"># The destination address alone says who gets the packet</span>
+10.0.0.25          unicast     one interface
+255.255.255.255    broadcast   every host on this link, never routed
+192.168.1.255      broadcast   every host in 192.168.1.0/24, a directed broadcast
+224.0.0.251        multicast   every host on this link that runs multicast DNS
+239.1.2.3          multicast   a group scoped to one organization
+ff02::1            multicast   every IPv6 node on this link, the nearest IPv6 has to a broadcast</pre>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Broadcast and multicast both reach many hosts, but only multicast asks who wants the packet.</strong>
+          A broadcast lands on every host on the segment, interested or not. A multicast is kept to the hosts
+          that joined: joining tells the network card to accept that group's Ethernet address, and RFC <span class="acro-exp">(Request for Comments)</span> 1112
+          asks hosts to use the card's address filter so they receive only the frames meant for them. Its
+          author noted the cost of the alternative in 1989: on a network that could only broadcast, every group
+          could be sent as a broadcast, at the price of extra overhead on every local host. Anycast stands
+          apart from both. For any single packet it is unicast, delivered to one place, and the many lies only
+          in how many places could have answered.
+        </div>
+        <!-- fact: RFC 1112, section 7.4: to receive multicast IP datagrams an Ethernet module must accept packets addressed to the Ethernet multicast addresses that correspond to the host's groups, and it is highly desirable to use any address filtering the Ethernet hardware has, so that the host receives only those packets destined to it; an interface with a small filter may have to open it to accept all multicast packets when the number of addresses exceeds the limit; section 6.5: for a network that supports broadcast but not multicast, all IP host group addresses may be mapped to a single local broadcast address, at the cost of increased overhead on all local hosts | source: rfc-editor.org, rfc1112.txt, fetched and read | checked: 2027-01 -->
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Broadcast</div>
+      <div class="concept-title">Broadcast — Every Host on the Link, and Not One Hop Further</div>
+      <div class="concept-desc">
+        IPv4 writes a broadcast as a host part of all ones. The limited broadcast, 255.255.255.255, reaches
+        every host on the physical network it is sent on and is never forwarded beyond it. A directed broadcast
+        puts the all-ones host part on a particular network instead, so 192.168.1.255 means every host in
+        192.168.1.0/24, and a router somewhere else could deliver it there. No broadcast address
+        may ever be used as a source. RFC 1122 tells hosts to prefer the limited form when broadcasting on
+        their own network, because machines disagree about which directed broadcast addresses are in use, and a
+        subnet broadcast confuses a host that doesn't understand subnetting into seeing a message for some
+        other host.
+        <!-- fact: RFC 919, Broadcasting Internet Datagrams, October 1984: the address 255.255.255.255 denotes a broadcast on a local hardware network, which must not be forwarded. RFC 1122, Requirements for Internet Hosts, October 1989, section 3.2.1.3: limited broadcast, all ones, MUST NOT be used as a source address and is received by every host on the connected physical network but not forwarded outside it; directed broadcast to a specified network, to a specified subnet, and to all subnets of a network, each MUST NOT be used as a source address; section 3.3.6: hosts SHOULD use the limited broadcast address to broadcast to a connected network, because using it instead of a directed broadcast may improve robustness, since machines may not understand the plethora of broadcast addresses or may have different ideas about which are in use, and a subnet broadcast will confuse machines that do not understand subnetting, which see it as a message to some other host; a host SHOULD silently discard a datagram received via a link-layer broadcast that does not specify an IP multicast or broadcast destination | source: rfc-editor.org, rfc919.txt and rfc1122.txt, fetched and read | checked: 2027-01 -->
+        Broadcast is for the moment a host knows nothing. A DHCP client that has just joined a network has no
+        address and doesn't know where the server is, so it broadcasts DHCPDISCOVER on its subnet with a
+        source address of 0, which means "this host on this network" and may only be sent while a host is
+        learning its own address. Routers don't forward that broadcast, so when the DHCP server sits on another
+        subnet, a relay has to pass the client's messages on and put its own address in the giaddr field.
+        The DHCP administration topic under See also covers setting one up.
+        <!-- fact: RFC 2131, Dynamic Host Configuration Protocol, March 1997, section 3.1: the client broadcasts a DHCPDISCOVER message on its local physical subnet, and BOOTP relay agents may pass the message on to DHCP servers not on the same physical subnet; section 2: giaddr is the relay agent IP address; section 4.1: DHCP messages broadcast by a client before it obtains its IP address must have the source address field in the IP header set to 0. RFC 1122, section 3.2.1.3: the address of all zeros means this host on this network and MUST NOT be sent except as a source address during an initialization procedure by which the host learns its own IP address | source: rfc-editor.org, rfc2131.txt and rfc1122.txt, fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="dw">
+        <div class="dt">▸ THE BROADCAST FORMS, AND THE ADDRESS THAT ISN'T ONE</div>
+        <table class="ref-table">
+          <thead><tr><th>Address</th><th>Name</th><th>Leaves the local network?</th></tr></thead>
+          <tbody>
+            <tr><td>255.255.255.255</td><td>Limited broadcast</td><td>Never</td></tr>
+            <tr><td>192.168.1.255, for 192.168.1.0/24</td><td>Directed broadcast to a subnet</td><td>Only through a router set up to allow it. Routers have blocked it by default since 1999</td></tr>
+            <tr><td>0.0.0.0</td><td>"This host on this network"</td><td>It isn't a broadcast. It appears only as a source, while a host is learning its own address</td></tr>
+            <tr><td>ff02::1, in IPv6</td><td>The all-nodes multicast group</td><td>No. Its scope is the link, and it stands in for IPv4's broadcast</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc">
+          The directed form is the one that caused trouble. RFC 1812's requirements for routers had made
+          receiving and forwarding directed broadcasts the default, with an option to turn it off. RFC 2644, a
+          Best Current Practice from August 1999, reversed that: routers MUST default to blocking both, because
+          directed broadcasts on the Internet backbone appeared to consist entirely of attacks on other networks.
+          The attack was Smurf. An attacker sends a request every host will answer to a network's subnet broadcast address, with the victim's address forged as the source, and every system on that subnet answers the victim. A network that let directed broadcasts in from outside became what RFC 2644 called a
+          Smurf amplifier. RFC 4732 said in 2006 that Smurf was no longer a serious problem, because routers
+          usually drop such packets and hosts don't answer them.
+          <span class="xref">DoS / DDoS &amp; Network Attack Types</span> lists it with its UDP <span class="acro-exp">(User Datagram Protocol)</span> cousin,
+          Fraggle.
+        </div>
+        <!-- fact: RFC 2644, Changing the Default for Directed Broadcasts in Routers, August 1999, Best Current Practice 34, updates RFC 1812: Router Requirements specifies that routers must receive and forward directed broadcasts, with an option to disable this that MUST default to permit; directed broadcasts' use on the Internet backbone appears to be comprised entirely of malicious attacks; networks that permit directed broadcasts from outside become Smurf Amplifiers; the replacement text says a router MAY have options to enable receiving and forwarding network-prefix-directed broadcasts, and these options MUST default to blocking receipt and blocking forwarding. RFC 4732, Internet Denial-of-Service Considerations, IAB, November 2006, section 3.1: in the smurf attack an ICMP echo request with the spoofed source address of the victim is sent to the subnet-broadcast address of a network used as an amplifier, every system on that subnet responds with an echo response that returns to the victim, and smurf attacks are no longer such a serious problem, as routers usually drop such packets and end-systems do not respond to them | source: rfc-editor.org, rfc2644.txt and rfc4732.txt, fetched and read | checked: 2027-01 -->
+        <pre class="code-block"><span class="com"># tcpdump filters that pick out each kind of destination</span>
+tcpdump -ni eth0 ether broadcast        <span class="com"># frames to ff:ff:ff:ff:ff:ff</span>
+tcpdump -ni eth0 ether multicast        <span class="com"># the group bit is set: ether[0] &amp; 1 != 0</span>
+tcpdump -ni eth0 'udp port 67 or udp port 68'   <span class="com"># DHCP, where most broadcasts on a quiet LAN come from</span></pre>
+        <!-- fact: pcap-filter(7), man7.org, obtained from the libpcap repository on 2026-12-13: ether broadcast is true if the destination Ethernet address is the broadcast address, for example FF:FF:FF:FF:FF:FF; ether multicast is true if the destination address is a multicast address, for example ether[0] and 1 not equal to 0 for Ethernet; ip broadcast needs the netmask, which cannot be given in the filter expression. RFC 2131, section 4.1: DHCP uses UDP, with port 67 for the server and 68 for the client | source: man7.org, pcap-filter(7), and rfc-editor.org, rfc2131.txt, fetched and read | checked: 2027-01 -->
+        <div class="concept-desc verdict">
+          <strong class="c-amber">A broadcast can't be routed, and that is the whole point of it.</strong>
+          The limited broadcast stops at the first router by definition, so a router marks the edge of a
+          broadcast domain, and everything inside that edge hears every broadcast. That's why broadcast can
+          only ever be a local tool, for finding a DHCP server or an ARP <span class="acro-exp">(Address Resolution Protocol)</span> neighbor, and why anything meant to
+          reach beyond the link, or only the hosts that want it, is built on multicast instead.
+          <span class="xref">Switching &amp; VLANs — Dividing Your Network Logically</span> shows how VLANs <span class="acro-exp">(Virtual Local Area Network)</span>
+          cut one switched network into several broadcast domains.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Multicast</div>
+      <div class="concept-title">224.0.0.0/4 and ff00::/8 — Addresses That Name a Group</div>
+      <div class="concept-desc">
+        An IPv4 multicast address doesn't identify a machine. It names a host group, and membership is
+        dynamic: hosts join and leave whenever they like, a host can belong to several groups at once, and a
+        host doesn't have to belong to a group to send to it. Delivery is best effort, as with unicast IP <span class="acro-exp">(Internet Protocol)</span>, with
+        no promise that every member gets every datagram or gets them in order. 224.0.0.0 is never used for a group, and 224.0.0.1 is the group of every host on the sender's own network. There is no
+        address, multicast or otherwise, for every host on the whole Internet.
+        <!-- fact: RFC 1112, Host Extensions for IP Multicasting, August 1989, section 2: the membership of a host group is dynamic, hosts may join and leave at any time, there is no restriction on the location or number of members, a host may be a member of more than one group, and a host need not be a member of a group to send datagrams to it; a multicast datagram is delivered with the same best-efforts reliability as regular unicast datagrams, not guaranteed to arrive at all members or in order; section 4: 224.0.0.0 is guaranteed not to be assigned to any group, 224.0.0.1 is assigned to the permanent group of all IP hosts on the directly connected network, and there is no multicast address, or any other IP address, for all hosts on the total Internet | source: rfc-editor.org, rfc1112.txt, fetched and read | checked: 2027-01 -->
+        Where an address sits in the range says how far its traffic may go. The first 256 addresses,
+        224.0.0.0/24, are the Local Network Control Block, for protocol traffic that isn't forwarded off the
+        link, and routers don't forward these groups whatever TTL <span class="acro-exp">(Time To Live)</span> the packet carries. The Internetwork Control
+        Block, 224.0.1.0/24, holds control traffic that may cross the Internet, such as NTP <span class="acro-exp">(Network Time Protocol)</span> on 224.0.1.1.
+        232.0.0.0/8 is for source-specific multicast, which the fifth card explains. 239.0.0.0/8 is
+        administratively scoped, for use inside one organization's own boundaries, with 239.255.0.0/16 as the
+        local scope and 239.192.0.0/14 as the organization-local scope.
+        <!-- fact: RFC 5771, IANA Guidelines for IPv4 Multicast Address Assignments, March 2010, Best Current Practice 51: 224.0.0.0 to 224.0.0.255 is the Local Network Control Block, used for protocol control traffic that is not forwarded off link, for example OSPFIGP All Routers 224.0.0.5; 224.0.1.0 to 224.0.1.255 is the Internetwork Control Block, for protocol control traffic that MAY be forwarded through the Internet, for example 224.0.1.1 for NTP; 232.0.0.0/8 is the Source-Specific Multicast Block; 239.0.0.0/8 is the Administratively Scoped Block, for local use within a domain as described in RFC 2365. IANA, IPv4 Multicast Address Space Registry, last updated 2026-12-22: multicast routers should not forward any multicast datagram with destination addresses from 224.0.0.0 to 224.0.0.255, regardless of its TTL. RFC 2365, Administratively Scoped IP Multicast, July 1998, Best Current Practice 23: 239.255.0.0/16 is the IPv4 Local Scope and 239.192.0.0/14 the IPv4 Organization Local Scope | source: rfc-editor.org, rfc5771.txt and rfc2365.txt, and iana.org, multicast-addresses, fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="dw">
+        <div class="dt">▸ GROUPS YOU WILL SEE ON AN ORDINARY NETWORK</div>
+        <table class="ref-table">
+          <thead><tr><th>IPv4 group</th><th>IPv6 group</th><th>Who listens</th></tr></thead>
+          <tbody>
+            <tr><td>224.0.0.1</td><td>ff02::1</td><td>Every host on the link</td></tr>
+            <tr><td>224.0.0.2</td><td>ff02::2</td><td>Every router on the link</td></tr>
+            <tr><td>224.0.0.5 and 224.0.0.6</td><td>ff02::5 and ff02::6</td><td>OSPF routers, and OSPF's designated routers</td></tr>
+            <tr><td>224.0.0.9</td><td>ff02::9</td><td>RIP <span class="acro-exp">(Routing Information Protocol)</span> routers</td></tr>
+            <tr><td>224.0.0.13</td><td>ff02::d</td><td>PIM <span class="acro-exp">(Protocol Independent Multicast)</span> routers</td></tr>
+            <tr><td>224.0.0.18</td><td>ff02::12</td><td>VRRP <span class="acro-exp">(Virtual Router Redundancy Protocol)</span> routers sharing one virtual router address</td></tr>
+            <tr><td>224.0.0.22</td><td>ff02::16</td><td>Multicast routers collecting IGMPv3 and MLDv2 reports</td></tr>
+            <tr><td>224.0.0.251</td><td>ff02::fb</td><td>Multicast DNS, name lookups on the link with no DNS server</td></tr>
+            <tr><td>224.0.0.252</td><td>ff02::1:3</td><td>Link-Local Multicast Name Resolution, or LLMNR, another name lookup on the link</td></tr>
+            <tr><td>239.255.255.250</td><td>ff02::c, or ff0x::c in a wider scope</td><td>SSDP <span class="acro-exp">(Simple Service Discovery Protocol)</span>, registered by the UPnP <span class="acro-exp">(Universal Plug and Play)</span> Forum. The IPv4 group sits at offset 5 from the top of the local scope</td></tr>
+          </tbody>
+        </table>
+        <!-- fact: IANA, IPv4 Multicast Address Space Registry, last updated 2026-12-22: 224.0.0.1 All Systems on this Subnet; 224.0.0.2 All Routers on this Subnet; 224.0.0.5 OSPFIGP All Routers and 224.0.0.6 OSPFIGP Designated Routers, RFC 2328; 224.0.0.9 RIP2 Routers; 224.0.0.13 All PIM Routers; 224.0.0.18 VRRP, RFC 3768 and RFC 9568; 224.0.0.22 IGMP; 224.0.0.251 mDNS, RFC 6762; 224.0.0.252 Link-local Multicast Name Resolution, RFC 4795; relative addresses used with scoped multicast addresses: 5 SSDP, UPnP Forum. IANA, IPv6 Multicast Address Space Registry, last updated 2026-12-22: FF02::1 All Nodes Address and FF02::2 All Routers Address, RFC 4291; FF02::5 OSPFIGP and FF02::6 OSPFIGP Designated Routers; FF02::9 RIP Routers; FF02::D All PIM Routers; FF02::12 VRRP, RFC 9568; FF02::16 All MLDv2-capable routers, RFC 9777; FF02::FB mDNSv6, RFC 6762; FF02::1:3 Link-local Multicast Name Resolution, RFC 4795; FF02::C SSDP, and FF0X::C SSDP for any scope, UPnP Forum. RFC 2365, section 9: the high-order /24 in every scoped region is reserved for relative assignments, a relative assignment is an integer offset from the highest address in the scope, and in the Local Scope relative assignment 0 is 239.255.255.255 and 1 is 239.255.255.254, so offset 5 is 239.255.255.250. RFC 6762, Multicast DNS, February 2013: mDNS provides DNS-like operations on the local link in the absence of any conventional unicast DNS server | source: iana.org, multicast-addresses and ipv6-multicast-addresses, and rfc-editor.org, rfc2365.txt and rfc6762.txt, fetched and read | checked: 2027-01 -->
+        <div class="concept-desc">
+          IPv6 writes the reach into every multicast address. After the leading ff come a flags digit and a
+          scope digit: 1 is interface-local, 2 link-local, 3 realm-local, 4 admin-local, 5 site-local, 8
+          organization-local and e global. Every IPv6 address also has a solicited-node multicast address,
+          ff02::1:ff followed by the address's last 24 bits, and a node must join that group for each address
+          it holds.
+          That is where neighbor discovery asks which machine has an address, so the question reaches only
+          the few nodes whose addresses end the same way, not the whole link. It does what <span class="xref">ARP — How an IP Address Finds a MAC Address</span> does for IPv4 with a
+          broadcast.
+        </div>
+        <!-- fact: RFC 4291, section 2.7: an IPv6 multicast address is binary 11111111 followed by a 4-bit flags field and a 4-bit scope field; scope values 1 Interface-Local, 2 Link-Local, 4 Admin-Local, 5 Site-Local, 8 Organization-Local, E Global; the meaning of a permanently assigned address is independent of scope, so with group ID 101 for NTP, FF02::101 means all NTP servers on the same link and FF05::101 all NTP servers in the same site; section 2.7.1: a Solicited-Node multicast address is formed by taking the low-order 24 bits of a unicast or anycast address and appending them to the prefix FF02:0:0:0:0:1:FF00::/104, and a node is required to compute and join the Solicited-Node addresses for all unicast and anycast addresses configured on its interfaces. RFC 7346, IPv6 Multicast Address Scopes, August 2014, updates RFC 4291: scope 3 is Realm-Local. RFC 4861, Neighbor Discovery for IP version 6, September 2007: Neighbor Solicitations are multicast when a node needs to resolve an address, with the destination either the solicited-node multicast address of the target or the target address. IANA, IPv6 Multicast Address Space Registry: FF0X::101 Network Time Protocol | source: rfc-editor.org, rfc4291.txt, rfc7346.txt and rfc4861.txt, and iana.org, ipv6-multicast-addresses, fetched and read | checked: 2027-01 -->
+        <pre class="code-block"><span class="com"># Reading an IPv6 multicast address digit by digit</span>
+ff02::1:ff0e:8c6c   ff = multicast · 0 = flags, a well-known group · 2 = link-local scope
+                    1:ff plus 0e:8c6c = the solicited-node group of any address ending 0e:8c6c
+ff02::101           all NTP servers on this link
+ff05::101           the same group ID, all NTP servers in this site
+ff3e::8000:1        3 = flags P and T set, a source-specific group · e = global scope</pre>
+        <!-- fact: RFC 4291, section 2.7.1: the Solicited-Node multicast address corresponding to the IPv6 address 4037::01:800:200E:8C6C is FF02::1:FF0E:8C6C. RFC 4607, Source-Specific Multicast for IP, August 2006: the IPv6 prefix FF3x::/32 is reserved for source-specific multicast, where x is any valid scope, with P=1 and T=1, and addresses FF3x::8000:0000 through FF3x::FFFF:FFFF are allowed for dynamic allocation by a host | source: rfc-editor.org, rfc4291.txt and rfc4607.txt, fetched and read | checked: 2027-01 -->
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Check which block a group is in before expecting it to cross a router.</strong>
+          A group in 224.0.0.0/24 stays on its link whatever the sender sets, and an IPv6 group with scope 2
+          does the same. Nor does a host send further than it has to: RFC 1112 says a multicast datagram should
+          default to a TTL of 1, so a program has to choose to send beyond its own network, and Linux follows
+          that, giving each socket a multicast TTL of 1 unless the program asks for more. Multicast that stops
+          at the first router is often doing exactly what it was told.
+        </div>
+        <!-- fact: RFC 1112, section 6.1: if the upper-layer protocol does not specify a time-to-live for an outgoing multicast datagram, it should default to 1, so that an explicit choice is required to multicast beyond a single network. IP_MULTICAST_TTL(2const), Linux man-pages 6.20: sets or reads the time-to-live of outgoing multicast packets for the socket, and the default is 1, which means multicast packets don't leave the local network unless the program explicitly requests it; a socket created in this container on 1 January 2027 read back a multicast TTL of 1 | source: rfc-editor.org, rfc1112.txt, and man7.org, IP_MULTICAST_TTL(2const), fetched and read, and a run in this container | checked: 2027-01 -->
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Joining</div>
+      <div class="concept-title">IGMP <span class="acro-exp">(Internet Group Management Protocol)</span> and MLD — How a Host Tells Its Router Which Groups It Wants</div>
+      <div class="concept-desc">
+        A router can't usefully forward a group onto a network unless someone there wants it, and IGMP is how
+        it finds out. IGMP runs only between hosts and the multicast routers on the same link. Its messages are carried in IPv4 as protocol number 2 with a TTL of 1 and the Router Alert option, which tells routers to
+        look inside. One router on each link is the querier, the one with the lowest IP address, and by
+        default it sends a General Query to 224.0.0.1 every 125 seconds. Hosts answer with Membership Reports
+        for the groups they want, and a host doesn't wait to be asked: when a program joins a group, the system
+        sends a report at once. If reports for a group stop, the router decides the group has no members left after the Group
+        Membership Interval, which is the robustness variable, 2, times the query interval, plus two query
+        response intervals of 10 seconds. With the defaults that's 270 seconds.
+        <!-- fact: RFC 9776, Internet Group Management Protocol, Version 3, March 2025, STD 100, obsoletes RFC 3376 and updates RFC 2236: section 4: IGMP messages are encapsulated in IPv4 datagrams with IP protocol number 2, and every message is sent with an IP Time-to-Live of 1 and carries an IP Router Alert option; section 4.1.12: General Queries are sent to 224.0.0.1, the all-systems multicast address; section 4.2.15: version 3 Reports are sent to 224.0.0.22, to which all IGMPv3-capable multicast routers listen; section 5.1: a change of interface state causes the system to immediately transmit a State-Change Report; section 6.6.2: IGMPv3 elects a single querier per subnet by IP address, and a router that receives a General Query from a lower IP address stops sending queries; section 8: Robustness Variable default 2, Query Interval default 125 seconds, Query Response Interval default 100, meaning 10 seconds, and the Group Membership Interval MUST be the Robustness Variable times the Query Interval plus 2 times the Query Response Interval | source: rfc-editor.org, rfc9776.txt, fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="dw">
+        <div class="dt">▸ THREE VERSIONS OF IGMP, AND MLD FOR IPv6</div>
+        <table class="ref-table">
+          <thead><tr><th>Version</th><th>Specified in</th><th>What it added</th></tr></thead>
+          <tbody>
+            <tr><td>IGMPv1</td><td>RFC 1112, 1989</td><td>Queries and reports: the router asks, the hosts answer</td></tr>
+            <tr><td>IGMPv2</td><td>RFC 2236, 1997</td><td>A Leave Group message, sent to 224.0.0.2, so the router learns sooner that the last member has gone</td></tr>
+            <tr><td>IGMPv3</td><td>RFC 9776, 2025, which replaced RFC 3376 from 2002</td><td>Source filtering: a host can ask for a group only from listed sources, INCLUDE mode, or from all but listed ones, EXCLUDE mode. Source-specific multicast depends on it</td></tr>
+            <tr><td>MLDv2</td><td>RFC 9777, 2025</td><td>IGMPv3's counterpart in IPv6, carried inside ICMPv6 as types 130 and 143, with reports sent to ff02::16</td></tr>
+          </tbody>
+        </table>
+        <!-- fact: RFC 9776, section 1: version 1, specified in RFC 1112, was the first widely deployed version; version 2, RFC 2236, added support for low leave latency, reducing the time a router takes to learn there are no longer any members of a group; version 3 adds source filtering, the ability to report interest in packets only from specific sources or from all but specific sources, as required to support Source-Specific Multicast; section 2: the Join operation is equivalent to a request in EXCLUDE mode with an empty source list, and the Leave operation to INCLUDE mode with an empty source list. RFC 2236, Internet Group Management Protocol, Version 2, November 1997: a host leaving a group SHOULD send a Leave Group message to the all-routers multicast group, 224.0.0.2. RFC 9777, Multicast Listener Discovery Version 2 for IPv6, March 2025, STD 101, obsoletes RFC 3810: MLDv2 is a sub-protocol of ICMPv6, identified by Next Header 58, sent with a link-local source, a Hop Limit of 1 and a Router Alert option; Multicast Listener Query is type 130 and Version 2 Multicast Listener Report is type 143; reports go to ff02::16 | source: rfc-editor.org, rfc9776.txt, rfc2236.txt and rfc9777.txt, fetched and read | checked: 2027-01 -->
+        <div class="concept-desc">
+          IGMPv3 makes a join and a leave one operation with different arguments: a join from every source is a request in EXCLUDE mode with an empty source list, and a leave is INCLUDE mode with an empty list. Switches take part too. A switch that knows nothing about IGMP forwards a multicast frame
+          the way it forwards a broadcast, out of every port, and RFC 4541, a guide for snooping switches, notes how much bandwidth that wastes on segments where no host wants the group. An IGMP
+          snooping switch reads the reports going past and sends each group only to the ports where a member
+          reported and the ports where multicast routers sit. Two cases stay flooded: traffic to 224.0.0.x,
+          because hosts use those groups without joining them, and unregistered groups, which must at least
+          reach every router port. A snooping switch also mustn't rely on Leave messages alone, since a host can
+          disappear without sending one, so its entries time out.
+        </div>
+        <!-- fact: RFC 4541, Considerations for Internet Group Management Protocol (IGMP) and Multicast Listener Discovery (MLD) Snooping Switches, May 2006, Informational: a switch processing a packet with a multicast destination MAC address forwards a copy into each remaining interface in the forwarding state, which works well for broadcast packets but for multicast leads to less efficient use of bandwidth, flooding segments where no node has any interest, and significant bandwidth can be wasted; section 2.1.2: packets to addresses outside 224.0.0.X that are not IGMP should be forwarded according to group-based port membership tables and must also be forwarded on router ports; packets to 224.0.0.X that are not IGMP must be forwarded on all ports, because many hosts do not send joins for addresses in this range; an unregistered packet must be forwarded on all ports to which an IGMP router is attached and may by default be forwarded on all ports; section 2.1.1: the switch must not rely exclusively on Leave announcements to remove entries and should implement a membership timeout, whose value should be configurable | source: rfc-editor.org, rfc4541.txt, fetched and read | checked: 2027-01 -->
+        <pre class="code-block"><span class="com"># A program joins a group with one socket option. The kernel sends the IGMP report</span>
+import socket, struct
+s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+s.bind(("", 5007))
+mreq = struct.pack("4s4s", socket.inet_aton("239.1.2.3"),   <span class="com"># the group</span>
+                           socket.inet_aton("0.0.0.0"))     <span class="com"># any interface</span>
+s.setsockopt(socket.IPPROTO_IP, socket.IP_ADD_MEMBERSHIP, mreq)
+
+<span class="com"># While it runs, Linux lists the Ethernet addresses the card now accepts</span>
+$ cat /proc/net/dev_mcast
+4    eth0            1     0     01005e000001    <span class="com"># 224.0.0.1, all hosts</span>
+4    eth0            1     0     01005e010203    <span class="com"># 239.1.2.3: 01-00-5e plus the group's low 23 bits</span>
+
+<span class="com"># And netsh lists the groups each interface has joined</span>
+netsh interface ipv4 show joins</pre>
+        <!-- fact: IP_ADD_MEMBERSHIP(2const), Linux man-pages 6.20: join a multicast group, valid only for setsockopt, with an ip_mreqn structure or, for compatibility, the older ip_mreq. A run of the code shown, in a Linux container on 1 January 2027: after IP_ADD_MEMBERSHIP for 239.1.2.3, /proc/net/dev_mcast listed 01005e010203 on eth0 beside 01005e000001, the Ethernet address of 224.0.0.1. RFC 1112, section 6.4: an IP host group address is mapped to an Ethernet multicast address by placing its low-order 23 bits into the low-order 23 bits of 01-00-5E-00-00-00. Microsoft Learn, netsh interface, updated 2025-10-31: netsh interface ipv4 show joins shows IP multicast groups joined on one or more interfaces | source: man7.org, IP_ADD_MEMBERSHIP(2const), rfc-editor.org, rfc1112.txt, and Microsoft Learn, netsh interface, fetched and read, and a run in this container | checked: 2027-01 -->
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Multicast that works for a few minutes and then stops usually means a snooping switch with no querier.</strong>
+          Hosts refresh their memberships when a querier asks, and a snooping switch forgets a membership it
+          doesn't hear refreshed. On a VLAN with snooping turned on but no multicast router and no switch
+          standing in as querier, a stream can start normally, because the first reports go out the moment
+          programs join, and then stop for everyone once the entries time out. Look for the querier before
+          blaming the application. The
+          <span class="xref">Ethernet Frames &amp; MAC Addresses — Reading the First 14 Bytes</span> topic
+          shows why 32 IPv4 groups share each Ethernet multicast address, which is why a card can let in a
+          group its host never joined.
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Routing</div>
+      <div class="concept-title">Across Routers — PIM Builds a Tree From the Receivers Back to the Source</div>
+      <div class="concept-desc">
+        IGMP stops at the first router. Between routers, the usual multicast routing protocol is PIM Sparse Mode, specified today in RFC 7761 from 2016. "Protocol independent" means it keeps no routes of
+        its own: it reads the unicast routing table, whichever protocol filled it, and uses it in reverse. A
+        router accepts a group's packet only if it arrives on the interface the router would use to send
+        unicast traffic back toward the source, or toward the group's rendezvous point on the shared tree, so
+        a copy that turns up on any other interface isn't forwarded. Sparse mode assumes most of the network
+        wants nothing, so traffic flows only where a receiver asked for it. Every router has to know each
+        group's rendezvous point, either by static configuration or from the Bootstrap Router mechanism,
+        which elects one router to announce the list of candidate routers to the whole domain.
+        <!-- fact: RFC 7761, Protocol Independent Multicast - Sparse Mode (PIM-SM): Protocol Specification (Revised), March 2016, STD 83, obsoletes RFC 4601 and moves PIM to Internet Standard: PIM-SM is a multicast routing protocol that can use the underlying unicast routing information base or a separate multicast-capable one, builds unidirectional shared trees rooted at a Rendezvous Point per group, and optionally creates shortest-path trees per source; section 4.2: RPF_interface(S) is the interface the MRIB indicates would be used to route packets to S, and RPF_interface(RP) the interface it would use to route packets to the RP, and the router checks whether a packet should be accepted based on its state and the interface it arrived on; section 3.7: the RP address is obtained automatically, through a bootstrap mechanism, or through static configuration, and with the Bootstrap Router mechanism one router in each domain is elected the BSR, candidate RPs unicast their candidacy to it, and it floods the RP-set hop by hop in Bootstrap messages | source: rfc-editor.org, rfc7761.txt, fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="dw">
+        <div class="dt">▸ HOW A GROUP'S TREE GROWS, IN RFC 7761'S THREE PHASES</div>
+        <table class="ref-table">
+          <thead><tr><th>Phase</th><th>What happens</th></tr></thead>
+          <tbody>
+            <tr><td>One: the shared tree</td><td>A receiver's designated router sends a (*,G) Join hop by hop toward the rendezvous point, building the tree every source shares. A sender's designated router wraps its first packets in PIM Register messages and unicasts them to the rendezvous point, which unwraps them and sends them down the tree</td></tr>
+            <tr><td>Two: Register-Stop</td><td>The rendezvous point joins toward the source with an (S,G) Join. When packets start arriving natively it sends Register-Stop, and the wrapping ends</td></tr>
+            <tr><td>Three: the shortest path</td><td>The receiver's designated router may join (S,G) straight toward the source, then send an (S,G,rpt) Prune, rpt meaning the shared tree, toward the rendezvous point so the packets stop arriving both ways</td></tr>
+          </tbody>
+        </table>
+        <!-- fact: RFC 7761, section 3.1: the receiver's designated router sends a (*,G) Join, which joins group G for all sources, hop by hop toward the RP, building the RP Tree, also called the shared tree; a sender's DR unicast-encapsulates data packets in PIM Register packets to the RP, which decapsulates them and forwards them onto the shared tree; section 3.2: the RP joins the source-specific tree with an (S,G) Join, and when packets from S arrive natively it sends a Register-Stop message to S's DR; section 3.3: a router on the receiver's LAN, typically the DR, may issue an (S,G) Join toward S to switch to the shortest-path tree, then sends an (S,G,rpt) Prune toward the RP so traffic from S for G is not forwarded down the RP tree | source: rfc-editor.org, rfc7761.txt, fetched and read | checked: 2027-01 -->
+        <pre class="code-block"><span class="com"># The same three phases as messages. (*,G) is any source to group G; (S,G) is source S to G; RP is the rendezvous point</span>
+receiver     IGMP report for G      → its designated router (DR)
+DR           (*,G) Join             → hop by hop toward the RP        <span class="com"># phase one</span>
+source's DR  Register, unicast      → RP, which unwraps and forwards down the tree
+RP           (S,G) Join             → toward the source               <span class="com"># phase two</span>
+RP           Register-Stop          → source's DR: stop wrapping
+DR           (S,G) Join             → toward the source               <span class="com"># phase three</span>
+DR           (S,G,rpt) Prune        → toward the RP: not this way any more</pre>
+        <div class="concept-desc">
+          Source-specific multicast does away with the rendezvous point. A receiver names the source along with the group, in an IGMPv3 report in INCLUDE mode, and the routers build the shortest-path tree toward
+          that source straight away. RFC 4607 calls the pair of source and group a channel and reserves
+          232.0.0.0/8 in IPv4 and ff3x::/32 in IPv6 for it. Because each channel is its own pair, two sources
+          that use the same group address never receive each other's traffic, and no one has to coordinate who uses which address.
+        </div>
+        <!-- fact: RFC 4607, Source-Specific Multicast for IP, August 2006: IPv4 addresses in 232/8 and the IPv6 prefix FF3x::/32 are designated as source-specific multicast destination addresses; a datagram with source S and SSM destination G is delivered only to sockets that requested reception from S to G, and the service identified by (S,G) is called a channel; SSM eliminates cross-delivery when two sources use the same destination address, avoids the need for inter-host coordination when choosing addresses, and does not need the shared trees and Rendezvous Points of PIM-SM, since the shortest-path tree mechanism can be adapted to provide SSM; hosts request channels with IGMPv3 or MLDv2 | source: rfc-editor.org, rfc4607.txt, fetched and read | checked: 2027-01 -->
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Don't assume a network will carry multicast at all.</strong>
+          Google Cloud's VPC <span class="acro-exp">(Virtual Private Cloud)</span> networks support unicast addresses and don't support broadcast or multicast
+          addresses within the network. Azure virtual networks block multicast and broadcast. In AWS <span class="acro-exp">(Amazon Web Services)</span>, multicast
+          between the subnets of attached VPCs needs a Transit Gateway acting as the multicast router, with
+          members joining by IGMPv2 or added statically. An application built around multicast
+          discovery on an office LAN <span class="acro-exp">(Local Area Network)</span> has to be given another way to find the machines it talks to before it can move to any of them.
+        </div>
+        <!-- fact: Google Cloud documentation, VPC networks, last updated 2026-12-10: VPC networks support IPv4 and IPv6 unicast addresses and do not support broadcast or multicast addresses within the network. Microsoft Learn, Azure Virtual Network FAQ, updated 2026-07-08: multicast and broadcast are not supported in virtual networks, and multicast, broadcast, IP-in-IP encapsulated packets and GRE packets are blocked. AWS documentation, Multicast in AWS Transit Gateway: Transit Gateway supports routing multicast traffic between subnets of attached VPCs and serves as a multicast router for instances; AWS supports the IGMPv2 protocol and both IGMP and static, API-based, group membership multicast domains | source: Google Cloud documentation, VPC networks, Microsoft Learn, Azure Virtual Network FAQ, and AWS documentation, Multicast in AWS Transit Gateway, fetched and read | checked: 2027-01 -->
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-label">Anycast</div>
+      <div class="concept-title">Anycast — One Address in Many Places, and Routing Picks the Nearest</div>
+      <div class="concept-desc">
+        Anycast is a way to use ordinary addresses, not a separate kind of address. RFC 4786, the Best Current
+        Practice on running anycast services, defines it as making a service address available in several
+        discrete, autonomous locations, so that a datagram sent to it is routed to one of them. Each location
+        announces a route to the same prefix, through an interior gateway protocol inside one network or
+        through BGP <span class="acro-exp">(Border Gateway Protocol)</span> across the Internet, and the routing system decides which location serves each request, from how the network is built and where the request starts. IPv6 builds anycast into its addressing, taking anycast addresses from the unicast space so they look exactly like unicast ones,
+        and predefines one: the Subnet-Router anycast address, a subnet's prefix followed by all zeros, which
+        reaches one of the routers on that subnet.
+        <!-- fact: RFC 4786, Operation of Anycast Services, December 2006, Best Current Practice 126, section 2: anycast is the practice of making a particular Service Address available in multiple, discrete, autonomous locations, such that datagrams sent are routed to one of several available locations; section 3.1: the routing system decides which node is used for each request, based on the topological design of the routing system and the point in the network at which the request originates, and the scale can vary from a small Interior Gateway Protocol to BGP connecting the global Internet; load distribution between nodes is generally unbalanced. RFC 4291, section 2.6: anycast addresses are allocated from the unicast address space and are syntactically indistinguishable from unicast addresses; section 2.6.1: the Subnet-Router anycast address is the subnet prefix with the interface identifier set to zero, and packets sent to it are delivered to one router on the subnet | source: rfc-editor.org, rfc4786.txt and rfc4291.txt, fetched and read | checked: 2027-01 -->
+        The DNS root is the famous case. It has 13 named servers, a.root-servers.net to
+        m.root-servers.net, run by 12 independent organizations, yet on 1 January 2027 root-servers.org counted
+        2,060 operational instances answering for those 13 names. Each name's address is announced from many
+        places at once, and a resolver reaches whichever instance its routes lead to.
+        <!-- fact: root-servers.org, fetched 1 January 2027: as of 2027-01-01T09:31:03Z the root server system consists of 2060 operational instances operated by the 12 independent root server operators, and the 13 root name servers are operated by 12 independent organisations. IANA, Root Servers: the root servers are configured in the DNS root zone as 13 named authorities, a.root-servers.net to m.root-servers.net, with Verisign operating both a and j. RFC 4786, section 1: anycast has become increasingly popular for adding redundancy to DNS servers, and several root DNS server operators have distributed their servers widely around the Internet | source: root-servers.org, IANA, Root Servers, and rfc-editor.org, rfc4786.txt, fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="dw">
+        <div class="dt">▸ WHERE ANYCAST FITS, AND WHERE IT STRAINS</div>
+        <table class="ref-table">
+          <thead><tr><th>Situation</th><th>What happens</th></tr></thead>
+          <tbody>
+            <tr><td>A DNS query over UDP</td><td>One packet each way. If routing shifts a moment later, the exchange has finished</td></tr>
+            <tr><td>A TCP <span class="acro-exp">(Transmission Control Protocol)</span> connection across the Internet</td><td>Several packets must reach the same node, starting with the handshake. BGP usually picks one consistent exit for a destination, so this mostly works</td></tr>
+            <tr><td>Equal-cost paths inside one network</td><td>Paths that lead to different nodes can split one connection between two servers. Careful metrics, or equal-cost multipath (ECMP) that keeps each flow on one path, avoid it</td></tr>
+            <tr><td>Per-packet load balancing</td><td>Sending each packet of a flow a different way can deliver one transaction to several nodes, which makes the service unavailable</td></tr>
+            <tr><td>A node whose service goes down</td><td>The node should withdraw its route, so that requests stop arriving there</td></tr>
+          </tbody>
+        </table>
+        <!-- fact: RFC 4786, section 4.1: since a single client-server interaction usually has to reach the same node, the routing system's choice ought to be stable for substantially longer than the transaction; some services have very short transactions, even a single packet each way, as in DNS over UDP, while others are far longer-lived, such as bulk downloads and streaming; for new protocols, large transactions could be split into an anycast initialization phase and a sustained phase on non-anycast servers; section 4.4.3: equal-cost paths leading to different nodes risk delivering packets of one transaction to more than one node, and TCP services necessarily involve several request packets; BGP's exit selection usually selects a single, consistent exit; careful IGP metrics or ECMP selection that picks a single node for a multi-packet transaction avoid the problem, while per-packet load balancing may deliver one transaction's packets to different nodes, effectively making the service unavailable; section 4.4.1: availability of the service can trigger the route advertisement and its non-availability a route withdrawal | source: rfc-editor.org, rfc4786.txt, fetched and read | checked: 2027-01 -->
+        <pre class="code-block"><span class="com"># Which instance answered? Ask the server to name itself</span>
+dig +nsid @k.root-servers.net . SOA   <span class="com"># requests the EDNS name server ID, the option RFC 5001 added for anycast</span>
+traceroute 193.0.14.129               <span class="com"># k's IPv4 address; the last hops show where the route ends</span></pre>
+        <!-- fact: RFC 5001, DNS Name Server Identifier (NSID) Option, August 2007: with the increased use of DNS anycast and load balancing allowing more than one name server to share a single IP address, it is sometimes difficult to tell which of a pool of servers answered a query, and the NSID option addresses that. BIND 9 manual, dig: +nsid includes an EDNS name server ID request when sending a query. RFC 4786, section 4.9: traceroute may be sufficient to identify the node used by a client, mechanisms such as the DNS NSID option make troubleshooting easier, and in-band node identification is strongly recommended for anycast services. IANA, Root Servers: k.root-servers.net is 193.0.14.129, operated by RIPE NCC | source: rfc-editor.org, rfc5001.txt and rfc4786.txt, bind9.readthedocs.io, manual pages, and iana.org, Root Servers, fetched and read | checked: 2027-01 -->
+        <div class="concept-desc verdict">
+          <strong class="c-amber">With anycast the network, not the client, chooses the server, and it can change its mind.</strong>
+          A routing change moves clients from one instance to another without warning. That's harmless for a
+          one-packet DNS query and can break a long download, which is why RFC 4786 suggests new protocols hand
+          a long transaction to an ordinary unicast server after an anycast first step, and strongly recommends
+          building a way to ask "which node are you?" into any anycast service. Cloud providers do the same: <span class="xref">GCP Load Balancing &amp; DNS</span> shows one anycast address answering for the whole world.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ── TOPIC: ARP ─────────────────────────────────────────────────── -->
 <div class="topic" data-reviewed="2026-12">
   <div class="topic-header">
@@ -4508,7 +4858,7 @@ tcpdump -r capture.pcap</pre>
 
 <!-- BEGINNER13-NET v1 -->
 <!-- ── TOPIC: IPv6 FUNDAMENTALS ─────────────────────────── -->
-<div class="topic" data-reviewed="2026-07">
+<div class="topic" data-reviewed="2027-01">
   <div class="topic-header">
     <span class="topic-icon">🌐</span>
     <span class="topic-name">IPv6 <span class="acro-exp">(Internet Protocol version 6)</span> — The Internet's Upgrade</span>
@@ -4554,9 +4904,10 @@ http://[2001:db8::1]:8080/path</pre>
           <tr><td>Unique Local</td><td><code>fc00::/7</code></td><td>Private org network</td><td>RFC <span class="acro-exp">(Request for Comments)</span> 1918 (10.x, 172.16.x, 192.168.x)</td></tr>
           <tr><td>Loopback</td><td><code>::1/128</code></td><td>This device only</td><td>127.0.0.1</td></tr>
           <tr><td>Multicast</td><td><code>ff00::/8</code></td><td>Group of devices</td><td>224.0.0.0/4</td></tr>
-          <tr><td>Anycast</td><td>From unicast range</td><td>Nearest of a group</td><td>No direct equivalent</td></tr>
+          <tr><td>Anycast</td><td>From unicast range</td><td>Nearest of a group</td><td>The same practice, with no reserved range: one unicast address announced from several places</td></tr>
         </tbody>
       </table>
+      <!-- fact: RFC 4786, Operation of Anycast Services, December 2006, Best Current Practice 126: anycast is the practice of making a service address available in multiple, discrete, autonomous locations, with reachability advertised in a routing system from multiple independent nodes, and the techniques apply to services reachable over both IPv4 and IPv6; for an IPv4 service across the Internet the address might come from a block where the minimum allocation is a /24, reachable by originating the covering /24 prefix. RFC 4291, section 2.6: IPv6 anycast addresses are allocated from the unicast address space and are syntactically indistinguishable from unicast addresses | source: rfc-editor.org, rfc4786.txt and rfc4291.txt, fetched and read | checked: 2027-01 -->
       <div class="concept-desc verdict">
         <strong>Link-local is the row with no IPv4 habit to fall back on.</strong> Every
         IPv6 interface has one whether you configured anything or not, and it is used
