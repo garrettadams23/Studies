@@ -2592,6 +2592,24 @@ const READERS = [
     ["uac shield icon", "", "endpoint/user-account-control-why-an-administrator-runs-as-a-standard"],
     ["elevated command prompt", "", "endpoint/user-account-control-why-an-administrator-runs-as-a-standard"],
     ["consentpromptbehavioradmin", "", "endpoint/user-account-control-why-an-administrator-runs-as-a-standard"],
+    // ── two-hundred-and-seventy-third wave: finite state machines, the fourth hole the knowledge map found.
+    // Added before the card, so every query wants a topic that does not exist yet, by the slug of its title ──
+    ["what is a finite state machine", "", "cs/finite-state-machines-states-transitions-and-the-machines-in"],
+    ["state machine vs flowchart", "", "cs/finite-state-machines-states-transitions-and-the-machines-in"],
+    ["state transition table", "", "cs/finite-state-machines-states-transitions-and-the-machines-in"],
+    ["dfa vs nfa", "", "cs/finite-state-machines-states-transitions-and-the-machines-in"],
+    ["deterministic finite automaton", "", "cs/finite-state-machines-states-transitions-and-the-machines-in"],
+    ["nfa to dfa conversion", "", "cs/finite-state-machines-states-transitions-and-the-machines-in"],
+    ["mealy vs moore", "", "cs/finite-state-machines-states-transitions-and-the-machines-in"],
+    ["accepting state", "", "cs/finite-state-machines-states-transitions-and-the-machines-in"],
+    ["how does a regex engine work", "", "cs/finite-state-machines-states-transitions-and-the-machines-in"],
+    ["tcp state diagram", "", "cs/finite-state-machines-states-transitions-and-the-machines-in"],
+    ["too many close_wait connections", "", "cs/finite-state-machines-states-transitions-and-the-machines-in"],
+    ["what is time_wait", "", "cs/finite-state-machines-states-transitions-and-the-machines-in"],
+    ["state explosion", "", "cs/finite-state-machines-states-transitions-and-the-machines-in"],
+    ["hierarchical state machine", "", "cs/finite-state-machines-states-transitions-and-the-machines-in"],
+    ["boolean flags vs state machine", "", "cs/finite-state-machines-states-transitions-and-the-machines-in"],
+    ["state machine in code", "", "cs/finite-state-machines-states-transitions-and-the-machines-in"],
   ]],
   // Added from a batch of study notes (plan.md, *Study notes, batch two*) before
   // any of them was fixed, so each fix can be seen to close its own query. The

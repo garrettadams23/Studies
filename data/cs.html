@@ -1213,6 +1213,319 @@ found = i &lt; len(sorted_items) <span class="kw">and</span> sorted_items[i] == 
   </div>
 </div>
 
+<!-- ── TOPIC: FINITE STATE MACHINES ─────────────────────────── -->
+<div class="topic" data-reviewed="2027-01">
+  <div class="topic-header">
+    <span class="topic-icon">🚦</span>
+    <span class="topic-name">Finite State Machines — States, Transitions and the Machines Inside Regex and TCP <span class="acro-exp">(Transmission Control Protocol)</span></span>
+    <span class="topic-badge">CS • Computation</span>
+    <span class="topic-chev">▶</span>
+  </div>
+  <div class="topic-body">
+    <div class="concept-card">
+      <div class="concept-label">Concept</div>
+      <div class="concept-title">A Set of States, a Start, and a Rule for Every Input</div>
+      <div class="concept-desc">
+        A finite state machine is a model of computation with four parts: a set of states, a start state,
+        an input alphabet, which is the set of symbols it can take in, and a transition function, which takes
+        the current state and one input symbol and names the next state. The machine begins in its start
+        state and takes its input one symbol at a time, moving wherever the function sends it. Nothing else is kept.
+        Whatever it needs to know about the input so far has to be folded into which state
+        it is in, and because the number of states is fixed, so is how much it can hold.
+        <!-- fact: NIST, Dictionary of Algorithms and Data Structures, finite state machine, entry modified 3 April 2024: a model of computation consisting of a set of states, a start state, an input alphabet, and a transition function that maps input symbols and current states to a next state; computation begins in the start state with an input string and changes to new states depending on the transition function; also known as finite state automaton; its variants include machines with outputs on transitions (Mealy) or on states (Moore), nondeterministic machines, and machines with accepting states (recognizer). Transition function, entry modified 17 December 2004: a function of the current state and input giving the next state of a finite state machine | source: NIST, Dictionary of Algorithms and Data Structures, finite state machine and transition function, fetched and read | checked: 2027-01 -->
+        A coin-operated turnstile is a complete example. It has two states, Locked and Unlocked, and responds to two
+        inputs, a coin and a push. A coin unlocks it, a push then lets one person through and locks it
+        again, and a push while it is locked does nothing. Four pairs of state and input, four rules, and
+        nothing else to know.
+      </div>
+      <div class="dw">
+        <div class="dt">▸ THE TURNSTILE AS A TRANSITION TABLE</div>
+        <table class="ref-table">
+          <thead><tr><th>Current state</th><th>Input</th><th>Next state</th><th>What happens</th></tr></thead>
+          <tbody>
+            <tr><td>Locked</td><td>coin</td><td>Unlocked</td><td>The arm is released</td></tr>
+            <tr><td>Locked</td><td>push</td><td>Locked</td><td>Nothing; the arm holds</td></tr>
+            <tr><td>Unlocked</td><td>push</td><td>Locked</td><td>One person passes, and the arm locks behind them</td></tr>
+            <tr><td>Unlocked</td><td>coin</td><td>Unlocked</td><td>Nothing changes; a second coin buys nothing</td></tr>
+          </tbody>
+        </table>
+        <pre class="code-block"><span class="com"># The machine reading the input: coin push push coin coin push</span>
+start   Locked
+coin  → Unlocked
+push  → Locked
+push  → Locked      <span class="com"># pushing a locked arm changes nothing</span>
+coin  → Unlocked
+coin  → Unlocked    <span class="com"># the second coin is forgotten at once</span>
+push  → Locked</pre>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">To design a state machine is to decide which differences in the past matter.</strong>
+          Each fact the machine needs about the past becomes part of a state's identity, and everything
+          else is lost the moment the next input arrives. The turnstile doesn't record how many coins it
+          took, because no rule depends on that. If two histories must be treated differently later, they
+          have to end in different states; if they never need telling apart, giving them separate states
+          only adds rules to keep in step.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Reference</div>
+      <div class="concept-title">Diagram or Table — and the Cells No One Filled In</div>
+      <div class="concept-desc">
+        A state diagram draws each state as a node and each transition as an arrow labeled with the
+        input that causes it. A state transition table holds the same machine as a grid, one row for
+        each state and one column for each input, with the next state in every cell. The diagram is
+        easier to follow and the table is easier to check, because an empty cell is plain to see and a
+        missing arrow is not. A deterministic machine has at most one transition for each state and
+        symbol. One with at least one transition for every state and symbol is sometimes called
+        complete, and some fields, model checking among them, require exactly one for each pair.
+        <!-- fact: NIST, Dictionary of Algorithms and Data Structures, deterministic finite state machine, entry modified 12 December 2005: a finite state machine with at most one transition for each symbol and state, also known as DFA or deterministic finite automaton; some fields, like model checking, require and assume that there is exactly one transition for each symbol and state, and a machine that has at least one transition for each symbol and state is sometimes called complete | source: NIST, Dictionary of Algorithms and Data Structures, deterministic finite state machine, fetched and read | checked: 2027-01 -->
+        A flowchart is a different drawing. It shows the steps of a procedure that runs from its start
+        to its end, while a state diagram shows what something is waiting for between events, and the
+        thing may never end at all. An order, a support ticket, a user account and a TCP connection each have a
+        lifecycle, and their defects are usually an event arriving in a state where no one
+        decided what it should do.
+      </div>
+      <div class="dw">
+        <div class="dt">▸ THE THREE ANSWERS FOR AN EMPTY CELL</div>
+        <table class="ref-table">
+          <thead><tr><th>Answer</th><th>Use it when</th><th>An example</th></tr></thead>
+          <tbody>
+            <tr><td>Ignore it, and stay in the same state</td><td>The event is harmless here</td><td>A second click on Submit while the form is still being sent</td></tr>
+            <tr><td>Reject it, report an error, and stay put</td><td>The event is a mistake here, and whoever sent it should hear so</td><td>A request to ship an order that was canceled</td></tr>
+            <tr><td>Move to an error state</td><td>The event signals a fault that needs handling</td><td>A payment confirmation for an order the system never created</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Fill in every cell before writing the code.</strong>
+          Drawing the grid turns each unplanned pair of state and event into a decision instead of an
+          accident: for every state and every event, say whether the machine moves, ignores the event or
+          rejects it. The diagram can come afterward, for the people who will look at it.
+          <span class="xref">Diagrams That Explain — The Small Number of Shapes Worth Using</span> calls the
+          state diagram underused and excellent for lifecycle confusion, and the table is how one gets checked.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Reference</div>
+      <div class="concept-title">Deterministic or Not — DFAs, NFAs and the Machine Inside a Regex</div>
+      <div class="concept-desc">
+        A nondeterministic finite state machine, an NFA, relaxes the rule of one next state. Its
+        transition function maps a state and a symbol to a set of next states, possibly empty, and it
+        may also move on no input at all. Any NFA can be converted to a DFA, a deterministic machine that
+        accepts the same strings, but the conversion can make the number of states grow exponentially. A machine used as a
+        recognizer has accepting states: it consumes a whole string, and the string is accepted if the
+        machine finishes in an accepting state. Passing through one on the way doesn't count.
+        <!-- fact: NIST, Dictionary of Algorithms and Data Structures, nondeterministic finite state machine, entry modified 17 December 2004: a finite state machine whose transition function maps input symbols and states to a possibly empty set of next states, and may also map the null symbol, no input symbol needed, and states to next states; also known as NFA; any such machine may be converted to a deterministic finite state machine, although the number of states may increase by an exponential amount. Accepting state, entry modified 17 December 2004: if a finite state machine finishes an input string and is in an accepting state, the string is accepted; a machine may enter an accepting state, then leave it, and acceptance depends on whether it finishes in an accepting state | source: NIST, Dictionary of Algorithms and Data Structures, nondeterministic finite state machine and accepting state, fetched and read | checked: 2027-01 -->
+        Regular expressions are machines of this kind written as text. Ken Thompson's 1968 paper compiled
+        a regular expression into an NFA and ran it by keeping a list of every state the machine could be
+        in, advancing all of them on each character. With n states there are at most n to track at any
+        step, so the work for each character has a fixed bound and each character is looked at once: matching takes
+        time linear in the length of the input. A backtracking matcher instead follows one path at a time
+        and goes back to try another when it reaches a dead end, which in the worst case means exponentially many
+        paths.
+        <!-- fact: Russ Cox, Regular Expression Matching Can Be Simple And Fast, January 2007: Thompson introduced the multiple-state simulation approach in his 1968 CACM paper; the simulation allows the machine to be in multiple states at once, and to process each letter it advances all the states along all the arrows that match the letter; in an NFA with n nodes there can only be n reachable states at any step, at worst a constant amount of work independent of the length of the string, so arbitrarily large input strings can be processed in linear time; the backtracking approach can read the input string many times, and in the worst case there can be exponentially many possible execution paths; regular expressions with backreferences are not regular expressions in the theoretical sense, and the best known implementations of them require exponential search algorithms; a backreference matches the string matched by a previous parenthesized expression, and only that string, so (cat or dog)\1 matches catcat and dogdog but not catdog; in the article's timing graph Perl, PCRE, Python, and Ruby are all using recursive backtracking, while Awk, Tcl, GNU grep, and GNU awk build DFAs | source: Russ Cox, Regular Expression Matching Can Be Simple And Fast, swtch.com, fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="dw">
+        <div class="dt">▸ A DFA THAT ACCEPTS NUMBERS DIVISIBLE BY THREE</div>
+        <pre class="code-block"><span class="com"># Takes a binary number one bit at a time. The state is the remainder</span>
+<span class="com"># so far: from state r, bit b leads to (2r + b) mod 3. Accept in r0.</span>
+        bit 0   bit 1
+r0      r0      r1      <span class="com"># start, and the only accepting state</span>
+r1      r2      r0
+r2      r1      r2
+<span class="com"># 110, six:    r0 -1→ r1 -1→ r0 -0→ r0   accepted</span>
+<span class="com"># 111, seven:  r0 -1→ r1 -1→ r0 -1→ r1   rejected</span></pre>
+        <div class="dt">▸ THREE WAYS TO RUN THE SAME PATTERN</div>
+        <table class="ref-table">
+          <thead><tr><th>Approach</th><th>At each character</th><th>On a long input</th><th>The catch</th></tr></thead>
+          <tbody>
+            <tr><td>DFA</td><td>One current state and one table lookup</td><td>Linear</td><td>Building the table from an NFA can take exponentially many states</td></tr>
+            <tr><td>NFA simulation, Thompson's method</td><td>A set of current states, all advanced together</td><td>Linear, with at most n states to track</td><td>More work for each character than a DFA's single lookup</td></tr>
+            <tr><td>Backtracking</td><td>One path; at a dead end, back up and try the next</td><td>Fast on common patterns, exponential in the worst case</td><td>Cox's 2007 measurements found Perl, PCRE, Python and Ruby all matching this way</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">A regular expression is a finite automaton on one line, and the engine decides how
+          it runs.</strong>
+          An engine that simulates the automaton passes over the input once, whatever the pattern. Go's regexp
+          package guarantees time linear in the size of the input, and its documentation adds that most
+          open source implementations don't. A backreference repeats whatever an earlier group matched:
+          (cat|dog)\1 matches catcat but not catdog. A pattern with one is no longer a regular expression
+          in the theoretical sense, and the best known ways to run it need exponential search in the worst
+          case. What that costs in practice, and why nested brackets need a stack, is in
+          <span class="xref">String Algorithms — Matching, Edit Distance &amp; Where Regex Fits</span>.
+          <!-- fact: The Go Programming Language, package regexp documentation: the syntax of the regular expressions accepted is the syntax accepted by RE2, except for \C; the regexp implementation provided by this package is guaranteed to run in time linear in the size of the input, a property not guaranteed by most open source implementations of regular expressions | source: The Go Programming Language, package regexp, pkg.go.dev, fetched and read | checked: 2027-01 -->
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Reference</div>
+      <div class="concept-title">Outputs — Mealy Machines Act on Arrows, Moore Machines in States</div>
+      <div class="concept-desc">
+        A machine that only accepts or rejects gives no answer until its input ends. Most machines in
+        engineering produce output as they run, and there are two places to attach it. A Mealy machine
+        produces an output for each transition, and a Moore machine produces an output for each state.
+        The names are George H. Mealy's, from a 1955 paper on synthesizing sequential circuits, and
+        Edward F. Moore's.
+        <!-- fact: NIST, Dictionary of Algorithms and Data Structures, Mealy machine, entry modified 17 December 2004: a finite state machine which produces an output for each transition; more information, George H. Mealy, A method for synthesizing sequential circuits, Bell System Technical Journal, 34(5):1045-1079, 1955. Moore machine, entry modified 17 December 2004: a finite state machine that produces an output for each state, named for the originator, Edward F. Moore | source: NIST, Dictionary of Algorithms and Data Structures, Mealy machine and Moore machine, fetched and read | checked: 2027-01 -->
+        In a Moore machine the output depends only on the current state, so it holds steady for as long as
+        the machine stays there and changes only when the state does. In a Mealy machine the output
+        depends on the state and the input together, so one state can answer two inputs with two
+        different outputs, and each output happens at the moment of its transition. A Moore machine can
+        need an extra state where a Mealy machine would put the output on an arrow.
+      </div>
+      <div class="dw">
+        <div class="dt">▸ A TRAFFIC LIGHT AS A MOORE MACHINE</div>
+        <table class="ref-table">
+          <thead><tr><th>State</th><th>Its output</th><th>Event</th><th>Next state</th></tr></thead>
+          <tbody>
+            <tr><td>Green</td><td>The green lamp is lit</td><td>The timer runs out</td><td>Yellow</td></tr>
+            <tr><td>Yellow</td><td>The yellow lamp is lit</td><td>The timer runs out</td><td>Red</td></tr>
+            <tr><td>Red</td><td>The red lamp is lit</td><td>The timer runs out</td><td>Green</td></tr>
+          </tbody>
+        </table>
+        <div class="dt">▸ MOORE OR MEALY</div>
+        <table class="ref-table">
+          <thead><tr><th></th><th>Moore</th><th>Mealy</th></tr></thead>
+          <tbody>
+            <tr><td>The output belongs to</td><td>The state</td><td>The transition</td></tr>
+            <tr><td>It changes when</td><td>The state changes</td><td>An input arrives, even one that leaves the state where it was</td></tr>
+            <tr><td>It fits</td><td>Outputs that should hold: a lamp, a status on a screen, a motor that runs while the machine is in a state</td><td>Actions that should happen once: release the turnstile's arm, dispense a ticket, send a receipt</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Put each output where it belongs.</strong>
+          Something that should be true for as long as the machine sits in a state, like the lamp, belongs
+          to the state, and then no path into the state can forget to set it. Something that should happen
+          once, when an event arrives, like releasing the turnstile's arm, belongs to the transition.
+          Real designs mix the two. SCXML, in the last card, lets a state run actions on entry and on exit and
+          a transition run its own, and on a move from one state to another it runs the first state's exit
+          actions, then the transition's, then the second state's entry actions.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Reference</div>
+      <div class="concept-title">TCP — Eleven States and the Events That Move a Connection Between Them</div>
+      <div class="concept-desc">
+        TCP is specified as a state machine. RFC <span class="acro-exp">(Request for Comments)</span> 9293, the current TCP specification, numbered STD 7 and published in
+        August 2022,
+        names the states a connection moves through: LISTEN, SYN-SENT, SYN-RECEIVED, ESTABLISHED,
+        FIN-WAIT-1, FIN-WAIT-2, CLOSE-WAIT, CLOSING, LAST-ACK, TIME-WAIT, and CLOSED, which it calls
+        fictional because it stands for no connection at all. The events are the application's calls,
+        OPEN, SEND, RECEIVE, CLOSE, ABORT and STATUS, arriving segments, particularly those carrying the
+        SYN <span class="acro-exp">(Synchronize)</span>, ACK, RST and FIN flags, and the expiry of timers. The RFC's diagram shows only the state changes, with
+        their events and actions, and the RFC states plainly that it is a summary and not the whole
+        specification. Software spells the names its own way: Linux's kernel calls them TCP_SYN_SENT,
+        TCP_CLOSE_WAIT, TCP_TIME_WAIT and so on, and Microsoft's documentation of netstat lists CLOSE_WAIT, FIN_WAIT_1
+        and LAST_ACK among the values of its State column. The handshake and the four-step close themselves are in
+        <span class="xref">TCP vs UDP — Transport Layer</span>.
+        <!-- fact: Linux kernel, include/net/tcp_states.h at git.kernel.org: an enum of TCP_ESTABLISHED = 1, TCP_SYN_SENT, TCP_SYN_RECV, TCP_FIN_WAIT1, TCP_FIN_WAIT2, TCP_TIME_WAIT, TCP_CLOSE, TCP_CLOSE_WAIT, TCP_LAST_ACK, TCP_LISTEN, TCP_CLOSING, TCP_NEW_SYN_RECV and TCP_BOUND_INACTIVE, a pseudo-state for inet_diag. Microsoft Learn, netstat, updated 2026-09-08: the State column indicates the state of a TCP connection, among them CLOSE_WAIT, FIN_WAIT_1 and LAST_ACK | source: the Linux kernel's include/net/tcp_states.h at git.kernel.org, and Microsoft Learn, netstat, fetched and read | checked: 2027-01 -->
+        <!-- fact: RFC 9293, Transmission Control Protocol (TCP), STD 7, August 2022, section 3.3.2: a connection progresses through a series of states, LISTEN, SYN-SENT, SYN-RECEIVED, ESTABLISHED, FIN-WAIT-1, FIN-WAIT-2, CLOSE-WAIT, CLOSING, LAST-ACK, TIME-WAIT, and the fictional state CLOSED, fictional because it represents the state when there is no TCB and therefore no connection; a connection progresses from one state to another in response to events, which are the user calls OPEN, SEND, RECEIVE, CLOSE, ABORT and STATUS, the incoming segments, particularly those containing the SYN, ACK, RST and FIN flags, and timeouts; the state diagram illustrates only state changes with the causing events and resulting actions, and it is only a summary that must not be taken as the total specification | source: IETF, RFC 9293, Transmission Control Protocol (TCP), rfc-editor.org, fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="dw">
+        <div class="dt">▸ WHAT EACH STATE IS WAITING FOR</div>
+        <table class="ref-table">
+          <thead><tr><th>State</th><th>Waiting for</th><th>Which side is in it</th></tr></thead>
+          <tbody>
+            <tr><td>LISTEN</td><td>A connection request from any peer</td><td>A server ready to accept connections</td></tr>
+            <tr><td>SYN-SENT</td><td>A matching connection request, after sending one</td><td>A client that has asked to connect</td></tr>
+            <tr><td>SYN-RECEIVED</td><td>The acknowledgment of its own request, having both received and sent one</td><td>Usually a server partway through the handshake</td></tr>
+            <tr><td>ESTABLISHED</td><td>Nothing in particular: the connection is open and data flows</td><td>Both sides</td></tr>
+            <tr><td>FIN-WAIT-1</td><td>The peer's FIN, or the acknowledgment of its own</td><td>The side that closed first</td></tr>
+            <tr><td>FIN-WAIT-2</td><td>The peer's FIN</td><td>The side that closed first, once its FIN is acknowledged</td></tr>
+            <tr><td>CLOSE-WAIT</td><td>The local application to close</td><td>The side whose peer closed first</td></tr>
+            <tr><td>CLOSING</td><td>The acknowledgment of its FIN, after the peer's FIN arrived first</td><td>Both sides, when they close at the same moment</td></tr>
+            <tr><td>LAST-ACK</td><td>The acknowledgment of its own FIN, sent after the peer's</td><td>The side that closed second</td></tr>
+            <tr><td>TIME-WAIT</td><td>Enough time to pass for the peer to have its final ACK, and for delayed segments to die out</td><td>The side that closed first; both sides, if they closed at the same moment</td></tr>
+          </tbody>
+        </table>
+        <!-- fact: RFC 9293, section 3.3.2: LISTEN represents waiting for a connection request from any remote TCP peer and port; SYN-SENT, waiting for a matching connection request after having sent a connection request; SYN-RECEIVED, waiting for a confirming connection request acknowledgment after having both received and sent a connection request; ESTABLISHED, an open connection, the normal state for the data transfer phase; FIN-WAIT-1, waiting for a connection termination request from the remote TCP peer, or an acknowledgment of the connection termination request previously sent; FIN-WAIT-2, waiting for a connection termination request from the remote TCP peer; CLOSE-WAIT, waiting for a connection termination request from the local user; CLOSING, waiting for a connection termination request acknowledgment from the remote TCP peer; LAST-ACK, waiting for an acknowledgment of the connection termination request previously sent, which already included an acknowledgment of the peer's; TIME-WAIT, waiting for enough time to pass to be sure the remote TCP peer received the acknowledgment of its connection termination request and to avoid new connections being impacted by delayed segments from previous connections; in Figure 5, FIN-WAIT-1 moves to CLOSING on receiving a FIN, and ESTAB moves to CLOSE-WAIT on receiving a FIN | source: IETF, RFC 9293, Transmission Control Protocol (TCP), rfc-editor.org, fetched and read | checked: 2027-01 -->
+        <pre class="code-block"><span class="com"># Linux: count TCP sockets by state, then list the processes that hold the CLOSE-WAIT ones</span>
+<span class="fn">ss</span> -tan | <span class="fn">awk</span> <span class="str">'NR&gt;1 {print $1}'</span> | <span class="fn">sort</span> | <span class="fn">uniq</span> -c
+<span class="fn">ss</span> -tanp state close-wait
+
+<span class="com"># In cmd.exe: netstat's State column, with the owning process ID</span>
+<span class="fn">netstat</span> -ano | <span class="fn">findstr</span> CLOSE_WAIT</pre>
+        <!-- fact: man7.org, ss(8), from iproute2, page obtained from the project's repository on 2026-12-13: ss is another utility to investigate sockets; -t displays TCP sockets, -a displays both listening and non-listening sockets, -n does not try to resolve service names, -p shows the process using the socket; the state filter accepts all standard TCP states, established, syn-sent, syn-recv, fin-wait-1, fin-wait-2, time-wait, closed, close-wait, last-ack, listening and closing. Microsoft Learn, netstat, updated 2026-09-08: -a displays all active TCP connections and the ports on which the computer is listening, -n expresses addresses and port numbers numerically, -o includes the process ID for each connection, and the State column indicates the state of a TCP connection, including CLOSE_WAIT and ESTABLISHED | source: man7.org, ss(8), and Microsoft Learn, netstat, fetched and read | checked: 2027-01 -->
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Treat the state counts as a diagnosis.</strong>
+          TIME-WAIT normally belongs to the side that closed first, and the RFC requires it: a connection closed
+          actively must linger there for twice the maximum segment lifetime, which the specification takes
+          as 2 minutes and calls an engineering choice. Linux holds TIME-WAIT for about 60 seconds.
+          Thousands of them on a busy client or proxy are the protocol working. CLOSE-WAIT is different.
+          The RFC defines it as waiting for a termination request from the local user, so a count that
+          keeps growing means peers keep closing and the application on this machine isn't calling close.
+          No kernel setting fixes that; fixing the code that forgets to close its sockets does.
+          <!-- fact: RFC 9293: when a connection is closed actively, it MUST linger in the TIME-WAIT state for a time 2xMSL, Maximum Segment Lifetime (MUST-13); for this specification the MSL is taken to be 2 minutes, an engineering choice that may be changed if experience indicates it is desirable to do so. Linux kernel, include/net/tcp.h: TCP_TIMEWAIT_LEN is defined as 60*HZ, how long to wait to destroy TIME-WAIT state, about 60 seconds | source: IETF, RFC 9293, and the Linux kernel's include/net/tcp.h at git.kernel.org, fetched and read | checked: 2027-01 -->
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Choosing</div>
+      <div class="concept-title">A State Machine in Code — One Variable, a Table, and Nesting When It Grows</div>
+      <div class="concept-desc">
+        Without a named state, a program keeps its state in flags. Three booleans such as loading, failed
+        and done allow eight combinations, and a request that can only be ready, loading, failed or done
+        uses four of them; the other four are defects waiting for a code path to produce them. One variable
+        holding one of four named states can't represent those four, and a table of allowed moves turns
+        every other event into a decision the code makes on purpose.
+      </div>
+      <div class="dw">
+        <pre class="code-block"><span class="com"># One state variable and a table of the moves allowed from each state</span>
+TRANSITIONS = {
+    (<span class="str">"ready"</span>, <span class="str">"fetch"</span>): <span class="str">"loading"</span>,
+    (<span class="str">"loading"</span>, <span class="str">"ok"</span>): <span class="str">"done"</span>,
+    (<span class="str">"loading"</span>, <span class="str">"error"</span>): <span class="str">"failed"</span>,
+    (<span class="str">"failed"</span>, <span class="str">"retry"</span>): <span class="str">"loading"</span>,
+}
+
+<span class="kw">class</span> <span class="fn">Request</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self):
+        self.state = <span class="str">"ready"</span>
+
+    <span class="kw">def</span> <span class="fn">handle</span>(self, event):
+        key = (self.state, event)
+        <span class="kw">if</span> key <span class="kw">not in</span> TRANSITIONS:
+            <span class="kw">raise</span> ValueError(f<span class="str">"{event!r} is not allowed in {self.state!r}"</span>)
+        self.state = TRANSITIONS[key]</pre>
+        <div class="concept-desc">
+          When a flat machine grows, its table starts repeating itself. A media player that can be
+          playing, paused or stopped, and separately muted or not, needs six flat states, and every rule
+          about muting is written three times. Add a third concern with four values and it needs 24. This
+          multiplying is often called state explosion. David Harel's statecharts answer it with hierarchical
+          state machines, whose states can hold states, and with parallel regions. SCXML, or State Chart XML <span class="acro-exp">(eXtensible Markup Language)</span>, a W3C <span class="acro-exp">(World Wide Web Consortium)</span>
+          Recommendation since September 2015, is a notation for them. A compound state has exactly one
+          active child. A transition on a parent serves as the
+          default for every child that doesn't handle the event, and an event that nothing handles is
+          dropped. A parallel state keeps all of its children active at once, so playback and volume can
+          be two small machines side by side instead of one machine with every combination of both.
+          <!-- fact: W3C, State Chart XML (SCXML): State Machine Notation for Control Abstraction, W3C Recommendation 1 September 2015: SCXML provides a generic state-machine based execution environment based on CCXML and Harel State Tables; one of the most powerful concepts in Harel notation is that states may have internal structure, and a state element containing nested state elements is a compound state; when a compound state is active, one and only one of its child states is active; when looking for transitions, the state machine first looks in the most deeply nested active states, then in their parents, so transitions in ancestor states serve as defaults taken if no transition matches in a descendant; if no transition matches in any state, the event is discarded; when a parallel element is active, all of its children are active; a state's onentry element wraps executable content run when the state is entered, and its onexit element content run when it is exited; if a state machine takes transition T from state S1 to state S2, it first performs the onexit actions in S1, then the actions in T, then the onentry actions in S2; an informative appendix notes that XTND lacks Harel's notions of hierarchical and parallel states | source: W3C, State Chart XML (SCXML), W3C Recommendation 1 September 2015, fetched and read | checked: 2027-01 -->
+        </div>
+        <div class="dt">▸ HOW MUCH MACHINERY TO USE</div>
+        <table class="ref-table">
+          <thead><tr><th>Approach</th><th>It fits</th><th>Watch for</th></tr></thead>
+          <tbody>
+            <tr><td>One named state and a switch on it</td><td>A handful of states and events, handled in one place</td><td>The switch spreading through the codebase until no one sees the whole machine</td></tr>
+            <tr><td>A transition table, as above</td><td>Lifecycles that must refuse events out of order: orders, tickets, connections</td><td>Actions need a home too; keep them beside the table they belong to</td></tr>
+            <tr><td>A statechart, in a library or in SCXML</td><td>Nested modes, shared defaults and concerns that run in parallel</td><td>A notation everyone who maintains the code has to learn before it helps</td></tr>
+            <tr><td>A workflow service that stores the state for you</td><td>Long-running processes that outlive any one server</td><td>The state lives in the service, so you design within its model of states</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Give a lifecycle a named state as soon as one event must mean different things at
+          different times.</strong>
+          One variable and a table of allowed moves carries most programs a long way. Reach for nesting and
+          parallel regions when the table starts repeating its rules, not before. And state for each state
+          what must be true while the machine is in it: an invariant that every transition preserves is the usual way
+          to prove a state machine correct, as
+          <span class="xref">Proof Techniques for Engineers — Invariants, Contradiction &amp; Counterexample</span> sets out.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ── TOPIC: STRING ALGORITHMS ───────────────────────────────── -->
 <div class="topic" data-reviewed="2026-11">
   <div class="topic-header">
