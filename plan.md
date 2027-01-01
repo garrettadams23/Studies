@@ -33,7 +33,7 @@ What is left here is what a session actually reads.
 | **Knowledge integration** | Seven items of incoming study notes mapped onto the domains — the first queue in a while that arrived as a list, and three of its seven destinations moved when they were checked. Conducted: one moved again, one of the five concepts §2 called absent was written behind a hyphen, and nine of the reader's sixteen misses found the wrong sense of a word | ✅ **shipped** — see its §6 |
 | **csvistool** | An outbound link to [csvistool.com](https://csvistool.com/), Georgia Tech's data-structures visualizer, and its 41 concepts checked against the site. Half already have a card to hang a link on, 12 of 40 searches return nothing, and one cluster (minimum spanning trees and union-find) is a real gap. Conducted: 39 deep links on the cards that already teach each concept, the gap and both candidates written, and a reader that opened at 0 of 16 closed at 16 of 16 | ✅ **shipped** — see its §5 |
 | **Study notes, batch two** | Study notes on databases, SQL, regex, pandas and Java, checked against the site. The notes are in SQL Server and Java, and the site is in Postgres and Python, so most of the concepts are written and most of the words are not. UML is now asked for by both batches, twelve claims should not reach a card as written, and two regex examples were broken by the spelling sweep | ✅ **shipped** — see its §8 |
-| **Content ideas** | A request for more content to add, in the same clean look. 839 candidate phrases in 17 reader groups, each checked against the content and against the built page's search: 81 are owned by a title, 452 are mentioned in passing and 306 are absent. The largest finding was not on the list: the page is headed *Cycles, Concepts &amp; Diagrams* and 58 of 1,503 hand-written topics carry a shape. Twenty diagrams from components that already exist, about thirty-five candidate cards, exam paths that need no new content, and a look contract with one hole in it. First wave conducted: the hole fixed and gated, the exam reader at 16 of 16, the UML lines drawn, six cards and a topic. Second wave conducted: twelve cards over ten rows, the reader's second batch at 23 of 23, and three tools fixed at their own edges. Third wave conducted: a topic and ten cards over five rows, twelve connectors drawn, the reader's third batch at 16 of 16, and two census answers that were coincidences. Fourth wave conducted: seven theory cards, the theory reader at 15 of 15, and a spelling gate taught a suffix. Fifth wave conducted: three topics and eight cards in the human domains, each under its row's condition, at 17 of 17. Sixth wave conducted: three quotes topics, every line read at its source, two lines moved to Misattributed, at 10 of 10. Seventh wave conducted: the nineteen remaining pictures of §2 in fourteen domains, eight of them drawn with another component than their row named, and two numbers corrected by drawing them. Eighth wave conducted: four exam paths over topics that exist, a path as a deck, the two gaps the census carried, search that no longer reads acronym expansions, and a spelling gate that knows prefixes. Ninth wave conducted: §16's list emptied, five topics for the A+ objectives the paths skipped and a Security+ SY0-801 path read from CompTIA's own objectives. Tenth wave conducted: four more exam paths, PenTest+, CySA+, Linux+ and CISSP, each read from the exam body's own document, and six topics for the objectives they found with nothing to point at. Eleventh wave conducted: a SecurityX path read from CompTIA's own document, and the two CISSP objectives the tenth left, one of which SecurityX needed too. Fourteenth wave conducted: MD-102 and MS-102 paths read from Microsoft's study guides, AZ-800 found retired and its tag corrected, and the gaps both outlines found listed as the next queue. Fifteenth wave conducted: four topics for MS-102's Defender XDR area, each read from Microsoft's own pages first, at 13 of 13. Sixteenth wave conducted: MS-102's identity and Purview gaps, four topics at 13 of 13, and IdFix found retired. Seventeenth wave conducted: MS-102's last three Defender objectives, three topics at 13 of 13, and the standalone Defender Threat Intelligence portal found retired. Eighteenth wave conducted: four of MD-102's seven gaps at 13 of 13, the Semi-Annual Enterprise Channel found merged into Monthly Enterprise and Windows Backup for Organizations found renamed. Nineteenth wave conducted: MD-102's last three gaps at 13 of 13, and three of the four Security Copilot agents in Intune found retired. Twentieth wave conducted: RASP and IAST from NIST's catalog, and a CKA path read from the Linux Foundation's outline with its three gaps, at 15 of 15, and Ingress NGINX found retired. Twenty-first wave conducted: a GCIH path read from GIAC's objectives and a topic for SANS's DAIR, at 5 of 5, and two statements about NIST SP 800-61 corrected. Twenty-second wave conducted: an AWS SAA-C03 path read from AWS's exam guide, topics for its three gaps, and two AWS services found closed to new customers. Twenty-third wave conducted: seven services the guide gives as examples and the site had never mentioned, at 15 of 15. Twenty-fourth wave conducted: the guide's remaining examples and in-scope services, at 17 of 17, and a discovery service found closed. Twenty-fifth wave conducted: cards inside the AWS topics that already owned each subject, and purpose-built databases, at 15 of 15. Twenty-sixth wave conducted: the NAT instance and AWS's regional NAT gateway, after which every service the SAA-C03 task statements name is on the site. Twenty-seventh wave conducted: a Google Cloud Associate Cloud Engineer path read from Google's exam guide, three gap topics, and Cloud Functions found renamed. Twenty-eighth wave conducted: Deployment Manager's retirement written as a retirement, and two more groups of the guide's items, at 12 of 12. Twenty-ninth wave conducted: the guide's operations and storage items, as cards in the topics that owned them, at 10 of 10. Thirtieth wave conducted: the AI+ tag found to name no CompTIA exam, replaced with SecAI+ and a 30-step path. Thirty-first wave conducted: OWASP's 2026 lists for LLM applications and for agents, and the EU AI Act's dates after the AI Omnibus. Thirty-second wave conducted: NIST AI RMF's seven characteristics and its Generative AI Profile, and a card that had put NIST's name on somebody else's list. Thirty-third wave conducted: OWASP Top 10:2025 in the three topics that teach it, with a map from 2021. Thirty-fourth wave conducted: NIST CSF 2.0's six functions wherever `grc` named five, in NIST's own colors. Thirty-fifth wave conducted: SecAI+'s words for what two `blueteam` topics already taught, and a PenTest+ badge two exams old. Thirty-sixth wave conducted: ATT&amp;CK version 19's fifteen tactics. Thirty-seventh wave conducted: NIST IR 8547's post-quantum dates, HQC, and AES-128 as NIST rates it. Thirty-eighth wave conducted: public TLS certificate lifetimes falling to 47 days, and revocation after Let's Encrypt ended OCSP. Thirty-ninth wave conducted: the EU Cyber Resilience Act, a regulation the site had never named. Fortieth wave conducted: the CIS Controls named at version 8.1, and Kerberos RC4 against Microsoft's current defaults. Forty-first wave conducted: how a package repository is trusted, in the thinnest topic on the site, and Netlify Functions at the owner's request. Forty-second wave conducted: three thin topics deepened from FM 6-0, NVD and GitHub's documentation, and the visual baseline's failure traced to a Playwright version. Forty-third wave conducted: the last three thin topics, a SQL puzzle run on PostgreSQL 16, HTTP errors read by the layer that sends them and what certifications cost to keep, and a gate taught to check a row's headline. Forty-fourth wave conducted: the twelve oldest dated claims re-checked against their owners' current pages, seven corrected, and CI green on the first pull request since the runner pin. Forty-fifth wave conducted: the twenty-two `m365` claims from September re-checked, four corrected. Forty-sixth wave conducted: the seventeen `endpoint`, `infra` and `cloud` claims from September, two corrected and six given their owners' pages in place of secondhand sources. Forty-seventh wave conducted: September's last twenty-six claims, the csvistool routes confirmed against the live site, and no dated claim left older than October. Forty-eighth wave conducted: the October claim's page read at last, and every dated claim on the site checked this month. Forty-ninth wave conducted: Phase 11's tier-gating pass redone against Microsoft's pages, two of three claims corrected. Fiftieth wave conducted: the product-names class, eight stale names corrected in seventeen topics from their owners' pages, and the rename guard's own current names found aged. Fifty-first wave conducted: the registry's other twenty-three current names re-checked on their owners' pages, all twenty-three current, and each entry now dated. Fifty-second wave conducted: the thirty comparison tables read, two cells corrected on their owners' pages, and a census query the fiftieth wave broke put back. Fifty-fourth wave conducted: Microsoft's 2026 certification retirements, AZ-500 gone and MS-102 going, corrected on the roadmap and the MS-102 path. Fifty-fifth wave conducted: an AB-650 path read from Microsoft's study guide, the header tags moved off MS-102 and MEM, and AB-650's gaps listed as the next queue. Fifty-sixth wave conducted: Microsoft 365 Copilot's settings, the first AB-650 gap, read from six Microsoft pages, at 5 of 5. Fifty-seventh wave conducted: agents in Microsoft 365, the agent registry, Entra Agent ID and Conditional Access for agents, at 5 of 5. Fifty-eighth wave conducted: running Copilot, its credits, spending policies, usage reports and release timing, and Microsoft 365 E7 in the licensing table, at 6 of 6. Fifty-ninth wave conducted: Copilot's data readiness and Purview for AI, as cards in the two topics that own them, at 5 of 5. Sixtieth wave conducted: AB-650's last three gaps, Microsoft 365 Backup, Copilot in Teams meetings and network connectivity, as cards, at 3 of 3, and every gap the guide showed now answered. Sixty-first wave conducted: an AZ-802 path read from Microsoft's study guide, the exam that replaced AZ-800 and AZ-801, with the infra header tag moved to it and its gaps listed. Sixty-second wave conducted: read-only domain controllers and domain controllers in Azure, AZ-802's first gap, at 4 of 4, and a stamping tool taught where a topic ends. Sixty-third wave conducted: Azure Files and Azure File Sync, AZ-802's second gap, as a card in File Services, at 3 of 3. Sixty-fourth wave conducted: Hyper-V's own features, AZ-802's third gap, as a card in the Hyper-V topic, at 4 of 4. Sixty-fifth wave conducted: Windows Server storage, AZ-802's fourth gap, as two cards, at 3 of 3 | ✅ **shipped** — see its §9 to §254 in `plan-archive.md` and §255 to §280 here |
+| **Content ideas** | A request for more content to add, in the same clean look. 839 candidate phrases in 17 reader groups, each checked against the content and against the built page's search: 81 are owned by a title, 452 are mentioned in passing and 306 are absent. The largest finding was not on the list: the page is headed *Cycles, Concepts &amp; Diagrams* and 58 of 1,503 hand-written topics carry a shape. Twenty diagrams from components that already exist, about thirty-five candidate cards, exam paths that need no new content, and a look contract with one hole in it. First wave conducted: the hole fixed and gated, the exam reader at 16 of 16, the UML lines drawn, six cards and a topic. Second wave conducted: twelve cards over ten rows, the reader's second batch at 23 of 23, and three tools fixed at their own edges. Third wave conducted: a topic and ten cards over five rows, twelve connectors drawn, the reader's third batch at 16 of 16, and two census answers that were coincidences. Fourth wave conducted: seven theory cards, the theory reader at 15 of 15, and a spelling gate taught a suffix. Fifth wave conducted: three topics and eight cards in the human domains, each under its row's condition, at 17 of 17. Sixth wave conducted: three quotes topics, every line read at its source, two lines moved to Misattributed, at 10 of 10. Seventh wave conducted: the nineteen remaining pictures of §2 in fourteen domains, eight of them drawn with another component than their row named, and two numbers corrected by drawing them. Eighth wave conducted: four exam paths over topics that exist, a path as a deck, the two gaps the census carried, search that no longer reads acronym expansions, and a spelling gate that knows prefixes. Ninth wave conducted: §16's list emptied, five topics for the A+ objectives the paths skipped and a Security+ SY0-801 path read from CompTIA's own objectives. Tenth wave conducted: four more exam paths, PenTest+, CySA+, Linux+ and CISSP, each read from the exam body's own document, and six topics for the objectives they found with nothing to point at. Eleventh wave conducted: a SecurityX path read from CompTIA's own document, and the two CISSP objectives the tenth left, one of which SecurityX needed too. Fourteenth wave conducted: MD-102 and MS-102 paths read from Microsoft's study guides, AZ-800 found retired and its tag corrected, and the gaps both outlines found listed as the next queue. Fifteenth wave conducted: four topics for MS-102's Defender XDR area, each read from Microsoft's own pages first, at 13 of 13. Sixteenth wave conducted: MS-102's identity and Purview gaps, four topics at 13 of 13, and IdFix found retired. Seventeenth wave conducted: MS-102's last three Defender objectives, three topics at 13 of 13, and the standalone Defender Threat Intelligence portal found retired. Eighteenth wave conducted: four of MD-102's seven gaps at 13 of 13, the Semi-Annual Enterprise Channel found merged into Monthly Enterprise and Windows Backup for Organizations found renamed. Nineteenth wave conducted: MD-102's last three gaps at 13 of 13, and three of the four Security Copilot agents in Intune found retired. Twentieth wave conducted: RASP and IAST from NIST's catalog, and a CKA path read from the Linux Foundation's outline with its three gaps, at 15 of 15, and Ingress NGINX found retired. Twenty-first wave conducted: a GCIH path read from GIAC's objectives and a topic for SANS's DAIR, at 5 of 5, and two statements about NIST SP 800-61 corrected. Twenty-second wave conducted: an AWS SAA-C03 path read from AWS's exam guide, topics for its three gaps, and two AWS services found closed to new customers. Twenty-third wave conducted: seven services the guide gives as examples and the site had never mentioned, at 15 of 15. Twenty-fourth wave conducted: the guide's remaining examples and in-scope services, at 17 of 17, and a discovery service found closed. Twenty-fifth wave conducted: cards inside the AWS topics that already owned each subject, and purpose-built databases, at 15 of 15. Twenty-sixth wave conducted: the NAT instance and AWS's regional NAT gateway, after which every service the SAA-C03 task statements name is on the site. Twenty-seventh wave conducted: a Google Cloud Associate Cloud Engineer path read from Google's exam guide, three gap topics, and Cloud Functions found renamed. Twenty-eighth wave conducted: Deployment Manager's retirement written as a retirement, and two more groups of the guide's items, at 12 of 12. Twenty-ninth wave conducted: the guide's operations and storage items, as cards in the topics that owned them, at 10 of 10. Thirtieth wave conducted: the AI+ tag found to name no CompTIA exam, replaced with SecAI+ and a 30-step path. Thirty-first wave conducted: OWASP's 2026 lists for LLM applications and for agents, and the EU AI Act's dates after the AI Omnibus. Thirty-second wave conducted: NIST AI RMF's seven characteristics and its Generative AI Profile, and a card that had put NIST's name on somebody else's list. Thirty-third wave conducted: OWASP Top 10:2025 in the three topics that teach it, with a map from 2021. Thirty-fourth wave conducted: NIST CSF 2.0's six functions wherever `grc` named five, in NIST's own colors. Thirty-fifth wave conducted: SecAI+'s words for what two `blueteam` topics already taught, and a PenTest+ badge two exams old. Thirty-sixth wave conducted: ATT&amp;CK version 19's fifteen tactics. Thirty-seventh wave conducted: NIST IR 8547's post-quantum dates, HQC, and AES-128 as NIST rates it. Thirty-eighth wave conducted: public TLS certificate lifetimes falling to 47 days, and revocation after Let's Encrypt ended OCSP. Thirty-ninth wave conducted: the EU Cyber Resilience Act, a regulation the site had never named. Fortieth wave conducted: the CIS Controls named at version 8.1, and Kerberos RC4 against Microsoft's current defaults. Forty-first wave conducted: how a package repository is trusted, in the thinnest topic on the site, and Netlify Functions at the owner's request. Forty-second wave conducted: three thin topics deepened from FM 6-0, NVD and GitHub's documentation, and the visual baseline's failure traced to a Playwright version. Forty-third wave conducted: the last three thin topics, a SQL puzzle run on PostgreSQL 16, HTTP errors read by the layer that sends them and what certifications cost to keep, and a gate taught to check a row's headline. Forty-fourth wave conducted: the twelve oldest dated claims re-checked against their owners' current pages, seven corrected, and CI green on the first pull request since the runner pin. Forty-fifth wave conducted: the twenty-two `m365` claims from September re-checked, four corrected. Forty-sixth wave conducted: the seventeen `endpoint`, `infra` and `cloud` claims from September, two corrected and six given their owners' pages in place of secondhand sources. Forty-seventh wave conducted: September's last twenty-six claims, the csvistool routes confirmed against the live site, and no dated claim left older than October. Forty-eighth wave conducted: the October claim's page read at last, and every dated claim on the site checked this month. Forty-ninth wave conducted: Phase 11's tier-gating pass redone against Microsoft's pages, two of three claims corrected. Fiftieth wave conducted: the product-names class, eight stale names corrected in seventeen topics from their owners' pages, and the rename guard's own current names found aged. Fifty-first wave conducted: the registry's other twenty-three current names re-checked on their owners' pages, all twenty-three current, and each entry now dated. Fifty-second wave conducted: the thirty comparison tables read, two cells corrected on their owners' pages, and a census query the fiftieth wave broke put back. Fifty-fourth wave conducted: Microsoft's 2026 certification retirements, AZ-500 gone and MS-102 going, corrected on the roadmap and the MS-102 path. Fifty-fifth wave conducted: an AB-650 path read from Microsoft's study guide, the header tags moved off MS-102 and MEM, and AB-650's gaps listed as the next queue. Fifty-sixth wave conducted: Microsoft 365 Copilot's settings, the first AB-650 gap, read from six Microsoft pages, at 5 of 5. Fifty-seventh wave conducted: agents in Microsoft 365, the agent registry, Entra Agent ID and Conditional Access for agents, at 5 of 5. Fifty-eighth wave conducted: running Copilot, its credits, spending policies, usage reports and release timing, and Microsoft 365 E7 in the licensing table, at 6 of 6. Fifty-ninth wave conducted: Copilot's data readiness and Purview for AI, as cards in the two topics that own them, at 5 of 5. Sixtieth wave conducted: AB-650's last three gaps, Microsoft 365 Backup, Copilot in Teams meetings and network connectivity, as cards, at 3 of 3, and every gap the guide showed now answered. Sixty-first wave conducted: an AZ-802 path read from Microsoft's study guide, the exam that replaced AZ-800 and AZ-801, with the infra header tag moved to it and its gaps listed. Sixty-second wave conducted: read-only domain controllers and domain controllers in Azure, AZ-802's first gap, at 4 of 4, and a stamping tool taught where a topic ends. Sixty-third wave conducted: Azure Files and Azure File Sync, AZ-802's second gap, as a card in File Services, at 3 of 3. Sixty-fourth wave conducted: Hyper-V's own features, AZ-802's third gap, as a card in the Hyper-V topic, at 4 of 4. Sixty-fifth wave conducted: Windows Server storage, AZ-802's fourth gap, as two cards, at 3 of 3 | ✅ **shipped** — see its §9 to §254 in `plan-archive.md` and §255 to §281 here |
 | **Error codes and packaging** | Three items from the owner, added as written: an error-code lookup in the header's row of buttons, the Intune and MECM codes compared, and MSI, .intunewin and EXE explained. Each checked against the site first, with the owner's guide to MSI against EXE in MECM kept beside them as written | ✅ **shipped** — see its §5, §6 for a code the owner found missing, and §7 for the fourteen the pages named without a row |
 | Domain shape | The connectivity graph: hubs, broadcasters, islands. Both navigation layers complete — 0 hand-written orphans, 0 hand-written topics off a path, and **both halves now derived**: the second was prose for weeks while three topics were off one | 📘 reference |
 | Session records | The recent ones. The rest are in `plan-archive.md`, oldest first — **the counts are the *Session records* row of the measured-state table**, and were a second copy here that had been wrong by five since the split | 📘 living |
@@ -73,7 +73,7 @@ the row needs was already running. Three are left, and all three want a stopwatc
 | Gates | **50**, and the same 50 in `make all` and in CI | `check_gates.py` |
 | Gate results | check · smoke **169** · search **59** · resilience **64** · axe 33/33 · mobile 16/16 · visual 2/2 · backup 3/3. The error-code lookup added one check to each of smoke, mobile and axe's two themes, the expand switch one to smoke, and the owner's 0x80070001 one more to smoke, and the codes the topics name one more. Visual is 0/2 in the container that ran the last session, and that is not a regression: its Playwright is 1.63.0, whose Chromium 153 draws the chip labels about 10% wider than the 1.56.0 CI pins (Chromium 141), and CI matched the same baselines 2/2 on 2026-10-11. `visual_test.mjs` names both versions now, and refuses `--update` under any Playwright but the pinned one | `make all` |
 | Cards ending on a table with no verdict | **10**, all deliberate lookup tables in `military` — two of the original twelve turned out to have a judgement their table was carrying silently | `lint_content.py` |
-| Session records | **26** here, **594** in `plan-archive.md` | `check_plan_numbers.py` |
+| Session records | **27** here, **594** in `plan-archive.md` | `check_plan_numbers.py` |
 
 **`make all` is the contract — and it held a claim it could not keep.** *If it passes, CI
 passes* was written when `check_gates.py` was added, because the workflow had been red on
@@ -4180,6 +4180,151 @@ is named in the *Reader questions answered* row. Every run read 2,640 of 2,662, 
 HHS's Privacy Rule amendment stays a lead. Review waits for June 2027, and the order of the site's dates still waits on
 the owner.
 
+## 281. What shipped — the two-hundred-and-seventy-sixth wave, digital signatures
+
+Recorded below as *Session — the two-hundred-and-seventy-sixth wave, digital signatures*. §279's knowledge map listed
+digital signatures second of its five topics, and this wave writes it: *Digital Signatures — What Signing and Verifying
+Prove*, in `sec`, placed after Hash Functions and before the beginner cards, so a reader meets what a digest promises
+before what a signature adds. The one card that explained signatures until now, in Encryption Fundamentals, taught
+the RSA-only picture as the general one.
+
+**What it teaches, in six cards.**
+- **The idea.** FIPS 186-5, NIST's Digital Signature Standard, puts it in a few sentences: a private key signs, a public
+  key that corresponds to it checks, anyone can verify, and only the key's holder can sign. A signature that verifies
+  says the message is unaltered, that it was made with that key, and, because nobody else holds the key, that the
+  signer cannot easily deny it, which the standard calls non-repudiation. A hash has no key, and an HMAC's key is one
+  secret shared by both ends, as RFC 2104 describes it, so a tag convinces only its receiver. A table sets the three
+  side by side. The verdict: choose by who has to be convinced. A MAC is enough when the same party makes the tag and
+  checks it, and a signature is needed when other parties check it.
+- **Signing.** For RSA, ECDSA and HashEdDSA, FIPS 186-5 has the message hashed first. Plain EdDSA hashes inside the
+  algorithm, and verifying recovers nothing: it answers yes or no. *Encrypt the hash with the private key* comes from
+  RSA, where RFC 8017 notes that RSASP1 and RSAVP1 are the same exponentiations as RSA decryption and encryption, and
+  even there a real signature wraps the digest in PSS or PKCS #1 v1.5 first. ECDSA and EdDSA encrypt nothing, and
+  OpenSSL's manual says Ed25519 and Ed448 only support signing and verifying. OpenSSL signs and verifies a message with
+  Ed25519 and ECDSA in this container, and a table of five attempts shows a changed amount, an altered signature byte and
+  another public key failing, and an attacker's own key pair passing. The verdict: the arithmetic ties a signature to a
+  key, never a key to a person. FIPS 186-5 draws the line between verification and validation, and warns that without
+  the second anyone could sign as the President of the United States.
+- **Algorithms.** FIPS 186-5 allows three families. RSA comes in RSASSA-PSS or RSASSA-PKCS1-v1_5, which RFC 8017 keeps
+  only for compatibility. ECDSA needs a new secret k per signature, or derives it as RFC 6979 describes. EdDSA, RFC
+  8032's variant of Schnorr's scheme, has 32-byte public keys and 64-byte signatures in Ed25519. The original DSA may
+  now only verify old signatures. A table measured in this container gives each signature's size and whether signing
+  twice repeats it. RSA gave 256 bytes, identical under v1.5 and different under PSS. ECDSA gave 70 to 72 bytes in DER,
+  or 64 raw as a JSON Web Signature carries it, different each time, and 300 signatures came out 82 at 70 bytes, 158 at
+  71 and 60 at 72. Ed25519 gave 64 bytes, identical. The verdict: deterministic isn't the same as predictable. A
+  signature that repeats is harmless, and the danger is a secret number that must differ every time.
+- **In use.** An X.509 certificate is a document its CA signs, over the DER-encoded tbsCertificate, certifying in RFC
+  5280's words the binding between the key and the subject. TLS 1.3's CertificateVerify signs a hash of the handshake
+  behind 64 space bytes and a context string, as RFC 8446 specifies. DKIM, RFC 6376, signs listed header fields and a
+  body hash and publishes the key in DNS under a selector. Git signs a commit with `-S`, with OpenPGP by default or
+  X.509 or SSH as `gpg.format` says, and the signature travels inside the commit object. A run in this container signs
+  a commit with an SSH key. The listed key gives a good signature, an unsigned commit fails, and with the allowed
+  signers file emptied Git reports a good signature, *No principal matched*, and fails. A table sets the four side by
+  side. The verdict: every row ends in a key the checker trusted beforehand.
+- **What breaks.** RFC 8725, the IETF's best current practice for JSON Web Tokens, records the `alg` failures: a token
+  edited to say `none`, accepted with no signature, and one swapped from RS256 to HS256 and checked with the RSA public
+  key as the HMAC secret. Its fix lets the verifier list the algorithms it accepts, gives each key exactly one, and
+  forbids a memorable secret as an HS256 key. FIPS 186-5's signing equation shows why one known k gives away the private
+  key, and a reused k gives it away with no k known. A run in this container signed two messages with one k. OpenSSL
+  verified both, the two signatures shared r, and the k and private key recovered from them matched the real ones. A
+  table lists six failures, what each gives the attacker and what prevents it. The verdict: never let the thing being
+  verified choose how it is verified.
+- **Over time.** RFC 3161's Time-Stamp Protocol has a Time Stamping Authority sign a hash with a trustworthy time, so a
+  signature can be accepted after its certificate lapses. FIPS 186-5 and RFC 8032 note that none of their algorithms is
+  expected to resist a large-scale quantum computer. NIST published ML-DSA, FIPS 204, and SLH-DSA, FIPS 205, on August
+  13, 2024, and a table gives key and signature sizes from Ed25519 and RSA-2048 through ML-DSA-44, 65 and 87 and
+  SLH-DSA-128s, 128f and 256f. The smallest ML-DSA signature is 2,420 bytes and the smallest SLH-DSA signature 7,856.
+  The verdict: the sizes are what make the switch hard, because a TLS handshake carries several signatures and keys.
+
+**A card corrected.** *Encryption Fundamentals — Symmetric vs Asymmetric* described signing as encrypting the hash with
+the private key, and verifying as decrypting it with the public key and comparing hashes. That describes RSA alone. The
+card now says signing computes a signature from the hash with the private key and verifying answers yes or no. It says
+where the familiar line comes from, points to the new topic, and cites FIPS 186-5, RFC 8017 and OpenSSL's `pkeyutl`
+manual in a new anchor. The topic's review date moved from July 2026 to January 2027.
+
+**Two acronym expansions corrected.** The build expanded ML-DSA as the *Module-Lattice Digital Signature Algorithm*.
+FIPS 204 names it the Module-Lattice-Based Digital Signature Algorithm, and FIPS 203, read for the purpose, names
+ML-KEM the Module-Lattice-Based Key-Encapsulation Mechanism, which `acronyms.json` had shortened the same way. Both
+entries now give the standards' names, and the acronym table, this topic and the post-quantum topic render them.
+
+**Sources.** Sixteen anchors, 15 in the topic and 1 in Encryption Fundamentals, cite 18 documents from four sites, and
+four anchors add runs in this container:
+- **nvlpubs.nist.gov:** FIPS 186-5, *Digital Signature Standard (DSS)*, February 3, 2023; and FIPS 204,
+  *Module-Lattice-Based Digital Signature Standard*, and FIPS 205, *Stateless Hash-Based Digital Signature Standard*,
+  both August 13, 2024.
+- **rfc-editor.org:** ten RFCs. 2104, HMAC, February 1997; 3161, the Time-Stamp Protocol, August 2001; 5280, the X.509
+  certificate and CRL profile, May 2008; 6376, DKIM, September 2011; 6979, deterministic DSA and ECDSA, August 2013, an
+  Independent Submission; 7518, *JSON Web Algorithms*, May 2015; 8017, PKCS #1 version 2.2, November 2016; 8032, EdDSA,
+  January 2017, from the IRTF; 8446, TLS 1.3, August 2018; and 8725, *JSON Web Token Best Current Practices*, February
+  2020, BCP 225.
+- **docs.openssl.org:** OpenSSL 3.0's `openssl-pkeyutl` and `openssl-dgst` manuals.
+- **git-scm.com:** `git-config`, `git-commit` and `git-verify-commit`.
+
+The runs used OpenSSL 3.0.13 and Git 2.43.0, with OpenSSH 9.6p1 installed in this container for the SSH key.
+
+**Links and the path.** The topic links to twelve neighbors in `related.json`: Hash Functions, Encryption Fundamentals,
+PKI & Certificate Lifecycle, Primes & Factoring, Discrete Logs & Elliptic Curves, TLS — Handshake, Cipher Suites &
+Certificate Chain, Email Authentication, Code Signing, Sessions, Cookies & JWT, Post-Quantum Cryptography, Signing,
+Sigstore & Attestation, and Entropy & Randomness. All twelve link back. The *Cryptography, End to End* path places it
+after The Birthday Paradox & Collisions and before PKI & Certificate Lifecycle, and the path now has 20 steps. Post-Quantum
+Cryptography is linked from See also and not named in the text. Its title's *Cryptography* holds *graph*, and the probe
+showed that cross-reference widening *blast radius incident graph* from 11 cards to 56.
+
+**Left out, each read and not needed by a reader question.**
+- **RFC 8032's other variants.** Ed25519ctx takes a context string, and Ed25519ph and Ed448ph sign a prehash, the case
+  FIPS 186-5 calls HashEdDSA. The topic names HashEdDSA once and uses Ed25519 throughout, because it is the one a
+  reader meets.
+- **DKIM's canonicalization.** RFC 6376 §3.4 defines simple and relaxed canonicalization for headers and body, which
+  decide how much rewriting in transit a signature survives. The topic's DKIM row needs only what is signed and where
+  the key is published.
+- **RFC 8017's encryption schemes.** RSAES-OAEP and RSAES-PKCS1-v1_5 share the key format with the signatures. The topic
+  uses RSA encryption only to say where the familiar line comes from.
+- **RFC 7515, fetched and not cited.** It defines the JSON Web Signature format. The topic's one fact about that format,
+  the 64-byte raw ECDSA pair, is RFC 7518 §3.4's.
+
+**What the edit was.** The page is 12,979,607 bytes, 44,582 more than before. The sixteen anchors ship in the build and
+take 19,231 of them. The page has 3,797,609 bytes left, about 506 topics at the current average.
+
+**What the census caught.** Sixteen queries went into the census before the card was written, each wanting a topic that
+did not exist yet. Probed before the splice, they stood at 0 of 16: four found nothing and twelve found other cards. The
+screen flagged four rows before the splice that the draft would have moved: *how long to keep logs* and *port already
+in use*, at 60 each, would have crossed 60, and *the user changed their name*, at 58, and *too many open files*, at 57,
+would have grown. The phrases were reworded, with every *name* taken out. The probe of every query with the draft injected, which §280 said
+should have run before the splice, ran twice. The first run widened *intune suite included in e3* from 1 card to 2
+through *included*, and *blast radius incident graph* from 11 to 56 through the cross-reference to Post-Quantum
+Cryptography. After *included* was reworded and the cross-reference became a pointer to See also, the second run moved
+57 rows. Sixteen were answered and 41 found the draft as one card more, and none narrowed, widened, crossed 60 or lost
+its card.
+
+The first census on the built page read 2,656 of 2,678, 0 unexplained, and put the topic first in nine rows besides its
+own:
+- *who signed off on this exception* through *signed* and *Plain EdDSA is the exception*;
+- *how long should i stay in a job* through *v1.5 stays*, *its public key stays*, *the job of* and *as long as*;
+- *slow since the update*, *the pipeline is too slow* and *update from git* through *a software update*, *build
+  pipelines*, *why the switch is slow* and Git;
+- *commit size limit* through Git's commits, the signature sizes and *one known limit*;
+- *user left who gets their files* through *left*, in *DSA has left the standard*;
+- *side-channel attack* through *side-channel attacks*, EdDSA's resistance to which the topic reports in a clause;
+- *post-quantum migration deadline* through the sixth card's title and the pointer to *the federal deadlines*.
+
+The first pass reworded 11 phrases, and the second run, which listed every row the topic joined, showed it in
+31 rows besides its own, first in one of them: *post-quantum migration deadline*, through *Post-Quantum*
+still in the card's title. The second pass reworded 19 phrases, among them *silently*, *switched*, *approves*, *skip*,
+*expired*, *changed*, *separates*, whose last five letters spell *rates*, *in this container* in a table header, and the
+title, which now says *Quantum-Resistant*. The third run showed 22 rows, none with the topic first. The third pass
+reworded seven: *system* three times, *services*, *password* twice, and RFC 3161's *service*. The fourth run showed 19,
+and *too many open files* had come back with the topic first, through *many readers*, which had replaced *several
+services*. The fourth pass made it *other parties*, and the fifth run showed 18, the topic first in none. A sixth run, on the
+page with the acronym correction above, matched the fifth row for row. Every run read 2,656 of 2,678, 0 unexplained. The 18 are named in the *Reader questions answered* row.
+
+**The queue.** The knowledge map now counts 20 holes, and §279's order stands:
+- **Three topics.** The Windows registry, next, in `endpoint`. Then Windows services with Task Scheduler, and kernel
+  mode and user mode with system calls, hardware interrupts and direct memory access.
+- **Two more, and twelve cards.** SSD internals and profiling, and the twelve cards §279 names.
+
+HHS's Privacy Rule amendment stays a lead. Review waits for June 2027, and the order of the site's dates still waits on
+the owner.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -5556,4 +5701,52 @@ ideas* row of the contents table points to §255 to §280 here now. plan.md is 5
 2 commits · 1 topic of 6 cards in net · 1 cell corrected in IPv6 · 26 anchors citing 32 documents from 8 sites · 11 related links out, 11 back · 1 path step · PIM given its second meaning
 census 2,640 of 2,662, 0 unexplained · 16 new queries 0 → 16 · 4 runs on the built page · 49 rows changed on the first, 16 on the last, each through the topic's own subject · page: 12,935,025 bytes, +53,966, 3,842,191 left, ~514 topics
 browser suites green on the first run · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3 · check: share image redrawn, PIM decided in 3 domains · probe-check green on the first run and again on the final page
+```
+
+## Session — the two-hundred-and-seventy-sixth wave, digital signatures
+
+§279's second hole: digital signatures, what signing and verifying prove, now a topic in `sec`. *Content ideas* §281 is
+the table.
+
+### Read first
+
+- **FIPS 186-5**, for what signing and verifying are, non-repudiation, verification beside validation, the three
+  approved families, DSA's retirement to verify-only, and ECDSA's per-signature k in §6.3 and §6.4.1.
+- **RFC 8017, RFC 8032 and RFC 6979**, for PKCS #1's two encodings and the RSASP1 and RSAVP1 primitives, EdDSA and
+  Ed25519's sizes, and deterministic k.
+- **RFC 5280, RFC 8446 and RFC 6376**, for what a CA signs in a certificate, TLS 1.3's CertificateVerify, and DKIM's
+  signed header fields and body hash.
+- **RFC 8725, RFC 7518 and RFC 2104**, for the `alg` failures and their fix, the JSON Web Algorithms, and HMAC's shared
+  key.
+- **RFC 3161, FIPS 204 and FIPS 205**, for time-stamps and the post-quantum signatures' sizes.
+- **OpenSSL 3.0's `openssl-pkeyutl` and `openssl-dgst`, and Git's `git-config`, `git-commit` and `git-verify-commit`**,
+  for the commands. Four runs in this container signed and tampered with a message, measured each algorithm's
+  signatures, signed a Git commit with an SSH key, and recovered a private key from two ECDSA signatures that shared a
+  k.
+- **FIPS 203**, read after the build, when the acronym pass expanded ML-DSA as the *Module-Lattice Digital Signature
+  Algorithm*. FIPS 204's glossary names it the Module-Lattice-Based Digital Signature Algorithm, and FIPS 203 §1
+  specifies the Module-Lattice-Based Key-Encapsulation Mechanism, ML-KEM, which the table had shortened the same way.
+
+### What the gates found
+
+The browser suites were green on the first run: 169 smoke checks, 59 search checks, 33 of 33 accessibility scans, 64 of
+64 resilience checks, 16 of 16 mobile checks and 3 of 3 backup checks. The share image was redrawn before `make check`,
+which then stopped once, at `check_plan_numbers.py`, because the plan's rows had not moved yet. It found the seven rows
+a new topic moves: topics, mean card length, the depth tail, the learning paths, related links, page headroom and dated
+claims, with README's topic and element counts. `orphan_report.py --islands` gave the mainland, 1,654 topics, and each
+number was set to the tool's value. The probe check stopped on its first run for the same reason: the *Reader questions
+answered* row still carried 2,640 of 2,662. `suggest_related.py --check` found no one-way links, because all twelve of
+the topic's links were written both ways, and `related.json`'s new key went at the end. The build's acronym pass
+expanded twenty acronyms at their first use, and each expansion was read in place. DMARC's sits on the prose before the
+cross-reference to Email Authentication, which stays whole. ML-DSA's was short of FIPS 204's name, and so was ML-KEM's
+of FIPS 203's. Both entries in `acronyms.json` now give the standards' names, *Module-Lattice-Based Digital Signature
+Algorithm* and *Module-Lattice-Based Key-Encapsulation Mechanism*, which the acronym table and the post-quantum topic's
+title render too. The knowledge map's `--check` reads 20 holes, and the signatures hole came out of the map in the same
+commit. The suites had run before that correction, which changes the text of two entries and nothing else, and the census, `make check` and the probe check ran again on the corrected page with the record in, and passed. The *Content ideas* row of
+the contents table points to §255 to §281 here now. plan.md is 5,752 lines.
+
+```
+2 commits · 1 topic of 6 cards in sec · 1 card corrected in Encryption Fundamentals · 2 acronym expansions corrected · 16 anchors citing 18 documents from 4 sites · 12 related links out, 12 back · 1 path step
+census 2,656 of 2,678, 0 unexplained · 16 new queries 0 → 16 · 6 runs on the built page · 9 rows with the topic first on the first, 18 rows gaining it on the last, first in none · page: 12,979,607 bytes, +44,582, 3,797,609 left, ~506 topics
+browser suites green on the first run · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3 · check: stopped only for the plan's rows · probe-check green once the rows moved
 ```
