@@ -4814,6 +4814,69 @@ on the page with MDM's decision, read the same, row for row. The 45 are named in
 HHS's Privacy Rule amendment stays a lead. Review waits for June 2027, and the order of the site's dates still waits on
 the owner.
 
+## 285. What shipped — the two-hundred-and-eightieth wave, IOMMU and expansions typed without their separators
+
+Recorded below as *Session — the two-hundred-and-eightieth wave, IOMMU and the expansion lookup*. §284's queue put one
+acronym first: IOMMU had no entry in `acronyms.json`, so neither the kernel mode topic in `cs` nor the dock topic in
+`hw` spelled it out. This wave adds it, and the census row written for it found a gap in the search that reaches well
+past IOMMU.
+
+**The entry.** IOMMU means *Input/Output Memory Management Unit*, under Hardware, spelled as Learn's *Kernel DMA
+Protection* page spells it, the page the kernel mode topic's DMA card already cites, and in the same slash style as
+IOPS, *Input/Output Operations Per Second*. It has one meaning, so no domain needs a decision. The build expanded it in
+the two places the site names the unit, and each was read in place: the DMA card's title, *Devices That Write Memory
+Without the Processor — and the IOMMU (Input/Output Memory Management Unit) That Checks Where They Write*, and the dock
+topic's security note, *Modern systems mitigate this with IOMMU (Input/Output Memory Management Unit) protection*. The
+acronym list now holds 1,123 acronyms and 1,208 meanings, one more of each.
+
+**What the census caught.** Two queries went in before the entry, both wanting the kernel mode topic. *what is an iommu*
+already found it among two cards, and after the entry among four: the kernel mode topic, the dock topic and the acronym
+list's I entries and Hardware entries. *input output memory management unit*, the expansion as a reader types it, found
+four other cards before the entry and only the acronym list's two after it. The search never indexes the annotator's
+expansions; a reader who types one is meant to reach the acronym through the dictionary instead. That lookup was exact,
+and the dictionary's key is *input/output memory management unit*, so the query got no IOMMU to search for.
+
+**The search fix.** 208 of the dictionary's 2,230 keys carry a slash or a hyphen, and a reader types most of them
+without it. The search's fold stage, the fallback that runs when the query as typed finds one card or none, already
+forgives separators in a card's text: *three way handshake* finds *three-way handshake*. It now forgives them in the
+dictionary's key too. When the query's exact key isn't in the dictionary, the fold stage looks it up again with
+everything but letters and digits squashed out, and matches the entry's alternates against the folded text, as the words
+stage already matches each word's. A query the dictionary already knows keeps exactly the alternates it had, and the
+strict stage is unchanged. Domain limits carry over from the exact map. Of the 2,230 keys only *cysa* and *cysa+* squash
+to the same string, and both name CompTIA Cybersecurity Analyst. The highlighter marks the alternate too, so a card
+reached through IOMMU shows IOMMU marked. `script.js` grew by 2,434 bytes, most of it the comment that gives these
+numbers.
+
+**What moved.** Before the change, a count over the census's queries found two that differ from a dictionary key by
+separators alone: the new row and *depth first search*, whose key is *depth-first search*. The census on the changed
+search moved those two and no other row. *input output memory management unit* closed at ok, the kernel mode topic first
+among the same four cards as *what is an iommu*. *depth first search* went from 5 cards to 6: script's data structures
+topic names DFS in its stack row, *call stacks, DFS traversal*, where a reader sees *DFS (Depth-First Search)* rendered
+and the query couldn't reach it. It lists first only because script's section comes before `cs` on the page, and the
+wanted graphs topic is second. The census closed at 2,706 of 2,728, 0 unexplained.
+
+Queries outside the census show what readers gain, the old search against the new on the same page: *role based access
+control* went from 4 cards to 34, *input output operations per second* from 2 to 12, *classless inter domain routing*
+from 4 to 10, *wi fi protected access* from 2 to 6, *man in the middle* from 6 to 11, *attribute based access control*
+from 4 to 6, *single sign on* from 21 to 29 and *multi factor authentication* from 13 to 79. The hyphenated spellings
+already gave 34, 30 and 78 for the three that have them, so whether a reader types the hyphen no longer changes the
+answer, give or take a card, and each card has a reason in the text. *multi factor authentication* also finds the Teams
+Rooms topic, which writes *multifactor* as one word. *single sign on* misses the endpoint glossary, whose only SSO is in
+*join/SSO/enrollment*: folding joins that into one word, and a short acronym has to stand as a word of its own. *multi
+factor authentication* is past the census's line of 60, as *mfa* and *multi-factor authentication* already were; the
+search's own ceiling is 208 cards on today's 1,733 topics. When the fold stage adds an alternate, its note now says so,
+*matched ignoring hyphens, also matching “MFA”*, as the strict stage's note already did.
+
+**What the edit was.** The page is 13,167,024 bytes, 480 more than before: the two expansions, and the new entry in the
+acronym list and in the search's copy of the dictionary. The page has 3,610,192 bytes left.
+
+**The queue.** The knowledge map still counts 14 holes, the first layer none.
+- **One topic.** SSD internals, NAND, wear leveling and TRIM, in `hw`, next.
+- **One more, and twelve cards.** Profiling, in `script`, and the twelve cards §279 names.
+
+HHS's Privacy Rule amendment stays a lead. Review waits for June 2027, and the order of the site's dates still waits on
+the owner.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -6395,4 +6458,39 @@ points to §255 to §284 here now. plan.md is 6,398 lines.
 2 commits · 1 topic of 7 cards in cs · PCI's and MDM's meanings chosen for cs · 37 anchors citing 33 documents from 3 sites · 12 related links out, 12 back · 1 path step
 census 2,704 of 2,726, 0 unexplained · 16 new queries 0 → 16 · 2 probes with the draft injected · 3 runs on the built page · 45 rows gaining the topic on the first, first in 2 · 45 on the last, first in 2 · page: 13,166,544 bytes, +59,219, 3,610,672 left, ~475 topics
 browser suites green on both runs · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3 · check: stopped twice, for MDM's decision in cs and README's element count · probe-check green on both runs
+```
+
+## Session — the two-hundred-and-eightieth wave, IOMMU and the expansion lookup
+
+IOMMU's acronym entry, first in §284's queue, and the search fix its census row called for. *Content ideas* §285 is the
+table.
+
+### Read first
+
+- **`acroSearchMap()` and `searchTerms()` in `script.js`**, for the lookup from a typed expansion to its acronym, why it
+  is exact, and the domain limits on an acronym with several meanings.
+- **The fold stage and the words stage**, for how `gapPhrase` already forgives separators in a card's text and how each
+  word's alternates are matched against folded text, the way the new alternates are.
+- **The search's result note**, for *also matching* and *matched ignoring hyphens*, and why the strict stage names its
+  alternates.
+- **Learn's *Kernel DMA Protection* page**, read in the last wave, for the spelling *Input/Output Memory Management
+  Unit*.
+
+### What the gates found
+
+The census ran three times before the gates: on the last wave's page with the two new rows, after the entry and after
+the search change. The entry moved only its own two rows, and the search change moved the two a count over the census's
+queries had predicted and no other. The browser suites were green on the search change and again on the final code,
+after the note began naming the fold stage's alternate: 169 smoke checks, 59 search checks, 33 of 33 accessibility
+scans, 64 of 64 resilience checks, 16 of 16 mobile checks and 3 of 3 backup checks. The probe check passed both times,
+and each of its two censuses read the same 2,706 of 2,728. `make check` stopped once, on two counts in README that the
+entry moved: the dictionary's size, 1,123 and not 1,122, and the content elements, 179,630 and not 179,617, thirteen
+more for the new entry's two rows in the acronym list and the expansion in each topic. Both were set, and `make check`
+passed. The acronym list was generated again from `acronyms.json`, 1,123 acronyms and 1,208 meanings. The *Content
+ideas* row of the contents table points to §255 to §285 here now. plan.md is 6,496 lines.
+
+```
+2 commits · 1 acronym entry, IOMMU · 2 expansions rendered, in cs and hw · 1 search change: the fold stage looks a key up with its separators squashed out
+census 2,706 of 2,728, 0 unexplained · 2 new queries · 3 runs before the gates, 1 in each probe check · 2 rows moved by the search change, both predicted
+browser suites green on both runs · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3 · check: stopped once, for README's dictionary size and element count
 ```
