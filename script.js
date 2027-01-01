@@ -1937,6 +1937,41 @@ function acroSearchMap() {
 }
 
 /**
+ * The same map, keyed by each key with everything but letters and digits
+ * squashed out — read only by the fold stage, and only for a query whose exact
+ * key the dictionary does not hold.
+ *
+ * The exact lookup is right for the strict stage and wrong for a reader's
+ * spelling: 208 of the dictionary's 2,230 keys carry a slash or a hyphen, and a
+ * reader types most of them without one. "input output memory management unit"
+ * found two acronym-list entries and not the topic that names the unit,
+ * because the key is "input/output memory management unit"; "multi factor
+ * authentication", "role based access control" and "single sign on" miss their
+ * acronyms the same way. The fold stage already forgives those separators in a
+ * card's text — this makes it forgive them in the dictionary's key. Domain
+ * limits carry over, merged where two keys squash to one: of the 2,230 only
+ * `cysa` and `cysa+` do, and both name the same certification.
+ */
+let _acroFoldMap = null;
+const squashKey = s => foldCase(s).replace(/[^a-z0-9]/g, "");
+function acroFoldMap() {
+  if (_acroFoldMap) return _acroFoldMap;
+  const m = new Map();
+  acroSearchMap().forEach((alts, key) => {
+    const k = squashKey(key);
+    if (!k) return;
+    if (!m.has(k)) m.set(k, new Map());
+    const into = m.get(k);
+    alts.forEach((doms, alt) => {
+      if (into.has(alt) && into.get(alt) === null) return;
+      into.set(alt, doms === null ? null : new Set([...(into.get(alt) || []), ...doms]));
+    });
+  });
+  _acroFoldMap = m;
+  return m;
+}
+
+/**
  * The query plus anything the dictionary says is the same thing.
  * Exact lookup only — a substring match would make "IP" pull in every
  * expansion containing the word "internet".
@@ -2467,6 +2502,18 @@ function runSearch(raw) {
   // only an acronym alternate with a domain-limited meaning reads.
   const loweredText = textTerms.map(t => scopedMatcher(q.text, t, matcher(foldCase(t))));
   const loweredPhrases = q.phrases.map(foldCase);
+  // The fold stage's own acronym alternates: the entry whose key differs from
+  // the query only in separators and spacing — see acroFoldMap(). Empty when
+  // the exact key exists, so a query the dictionary already knows keeps exactly
+  // the alternates it had. Matched against folded text, as the words stage's are.
+  const foldAlts = q.text && !acroSearchMap().has(q.text.toLowerCase())
+    ? [...(acroFoldMap().get(squashKey(q.text)) || new Map())]
+        .filter(([alt]) => alt.toLowerCase() !== q.text.toLowerCase())
+    : [];
+  const foldAltMatchers = foldAlts.map(([alt, doms]) => {
+    const test = matcher(foldSeparators(foldCase(alt)));
+    return doms ? (text, dom) => doms.has(dom) && test(text) : test;
+  });
 
   // The widened pass, built now and used only if the query as typed finds
   // nothing. Each word of the free text becomes its own matcher — with its own
@@ -2576,7 +2623,7 @@ function runSearch(raw) {
           // readers never trigger the fallback, so most never pay for it.
           if (t.folded === undefined) t.folded = foldSeparators(t.text);
           if (wide === "fold") {
-            if (!gapPhrase.test(t.folded)) return;
+            if (!gapPhrase.test(t.folded) && !foldAltMatchers.some(m => m(t.folded, dom))) return;
           } else if (!wideMatchers.every(alts => alts.some(m => m(t.folded, dom)))) {
             return;
           }
@@ -2675,7 +2722,10 @@ function runSearch(raw) {
   if (matchCount <= THIN && !namedByQuery() && gapPhrase) {
     reset();
     sweep("fold");
-    if (matchCount > strictCount) widened = tooBroad() ? "broad" : "fold";
+    if (matchCount > strictCount) {
+      widened = tooBroad() ? "broad" : "fold";
+      if (foldAlts.length) _searchTermList = [...q.phrases, ...textTerms, ...foldAlts.map(([alt]) => alt)];
+    }
     else if (!matchCount && strictCount) { reset(); sweep(false); }
   }
   // One content word is a legitimate conjunction — "what is idempotency" is a
@@ -2855,7 +2905,13 @@ function runSearch(raw) {
       ? " · no exact match, so these contain all your words"
       : widened === "relax"
         ? ` · no exact match, so these contain ${relaxedTo.map(w => `“${w}”`).join(" + ")}`
-      : widened === "fold" ? " · matched ignoring hyphens" : "";
+      // The fold stage's own alternates are named for the same reason the strict
+      // stage's are: a card reached through "MFA" for a reader who typed *multi
+      // factor authentication* should say why it is there.
+      : widened === "fold"
+        ? ` · matched ignoring hyphens${foldAlts.length
+            ? `, also matching ${foldAlts.map(([alt]) => `“${alt}”`).join(", ")}` : ""}`
+        : "";
     if (widened === "broad") {
       countEl.textContent = `no exact match${scope} · too broad to widen — try a more specific word`;
       renderNamedTopic(null);

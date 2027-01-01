@@ -2702,6 +2702,10 @@ const READERS = [
     ["direct memory access", "", "cs/kernel-mode-user-mode-system-calls-interrupts-dma"],
     ["kernel dma protection", "", "cs/kernel-mode-user-mode-system-calls-interrupts-dma"],
     ["high privileged time", "", "cs/kernel-mode-user-mode-system-calls-interrupts-dma"],
+    // ── two-hundred-and-eightieth wave: IOMMU gets an acronym entry, so the two topics that name the unit spell
+    // it out. Both added before the entry; the first is the expansion as a reader types it, without its slash ──
+    ["input output memory management unit", "", "cs/kernel-mode-user-mode-system-calls-interrupts-dma"],
+    ["what is an iommu", "", "cs/kernel-mode-user-mode-system-calls-interrupts-dma"],
   ]],
   // Added from a batch of study notes (plan.md, *Study notes, batch two*) before
   // any of them was fixed, so each fix can be seen to close its own query. The
