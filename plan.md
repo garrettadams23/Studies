@@ -33,7 +33,7 @@ What is left here is what a session actually reads.
 | **Knowledge integration** | Seven items of incoming study notes mapped onto the domains — the first queue in a while that arrived as a list, and three of its seven destinations moved when they were checked. Conducted: one moved again, one of the five concepts §2 called absent was written behind a hyphen, and nine of the reader's sixteen misses found the wrong sense of a word | ✅ **shipped** — see its §6 |
 | **csvistool** | An outbound link to [csvistool.com](https://csvistool.com/), Georgia Tech's data-structures visualizer, and its 41 concepts checked against the site. Half already have a card to hang a link on, 12 of 40 searches return nothing, and one cluster (minimum spanning trees and union-find) is a real gap. Conducted: 39 deep links on the cards that already teach each concept, the gap and both candidates written, and a reader that opened at 0 of 16 closed at 16 of 16 | ✅ **shipped** — see its §5 |
 | **Study notes, batch two** | Study notes on databases, SQL, regex, pandas and Java, checked against the site. The notes are in SQL Server and Java, and the site is in Postgres and Python, so most of the concepts are written and most of the words are not. UML is now asked for by both batches, twelve claims should not reach a card as written, and two regex examples were broken by the spelling sweep | ✅ **shipped** — see its §8 |
-| **Content ideas** | A request for more content to add, in the same clean look. 839 candidate phrases in 17 reader groups, each checked against the content and against the built page's search: 81 are owned by a title, 452 are mentioned in passing and 306 are absent. The largest finding was not on the list: the page is headed *Cycles, Concepts &amp; Diagrams* and 58 of 1,503 hand-written topics carry a shape. Twenty diagrams from components that already exist, about thirty-five candidate cards, exam paths that need no new content, and a look contract with one hole in it. First wave conducted: the hole fixed and gated, the exam reader at 16 of 16, the UML lines drawn, six cards and a topic. Second wave conducted: twelve cards over ten rows, the reader's second batch at 23 of 23, and three tools fixed at their own edges. Third wave conducted: a topic and ten cards over five rows, twelve connectors drawn, the reader's third batch at 16 of 16, and two census answers that were coincidences. Fourth wave conducted: seven theory cards, the theory reader at 15 of 15, and a spelling gate taught a suffix. Fifth wave conducted: three topics and eight cards in the human domains, each under its row's condition, at 17 of 17. Sixth wave conducted: three quotes topics, every line read at its source, two lines moved to Misattributed, at 10 of 10. Seventh wave conducted: the nineteen remaining pictures of §2 in fourteen domains, eight of them drawn with another component than their row named, and two numbers corrected by drawing them. Eighth wave conducted: four exam paths over topics that exist, a path as a deck, the two gaps the census carried, search that no longer reads acronym expansions, and a spelling gate that knows prefixes. Ninth wave conducted: §16's list emptied, five topics for the A+ objectives the paths skipped and a Security+ SY0-801 path read from CompTIA's own objectives. Tenth wave conducted: four more exam paths, PenTest+, CySA+, Linux+ and CISSP, each read from the exam body's own document, and six topics for the objectives they found with nothing to point at. Eleventh wave conducted: a SecurityX path read from CompTIA's own document, and the two CISSP objectives the tenth left, one of which SecurityX needed too. Fourteenth wave conducted: MD-102 and MS-102 paths read from Microsoft's study guides, AZ-800 found retired and its tag corrected, and the gaps both outlines found listed as the next queue. Fifteenth wave conducted: four topics for MS-102's Defender XDR area, each read from Microsoft's own pages first, at 13 of 13. Sixteenth wave conducted: MS-102's identity and Purview gaps, four topics at 13 of 13, and IdFix found retired. Seventeenth wave conducted: MS-102's last three Defender objectives, three topics at 13 of 13, and the standalone Defender Threat Intelligence portal found retired. Eighteenth wave conducted: four of MD-102's seven gaps at 13 of 13, the Semi-Annual Enterprise Channel found merged into Monthly Enterprise and Windows Backup for Organizations found renamed. Nineteenth wave conducted: MD-102's last three gaps at 13 of 13, and three of the four Security Copilot agents in Intune found retired. Twentieth wave conducted: RASP and IAST from NIST's catalog, and a CKA path read from the Linux Foundation's outline with its three gaps, at 15 of 15, and Ingress NGINX found retired. Twenty-first wave conducted: a GCIH path read from GIAC's objectives and a topic for SANS's DAIR, at 5 of 5, and two statements about NIST SP 800-61 corrected. Twenty-second wave conducted: an AWS SAA-C03 path read from AWS's exam guide, topics for its three gaps, and two AWS services found closed to new customers. Twenty-third wave conducted: seven services the guide gives as examples and the site had never mentioned, at 15 of 15. Twenty-fourth wave conducted: the guide's remaining examples and in-scope services, at 17 of 17, and a discovery service found closed. Twenty-fifth wave conducted: cards inside the AWS topics that already owned each subject, and purpose-built databases, at 15 of 15. Twenty-sixth wave conducted: the NAT instance and AWS's regional NAT gateway, after which every service the SAA-C03 task statements name is on the site. Twenty-seventh wave conducted: a Google Cloud Associate Cloud Engineer path read from Google's exam guide, three gap topics, and Cloud Functions found renamed. Twenty-eighth wave conducted: Deployment Manager's retirement written as a retirement, and two more groups of the guide's items, at 12 of 12. Twenty-ninth wave conducted: the guide's operations and storage items, as cards in the topics that owned them, at 10 of 10. Thirtieth wave conducted: the AI+ tag found to name no CompTIA exam, replaced with SecAI+ and a 30-step path. Thirty-first wave conducted: OWASP's 2026 lists for LLM applications and for agents, and the EU AI Act's dates after the AI Omnibus. Thirty-second wave conducted: NIST AI RMF's seven characteristics and its Generative AI Profile, and a card that had put NIST's name on somebody else's list. Thirty-third wave conducted: OWASP Top 10:2025 in the three topics that teach it, with a map from 2021. Thirty-fourth wave conducted: NIST CSF 2.0's six functions wherever `grc` named five, in NIST's own colors. Thirty-fifth wave conducted: SecAI+'s words for what two `blueteam` topics already taught, and a PenTest+ badge two exams old. Thirty-sixth wave conducted: ATT&amp;CK version 19's fifteen tactics. Thirty-seventh wave conducted: NIST IR 8547's post-quantum dates, HQC, and AES-128 as NIST rates it. Thirty-eighth wave conducted: public TLS certificate lifetimes falling to 47 days, and revocation after Let's Encrypt ended OCSP. Thirty-ninth wave conducted: the EU Cyber Resilience Act, a regulation the site had never named. Fortieth wave conducted: the CIS Controls named at version 8.1, and Kerberos RC4 against Microsoft's current defaults. Forty-first wave conducted: how a package repository is trusted, in the thinnest topic on the site, and Netlify Functions at the owner's request. Forty-second wave conducted: three thin topics deepened from FM 6-0, NVD and GitHub's documentation, and the visual baseline's failure traced to a Playwright version. Forty-third wave conducted: the last three thin topics, a SQL puzzle run on PostgreSQL 16, HTTP errors read by the layer that sends them and what certifications cost to keep, and a gate taught to check a row's headline. Forty-fourth wave conducted: the twelve oldest dated claims re-checked against their owners' current pages, seven corrected, and CI green on the first pull request since the runner pin. Forty-fifth wave conducted: the twenty-two `m365` claims from September re-checked, four corrected. Forty-sixth wave conducted: the seventeen `endpoint`, `infra` and `cloud` claims from September, two corrected and six given their owners' pages in place of secondhand sources. Forty-seventh wave conducted: September's last twenty-six claims, the csvistool routes confirmed against the live site, and no dated claim left older than October. Forty-eighth wave conducted: the October claim's page read at last, and every dated claim on the site checked this month. Forty-ninth wave conducted: Phase 11's tier-gating pass redone against Microsoft's pages, two of three claims corrected. Fiftieth wave conducted: the product-names class, eight stale names corrected in seventeen topics from their owners' pages, and the rename guard's own current names found aged. Fifty-first wave conducted: the registry's other twenty-three current names re-checked on their owners' pages, all twenty-three current, and each entry now dated. Fifty-second wave conducted: the thirty comparison tables read, two cells corrected on their owners' pages, and a census query the fiftieth wave broke put back. Fifty-fourth wave conducted: Microsoft's 2026 certification retirements, AZ-500 gone and MS-102 going, corrected on the roadmap and the MS-102 path. Fifty-fifth wave conducted: an AB-650 path read from Microsoft's study guide, the header tags moved off MS-102 and MEM, and AB-650's gaps listed as the next queue. Fifty-sixth wave conducted: Microsoft 365 Copilot's settings, the first AB-650 gap, read from six Microsoft pages, at 5 of 5. Fifty-seventh wave conducted: agents in Microsoft 365, the agent registry, Entra Agent ID and Conditional Access for agents, at 5 of 5. Fifty-eighth wave conducted: running Copilot, its credits, spending policies, usage reports and release timing, and Microsoft 365 E7 in the licensing table, at 6 of 6. Fifty-ninth wave conducted: Copilot's data readiness and Purview for AI, as cards in the two topics that own them, at 5 of 5. Sixtieth wave conducted: AB-650's last three gaps, Microsoft 365 Backup, Copilot in Teams meetings and network connectivity, as cards, at 3 of 3, and every gap the guide showed now answered. Sixty-first wave conducted: an AZ-802 path read from Microsoft's study guide, the exam that replaced AZ-800 and AZ-801, with the infra header tag moved to it and its gaps listed. Sixty-second wave conducted: read-only domain controllers and domain controllers in Azure, AZ-802's first gap, at 4 of 4, and a stamping tool taught where a topic ends. Sixty-third wave conducted: Azure Files and Azure File Sync, AZ-802's second gap, as a card in File Services, at 3 of 3. Sixty-fourth wave conducted: Hyper-V's own features, AZ-802's third gap, as a card in the Hyper-V topic, at 4 of 4. Sixty-fifth wave conducted: Windows Server storage, AZ-802's fourth gap, as two cards, at 3 of 3 | ✅ **shipped** — see its §9 to §254 in `plan-archive.md` and §255 to §281 here |
+| **Content ideas** | A request for more content to add, in the same clean look. 839 candidate phrases in 17 reader groups, each checked against the content and against the built page's search: 81 are owned by a title, 452 are mentioned in passing and 306 are absent. The largest finding was not on the list: the page is headed *Cycles, Concepts &amp; Diagrams* and 58 of 1,503 hand-written topics carry a shape. Twenty diagrams from components that already exist, about thirty-five candidate cards, exam paths that need no new content, and a look contract with one hole in it. First wave conducted: the hole fixed and gated, the exam reader at 16 of 16, the UML lines drawn, six cards and a topic. Second wave conducted: twelve cards over ten rows, the reader's second batch at 23 of 23, and three tools fixed at their own edges. Third wave conducted: a topic and ten cards over five rows, twelve connectors drawn, the reader's third batch at 16 of 16, and two census answers that were coincidences. Fourth wave conducted: seven theory cards, the theory reader at 15 of 15, and a spelling gate taught a suffix. Fifth wave conducted: three topics and eight cards in the human domains, each under its row's condition, at 17 of 17. Sixth wave conducted: three quotes topics, every line read at its source, two lines moved to Misattributed, at 10 of 10. Seventh wave conducted: the nineteen remaining pictures of §2 in fourteen domains, eight of them drawn with another component than their row named, and two numbers corrected by drawing them. Eighth wave conducted: four exam paths over topics that exist, a path as a deck, the two gaps the census carried, search that no longer reads acronym expansions, and a spelling gate that knows prefixes. Ninth wave conducted: §16's list emptied, five topics for the A+ objectives the paths skipped and a Security+ SY0-801 path read from CompTIA's own objectives. Tenth wave conducted: four more exam paths, PenTest+, CySA+, Linux+ and CISSP, each read from the exam body's own document, and six topics for the objectives they found with nothing to point at. Eleventh wave conducted: a SecurityX path read from CompTIA's own document, and the two CISSP objectives the tenth left, one of which SecurityX needed too. Fourteenth wave conducted: MD-102 and MS-102 paths read from Microsoft's study guides, AZ-800 found retired and its tag corrected, and the gaps both outlines found listed as the next queue. Fifteenth wave conducted: four topics for MS-102's Defender XDR area, each read from Microsoft's own pages first, at 13 of 13. Sixteenth wave conducted: MS-102's identity and Purview gaps, four topics at 13 of 13, and IdFix found retired. Seventeenth wave conducted: MS-102's last three Defender objectives, three topics at 13 of 13, and the standalone Defender Threat Intelligence portal found retired. Eighteenth wave conducted: four of MD-102's seven gaps at 13 of 13, the Semi-Annual Enterprise Channel found merged into Monthly Enterprise and Windows Backup for Organizations found renamed. Nineteenth wave conducted: MD-102's last three gaps at 13 of 13, and three of the four Security Copilot agents in Intune found retired. Twentieth wave conducted: RASP and IAST from NIST's catalog, and a CKA path read from the Linux Foundation's outline with its three gaps, at 15 of 15, and Ingress NGINX found retired. Twenty-first wave conducted: a GCIH path read from GIAC's objectives and a topic for SANS's DAIR, at 5 of 5, and two statements about NIST SP 800-61 corrected. Twenty-second wave conducted: an AWS SAA-C03 path read from AWS's exam guide, topics for its three gaps, and two AWS services found closed to new customers. Twenty-third wave conducted: seven services the guide gives as examples and the site had never mentioned, at 15 of 15. Twenty-fourth wave conducted: the guide's remaining examples and in-scope services, at 17 of 17, and a discovery service found closed. Twenty-fifth wave conducted: cards inside the AWS topics that already owned each subject, and purpose-built databases, at 15 of 15. Twenty-sixth wave conducted: the NAT instance and AWS's regional NAT gateway, after which every service the SAA-C03 task statements name is on the site. Twenty-seventh wave conducted: a Google Cloud Associate Cloud Engineer path read from Google's exam guide, three gap topics, and Cloud Functions found renamed. Twenty-eighth wave conducted: Deployment Manager's retirement written as a retirement, and two more groups of the guide's items, at 12 of 12. Twenty-ninth wave conducted: the guide's operations and storage items, as cards in the topics that owned them, at 10 of 10. Thirtieth wave conducted: the AI+ tag found to name no CompTIA exam, replaced with SecAI+ and a 30-step path. Thirty-first wave conducted: OWASP's 2026 lists for LLM applications and for agents, and the EU AI Act's dates after the AI Omnibus. Thirty-second wave conducted: NIST AI RMF's seven characteristics and its Generative AI Profile, and a card that had put NIST's name on somebody else's list. Thirty-third wave conducted: OWASP Top 10:2025 in the three topics that teach it, with a map from 2021. Thirty-fourth wave conducted: NIST CSF 2.0's six functions wherever `grc` named five, in NIST's own colors. Thirty-fifth wave conducted: SecAI+'s words for what two `blueteam` topics already taught, and a PenTest+ badge two exams old. Thirty-sixth wave conducted: ATT&amp;CK version 19's fifteen tactics. Thirty-seventh wave conducted: NIST IR 8547's post-quantum dates, HQC, and AES-128 as NIST rates it. Thirty-eighth wave conducted: public TLS certificate lifetimes falling to 47 days, and revocation after Let's Encrypt ended OCSP. Thirty-ninth wave conducted: the EU Cyber Resilience Act, a regulation the site had never named. Fortieth wave conducted: the CIS Controls named at version 8.1, and Kerberos RC4 against Microsoft's current defaults. Forty-first wave conducted: how a package repository is trusted, in the thinnest topic on the site, and Netlify Functions at the owner's request. Forty-second wave conducted: three thin topics deepened from FM 6-0, NVD and GitHub's documentation, and the visual baseline's failure traced to a Playwright version. Forty-third wave conducted: the last three thin topics, a SQL puzzle run on PostgreSQL 16, HTTP errors read by the layer that sends them and what certifications cost to keep, and a gate taught to check a row's headline. Forty-fourth wave conducted: the twelve oldest dated claims re-checked against their owners' current pages, seven corrected, and CI green on the first pull request since the runner pin. Forty-fifth wave conducted: the twenty-two `m365` claims from September re-checked, four corrected. Forty-sixth wave conducted: the seventeen `endpoint`, `infra` and `cloud` claims from September, two corrected and six given their owners' pages in place of secondhand sources. Forty-seventh wave conducted: September's last twenty-six claims, the csvistool routes confirmed against the live site, and no dated claim left older than October. Forty-eighth wave conducted: the October claim's page read at last, and every dated claim on the site checked this month. Forty-ninth wave conducted: Phase 11's tier-gating pass redone against Microsoft's pages, two of three claims corrected. Fiftieth wave conducted: the product-names class, eight stale names corrected in seventeen topics from their owners' pages, and the rename guard's own current names found aged. Fifty-first wave conducted: the registry's other twenty-three current names re-checked on their owners' pages, all twenty-three current, and each entry now dated. Fifty-second wave conducted: the thirty comparison tables read, two cells corrected on their owners' pages, and a census query the fiftieth wave broke put back. Fifty-fourth wave conducted: Microsoft's 2026 certification retirements, AZ-500 gone and MS-102 going, corrected on the roadmap and the MS-102 path. Fifty-fifth wave conducted: an AB-650 path read from Microsoft's study guide, the header tags moved off MS-102 and MEM, and AB-650's gaps listed as the next queue. Fifty-sixth wave conducted: Microsoft 365 Copilot's settings, the first AB-650 gap, read from six Microsoft pages, at 5 of 5. Fifty-seventh wave conducted: agents in Microsoft 365, the agent registry, Entra Agent ID and Conditional Access for agents, at 5 of 5. Fifty-eighth wave conducted: running Copilot, its credits, spending policies, usage reports and release timing, and Microsoft 365 E7 in the licensing table, at 6 of 6. Fifty-ninth wave conducted: Copilot's data readiness and Purview for AI, as cards in the two topics that own them, at 5 of 5. Sixtieth wave conducted: AB-650's last three gaps, Microsoft 365 Backup, Copilot in Teams meetings and network connectivity, as cards, at 3 of 3, and every gap the guide showed now answered. Sixty-first wave conducted: an AZ-802 path read from Microsoft's study guide, the exam that replaced AZ-800 and AZ-801, with the infra header tag moved to it and its gaps listed. Sixty-second wave conducted: read-only domain controllers and domain controllers in Azure, AZ-802's first gap, at 4 of 4, and a stamping tool taught where a topic ends. Sixty-third wave conducted: Azure Files and Azure File Sync, AZ-802's second gap, as a card in File Services, at 3 of 3. Sixty-fourth wave conducted: Hyper-V's own features, AZ-802's third gap, as a card in the Hyper-V topic, at 4 of 4. Sixty-fifth wave conducted: Windows Server storage, AZ-802's fourth gap, as two cards, at 3 of 3 | ✅ **shipped** — see its §9 to §254 in `plan-archive.md` and §255 to §282 here |
 | **Error codes and packaging** | Three items from the owner, added as written: an error-code lookup in the header's row of buttons, the Intune and MECM codes compared, and MSI, .intunewin and EXE explained. Each checked against the site first, with the owner's guide to MSI against EXE in MECM kept beside them as written | ✅ **shipped** — see its §5, §6 for a code the owner found missing, and §7 for the fourteen the pages named without a row |
 | Domain shape | The connectivity graph: hubs, broadcasters, islands. Both navigation layers complete — 0 hand-written orphans, 0 hand-written topics off a path, and **both halves now derived**: the second was prose for weeks while three topics were off one | 📘 reference |
 | Session records | The recent ones. The rest are in `plan-archive.md`, oldest first — **the counts are the *Session records* row of the measured-state table**, and were a second copy here that had been wrong by five since the split | 📘 living |
@@ -73,7 +73,7 @@ the row needs was already running. Three are left, and all three want a stopwatc
 | Gates | **50**, and the same 50 in `make all` and in CI | `check_gates.py` |
 | Gate results | check · smoke **169** · search **59** · resilience **64** · axe 33/33 · mobile 16/16 · visual 2/2 · backup 3/3. The error-code lookup added one check to each of smoke, mobile and axe's two themes, the expand switch one to smoke, and the owner's 0x80070001 one more to smoke, and the codes the topics name one more. Visual is 0/2 in the container that ran the last session, and that is not a regression: its Playwright is 1.63.0, whose Chromium 153 draws the chip labels about 10% wider than the 1.56.0 CI pins (Chromium 141), and CI matched the same baselines 2/2 on 2026-10-11. `visual_test.mjs` names both versions now, and refuses `--update` under any Playwright but the pinned one | `make all` |
 | Cards ending on a table with no verdict | **10**, all deliberate lookup tables in `military` — two of the original twelve turned out to have a judgement their table was carrying silently | `lint_content.py` |
-| Session records | **27** here, **594** in `plan-archive.md` | `check_plan_numbers.py` |
+| Session records | **28** here, **594** in `plan-archive.md` | `check_plan_numbers.py` |
 
 **`make all` is the contract — and it held a claim it could not keep.** *If it passes, CI
 passes* was written when `check_gates.py` was added, because the workflow had been red on
@@ -4325,6 +4325,146 @@ page with the acronym correction above, matched the fifth row for row. Every run
 HHS's Privacy Rule amendment stays a lead. Review waits for June 2027, and the order of the site's dates still waits on
 the owner.
 
+## 282. What shipped — the two-hundred-and-seventy-seventh wave, the Windows registry
+
+Recorded below as *Session — the two-hundred-and-seventy-seventh wave, the Windows registry*. §279's knowledge map
+listed the Windows registry third of its five topics, and this wave writes it: *The Windows Registry — Hives, Keys,
+Values & Who Reads Them*, in `endpoint`, placed after Windows Administration Fundamentals and before BitLocker at Scale,
+so a reader meets it right after the administration basics. §279 found that the only titles naming a registry were
+devops's *Artifact & Registry Management* and Microsoft 365's agent registry. The Group Policy card says administrative
+templates become registry values and the install-context card compares HKLM with HKCU, but neither explains hives, keys,
+values or types.
+
+**What it teaches, in six cards.**
+- **The idea.** The registry is a hierarchical database that Windows, and the applications and services running on it,
+  need in order to work. It replaced most of Windows 3.x's .ini files and MS-DOS's Autoexec.bat and Config.sys. It is a
+  tree: keys hold subkeys and values, and a value is a name with typed data. Key names can use any printable character
+  but the backslash, aren't case sensitive, are unique only under their parent and are never translated. A tree can be
+  512 levels deep, a key name 255 characters and a value name 16,383, and Microsoft's advice is to keep anything over
+  2,048 bytes in a file. A table names key, subkey, value, root key and hive, with an example of each. The verdict: ask
+  for all three parts of a setting, the key's full path, the value's name and its type.
+- **Root keys.** Only HKLM and HKU hold data of their own. HKCU maps to the current user's branch of HKU, per process,
+  from the security context of the first thread that refers to it, falls back to HKU\.DEFAULT, and stays mapped even if
+  the thread's context changes. HKCC is an alias for a key under HKLM\System. Regedit connected to another computer
+  lists only HKU and HKLM, reg accepts only those two as roots on a remote computer, and event 4657 writes every key
+  under \REGISTRY\MACHINE or \REGISTRY\USER. HKCR merges HKLM\Software\Classes with HKCU\Software\Classes, the user's
+  entry wins, a new key written through it lands in HKLM, and a value written to a key that exists in HKCU lands there.
+  A table gives each root, what it holds, where its data really is and how event 4657 writes it. The verdict: don't use
+  HKCU in code that runs as another account. Microsoft names RegOpenCurrentUser instead.
+- **Hives.** A hive is a group of keys held in files loaded at startup or sign-in: Sam, Security, Software, System and
+  Default in System32\Config, and each user's Ntuser.dat. The file with no extension is the complete copy, .log is a
+  transaction log, .sav a backup, and only System has an .alt copy. HKCU, HKLM\SAM, HKLM\Security and HKU\.DEFAULT still
+  use the standard format, the only one Windows 2000 had. A setting written into the Default user's NTUSER.DAT with
+  regedit's Load Hive reaches every account that signs in for the first time afterward, though Default Apps are
+  protected by a per-user hash and reset, and a mandatory profile is Ntuser.dat renamed Ntuser.man. A table lists each
+  hive's files and when it loads. The verdict: don't count on RegBack. Since Windows 10, version 1803, its files are 0
+  KB by design, Microsoft's answer for a corrupt hive is a restore point, and EnablePeriodicBackup brings the old backup
+  back with a RegIdleBackup task.
+- **Values.** The types: REG_SZ; REG_EXPAND_SZ, whose references to environment variables, such as %PATH%, are resolved
+  by the program that uses the data, through ExpandEnvironmentStrings; REG_MULTI_SZ, which can't hold an empty string;
+  REG_DWORD and REG_QWORD, four and eight bytes, little-endian; REG_DWORD_BIG_ENDIAN, REG_BINARY, REG_NONE and REG_LINK.
+  Learn warns that a string may have been stored without its terminating null, and the length a writer passes has to
+  count that null: strlen plus one. A run in this container shows a DWORD's byte order and Learn's routine for walking a
+  REG_MULTI_SZ, which stops at the first empty string. A table gives each type's name in PowerShell's -Type. The
+  verdict: name the type every time you write a value, because PowerShell's default is String.
+- **Tools.** Registry Editor, Regedit.exe or Regedt32.exe, and its Permissions dialog: every key has a security
+  descriptor, a key created without one of its own gets its parent's access control lists, and Windows checks the access a program asks for,
+  such as KEY_READ or KEY_WRITE, when it opens the key. The reg command's query, add, export, import, save, restore,
+  load and unload, with export and import on the local computer only and exit codes 0 and 1. PowerShell's Registry
+  provider, with the HKLM: and HKCU: drives, keys as items, values as item properties, and Registry:: for HKEY_USERS. A
+  code block gives Learn's own examples, and its anchor says they weren't run here, since the container has no Windows.
+  The verdict: change a setting through the tool that owns it, and save the key before touching it. Microsoft's caution
+  on the reg command is to edit the registry directly only when there's no alternative.
+- **Who reads it.** The Services tree and its Start values, 0 for the boot loader to 4 for disabled; the Uninstall key,
+  with Windows Installer's DisplayName and DisplayVersion under the product code, and WOW64's redirection of it; the two
+  Registry.pol files, whose entries leave out the root. Run and RunOnce: 260 characters a command, no set order, the `!`
+  and `*` prefixes, Safe Mode, and HKLM's RunOnce only for an administrator. ATT&CK lists the run keys as T1547.001,
+  under persistence and privilege escalation, and "Set Value" auditing in a key's SACL makes Windows log event 4657 with
+  the process and the old and new values. A table lists five keys and files. The verdict: audit the handful of keys that
+  start programs, as 4657's monitoring guidance suggests, not the whole registry.
+
+**One acronym decision.** The content lint stopped `make check` because SAM, which `acronyms.json` gives as the Security
+Account Manager and as SharePoint Advanced Management, rendered in `endpoint` with no decision for that domain. The
+build had already expanded it as the Security Account Manager, right for the SAM hive, and the entry now records that
+choice for `endpoint`. The choice reaches the search too: `script.js` maps an expansion back to its acronym only in the
+domains `byDomain` names, so *security account manager* now finds *SAM* in `endpoint` as well. It adds 13 bytes to the
+page's acronym data, and no census query holds the phrase.
+
+**Sources.** Twenty-six anchors cite 28 documents from two sites, and one anchor records a run in this container:
+- **learn.microsoft.com:** 27 pages. Win32's *Structure of the Registry*, June 2, 2021; *Registry Hives*, *Predefined
+  Keys*, *HKEY_CLASSES_ROOT Key* and *Registry Key Security and Access Rights*, January 7, 2021; *Registry value types*,
+  February 9, 2023; *Registry element size limits*, July 22, 2022; *Registry Virtualization*, April 18, 2022; *Registry
+  Redirector*, August 23, 2019; and *Registry Keys Affected by Windows Installations That Include Windows on Windows
+  (WOW) Support For Multiple Processor Architectures*, March 25, 2022. The reg pages: *reg commands*, *reg query*, *reg
+  load*, *reg save* and *reg export*, February 3, 2023, and *reg add*, January 4, 2024. Three troubleshooting articles
+  of February 12, 2026: *Windows registry information for advanced users*, the RegBack article, and *Run a logon script
+  once a new user logs on*. *about_Registry_Provider*, September 29, 2025; *Run and RunOnce Registry Keys*, February 21,
+  2026; *4657(S): A registry value was modified.*, September 7, 2021; *Create mandatory user profiles*, August 18, 2025;
+  *Customize the default user profile by using CopyProfile*, May 16, 2022; *Windows Installer Properties for the
+  Uninstall Registry Key*, March 30, 2021; *HKLM\SYSTEM\CurrentControlSet\Services Registry Tree*, October 9, 2024; and
+  *Registry Policy File Format*, May 31, 2018.
+- **attack.mitre.org:** T1547.001, *Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder*, version 2.1,
+  last modified November 4, 2026.
+
+The run used Python 3.13.
+
+**Links and the path.** The topic links to twelve neighbors in `related.json`: 32-bit vs 64-bit Windows, User Account
+Control, Install Contexts, Windows Administration Fundamentals, Group Policy Architecture, Administrative Templates &
+ADMX-Backed Policy, Policy Conflicts, Windows Will Not Start, Windows Event Logs, Persistence, Sysmon, and MSI, EXE &
+.intunewin. All twelve link back. The *Endpoint Engineering with Intune* path places it after Configuration Profiles and
+before Administrative Templates, as step 8 of 48. The text names 32-bit vs 64-bit Windows only as the topic on what
+WOW64 redirects, under See also: a cross-reference would carry its title's *32-bit vs 64-bit* and *x86, x64*, and the
+first census showed that title putting the registry topic first in two of that topic's own queries.
+
+**Left out, each read and not needed by a reader question.**
+- **The .reg file format.** KB 310516, which described it, now lands on Microsoft Support's general Windows help page.
+  The topic says what reg export and reg import do and stops there.
+- **reg load on a user's hive.** Learn's reg load page says the file must be made in advance with reg save and carry a
+  .hiv extension, so the topic edits the Default user's NTUSER.DAT with regedit's Load Hive, the method the CopyProfile
+  and logon-script pages give.
+- **A reg column in the types table.** reg add's /t list omits REG_QWORD and REG_NONE, so the table gives PowerShell's
+  names.
+- **Each key's default value.** about_Registry_Provider says every key has one, written *(default)* in PowerShell, and
+  reg query reads it with /ve. No census query asks about it, and it waits for a later pass.
+- **Reflection.** The WOW64 page's reflected keys apply only to Windows Server 2008, Vista, Server 2003 and XP.
+
+**What the edit was.** The page is 13,039,483 bytes, 59,876 more than before. The 26 anchors ship in the build and take
+31,109 of them. The page has 3,737,733 bytes left, about 496 topics at the current average.
+
+**What the census caught.** Sixteen queries went into the census before the card was written, each wanting a topic that
+did not exist yet. Probed before the splice, they stood at 0 of 16: six found nothing and ten found other cards. The
+screen found 15 queries holding every word of the draft. Two, *port already in use* and *do while loop*, sat at 60,
+where one more card crosses the census's limit, through *already* and *loop*. Three phrases were reworded, and the
+screen then listed 13, none at 60. The probe with the draft injected ran twice. The first answered all 16 and widened
+*where are copilot prompts stored* from 8 cards to 21 through *stored*, and *cowork side panel* from 3 to 10 through
+*Control Panel*. With both reworded, the second lost *where is the registry stored on disk*, which needs *stored*, so
+the word came back and *Control Panel* stayed out.
+
+The first census on the built page read 2,672 of 2,694, 0 unexplained, and found the topic in 64 older rows, first in
+two, *32 bit vs 64 bit* and *x86 vs x64*. Results come in page order, with no ranking, and the registry topic sits above
+32-bit vs 64-bit Windows in `endpoint`, so any query both match lists the registry topic first. The value types' *32
+bits* and *64 bits*, *On 64-bit Windows* and the cross-reference's title carried the two. `/reg:32` and `/reg:64` stay:
+the search folds `-`, `.`, `'`, `&` and `/` between letters or digits but not `:`, so `/reg:64` is a standalone *64*,
+but with no standalone *bit* left the query can't match. One pass of 34 rewordings followed, among them *a management
+agent*, *prompt* twice, *success*, *separates*, whose last five letters spell *rates*, *reg.exe*, which folds to
+*regexe* and holds *regex*, *allows*, *always open*, *changed*, *Publisher* in the prose and the table, *attackers*,
+*defenders* and *the attacker's side*, *deployment*, *supporting files*, *in this container* twice, *containers like
+folders*, *monitor*, *travels*, *left out*, *detection rule*, *the ports in use*, *nothing more* and *Nothing loads*,
+which hold *thing*, *disk space*, the card title's *the Rule All Three Share*, the sizes in bits, *On 64-bit Windows*
+and the cross-reference. The second run read the same, with the topic in 26 older rows, first in none; the 26 are named
+in the *Reader questions answered* row, with the two rows that moved without the topic in them. The anchor for WOW64's
+redirection of the Uninstall key came after: the sentence had leaned on the cross-reference, and the Registry Redirector
+page and the WOW64 key list, read for it, now back it. An anchor is a comment, which the search doesn't read, and the
+probe check ran on the final page and read the same 2,672.
+
+**The queue.** The knowledge map now counts 19 holes, and §279's order stands:
+- **Two topics.** Windows services with Task Scheduler, next, in `endpoint`. Then kernel mode and user mode with system
+  calls, hardware interrupts and direct memory access.
+- **Two more, and twelve cards.** SSD internals and profiling, and the twelve cards §279 names.
+
+HHS's Privacy Rule amendment stays a lead. Review waits for June 2027, and the order of the site's dates still waits on
+the owner.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -5749,4 +5889,53 @@ the contents table points to §255 to §281 here now. plan.md is 5,752 lines.
 2 commits · 1 topic of 6 cards in sec · 1 card corrected in Encryption Fundamentals · 2 acronym expansions corrected · 16 anchors citing 18 documents from 4 sites · 12 related links out, 12 back · 1 path step
 census 2,656 of 2,678, 0 unexplained · 16 new queries 0 → 16 · 6 runs on the built page · 9 rows with the topic first on the first, 18 rows gaining it on the last, first in none · page: 12,979,607 bytes, +44,582, 3,797,609 left, ~506 topics
 browser suites green on the first run · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3 · check: stopped only for the plan's rows · probe-check green once the rows moved
+```
+
+## Session — the two-hundred-and-seventy-seventh wave, the Windows registry
+
+§279's third hole: the Windows registry, its hives, keys and values and who reads them, now a topic in `endpoint`.
+*Content ideas* §282 is the table.
+
+### Read first
+
+- **Learn's Win32 registry pages**, *Structure of the Registry*, *Registry Hives*, *Predefined Keys*, *HKEY_CLASSES_ROOT
+  Key*, *Registry value types*, *Registry element size limits*, *Registry Key Security and Access Rights* and *Registry
+  Virtualization*, for the tree, the five roots, the hive files and their two formats, the types and their warnings
+  about the terminating null, the limits, and each key's security descriptor.
+- **Windows registry information for advanced users** and the RegBack article, for what the registry holds, what it
+  replaced, the caution on editing it directly, the 0 KB RegBack files since Windows 10, version 1803, and
+  EnablePeriodicBackup.
+- **The reg pages and about_Registry_Provider**, *reg commands*, *reg query*, *reg add*, *reg save*, *reg load* and *reg
+  export*, for the two command-line ways in, their switches, and PowerShell's drives, items and item properties.
+- **Create mandatory user profiles, Customize the default user profile by using CopyProfile and Run a logon script once
+  a new user logs on**, for Ntuser.man and for loading the Default user's hive by hand.
+- **Run and RunOnce Registry Keys, 4657(S), ATT&CK's T1547.001, the Services tree page, the Uninstall key's installer
+  properties and the Registry Policy File Format**, for the keys worth knowing and how to watch them change. One run in
+  this container showed a DWORD's byte order and Learn's walk of a REG_MULTI_SZ.
+- **Registry Redirector and Registry Keys Affected by WOW64**, read last, for the Uninstall sentence. Once its
+  cross-reference to 32-bit vs 64-bit Windows went, the redirection it states had no anchor of its own, and the two
+  pages now back it: HKLM\SOFTWARE is redirected, its subkeys inherit that unless listed, and the list names no
+  Uninstall key.
+
+### What the gates found
+
+The browser suites were green on the first run: 169 smoke checks, 59 search checks, 33 of 33 accessibility scans, 64 of
+64 resilience checks, 16 of 16 mobile checks and 3 of 3 backup checks. The plan's seven rows that a new topic moves were
+set to the tools' values before `make check`: topics, mean card length, the depth tail, the learning paths, related
+links, page headroom and dated claims, with README's topic and element counts, and `orphan_report.py --islands` gave
+the mainland, 1,655 topics. `make check` stopped once, at the content lint: SAM has two meanings in `acronyms.json`, and
+no decision said which one `endpoint` uses. The build had already expanded it as the Security Account Manager, right
+for the SAM hive, and the entry now says so for `endpoint`. The WOW64 anchor went in after that, and
+`check_plan_numbers.py` found the one row it moves, dated claims, at 2,282 fact anchors instead of 2,283; the row was
+set to the tool's value and `make check` then passed. `suggest_related.py --check` found no one-way links, because all
+twelve of the topic's links were written both ways, and `related.json`'s new key went at the end. The build's acronym
+pass expanded six acronyms at their first use, SAM, SID, I/O, GUID, ATT&CK and SACL, and each expansion was read in
+place. The knowledge map's `--check` reads 19 holes, and the registry hole came out of the map in the same commit. The
+suites and the probe check ran on the final page, and the probe check passed on its first run. The *Content ideas* row
+of the contents table points to §255 to §282 here now. plan.md is 5,941 lines.
+
+```
+2 commits · 1 topic of 6 cards in endpoint · 1 acronym decision added · 26 anchors citing 28 documents from 2 sites · 12 related links out, 12 back · 1 path step
+census 2,672 of 2,694, 0 unexplained · 16 new queries 0 → 16 · 2 probes with the draft injected · 3 runs on the built page · 64 rows gaining the topic on the first, first in 2 · 26 on the last, first in none · page: 13,039,483 bytes, +59,876, 3,737,733 left, ~496 topics
+browser suites green on the first run · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3 · check: stopped once, for SAM's decision in endpoint · probe-check green on the first run
 ```
