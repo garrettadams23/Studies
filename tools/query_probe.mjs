@@ -2683,6 +2683,25 @@ const READERS = [
     ["task stopped after 72 hours", "", "endpoint/windows-services-scheduled-tasks-who-starts-them-and-as-whom"],
     ["register-scheduledtask", "", "endpoint/windows-services-scheduled-tasks-who-starts-them-and-as-whom"],
     ["service password expired", "", "endpoint/windows-services-scheduled-tasks-who-starts-them-and-as-whom"],
+    // ── two-hundred-and-seventy-ninth wave: kernel mode and user mode, with system calls, hardware interrupts
+    // and direct memory access: the first layer's last two holes and one of the second's, one topic. Added
+    // before the card, so every query wants a topic that does not exist yet ──
+    ["what is kernel mode", "", "cs/kernel-mode-user-mode-system-calls-interrupts-dma"],
+    ["kernel mode vs user mode", "", "cs/kernel-mode-user-mode-system-calls-interrupts-dma"],
+    ["user space vs kernel space", "", "cs/kernel-mode-user-mode-system-calls-interrupts-dma"],
+    ["what is a system call", "", "cs/kernel-mode-user-mode-system-calls-interrupts-dma"],
+    ["syscall instruction", "", "cs/kernel-mode-user-mode-system-calls-interrupts-dma"],
+    ["vdso", "", "cs/kernel-mode-user-mode-system-calls-interrupts-dma"],
+    ["hardware interrupt", "", "cs/kernel-mode-user-mode-system-calls-interrupts-dma"],
+    ["interrupt service routine", "", "cs/kernel-mode-user-mode-system-calls-interrupts-dma"],
+    ["deferred procedure call", "", "cs/kernel-mode-user-mode-system-calls-interrupts-dma"],
+    ["irql_not_less_or_equal", "", "cs/kernel-mode-user-mode-system-calls-interrupts-dma"],
+    ["msi-x interrupts", "", "cs/kernel-mode-user-mode-system-calls-interrupts-dma"],
+    ["/proc/interrupts", "", "cs/kernel-mode-user-mode-system-calls-interrupts-dma"],
+    ["irq affinity", "", "cs/kernel-mode-user-mode-system-calls-interrupts-dma"],
+    ["direct memory access", "", "cs/kernel-mode-user-mode-system-calls-interrupts-dma"],
+    ["kernel dma protection", "", "cs/kernel-mode-user-mode-system-calls-interrupts-dma"],
+    ["high privileged time", "", "cs/kernel-mode-user-mode-system-calls-interrupts-dma"],
   ]],
   // Added from a batch of study notes (plan.md, *Study notes, batch two*) before
   // any of them was fixed, so each fix can be seen to close its own query. The

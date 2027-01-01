@@ -1799,6 +1799,431 @@ subject = <span class="str">"a"</span> * <span class="num">30</span> + <span cla
      WAVE AL4 — OPERATING SYSTEM THEORY
      ══════════════════════════════════════════════════════════════ -->
 
+<!-- ── TOPIC: KERNEL MODE & USER MODE ───────────────────────────── -->
+<div class="topic" data-reviewed="2027-01">
+  <div class="topic-header">
+    <span class="topic-icon">🛂</span>
+    <span class="topic-name">Kernel Mode &amp; User Mode — System Calls, Interrupts &amp; DMA <span class="acro-exp">(Direct Memory Access)</span></span>
+    <span class="topic-badge">CS • Operating Systems</span>
+    <span class="topic-chev">▶</span>
+  </div>
+  <div class="topic-body">
+    <div class="concept-card">
+      <div class="concept-label">What Is Kernel Mode</div>
+      <div class="concept-title">Two Modes and a Line Between Them — and What a Crash Takes Down on Each Side</div>
+      <div class="concept-desc">
+        A processor running Windows works in one of two modes, user mode and kernel mode, and switches
+        between them according to the code it is running. Applications run in user mode. The core of the
+        operating system runs in kernel mode, and so do most drivers, though some can run in user mode.
+        Each application gets a process with a virtual address space and a handle table of its own,
+        so one application can't change another's data, and a crash ends only that process. An
+        application also can't reach the addresses reserved for the operating system. Kernel mode has no
+        such walls. All of its code shares a single virtual address space, so a kernel-mode driver isn't
+        isolated from other drivers or from the operating system: a driver that writes to the wrong
+        address can damage data belonging to either, and a kernel-mode driver that crashes brings the
+        whole operating system down with it.
+        <!-- fact: Microsoft Learn, User Mode and Kernel Mode, updated 2025-10-29: a processor running Windows operates in two modes, user mode and kernel mode, and switches between them depending on the type of code it is executing; applications operate in user mode and core operating system components in kernel mode, and although many drivers operate in kernel mode some can function in user mode; Windows creates a process for each user-mode application with a private virtual address space and a private handle table, so one application can't modify another's data and a crash is limited to that application; a user-mode process can't access virtual addresses reserved for the operating system; all code that runs in kernel mode shares a single virtual address space, so a kernel-mode driver isn't isolated from other drivers or the operating system, a wrong write could compromise data belonging to the operating system or another driver, and a kernel-mode driver crash causes the entire operating system to crash | source: Microsoft Learn, "User Mode and Kernel Mode", fetched and read | checked: 2027-01 -->
+        The two halves of memory have names. Each process's own addresses are its user space, and the
+        single space all kernel-mode code shares is what Windows calls system space and the Linux kernel's
+        documentation calls kernel space. Code in user mode can reach user space but not system space;
+        code in kernel mode can reach system space and the user space of whichever process is current. A
+        64-bit process on 64-bit Windows has 128 terabytes of user space, from 0x000'00000000 to
+        0x7FFF'FFFFFFFF, while 32-bit Windows usually splits its 4 gigabytes into 2 for user space and 2
+        for system space, a split that BCDEdit's increaseuserva setting can move to 3 and 1.
+        <!-- fact: Microsoft Learn, Virtual Address Spaces, updated 2024-06-28: each user-mode process has its own private virtual address space, called user space, while all code that runs in kernel mode shares a single virtual address space called system space; code running in user mode can access user space but not system space, and code running in kernel mode can access system space and the virtual address space of the current user-mode process; a 64-bit process on 64-bit Windows has a virtual address space within the 128-terabyte range 0x000'00000000 through 0x7FFF'FFFFFFFF; in 32-bit Windows the lower 2 gigabytes of the 4 are typically user space and the upper 2 system space, and user space can be increased to as much as 3 gigabytes, leaving 1 for system space, with BCDEdit /set increaseuserva | source: Microsoft Learn, "Virtual Address Spaces", fetched and read | checked: 2027-01 -->
+        <!-- fact: The Linux Kernel documentation 7.4.0, Entry/exit handling for exceptions, interrupts, syscalls and KVM: if an interrupt is raised while the CPU executes in user space, the entry and exit handling is exactly the same as for syscalls; if the interrupt is raised while the CPU executes in kernel space the entry and exit handling is slightly different | source: docs.kernel.org, "Entry/exit handling for exceptions, interrupts, syscalls and KVM", fetched and read | checked: 2027-01 -->
+        Running a program as administrator doesn't move it across the line. An elevated application is
+        still an application, and applications run in user mode; what elevation changes is the token the
+        process carries, which
+        <span class="xref">User Account Control — Why an Administrator Runs as a Standard User</span>
+        explains. Some drivers, on the other hand, can live on the safe side. A driver written for the
+        User-Mode Driver Framework (UMDF) runs in user mode inside a driver host process, Wudfhost, which
+        a driver manager service starts and tracks, while a kernel-mode driver called the reflector
+        carries its requests across. File system drivers, drivers for full display devices and print
+        drivers can't be UMDF drivers.
+        <!-- fact: Microsoft Learn, Overview of UMDF, updated 2021-12-15: UMDF drivers abstract hardware functionality, run in the user-mode environment and can access various services; file system drivers, display drivers for full display devices (not display-only devices) and print drivers cannot be UMDF drivers; the driver host process loads vendor-supplied UMDF drivers and framework DLLs and provides an execution environment for user-mode drivers; the driver manager is a Windows service that manages all instances of the Wudfhost driver host process; the reflector is a kernel-mode driver that permits an application and a driver host process to communicate, and the driver host processes, driver manager and reflector communicate across the user mode and kernel mode boundary | source: Microsoft Learn, "Overview of UMDF", fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="dw">
+        <div class="dt">▸ THE TWO SIDES OF THE LINE</div>
+        <table class="ref-table">
+          <thead><tr><th>What differs</th><th>User mode</th><th>Kernel mode</th></tr></thead>
+          <tbody>
+            <tr><td>Who runs there</td><td>Applications, elevated or not, and drivers written for UMDF</td><td>The core of the operating system and most drivers, every file system driver among them</td></tr>
+            <tr><td>Address space</td><td>One for each process alone: its user space</td><td>One shared by all kernel-mode code: system space, or kernel space</td></tr>
+            <tr><td>What it can reach</td><td>Its own user space</td><td>System space, and the user space of the current process</td></tr>
+            <tr><td>What a crash takes down</td><td>The one process</td><td>The whole operating system</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">A kernel-mode driver is the most trusted code on the machine, so installing one is a bigger decision than installing an application.</strong>
+          An application that misbehaves takes down itself. A driver that misbehaves takes down everything,
+          and a driver with a flaw lends that reach to whoever finds the flaw. Because Microsoft strictly
+          controls what code may run in the kernel, malware authors now exploit flaws in legitimate, signed
+          kernel drivers to run their code there. Windows answers in two ways. A blocklist of vulnerable drivers has
+          been on by default for all devices since the Windows 11 2022 update, is enforced whenever memory
+          integrity, Smart App Control or S mode is on, and is updated quarterly, though Microsoft doesn't
+          promise it catches every vulnerable driver. Memory integrity goes further: it uses the hypervisor
+          to build an isolated environment on the assumption that the kernel itself can be compromised,
+          checks kernel-mode code there before its memory may execute, and never lets an executable page be
+          written. It is on by default on clean installs of Windows 11 on compatible hardware.
+          <!-- fact: Microsoft Learn, Microsoft recommended driver block rules, updated 2026-05-04: Microsoft has strict requirements for code running in kernel, so malicious actors are turning to exploit vulnerabilities in legitimate and signed kernel drivers to run malware in kernel; since the Windows 11 2022 update the vulnerable driver blocklist is enabled by default for all devices and can be turned on or off in the Windows Security app; except on Windows Server 2016 it is also enforced when memory integrity (HVCI), Smart App Control or S mode is active; the blocklist is updated quarterly, with updates also delivered through the monthly Windows updates; it isn't guaranteed to block every driver found to have vulnerabilities | source: Microsoft Learn, "Microsoft recommended driver block rules", fetched and read | checked: 2027-01 -->
+          <!-- fact: Microsoft Learn, Memory integrity enablement, updated 2025-10-28: memory integrity is a virtualization-based security (VBS) feature, sometimes referred to as hypervisor-protected code integrity (HVCI); VBS uses the Windows hypervisor to create an isolated virtual environment that becomes the root of trust of the OS that assumes the kernel can be compromised; memory integrity runs kernel mode code integrity within that environment, kernel memory pages are only made executable after passing code integrity checks there, and executable pages themselves are never writable; it is turned on by default on clean installs of Windows 11 on compatible hardware and on all Secured-core PCs | source: Microsoft Learn, "Memory integrity enablement", fetched and read | checked: 2027-01 -->
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">What Is a System Call</div>
+      <div class="concept-title">The Door Into the Kernel — and What Each Trip Through It Costs</div>
+      <div class="concept-desc">
+        A program in user mode can't open a file, send a packet or start another program by itself,
+        because each of those touches something only the kernel may touch. It asks, and the asking is a
+        system call: an entry point into the kernel, and in the words of the Linux manual, the
+        fundamental interface between an application and the kernel. Programs seldom make one directly.
+        They call a function in the C library, and the library's wrapper makes the crossing: it copies the
+        arguments and the call's unique number into the registers where the kernel expects them, traps
+        into kernel mode, where the kernel does the real work, and when the kernel hands the processor
+        back to user mode, sets errno if the call failed. Most system calls report failure as a negative
+        error number; the wrapper stores its absolute value in errno and returns -1, which is why so many
+        C functions answer -1 and leave the reason somewhere else.
+        <!-- fact: man7.org, intro(2), Linux man-pages 6.20, 2026-02-08: a system call is an entry point into the Linux kernel; usually system calls are not invoked directly, and most have C library wrapper functions that perform the steps required, such as trapping to kernel mode, so making a system call looks the same as invoking a normal library function; in many cases the wrapper does nothing more than copy arguments and the unique system call number to the registers where the kernel expects them, trap to kernel mode, at which point the kernel does the real work, and set errno if the system call returns an error number when the kernel returns the CPU to user mode; on error most system calls return a negative error number, and the wrapper copies the absolute value into errno and returns -1. syscalls(2), 2026-02-08: the system call is the fundamental interface between an application and the Linux kernel | source: man7.org, intro(2) and syscalls(2), Linux man-pages 6.20, fetched and read | checked: 2027-01 -->
+        The instruction that makes the trip differs by processor: on x86-64 it is the syscall
+        instruction, on 64-bit Arm <code>svc #0</code>, and on 32-bit x86 it was a software interrupt,
+        <code>int $0x80</code>. Windows counts the trips too, in Performance Monitor's System Calls/sec
+        counter under System.
+        <!-- fact: man7.org, syscall(2), Linux man-pages 6.20, 2026-02-02, architecture calling conventions: the instruction used to transition to kernel mode, the register for the system call number and the register for the result are, for x86-64, syscall, eax and rax, with arguments in rdi, rsi, rdx, r10, r8 and r9; for arm64, svc #0, w8 and x0, with arguments in x0 to x5; for i386, int $0x80, eax and eax, with arguments in ebx, ecx, edx, esi, edi and ebp; for riscv, ecall, a7 and a0, with arguments in a0 to a5; the instruction listed might not be the fastest or best way to transition to the kernel, see vdso(7). The Linux Kernel documentation 7.4.0, Kernel Entries (x86): system_call is the syscall instruction from 64-bit code, and entry_INT80_compat is int 0x80 from 32-bit or 64-bit code | source: man7.org, syscall(2), and docs.kernel.org, "Kernel Entries", fetched and read | checked: 2027-01 -->
+        Each trip costs something, and calls made often enough pay it in bulk. The Linux manual says some
+        system calls are made so often that they can dominate a program's performance, both because of
+        how often they happen and because of the overhead of leaving user space and entering the kernel,
+        and that the old <code>int $0x80</code> route was especially costly, going through the full
+        interrupt-handling paths in the processor's microcode and in the kernel. So the kernel maps a small
+        shared library, the vDSO, into every process, and the C library uses it to answer some questions
+        without crossing at all: asking the time with gettimeofday becomes an ordinary function call and a
+        few memory reads.
+        <!-- fact: man7.org, vdso(7), Linux man-pages 6.20, 2025-12-25: the vDSO (virtual dynamic shared object) is a small shared library that the kernel automatically maps into the address space of all user-space applications, most commonly called by the C library; some system calls are used so frequently that they can dominate overall performance, due both to the frequency of the call and to the context-switch overhead of exiting user space and entering the kernel; on 32-bit x86 the software interrupt int $0x80 is expensive because it goes through the full interrupt-handling paths in the processor's microcode as well as in the kernel, and newer processors have faster instructions; with the vDSO a call to gettimeofday changes from a system call to a normal function call and a few memory accesses; the base address of the vDSO is usually randomized every time a new process image is created | source: man7.org, vdso(7), Linux man-pages 6.20, fetched and read | checked: 2027-01 -->
+        The crossing got costlier after Meltdown. With page table isolation the Linux kernel keeps two sets
+        of page tables and switches between them at every entry through a system call, an interrupt or an
+        exception, and again at every exit, and each switch costs on the order of a hundred cycles. Why the
+        kernel had to stop sharing its page tables with user space is in
+        <span class="xref">Speculative Execution &amp; Its Security Cost — Spectre and Meltdown</span>.
+        <!-- fact: The Linux Kernel documentation 7.4.0, Page Table Isolation (PTI): page table isolation is a countermeasure against attacks on the shared user and kernel address space such as Meltdown; an independent set of page tables is used only when running userspace applications, and when the kernel is entered via syscalls, interrupts or exceptions the page tables are switched to the full kernel copy; the CR3 manipulation to switch between the copies must be done at interrupt, syscall and exception entry and exit, and moves to CR3 are on the order of a hundred cycles; it is enabled with CONFIG_MITIGATION_PAGE_TABLE_ISOLATION at compile time and can be disabled at boot with the nopti or pti= kernel parameters | source: docs.kernel.org, "Page Table Isolation (PTI)", fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="dw">
+        <div class="dt">▸ THE INSTRUCTION THAT CROSSES, BY PROCESSOR</div>
+        <table class="ref-table">
+          <thead><tr><th>Processor</th><th>Instruction</th><th>Call number in</th><th>Result in</th><th>Arguments in</th></tr></thead>
+          <tbody>
+            <tr><td>x86-64</td><td><code>syscall</code></td><td>eax</td><td>rax</td><td>rdi, rsi, rdx, r10, r8, r9</td></tr>
+            <tr><td>arm64</td><td><code>svc #0</code></td><td>w8</td><td>x0</td><td>x0 to x5</td></tr>
+            <tr><td>RISC-V</td><td><code>ecall</code></td><td>a7</td><td>a0</td><td>a0 to a5</td></tr>
+            <tr><td>32-bit x86 (i386)</td><td><code>int $0x80</code></td><td>eax</td><td>eax</td><td>ebx, ecx, edx, esi, edi, ebp</td></tr>
+          </tbody>
+        </table>
+        <pre class="code-block"><span class="com"># every system call a command makes, one per line, with its arguments and result</span>
+strace ls /etc
+<span class="com"># a count instead: calls, errors and time spent in the kernel, for each call</span>
+strace -c ls /etc</pre>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Count the crossings before blaming the kernel.</strong>
+          strace records each system call a program makes, and <code>strace -c</code> turns the record into
+          a table of calls, errors and system time, the processor time spent in the kernel on the program's
+          behalf. A program that makes a very large number of small calls pays for the crossing every time,
+          and the cure is fewer calls rather than a faster kernel. A traced program runs more slowly than an
+          untraced one, so use strace to find out what happens, not to time it; the whole tool is in
+          <span class="xref">strace &amp; ltrace — Watching a Program Ask the Kernel for Things</span>.
+          <!-- fact: man7.org, strace(1), strace 7.3, 2026-11-02: strace intercepts and records the system calls made by a process and the signals it receives, printing each call's name, arguments and return value; the -c option counts time, calls and errors for each system call and reports a summary on exit, showing system time, the CPU time spent in the kernel, which is independent of wall clock time; a traced process runs more slowly than a non-traced one, and the impact can be mitigated with the seccomp-bpf option | source: man7.org, strace(1), fetched and read | checked: 2027-01 -->
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">What Is a Hardware Interrupt</div>
+      <div class="concept-title">The Device Doesn't Wait to Be Asked — It Stops Whatever Is Running</div>
+      <div class="concept-desc">
+        A system call is a program choosing to enter the kernel. A hardware interrupt is a device making
+        that choice for it: a disk finishes a read or a network card receives a packet, the device
+        signals the processor, and the processor stops what it was doing to run the kernel's handler.
+        Microsoft's driver documentation puts it exactly: the device interrupts the thread that happens to
+        be running, and the driver handles the interrupt on that arbitrary thread, inside an arbitrary
+        process. Interrupt code therefore can't assume whose memory it is standing in. Linux
+        names each interrupt line by a number, its IRQ <span class="acro-exp">(Interrupt Request)</span>, and that number is how the tools below refer to it.
+        <!-- fact: Microsoft Learn, Virtual Address Spaces, updated 2024-06-28: later the device interrupts the currently running thread to indicate that the read operation is complete, and kernel-mode driver routines handle the interrupt on this arbitrary thread, which belongs to an arbitrary process; drivers running in kernel mode must be careful when directly reading from or writing to addresses in user space | source: Microsoft Learn, "Virtual Address Spaces", fetched and read | checked: 2027-01 -->
+        A driver for a device that interrupts registers an interrupt service routine, or ISR, which the
+        system calls each time that interrupt arrives. The routine has to be quick, so drivers split the
+        work in two. On Windows the ISR does the urgent part and queues a deferred procedure call, or DPC,
+        which runs later at a lower priority and finishes the job. Linux makes the same split with a
+        threaded handler: the first half runs in hard interrupt context, checks that its own device raised
+        the interrupt, silences the interrupt on the device and wakes a kernel thread to do the rest. The
+        kernel's documentation says this split is what makes shared interrupt lines workable, since every
+        handler on a shared line has to say quickly whether the interrupt was its device's.
+        <!-- fact: Microsoft Learn, Introduction to Interrupt Service Routines, updated 2025-05-12: a driver of a physical device that receives interrupts registers one or more interrupt service routines (ISR) to service the interrupts, and the system calls the ISR each time it receives that interrupt; Windows supports both line-based and message-signaled interrupts | source: Microsoft Learn, "Introduction to Interrupt Service Routines", fetched and read | checked: 2027-01 -->
+        <!-- fact: Microsoft Learn, Introduction to DPC Objects, updated 2025-05-01: because ISRs must execute as quickly as possible, drivers must usually postpone the completion of servicing an interrupt until after the ISR returns, so the system provides support for deferred procedure calls (DPCs), which can be queued from ISRs and are executed at a later time and at a lower IRQL than the ISR | source: Microsoft Learn, "Introduction to DPC Objects", fetched and read | checked: 2027-01 -->
+        <!-- fact: The Linux Kernel documentation 7.4.0, Linux generic IRQ handling, request_threaded_irq: the irq parameter is the interrupt line to allocate; to set up a threaded irq handler a driver supplies handler and thread_fn; handler is still called in hard interrupt context and has to check whether the interrupt originates from the device, and if so it needs to disable the interrupt on the device and return IRQ_WAKE_THREAD, which wakes up the handler thread and runs thread_fn; this split handler design is necessary to support shared interrupts | source: docs.kernel.org, "Linux generic IRQ handling", fetched and read | checked: 2027-01 -->
+        Network cards push the idea further. With NAPI the card interrupts to say packets are waiting, the
+        kernel schedules a poll that usually runs in software interrupt context, and the driver keeps the
+        card's interrupts masked until the poll has finished, because further interrupts would only
+        announce what the poll will collect anyway. Much of the batching happens on the card itself,
+        which coalesces interrupts before it raises them.
+        <!-- fact: The Linux Kernel documentation 7.4.0, NAPI: the device notifies the host about new events via an interrupt and the host schedules a NAPI instance to process them; the device may also be polled without receiving interrupts first (busy polling); NAPI processing usually happens in the software interrupt context; drivers should keep the interrupts masked after scheduling the NAPI instance, because until NAPI polling finishes any further interrupts are unnecessary; NAPI does not coalesce events by default, and in most scenarios batching happens due to IRQ coalescing done by the device | source: docs.kernel.org, "NAPI", fetched and read | checked: 2027-01 -->
+        Linux keeps a running count in <code>/proc/interrupts</code>, for every CPU <span class="acro-exp">(Central Processing Unit)</span> and every device.
+        Beside the devices it counts the interrupts the system sends itself, among them
+        <code>NMI</code>, the nonmaskable interrupt, <code>LOC</code>, the local timer, and on machines
+        with several processors <code>TLB</code> for TLB <span class="acro-exp">(Translation Lookaside Buffer)</span> flushes, <code>RES</code> for rescheduling and
+        <code>CAL</code> for remote function calls.
+        <!-- fact: man7.org, proc_interrupts(5), Linux man-pages 6.20, 2026-02-08: /proc/interrupts records the number of interrupts per CPU per IO device; since Linux 2.6.24, for i386 and x86-64 at least, it also includes interrupts internal to the system, not associated with a device, such as NMI (nonmaskable interrupt), LOC (local timer interrupt), and for SMP systems TLB (TLB flush interrupt), RES (rescheduling interrupt) and CAL (remote function call interrupt) | source: man7.org, proc_interrupts(5), fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="dw">
+        <div class="dt">▸ ONE INTERRUPT, HANDLED IN TWO HALVES</div>
+        <table class="ref-table">
+          <thead><tr><th>Step</th><th>Windows</th><th>Linux</th></tr></thead>
+          <tbody>
+            <tr><td>The device signals</td><td>On an interrupt line, or with a message</td><td>The same two ways</td></tr>
+            <tr><td>The urgent half runs at once</td><td>The ISR, at the device's own interrupt level</td><td>The handler, in hard interrupt context</td></tr>
+            <tr><td>What the urgent half does</td><td>Services the device and queues a DPC</td><td>Checks that the interrupt is its device's, disables it on the device and returns IRQ_WAKE_THREAD</td></tr>
+            <tr><td>The rest runs later</td><td>The DPC, at DISPATCH_LEVEL</td><td>The handler thread, or for network receive a NAPI poll in software interrupt context</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">An interrupt handler runs on borrowed time, so its first half has to be short.</strong>
+          It runs on whatever thread happened to be current, in the middle of someone else's work, and on
+          Windows, while it runs, interrupts at its level and below are held off. Everything that can wait
+          therefore waits, in the DPC, the handler thread or the poll. When a machine feels slow and no
+          program is busy enough to blame, count interrupts: <code>/proc/interrupts</code> on Linux and the
+          interrupt and DPC counters on Windows, which the last card reads, because the time may be going to
+          a device and its driver rather than to any program.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Interrupt Request Levels</div>
+      <div class="concept-title">IRQL — the Ladder Behind IRQL_NOT_LESS_OR_EQUAL</div>
+      <div class="concept-desc">
+        Windows ranks the code running on each processor by its interrupt request level, or IRQL. Code at
+        a level masks the interrupts at that level and below, and the level decides which kernel routines
+        the code may call. Ordinary driver code runs at the bottom, PASSIVE_LEVEL, with nothing masked.
+        DPCs run higher, at DISPATCH_LEVEL, where only device, clock and power-failure interrupts can
+        still get in. An ISR runs at its device's own level, DIRQL, above both.
+        <!-- fact: Microsoft Learn, Managing Hardware Priorities, updated 2025-02-21: the IRQL at which a driver routine executes determines which kernel-mode driver support routines it can call; from lowest to highest, PASSIVE_LEVEL masks no interrupts and runs DriverEntry, AddDevice, Reinitialize and Unload routines, most dispatch routines, driver-created threads and worker-thread callbacks; APC_LEVEL masks APC_LEVEL interrupts; DISPATCH_LEVEL masks DISPATCH_LEVEL and APC_LEVEL interrupts while device, clock and power failure interrupts can occur, and runs StartIo, DpcForIsr, CustomTimerDpc and CustomDpc routines among others; DIRQL masks all interrupts at or below the DIRQL of the driver's interrupt object and runs InterruptService and SynchCritSection routines | source: Microsoft Learn, "Managing Hardware Priorities", fetched and read | checked: 2027-01 -->
+        Two rules follow, and most of these crashes break one of them. Code running above APC_LEVEL can't
+        use memory from the paged pool, and a page fault there is a fatal error. Code at DISPATCH_LEVEL or
+        above can't wait on an object for any nonzero interval, and that is fatal too. They are one rule
+        seen twice: paged memory may be out on disk, fetching it means waiting, and code that high up isn't
+        allowed to wait, so it has to keep to the nonpaged pool, the memory Windows never pages out. How
+        paging itself works is in
+        <span class="xref">Virtual Memory — Paging, the TLB &amp; Swap's Bad Reputation</span>.
+        <!-- fact: Microsoft Learn, Managing Hardware Priorities, updated 2025-02-21: any routine running at greater than IRQL APC_LEVEL can not allocate memory from paged pool or access memory in paged pool safely, and if a routine running at IRQL greater than APC_LEVEL causes a page fault, it's a fatal error; while running at IRQL DISPATCH_LEVEL or above, calling KeWaitForSingleObject or KeWaitForMultipleObjects for kernel-defined dispatcher objects to wait for a nonzero interval causes a fatal error | source: Microsoft Learn, "Managing Hardware Priorities", fetched and read | checked: 2027-01 -->
+        <!-- fact: Microsoft Learn, Virtual Address Spaces, updated 2024-06-28: system space has two regions for dynamically allocating memory, paged pool and nonpaged pool; memory allocated in paged pool can be paged out to a disk file as needed, and memory allocated in nonpaged pool can never be paged out to a disk file | source: Microsoft Learn, "Virtual Address Spaces", fetched and read | checked: 2027-01 -->
+        When a driver breaks them, the machine stops with one of two codes. Stop code 0xA,
+        IRQL_NOT_LESS_OR_EQUAL, means Windows or a kernel-mode driver touched paged memory at an invalid
+        address while at a raised IRQL. The usual cause is a bad pointer or code wrongly marked pageable, and
+        a first parameter below 0x1000 points to a NULL pointer. Stop code 0xD1,
+        DRIVER_IRQL_NOT_LESS_OR_EQUAL, is the same mistake pinned on a driver: a kernel-mode driver touched
+        pageable or invalid memory while its IRQL was too high, and when Windows can tell which driver did
+        it, the driver's name is printed on the blue screen.
+        <!-- fact: Microsoft Learn, Bug Check 0xA IRQL_NOT_LESS_OR_EQUAL, updated 2022-12-20: the bug check has a value of 0x0000000A and indicates that Microsoft Windows or a kernel-mode driver accessed paged memory at an invalid address while at a raised interrupt request level (IRQL); the cause is typically a bad pointer or a pageability problem, such as marking code as pageable when it must be non-pageable; if parameter 1 is less than 0x1000 the issue is likely a NULL pointer dereference; the error usually occurs after the installation of a faulty device driver, system service or BIOS | source: Microsoft Learn, "Bug Check 0xA IRQL_NOT_LESS_OR_EQUAL", fetched and read | checked: 2027-01 -->
+        <!-- fact: Microsoft Learn, Bug Check 0xD1 DRIVER_IRQL_NOT_LESS_OR_EQUAL, updated 2022-03-18: the bug check has a value of 0x000000D1 and indicates that a kernel-mode driver attempted to access pageable memory while the IRQL was too high; causes include dereferencing a bad pointer, accessing pageable data or executing pageable code at or above DISPATCH_LEVEL; if the responsible driver can be identified, its name is printed on the blue screen and stored in memory at KiBugCheckDriver | source: Microsoft Learn, "Bug Check 0xD1 DRIVER_IRQL_NOT_LESS_OR_EQUAL", fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="dw">
+        <div class="dt">▸ THE TWO STOP CODES, AND WHERE TO LOOK</div>
+        <table class="ref-table">
+          <thead><tr><th>Stop code</th><th>What happened</th><th>Where Microsoft's pages say to look</th></tr></thead>
+          <tbody>
+            <tr><td><code>0xA</code> IRQL_NOT_LESS_OR_EQUAL</td><td>Windows or a kernel-mode driver touched paged memory at a bad address at a raised IRQL</td><td>Whatever was installed last, whether a driver, a system service or the BIOS <span class="acro-exp">(Basic Input/Output System)</span>, and the System log in Event Viewer from the same minutes</td></tr>
+            <tr><td><code>0xD1</code> DRIVER_IRQL_NOT_LESS_OR_EQUAL</td><td>A kernel-mode driver touched pageable or invalid memory with its IRQL too high</td><td>The driver named on the blue screen, then the System log</td></tr>
+            <tr><td>Either, with no driver named</td><td>The culprit isn't plain</td><td>Driver Verifier, started with <code>verifier</code>, on as few drivers as possible, because it slows what it checks</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">The stop code names the mistake; the blue screen and the System log name the culprit.</strong>
+          IRQL_NOT_LESS_OR_EQUAL says which rule was broken, not who broke it, and any driver can break it.
+          Start with what changed. Microsoft's page says the error usually follows the installation of a
+          faulty device driver, system service or BIOS, and its advice for a suspect service or security
+          program is to turn it off, see whether the crashes stop, and ask its maker for an update; newly
+          added hardware gets the same test, removed to see whether the error returns. Reading the System log
+          is covered in <span class="xref">Windows Event Logs — The IDs That Matter</span>.
+          <!-- fact: Microsoft Learn, Bug Check 0xA IRQL_NOT_LESS_OR_EQUAL, updated 2022-12-20, resolution: check the System Log in Event Viewer for critical errors in the same time frame as the blue screen; Driver Verifier, started by typing verifier at a command prompt, examines the behavior of drivers in real time and adds overhead as it runs, so verify the smallest number of drivers possible; if hardware has been added to the system recently, remove it to see if the error recurs; for a faulty system service or antivirus program, disable it, confirm whether doing so resolves the error, and contact its manufacturer about a possible update. Bug Check 0xD1, updated 2022-03-18: check the System Log in Event Viewer for additional error messages that might help identify the device or driver | source: Microsoft Learn, "Bug Check 0xA IRQL_NOT_LESS_OR_EQUAL" and "Bug Check 0xD1 DRIVER_IRQL_NOT_LESS_OR_EQUAL", fetched and read | checked: 2027-01 -->
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">MSI-X and IRQ Affinity</div>
+      <div class="concept-title">Which Processor Answers — Message-Signaled Interrupts and Spreading the Load</div>
+      <div class="concept-desc">
+        An older device raised an interrupt on a dedicated pin. Since version 2.2 of the PCI <span class="acro-exp">(Peripheral Component Interconnect)</span> specification,
+        a device can instead write a value to a particular memory address, a message-signaled interrupt,
+        and PCI 3.0 added MSI-X, under which one device can have up to 2,048 different messages, each with
+        its own address and each maskable on its own. When a device supports both forms, Windows uses MSI-X.
+        <!-- fact: Microsoft Learn, Introduction to Message-Signaled Interrupts, updated 2025-02-21: message-signaled interrupts (MSIs) were introduced in the PCI 2.2 specification as an alternative to line-based interrupts; instead of using a dedicated pin, devices trigger an interrupt by writing a value to a particular memory address; PCI 3.0 defines an extended form called MSI-X, and for a device that supports both the operating system automatically uses MSI-X; message-signaled interrupts have edge semantics, and the device receives no hardware acknowledgment; under PCI 2.2 a device can support up to 16 messages, and under PCI 3.0 up to 2,048, each message with its own unique address and each table entry independently maskable | source: Microsoft Learn, "Introduction to Message-Signaled Interrupts", fetched and read | checked: 2027-01 -->
+        The change matters for three reasons the Linux kernel's guide sets out. Pin-based interrupts are
+        often shared among several devices, so the kernel has to call every handler on the line;
+        message-signaled interrupts are never shared. A device that writes data to memory and then raises
+        a pin can have the interrupt arrive before the data does, so the handler has to read a register on
+        the device to be sure; a message can't overtake the data written before it, so by the time it arrives
+        the data is in memory. And one device can have many of them, one for each packet queue of a
+        network card or each port of a storage controller, where a pin allows one per device function.
+        <!-- fact: The Linux Kernel documentation 7.4.0, The MSI Driver Guide HOWTO: a Message Signaled Interrupt is a write from the device to a special address which causes an interrupt to be received by the CPU; pin-based PCI interrupts are often shared amongst several devices, so the kernel must call each interrupt handler associated with an interrupt, while MSIs are never shared; with a pin-based interrupt the interrupt may arrive before all the data has arrived in memory, so the handler must read a register on the device, while the interrupt-generating write of an MSI cannot pass the data writes; PCI devices can only support a single pin-based interrupt per function; possible designs include giving one interrupt to each packet queue in a network card or each port in a storage controller | source: docs.kernel.org, "The MSI Driver Guide HOWTO", fetched and read | checked: 2027-01 -->
+        Many interrupts mean a choice about where each one lands. With receive-side scaling, a network card
+        gives each receive queue its own interrupt, and MSI-X routes each one to a particular CPU;
+        <code>/proc/interrupts</code> shows which queue has which. By default an interrupt may be handled
+        on any CPU, and because a good part of packet processing happens in the receive interrupt,
+        spreading those interrupts across CPUs helps. The CPUs each interrupt may use are set in
+        <code>/proc/irq/</code><em>N</em><code>/smp_affinity</code>, a bitmask, or in
+        <code>smp_affinity_list</code>, a list, and the kernel won't accept a setting that leaves no CPU at
+        all. Many systems run irqbalance, a daemon that moves interrupts around on its own and may override
+        a setting made by hand.
+        <!-- fact: The Linux Kernel documentation 7.4.0, Scaling in the Linux Networking Stack, RSS (Receive Side Scaling) IRQ configuration: each receive queue has a separate IRQ, which the NIC triggers to notify a CPU when new packets arrive on that queue; for PCIe devices the signaling path uses MSI-X, which can route each interrupt to a particular CPU; the mapping of queues to IRQs can be determined from /proc/interrupts; by default an IRQ may be handled on any CPU, and because a non-negligible part of packet processing takes place in receive interrupt handling it is advantageous to spread receive interrupts between CPUs; some systems run irqbalance, a daemon that dynamically optimizes IRQ assignments and may override any manual settings | source: docs.kernel.org, "Scaling in the Linux Networking Stack", fetched and read | checked: 2027-01 -->
+        <!-- fact: The Linux Kernel documentation 7.4.0, SMP IRQ affinity: /proc/irq/IRQ#/smp_affinity and /proc/irq/IRQ#/smp_affinity_list specify which target CPUs are permitted for a given IRQ source, as a bitmask or a CPU list; it's not allowed to turn off all CPUs; the default mask is 0xffffffff; the example restricts IRQ44 (eth1) to CPU0-3 by writing 0f to smp_affinity, then to CPU4-7, on an 8-CPU SMP box | source: docs.kernel.org, "SMP IRQ affinity", fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="dw">
+        <div class="dt">▸ A PIN AND A MESSAGE, SIDE BY SIDE</div>
+        <table class="ref-table">
+          <thead><tr><th>What differs</th><th>Pin-based (line-based)</th><th>Message-signaled (MSI-X)</th></tr></thead>
+          <tbody>
+            <tr><td>How the device signals</td><td>It asserts a dedicated pin</td><td>It writes a value to a memory address</td></tr>
+            <tr><td>Shared with other devices</td><td>Often, so the kernel calls every handler on the line</td><td>Never</td></tr>
+            <tr><td>Is the data in memory when it arrives</td><td>Not for certain; the handler reads a device register first</td><td>Yes; the message can't overtake the data</td></tr>
+            <tr><td>How many a device can have</td><td>One per device function</td><td>Up to 2,048, each maskable on its own</td></tr>
+          </tbody>
+        </table>
+        <pre class="code-block"><span class="com"># which CPUs have taken each interrupt, and for which device</span>
+cat /proc/interrupts
+<span class="com"># the kernel's own example: keep IRQ 44 (eth1) on CPUs 0 to 3, bitmask 0f</span>
+echo 0f &gt; /proc/irq/44/smp_affinity
+cat /proc/irq/44/smp_affinity_list</pre>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Read /proc/interrupts before buying processors.</strong>
+          If one CPU's column is doing nearly all the counting for a busy network card while the others sit
+          idle, the load isn't spread, and spreading it, with more queues and each queue's interrupt routed to
+          its own CPU, is the fix the kernel's scaling guide describes. Set affinity by hand only where
+          irqbalance isn't running, or check afterward that it hasn't moved things back.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">What Is Direct Memory Access</div>
+      <div class="concept-title">Devices That Write Memory Without the Processor — and the IOMMU That Checks Where They Write</div>
+      <div class="concept-desc">
+        Copying every byte between a device and memory through the processor would tie the processor up.
+        Direct memory access lets a capable device read and write system memory itself, without the
+        processor taking part, and that is where fast storage and other quick devices get much of their speed.
+        The device still needs addresses, and here the kinds of address matter. The kernel works in virtual
+        addresses, which the virtual memory system translates into physical ones. The device can't use a
+        virtual address, because its transfers don't go through the processor's virtual memory system, so
+        it uses a third kind, a bus address. Sometimes a bus address equals the physical address; often an
+        IOMMU sits between the two and translates, and then the driver hands the buffer's virtual address to
+        <code>dma_map_single()</code>, which sets up the mapping and returns the address to give the device.
+        The mapping should exist only while the transfer needs it.
+        <!-- fact: Microsoft Learn, Kernel direct memory access (DMA) protection, updated 2026-11-17: PCIe hot plug devices such as Thunderbolt, USB4 and CFexpress, which include graphics cards, are DMA-capable and can access system memory and perform read and write operations without the need for the system processor's involvement, which is the reason behind their performance | source: Microsoft Learn, "Kernel direct memory access (DMA) protection", fetched and read | checked: 2027-01 -->
+        <!-- fact: The Linux Kernel documentation 7.4.0, Dynamic DMA mapping Guide: the kernel normally uses virtual addresses, and the virtual memory system (TLB, page tables) translates them to CPU physical addresses; I/O devices use a third kind of address, a bus address, for MMIO registers and for DMA; a driver can use a buffer's virtual address but the device cannot, because DMA doesn't go through the CPU virtual memory system; in some systems bus addresses equal physical addresses, but IOMMUs and host bridges can produce arbitrary mappings; a driver gives a virtual address to dma_map_single(), which sets up any required IOMMU mapping and returns the DMA address to give the device; DMA addresses should be mapped only for the time they are actually used and unmapped after the transfer | source: docs.kernel.org, "Dynamic DMA mapping Guide", fetched and read | checked: 2027-01 -->
+        Windows frames the same machinery as adapter objects. Any driver that uses direct I/O <span class="acro-exp">(Input/Output)</span> and DMA must
+        create one, and it stands either for a channel of the system DMA controller, for devices that use
+        system, or subordinate, DMA, or for a bus-master device, one that competes for the bus and drives
+        its own transfers.
+        <!-- fact: Microsoft Learn, Introduction to Adapter Objects, updated 2025-11-07: any driver that uses direct I/O and DMA must create an adapter object, which represents either a DMA controller channel or port, or a bus-master device; devices that use the system DMA controller are called subordinate devices and use system (or subordinate) DMA, while bus-master adapters arbitrate with the system for use of the I/O bus and use bus-master DMA; the I/O manager calls the HAL to create the set of adapter objects | source: Microsoft Learn, "Introduction to Adapter Objects", fetched and read | checked: 2027-01 -->
+        The IOMMU is also the guard. A device whose driver supports DMA remapping can reach only the memory
+        mapped for it, and a transfer that strays elsewhere is refused: the IOMMU raises an interrupt, and
+        the kernel prints the device and the reason. On Intel hardware the firmware describes the IOMMU to
+        the operating system in a table called DMAR, on AMD <span class="acro-exp">(Advanced Micro Devices)</span> in one called IVRS, and a refused write looks
+        like the first lines below in the Linux log.
+        <!-- fact: The Linux Kernel documentation 7.4.0, x86 IOMMU Support: ACPI enumerates the IOMMUs on the platform; DMAR is the Intel DMA Remapping table and IVRS the AMD I/O Virtualization Reporting Structure; when errors are reported the IOMMU signals via an interrupt, and the fault reason and the device that caused it are printed on the console; an Intel fault sample reads DMAR:[DMA Write] Request device [00:02.0] fault addr 6df084000 followed by DMAR:[fault reason 05] PTE Write access is not set | source: docs.kernel.org, "x86 IOMMU Support", fetched and read | checked: 2027-01 -->
+        That guard is what Windows 11's Kernel DMA Protection puts in front of the ports anyone can reach.
+        Thunderbolt, USB4 and CFexpress carry PCIe <span class="acro-exp">(Peripheral Component Interconnect Express)</span> to the outside of the machine, so a device plugged into
+        one can do DMA, and a drive-by DMA attack needs only a few minutes while the owner is away, tools
+        that are cheap and off the shelf, and no screwdriver. Windows uses the IOMMU to stop an external
+        device from starting and doing DMA unless its driver supports DMA remapping; a device whose
+        driver doesn't is held until an authorized user signs in or unlocks the screen. The protection
+        doesn't cover FireWire, PCMCIA, CardBus or ExpressCard, and it begins only once Windows has loaded:
+        guarding the ports during boot is the firmware's job.
+        <!-- fact: Microsoft Learn, Kernel direct memory access (DMA) protection, updated 2026-11-17: drive-by DMA attacks occur while the owner of the system isn't present, usually take just a few minutes with affordable off-the-shelf hardware and software, and don't require disassembly of the device; Windows uses the IOMMU to block external peripherals from starting and performing DMA unless their drivers support memory isolation such as DMA remapping, and peripherals with DMA remapping compatible drivers are allowed to perform DMA to their assigned memory regions; by default peripherals with DMA remapping incompatible drivers are blocked until an authorized user signs in or unlocks the screen, which MDM or group policies can change; it doesn't protect against DMA attacks via 1394/FireWire, PCMCIA, CardBus or ExpressCard; it protects only after the OS is loaded, and protecting the Thunderbolt 3 ports during boot is the responsibility of the system firmware | source: Microsoft Learn, "Kernel direct memory access (DMA) protection", fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="dw">
+        <pre class="code-block"><span class="com"># the IOMMU refusing a device's write, as the Linux kernel logs it</span>
+DMAR:[DMA Write] Request device [00:02.0] fault addr 6df084000
+DMAR:[fault reason 05] PTE Write access is not set</pre>
+        <div class="dt">▸ CHECKING KERNEL DMA PROTECTION ON ONE WINDOWS PC</div>
+        <table class="ref-table">
+          <thead><tr><th>Where</th><th>What to read</th><th>What it tells you</th></tr></thead>
+          <tbody>
+            <tr><td>Windows Security, Device security, Core isolation details</td><td>Memory access protection</td><td>The protection as the user sees it</td></tr>
+            <tr><td>System Information, <code>msinfo32</code></td><td>Kernel DMA Protection: On</td><td>The system supports it and it is running; supported systems turn it on by themselves</td></tr>
+            <tr><td>The same page, when that reads Off</td><td>Hyper-V - Virtualization Enabled in Firmware: No</td><td>Turn on Intel Virtualization Technology and VT-d in the UEFI <span class="acro-exp">(Unified Extensible Firmware Interface)</span> settings and restart; if it still reads Off, the system doesn't support it</td></tr>
+            <tr><td>Device Manager, a device's Details tab</td><td>DMA Remapping Policy</td><td>2 means the driver supports remapping; 0 or 1 means it doesn't</td></tr>
+            <tr><td>Group Policy, or the DmaGuard MDM <span class="acro-exp">(Mobile Device Management)</span> policies</td><td>Enumeration policy for external devices incompatible with Kernel DMA Protection</td><td>Whether devices whose drivers can't remap are blocked, allowed, or allowed once the user signs in, the default</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">On a laptop with Thunderbolt or USB4, check that the IOMMU is on rather than assuming it.</strong>
+          Kernel DMA Protection depends on virtualization for I/O being enabled in the firmware, and one line
+          in msinfo32 says whether it is. An ordinary USB <span class="acro-exp">(Universal Serial Bus)</span> device isn't the DMA risk, because USB devices that
+          aren't PCI devices don't do DMA; the risk is anything that carries PCIe. Microsoft's own drivers for
+          USB 3 controllers, AHCI <span class="acro-exp">(Advanced Host Controller Interface)</span> storage controllers and NVMe <span class="acro-exp">(Non-Volatile Memory Express)</span> controllers support remapping. The dock
+          side of the story is in
+          <span class="xref">Docks, USB-C &amp; Thunderbolt — Power Delivery, Alt Modes &amp; the Compatibility Mess</span>,
+          and the wider physical picture in
+          <span class="xref">The Hardware Attack Surface — What Physical Access to a Device Buys</span>.
+          <!-- fact: Microsoft Learn, Kernel direct memory access (DMA) protection, updated 2026-11-17: systems that support it enable it automatically; check it in Windows Security under Device security, Core isolation details, Memory access protection, or in System Information (msinfo32.exe), where Kernel DMA Protection reads ON; if it is OFF and Hyper-V Virtualization Enabled in Firmware is NO, reboot into UEFI settings, turn on Intel Virtualization Technology and Intel Virtualization Technology for I/O (VT-d) and reboot; if it remains Off the system doesn't support it; it requires UEFI firmware support, and VBS isn't required; in Device Manager the DMA Remapping Policy property of a device is 0 or 1 when the driver doesn't support DMA remapping and 2 when it does; the Microsoft inbox drivers for USB XHCI (3.x) controllers, storage AHCI/SATA controllers and storage NVMe controllers support DMA remapping; devices for non-PCI peripherals, such as USB devices, don't perform DMA; the Group Policy is Administrative Templates\System\Kernel DMA Protection\Enumeration policy for external devices incompatible with Kernel DMA Protection, and the MDM policies are DmaGuard, with incompatible peripherals blocked, allowed, or allowed only after the user signs in (the default) | source: Microsoft Learn, "Kernel direct memory access (DMA) protection", fetched and read | checked: 2027-01 -->
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Watching the Split</div>
+      <div class="concept-title">User Time, System Time and Interrupt Time — Reading Where the Processor Went</div>
+      <div class="concept-desc">
+        Every performance tool divides processor time by the side of the line it was spent on, and the
+        division is often the quickest clue there is. On Linux, the CPU line in top splits time into
+        <code>us</code>, user processes; <code>sy</code>, the kernel; <code>ni</code>, niced user
+        processes; <code>id</code>, idle; <code>wa</code>, waiting for I/O; <code>hi</code>, servicing
+        hardware interrupts; <code>si</code>, servicing software interrupts; and <code>st</code>, time the
+        hypervisor took away from a virtual machine. vmstat adds two rates: <code>in</code>, interrupts per
+        second including the clock, and <code>cs</code>, context switches per second.
+        <!-- fact: man7.org, top(1), procps-ng 2026-09-01: line 2 of the summary shows CPU state percentages: us, time running un-niced user processes; sy, time running kernel processes; ni, time running niced user processes; id, time spent in the kernel idle handler; wa, time waiting for I/O completion; hi, time spent servicing hardware interrupts; si, time spent servicing software interrupts; st, time stolen from this vm by the hypervisor | source: man7.org, top(1), fetched and read | checked: 2027-01 -->
+        <!-- fact: man7.org, vmstat(8), procps-ng 2024-07-19: in is the number of interrupts per second, including the clock; cs is the number of context switches per second; us is time spent running non-kernel code (user time, including nice time); sy is time spent running kernel code (system time); wa is time waiting for IO; st is time stolen from a virtual machine; gu is time spent running KVM guest code | source: man7.org, vmstat(8), fetched and read | checked: 2027-01 -->
+        Windows names the same split in Performance Monitor. % User Time is programs; % Privileged Time is
+        the kernel, including the work of carrying out programs' I/O requests; % Interrupt Time and % DPC
+        Time are the two halves of interrupt handling; and Interrupts/sec, DPCs Queued/sec, Context
+        Switches/sec and System Calls/sec are the rates. Microsoft's troubleshooting page gives thresholds:
+        processor use continuously above 85% is a CPU bottleneck; % DPC Time above 15% while the processor
+        is above 85% deserves investigation if it stays there, though short spikes are fine; and % Interrupt
+        Time above 30% is high and above 50% very high, and may point to a hardware or driver problem.
+        <!-- fact: Microsoft Learn, Troubleshoot issues using Performance Monitor, updated 2026-02-12: if CPU utilization continuously exceeds 85%, the system is facing a CPU bottleneck; the counters to check include Processor % DPC Time, % Interrupt Time, % Privileged Time, % User Time, Interrupts/sec and DPCs Queued/sec, and System Context switches/sec and System Calls/sec; % Processor Time over 85% and % DPC Time over 15% should be investigated if they're constantly above these levels, while short spikes are okay; more than 30% interrupt time is high CPU interrupt time and more than 50% is very high, and a high amount of % Interrupt Time might indicate a hardware or driver problem | source: Microsoft Learn, "Troubleshoot issues using Performance Monitor", fetched and read | checked: 2027-01 -->
+        <!-- fact: Microsoft Learn, Monitor CPU Usage, updated 2026-06-23: Processor % Privileged Time corresponds to the percentage of time the processor spends on execution of Windows kernel commands, such as processing of SQL Server I/O requests; if it is consistently high when the Physical Disk counters are high, consider installing a faster or more efficient disk subsystem; different disk controllers and drivers use different amounts of kernel processing time; % User Time corresponds to the time the processor spends executing user processes such as SQL Server | source: Microsoft Learn, "Monitor CPU Usage", fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="dw">
+        <div class="dt">▸ THE SAME SPLIT, IN EACH TOOL'S WORDS</div>
+        <table class="ref-table">
+          <thead><tr><th>Where the time went</th><th>top</th><th>vmstat</th><th>Performance Monitor</th></tr></thead>
+          <tbody>
+            <tr><td>Programs, in user mode</td><td><code>us</code>, and <code>ni</code> for niced ones</td><td><code>us</code></td><td>% User Time</td></tr>
+            <tr><td>The kernel</td><td><code>sy</code></td><td><code>sy</code></td><td>% Privileged Time</td></tr>
+            <tr><td>The urgent half of interrupts</td><td><code>hi</code></td><td>Not shown</td><td>% Interrupt Time</td></tr>
+            <tr><td>Deferred interrupt work</td><td><code>si</code>, software interrupts</td><td>Not shown</td><td>% DPC Time</td></tr>
+            <tr><td>Taken by the hypervisor</td><td><code>st</code></td><td><code>st</code></td><td>Not shown</td></tr>
+            <tr><td>Interrupts per second</td><td>Not shown</td><td><code>in</code></td><td>Interrupts/sec</td></tr>
+            <tr><td>Context switches per second</td><td>Not shown</td><td><code>cs</code></td><td>Context Switches/sec</td></tr>
+          </tbody>
+        </table>
+        <div class="dt">▸ WHAT A HIGH NUMBER POINTS AT</div>
+        <table class="ref-table">
+          <thead><tr><th>Symptom</th><th>Where to look next</th></tr></thead>
+          <tbody>
+            <tr><td>High user time</td><td>The programs themselves: find which one in the process list, then profile it</td></tr>
+            <tr><td>High system time, or high privileged time</td><td>The kernel working for programs: count their system calls with <code>strace -c</code> on Linux; on Windows, if the disk counters are high too, the I/O path, where controllers and drivers differ in how much kernel time they use</td></tr>
+            <tr><td>Interrupt time above 30%</td><td>A device or its driver, by Microsoft's reading; on Linux, the row of <code>/proc/interrupts</code> that is climbing fastest</td></tr>
+            <tr><td>DPC time above 15% with the processor above 85%</td><td>A driver's deferred work, worth investigating if it stays there</td></tr>
+            <tr><td>High steal time</td><td>The host, which is giving the processor to something else; see <span class="xref">Virtualization Fundamentals — Hypervisors, Overcommit &amp; the Noisy Neighbor</span></td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Ask which side of the line the time went to before asking which program used it.</strong>
+          User time sends you to a profiler, system time to a program's system calls, interrupt and DPC time
+          to a device and its driver, and steal time to the host: four different investigations that a
+          single high-CPU warning would have lumped together. The scheduler's side of the story, and
+          what each context switch costs, is in
+          <span class="xref">Processes, Threads &amp; Scheduling — What a Context Switch Costs</span>.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ── TOPIC: SCHEDULING ──────────────────────────────────────── -->
 <div class="topic" data-reviewed="2026-08">
   <div class="topic-header">
