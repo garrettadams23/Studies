@@ -33,7 +33,7 @@ What is left here is what a session actually reads.
 | **Knowledge integration** | Seven items of incoming study notes mapped onto the domains — the first queue in a while that arrived as a list, and three of its seven destinations moved when they were checked. Conducted: one moved again, one of the five concepts §2 called absent was written behind a hyphen, and nine of the reader's sixteen misses found the wrong sense of a word | ✅ **shipped** — see its §6 |
 | **csvistool** | An outbound link to [csvistool.com](https://csvistool.com/), Georgia Tech's data-structures visualizer, and its 41 concepts checked against the site. Half already have a card to hang a link on, 12 of 40 searches return nothing, and one cluster (minimum spanning trees and union-find) is a real gap. Conducted: 39 deep links on the cards that already teach each concept, the gap and both candidates written, and a reader that opened at 0 of 16 closed at 16 of 16 | ✅ **shipped** — see its §5 |
 | **Study notes, batch two** | Study notes on databases, SQL, regex, pandas and Java, checked against the site. The notes are in SQL Server and Java, and the site is in Postgres and Python, so most of the concepts are written and most of the words are not. UML is now asked for by both batches, twelve claims should not reach a card as written, and two regex examples were broken by the spelling sweep | ✅ **shipped** — see its §8 |
-| **Content ideas** | A request for more content to add, in the same clean look. 839 candidate phrases in 17 reader groups, each checked against the content and against the built page's search: 81 are owned by a title, 452 are mentioned in passing and 306 are absent. The largest finding was not on the list: the page is headed *Cycles, Concepts &amp; Diagrams* and 58 of 1,503 hand-written topics carry a shape. Twenty diagrams from components that already exist, about thirty-five candidate cards, exam paths that need no new content, and a look contract with one hole in it. First wave conducted: the hole fixed and gated, the exam reader at 16 of 16, the UML lines drawn, six cards and a topic. Second wave conducted: twelve cards over ten rows, the reader's second batch at 23 of 23, and three tools fixed at their own edges. Third wave conducted: a topic and ten cards over five rows, twelve connectors drawn, the reader's third batch at 16 of 16, and two census answers that were coincidences. Fourth wave conducted: seven theory cards, the theory reader at 15 of 15, and a spelling gate taught a suffix. Fifth wave conducted: three topics and eight cards in the human domains, each under its row's condition, at 17 of 17. Sixth wave conducted: three quotes topics, every line read at its source, two lines moved to Misattributed, at 10 of 10. Seventh wave conducted: the nineteen remaining pictures of §2 in fourteen domains, eight of them drawn with another component than their row named, and two numbers corrected by drawing them. Eighth wave conducted: four exam paths over topics that exist, a path as a deck, the two gaps the census carried, search that no longer reads acronym expansions, and a spelling gate that knows prefixes. Ninth wave conducted: §16's list emptied, five topics for the A+ objectives the paths skipped and a Security+ SY0-801 path read from CompTIA's own objectives. Tenth wave conducted: four more exam paths, PenTest+, CySA+, Linux+ and CISSP, each read from the exam body's own document, and six topics for the objectives they found with nothing to point at. Eleventh wave conducted: a SecurityX path read from CompTIA's own document, and the two CISSP objectives the tenth left, one of which SecurityX needed too. Fourteenth wave conducted: MD-102 and MS-102 paths read from Microsoft's study guides, AZ-800 found retired and its tag corrected, and the gaps both outlines found listed as the next queue. Fifteenth wave conducted: four topics for MS-102's Defender XDR area, each read from Microsoft's own pages first, at 13 of 13. Sixteenth wave conducted: MS-102's identity and Purview gaps, four topics at 13 of 13, and IdFix found retired. Seventeenth wave conducted: MS-102's last three Defender objectives, three topics at 13 of 13, and the standalone Defender Threat Intelligence portal found retired. Eighteenth wave conducted: four of MD-102's seven gaps at 13 of 13, the Semi-Annual Enterprise Channel found merged into Monthly Enterprise and Windows Backup for Organizations found renamed. Nineteenth wave conducted: MD-102's last three gaps at 13 of 13, and three of the four Security Copilot agents in Intune found retired. Twentieth wave conducted: RASP and IAST from NIST's catalog, and a CKA path read from the Linux Foundation's outline with its three gaps, at 15 of 15, and Ingress NGINX found retired. Twenty-first wave conducted: a GCIH path read from GIAC's objectives and a topic for SANS's DAIR, at 5 of 5, and two statements about NIST SP 800-61 corrected. Twenty-second wave conducted: an AWS SAA-C03 path read from AWS's exam guide, topics for its three gaps, and two AWS services found closed to new customers. Twenty-third wave conducted: seven services the guide gives as examples and the site had never mentioned, at 15 of 15. Twenty-fourth wave conducted: the guide's remaining examples and in-scope services, at 17 of 17, and a discovery service found closed. Twenty-fifth wave conducted: cards inside the AWS topics that already owned each subject, and purpose-built databases, at 15 of 15. Twenty-sixth wave conducted: the NAT instance and AWS's regional NAT gateway, after which every service the SAA-C03 task statements name is on the site. Twenty-seventh wave conducted: a Google Cloud Associate Cloud Engineer path read from Google's exam guide, three gap topics, and Cloud Functions found renamed. Twenty-eighth wave conducted: Deployment Manager's retirement written as a retirement, and two more groups of the guide's items, at 12 of 12. Twenty-ninth wave conducted: the guide's operations and storage items, as cards in the topics that owned them, at 10 of 10. Thirtieth wave conducted: the AI+ tag found to name no CompTIA exam, replaced with SecAI+ and a 30-step path. Thirty-first wave conducted: OWASP's 2026 lists for LLM applications and for agents, and the EU AI Act's dates after the AI Omnibus. Thirty-second wave conducted: NIST AI RMF's seven characteristics and its Generative AI Profile, and a card that had put NIST's name on somebody else's list. Thirty-third wave conducted: OWASP Top 10:2025 in the three topics that teach it, with a map from 2021. Thirty-fourth wave conducted: NIST CSF 2.0's six functions wherever `grc` named five, in NIST's own colors. Thirty-fifth wave conducted: SecAI+'s words for what two `blueteam` topics already taught, and a PenTest+ badge two exams old. Thirty-sixth wave conducted: ATT&amp;CK version 19's fifteen tactics. Thirty-seventh wave conducted: NIST IR 8547's post-quantum dates, HQC, and AES-128 as NIST rates it. Thirty-eighth wave conducted: public TLS certificate lifetimes falling to 47 days, and revocation after Let's Encrypt ended OCSP. Thirty-ninth wave conducted: the EU Cyber Resilience Act, a regulation the site had never named. Fortieth wave conducted: the CIS Controls named at version 8.1, and Kerberos RC4 against Microsoft's current defaults. Forty-first wave conducted: how a package repository is trusted, in the thinnest topic on the site, and Netlify Functions at the owner's request. Forty-second wave conducted: three thin topics deepened from FM 6-0, NVD and GitHub's documentation, and the visual baseline's failure traced to a Playwright version. Forty-third wave conducted: the last three thin topics, a SQL puzzle run on PostgreSQL 16, HTTP errors read by the layer that sends them and what certifications cost to keep, and a gate taught to check a row's headline. Forty-fourth wave conducted: the twelve oldest dated claims re-checked against their owners' current pages, seven corrected, and CI green on the first pull request since the runner pin. Forty-fifth wave conducted: the twenty-two `m365` claims from September re-checked, four corrected. Forty-sixth wave conducted: the seventeen `endpoint`, `infra` and `cloud` claims from September, two corrected and six given their owners' pages in place of secondhand sources. Forty-seventh wave conducted: September's last twenty-six claims, the csvistool routes confirmed against the live site, and no dated claim left older than October. Forty-eighth wave conducted: the October claim's page read at last, and every dated claim on the site checked this month. Forty-ninth wave conducted: Phase 11's tier-gating pass redone against Microsoft's pages, two of three claims corrected. Fiftieth wave conducted: the product-names class, eight stale names corrected in seventeen topics from their owners' pages, and the rename guard's own current names found aged. Fifty-first wave conducted: the registry's other twenty-three current names re-checked on their owners' pages, all twenty-three current, and each entry now dated. Fifty-second wave conducted: the thirty comparison tables read, two cells corrected on their owners' pages, and a census query the fiftieth wave broke put back. Fifty-fourth wave conducted: Microsoft's 2026 certification retirements, AZ-500 gone and MS-102 going, corrected on the roadmap and the MS-102 path. Fifty-fifth wave conducted: an AB-650 path read from Microsoft's study guide, the header tags moved off MS-102 and MEM, and AB-650's gaps listed as the next queue. Fifty-sixth wave conducted: Microsoft 365 Copilot's settings, the first AB-650 gap, read from six Microsoft pages, at 5 of 5. Fifty-seventh wave conducted: agents in Microsoft 365, the agent registry, Entra Agent ID and Conditional Access for agents, at 5 of 5. Fifty-eighth wave conducted: running Copilot, its credits, spending policies, usage reports and release timing, and Microsoft 365 E7 in the licensing table, at 6 of 6. Fifty-ninth wave conducted: Copilot's data readiness and Purview for AI, as cards in the two topics that own them, at 5 of 5. Sixtieth wave conducted: AB-650's last three gaps, Microsoft 365 Backup, Copilot in Teams meetings and network connectivity, as cards, at 3 of 3, and every gap the guide showed now answered. Sixty-first wave conducted: an AZ-802 path read from Microsoft's study guide, the exam that replaced AZ-800 and AZ-801, with the infra header tag moved to it and its gaps listed. Sixty-second wave conducted: read-only domain controllers and domain controllers in Azure, AZ-802's first gap, at 4 of 4, and a stamping tool taught where a topic ends. Sixty-third wave conducted: Azure Files and Azure File Sync, AZ-802's second gap, as a card in File Services, at 3 of 3. Sixty-fourth wave conducted: Hyper-V's own features, AZ-802's third gap, as a card in the Hyper-V topic, at 4 of 4. Sixty-fifth wave conducted: Windows Server storage, AZ-802's fourth gap, as two cards, at 3 of 3 | ✅ **shipped** — see its §9 to §254 in `plan-archive.md` and §255 to §282 here |
+| **Content ideas** | A request for more content to add, in the same clean look. 839 candidate phrases in 17 reader groups, each checked against the content and against the built page's search: 81 are owned by a title, 452 are mentioned in passing and 306 are absent. The largest finding was not on the list: the page is headed *Cycles, Concepts &amp; Diagrams* and 58 of 1,503 hand-written topics carry a shape. Twenty diagrams from components that already exist, about thirty-five candidate cards, exam paths that need no new content, and a look contract with one hole in it. First wave conducted: the hole fixed and gated, the exam reader at 16 of 16, the UML lines drawn, six cards and a topic. Second wave conducted: twelve cards over ten rows, the reader's second batch at 23 of 23, and three tools fixed at their own edges. Third wave conducted: a topic and ten cards over five rows, twelve connectors drawn, the reader's third batch at 16 of 16, and two census answers that were coincidences. Fourth wave conducted: seven theory cards, the theory reader at 15 of 15, and a spelling gate taught a suffix. Fifth wave conducted: three topics and eight cards in the human domains, each under its row's condition, at 17 of 17. Sixth wave conducted: three quotes topics, every line read at its source, two lines moved to Misattributed, at 10 of 10. Seventh wave conducted: the nineteen remaining pictures of §2 in fourteen domains, eight of them drawn with another component than their row named, and two numbers corrected by drawing them. Eighth wave conducted: four exam paths over topics that exist, a path as a deck, the two gaps the census carried, search that no longer reads acronym expansions, and a spelling gate that knows prefixes. Ninth wave conducted: §16's list emptied, five topics for the A+ objectives the paths skipped and a Security+ SY0-801 path read from CompTIA's own objectives. Tenth wave conducted: four more exam paths, PenTest+, CySA+, Linux+ and CISSP, each read from the exam body's own document, and six topics for the objectives they found with nothing to point at. Eleventh wave conducted: a SecurityX path read from CompTIA's own document, and the two CISSP objectives the tenth left, one of which SecurityX needed too. Fourteenth wave conducted: MD-102 and MS-102 paths read from Microsoft's study guides, AZ-800 found retired and its tag corrected, and the gaps both outlines found listed as the next queue. Fifteenth wave conducted: four topics for MS-102's Defender XDR area, each read from Microsoft's own pages first, at 13 of 13. Sixteenth wave conducted: MS-102's identity and Purview gaps, four topics at 13 of 13, and IdFix found retired. Seventeenth wave conducted: MS-102's last three Defender objectives, three topics at 13 of 13, and the standalone Defender Threat Intelligence portal found retired. Eighteenth wave conducted: four of MD-102's seven gaps at 13 of 13, the Semi-Annual Enterprise Channel found merged into Monthly Enterprise and Windows Backup for Organizations found renamed. Nineteenth wave conducted: MD-102's last three gaps at 13 of 13, and three of the four Security Copilot agents in Intune found retired. Twentieth wave conducted: RASP and IAST from NIST's catalog, and a CKA path read from the Linux Foundation's outline with its three gaps, at 15 of 15, and Ingress NGINX found retired. Twenty-first wave conducted: a GCIH path read from GIAC's objectives and a topic for SANS's DAIR, at 5 of 5, and two statements about NIST SP 800-61 corrected. Twenty-second wave conducted: an AWS SAA-C03 path read from AWS's exam guide, topics for its three gaps, and two AWS services found closed to new customers. Twenty-third wave conducted: seven services the guide gives as examples and the site had never mentioned, at 15 of 15. Twenty-fourth wave conducted: the guide's remaining examples and in-scope services, at 17 of 17, and a discovery service found closed. Twenty-fifth wave conducted: cards inside the AWS topics that already owned each subject, and purpose-built databases, at 15 of 15. Twenty-sixth wave conducted: the NAT instance and AWS's regional NAT gateway, after which every service the SAA-C03 task statements name is on the site. Twenty-seventh wave conducted: a Google Cloud Associate Cloud Engineer path read from Google's exam guide, three gap topics, and Cloud Functions found renamed. Twenty-eighth wave conducted: Deployment Manager's retirement written as a retirement, and two more groups of the guide's items, at 12 of 12. Twenty-ninth wave conducted: the guide's operations and storage items, as cards in the topics that owned them, at 10 of 10. Thirtieth wave conducted: the AI+ tag found to name no CompTIA exam, replaced with SecAI+ and a 30-step path. Thirty-first wave conducted: OWASP's 2026 lists for LLM applications and for agents, and the EU AI Act's dates after the AI Omnibus. Thirty-second wave conducted: NIST AI RMF's seven characteristics and its Generative AI Profile, and a card that had put NIST's name on somebody else's list. Thirty-third wave conducted: OWASP Top 10:2025 in the three topics that teach it, with a map from 2021. Thirty-fourth wave conducted: NIST CSF 2.0's six functions wherever `grc` named five, in NIST's own colors. Thirty-fifth wave conducted: SecAI+'s words for what two `blueteam` topics already taught, and a PenTest+ badge two exams old. Thirty-sixth wave conducted: ATT&amp;CK version 19's fifteen tactics. Thirty-seventh wave conducted: NIST IR 8547's post-quantum dates, HQC, and AES-128 as NIST rates it. Thirty-eighth wave conducted: public TLS certificate lifetimes falling to 47 days, and revocation after Let's Encrypt ended OCSP. Thirty-ninth wave conducted: the EU Cyber Resilience Act, a regulation the site had never named. Fortieth wave conducted: the CIS Controls named at version 8.1, and Kerberos RC4 against Microsoft's current defaults. Forty-first wave conducted: how a package repository is trusted, in the thinnest topic on the site, and Netlify Functions at the owner's request. Forty-second wave conducted: three thin topics deepened from FM 6-0, NVD and GitHub's documentation, and the visual baseline's failure traced to a Playwright version. Forty-third wave conducted: the last three thin topics, a SQL puzzle run on PostgreSQL 16, HTTP errors read by the layer that sends them and what certifications cost to keep, and a gate taught to check a row's headline. Forty-fourth wave conducted: the twelve oldest dated claims re-checked against their owners' current pages, seven corrected, and CI green on the first pull request since the runner pin. Forty-fifth wave conducted: the twenty-two `m365` claims from September re-checked, four corrected. Forty-sixth wave conducted: the seventeen `endpoint`, `infra` and `cloud` claims from September, two corrected and six given their owners' pages in place of secondhand sources. Forty-seventh wave conducted: September's last twenty-six claims, the csvistool routes confirmed against the live site, and no dated claim left older than October. Forty-eighth wave conducted: the October claim's page read at last, and every dated claim on the site checked this month. Forty-ninth wave conducted: Phase 11's tier-gating pass redone against Microsoft's pages, two of three claims corrected. Fiftieth wave conducted: the product-names class, eight stale names corrected in seventeen topics from their owners' pages, and the rename guard's own current names found aged. Fifty-first wave conducted: the registry's other twenty-three current names re-checked on their owners' pages, all twenty-three current, and each entry now dated. Fifty-second wave conducted: the thirty comparison tables read, two cells corrected on their owners' pages, and a census query the fiftieth wave broke put back. Fifty-fourth wave conducted: Microsoft's 2026 certification retirements, AZ-500 gone and MS-102 going, corrected on the roadmap and the MS-102 path. Fifty-fifth wave conducted: an AB-650 path read from Microsoft's study guide, the header tags moved off MS-102 and MEM, and AB-650's gaps listed as the next queue. Fifty-sixth wave conducted: Microsoft 365 Copilot's settings, the first AB-650 gap, read from six Microsoft pages, at 5 of 5. Fifty-seventh wave conducted: agents in Microsoft 365, the agent registry, Entra Agent ID and Conditional Access for agents, at 5 of 5. Fifty-eighth wave conducted: running Copilot, its credits, spending policies, usage reports and release timing, and Microsoft 365 E7 in the licensing table, at 6 of 6. Fifty-ninth wave conducted: Copilot's data readiness and Purview for AI, as cards in the two topics that own them, at 5 of 5. Sixtieth wave conducted: AB-650's last three gaps, Microsoft 365 Backup, Copilot in Teams meetings and network connectivity, as cards, at 3 of 3, and every gap the guide showed now answered. Sixty-first wave conducted: an AZ-802 path read from Microsoft's study guide, the exam that replaced AZ-800 and AZ-801, with the infra header tag moved to it and its gaps listed. Sixty-second wave conducted: read-only domain controllers and domain controllers in Azure, AZ-802's first gap, at 4 of 4, and a stamping tool taught where a topic ends. Sixty-third wave conducted: Azure Files and Azure File Sync, AZ-802's second gap, as a card in File Services, at 3 of 3. Sixty-fourth wave conducted: Hyper-V's own features, AZ-802's third gap, as a card in the Hyper-V topic, at 4 of 4. Sixty-fifth wave conducted: Windows Server storage, AZ-802's fourth gap, as two cards, at 3 of 3 | ✅ **shipped** — see its §9 to §254 in `plan-archive.md` and §255 to §283 here |
 | **Error codes and packaging** | Three items from the owner, added as written: an error-code lookup in the header's row of buttons, the Intune and MECM codes compared, and MSI, .intunewin and EXE explained. Each checked against the site first, with the owner's guide to MSI against EXE in MECM kept beside them as written | ✅ **shipped** — see its §5, §6 for a code the owner found missing, and §7 for the fourteen the pages named without a row |
 | Domain shape | The connectivity graph: hubs, broadcasters, islands. Both navigation layers complete — 0 hand-written orphans, 0 hand-written topics off a path, and **both halves now derived**: the second was prose for weeks while three topics were off one | 📘 reference |
 | Session records | The recent ones. The rest are in `plan-archive.md`, oldest first — **the counts are the *Session records* row of the measured-state table**, and were a second copy here that had been wrong by five since the split | 📘 living |
@@ -73,7 +73,7 @@ the row needs was already running. Three are left, and all three want a stopwatc
 | Gates | **50**, and the same 50 in `make all` and in CI | `check_gates.py` |
 | Gate results | check · smoke **169** · search **59** · resilience **64** · axe 33/33 · mobile 16/16 · visual 2/2 · backup 3/3. The error-code lookup added one check to each of smoke, mobile and axe's two themes, the expand switch one to smoke, and the owner's 0x80070001 one more to smoke, and the codes the topics name one more. Visual is 0/2 in the container that ran the last session, and that is not a regression: its Playwright is 1.63.0, whose Chromium 153 draws the chip labels about 10% wider than the 1.56.0 CI pins (Chromium 141), and CI matched the same baselines 2/2 on 2026-10-11. `visual_test.mjs` names both versions now, and refuses `--update` under any Playwright but the pinned one | `make all` |
 | Cards ending on a table with no verdict | **10**, all deliberate lookup tables in `military` — two of the original twelve turned out to have a judgement their table was carrying silently | `lint_content.py` |
-| Session records | **28** here, **594** in `plan-archive.md` | `check_plan_numbers.py` |
+| Session records | **29** here, **594** in `plan-archive.md` | `check_plan_numbers.py` |
 
 **`make all` is the contract — and it held a claim it could not keep.** *If it passes, CI
 passes* was written when `check_gates.py` was added, because the workflow had been red on
@@ -4465,6 +4465,180 @@ probe check ran on the final page and read the same 2,672.
 HHS's Privacy Rule amendment stays a lead. Review waits for June 2027, and the order of the site's dates still waits on
 the owner.
 
+## 283. What shipped — the two-hundred-and-seventy-eighth wave, Windows services and Task Scheduler
+
+Recorded below as *Session — the two-hundred-and-seventy-eighth wave, Windows services and Task Scheduler*. §279's
+knowledge map listed Windows services and Windows Task Scheduler as two of its holes and said to write them as one
+topic, and this wave writes it: *Windows Services & Scheduled Tasks — Who Starts Them and As Whom*, in `endpoint`,
+placed after the Windows registry and before BitLocker at Scale, so the Services key the registry topic names is the
+next thing a reader meets. The site already named services.msc in Windows Administration Fundamentals and the shortcuts
+page, event 7045 in Windows Event Logs, the Impacket card and the SIEM card, event 4698 in the SIEM, threat-hunting and
+blue-team cards, and `schtasks /query` in one pentest card, but no card explained start types, service accounts,
+recovery or how a task is built.
+
+**What it teaches, in seven cards.**
+- **What a service is.** A service runs because the service control manager started it, at boot, when a program asks or
+  when an event it waits for happens, and it runs with no one signed in. The SCM starts at boot and is a remote
+  procedure call server, so services can be managed on other machines. It keeps the database of installed services under
+  HKLM\SYSTEM\CurrentControlSet\Services, one subkey per service and driver, recording the type, start type, error
+  control, path, dependencies and account, which is LocalSystem when none is given. Learn says to change it through the
+  SCM, not the key, and `sc.exe create` and `sc.exe config` write the registry and the database together. A table names
+  service name, display name, service type, start type, account and dependencies. The verdict: script against the
+  service name and find a service by its display name. Get-Service's own example finds `xmlprov` by searching display
+  names for *network*, and sc.exe config's example is `wuauserv`, shown as Automatic Updates.
+- **Start types.** Automatic, Manual, which sc.exe calls demand, and Disabled. An automatic service pulls in the manual
+  services it depends on. Boot and system are for drivers, loaded by the system loader and by IoInitSystem. The Start
+  value runs 0 to 4, the numbers event 4697 reports. Automatic (delayed start) waits until the other automatic services
+  are up, plus a short delay, then starts the delayed ones one at a time with no promise of when. It can't join a
+  load-order group, does nothing unless the service is automatic, takes effect at the next boot, and leaves the Start
+  value at 2. Since Windows 7 and Windows Server 2008 R2 a service can start or stop on a trigger, and
+  `sc qtriggerinfo w32time`, Learn's example, shows the time service starting when the computer joins a domain. A table
+  gives each start type in sc.exe's `start=`, PowerShell's `-StartupType` and the Start value. The verdict: to keep a
+  service from running, set Disabled, because Manual only waits to be asked. BITS's own description says Windows Update
+  can't download without it, and `sc.exe create` defaults to demand while New-Service defaults to Automatic.
+- **Accounts.** LocalSystem has extensive privileges on the computer and acts as the computer on the network, with the
+  SYSTEM and Administrators SIDs in its token, access to HKLM\SECURITY and the SCM's own security context. LocalService
+  has minimum privileges and is anonymous on the network, and NetworkService has minimum privileges and presents the
+  computer's credentials. Neither has a password, and each has its own key under HKEY_USERS. A named account has a
+  password the SCM doesn't maintain, so an expired one stops the service starting. Learn's two answers are a password
+  that never expires or a program that changes it, and the gMSA topic is the second built in. Since Windows Vista
+  services run in session 0 and can't talk to the user's desktop, and NoInteractiveServices defaults to 1. A table sets
+  the accounts side by side. The verdict: start from LocalService and move up only when the service needs more. Learn's
+  own example of the cost is a LocalSystem service whose batch file a user ends with CTRL+C to get a SYSTEM command
+  window, and event 4697's advice is to report any new service running as another account.
+- **Failure.** A starting service that doesn't update its status within 80 seconds plus its last wait hint is stopped.
+  The error control levels are ignore, normal, severe and critical, and the last two fall back to the last-known-good
+  configuration, the services database saved after the first user logs on to a boot. The SCM counts each service's
+  failures and resets the count after a set period with none. On the Nth failure it takes the Nth action, and past the
+  end of the list it repeats the last one. Each action is a restart, a reboot, a command or nothing, after a delay in
+  milliseconds, and the failure-actions flag adds stops with a nonzero exit code. Services sharing a process live in
+  svchost.exe, started with `-k` and a group name. Since Windows 10, version 1703, desktop editions with more than 3.5
+  GB of memory give each service its own host unless SvcHostSplitDisable is set, about 67 to 74 processes against 17 to
+  21, which is why Task Manager shows so many. A code block shows `sc.exe query`, `sc.exe qtriggerinfo`,
+  `sc.exe config ... start= delayed-auto`, `Get-Service -RequiredServices` and
+  `Set-Service -StartupType AutomaticDelayedStart`. Its anchor says they weren't run, since the container has no
+  Windows. The verdict: read a failing service in order, start type, account, dependencies, then the recovery list,
+  whose last action repeats for every failure after it.
+- **Task Scheduler.** A task needs at least one trigger and one action. Around them sit a principal, settings and
+  registration information. A task holds up to 48 triggers and 32 actions, run in order, and the email and message
+  actions were deprecated in Windows 8. Two defaults catch people out: a task is stopped after 72 hours unless
+  ExecutionTimeLimit says otherwise, and a trigger that fires while the task is running does nothing, because the
+  default for new instances is IgnoreNew. Tasks live in folders under the Task Scheduler Library. schtasks does what the
+  Task Scheduler window does, and since Windows 8 the ScheduledTasks module builds a task from parts and registers it
+  with Register-ScheduledTask. Both default to the root folder. A table gives each trigger in schtasks's `/sc` and in
+  New-ScheduledTaskTrigger, and a code block creates, queries, runs and deletes one task with schtasks and registers the
+  same task with PowerShell, not run here either. The verdict: test a new task with `schtasks /run`, since schtasks
+  checks neither the path nor the password at creation. Keep your own tasks out of the root folder, which event 4698's
+  advice watches.
+- **Task accounts.** The logon types. Interactive is *Run only when user is logged on*, schtasks's `/it`. Password
+  stores the password at registration. S4U stores none and gets no network or encrypted files, schtasks's `/np`.
+  Password and S4U both need the Log on as a batch job right, held by default by Administrators and Backup Operators. A
+  service account logon runs the task as SYSTEM, LocalService or NetworkService. The run level defaults to LIMITED and
+  HIGHEST runs the task elevated. It is ignored for the built-in Administrator, LocalSystem and LocalService and when
+  UAC is off, and a task registered to the Administrators group needs the highest level. Since Windows 10 a user who
+  isn't an administrator can't view or manage another user's task. A table gives each logon type's condition, password
+  and reach. The verdict: choose the logon by what the task must reach, with a stored password last. It is the one
+  choice that fails on its own when the password changes, and event 4698's advice is to alert on
+  `<LogonType>Password</LogonType>` because Credential Manager keeps that password in cleartext. Since Windows 8 a
+  managed service account can be the principal.
+- **Watching.** ATT&CK lists services as T1543.003, under persistence and privilege escalation, and scheduled tasks as
+  T1053.005, under execution, persistence and privilege escalation. Both can be hidden, a service with `sc sdset` and a
+  task by deleting its security descriptor value, which takes SYSTEM. A new service writes 7045 in the System log and,
+  with Audit Security System Extension on, 4697 in the Security log. 4697 records the path only at creation, a blind
+  spot Learn names itself. Tasks write 4698 to 4702, the first and last carrying the task's XML. The TaskScheduler
+  Operational log adds 106, 141 and 142, the three Microsoft's event-forwarding guidance collects. A table gives each
+  event, its log and what Microsoft says to look for. The verdict: collect 7045 or 4697 and 4698 everywhere, and judge
+  each by where its program lives and which account it runs as.
+
+**One acronym decision.** `acronyms.json` gave SCM one meaning, Source Control Management, and the topic writes SCM for
+the Service Control Manager. The entry now holds both, with the Service Control Manager chosen for `endpoint` in
+`byDomain` and the old `annotate` kept for every other domain, where SCM appears nowhere but the generated acronym page.
+The build expanded nothing at SCM's first use, because the sentence spells it out itself: *the service control manager
+(SCM)*. As §282 recorded for SAM, `script.js` maps an expansion back to its acronym only in the domains `byDomain`
+names, so *service control manager* now finds *SCM* in `endpoint`. The acronym page lists 1,207 meanings.
+
+**Sources.** Thirty anchors cite 54 documents from two sites:
+- **learn.microsoft.com:** 52 pages. Win32's *Services (Services)*, *Database of Installed Services*, *Service Startup*,
+  *Service User Accounts*, *LocalSystem Account*, *LocalService Account*, *NetworkService Account*, *Service Trigger
+  Events* and *Interactive Services*, January 7, 2021; *Service control manager*, February 8, 2022; *Automatically
+  Starting Services*, April 10, 2024; *SERVICE_DELAYED_AUTO_START_INFO structure*, April 2, 2021;
+  *SERVICE_FAILURE_ACTIONSA structure*, *SC_ACTION structure* and *SERVICE_FAILURE_ACTIONS_FLAG structure*, February 22,
+  2024; and *Service host grouping in Windows 10*, February 24, 2023. *sc.exe config* and *sc.exe query*, February 3,
+  2023, and *sc.exe create*, September 29, 2023. Seven cmdlet references with no footer, each dated by its `ms.date`, as
+  §269 dated Get-FileHash: *Set-Service*, *Get-Service* and *New-Service*, PowerShell 7.6, February 4, 2026, and
+  *Register-ScheduledTask*, *New-ScheduledTaskTrigger*, *New-ScheduledTaskAction* and *New-ScheduledTaskPrincipal*,
+  December 20, 2016. Task Scheduler's *About the Task Scheduler*, July 17, 2026; *Tasks* and *Task Triggers*, August 23,
+  2019; *Task Actions*, August 19, 2021; *What's New in Task Scheduler*, January 26, 2022; *Security Contexts for
+  Tasks*, February 20, 2020; *TASK_LOGON_TYPE enumeration*, February 22, 2024; and *MultipleInstancesPolicy
+  (settingsType) Element* and *RunLevel (runLevelType) Element*, December 11, 2020. *schtasks commands*, *schtasks run*
+  and *schtasks delete*, February 3, 2023; *schtasks create*, October 10, 2023; and *schtasks query*, February 16, 2024.
+  The six event pages from *4697(S) A service was installed in the system.* to *4702(S) A scheduled task was updated.*,
+  September 7, 2021; *Audit Security System Extension*, September 6, 2021; *Log on as a batch job*, April 19, 2017; *Use
+  Windows Event Forwarding to help with intrusion detection*, August 18, 2025; Defender for Identity's *Configure
+  Windows event auditing*, November 11, 2026; *Windows Time Service (W32Time)*, November 1, 2024; and *Windows Remote
+  Management*, February 16, 2023.
+- **attack.mitre.org:** T1543.003, *Create or Modify System Process: Windows Service*, version 1.6, and T1053.005,
+  *Scheduled Task/Job: Scheduled Task*, version 1.8, both last modified May 12, 2026.
+
+**One label that disagrees.** The event-forwarding page's baseline subscription carries a comment labeling 7045 *service
+start failure*. Defender for Identity's page names 7045 *New Service Installed*, the meaning Windows Event Logs and the
+SIEM card already give. The topic follows Defender for Identity, and the Watching card's anchor records the comment. The
+comment's label for 7000 was not checked against a second page.
+
+**Links and the path.** The topic links to twelve neighbors in `related.json`: The Windows Registry, User Account
+Control, Service Accounts — gMSA, Windows Administration Fundamentals, Install Contexts, Application Troubleshooting —
+Reading the IME Log, Windows Event Logs, Sysmon, Persistence, systemd — Managing Linux Services, Cron Jobs and macOS for
+Windows Admins. All twelve link back. The *Endpoint Engineering with Intune* path places it after Install Contexts and
+before Application Troubleshooting, as step 22 of 49, so the SYSTEM and user contexts an install runs in come just
+before the accounts a service or task runs as. The text cross-references four of the neighbors: Service Accounts, User
+Account Control, Windows Event Logs and Persistence.
+
+**Left out, each read and not needed by a reader question.**
+- **`sc failure` and `sc qc`.** The Learn address for `sc failure` answered 404, and no page for `sc qc` turned up, so
+  the topic describes the recovery list through the structures the SCM keeps and gives no syntax it couldn't read.
+- **The Task Scheduler window's other labels.** No page read for this wave gives *Run whether user is logged on or not*
+  or *Do not store password*, so the topic quotes only *Run only when user is logged on*, which *What's New in Task
+  Scheduler* does.
+- **Six pages read and not cited.** *sc.exe delete*, *Get-ScheduledTaskInfo*, *Task Security Hardening*,
+  *ExecutionTimeLimit (settingsType) Element*, *Audit Other Object Access Events* and *Appendix L - Events to Monitor*.
+  Each holds a fact the cards don't use or one an anchor already cites from another page.
+
+**What the edit was.** The page is 13,107,325 bytes, 67,842 more than before. The 30 anchors ship in the build and take
+36,342 of them. The page has 3,669,891 bytes left, about 485 topics at the current average.
+
+**What the census caught.** Sixteen queries went into the census before the card was written, each wanting a topic that
+did not exist yet. Two were replaced before the draft: *service control manager* already returned 72 cards, past the
+census's limit of 60, and *trigger start service* returned 56. *services.msc* and *sc qtriggerinfo* took their places.
+Probed before the splice, the first sixteen stood at 0 of 16, six finding nothing and ten finding other cards. The
+screen found 16 queries holding every word of the draft. Two sat at 60, *port already in use* and *do while loop*,
+through *already* and *loop*, and four phrases were reworded. The screen then listed 14, none at 60.
+
+The probe with the draft injected ran twice. The first answered 15 of the 16, everything but *what is a windows
+service*. *windows* and *service* together are in more cards than the search will list, so only the phrase itself can
+answer it. The first probe also widened *cowork side panel* from 3 cards to 10 through *Control Panel*, as §282
+recorded, and narrowed *restricted management administrative unit* from 6 to 4. One more card holding *administrative*
+moved the ratio at which the search drops *unit*. Card 1's label became *What Is a Windows Service*, like sec's *WHAT IS
+A HASH*. *Control Panel* became *the Task Scheduler window* and *administrative privileges* became *administrator
+rights*. The second probe answered all 16 and moved nothing else.
+
+The first census on the built page read 2,688 of 2,710, 0 unexplained, and found the topic in 58 older rows, first in
+none. It also found one row that moved without the topic: *start and stop sap systems* went from 8 cards to 9 through
+the acronym page. SCM's new meaning had carried a note, *Starts and stops Windows services*, and the note came out. One
+pass of 20 rewordings followed: *installed software*; *prints* twice; the multiple-instances sentence, whose *policy*,
+*multiple* and *alternatives* went, the last because it holds *native*; *view*; *sets off*, *pays off* and *UAC is off*;
+*sort*; *includes*; *all day*; *signs in*; *command prompt*; *doing* twice; *need*; *open*; *somebody*; *wrong*; and
+*monitoring*. The second run found 35 rows. Three more went, *opens* and *message* twice, and the third and fourth runs
+read the same 33, first in none, with no row moved without the topic. The 33 are named in the *Reader questions
+answered* row. The second pass also fixed a doubled backslash the first had written into HKLM\SECURITY. An anchor is a
+comment, which the search doesn't read, and the probe check ran on the final page.
+
+**The queue.** The knowledge map now counts 17 holes, and §279's order stands:
+- **One topic.** Kernel mode and user mode with system calls, hardware interrupts and direct memory access, next.
+- **One more, and twelve cards.** SSD internals and profiling, and the twelve cards §279 names.
+
+HHS's Privacy Rule amendment stays a lead. Review waits for June 2027, and the order of the site's dates still waits on
+the owner.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -5938,4 +6112,59 @@ of the contents table points to §255 to §282 here now. plan.md is 5,941 lines.
 2 commits · 1 topic of 6 cards in endpoint · 1 acronym decision added · 26 anchors citing 28 documents from 2 sites · 12 related links out, 12 back · 1 path step
 census 2,672 of 2,694, 0 unexplained · 16 new queries 0 → 16 · 2 probes with the draft injected · 3 runs on the built page · 64 rows gaining the topic on the first, first in 2 · 26 on the last, first in none · page: 13,039,483 bytes, +59,876, 3,737,733 left, ~496 topics
 browser suites green on the first run · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3 · check: stopped once, for SAM's decision in endpoint · probe-check green on the first run
+```
+
+## Session — the two-hundred-and-seventy-eighth wave, Windows services and Task Scheduler
+
+Two of §279's holes, Windows services and Windows Task Scheduler, now one topic in `endpoint`. *Content ideas* §283 is
+the table.
+
+### Read first
+
+- **Learn's Win32 service pages**, *Services (Services)*, *Service control manager*, *Database of Installed Services*,
+  *Automatically Starting Services*, *Service Startup*, *SERVICE_DELAYED_AUTO_START_INFO structure*, *Service Trigger
+  Events* and *Interactive Services*, for what the SCM does, where its database lives, the start types, the delay,
+  triggers, the 80-second rule and session 0.
+- **The account pages**, *Service User Accounts*, *LocalSystem Account*, *LocalService Account* and *NetworkService
+  Account*, for what each account reaches locally and on the network, and Learn's CTRL+C warning.
+- **Recovery and the service host**, *SERVICE_FAILURE_ACTIONSA structure*, *SC_ACTION structure*,
+  *SERVICE_FAILURE_ACTIONS_FLAG structure* and *Service host grouping in Windows 10*, for the failure count, the four
+  actions, the nonzero-exit flag and the split above 3.5 GB.
+- **The sc.exe and PowerShell references**, *sc.exe config*, *sc.exe create*, *sc.exe query* and *sc.exe delete*, and
+  *Set-Service*, *Get-Service* and *New-Service*, for the syntax, the error levels, the two tools' different defaults
+  and the examples the cards borrow.
+- **Task Scheduler's pages**, *About the Task Scheduler*, *Tasks*, *Task Triggers*, *Task Actions*, *What's New in Task
+  Scheduler*, *Security Contexts for Tasks*, *TASK_LOGON_TYPE enumeration*, *Task Security Hardening* and the
+  *ExecutionTimeLimit*, *MultipleInstancesPolicy* and *RunLevel* elements, for the parts of a task, its limits and
+  defaults, the logon types and the run level.
+- **schtasks and the ScheduledTasks cmdlets**, the five schtasks pages and *Register-ScheduledTask*,
+  *New-ScheduledTaskTrigger*, *New-ScheduledTaskAction*, *New-ScheduledTaskPrincipal* and *Get-ScheduledTaskInfo*, for
+  the trigger table and the two code blocks.
+- **The events and the attacks**, *4697(S)* to *4702(S)*, the two audit subcategories, *Log on as a batch job*,
+  *Appendix L*, the event-forwarding page, Defender for Identity's event list and ATT&CK's T1543.003 and T1053.005, for
+  the Watching card. The event-forwarding page's comment labels 7045 *service start failure*, and Defender for
+  Identity's list settles it as *New Service Installed*.
+- **Windows Time Service (W32Time) and Windows Remote Management**, read last, so card 1's three examples of work done
+  for everyone each rest on a page.
+
+### What the gates found
+
+The browser suites were green on the first run: 169 smoke checks, 59 search checks, 33 of 33 accessibility scans, 64 of
+64 resilience checks, 16 of 16 mobile checks and 3 of 3 backup checks. `make check` stopped once, at
+`check_plan_numbers.py`: the seven rows a new topic moves, topics, mean card length, the depth tail, the learning paths,
+related links, page headroom and dated claims, still gave the page before the splice, and so did README's topic and
+element counts. They were set to the tools' values, and `orphan_report.py --islands` gave the mainland, 1,656 topics.
+Dropping SCM's note from the acronym page then took six elements away, the rewordings none, and README's element count
+was set again, to 179,261, before the last `make check`, which passed. `suggest_related.py --check` found no one-way
+links, because all twelve of the topic's links were written both ways, and `related.json`'s new key went at the end. The
+build's acronym pass expanded five acronyms at their first use, BITS, SID, DLL, XML and ATT&CK, and each expansion was
+read in place. It left SCM, RPC and UAC alone, each spelled out in the text beside its first use. The knowledge map's
+`--check` reads 17 holes, and the two holes came out of the map in the same commit. The suites and the probe check ran
+on the final page, and the probe check passed on its first run. The *Content ideas* row of the contents table points to
+§255 to §283 here now. plan.md is 6,170 lines.
+
+```
+2 commits · 1 topic of 7 cards in endpoint · SCM's second meaning, chosen for endpoint · 30 anchors citing 54 documents from 2 sites · 12 related links out, 12 back · 1 path step
+census 2,688 of 2,710, 0 unexplained · 16 new queries 0 → 16 · 2 probes with the draft injected · 4 runs on the built page · 58 rows gaining the topic on the first, first in none · 33 on the last, first in none · page: 13,107,325 bytes, +67,842, 3,669,891 left, ~485 topics
+browser suites green on the first run · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3 · check: stopped once, for the seven rows and README's counts · probe-check green on the first run
 ```
