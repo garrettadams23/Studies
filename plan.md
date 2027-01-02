@@ -33,7 +33,7 @@ What is left here is what a session actually reads.
 | **Knowledge integration** | Seven items of incoming study notes mapped onto the domains — the first queue in a while that arrived as a list, and three of its seven destinations moved when they were checked. Conducted: one moved again, one of the five concepts §2 called absent was written behind a hyphen, and nine of the reader's sixteen misses found the wrong sense of a word | ✅ **shipped** — see its §6 |
 | **csvistool** | An outbound link to [csvistool.com](https://csvistool.com/), Georgia Tech's data-structures visualizer, and its 41 concepts checked against the site. Half already have a card to hang a link on, 12 of 40 searches return nothing, and one cluster (minimum spanning trees and union-find) is a real gap. Conducted: 39 deep links on the cards that already teach each concept, the gap and both candidates written, and a reader that opened at 0 of 16 closed at 16 of 16 | ✅ **shipped** — see its §5 |
 | **Study notes, batch two** | Study notes on databases, SQL, regex, pandas and Java, checked against the site. The notes are in SQL Server and Java, and the site is in Postgres and Python, so most of the concepts are written and most of the words are not. UML is now asked for by both batches, twelve claims should not reach a card as written, and two regex examples were broken by the spelling sweep | ✅ **shipped** — see its §8 |
-| **Content ideas** | A request for more content to add, in the same clean look. 839 candidate phrases in 17 reader groups, each checked against the content and against the built page's search: 81 are owned by a title, 452 are mentioned in passing and 306 are absent. The largest finding was not on the list: the page is headed *Cycles, Concepts &amp; Diagrams* and 58 of 1,503 hand-written topics carry a shape. Twenty diagrams from components that already exist, about thirty-five candidate cards, exam paths that need no new content, and a look contract with one hole in it. First wave conducted: the hole fixed and gated, the exam reader at 16 of 16, the UML lines drawn, six cards and a topic. Second wave conducted: twelve cards over ten rows, the reader's second batch at 23 of 23, and three tools fixed at their own edges. Third wave conducted: a topic and ten cards over five rows, twelve connectors drawn, the reader's third batch at 16 of 16, and two census answers that were coincidences. Fourth wave conducted: seven theory cards, the theory reader at 15 of 15, and a spelling gate taught a suffix. Fifth wave conducted: three topics and eight cards in the human domains, each under its row's condition, at 17 of 17. Sixth wave conducted: three quotes topics, every line read at its source, two lines moved to Misattributed, at 10 of 10. Seventh wave conducted: the nineteen remaining pictures of §2 in fourteen domains, eight of them drawn with another component than their row named, and two numbers corrected by drawing them. Eighth wave conducted: four exam paths over topics that exist, a path as a deck, the two gaps the census carried, search that no longer reads acronym expansions, and a spelling gate that knows prefixes. Ninth wave conducted: §16's list emptied, five topics for the A+ objectives the paths skipped and a Security+ SY0-801 path read from CompTIA's own objectives. Tenth wave conducted: four more exam paths, PenTest+, CySA+, Linux+ and CISSP, each read from the exam body's own document, and six topics for the objectives they found with nothing to point at. Eleventh wave conducted: a SecurityX path read from CompTIA's own document, and the two CISSP objectives the tenth left, one of which SecurityX needed too. Fourteenth wave conducted: MD-102 and MS-102 paths read from Microsoft's study guides, AZ-800 found retired and its tag corrected, and the gaps both outlines found listed as the next queue. Fifteenth wave conducted: four topics for MS-102's Defender XDR area, each read from Microsoft's own pages first, at 13 of 13. Sixteenth wave conducted: MS-102's identity and Purview gaps, four topics at 13 of 13, and IdFix found retired. Seventeenth wave conducted: MS-102's last three Defender objectives, three topics at 13 of 13, and the standalone Defender Threat Intelligence portal found retired. Eighteenth wave conducted: four of MD-102's seven gaps at 13 of 13, the Semi-Annual Enterprise Channel found merged into Monthly Enterprise and Windows Backup for Organizations found renamed. Nineteenth wave conducted: MD-102's last three gaps at 13 of 13, and three of the four Security Copilot agents in Intune found retired. Twentieth wave conducted: RASP and IAST from NIST's catalog, and a CKA path read from the Linux Foundation's outline with its three gaps, at 15 of 15, and Ingress NGINX found retired. Twenty-first wave conducted: a GCIH path read from GIAC's objectives and a topic for SANS's DAIR, at 5 of 5, and two statements about NIST SP 800-61 corrected. Twenty-second wave conducted: an AWS SAA-C03 path read from AWS's exam guide, topics for its three gaps, and two AWS services found closed to new customers. Twenty-third wave conducted: seven services the guide gives as examples and the site had never mentioned, at 15 of 15. Twenty-fourth wave conducted: the guide's remaining examples and in-scope services, at 17 of 17, and a discovery service found closed. Twenty-fifth wave conducted: cards inside the AWS topics that already owned each subject, and purpose-built databases, at 15 of 15. Twenty-sixth wave conducted: the NAT instance and AWS's regional NAT gateway, after which every service the SAA-C03 task statements name is on the site. Twenty-seventh wave conducted: a Google Cloud Associate Cloud Engineer path read from Google's exam guide, three gap topics, and Cloud Functions found renamed. Twenty-eighth wave conducted: Deployment Manager's retirement written as a retirement, and two more groups of the guide's items, at 12 of 12. Twenty-ninth wave conducted: the guide's operations and storage items, as cards in the topics that owned them, at 10 of 10. Thirtieth wave conducted: the AI+ tag found to name no CompTIA exam, replaced with SecAI+ and a 30-step path. Thirty-first wave conducted: OWASP's 2026 lists for LLM applications and for agents, and the EU AI Act's dates after the AI Omnibus. Thirty-second wave conducted: NIST AI RMF's seven characteristics and its Generative AI Profile, and a card that had put NIST's name on somebody else's list. Thirty-third wave conducted: OWASP Top 10:2025 in the three topics that teach it, with a map from 2021. Thirty-fourth wave conducted: NIST CSF 2.0's six functions wherever `grc` named five, in NIST's own colors. Thirty-fifth wave conducted: SecAI+'s words for what two `blueteam` topics already taught, and a PenTest+ badge two exams old. Thirty-sixth wave conducted: ATT&amp;CK version 19's fifteen tactics. Thirty-seventh wave conducted: NIST IR 8547's post-quantum dates, HQC, and AES-128 as NIST rates it. Thirty-eighth wave conducted: public TLS certificate lifetimes falling to 47 days, and revocation after Let's Encrypt ended OCSP. Thirty-ninth wave conducted: the EU Cyber Resilience Act, a regulation the site had never named. Fortieth wave conducted: the CIS Controls named at version 8.1, and Kerberos RC4 against Microsoft's current defaults. Forty-first wave conducted: how a package repository is trusted, in the thinnest topic on the site, and Netlify Functions at the owner's request. Forty-second wave conducted: three thin topics deepened from FM 6-0, NVD and GitHub's documentation, and the visual baseline's failure traced to a Playwright version. Forty-third wave conducted: the last three thin topics, a SQL puzzle run on PostgreSQL 16, HTTP errors read by the layer that sends them and what certifications cost to keep, and a gate taught to check a row's headline. Forty-fourth wave conducted: the twelve oldest dated claims re-checked against their owners' current pages, seven corrected, and CI green on the first pull request since the runner pin. Forty-fifth wave conducted: the twenty-two `m365` claims from September re-checked, four corrected. Forty-sixth wave conducted: the seventeen `endpoint`, `infra` and `cloud` claims from September, two corrected and six given their owners' pages in place of secondhand sources. Forty-seventh wave conducted: September's last twenty-six claims, the csvistool routes confirmed against the live site, and no dated claim left older than October. Forty-eighth wave conducted: the October claim's page read at last, and every dated claim on the site checked this month. Forty-ninth wave conducted: Phase 11's tier-gating pass redone against Microsoft's pages, two of three claims corrected. Fiftieth wave conducted: the product-names class, eight stale names corrected in seventeen topics from their owners' pages, and the rename guard's own current names found aged. Fifty-first wave conducted: the registry's other twenty-three current names re-checked on their owners' pages, all twenty-three current, and each entry now dated. Fifty-second wave conducted: the thirty comparison tables read, two cells corrected on their owners' pages, and a census query the fiftieth wave broke put back. Fifty-fourth wave conducted: Microsoft's 2026 certification retirements, AZ-500 gone and MS-102 going, corrected on the roadmap and the MS-102 path. Fifty-fifth wave conducted: an AB-650 path read from Microsoft's study guide, the header tags moved off MS-102 and MEM, and AB-650's gaps listed as the next queue. Fifty-sixth wave conducted: Microsoft 365 Copilot's settings, the first AB-650 gap, read from six Microsoft pages, at 5 of 5. Fifty-seventh wave conducted: agents in Microsoft 365, the agent registry, Entra Agent ID and Conditional Access for agents, at 5 of 5. Fifty-eighth wave conducted: running Copilot, its credits, spending policies, usage reports and release timing, and Microsoft 365 E7 in the licensing table, at 6 of 6. Fifty-ninth wave conducted: Copilot's data readiness and Purview for AI, as cards in the two topics that own them, at 5 of 5. Sixtieth wave conducted: AB-650's last three gaps, Microsoft 365 Backup, Copilot in Teams meetings and network connectivity, as cards, at 3 of 3, and every gap the guide showed now answered. Sixty-first wave conducted: an AZ-802 path read from Microsoft's study guide, the exam that replaced AZ-800 and AZ-801, with the infra header tag moved to it and its gaps listed. Sixty-second wave conducted: read-only domain controllers and domain controllers in Azure, AZ-802's first gap, at 4 of 4, and a stamping tool taught where a topic ends. Sixty-third wave conducted: Azure Files and Azure File Sync, AZ-802's second gap, as a card in File Services, at 3 of 3. Sixty-fourth wave conducted: Hyper-V's own features, AZ-802's third gap, as a card in the Hyper-V topic, at 4 of 4. Sixty-fifth wave conducted: Windows Server storage, AZ-802's fourth gap, as two cards, at 3 of 3 | ✅ **shipped** — see its §9 to §254 in `plan-archive.md` and §255 to §286 here |
+| **Content ideas** | A request for more content to add, in the same clean look. 839 candidate phrases in 17 reader groups, each checked against the content and against the built page's search: 81 are owned by a title, 452 are mentioned in passing and 306 are absent. The largest finding was not on the list: the page is headed *Cycles, Concepts &amp; Diagrams* and 58 of 1,503 hand-written topics carry a shape. Twenty diagrams from components that already exist, about thirty-five candidate cards, exam paths that need no new content, and a look contract with one hole in it. First wave conducted: the hole fixed and gated, the exam reader at 16 of 16, the UML lines drawn, six cards and a topic. Second wave conducted: twelve cards over ten rows, the reader's second batch at 23 of 23, and three tools fixed at their own edges. Third wave conducted: a topic and ten cards over five rows, twelve connectors drawn, the reader's third batch at 16 of 16, and two census answers that were coincidences. Fourth wave conducted: seven theory cards, the theory reader at 15 of 15, and a spelling gate taught a suffix. Fifth wave conducted: three topics and eight cards in the human domains, each under its row's condition, at 17 of 17. Sixth wave conducted: three quotes topics, every line read at its source, two lines moved to Misattributed, at 10 of 10. Seventh wave conducted: the nineteen remaining pictures of §2 in fourteen domains, eight of them drawn with another component than their row named, and two numbers corrected by drawing them. Eighth wave conducted: four exam paths over topics that exist, a path as a deck, the two gaps the census carried, search that no longer reads acronym expansions, and a spelling gate that knows prefixes. Ninth wave conducted: §16's list emptied, five topics for the A+ objectives the paths skipped and a Security+ SY0-801 path read from CompTIA's own objectives. Tenth wave conducted: four more exam paths, PenTest+, CySA+, Linux+ and CISSP, each read from the exam body's own document, and six topics for the objectives they found with nothing to point at. Eleventh wave conducted: a SecurityX path read from CompTIA's own document, and the two CISSP objectives the tenth left, one of which SecurityX needed too. Fourteenth wave conducted: MD-102 and MS-102 paths read from Microsoft's study guides, AZ-800 found retired and its tag corrected, and the gaps both outlines found listed as the next queue. Fifteenth wave conducted: four topics for MS-102's Defender XDR area, each read from Microsoft's own pages first, at 13 of 13. Sixteenth wave conducted: MS-102's identity and Purview gaps, four topics at 13 of 13, and IdFix found retired. Seventeenth wave conducted: MS-102's last three Defender objectives, three topics at 13 of 13, and the standalone Defender Threat Intelligence portal found retired. Eighteenth wave conducted: four of MD-102's seven gaps at 13 of 13, the Semi-Annual Enterprise Channel found merged into Monthly Enterprise and Windows Backup for Organizations found renamed. Nineteenth wave conducted: MD-102's last three gaps at 13 of 13, and three of the four Security Copilot agents in Intune found retired. Twentieth wave conducted: RASP and IAST from NIST's catalog, and a CKA path read from the Linux Foundation's outline with its three gaps, at 15 of 15, and Ingress NGINX found retired. Twenty-first wave conducted: a GCIH path read from GIAC's objectives and a topic for SANS's DAIR, at 5 of 5, and two statements about NIST SP 800-61 corrected. Twenty-second wave conducted: an AWS SAA-C03 path read from AWS's exam guide, topics for its three gaps, and two AWS services found closed to new customers. Twenty-third wave conducted: seven services the guide gives as examples and the site had never mentioned, at 15 of 15. Twenty-fourth wave conducted: the guide's remaining examples and in-scope services, at 17 of 17, and a discovery service found closed. Twenty-fifth wave conducted: cards inside the AWS topics that already owned each subject, and purpose-built databases, at 15 of 15. Twenty-sixth wave conducted: the NAT instance and AWS's regional NAT gateway, after which every service the SAA-C03 task statements name is on the site. Twenty-seventh wave conducted: a Google Cloud Associate Cloud Engineer path read from Google's exam guide, three gap topics, and Cloud Functions found renamed. Twenty-eighth wave conducted: Deployment Manager's retirement written as a retirement, and two more groups of the guide's items, at 12 of 12. Twenty-ninth wave conducted: the guide's operations and storage items, as cards in the topics that owned them, at 10 of 10. Thirtieth wave conducted: the AI+ tag found to name no CompTIA exam, replaced with SecAI+ and a 30-step path. Thirty-first wave conducted: OWASP's 2026 lists for LLM applications and for agents, and the EU AI Act's dates after the AI Omnibus. Thirty-second wave conducted: NIST AI RMF's seven characteristics and its Generative AI Profile, and a card that had put NIST's name on somebody else's list. Thirty-third wave conducted: OWASP Top 10:2025 in the three topics that teach it, with a map from 2021. Thirty-fourth wave conducted: NIST CSF 2.0's six functions wherever `grc` named five, in NIST's own colors. Thirty-fifth wave conducted: SecAI+'s words for what two `blueteam` topics already taught, and a PenTest+ badge two exams old. Thirty-sixth wave conducted: ATT&amp;CK version 19's fifteen tactics. Thirty-seventh wave conducted: NIST IR 8547's post-quantum dates, HQC, and AES-128 as NIST rates it. Thirty-eighth wave conducted: public TLS certificate lifetimes falling to 47 days, and revocation after Let's Encrypt ended OCSP. Thirty-ninth wave conducted: the EU Cyber Resilience Act, a regulation the site had never named. Fortieth wave conducted: the CIS Controls named at version 8.1, and Kerberos RC4 against Microsoft's current defaults. Forty-first wave conducted: how a package repository is trusted, in the thinnest topic on the site, and Netlify Functions at the owner's request. Forty-second wave conducted: three thin topics deepened from FM 6-0, NVD and GitHub's documentation, and the visual baseline's failure traced to a Playwright version. Forty-third wave conducted: the last three thin topics, a SQL puzzle run on PostgreSQL 16, HTTP errors read by the layer that sends them and what certifications cost to keep, and a gate taught to check a row's headline. Forty-fourth wave conducted: the twelve oldest dated claims re-checked against their owners' current pages, seven corrected, and CI green on the first pull request since the runner pin. Forty-fifth wave conducted: the twenty-two `m365` claims from September re-checked, four corrected. Forty-sixth wave conducted: the seventeen `endpoint`, `infra` and `cloud` claims from September, two corrected and six given their owners' pages in place of secondhand sources. Forty-seventh wave conducted: September's last twenty-six claims, the csvistool routes confirmed against the live site, and no dated claim left older than October. Forty-eighth wave conducted: the October claim's page read at last, and every dated claim on the site checked this month. Forty-ninth wave conducted: Phase 11's tier-gating pass redone against Microsoft's pages, two of three claims corrected. Fiftieth wave conducted: the product-names class, eight stale names corrected in seventeen topics from their owners' pages, and the rename guard's own current names found aged. Fifty-first wave conducted: the registry's other twenty-three current names re-checked on their owners' pages, all twenty-three current, and each entry now dated. Fifty-second wave conducted: the thirty comparison tables read, two cells corrected on their owners' pages, and a census query the fiftieth wave broke put back. Fifty-fourth wave conducted: Microsoft's 2026 certification retirements, AZ-500 gone and MS-102 going, corrected on the roadmap and the MS-102 path. Fifty-fifth wave conducted: an AB-650 path read from Microsoft's study guide, the header tags moved off MS-102 and MEM, and AB-650's gaps listed as the next queue. Fifty-sixth wave conducted: Microsoft 365 Copilot's settings, the first AB-650 gap, read from six Microsoft pages, at 5 of 5. Fifty-seventh wave conducted: agents in Microsoft 365, the agent registry, Entra Agent ID and Conditional Access for agents, at 5 of 5. Fifty-eighth wave conducted: running Copilot, its credits, spending policies, usage reports and release timing, and Microsoft 365 E7 in the licensing table, at 6 of 6. Fifty-ninth wave conducted: Copilot's data readiness and Purview for AI, as cards in the two topics that own them, at 5 of 5. Sixtieth wave conducted: AB-650's last three gaps, Microsoft 365 Backup, Copilot in Teams meetings and network connectivity, as cards, at 3 of 3, and every gap the guide showed now answered. Sixty-first wave conducted: an AZ-802 path read from Microsoft's study guide, the exam that replaced AZ-800 and AZ-801, with the infra header tag moved to it and its gaps listed. Sixty-second wave conducted: read-only domain controllers and domain controllers in Azure, AZ-802's first gap, at 4 of 4, and a stamping tool taught where a topic ends. Sixty-third wave conducted: Azure Files and Azure File Sync, AZ-802's second gap, as a card in File Services, at 3 of 3. Sixty-fourth wave conducted: Hyper-V's own features, AZ-802's third gap, as a card in the Hyper-V topic, at 4 of 4. Sixty-fifth wave conducted: Windows Server storage, AZ-802's fourth gap, as two cards, at 3 of 3 | ✅ **shipped** — see its §9 to §254 in `plan-archive.md` and §255 to §287 here |
 | **Error codes and packaging** | Three items from the owner, added as written: an error-code lookup in the header's row of buttons, the Intune and MECM codes compared, and MSI, .intunewin and EXE explained. Each checked against the site first, with the owner's guide to MSI against EXE in MECM kept beside them as written | ✅ **shipped** — see its §5, §6 for a code the owner found missing, and §7 for the fourteen the pages named without a row |
 | Domain shape | The connectivity graph: hubs, broadcasters, islands. Both navigation layers complete — 0 hand-written orphans, 0 hand-written topics off a path, and **both halves now derived**: the second was prose for weeks while three topics were off one | 📘 reference |
 | Session records | The recent ones. The rest are in `plan-archive.md`, oldest first — **the counts are the *Session records* row of the measured-state table**, and were a second copy here that had been wrong by five since the split | 📘 living |
@@ -73,7 +73,7 @@ the row needs was already running. Three are left, and all three want a stopwatc
 | Gates | **50**, and the same 50 in `make all` and in CI | `check_gates.py` |
 | Gate results | check · smoke **169** · search **59** · resilience **64** · axe 33/33 · mobile 16/16 · visual 2/2 · backup 3/3. The error-code lookup added one check to each of smoke, mobile and axe's two themes, the expand switch one to smoke, and the owner's 0x80070001 one more to smoke, and the codes the topics name one more. Visual is 0/2 in the container that ran the last session, and that is not a regression: its Playwright is 1.63.0, which pins Chromium 153, and the browser installed under that pin, which reported 158.0.8127.88 on 2027-01-02 with the same diff, draws the chip labels about 10% wider than the 1.56.0 CI pins (Chromium 141), and CI matched the same baselines 2/2 on 2026-10-11. `visual_test.mjs` names both versions now, and refuses `--update` under any Playwright but the pinned one | `make all` |
 | Cards ending on a table with no verdict | **10**, all deliberate lookup tables in `military` — two of the original twelve turned out to have a judgement their table was carrying silently | `lint_content.py` |
-| Session records | **32** here, **594** in `plan-archive.md` | `check_plan_numbers.py` |
+| Session records | **33** here, **594** in `plan-archive.md` | `check_plan_numbers.py` |
 
 **`make all` is the contract — and it held a claim it could not keep.** *If it passes, CI
 passes* was written when `check_gates.py` was added, because the workflow had been red on
@@ -5062,6 +5062,166 @@ baselines stay as they are.
 HHS's Privacy Rule amendment stays a lead. Review waits for June 2027, and the order of the site's dates still waits on
 the owner.
 
+## 287. What shipped — the two-hundred-and-eighty-second wave, profiling
+
+Recorded below as *Session — the two-hundred-and-eighty-second wave, profiling*. §279's knowledge map listed profiling
+as the second layer's hole in `script`, and §286 put it next. This wave writes that topic: *Profiling Python — cProfile,
+Sampling Profilers, Flame Graphs & tracemalloc*, in `script`, placed after Threads, Processes & async and before
+Packaging & Dependency Pinning, so measuring where a program's time goes follows choosing a concurrency model by where
+it goes. The site pointed at the subject without teaching it. Threads, Processes & async ends its first card telling the
+reader to answer the question with a profiler rather than an intuition, and Performance Debugging in `linux` has table
+rows for `perf top` and flame graphs, one line each. No card said what a profiler measures, how a tracing profiler
+differs from a sampling one, how to read cProfile's columns or a flame graph, or how to find a memory leak in Python.
+
+**What it teaches, in six cards.**
+- **Measure first.** A profile is a set of statistics describing how often and for how long each part of a program runs,
+  and Python's profiling page divides the ways to collect one into statistical sampling and deterministic tracing.
+  Before either, one measurement tells waiting from computing: `time.perf_counter()` reads elapsed time at the highest
+  resolution available, sleep included, `time.process_time()` reads the process's system and user CPU time, sleep
+  excluded, and only the difference between two readings of either means anything. The card's example was run in this
+  container: a script that makes 200 calls, each sleeping 10 ms where a database query would go, reports 2.03 seconds by
+  the wall clock and 0.01 seconds of CPU time under Python 3.13. A table sets out five clocks, with `time.time()` for
+  timestamps and never durations, because the system clock can be set back between two calls. A part of a program can
+  save no more than its share of the run, the arithmetic Amdahl's Law applies to cores. The verdict: time the whole run
+  with both clocks before opening a profiler, because the gap says whether to make the code faster or make it wait less.
+- **timeit.** Python's profiler documentation says its profilers describe where a program's time goes and aren't
+  designed for benchmarking, in part because a deterministic profiler adds overhead to Python code and not to functions
+  written in C. `timeit` runs a setup statement once and the statement being measured many times, timed with
+  `time.perf_counter()` by default; on the command line it tries loop counts of 1, 2, 5, 10, 20, 50 and on until a batch
+  takes 0.2 seconds, then repeats the timing five times. It turns garbage collection off during the timing, and
+  `gc.enable()` as the first setup statement puts it back. The documentation advises against averaging the repetitions:
+  the lowest is a lower bound on how fast the machine can run the snippet and the higher ones are usually other
+  processes interfering, so the minimum is the number to report. The code block gives the documentation's own example,
+  `char in text` at 0.0877 usec per loop against `text.find(char)` at 0.342, and a table the five settings and when to
+  change each. The verdict: use timeit to choose between two ways of writing the same small thing, and report the
+  fastest repetition, with the minimum's limit named against Percentiles & Latency, where the slow tail is the point.
+- **Deterministic profiling.** cProfile records every call, return and exception, so its counts are exact and its
+  overhead, in the documentation's words, moderate beside the cost of interpretation. Python 3.15, released on October
+  9, 2026, moved it into a new `profiling` package as `profiling.tracing`, keeps the name `cProfile` working in all
+  future versions, and deprecated the pure-Python `profile` module, due to be removed in 3.17. The card reads the
+  columns as Python 3.14's page defines them: `ncalls`, written `3/1` when the function recursed, `tottime` without the
+  functions it called, `cumtime` with them, each `percall`, and the file, line and name. The code block is a real run of
+  the first card's script under cProfile, trimmed to four rows: `fetch` at 2.027 seconds cumulative, almost all of it
+  inside `time.sleep`, and `parse`, the code that computes, at 0.012, with `pstats` reading a saved profile back. PEP
+  799 notes that tracing can turn off interpreter optimizations and that cProfile observes only the main thread; a run
+  that ends in `sys.exit()` leaves no results, and a saved profile belongs to the Python version that wrote it. The
+  verdict: sort by cumulative time to find the path, then by tottime to find the function doing the work, and trust the
+  counts more than the times.
+- **Sampling profilers.** A sampler reads the call stack at intervals and counts what it finds, so its times are
+  estimates: the documentation gives a function showing 5% a margin of about half a point either way at 100,000 samples
+  and anything from 3% to 7% at 1,000, and very short functions can complete between samples. Tachyon, Python 3.15's
+  `profiling.sampling`, reads the stack out of the target's memory without pausing it, attaches to a running process by
+  ID, prints single snapshots for a hung one, and samples only the main thread unless told otherwise. py-spy, which
+  Tachyon's page names as earlier work, does the same from outside the process for CPython 2.3 to 2.7 and 3.3 to 3.15,
+  at version 0.4.4 of November 19, 2026, and leaves idle threads out unless `--idle` puts them back. Tachyon's default
+  wall-clock mode counts waiting and its CPU mode doesn't, so a function high in the first and missing from the second
+  is waiting, and faster code won't help it. Reading another process's memory takes root, `CAP_SYS_PTRACE` or a Yama
+  `ptrace_scope` of 0 on Linux, root on macOS, administrator rights or `SeDebugPrivilege` on Windows, and the
+  `SYS_PTRACE` capability under Docker or Kubernetes, which drops it by default. Linux `perf` names Python functions
+  since 3.12 with `-X perf`, or with `-X perf_jit` on a build without frame pointers and a `perf` newer than 6.8. A
+  table sets tracing and sampling side by side in eight rows. The verdict: reach for a sampler first and for the tracer
+  when you need exact counts, which is what Python's documentation recommends.
+- **Reading a flame graph.** The card gives Brendan Gregg's definitions: each rectangle a stack frame, the vertical axis
+  stack depth counted from zero at the bottom, the horizontal axis the sampled stacks sorted alphabetically and not the
+  passage of time, width how often a frame was on the stack, the top edge what was running, and the original's colors
+  random. He invented it on a MySQL performance problem and released it in December 2011. The card reads width from the
+  top: a plateau along the top edge is a function's own work, the width its children don't cover is its `tottime` drawn
+  to scale, and a tall, narrow tower is cheap. Tachyon's example of collapsed stacks, in the code block, gives
+  `parse_json` 198 samples, 156 of them its own, under `decode_utf8`'s 42. An icicle graph is the same drawing upside
+  down, and a flame chart, first added by Chrome's WebKit Web Inspector, puts time on the horizontal axis. A table reads
+  each part. The verdict: read a flame graph from the top edge down, and follow each wide plateau down to the first
+  frame in code you own.
+- **Memory with tracemalloc.** It hooks Python's allocators and records the traceback of each block still allocated,
+  reports totals by line and diffs two snapshots, and it sees only what was allocated after tracing began, so
+  `PYTHONTRACEMALLOC=1` or `-X tracemalloc` starts it early. One frame is the default and 25 show the caller that
+  matters, at a cost in memory and CPU time. `get_traced_memory()` gives the current total and the peak and
+  `reset_peak()` sets the peak back, with the documentation's example of a temporary list that peaks at 3,592,984 bytes
+  and leaves 664. A leak is found by difference: snapshot, repeat the suspect operation many times, snapshot again, and
+  read the lines `compare_to()` sorts first. A C extension's own allocations appear only under a domain of its own, so a
+  process that grows while tracemalloc's totals don't is growing in native code. A table matches five questions to their
+  calls. The verdict: find a leak by difference, not by size.
+
+**What was checked before writing.** The example in the first and third cards is a script written for this topic and run
+in this container, under Python 3.13.18, which has no `profiling` package. Its wall-clock and CPU figures and its
+cProfile output are measured, and every 3.15 command is quoted from its page. Tachyon's page gives its default sampling
+rate two ways, 1 kHz in the table of defaults and a default 100-microsecond interval in a warning about blocking mode,
+so the topic quotes no default rate. Reading the draft against the saved pages corrected three claims.
+`get_tracemalloc_memory()` measures only the memory the module uses, not its CPU time. `tracemalloc.start()` installs
+the hooks, and the page doesn't say *at runtime*. And the command `python -m cProfile -s cumulative` is no longer said
+to work on every Python 3 version, a claim no page made.
+
+**Sources.** Thirty anchors cite 13 documents from four sites:
+- **docs.python.org:** 10 pages, cited in 23 anchors. Nine are Python 3.15.3's documentation, last updated January 1,
+  2027: *profiling — Python profilers*, *profiling.tracing — Deterministic profiler*, *profiling.sampling — Statistical
+  profiler*, *pstats — Statistics for profilers*, *timeit — Measure execution time of small code snippets*, *time — Time
+  access and conversions*, *tracemalloc — Trace memory allocations*, *Python support for the perf map compatible
+  profilers* and *What's new in Python 3.15*. The tenth is Python 3.14.11's *The Python Profilers*, updated the same
+  day, for the column definitions as cProfile prints them.
+- **peps.python.org:** *PEP 799*, by Pablo Galindo Salgado and László Kiss Kollár, Final, resolved August 21, 2025.
+- **brendangregg.com:** *Flame Graphs*, last updated August 14, 2026, cited in 4 anchors.
+- **pypi.org:** *py-spy* 0.4.4, released November 19, 2026, cited in 2 anchors.
+
+**Links and the path.** The topic links to ten neighbors in `related.json`: Threads, Processes & async, Performance
+Debugging, Amdahl's Law, Big-O in Practice, Garbage Collection, Percentiles & Latency, Kernel Mode & User Mode,
+Debugging, strace & ltrace and Load & Performance Testing. All ten link back. The *Writing Software That Lasts* path
+places it after Python's async/await topic, as step 14 of 18, closing the run of concurrency topics before Git. The text
+cross-references seven of the neighbors, Performance Debugging twice.
+
+**The expansions.** The build's acronym pass expanded four acronyms at their first use in the topic, and each was read
+in place and is right: CPU in the first card's title, PEP as Python Enhancement Proposal, the meaning `acronyms.json`
+gives it in `script` where `sec` reads Policy Enforcement Point, HTML and SVG. The draft's all-caps words were read
+against the dictionary before the splice, the lesson of the last wave's BITS. The flame graph table's heading, *EVERY
+PART OF A FLAME GRAPH, AND HOW TO READ IT*, would have expanded IT as Information Technology, and it became *READING
+EACH PART OF A FLAME GRAPH*. The clocks table's heading carried a lowercase *time* inside a heading written in capitals,
+and it became *FIVE CLOCKS, AND WHAT EACH ONE COUNTS*. The cross-reference to Kernel Mode & User Mode ends in DMA and,
+like every cross-reference on the site, carries no expansion.
+
+**What the edit was.** The page is 13,271,573 bytes, 53,328 more than before, of which the topic is 52,869. The 30
+anchors ship in the build and take 21,017 of them. The page has 3,505,643 bytes left, about 458 topics at the current
+average.
+
+**What the census caught.** Sixteen queries went into the census before the card was written, each wanting a topic that
+did not exist yet. Probed before the splice, they stood at 0 of 16: eight found nothing, among them *timeit*, *py-spy*
+and *tracemalloc*, and eight found other cards, among them *why is my python script slow* at 10 and *how to profile
+python code* at 9. The screen found the draft holding every word of eight queries, four of them at the line, and twelve
+phrases were reworded. *logs nothing itself* became *leaves no message of its own*, for *how long to keep logs* at 60.
+Five uses of *while* became *during the timing*, twice, *as the program runs*, *when the thread was running* and *when
+working on*, for *do while loop* at 60. Two uses of *already* went, for *port already in use* at 60. Three of *changed*
+became *affected*, *grew or shrank* and *the ten biggest differences*, for *the user changed their name* at 59, which
+the topic would have put on the line. And *in a container* became *under Docker or Kubernetes*, for *why do we use
+containers*, recorded as wide. *the database is slow*, recorded as wide, kept the four uses of *database* the first
+card's example needs, and went from 67 to 68.
+
+The probe with the draft injected answered all 16 and moved 32 older rows without changing a verdict: 29 found the draft
+as one card more, one narrowed and two widened. The census on the built page moved the same 48 rows by the same counts:
+2,738 of 2,760, 0 unexplained. Of the 29, the topic is first in one, *direct memory access*, which reaches it through
+the cross-reference to Kernel Mode & User Mode, whose title ends in DMA, the acronym the search maps the typed expansion
+to. It lists first only because script's section comes before cs's on the page, and the kernel mode topic is still
+found. *memory leak in production* and *my program uses too much memory* find it fairly, through the tracemalloc card
+and the sampler that watches production; the rest come through the cross-references' titles and words any long card
+holds, each named in the *Reader questions answered* row. None crossed 60, and no recorded note went stale.
+
+Three rows moved without the topic among their cards, each on the search's relaxation ratio of four. *blast radius
+incident graph* went from 11 cards to 56, its wanted threat hunting topic still found: the topic's flame graphs made
+*graph* four times as common as the query's rarest word, so the search now drops *graph* as well as *incident* and keeps
+*blast* and *radius*. *intune suite included in e3* went from 1 card to 2 the same way, through *included*, with its
+wanted Intune Suite topic still first. *dashboard tile refresh* went from 9 to 7 the other way: the cross-reference to
+Percentiles & Latency holds *tiles* inside *Percentiles*, which the search counts as *tile*, and that raised the rarest
+word's count by one, so *dashboard* is no longer four times as common and stays required. Each is a count at the edge of
+a ratio that any topic holding those words would have moved. Whether the ratio should stop dropping a word that was
+doing the narrowing is a question for the search, not for this topic, and it goes on the queue as a lead.
+
+**The queue.** The knowledge map now counts 12 holes, every one the size of a card.
+- **Twelve cards.** The twelve §279 names: VLSM, LACP, ECMP, topological sort, microcode, NIC offloads, SAS and U.2,
+  nice and renice, ulimit, MIME types, subresource integrity, and WebP and AVIF.
+- **Acronym entries.** SLC, MLC, TLC, QLC, TBW, DWPD and FTL, each with its census, if a reader question asks for one.
+- **A lead on the relaxation ratio.** *blast radius incident graph* at 56 cards: read the rows whose counts swing on one
+  word's commonness, and whether a floor on what the relaxation may drop would keep them narrow, before touching
+  `script.js`.
+
+HHS's Privacy Rule amendment stays a lead. Review waits for June 2027, and the order of the site's dates still waits on
+the owner.
+
 # Error codes and packaging — three items from the owner
 
 ## 1. The request
@@ -6725,4 +6885,44 @@ results. The *Content ideas* row of the contents table points to §255 to §286 
 3 commits · 1 topic of 6 cards in hw · 32 anchors citing 19 documents from 8 sites · 10 related links out, 10 back · 1 path step · 1 table heading changed, for BITS's expansion
 census 2,722 of 2,744, 0 unexplained · 16 new queries 0 → 16 · 1 probe with the draft injected · 2 runs on the built page, the same row for row · 45 rows gaining the topic, first in none · 2 rows moved on the relaxation ratio · page: 13,218,245 bytes, +51,221, 3,558,971 left, ~467 topics
 browser suites green on both runs · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3 · visual 0/2 on both, Playwright 1.63.0 against CI's 1.56.0 baselines · check: green on both runs · probe-check green on both runs
+```
+
+## Session — the two-hundred-and-eighty-second wave, profiling
+
+The second layer's hole in `script`, profiling, now one topic. *Content ideas* §287 is the table.
+
+### Read first
+
+- **Python's profiling pages**, *profiling — Python profilers*, *profiling.tracing — Deterministic profiler* and
+  *profiling.sampling — Statistical profiler*, for the two approaches and when to use each, Tachyon's accuracy, modes,
+  permissions and output formats, and cProfile's place under its new name.
+- **PEP 799** and *What's new in Python 3.15*, for why the package exists, the release date and the fate of `profile`.
+- **Python 3.14's *The Python Profilers*** and *pstats — Statistics for profilers*, for cProfile's columns as it prints
+  them, reading a saved profile back and the file format that belongs to one Python version.
+- ***timeit*** and ***time***, for the clocks, the loop count, garbage collection during the timing and the advice to
+  report the minimum.
+- ***tracemalloc***, for snapshots, frames, the peak and finding a leak by difference.
+- ***Python support for the perf map compatible profilers***, for `-X perf`, `-X perf_jit` and frame pointers.
+- **Brendan Gregg's *Flame Graphs***, for what each axis, the width, the top edge and the colors mean, the history, and
+  icicle graphs and flame charts.
+- **py-spy on PyPI**, for the versions it reads, its three commands, idle threads and the permissions it needs on Linux,
+  macOS, Docker and Kubernetes.
+
+### What the gates found
+
+The browser suites were green: 169 smoke checks, 59 search checks, 33 of 33 accessibility scans, 64 of 64 resilience
+checks, 16 of 16 mobile checks and 3 of 3 backup checks. The visual test failed on its two shots at 10.335% and 10.106%
+of pixels, the same figures as every run since its baselines were drawn under CI's Playwright 1.56.0, and row 74 gives
+the cause. The seven rows a new topic moves, topics, mean card length, the depth tail, the learning paths, related
+links, page headroom and dated claims, were set to the tools' values before `make check` ran, and so were README's topic
+and element counts; `orphan_report.py --islands` gave the mainland, 1,659 topics. `make check` passed, and the probe
+check found row 65 carrying all six of the census's numbers. All ten of the topic's links were written both ways, and
+`related.json`'s new key went at the end. The knowledge map's `--check` reads 12 holes, and the profiling hole came out
+of the map in the content commit. The *Content ideas* row of the contents table points to §255 to §287 here now. plan.md
+is 6,928 lines.
+
+```
+2 commits · 1 topic of 6 cards in script · 30 anchors citing 13 documents from 4 sites · 10 related links out, 10 back · 1 path step · 2 table headings rewritten before the splice, one for IT's expansion
+census 2,738 of 2,760, 0 unexplained · 16 new queries 0 → 16 · 1 probe with the draft injected · 1 run on the built page, the same 48 rows by the same counts · 29 rows gaining the topic, first in one · 3 rows moved on the relaxation ratio · page: 13,271,573 bytes, +53,328, 3,505,643 left, ~458 topics
+browser suites green · smoke 169 · search 59 · axe 33/33 · resilience 64/64 · mobile 16/16 · backup 3/3 · visual 0/2, Playwright 1.63.0 against CI's 1.56.0 baselines · check: green · probe-check green
 ```
