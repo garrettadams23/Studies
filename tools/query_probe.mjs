@@ -2724,6 +2724,24 @@ const READERS = [
     ["should i defrag my ssd", "", "hw/ssd-internals-nand-flash-wear-leveling-trim-endurance"],
     ["nvme percentage used", "", "hw/ssd-internals-nand-flash-wear-leveling-trim-endurance"],
     ["check ssd health", "", "hw/ssd-internals-nand-flash-wear-leveling-trim-endurance"],
+    // ── two-hundred-and-eighty-second wave: profiling, the map's last topic-sized hole, as one topic in
+    // script.03-python. Added before the card, so every query wants a topic that does not exist yet ──
+    ["how to profile python code", "", "script/profiling-python-cprofile-sampling-profilers-flame-graphs-tr"],
+    ["cprofile", "", "script/profiling-python-cprofile-sampling-profilers-flame-graphs-tr"],
+    ["tottime vs cumtime", "", "script/profiling-python-cprofile-sampling-profilers-flame-graphs-tr"],
+    ["timeit", "", "script/profiling-python-cprofile-sampling-profilers-flame-graphs-tr"],
+    ["perf_counter vs process_time", "", "script/profiling-python-cprofile-sampling-profilers-flame-graphs-tr"],
+    ["wall clock vs cpu time", "", "script/profiling-python-cprofile-sampling-profilers-flame-graphs-tr"],
+    ["sampling profiler", "", "script/profiling-python-cprofile-sampling-profilers-flame-graphs-tr"],
+    ["deterministic vs statistical profiling", "", "script/profiling-python-cprofile-sampling-profilers-flame-graphs-tr"],
+    ["py-spy", "", "script/profiling-python-cprofile-sampling-profilers-flame-graphs-tr"],
+    ["profile a running python process", "", "script/profiling-python-cprofile-sampling-profilers-flame-graphs-tr"],
+    ["what is a flame graph", "", "script/profiling-python-cprofile-sampling-profilers-flame-graphs-tr"],
+    ["how to read a flame graph", "", "script/profiling-python-cprofile-sampling-profilers-flame-graphs-tr"],
+    ["tracemalloc", "", "script/profiling-python-cprofile-sampling-profilers-flame-graphs-tr"],
+    ["find a memory leak in python", "", "script/profiling-python-cprofile-sampling-profilers-flame-graphs-tr"],
+    ["why is my python script slow", "", "script/profiling-python-cprofile-sampling-profilers-flame-graphs-tr"],
+    ["python perf profiler", "", "script/profiling-python-cprofile-sampling-profilers-flame-graphs-tr"],
   ]],
   // Added from a batch of study notes (plan.md, *Study notes, batch two*) before
   // any of them was fixed, so each fix can be seen to close its own query. The

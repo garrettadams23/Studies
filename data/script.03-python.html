@@ -3662,6 +3662,430 @@ p.parent.mkdir(parents=<span class="kw">True</span>, exist_ok=<span class="kw">T
             </div>
           </div>
 
+          <!-- ── TOPIC: PROFILING ─────────────────────────────────────── -->
+          <div class="topic" data-reviewed="2027-01">
+            <div class="topic-header">
+              <span class="topic-icon">⏱️</span>
+              <span class="topic-name">Profiling Python — cProfile, Sampling Profilers, Flame Graphs &amp; tracemalloc</span>
+              <span class="topic-badge">SCRIPT • Intermediate</span>
+              <span class="topic-chev">▶</span>
+            </div>
+            <div class="topic-body">
+              <div class="concept-card">
+                <div class="concept-label">What Profiling Is</div>
+                <div class="concept-title">Measure Before You Change Anything — Wall-Clock Time, CPU <span class="acro-exp">(Central Processing Unit)</span> Time and the Clocks That Tell Them Apart</div>
+                <div class="concept-desc">
+                  A profile is a set of statistics describing how often and for how long each part of a program
+                  runs, and profiling is collecting one to find the part worth changing. It exists because the
+                  guess is usually wrong: the first card of
+                  <span class="xref">Threads, Processes &amp; async — Choosing by Where the Time Goes</span>
+                  warns that the programs people most confidently call CPU-bound are usually waiting on a
+                  database. One measurement, taken before any profiler, tells the two cases apart. Wall-clock
+                  time is how long the run took, waiting included; CPU time is how long a processor spent
+                  running it. Python's <code>time</code> module reads both. <code>time.perf_counter()</code> reads
+                  the clock with the highest resolution available for short durations, and it counts time spent
+                  asleep. <code>time.process_time()</code> returns the system and user CPU time of the whole
+                  process, the split <span class="xref">Kernel Mode &amp; User Mode — System Calls, Interrupts &amp; DMA</span>
+                  explains, and it doesn't count sleep. Neither number means anything alone, because each
+                  clock's starting point is undefined; only the difference between two readings does.
+                  <!-- fact: Python documentation, profiling — Python profilers, Python 3.15.3, last updated 2027-01-01: a profile is a set of statistics that describes how often and for how long various parts of a program execute, and these statistics help identify performance bottlenecks and guide optimization efforts; Python provides two fundamentally different approaches, statistical sampling and deterministic tracing | source: docs.python.org, "profiling — Python profilers", fetched and read | checked: 2027-01 -->
+                  <!-- fact: Python documentation, time — Time access and conversions, Python 3.15.3, last updated 2027-01-01: perf_counter() returns the value in fractional seconds of a performance counter, a clock with the highest available resolution to measure a short duration, which does include time elapsed during sleep; process_time() returns the sum of the system and user CPU time of the current process and does not include time elapsed during sleep; thread_time() returns the sum of the system and user CPU time of the current thread; for each, the reference point of the returned value is undefined, so only the difference between the results of two calls is valid | source: docs.python.org, "time — Time access and conversions", fetched and read | checked: 2027-01 -->
+                  Read the two around the same work and compare them. When they agree, the program was
+                  computing, and faster code will shorten it. When wall-clock time is far above CPU time, the
+                  program spent the gap waiting, on a disk, a network, a lock or a sleep, and no change to its
+                  own code can recover that. The script in the code block makes 200 calls that each wait 10 ms
+                  where a database query would go; run on Python 3.13, it reports 2.03 seconds by the wall clock
+                  and 0.01 seconds of CPU time. And whatever a profiler finds next, speeding up one part can save
+                  no more than that part's share of the run: a function that takes 5% of the time can save at
+                  most 5%, the arithmetic <span class="xref">Amdahl's Law — Why More Cores Stop Helping</span>
+                  applies to processor cores.
+                </div>
+                <div class="dw">
+                  <pre class="code-block"><span class="kw">import</span> time
+
+wall0, cpu0 = time.<span class="fn">perf_counter</span>(), time.<span class="fn">process_time</span>()
+<span class="fn">main</span>()                                   <span class="com"># the work being measured</span>
+wall = time.<span class="fn">perf_counter</span>() - wall0
+cpu = time.<span class="fn">process_time</span>() - cpu0
+<span class="fn">print</span>(<span class="str">f"wall {wall:.2f} s, cpu {cpu:.2f} s"</span>)
+<span class="com"># wall 2.03 s, cpu 0.01 s   200 calls that each sleep 10 ms: waiting, not computing</span></pre>
+                  <div class="dt">▸ FIVE CLOCKS, AND WHAT EACH ONE COUNTS</div>
+                  <table class="ref-table">
+                    <thead><tr><th>Clock</th><th>What it counts</th><th>Use it for</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>time.perf_counter()</code></td><td>Elapsed time at the highest resolution available, sleep included</td><td>Timing a block of code from start to finish</td></tr>
+                      <tr><td><code>time.process_time()</code></td><td>CPU time, system plus user, for the whole process; sleep isn't counted</td><td>How much computing the process did</td></tr>
+                      <tr><td><code>time.thread_time()</code></td><td>CPU time for the calling thread alone</td><td>One thread's share of the computing</td></tr>
+                      <tr><td><code>time.monotonic()</code></td><td>Elapsed time from a clock that can't go backward and isn't affected by system clock updates</td><td>Timeouts and intervals; since Python 3.13, CPython reads the same clock for <code>perf_counter()</code></td></tr>
+                      <tr><td><code>time.time()</code></td><td>Seconds since the epoch, from the system clock, which can be set back between two calls</td><td>Timestamps, never durations</td></tr>
+                    </tbody>
+                  </table>
+                  <!-- fact: Python documentation, time — Time access and conversions, Python 3.15.3, last updated 2027-01-01: monotonic() returns the value of a monotonic clock, a clock that cannot go backwards and is not affected by system clock updates; on CPython perf_counter() uses the same clock as time.monotonic(), changed in version 3.13; time() returns the time in seconds since the epoch and, while it normally returns non-decreasing values, can return a lower value than a previous call if the system clock has been set back between the two calls | source: docs.python.org, "time — Time access and conversions", fetched and read | checked: 2027-01 -->
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Time the whole run with both clocks before opening a profiler: the gap between them says whether to make the code faster or make it wait less.</strong>
+                    A wide gap points at the queries, calls and locks the program waits on, which a sampling
+                    profiler in wall-clock mode will name. A narrow one points at the functions doing the
+                    computing, where the next cards begin.
+                  </div>
+                </div>
+              </div>
+              <div class="concept-card">
+                <div class="concept-label">What timeit Is For</div>
+                <div class="concept-title">Micro-Benchmarks With timeit — Best of Five, Garbage Collection Off, and Why the Fastest Run Is the Number</div>
+                <div class="concept-desc">
+                  Once a profiler has named a slow function, the next question is often which of two ways to
+                  write one line is faster, and that is a job for the <code>timeit</code> module, not for a
+                  profiler. Python's profiler documentation says so: its profilers describe where a program's
+                  time goes and aren't designed for benchmarking, partly because a deterministic profiler adds
+                  overhead to Python code but not to functions written in C, which skews any comparison between
+                  the two. <code>timeit</code> runs a setup statement once, then the statement being measured
+                  many times in a loop, timed with <code>time.perf_counter()</code> by default. On the command
+                  line, <code>python -m timeit</code> picks the number of loops itself, trying 1, 2, 5, 10, 20, 50
+                  and so on until one batch takes at least 0.2 seconds, and then repeats the timing five times.
+                  <!-- fact: Python documentation, profiling — Python profilers, Python 3.15.3, last updated 2027-01-01: the profiler modules are designed to provide an execution profile for a given program, not for benchmarking purposes, and for benchmarking the timeit module provides reasonably accurate timing measurements; this matters particularly when comparing Python code against C code, because deterministic profilers introduce overhead for Python code but not for C-level functions, which can skew comparisons | source: docs.python.org, "profiling — Python profilers", fetched and read | checked: 2027-01 -->
+                  <!-- fact: Python documentation, timeit — Measure execution time of small code snippets, Python 3.15.3, last updated 2027-01-01: timeit() executes the setup statement once and then returns the time it takes to execute the main statement a number of times, defaulting to one million; the default timer is always time.perf_counter(); repeat defaults to 5, changed from 3 in version 3.7; on the command line, if -n is not given, a suitable number of loops is calculated by trying increasing numbers from the sequence 1, 2, 5, 10, 20, 50 until the total time is at least the target time, 0.2 seconds by default; -p measures process time using time.process_time() instead of time.perf_counter() | source: docs.python.org, "timeit — Measure execution time of small code snippets", fetched and read | checked: 2027-01 -->
+                  Two defaults shape every result. <code>timeit</code> turns garbage collection off during the
+                  timing, which makes separate timings comparable and can leave out a real cost: when the code
+                  allocates heavily, collection is part of its performance, and <code>gc.enable()</code> as the
+                  first setup statement puts it back. And the result is five timings, which the documentation
+                  advises against averaging. The lowest is a lower bound on how fast the machine can run the
+                  snippet, and the higher ones are usually other processes interfering, not Python varying, so
+                  the minimum is the number to report, with the whole list read for sense. The output line
+                  carries all of it: <code>5000000 loops, best of 5: 0.0877 usec per loop</code> is the loop
+                  count, the number of repetitions, and the fastest repetition divided by the loop count.
+                  <!-- fact: Python documentation, timeit — Measure execution time of small code snippets, Python 3.15.3, last updated 2027-01-01: by default timeit() temporarily turns off garbage collection during the timing, which makes independent timings more comparable, but garbage collection may be an important component of the performance of the function being measured, and it can be re-enabled as the first statement in the setup string with gc.enable(); it is tempting to calculate mean and standard deviation from the results, but this is not very useful: the lowest value gives a lower bound for how fast the machine can run the snippet, higher values are typically caused by other processes interfering with timing accuracy, so the min() of the result is probably the only number to be interested in, after which the entire vector should be read with common sense rather than statistics | source: docs.python.org, "timeit — Measure execution time of small code snippets", fetched and read | checked: 2027-01 -->
+                </div>
+                <div class="dw">
+                  <pre class="code-block">$ python -m timeit -s <span class="str">"text = 'sample string'; char = 'g'"</span> <span class="str">"char in text"</span>
+5000000 loops, best of 5: 0.0877 usec per loop
+$ python -m timeit -s <span class="str">"text = 'sample string'; char = 'g'"</span> <span class="str">"text.find(char)"</span>
+1000000 loops, best of 5: 0.342 usec per loop
+<span class="com"># the same comparison from code: five repetitions of a million runs, fastest reported</span>
+<span class="kw">import</span> timeit
+times = timeit.<span class="fn">repeat</span>(<span class="str">"text.find(char)"</span>, setup=<span class="str">"text = 'sample string'; char = 'g'"</span>)
+<span class="fn">print</span>(<span class="fn">min</span>(times))</pre>
+                  <!-- fact: Python documentation, timeit — Measure execution time of small code snippets, Python 3.15.3, last updated 2027-01-01: python -m timeit with the setup text = 'sample string'; char = 'g' prints 5000000 loops, best of 5: 0.0877 usec per loop for char in text and 1000000 loops, best of 5: 0.342 usec per loop for text.find(char); the three fields are the loop count, the repetition count, and the time the statement body took on average within the best repetition, the time the fastest repetition took divided by the loop count | source: docs.python.org, "timeit — Measure execution time of small code snippets", fetched and read | checked: 2027-01 -->
+                  <div class="dt">▸ THE SETTINGS, AND WHEN TO CHANGE THEM</div>
+                  <table class="ref-table">
+                    <thead><tr><th>Setting</th><th>Default</th><th>Change it when</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>-n</code>, <code>number</code></td><td>Chosen on the command line until a batch takes 0.2 seconds; a million from code</td><td>One run is slow enough that a million would take minutes</td></tr>
+                      <tr><td><code>-r</code>, <code>repeat</code></td><td>5</td><td>The timings disagree: run more and read them all</td></tr>
+                      <tr><td><code>-s</code>, <code>setup</code></td><td><code>pass</code></td><td>Building the input would otherwise be timed: put it here, where it runs once</td></tr>
+                      <tr><td><code>-p</code>, process time</td><td>Off: elapsed time from <code>time.perf_counter()</code></td><td>CPU time matters more than elapsed time: <code>-p</code> uses <code>time.process_time()</code></td></tr>
+                      <tr><td>Garbage collection</td><td>Off during the timing</td><td>The code allocates heavily: start the setup with <code>gc.enable()</code></td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Use timeit to choose between two ways of writing the same small thing, and report the fastest of its repetitions.</strong>
+                    It says which is faster, in isolation, on this machine. It doesn't say why a program is slow,
+                    and a line that wins by a microsecond inside a loop no profiler flagged saves nothing anyone
+                    will notice. The minimum is right for a micro-benchmark on a quiet machine and wrong for a
+                    service's response times, where the slow tail is the point, which
+                    <span class="xref">Percentiles &amp; Latency — Why p99 Beats the Mean, and How to Aggregate It Wrongly</span>
+                    covers; what collection costs a real program is
+                    <span class="xref">Garbage Collection — Generational Collectors, Pauses &amp; Tuning</span>.
+                  </div>
+                </div>
+              </div>
+              <div class="concept-card">
+                <div class="concept-label">What Deterministic Profiling Is</div>
+                <div class="concept-title">cProfile, Now profiling.tracing — Every Call Counted, and How to Read ncalls, tottime and cumtime</div>
+                <div class="concept-desc">
+                  A deterministic profiler, also called a tracing profiler, records every function call, return
+                  and exception as the program runs and times the intervals between them, so its call counts
+                  are exact. The interpreter itself raises an event at each call and return, which is what
+                  makes this practical without changing the code; the price is overhead on every call, moderate
+                  beside the cost of interpretation itself. Python's has long been <code>cProfile</code>, written
+                  in C. Python 3.15, released on October 9, 2026, moved it into a new <code>profiling</code>
+                  package as <code>profiling.tracing</code>. The documentation promises that the name
+                  <code>cProfile</code> will keep working in all future versions, and it deprecated the
+                  pure-Python <code>profile</code> module, which is due to be removed in Python 3.17.
+                  <!-- fact: Python documentation, profiling.tracing — Deterministic profiler, Python 3.15.3, last updated 2027-01-01: deterministic profiling captures every function call, function return and exception event and measures the precise time intervals between them, giving exact call counts rather than statistical approximations, at the cost of overhead from instrumenting every event; the interpreter already dispatches events for function calls and returns, so the profiler hooks into this mechanism without requiring code modification, and the overhead tends to be moderate relative to the inherent cost of interpretation | source: docs.python.org, "profiling.tracing — Deterministic profiler", fetched and read | checked: 2027-01 -->
+                  <!-- fact: Python documentation, What’s new in Python 3.15, Python 3.15.3, last updated 2027-01-01: Python 3.15 was released on 9 October 2026; PEP 799 added a profiling module containing profiling.tracing, deterministic function-call tracing relocated from cProfile, and profiling.sampling, a new statistical sampling profiler named Tachyon; the cProfile module remains as an alias for backwards compatibility, and the profile module is deprecated and will be removed in Python 3.17; the profiling.tracing page adds that the cProfile name will continue to work in all future Python versions | source: docs.python.org, "What’s new in Python 3.15" and "profiling.tracing — Deterministic profiler", fetched and read | checked: 2027-01 -->
+                  Run a script under it with <code>python -m cProfile -s cumulative script.py</code>, or on 3.15
+                  with <code>python -m profiling.tracing</code>, the same profiler under its new name;
+                  <code>-o</code> saves the results to a file for the <code>pstats</code> module instead of
+                  printing them. Each row is a function. <code>ncalls</code> is the number of calls, written as
+                  two numbers such as <code>3/1</code> when the function recursed: all calls, then the primitive
+                  calls, the ones recursion didn't cause. <code>tottime</code> is the time spent in the
+                  function's own code, not counting the functions it called, and the <code>percall</code> beside
+                  it is <code>tottime</code> divided by <code>ncalls</code>. <code>cumtime</code> is the time
+                  from entering the function to leaving it, everything it called included, and its
+                  <code>percall</code> divides that by the primitive calls. The last column names the function
+                  by file, line number and name.
+                  <!-- fact: Python documentation, profiling.tracing — Deterministic profiler, Python 3.15.3, last updated 2027-01-01: python -m profiling.tracing accepts -o output_file to write the results to a file readable by the pstats module instead of standard output, -s sort_order taking any pstats sort key such as cumulative, time, calls or name, applied only when -o is not given, and -m to profile a module; the -m option was added for cProfile in version 3.7 | source: docs.python.org, "profiling.tracing — Deterministic profiler", fetched and read | checked: 2027-01 -->
+                  <!-- fact: Python documentation, The Python Profilers, Python 3.14.11, last updated 2027-01-01: ncalls is the number of calls; tottime is the total time spent in the given function, excluding time made in calls to sub-functions; the first percall is the quotient of tottime divided by ncalls; cumtime is the cumulative time spent in this and all subfunctions, from invocation till exit, accurate even for recursive functions; the second percall is the quotient of cumtime divided by primitive calls; filename:lineno(function) provides the respective data of each function; two numbers in the first column, for example 3/1, mean the function recursed, the second being the number of primitive calls and the first the total number of calls | source: docs.python.org, "The Python Profilers" for Python 3.14, fetched and read | checked: 2027-01 -->
+                  Sorted by cumulative time, the top of the list is the path the time flows through; sorted by
+                  internal time, with <code>-s tottime</code>, it is the functions doing the work themselves. In
+                  the run below both point at the same place. <code>main</code> reaches <code>fetch</code> 200
+                  times, <code>fetch</code> spends almost all of its 2.027 seconds inside
+                  <code>time.sleep</code>, the stand-in for the database, which shows 2.020 seconds of its own,
+                  and <code>parse</code>, the code that actually computes, takes 0.012.
+                  <!-- fact: Python documentation, profiling.tracing — Deterministic profiler, Python 3.15.3, last updated 2027-01-01: call count statistics can identify bugs, surprising counts, and inline expansion opportunities, high call counts; internal time statistics reveal hot loops that warrant optimization; cumulative time statistics help identify algorithmic inefficiencies | source: docs.python.org, "profiling.tracing — Deterministic profiler", fetched and read | checked: 2027-01 -->
+                  Tracing has costs worth knowing. Recording each event adds a little latency to every call, so
+                  a function called very often looks slower than it is. PEP <span class="acro-exp">(Python Enhancement Proposal)</span> 799, which created the package,
+                  notes that tracing can turn off some of the interpreter's optimizations and that
+                  <code>cProfile</code> observes only the main thread. The program has to finish normally, since
+                  one that ends through <code>sys.exit()</code> mid-profile leaves no results. And a saved
+                  profile file belongs to the Python version that wrote it.
+                  <!-- fact: Python documentation, profiling.tracing — Deterministic profiler, Python 3.15.3, last updated 2027-01-01: there is latency between when an event occurs and when the profiler captures the timestamp, and functions called frequently accumulate this latency, which can make them appear slower than they actually are; profiling requires that the profiled code returns normally, and if the interpreter terminates, for example via sys.exit(), during profiling, no results will be available; the pstats page adds that the profile data format is specific to the Python version that created it, with no compatibility guarantee between Python versions or between different profilers | source: docs.python.org, "profiling.tracing — Deterministic profiler" and "pstats — Statistics for profilers", fetched and read | checked: 2027-01 -->
+                  <!-- fact: PEP 799, A dedicated profiling package for organizing Python profiling tools, by Pablo Galindo Salgado and László Kiss Kollár, created 21 July 2025, status Final, resolved 21 August 2025, for Python 3.15: profile and cProfile are both tracing profilers that instrument every function call and return, which introduces significant runtime overhead and can disable certain interpreter optimizations, such as those introduced by PEP 659; cProfile only observes the main thread, making it less useful in modern concurrent Python programs | source: peps.python.org, "PEP 799", fetched and read | checked: 2027-01 -->
+                </div>
+                <div class="dw">
+                  <pre class="code-block">$ python -m cProfile -s cumulative report.py
+         47847 function calls (47526 primitive calls) in 2.043 seconds
+
+   Ordered by: cumulative time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    2.039    2.039 report.py:15(main)
+      200    0.002    0.000    2.027    0.010 report.py:5(fetch)
+      200    2.020    0.010    2.020    0.010 {built-in method time.sleep}
+      200    0.000    0.000    0.012    0.000 report.py:10(parse)
+<span class="com"># trimmed to four rows; Python 3.13, and fetch() sleeps 10 ms where a database query would go</span>
+
+<span class="com"># the same data, saved with -o out.prof and read back</span>
+<span class="kw">import</span> pstats
+<span class="kw">from</span> pstats <span class="kw">import</span> SortKey
+p = pstats.<span class="fn">Stats</span>(<span class="str">"out.prof"</span>)
+p.<span class="fn">strip_dirs</span>().<span class="fn">sort_stats</span>(SortKey.CUMULATIVE).<span class="fn">print_stats</span>(<span class="num">10</span>)
+p.<span class="fn">print_callers</span>(<span class="str">"sleep"</span>)                <span class="com"># which functions called it</span></pre>
+                  <div class="dt">▸ THE COLUMNS, AND WHAT EACH ONE FINDS</div>
+                  <table class="ref-table">
+                    <thead><tr><th>Column</th><th>Means</th><th>Look here for</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>ncalls</code></td><td>Calls; <code>3/1</code> means three in all, one not caused by recursion</td><td>Surprising counts, such as a lookup run once per row where once per file was meant</td></tr>
+                      <tr><td><code>tottime</code></td><td>Time in the function's own code, callees excluded</td><td>Hot loops: the functions doing the work</td></tr>
+                      <tr><td>First <code>percall</code></td><td><code>tottime</code> ÷ <code>ncalls</code></td><td>Whether a function is slow each time or only called often</td></tr>
+                      <tr><td><code>cumtime</code></td><td>Time from entry to exit, callees included</td><td>The call path the time flows through, and the algorithm behind it</td></tr>
+                      <tr><td>Second <code>percall</code></td><td><code>cumtime</code> ÷ primitive calls</td><td>The full cost of one call to an expensive entry point</td></tr>
+                      <tr><td><code>filename:lineno(function)</code></td><td>Where the function is defined; functions written in C show as <code>{built-in method …}</code></td><td>Which code is yours to change, and which belongs to a library</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Sort by cumulative time to find the path, then by tottime to find the function doing the work, and trust the counts more than the times.</strong>
+                    The counts are exact and often the whole story, as when a function that should run once per
+                    file runs once per row, the kind of growth
+                    <span class="xref">Big-O in Practice — What the Notation Hides</span> describes. The times
+                    carry the profiler's own overhead, heaviest on small functions called often, so confirm a
+                    fix with <code>timeit</code> or a wall-clock measurement before keeping it.
+                  </div>
+                </div>
+              </div>
+              <div class="concept-card">
+                <div class="concept-label">What Sampling Profiling Is</div>
+                <div class="concept-title">Sampling Profilers — py-spy, Tachyon and perf Read the Stack From Outside, So They Can Watch Production</div>
+                <div class="concept-desc">
+                  A sampling profiler, also called a statistical profiler, doesn't record calls. It reads the
+                  program's call stack at intervals and counts what it finds: a function that takes a lot of
+                  time turns up in a lot of samples, and its share of the samples estimates its share of the
+                  time. The estimate sharpens with the count, and Python's documentation gives the numbers: with
+                  100,000 samples, a function showing 5% has a margin of error of about half a percentage point
+                  either way, and with 1,000 samples the same reading could mean anything from 3% to 7%. Runs
+                  differ slightly from one to the next, very short functions can fall between samples, and
+                  there are no exact call counts, so sampling suits poorly a script that finishes in under a
+                  second.
+                  <!-- fact: Python documentation, profiling.sampling — Statistical profiler, Python 3.15.3, last updated 2027-01-01: statistical profiling periodically captures snapshots of the call stack, on the principle that functions that consume significant CPU time appear frequently in the samples; times are estimates derived from sample counts multiplied by the sampling interval; with 100,000 samples a function showing 5% has a margin of error of roughly plus or minus 0.5%, while with only 1,000 samples the same 5% could represent anywhere from 3% to 7%; results vary slightly between runs; very short-lived functions may be missed if they happen to complete between samples; for scripts that complete in under one second the profiler may not collect enough samples, and sampling cannot provide exact call counts | source: docs.python.org, "profiling.sampling — Statistical profiler", fetched and read | checked: 2027-01 -->
+                  Its advantage is where it sits. Tachyon, the sampler Python 3.15 added as
+                  <code>profiling.sampling</code>, reads the stack out of the target process's memory without
+                  pausing it or running any code inside it, so its overhead is close to nothing and it can
+                  attach to a running server by process ID, collect and detach. py-spy, an independent sampler
+                  written in Rust that Tachyon credits as earlier work, works the same way on CPython 2.3 to 2.7
+                  and 3.3 to 3.15, which covers the interpreters still in production; its version 0.4.4 came out
+                  on November 19, 2026. Both also take a single snapshot, printed like a traceback, which answers
+                  what a hung process is doing right now.
+                  <!-- fact: Python documentation, profiling.sampling — Statistical profiler, Python 3.15.3, last updated 2027-01-01: the profiling.sampling module, named Tachyon, follows earlier work on external sampling profilers such as Austin, py-spy, Pyflame and rbspy; because sampling occurs externally to the target process, overhead is virtually zero, the target process is never stopped or paused during sampling, and the profiler reads the call stack directly from the process memory; attach connects to an already-running process by process ID without modification or restart; dump prints a single snapshot of a running process stack, similar to a traceback, useful for hung or unresponsive processes; by default the profiler samples only the main thread, and the all-threads option, -a, samples every thread | source: docs.python.org, "profiling.sampling — Statistical profiler", fetched and read | checked: 2027-01 -->
+                  <!-- fact: PyPI, py-spy 0.4.4, released 19 November 2026: py-spy is a sampling profiler for Python programs that works without restarting the program or modifying the code; it is written in Rust and does not run in the same process as the profiled program, so it is safe to use against production code; it works on Linux, OSX, Windows and FreeBSD and supports CPython versions 2.3 to 2.7 and 3.3 to 3.15; it reads the interpreter state to get all the Python threads running in the interpreter and iterates over each frame in each thread to get the call stack; py-spy record generates a flame graph, py-spy top shows a live view of the functions taking the most time, and py-spy dump displays the current call stack for each Python thread | source: pypi.org, "py-spy", fetched and read | checked: 2027-01 -->
+                  What counts as a sample decides what the profile shows. Tachyon's default wall-clock mode
+                  keeps every sample, so time spent waiting on a network, a disk or a lock shows up against the
+                  function that waits, and its CPU mode keeps only the samples taken when the thread was
+                  running. A function high in the first and missing from the second is waiting, and faster code
+                  won't help it. py-spy leaves idle threads out by default, so a program that mostly waits can
+                  look nearly empty until <code>--idle</code> puts them back. Reading another process's memory
+                  takes permission. On Linux that means root, the <code>CAP_SYS_PTRACE</code> capability or a
+                  Yama <code>ptrace_scope</code> of 0, since the default of 1 allows it only for a parent
+                  process; on macOS, root; on Windows, administrator rights or <code>SeDebugPrivilege</code>;
+                  and under Docker or Kubernetes, the <code>SYS_PTRACE</code> capability, which Kubernetes drops by default.
+                  <!-- fact: Python documentation, profiling.sampling — Statistical profiler, Python 3.15.3, last updated 2027-01-01: wall-clock mode, the default, records samples whether the thread is executing Python code, waiting for I/O, blocked on a lock or sleeping, attributing waits to the calling function; CPU mode records samples only when the thread is executing on a CPU core; a function high in wall-clock mode but low or absent in CPU mode is I/O-bound or waiting for network, disk, locks or sleep, and CPU optimization won't help it | source: docs.python.org, "profiling.sampling — Statistical profiler", fetched and read | checked: 2027-01 -->
+                  <!-- fact: Python documentation, profiling.sampling — Statistical profiler, Python 3.15.3, last updated 2027-01-01: reading the target process memory requires elevated permissions on most systems; on Linux, running as root, the CAP_SYS_PTRACE capability, or a Yama ptrace_scope of 0, the default of 1 restricting ptrace to parent processes only; on macOS, root or the debugger entitlement; on Windows, administrative privileges or SeDebugPrivilege; the profiler and the target must run the same Python minor version | source: docs.python.org, "profiling.sampling — Statistical profiler", fetched and read | checked: 2027-01 -->
+                  <!-- fact: PyPI, py-spy 0.4.4: py-spy attempts to include stack traces only from threads that are actively running code and to exclude threads that are sleeping or otherwise idle, which the idle flag disables; on Linux the default configuration requires root to attach to a process that isn't a child, so py-spy record with a PID usually needs sudo, a restriction the ptrace_scope sysctl can remove, and OSX always requires root; in Docker py-spy needs the SYS_PTRACE capability, and Kubernetes drops that capability by default | source: pypi.org, "py-spy", fetched and read | checked: 2027-01 -->
+                  The Linux <code>perf</code> profiler samples the whole system, C code included, but on its own
+                  it sees only native function names, so a Python program shows up as the interpreter's
+                  internals. Since Python 3.12, running with <code>-X perf</code> or
+                  <code>PYTHONPERFSUPPORT=1</code> makes the interpreter write perf map files that let
+                  <code>perf</code> name each Python function; an interpreter built without frame pointers needs
+                  <code>-X perf_jit</code> instead, and a <code>perf</code> newer than version 6.8.
+                  <span class="xref">Performance Debugging — When You Need to Go Deeper</span> has the rest of
+                  the system-level tools.
+                  <!-- fact: Python documentation, Python support for the perf map compatible profilers, Python 3.15.3, last updated 2027-01-01: perf and similar profilers only get information about native symbols, so Python function names don't appear in their output; since Python 3.12 the interpreter can run in a mode that makes Python functions appear, using perf map files, enabled by the PYTHONPERFSUPPORT environment variable, the -X perf option or sys.activate_stack_trampoline(); the example is perf record -F 9999 -g -o perf.data python -X perf my_script.py, then perf report -g -i perf.data; an interpreter compiled without frame pointers can use -X perf_jit, which works only with perf versions higher than 6.8, the fix also backported to 6.7.2 | source: docs.python.org, "Python support for the perf map compatible profilers", fetched and read | checked: 2027-01 -->
+                </div>
+                <div class="dw">
+                  <pre class="code-block"><span class="com"># any CPython from 3.3 to 3.15: sample a running process into a flame graph, or print its stacks once</span>
+sudo py-spy record -o profile.svg --pid 12345
+sudo py-spy dump --pid 12345
+<span class="com"># Python 3.15's sampler: run a script, attach for 30 seconds, or take one snapshot</span>
+python -m profiling.sampling run --flamegraph -o profile.html app.py
+python -m profiling.sampling attach --flamegraph -d 30 -o profile.html 12345
+python -m profiling.sampling dump 12345
+<span class="com"># CPU mode beside the default wall-clock mode: high in wall-clock, missing here, means waiting</span>
+python -m profiling.sampling run --mode=cpu app.py
+<span class="com"># Linux perf, naming Python functions on 3.12 or later</span>
+perf record -F 9999 -g -o perf.data python -X perf app.py
+perf report -g -i perf.data</pre>
+                  <div class="dt">▸ TRACING AND SAMPLING, SIDE BY SIDE</div>
+                  <table class="ref-table">
+                    <thead><tr><th>Question</th><th>Tracing: cProfile, profiling.tracing</th><th>Sampling: py-spy, profiling.sampling</th></tr></thead>
+                    <tbody>
+                      <tr><td>How it measures</td><td>Records every call and return</td><td>Reads the stack at intervals</td></tr>
+                      <tr><td>Overhead</td><td>Moderate, heaviest on small functions called often</td><td>Virtually none</td></tr>
+                      <tr><td>Call counts</td><td>Exact</td><td>Estimated from samples</td></tr>
+                      <tr><td>Very fast functions</td><td>Every call recorded</td><td>Can fall between samples</td></tr>
+                      <tr><td>A running process</td><td>Can't attach</td><td>Attaches by process ID, given permission to read its memory</td></tr>
+                      <tr><td>Threads</td><td>The main thread, as PEP 799 notes</td><td>All of them, with Tachyon's <code>-a</code> or by py-spy's default</td></tr>
+                      <tr><td>Time spent waiting</td><td>Counted, as wall-clock time</td><td>Counted in Tachyon's wall-clock mode; left out in its CPU mode and by py-spy's default</td></tr>
+                      <tr><td>Best for</td><td>Exact counts and whole call graphs, in development</td><td>Where the time goes, in development or production</td></tr>
+                    </tbody>
+                  </table>
+                  <!-- fact: Python documentation, profiling — Python profilers, Python 3.15.3, last updated 2027-01-01: for most performance analysis, use the statistical profiler, profiling.sampling, which has minimal overhead and works for both development and production; use the deterministic profiler, profiling.tracing, when you need exact call counts and cannot afford to miss any function calls; the comparison table gives the sampler virtually no overhead, statistical estimates, wall-clock, CPU and GIL modes and attaching to a PID, and the tracer moderate overhead, exact call counts, wall-clock mode only and no attaching | source: docs.python.org, "profiling — Python profilers", fetched and read | checked: 2027-01 -->
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Reach for a sampler first, and for the tracer when you need exact counts.</strong>
+                    Python's own documentation recommends the statistical profiler for most performance work
+                    and the deterministic one when no call can be missed. A sampler can be pointed at the
+                    process that is slow now, in production, with nothing restarted; on an interpreter older
+                    than 3.15, that sampler is py-spy.
+                  </div>
+                </div>
+              </div>
+              <div class="concept-card">
+                <div class="concept-label">What a Flame Graph Shows</div>
+                <div class="concept-title">Reading a Flame Graph — Width Is Time, Height Is the Call Stack, and Left to Right Means Nothing</div>
+                <div class="concept-desc">
+                  Thousands of sampled stacks are hard to read as a table, and a flame graph draws them. Brendan
+                  Gregg invented it when working on a MySQL performance problem, when the profilers of the day
+                  produced walls of text, and released it in December 2011. Each rectangle is a stack frame, one
+                  function in one call path. The vertical axis is stack depth, counting up from zero at the
+                  bottom, so every frame rests on the function that called it. The horizontal axis is the
+                  population of sampled stacks sorted alphabetically, not the passage of time: identical stacks
+                  merge into one box, and the wider a frame, the more often it was on the stack. The top edge is
+                  what was running when the samples were taken, and everything beneath is its ancestry. The
+                  original's colors are random, there only to tell neighbors apart.
+                  <!-- fact: Brendan Gregg, Flame Graphs, page last updated 14 August 2026: the x-axis shows the stack profile population, sorted alphabetically, not the passage of time, and the y-axis shows stack depth, counting from zero at the bottom; each rectangle represents a stack frame, and the wider a frame is, the more often it was present in the stacks; the top edge shows what is on-CPU and beneath it is its ancestry; original flame graphs use random colors to help visually differentiate adjacent frames; variations include an inverted icicle graph, hues for code type and a color spectrum for another dimension | source: brendangregg.com, "Flame Graphs", fetched and read | checked: 2027-01 -->
+                  <!-- fact: Brendan Gregg, Flame Graphs, page last updated 14 August 2026: Gregg invented flame graphs when working on a MySQL performance issue and needed to understand CPU usage quickly and in depth, because the regular profilers and tracers had produced walls of text; flame graphs were released in December 2011 | source: brendangregg.com, "Flame Graphs", fetched and read | checked: 2027-01 -->
+                  So a flame graph is read by width, from the top. A wide plateau along the top edge is a
+                  function that spent its time in its own code. A wide frame whose children together are nearly
+                  as wide spent its time in what it called, and the part of its width no child covers is its own
+                  time, <code>tottime</code> drawn to scale. A tall, narrow tower is a deep call path that cost
+                  little. In the three stacks in the code block, <code>parse_json</code> is on the stack in 198
+                  samples and at the top in 156, so its frame is 198 wide, 156 of that its own, with
+                  <code>decode_utf8</code>'s 42 resting on it. Interactive versions zoom into a frame when it's
+                  clicked, and a search highlights every frame matching a name and reports the percentage of all
+                  stacks that contain it, which is how much time went through a function called from many places.
+                  <!-- fact: Brendan Gregg, Flame Graphs, page last updated 14 August 2026: as a dynamic visualization, mouse hover shows frame details, a click zooms horizontally to reveal elided function names, and search highlights a term and shows the cumulative percentage of stacks including it | source: brendangregg.com, "Flame Graphs", fetched and read | checked: 2027-01 -->
+                  Two look-alikes differ in the one way that matters. An icicle graph is a flame graph upside
+                  down, root at the top. A flame chart, which began in Chrome's developer tools, puts time on the
+                  horizontal axis, so it shows what happened in order and repeats a function each time it runs
+                  instead of merging its stacks. Some tools also sort the widest frames to the left instead of
+                  alphabetically. Python's samplers draw flame graphs directly: Tachyon's
+                  <code>--flamegraph</code> writes a self-contained HTML <span class="acro-exp">(HyperText Markup Language)</span> file, its <code>--collapsed</code>
+                  output is one line per stack for Gregg's <code>flamegraph.pl</code>, and
+                  <code>py-spy record</code> writes an SVG <span class="acro-exp">(Scalable Vector Graphics)</span>.
+                  <!-- fact: Brendan Gregg, Flame Graphs, page last updated 14 August 2026: icicle charts are flame graphs upside down; flame charts, first added by Google Chrome's WebKit Web Inspector and inspired by flame graphs, put the passage of time on the x-axis instead of the alphabet, so time-based patterns can be studied; SpeedScope offers a left heavy view, flame graphs sorted so the largest frames move left, and Google Cloud Profiler uses a largest-frame-left sort by default | source: brendangregg.com, "Flame Graphs", fetched and read | checked: 2027-01 -->
+                  <!-- fact: Python documentation, profiling.sampling — Statistical profiler, Python 3.15.3, last updated 2027-01-01: the flame graph format writes a self-contained HTML file showing call stacks as nested rectangles with width proportional to time spent; the collapsed stacks format writes one line per unique call stack, semicolon-separated function names from bottom to top followed by a space and the sample count, for example main;process_data;parse_json;decode_utf8 42, main;process_data;parse_json 156 and main;handle_request;send_response 89, designed for external flame graph tools, particularly Brendan Gregg’s flamegraph.pl | source: docs.python.org, "profiling.sampling — Statistical profiler", fetched and read | checked: 2027-01 -->
+                </div>
+                <div class="dw">
+                  <pre class="code-block"><span class="com"># collapsed stacks: the path from the bottom frame up, then how many samples caught that exact stack</span>
+main;process_data;parse_json;decode_utf8 42
+main;process_data;parse_json 156
+main;handle_request;send_response 89
+<span class="com"># drawn:  python -m profiling.sampling run --collapsed app.py &gt; stacks.txt</span>
+<span class="com">#         flamegraph.pl stacks.txt &gt; profile.svg</span></pre>
+                  <div class="dt">▸ READING EACH PART OF A FLAME GRAPH</div>
+                  <table class="ref-table">
+                    <thead><tr><th>Part</th><th>Means</th><th>Read it as</th></tr></thead>
+                    <tbody>
+                      <tr><td>Width</td><td>The share of samples in which the function was on the stack</td><td>Its cumulative time, drawn to scale</td></tr>
+                      <tr><td>Height</td><td>Stack depth, each frame resting on the function that called it</td><td>The call path, not the cost: a tall, narrow tower is cheap</td></tr>
+                      <tr><td>Left to right</td><td>Alphabetical order, so identical stacks merge</td><td>Nothing; time order is a flame chart's axis</td></tr>
+                      <tr><td>Top edge</td><td>What was running when the samples were taken</td><td>Where the work happened</td></tr>
+                      <tr><td>Width no child covers</td><td>The samples in which the function itself was at the top</td><td>Its own time, <code>tottime</code> to scale</td></tr>
+                      <tr><td>Color</td><td>Random in the original, to tell neighbors apart</td><td>Nothing, unless the tool's legend gives it a meaning</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Read a flame graph from the top edge down: find the widest plateaus, then follow each down to the first frame in code you own.</strong>
+                    That frame is where a change can go, and its width is the most the change can save. The
+                    library frames above it say what it was computing or waiting on.
+                  </div>
+                </div>
+              </div>
+              <div class="concept-card">
+                <div class="concept-label">What tracemalloc Shows</div>
+                <div class="concept-title">Memory With tracemalloc — Snapshots, the Line That Allocated, and Finding a Leak by Difference</div>
+                <div class="concept-desc">
+                  Time is one profile and memory is another, and Python ships a tracer for the second.
+                  <code>tracemalloc</code> installs hooks on Python's memory allocators and records, for each
+                  block still allocated, the traceback of the code that allocated it. From that it reports
+                  totals by file and line, with the count and average size of the blocks, and the difference
+                  between two snapshots, which is how a leak is found. It sees only what was allocated after
+                  tracing began, so it should start early: <code>PYTHONTRACEMALLOC=1</code> in the environment or
+                  <code>python -X tracemalloc</code> from the first line, or <code>tracemalloc.start()</code> at
+                  the point of interest.
+                  <!-- fact: Python documentation, tracemalloc — Trace memory allocations, Python 3.15.3, last updated 2027-01-01: tracemalloc is a debug tool to trace memory blocks allocated by Python, giving the traceback where an object was allocated, statistics per filename and line number of total size, number and average size of blocks, and differences between two snapshots to detect memory leaks; to trace most blocks it should be started as early as possible with PYTHONTRACEMALLOC set to 1 or the -X tracemalloc option, and tracemalloc.start() starts tracing by installing hooks on Python memory allocators; a snapshot does not include memory blocks allocated before tracing started | source: docs.python.org, "tracemalloc — Trace memory allocations", fetched and read | checked: 2027-01 -->
+                  By default each trace keeps only the most recent frame, the line that allocated, and that line
+                  is often inside a library. <code>-X tracemalloc=25</code>, or <code>start(25)</code>, keeps 25
+                  frames and shows the caller that matters, at a cost in memory and CPU time;
+                  <code>get_tracemalloc_memory()</code> reports the memory part. <code>get_traced_memory()</code> returns the
+                  current total and the peak, and <code>reset_peak()</code> sets the peak back to the current
+                  total, so one section's high-water mark can be read on its own. In the documentation's example,
+                  summing a temporary list of 100,000 numbers leaves 664 bytes behind and peaks at 3,592,984,
+                  and the documentation's advice is to drop the list: <code>sum(range(...))</code> needs none.
+                  <!-- fact: Python documentation, tracemalloc — Trace memory allocations, Python 3.15.3, last updated 2027-01-01: by default a trace stores only the most recent frame; PYTHONTRACEMALLOC set to 25 or -X tracemalloc=25 stores 25 frames; storing more frames increases the memory and CPU overhead of the module, and get_tracemalloc_memory() measures how much memory the module uses; get_traced_memory() returns the current and peak size of traced blocks, and reset_peak() sets the peak size to the current size; in the example, sum(list(range(100000))) leaves 664 bytes traced with a peak of 3,592,984, and the page suggests removing the unnecessary list and writing sum(range(...)) | source: docs.python.org, "tracemalloc — Trace memory allocations", fetched and read | checked: 2027-01 -->
+                  Find a leak by difference, not by size. Take a snapshot, run the suspect operation many times,
+                  take a second, and compare: <code>compare_to()</code> lists the lines whose memory grew or
+                  shrank, sorted by the size of the difference, largest first. A line that grows with every repetition is
+                  holding on to something, often a cache, a module-level list or a registry of callbacks that
+                  is added to and never emptied; a single jump that doesn't repeat is more often a cache warming
+                  up. <code>tracemalloc</code> traces what Python allocates, and a C extension's own allocations
+                  appear only if the extension reports them under a domain of its own, so when the process keeps
+                  growing and <code>tracemalloc</code>'s totals don't, the growth is in native code. A process the
+                  kernel ends for using too much memory leaves no message of its own, the case
+                  <span class="xref">Performance Debugging — When You Need to Go Deeper</span> covers.
+                  <!-- fact: Python documentation, tracemalloc — Trace memory allocations, Python 3.15.3, last updated 2027-01-01: to compute differences, take a snapshot, call the function leaking memory, take a second snapshot and call compare_to() with the first snapshot and lineno to display the top differences, the result sorted from the biggest to the smallest by the absolute value of size_diff, then size, the absolute value of count_diff, count and traceback; tracemalloc uses domain 0 to trace memory allocations made by Python, and C extensions can use other domains to trace other resources | source: docs.python.org, "tracemalloc — Trace memory allocations", fetched and read | checked: 2027-01 -->
+                </div>
+                <div class="dw">
+                  <pre class="code-block"><span class="kw">import</span> tracemalloc
+
+tracemalloc.<span class="fn">start</span>(<span class="num">25</span>)                     <span class="com"># keep 25 frames per allocation, not just the last</span>
+before = tracemalloc.<span class="fn">take_snapshot</span>()
+<span class="kw">for</span> _ <span class="kw">in</span> <span class="fn">range</span>(<span class="num">100</span>):
+    <span class="fn">handle_request</span>(sample)                <span class="com"># the operation suspected of leaking</span>
+after = tracemalloc.<span class="fn">take_snapshot</span>()
+<span class="kw">for</span> stat <span class="kw">in</span> after.<span class="fn">compare_to</span>(before, <span class="str">"lineno"</span>)[:<span class="num">10</span>]:
+    <span class="fn">print</span>(stat)                            <span class="com"># the ten biggest differences, line by line</span>
+current, peak = tracemalloc.<span class="fn">get_traced_memory</span>()</pre>
+                  <div class="dt">▸ WHICH CALL ANSWERS WHICH MEMORY QUESTION</div>
+                  <table class="ref-table">
+                    <thead><tr><th>Question</th><th>Call</th><th>Note</th></tr></thead>
+                    <tbody>
+                      <tr><td>Which lines hold the most memory now?</td><td><code>take_snapshot().statistics("lineno")</code></td><td>Totals, counts and average block size per line</td></tr>
+                      <tr><td>What grew between two points?</td><td><code>compare_to(before, "lineno")</code></td><td>Repeat the operation between the snapshots, so a leak stands out from one-time costs</td></tr>
+                      <tr><td>How high did it go?</td><td><code>get_traced_memory()</code>, then <code>reset_peak()</code></td><td>The peak since tracing began, or since the last reset</td></tr>
+                      <tr><td>Who called the line that allocated?</td><td><code>start(25)</code> or <code>-X tracemalloc=25</code></td><td>One frame is the default; more frames cost memory and CPU time</td></tr>
+                      <tr><td>What is tracing itself costing?</td><td><code>get_tracemalloc_memory()</code></td><td>The memory the module uses to store its traces</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="concept-desc verdict">
+                    <strong class="c-amber">Find a leak by difference, not by size: snapshot, repeat the suspect operation many times, snapshot again, and read the lines that grew.</strong>
+                    The largest allocation in a healthy program is usually something loaded once on purpose. A
+                    leak is the line whose total climbs with every repetition, and the 25-frame traceback names
+                    the code that keeps the reference alive.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div class="topic" data-reviewed="2026-08">
             <div class="topic-header">
               <span class="topic-icon">📦</span>
