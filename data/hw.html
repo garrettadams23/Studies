@@ -847,6 +847,382 @@ target = total ÷ 0.6   ≈ 760 W   <span class="com"># run near 50–60% for be
   </div>
 </div>
 
+<!-- ── TOPIC: SSD INTERNALS ─────────────────────────────────────── -->
+<div class="topic" data-reviewed="2027-01">
+  <div class="topic-header">
+    <span class="topic-icon">💾</span>
+    <span class="topic-name">SSD <span class="acro-exp">(Solid State Drive)</span> Internals — NAND Flash, Wear Leveling, TRIM &amp; Endurance</span>
+    <span class="topic-badge">PC Hardware • Storage</span>
+    <span class="topic-chev">▶</span>
+  </div>
+  <div class="topic-body">
+    <div class="concept-card">
+      <div class="concept-label">What Is NAND Flash</div>
+      <div class="concept-title">Electrons in a Cell, Read Against a Voltage — and Why Each Extra Bit Costs Speed and Life</div>
+      <div class="concept-desc">
+        A flash memory cell stores its data as electrons held in a charge storage film, and it is read by
+        asking whether current flows through it. The more electrons the film holds, the harder it is for
+        current to flow, so every cell has a threshold voltage: the lowest applied voltage at which current
+        flows. To read, the chip applies a voltage between the thresholds of the two kinds of cell. Where
+        the film holds few electrons the threshold is low, current flows, and the cell
+        reads as 1; where it holds many the threshold is high, no current flows, and the cell reads as 0.
+        Writing adds electrons and raises the threshold. Flash keeps its data with the power off and comes in
+        two types, NAND and NOR, and mass storage mostly uses NAND: SSDs, eMMC <span class="acro-exp">(Embedded MultiMediaCard)</span>, SD cards and USB <span class="acro-exp">(Universal Serial Bus)</span> sticks all
+        have NAND arrays inside. The name comes from how the cells are wired, which
+        <span class="xref">Boolean Algebra — Truth Tables, De Morgan &amp; Firewall Logic</span>
+        explains.
+        <!-- fact: KIOXIA, What is Multi-level Cell Technology Realizing Larger Capacity Flash Memory?, page copyright 2022: in flash memory, 1 or 0 is stored depending on whether current flows in the memory cell; the lower limit of control gate voltage at which current flows is the threshold voltage; fewer electrons in the charge storage film mean a lower threshold; the readout voltage is set between the two threshold distributions, data 1 cells conduct and data 0 cells do not; repeated writes add electrons and raise the threshold | source: KIOXIA, "What is Multi-level Cell Technology Realizing Larger Capacity Flash Memory?", fetched and read | checked: 2027-01 -->
+        <!-- fact: KIOXIA, Technical Glossary: flash memory is non-volatile, its data remains with the power off and can be written and erased repeatedly, and there are two types, NAND and NOR; UBIFS documentation, written 3 May 2009: mass storage systems mostly use NAND flash, and modern FTL devices also have NAND flash arrays inside; MTD FAQ: SSD, MMC, eMMC, SD, USB flash drives and similar are FTL devices | source: KIOXIA, "Technical Glossary"; linux-mtd.infradead.org, "UBIFS" and "MTD FAQ", fetched and read | checked: 2027-01 -->
+        A cell that holds one bit needs its thresholds kept in two groups, and if the charge can be divided
+        more finely, one cell holds more. Four groups a read can tell apart store two bits, as the patterns
+        11, 10, 01 and 00; eight store three bits and sixteen store four, so N bits need 2 to the power N
+        groups. The names count the bits: a single-level cell (SLC) stores one, a multi-level cell (MLC)
+        two, a triple-level cell (TLC) three and a quad-level cell (QLC) four. Each extra bit buys capacity
+        from the same silicon, at a lower cost per bit, and pays for it in the gaps between groups, which grow
+        narrower as the groups multiply. The chip has to write slowly to place the charge that precisely and
+        read slowly to tell the groups apart, and the cell's lifespan is shorter. KIOXIA, whose predecessor
+        Toshiba launched the first MLC NAND product, a 1 gigabit chip, in 2001, puts the trade in one line:
+        more bits suit products where capacity and cost come first, fewer bits those where performance and
+        longevity do.
+        <!-- fact: KIOXIA, What is Multi-level Cell Technology Realizing Larger Capacity Flash Memory?, page copyright 2022: four threshold distributions store the patterns 11, 10, 01 and 00, eight store three bits, sixteen store four, and N bits need 2 to the power N distributions; SLC stores 1 bit per cell, MLC 2, TLC 3, QLC 4; a larger N raises capacity and lowers cost per amount of data but needs finer distributions, so writing must be done slowly, the narrower intervals make readout slower, and the lifespan is shorter; larger N suits applications where capacity and cost are a priority, smaller N where performance and longevity are; one MLC chip realizes the capacity of two SLC chips, TLC three, QLC four; KIOXIA launched the first MLC NAND flash memory product, 1 Gbit, in 2001, and presented a 16 Gbit QLC NAND at a conference in 2007 | source: KIOXIA, "What is Multi-level Cell Technology Realizing Larger Capacity Flash Memory?", fetched and read | checked: 2027-01 -->
+        Consumer drives borrow the fast end of the trade. Many use part of their flash as SLC, either a fixed
+        area or a dynamic one, as a cache that absorbs bursts of writes. A burst that fits in the cache is
+        fast and light on endurance, which flatters a specification sheet and a test run on an empty drive;
+        a sustained write that outgrows it proceeds at the speed of the flash behind it, which is the cliff that
+        <span class="xref">Storage Interfaces — SATA, NVMe, PCIe Lanes &amp; Where the Bottleneck Really Is</span>
+        lists among the reasons a fast drive isn't fast.
+        <!-- fact: SNIA, Endurance of NVMe, SAS, and SATA SSDs, Jonmichael Hands, March 2021: consumer drives often employ a cache, like dynamic or static use of SLC NAND, to absorb writes, so small bursty workloads that don't spill out of the cache get great endurance and performance; this is done to improve performance in common scenarios, make the spec sheet look better and boost small capacity SSDs; consumer SSD performance is often tested when the drive is empty or fresh out of box | source: SNIA, "Endurance of NVMe, SAS, and SATA SSDs", PDF from snia.org, fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="dw">
+        <div class="dt">▸ BITS <span class="acro-exp">(Background Intelligent Transfer Service)</span> PER CELL, SIDE BY SIDE</div>
+        <table class="ref-table">
+          <thead><tr><th>Cell type</th><th>Bits per cell</th><th>Threshold groups a read tells apart</th><th>One chip holds what took</th></tr></thead>
+          <tbody>
+            <tr><td>SLC, single-level cell</td><td>1</td><td>2</td><td>One SLC chip</td></tr>
+            <tr><td>MLC, multi-level cell</td><td>2</td><td>4</td><td>Two SLC chips</td></tr>
+            <tr><td>TLC, triple-level cell</td><td>3</td><td>8</td><td>Three SLC chips</td></tr>
+            <tr><td>QLC, quad-level cell</td><td>4</td><td>16</td><td>Four SLC chips</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Read SLC, MLC, TLC and QLC as a trade between capacity and life, not as grades of quality.</strong>
+          Each step down the table adds a bit and narrows the room between thresholds, buying capacity with
+          speed and endurance. The Linux kernel's documentation for raw flash chips puts wear-out at about a
+          thousand erase cycles for MLC NAND and a hundred thousand for SLC NAND and NOR. Those are figures
+          from an older generation of chips, and they still show the scale of the trade; what a drive
+          promises today comes as terabytes written, in the endurance card below.
+          <!-- fact: MTD FAQ, What are the differences between flash devices and block drives?: eraseblocks wear out and become bad and unusable after about 10 to the 3 (MLC NAND) to 10 to the 5 (NOR, SLC NAND) erase cycles; UBIFS documentation, written 3 May 2009: MLC NAND flash may have very short eraseblock lifetime, for example only 1000 erase cycles | source: linux-mtd.infradead.org, "MTD FAQ" and "UBIFS", fetched and read | checked: 2027-01 -->
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">What Is a Flash Translation Layer</div>
+      <div class="concept-title">Flash Can't Overwrite in Place — So the Drive Keeps a Map and Writes Somewhere New</div>
+      <div class="concept-desc">
+        Flash has three operations where a disk has two: read, write and erase. It writes in pages and
+        erases in blocks of many pages, and a page that holds data can't be written again until its whole
+        block has been erased. A hard drive writes over an old sector in place; flash can't, and most of
+        what is distinctive about an SSD follows from that. The controller inside the drive runs firmware
+        called the flash translation layer (FTL), which presents the flash to the computer as an ordinary
+        block device, a linear array of blocks usually 512 bytes each, and hides everything else. When the
+        computer rewrites a block, the FTL writes the new data to a fresh page elsewhere and points its map
+        from the logical address at the new physical page, and the old page is left stale. Because most writes
+        land out of place like this, the FTL must collect garbage as well, a job also known as the reclaim
+        process: it picks a block, copies the pages still in use somewhere else, and erases the block to make
+        room.
+        <!-- fact: MTD FAQ, What are the differences between flash devices and block drives?: flash has three operations, read, write and erase, with eraseblocks typically 128KiB; sectors are devoid of the wear-out property because in FTL devices the FTL provides it; SNIA, Endurance of NVMe, SAS, and SATA SSDs, March 2021: NAND programs (writes) in pages and erases in blocks, which contain multiple pages; ArchWiki, Solid state drive: without TRIM the controller has to shuffle data around to erase a cell before writing to it | source: linux-mtd.infradead.org, "MTD FAQ"; SNIA, "Endurance of NVMe, SAS, and SATA SSDs", PDF; ArchWiki, "Solid state drive", fetched and read | checked: 2027-01 -->
+        <!-- fact: UBIFS documentation, Raw flash vs. FTL devices, written 3 May 2009: FTL is nowadays usually firmware run by the device's built-in controller, and MMC, eMMC, SD, SSD and other FTL devices have such a controller; an FTL device is represented as a linear array of usually 512-byte blocks; flash hardware requires most writes to be out-of-place, so an FTL must do garbage collection, sometimes referred to as the reclaim process | source: linux-mtd.infradead.org, "UBIFS", fetched and read | checked: 2027-01 -->
+        The same firmware does the rest of the flash's housekeeping. Wear leveling spreads writes evenly
+        across the cells, because every erase wears a block a little and a block rewritten constantly would
+        wear out well before the rest. Bad block management retires blocks that were unfit from manufacture
+        or have deteriorated with writing, and replaces them from a reserve. Error correction repairs the bit
+        flips flash produces, and because corrected flips accumulate, data is moved to fresh blocks before
+        they outgrow the code, which is called scrubbing. And the map itself has to survive a power cut that
+        arrives in the middle of garbage collection. None of this is visible from outside. The Linux
+        kernel's UBIFS developers called FTL devices "black boxes" whose algorithms are normally vendor
+        secrets, in a note they dated May 3, 2009, and added that they had not worked with SSDs. The note is
+        old and the point stands: the same flash is only as good as the firmware managing it.
+        <!-- fact: KIOXIA, Technical Glossary: wear leveling controls writing so that it is evenly distributed rather than concentrated in one place; a bad block is one judged unsuitable at manufacture or one whose cells have deteriorated from many writes; a controller manages bad blocks, wear leveling and error correction | source: KIOXIA, "Technical Glossary", fetched and read | checked: 2027-01 -->
+        <!-- fact: UBI documentation: UBI reserves a pool of physical eraseblocks to replace ones that go bad; bit flips are corrected by ECC but accumulate over time, so UBI moves data from eraseblocks with bit flips to other eraseblocks, called scrubbing; UBI wear levels across the whole flash chip using per-eraseblock erase counters; UBIFS documentation, written 3 May 2009: FTL devices are black boxes and FTL algorithms are normally vendor secrets; NAND flash has issues such as wear leveling, bad block handling and read disturb; it is unclear how an FTL behaves on a power cut in the middle of garbage collection; SSD drives are probably very different to eMMC and MMC/SD, and we have not worked with SSD drives | source: linux-mtd.infradead.org, "UBI" and "UBIFS", fetched and read | checked: 2027-01 -->
+        Not all flash has an FTL. SSDs, eMMC, SD cards and USB sticks carry one and look like block devices.
+        Raw flash chips, found mostly in handheld devices and embedded systems, don't, and there the
+        operating system does the same jobs in software: on Linux, the UBI layer handles wear leveling and
+        bad blocks, and the UBIFS file system writes out of place and collects its own garbage.
+        <!-- fact: UBIFS documentation, written 3 May 2009: raw flash devices without FTL are mostly various handheld devices and embedded systems; UBIFS is designed for raw flash, writes all data out-of-place and does garbage collection, and relies on UBI for wear-leveling and bad eraseblock handling | source: linux-mtd.infradead.org, "UBIFS", fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="dw">
+        <div class="dt">▸ THE CONTROLLER'S JOBS, AND WHERE EACH SHOWS</div>
+        <table class="ref-table">
+          <thead><tr><th>Job</th><th>Why flash needs it</th><th>Where it shows</th></tr></thead>
+          <tbody>
+            <tr><td>Mapping logical addresses to pages</td><td>A page that holds data can't be rewritten until its block is erased</td><td>Nowhere directly; the computer sees an ordinary disk</td></tr>
+            <tr><td>Garbage collection</td><td>Rewrites leave stale pages scattered through blocks that still hold live ones</td><td>Writes slowing as the drive fills, and the flash taking more writes than the computer sent</td></tr>
+            <tr><td>Wear leveling</td><td>Every erase wears a block a little</td><td>Percentage Used in the NVMe <span class="acro-exp">(Non-Volatile Memory Express)</span> health log, the estimate of life used</td></tr>
+            <tr><td>Bad block management</td><td>Blocks fail at manufacture and with wear</td><td>Available Spare in the health log, falling</td></tr>
+            <tr><td>Error correction and scrubbing</td><td>Bit flips accumulate</td><td>Media Errors in the health log, the errors the drive couldn't recover</td></tr>
+            <tr><td>Surviving a power cut</td><td>The map and the writes in flight must not be lost</td><td>Unsafe Shutdowns in the health log, counting power lost without warning</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">An SSD is a small computer running closed firmware, and how it behaves when full, busy or suddenly unpowered is that firmware's behavior.</strong>
+          Two drives built on the same flash can differ in all three. The one thing the firmware can't work
+          out for itself is which blocks no longer matter to the computer, and that is what TRIM, two cards
+          down, tells it.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">What Is Write Amplification</div>
+      <div class="concept-title">Why the Drive Writes More Than You Do — Garbage Collection, Free Space and Spare Area</div>
+      <div class="concept-desc">
+        Garbage collection writes too. Every page still in use that is copied out of a block before the block
+        is erased is a write the computer never asked for, so the flash ends up written more than the host
+        wrote. The ratio has a name, the write amplification factor: NAND writes divided by host writes. Its
+        size depends on the workload and on how much room the firmware has to work in. Small writes to random
+        addresses drive it up, and large writes to sequential addresses keep it down. The Storage Networking
+        Industry Association (SNIA) gives working estimates in its endurance paper: close to 1 for
+        sequential writing, close to 5 for a drive of the one-drive-write-per-day class and 2 to 3 for the
+        three-drive-writes class, and close to 1 again on a drive under 60% full whose operating system
+        sends TRIM as files are deleted. It worsens the more random the writes and the fuller the drive, and
+        enterprise drives are rated at the worst of both, the way JEDEC, the standards body for solid state
+        memory, specifies: random writes across the whole address range of a full drive.
+        <!-- fact: SNIA, Endurance of NVMe, SAS, and SATA SSDs, March 2021: WAF (write amplification factor) = NAND writes / host writes; WAF will be close to 1 for a sequential workload, close to 5 for a 1 DWPD class drive and 2 to 3 for a 3 DWPD class drive; WAF is a function of garbage collection efficiency, and if the drive is under 60% full and TRIM commands are sent during file deletes WAF should be close to 1; it gets worse the more random the write pattern and the more full the SSD; enterprise SSDs are specified at JEDEC, close to full LBA span random write on a full, preconditioned drive | source: SNIA, "Endurance of NVMe, SAS, and SATA SSDs", PDF from snia.org, fetched and read | checked: 2027-01 -->
+        <!-- fact: KIOXIA, Understanding TBW versus P/E Cycles in Managed Flash Memory, Technical Brief Rev. 1.1, August 2021: WAF is the ratio of physical writes to flash memory divided by the logical writes from the host, dependent on the workload; small block writes to random logical block addresses generally have a higher WAF than larger block writes to sequential addresses | source: KIOXIA, "Understanding TBW versus P/E Cycles in Managed Flash Memory", PDF, fetched and read | checked: 2027-01 -->
+        The room that matters most is room the computer can't see. Over-provisioning is spare NAND that the
+        firmware uses for garbage collection, wear leveling and background work, with reserve blocks
+        besides for the failures flash accumulates over time. Every SSD ships with some, out of the host's
+        reach, and more of it lowers write amplification: by SNIA's rule the factor approaches 1 as
+        over-provisioning approaches 50%. Owners can add their own. On an NVMe drive the simplest way is to
+        delete the namespace and create a smaller one, and the same effect comes from writing only part of
+        the drive's address range, which a partition smaller than the disk achieves. Free space inside the
+        file system helps only once the drive knows it is free: mainstream firmware treats addresses never
+        written as spare area until they are written, and gets used ones back only when TRIM marks them
+        free.
+        <!-- fact: SNIA, Endurance of NVMe, SAS, and SATA SSDs, March 2021: overprovisioning is spare NAND capacity used for garbage collection, wear leveling and background operations, and SSDs also need spare or reserve blocks for failures; SSDs come with factory overprovisioning not accessible to the host; WAF is inversely proportional to overprovisioning, and the closer OP gets to 50% the closer WAF gets to 1; in NVMe the easiest way to overprovision is to delete the namespace and create a smaller one, or a workload can write an LBA range smaller than the drive, which partitions also achieve; mainstream SSD firmware uses unwritten LBAs as spare area for garbage collection until written to, and can mark used LBAs free again with TRIM | source: SNIA, "Endurance of NVMe, SAS, and SATA SSDs", PDF from snia.org, fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="dw">
+        <pre class="code-block"><span class="com"># host writes so far: each unit is 1,000 blocks of 512 bytes, so multiply by 512,000 for bytes</span>
+sudo nvme smart-log /dev/nvme0 | grep data_units_written
+<span class="com"># the flash side needs the maker's own log; nvme-cli has a plugin per vendor, Intel's shown</span>
+sudo nvme intel smart-log-add /dev/nvme0
+<span class="com"># write amplification = flash writes ÷ host writes, both read before and after a known workload</span></pre>
+        <!-- fact: SNIA, Endurance of NVMe, SAS, and SATA SSDs, March 2021: WAF is measured by reading host writes from SMART and NAND writes from a vendor-specific log page, running a workload with a known amount of writing, reading SMART again and dividing NAND writes by host writes; sudo nvme smart-log /dev/nvme0 piped to grep data_units_written reads host writes, and bytes written = output times 1000 times 512B; NAND writes need vendor plugins for NVMe-CLI, for example sudo nvme intel smart-log-add /dev/nvme0 | source: SNIA, "Endurance of NVMe, SAS, and SATA SSDs", PDF from snia.org, fetched and read | checked: 2027-01 -->
+        <div class="dt">▸ WHAT MOVES WRITE AMPLIFICATION</div>
+        <table class="ref-table">
+          <thead><tr><th>Factor</th><th>Keeps it near 1</th><th>Drives it up</th></tr></thead>
+          <tbody>
+            <tr><td>Write pattern</td><td>Large writes to sequential addresses</td><td>Small writes to random addresses</td></tr>
+            <tr><td>Fullness</td><td>Under 60% full, in SNIA's estimate</td><td>A drive close to full</td></tr>
+            <tr><td>TRIM</td><td>Sent as files are deleted</td><td>Never sent, so deleted data is copied as if it still mattered</td></tr>
+            <tr><td>Spare area</td><td>Extra over-provisioning</td><td>The factory minimum</td></tr>
+            <tr><td>Data lifetimes</td><td>Data that changes at the same rate kept together, which NVMe's Streams let the host arrange</td><td>Hot and cold data mixed in the same blocks</td></tr>
+          </tbody>
+        </table>
+        <!-- fact: SNIA, Endurance of NVMe, SAS, and SATA SSDs, March 2021: TRIM is important for keeping WAF down because the host has to tell the SSD which data is not in use; Streams, added in NVMe 1.3 as Directives, lets the host tag data with a stream ID so the SSD can place data of different velocity, hot, warm or cold, in different physical locations, improving garbage collection efficiency and reducing WAF | source: SNIA, "Endurance of NVMe, SAS, and SATA SSDs", PDF from snia.org, fetched and read | checked: 2027-01 -->
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Keep an SSD well short of full and make sure TRIM is reaching it; for most owners those are the only two controls on write amplification there are.</strong>
+          Both hand the firmware blocks it can erase without copying anything first. The slowdown near full
+          that the storage interfaces topic lists among the causes of a slow drive is this mechanism seen
+          from outside, and writing in sequential runs to keep the amplification down is the same idea
+          <span class="xref">LSM Trees — Turning Random Writes Into Sequential Ones</span>
+          applies inside storage engines.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">What Does TRIM Do</div>
+      <div class="concept-title">Telling the Drive What Was Deleted — TRIM on Windows and Linux, and What Optimizing an SSD Actually Does</div>
+      <div class="concept-desc">
+        Deleting a file changes only the file system's own records. Nothing tells the drive, so as far as its
+        firmware knows the deleted file's pages still hold data, and garbage collection keeps copying them
+        from block to block until their addresses are written again. TRIM is the command that closes the
+        gap: the operating system tells the drive which logical blocks are no longer in use, and the
+        firmware can reclaim them. Each interface names it differently, the ATA <span class="acro-exp">(Advanced Technology Attachment)</span> Data Set Management command
+        with its Trim feature on SATA <span class="acro-exp">(Serial Advanced Technology Attachment)</span>, UNMAP on SCSI <span class="acro-exp">(Small Computer System Interface)</span> and Deallocate on NVMe, and operating systems send it
+        when files are deleted, when a file system is created, as a Windows quick format does, and during a
+        format or sanitize.
+        <!-- fact: SNIA, Endurance of NVMe, SAS, and SATA SSDs, March 2021: TRIM, deallocate in NVMe, marks LBAs as not in use so the SSD can claim the space back; Deallocate is similar to ATA DATA SET MANAGEMENT with the Trim feature in ACS-4 and the SCSI UNMAP command in SBC-3; TRIM gets sent during a format or sanitize operation, during filesystem creation (quick format in Windows, discard in Linux) and during filesystem deletes; ArchWiki, Solid state drive, last edited 2026-12-26: on hard drives deleting a file is only handled at the file system level, and SSDs benefit from informing the disk controller when blocks are free to be reused | source: SNIA, "Endurance of NVMe, SAS, and SATA SSDs", PDF; ArchWiki, "Solid state drive", fetched and read | checked: 2027-01 -->
+        Windows calls it delete notification. <code>fsutil behavior query DisableDeleteNotify</code> reports
+        the setting for each file system, and its double negative is the trap: a value of 0 means
+        notifications are enabled and TRIM is being sent, and 1 means they are off. NTFS <span class="acro-exp">(New Technology File System)</span> has TRIM on unless
+        an administrator turns it off; ReFS depends on its version, off by default on ReFS v2 and on for v1;
+        and changing the setting needs no restart. Windows turns file deletions and file-system-level trims
+        into UNMAP requests, and the storage port driver translates each into a SCSI UNMAP or an ATA TRIM
+        command to suit the device. Optimization then sweeps up what deletions missed. Run with no
+        operation named, <code>Optimize-Volume</code> picks one by the kind of volume: a hard disk, a fixed
+        VHD <span class="acro-exp">(Virtual Hard Disk)</span> or a Storage Space is analyzed and defragmented, an SSD that supports TRIM is retrimmed, which
+        generates TRIM hints for every currently unused sector of the volume, and an SSD without TRIM
+        support gets no operation at all. The weekly maintenance task goes a step further with SSDs: once a
+        month, whatever the task's own schedule, it runs traditional optimization on them, defragmentation
+        as well as retrim. A defragmentation run by hand between scheduled runs doesn't add to that, because
+        the next scheduled run then only analyzes and retrims that SSD. The task doesn't wake a sleeping
+        computer or run on battery power, so the Optimize Drives app's last run time for an SSD can be a
+        month old.
+        <!-- fact: Microsoft Learn, fsutil behavior, updated 2023-02-03: disabledeletenotify disables (1) or enables (0) delete notifications, also known as trim or unmap, which notify the storage device of clusters freed by a file delete; for ReFS v2 trim is disabled by default, for ReFS v1 enabled by default, and for NTFS enabled by default unless an administrator disables it; enabling or disabling doesn't require a restart; fsutil behavior query DisableDeleteNotify yields output such as NTFS DisableDeleteNotify = 1 and ReFS DisableDeleteNotify is not currently set; some devices may experience performance degradation when the delete notification feature is turned on | source: Microsoft Learn, "fsutil behavior", fetched and read | checked: 2027-01 -->
+        <!-- fact: Microsoft Learn, Thin Provisioning, updated 2024-09-25: Windows Server converts file delete or trim notifications into a corresponding UNMAP request, and the storage port driver stack translates the UNMAP request into a SCSI UNMAP command or an ATA TRIM command according to the protocol type of the storage device; file system level trim is enabled for a storage device designed to perform read return zero after a trim or unmap | source: Microsoft Learn, "Thin Provisioning", fetched and read | checked: 2027-01 -->
+        <!-- fact: Microsoft Learn, defrag, updated 2024-11-01: defrag runs as a maintenance task which typically runs every week, and an administrator changes how often with the Optimize Drives app; run from the scheduled task, defrag applies traditional optimization to SSDs, including traditional defragmentation, moving files to make them reasonably contiguous, and retrim, once per month, and changing the task's frequency doesn't affect that monthly cadence; if traditional defragmentation is run manually on an SSD between scheduled runs, the next scheduled run performs analysis and retrim but skips traditional defragmentation on that SSD; skipping analysis means the Last run time in Optimize Drives can be up to a month old; the task won't wake the computer and won't run on battery power; /l performs retrim and /o performs the proper optimization for each media type | source: Microsoft Learn, "defrag", fetched and read | checked: 2027-01 -->
+        <!-- fact: Microsoft Learn, Optimize-Volume, updated 2016-12-20: by default HDD, Fixed VHD and Storage Space get Analyze and Defrag; Tiered Storage Space gets TierOptimize; SSD with TRIM support gets Retrim; Storage Space (Thinly provisioned), SAN Virtual Disk (Thinly provisioned), Dynamic VHD and Differencing VHD get Analyze, SlabConsolidate and Retrim; SSD without TRIM support, Removable FAT and Unknown get no operation; ReTrim generates TRIM and Unmap hints for all currently unused sectors of the volume, notifying the underlying storage that the sectors are no longer needed and can be purged | source: Microsoft Learn, "Optimize-Volume", fetched and read | checked: 2027-01 -->
+        Linux offers two ways to send it. Periodic TRIM runs <code>fstrim</code>, which discards the blocks
+        a mounted file system isn't using; its manual page calls once a week a sufficient frequency for most
+        desktops and servers, and util-linux ships an <code>fstrim.timer</code> unit that, once enabled,
+        runs it weekly on every mounted file system whose device supports discard. Ubuntu enables periodic
+        TRIM by default, and Debian and Red Hat recommend it over the alternative. Continuous TRIM uses the
+        <code>discard</code> mount option, which sends TRIM as each block is freed; ext4 leaves it off by
+        default until sufficient testing has been done, and SNIA notes that most common Linux file systems
+        prefer the scheduled fstrim, because continuous discard can block other commands and hurt latency,
+        though newer drives cope better. <code>lsblk --discard</code> shows whether a device accepts
+        discards at all, and <code>blkdiscard</code> is the blunt instrument: it discards a whole device or a
+        range of it directly, and everything in that range is lost.
+        <!-- fact: man7.org, fstrim(8), util-linux 2.43.devel, 2026-12-13: fstrim discards (trims) blocks not in use by a mounted filesystem, useful for SSDs and thinly-provisioned storage; running fstrim frequently, or even using mount -o discard, might negatively affect the lifetime of poor-quality SSD devices; for most desktop and server systems a sufficient trimming frequency is once a week; not all devices support a queued trim, so each trim command incurs a performance penalty on whatever else might be trying to use the disk; -a trims all mounted filesystems on devices that support discard; -v outputs the number of bytes passed down the block stack for potential discard | source: man7.org, "fstrim(8)", fetched and read | checked: 2027-01 -->
+        <!-- fact: ArchWiki, Solid state drive, last edited 2026-12-26: util-linux provides fstrim.service and fstrim.timer, and enabling the timer activates the service weekly, running fstrim on all mounted file systems on devices that support discard; the discard mount option enables continuous TRIM; lsblk with its discard option shows DISC-GRAN and DISC-MAX, and non-zero values indicate TRIM support; continuous TRIM is not the most preferred way among the Linux community: Ubuntu enables periodic TRIM by default, Debian does not recommend continuous TRIM and Red Hat recommends periodic TRIM over continuous TRIM if feasible | source: ArchWiki, "Solid state drive", fetched and read | checked: 2027-01 -->
+        <!-- fact: The Linux Kernel documentation 7.4.0, ext4 General Information: the discard and nodiscard mount options control whether ext4 issues discard/TRIM commands to the underlying block device when blocks are freed, useful for SSD devices and sparse/thinly-provisioned LUNs, and off by default until sufficient testing has been done; SNIA, Endurance of NVMe, SAS, and SATA SSDs, March 2021: most common filesystems in Linux disable discard on mount in favor of a scheduled fstrim task, daily or weekly; discard may decrease performance, latency and quality of service due to blocking IO commands, varying greatly by drive, and newer drives generally handle it much better | source: docs.kernel.org, "ext4 General Information"; SNIA, "Endurance of NVMe, SAS, and SATA SSDs", PDF, fetched and read | checked: 2027-01 -->
+        <!-- fact: man7.org, lsblk(8), util-linux 2.43.devel, 2026-05-24: the discard option, -D, prints information about the discarding capabilities (TRIM, UNMAP) for each device; man7.org, blkdiscard(8), util-linux 2.43.devel, 2026-05-24: blkdiscard discards device sectors, is used directly on the block device unlike fstrim, by default discards all blocks on the device, and all data in the discarded region on the device will be lost | source: man7.org, "lsblk(8)" and "blkdiscard(8)", fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="dw">
+        <div class="dt">▸ CHECKING AND SENDING TRIM</div>
+        <table class="ref-table">
+          <thead><tr><th>System</th><th>Command</th><th>What it tells you or does</th></tr></thead>
+          <tbody>
+            <tr><td>Windows</td><td><code>fsutil behavior query DisableDeleteNotify</code></td><td><code>NTFS DisableDeleteNotify = 0</code> means TRIM is on</td></tr>
+            <tr><td>Windows</td><td><code>Optimize-Volume -DriveLetter C -ReTrim -Verbose</code></td><td>Sends TRIM hints for all the volume's free space now</td></tr>
+            <tr><td>Windows</td><td>The Optimize Drives app</td><td>Each drive's media type and last run, which for an SSD can be a month old, and the weekly task's schedule</td></tr>
+            <tr><td>Linux</td><td><code>lsblk --discard</code></td><td>Nonzero DISC-GRAN and DISC-MAX: the device accepts discards</td></tr>
+            <tr><td>Linux</td><td><code>sudo fstrim -av</code></td><td>Trims every mounted file system whose device supports it, printing the bytes passed down for each</td></tr>
+            <tr><td>Linux</td><td><code>systemctl status fstrim.timer</code></td><td>Whether the weekly run is scheduled</td></tr>
+            <tr><td>Linux</td><td><code>sudo blkdiscard /dev/sdX</code></td><td class="c-amber">Discards the whole device. Everything on it is lost</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Check once that TRIM is on, then leave SSD optimization to the schedule.</strong>
+          Windows retrims an SSD on its own and, once a month, defragments it too, and a defragmentation run by
+          hand doesn't add to that: the next scheduled run simply skips its own. On Linux the weekly fstrim is
+          the common default and continuous discard the exception, and fstrim's manual page gives the
+          reasons: trimming often, or mounting with discard, might shorten the life of poor-quality SSDs, and
+          a device without queued trim makes everything else using it wait on each TRIM. The same command
+          reaches thin-provisioned storage arrays, where it hands capacity back, as
+          <span class="xref">Thin Provisioning, Deduplication &amp; Tiering — The Features That Save Space and Surprise You</span>
+          describes, and what it means for evidence on a seized drive is in
+          <span class="xref">Autopsy &amp; The Sleuth Kit — Disk Forensics</span>.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">What Is TBW</div>
+      <div class="concept-title">How Much Writing a Drive Is Rated For — Terabytes Written, Drive Writes Per Day, and What the Numbers Assume</div>
+      <div class="concept-desc">
+        Flash wears out, so every SSD has an endurance: the amount of data that can be written to it before
+        it wears out and can no longer store data safely. SNIA's endurance paper gives wearing out a precise
+        meaning: the drive no longer meets its uncorrectable bit error rate, its retention (keeping data safe
+        while powered off), its functional failure rate or its user capacity. Makers state endurance in one
+        of two ways. Terabytes written (TBW) is the amount the host can write before the drive wears out.
+        Drive writes per day (DWPD) is the same rating spread over the warranty: how many times over the
+        whole capacity can be written each day for the length of the warranty, typically five years, so
+        DWPD equals TBW divided by 365, by the warranty's years and by the capacity. TBW doesn't depend on
+        capacity and DWPD does, which is why the same 600 TBW rating works out to about 0.33 DWPD on a 1 TB
+        drive with a five-year warranty and about 0.16 on a 2 TB drive.
+        <!-- fact: SNIA, Endurance of NVMe, SAS, and SATA SSDs, March 2021: endurance is the amount of data you can write to the SSD before the device wears out and can no longer store data safely; wearing out means the SSD no longer meets UBER (uncorrectable bit error rate), retention (keeping data safe while powered off), functional failure rate or user capacity; vendors specify TBW (terabytes written) or DWPD (drive writes per day); TBW or PBW is the amount of host writes before wearing out; DWPD is the amount of data you can write to the device each day of the warranty, typically 5 years, without wearing out, and DWPD = TBW/365/warranty/drive capacity | source: SNIA, "Endurance of NVMe, SAS, and SATA SSDs", PDF from snia.org, fetched and read | checked: 2027-01 -->
+        A rating is only as good as the workload behind it. KIOXIA writes TBW as the flash's program/erase
+        (P/E) cycles multiplied by its density and divided by the write amplification factor, and the
+        amplification depends on what is written. Makers measure with JEDEC's JESD219 workloads, one for
+        client drives and one for enterprise, or with a workload of their own. KIOXIA's worked example is a
+        128 GB device rated at 192 TB written with 16 KB sequential writes, which the vendor measured again
+        at 96 TB with 4 KB random writes: the same flash and half the endurance, because small random writes
+        amplify more. The two JEDEC classes differ in more than the workload. The client class assumes 40 °C
+        and 8 hours a day powered on, and asks the drive to keep its data for a year unpowered at 30 °C; the
+        enterprise class assumes 55 °C, 24 hours a day and a workload made mostly of 4 KB transfers, and asks
+        for three months unpowered at 40 °C and an error rate ten times lower.
+        <!-- fact: KIOXIA, Understanding TBW versus P/E Cycles in Managed Flash Memory, Technical Brief Rev. 1.1, August 2021: TBW = flash memory P/E cycles x flash memory density / WAF; a published TBW generally uses a JEDEC defined workload or a vendor-specific workload; example: a 128GB UFS device from Vendor A advertised at TBW = 192TB with 16KB sequential chunks was measured by the vendor at 96TB with a 4KB chunk size, because it handles small chunks less well and has a larger WAF; a P/E cycle is the writing of data to one or more pages in an erase block and the erasure of that block, in either order, as presented in JEDEC SSD Specifications Explained; e-MMC and UFS devices use P/E cycles while SSDs use TBW and/or DWPD | source: KIOXIA, "Understanding TBW versus P/E Cycles in Managed Flash Memory", PDF, fetched and read | checked: 2027-01 -->
+        <!-- fact: SNIA, Endurance of NVMe, SAS, and SATA SSDs, March 2021, Table 1, SSD Classes and Requirements JESD218B.01: Client class, client workload (JESD219), active 40 C for 8 hrs/day, retention power off 30 C for 1 year, UBER at most 10 to the minus 15; Enterprise class, enterprise workload of 10% 512B to 4k, 67% 4k and 23% 8k to 64k, active 55 C for 24 hrs/day, retention power off 40 C for 3 months, UBER at most 10 to the minus 16; SSD vendors use the JEDEC spec for endurance (JESD219) to demonstrate TBW with a fixed workload trace per segment | source: SNIA, "Endurance of NVMe, SAS, and SATA SSDs", PDF from snia.org, fetched and read | checked: 2027-01 -->
+        For most desktops the arithmetic is reassuring. SNIA observes that most consumer workloads write
+        once and read many times, like setting up a game once and then playing it, and that only heavy content
+        creators and power users regularly move tens to hundreds of gigabytes. A drive rated at 600 TBW and
+        written at 50 GB a day would take 12,000 days, about 33 years, to reach its rating. The numbers get
+        tighter in servers, where SNIA lists 1 DWPD as typical for read-intensive enterprise drives and 3
+        DWPD for mixed use such as caching, and where the workload looks much more like the
+        random writing to a full drive that the ratings are measured against.
+        <!-- fact: SNIA, Endurance of NVMe, SAS, and SATA SSDs, March 2021: most consumer workloads are write once, read many, like installing a game and then playing it, and only heavy content creators and power users regularly move tens to hundreds of GB of data; 1 DWPD is typical for mainstream read-intensive use in enterprise servers, and the enterprise segment uses 3 DWPD for mixed use, more suitable for caching, database and higher write performance workloads | source: SNIA, "Endurance of NVMe, SAS, and SATA SSDs", PDF from snia.org, fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="dw">
+        <div class="dt">▸ THE ENDURANCE VOCABULARY, WITH THE ARITHMETIC</div>
+        <table class="ref-table">
+          <thead><tr><th>Term</th><th>Means</th><th>Worked example</th></tr></thead>
+          <tbody>
+            <tr><td>P/E cycle</td><td>One program and one erase of a block, in either order</td><td>The flash's own wear unit; eMMC and UFS parts are rated in it, SSDs in TBW or DWPD</td></tr>
+            <tr><td>Write amplification factor</td><td>Flash writes divided by host writes</td><td>3 means the flash takes 3 GB for every GB the computer sends</td></tr>
+            <tr><td>TBW</td><td>Host writes the drive is rated to take before wearing out</td><td>600 TBW is 600 TB from the computer, whatever the flash takes</td></tr>
+            <tr><td>DWPD</td><td>Whole-capacity writes a day for the warranty's length</td><td>600 TBW ÷ 365 ÷ 5 years ÷ 1 TB ≈ 0.33</td></tr>
+            <tr><td>Data Units Written</td><td>The drive's own count of host writes, in the NVMe health log</td><td>Units of 512,000 bytes: 19,531,250 units is 10 TB</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Compare desktop drives by TBW and server drives by DWPD, and treat both as ratings under a stated workload, not promises under yours.</strong>
+          Small random writes to a nearly full drive wear its flash faster than the rating's test did, and a
+          home machine that mostly reads will outlast its rating by decades. How far through its rating a
+          drive has come is in its health log, in the next card.
+        </div>
+      </div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-label">Checking SSD Health</div>
+      <div class="concept-title">Percentage Used, Available Spare and Media Errors — Reading the Drive's Own Wear Gauges</div>
+      <div class="concept-desc">
+        An NVMe drive keeps its health in a standard log, and three of its fields describe wear. Percentage
+        Used is the maker's estimate of how much of the drive's life has been used, based on actual usage and the
+        manufacturer's prediction of the flash's life. It is updated once per power-on hour, and a value of
+        100 means the estimated endurance has been consumed, not necessarily that the drive has failed; the
+        count is allowed to go past 100 and tops out at 255. Available Spare is the remaining spare capacity
+        as a percentage, and its partner, Available Spare Threshold, sets the level below which the drive
+        raises a critical warning and may alert the host. Data Units Written counts host writes in thousands
+        of 512-byte units, rounded up, and it is the number to set against a TBW rating.
+        <!-- fact: Microsoft Learn, NVME_HEALTH_INFO_LOG structure (nvme.h), updated 2023-03-13: PercentageUsed is a vendor specific estimate of the percentage of NVM subsystem life used, based on actual usage and the manufacturer's prediction of NVM life; 100 indicates the estimated endurance has been consumed but may not indicate a failure; the value may exceed 100, percentages above 254 are represented as 255, and it is updated once per power-on hour; AvailableSpare is a normalized percentage of remaining spare capacity, and when it falls below AvailableSpareThreshold an asynchronous event completion may occur; CriticalWarning.AvailableSpaceLow is set when available spare space has fallen below the threshold; DataUnitWritten is the number of 512 byte data units the host has written, reported in thousands and rounded up | source: Microsoft Learn, "NVME_HEALTH_INFO_LOG structure (nvme.h)", fetched and read | checked: 2027-01 -->
+        The same log records trouble as well as wear. Critical Warning's other bits flag a temperature
+        outside its thresholds, reliability degraded by media or internal errors, media placed in read-only
+        mode, and a failed backup for the drive's volatile memory. Media Errors counts the data integrity
+        errors the controller couldn't recover, among them uncorrectable ECC <span class="acro-exp">(Error-Correcting Code)</span> errors, CRC <span class="acro-exp">(Cyclic Redundancy Check)</span> checksum failures
+        and LBA <span class="acro-exp">(Logical Block Addressing)</span> tag mismatches. Unsafe Shutdowns counts the times power was lost before the drive received a
+        shutdown notification. On Linux, <code>smartctl -a /dev/nvme0</code> and
+        <code>nvme smart-log /dev/nvme0</code> both print the log; on Windows, <code>Get-StorageReliabilityCounter</code> reports
+        the counters the storage stack exposes, wear among them. SATA SSDs report wear among their SMART
+        attributes, under names that vary by maker, such as Media_Wearout_Indicator, and
+        <code>smartctl -l ssd</code> prints a SATA drive's Solid State Device Statistics page; on a SAS drive
+        the same option prints a percentage used endurance indicator that runs from 0 when new to 100 at the
+        end of the life the manufacturer projects, and may reach 255.
+        <!-- fact: Microsoft Learn, NVME_HEALTH_INFO_LOG structure (nvme.h), updated 2023-03-13: CriticalWarning bits indicate available spare below threshold, a temperature above an over temperature threshold or below an under temperature threshold, NVM subsystem reliability degraded due to significant media related errors or internal errors, media placed in read only mode, and the volatile memory backup device failed; MediaErrors is the number of occurrences where the controller detected an unrecovered data integrity error, including uncorrectable ECC, CRC checksum failure or LBA tag mismatch; UnsafeShutdowns is incremented when a shutdown notification is not received prior to loss of power | source: Microsoft Learn, "NVME_HEALTH_INFO_LOG structure (nvme.h)", fetched and read | checked: 2027-01 -->
+        <!-- fact: manpages.debian.org, smartctl(8) from smartmontools 7.4, 2023-08-01: -a prints all SMART information about the device, and for NVMe is equivalent to -H -i -c -A -l error -l selftest; NVMe devices are named /dev/nvme0 for the broadcast namespace or /dev/nvme0n1 for a specific namespace; -l ssd for ATA prints the Solid State Device Statistics log page, the same as -l devstat,7, and for SCSI prints the Solid State Media percentage used endurance indicator, where 0 indicates as new condition, 100 indicates the end of lifetime as projected by the manufacturer, and the value may reach 255; SNIA, Endurance of NVMe, SAS, and SATA SSDs, March 2021: sudo nvme smart-log /dev/nvme0 reads percentage_used; for SATA use smartctl -a and look for Media_Wearout_Indicator; smartctl -a /dev/nvme0 also works for basic SMART health info on NVMe | source: manpages.debian.org, "smartctl(8)" for trixie; SNIA, "Endurance of NVMe, SAS, and SATA SSDs", PDF, fetched and read | checked: 2027-01 -->
+        <!-- fact: Microsoft Learn, Get-StorageReliabilityCounter, updated 2016-12-20: the cmdlet gets the storage reliability counters for the specified disk or physical disk, including device temperature, errors, wear and length of time the device has been in use; its example pipes Get-PhysicalDisk into Get-StorageReliabilityCounter and lists Wear, Temperature and PowerOnHours among the properties | source: Microsoft Learn, "Get-StorageReliabilityCounter", fetched and read | checked: 2027-01 -->
+      </div>
+      <div class="dw">
+        <pre class="code-block"><span class="com"># Linux, NVMe: the whole health log, then the two lines SNIA's paper reads for wear</span>
+sudo smartctl -a /dev/nvme0
+sudo nvme smart-log /dev/nvme0 | grep -E 'percentage_used|data_units_written'
+<span class="com"># Windows: the counters the storage stack exposes, wear among them</span>
+Get-PhysicalDisk | Get-StorageReliabilityCounter | Format-List DeviceId, Wear, Temperature, PowerOnHours</pre>
+        <div class="dt">▸ THE FIELDS THAT MATTER, AND WHEN TO ACT</div>
+        <table class="ref-table">
+          <thead><tr><th>Field</th><th>What it is</th><th>Act when</th></tr></thead>
+          <tbody>
+            <tr><td>Critical Warning</td><td>Bits for low spare, temperature, degraded reliability, read-only media and a failed memory backup</td><td class="c-amber">Any bit is set: copy the data off first</td></tr>
+            <tr><td>Available Spare</td><td>Spare capacity left, as a percentage</td><td>It nears its threshold: the reserve for failing blocks is running out</td></tr>
+            <tr><td>Media Errors</td><td>Integrity errors the drive couldn't recover</td><td>It rises: data has been lost somewhere</td></tr>
+            <tr><td>Percentage Used</td><td>The maker's estimate of life used</td><td>It nears 100: plan the replacement; at 100 the rating is used up, not necessarily the drive</td></tr>
+            <tr><td>Data Units Written</td><td>Host writes, in units of 512,000 bytes</td><td>Compare it with the TBW rating, and with last month's count to see the rate</td></tr>
+            <tr><td>Unsafe Shutdowns</td><td>Power lost without a shutdown notification</td><td>It climbs steadily: look at the power supply, the battery or how the machine is switched off</td></tr>
+          </tbody>
+        </table>
+        <div class="concept-desc verdict">
+          <strong class="c-amber">Read Percentage Used as an odometer, and the spare, the warnings and the media errors as the signs of failure.</strong>
+          A drive past 100% with its spare intact and no errors is running beyond its rating, not failing; a
+          drive at 20% whose spare is falling is wearing out early, whatever the odometer reads. The limits of
+          SMART apply here as well, since a clean log doesn't prove a healthy drive, which is the lesson of
+          <span class="xref">A Failing Drive — Clicking, SMART Warnings, Missing Disks and What to Do First</span>,
+          and retiring a worn SSD safely, when overwriting it can't reach the spare area, is
+          <span class="xref">Media Sanitization &amp; Disposal — What "Wiped" Actually Means</span>.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="topic" data-reviewed="2026-11">
   <!-- ── TOPIC: FILE SYSTEMS ──────────────────────────────────────── -->
   <div class="topic-header">

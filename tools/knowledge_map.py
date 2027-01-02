@@ -437,7 +437,7 @@ LAYER2 = {
   C('Transistors and logic families', r"\btransistors?\b", r"\bCMOS\b"),
   C('The memory hierarchy', r"\bmemory hierarchy\b"),
   C('SSD internals: NAND, wear leveling and TRIM',
-    r"\bNAND flash\b", r"\bwear[- ]leveling\b", r"\bTRIM\b", hole='a topic in hw'),
+    r"\bNAND flash\b", r"\bwear[- ]leveling\b", r"\bTRIM\b"),
   C('Thermal design and throttling', r"\bthermal throttl", r"\bTDP\b", r"\bthrottling\b"),
   C('Direct memory access', r"\bDMA\b", r"\bdirect memory access\b"),
   C('Buses and interconnects', r"\bsystem bus\b", r"\bfront-side bus\b", r"\bPCIe [Ll]anes\b"),

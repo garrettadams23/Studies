@@ -2706,6 +2706,24 @@ const READERS = [
     // it out. Both added before the entry; the first is the expansion as a reader types it, without its slash ──
     ["input output memory management unit", "", "cs/kernel-mode-user-mode-system-calls-interrupts-dma"],
     ["what is an iommu", "", "cs/kernel-mode-user-mode-system-calls-interrupts-dma"],
+    // ── two-hundred-and-eighty-first wave: SSD internals, the map's hole for NAND flash, wear leveling and
+    // TRIM, as one topic in hw. Added before the card, so every query wants a topic that does not exist yet ──
+    ["how does an ssd work", "", "hw/ssd-internals-nand-flash-wear-leveling-trim-endurance"],
+    ["what is nand flash", "", "hw/ssd-internals-nand-flash-wear-leveling-trim-endurance"],
+    ["slc vs mlc vs tlc vs qlc", "", "hw/ssd-internals-nand-flash-wear-leveling-trim-endurance"],
+    ["what is wear leveling", "", "hw/ssd-internals-nand-flash-wear-leveling-trim-endurance"],
+    ["what does trim do", "", "hw/ssd-internals-nand-flash-wear-leveling-trim-endurance"],
+    ["fsutil disabledeletenotify", "", "hw/ssd-internals-nand-flash-wear-leveling-trim-endurance"],
+    ["fstrim", "", "hw/ssd-internals-nand-flash-wear-leveling-trim-endurance"],
+    ["write amplification ssd", "", "hw/ssd-internals-nand-flash-wear-leveling-trim-endurance"],
+    ["ssd garbage collection", "", "hw/ssd-internals-nand-flash-wear-leveling-trim-endurance"],
+    ["flash translation layer", "", "hw/ssd-internals-nand-flash-wear-leveling-trim-endurance"],
+    ["over provisioning ssd", "", "hw/ssd-internals-nand-flash-wear-leveling-trim-endurance"],
+    ["what is tbw", "", "hw/ssd-internals-nand-flash-wear-leveling-trim-endurance"],
+    ["drive writes per day", "", "hw/ssd-internals-nand-flash-wear-leveling-trim-endurance"],
+    ["should i defrag my ssd", "", "hw/ssd-internals-nand-flash-wear-leveling-trim-endurance"],
+    ["nvme percentage used", "", "hw/ssd-internals-nand-flash-wear-leveling-trim-endurance"],
+    ["check ssd health", "", "hw/ssd-internals-nand-flash-wear-leveling-trim-endurance"],
   ]],
   // Added from a batch of study notes (plan.md, *Study notes, batch two*) before
   // any of them was fixed, so each fix can be seen to close its own query. The
