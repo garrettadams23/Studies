@@ -73,12 +73,13 @@ const { chromium, version } = await (async () => {
 
 // The baselines are CI's rendering, and CI pins Playwright in its workflow.
 // Each Playwright release brings its own Chromium, and text rendering moves
-// between them: under Playwright 1.63.0 (Chromium 153) the chip labels draw
-// about 10% wider than under the pinned 1.56.0 (Chromium 141), and 10% of the
-// bar's pixels differ with nothing on the page changed. CI's own run on
-// 2026-10-11 matched these baselines 2/2. So a run under another Playwright
-// says so, and --update refuses to accept its rendering: a baseline taken
-// there would make CI fail on every push until someone took it back.
+// between them: under Playwright 1.63.0, which pins Chromium 153 (a container
+// on 2027-01-02 launched 158.0.8127.88 under that pin, with the same diff), the
+// chip labels draw about 10% wider than under the pinned 1.56.0 (Chromium 141),
+// and 10% of the bar's pixels differ with nothing on the page changed. CI's own
+// run on 2026-10-11 matched these baselines 2/2. So a run under another
+// Playwright says so, and --update refuses to accept its rendering: a baseline
+// taken there would make CI fail on every push until someone took it back.
 const PINNED = (() => {
   try {
     return readFileSync(`${ROOT}/.github/workflows/build-check.yml`, "utf8")
